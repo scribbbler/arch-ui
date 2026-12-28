@@ -54,8 +54,8 @@ export interface CalendarOptions extends DayLimits {
   months?: number;
   /** 'stacked' puts the months below each other, also on a phone. Defaults to 'side'. */
   monthLayout?: 'side' | 'stacked';
-  /** 'compact' has smaller days, for a tight space. Defaults to 'default'. */
-  cellSize?: 'default' | 'compact';
+  /** 'small' has smaller days, for a tight space. Defaults to 'medium'. */
+  cellSize?: 'small' | 'medium';
   /** Puts a dot under a day. Give the words for it, such as "2 classes", which screen readers say with the day. */
   getDayMark?: (date: Date) => string | null | undefined;
   /** Shows lists to go straight to a month and a year. */
@@ -161,7 +161,7 @@ export function CalendarView({
   firstDayOfWeek: givenFirstDay,
   months: monthsWanted = 1,
   monthLayout = 'side',
-  cellSize = 'default',
+  cellSize = 'medium',
   getDayMark,
   showMonthLists = false,
   defaultMonth,
@@ -179,7 +179,7 @@ export function CalendarView({
   const { minDate, maxDate, isDateBlocked } = limits;
   const isChoosingEnd = isRange && !!start && !end;
   const isStacked = monthLayout === 'stacked';
-  const isCompact = cellSize === 'compact';
+  const isCompact = cellSize === 'small';
   const baseId = useId();
   const announce = useAnnouncer();
   const today = useToday();
@@ -318,7 +318,7 @@ export function CalendarView({
           type="button"
           className={cx(
             'superui-datepicker__day',
-            isCompact && 'superui-datepicker__day--compact',
+            isCompact && 'superui-datepicker__day--small',
             outside && 'superui-datepicker__day--outside',
             isToday && 'superui-datepicker__day--today',
             (isStart || isEnd) && 'superui-datepicker__day--selected',
@@ -370,7 +370,7 @@ export function CalendarView({
       <span className="superui-datepicker__month-lists">
         <span id={id} hidden>{getMonthTitle(month, locale)}</span>
         <Select
-          size="sm"
+          size="small"
           {...own('month')}
           aria-label={text.month}
           value={month.getMonth()}
@@ -381,7 +381,7 @@ export function CalendarView({
           ))}
         </Select>
         <Select
-          size="sm"
+          size="small"
           {...own('year')}
           aria-label={text.year}
           value={month.getFullYear()}
@@ -438,7 +438,7 @@ export function CalendarView({
         >
           <div className="superui-datepicker__weekdays" role="row">
             {weekdays.map(({ name, short }) => (
-              <span key={name} className={cx('superui-datepicker__weekday', isCompact && 'superui-datepicker__weekday--compact')} role="columnheader" aria-label={name}>
+              <span key={name} className={cx('superui-datepicker__weekday', isCompact && 'superui-datepicker__weekday--small')} role="columnheader" aria-label={name}>
                 {short}
               </span>
             ))}
@@ -461,7 +461,7 @@ export function CalendarView({
     );
 
   return (
-    <div ref={rootRef} className={cx('superui-datepicker__view', quickChoices.length > 0 && 'superui-datepicker__view--choices', isCompact && 'superui-datepicker__view--compact')}>
+    <div ref={rootRef} className={cx('superui-datepicker__view', quickChoices.length > 0 && 'superui-datepicker__view--choices', isCompact && 'superui-datepicker__view--small')}>
       {quickChoices.length > 0 && (
         <div className="superui-datepicker__choices" role="group" aria-label={text.quickChoices}>
           {quickChoices.map((choice) => {
@@ -474,7 +474,7 @@ export function CalendarView({
               <Button
                 key={choice.label}
                 kind="secondary"
-                size="compact"
+                size="small"
                 disabled={!isAllowed}
                 isSelected={isSameRange(value, range)}
                 aria-pressed={isSameRange(value, range)}

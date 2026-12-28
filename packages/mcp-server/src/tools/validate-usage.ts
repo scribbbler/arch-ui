@@ -61,7 +61,7 @@ export function handler({ component, props }: { component: string; props: Record
     const spec = manifestProps[propName];
     if (!spec) continue;
 
-    // Check union types (e.g. "'sm' | 'md' | 'lg'")
+    // Check union types (e.g. "'small' | 'medium' | 'large'")
     const unionMatch = spec.type.match(/^'([^']+)'(?:\s*\|\s*'([^']+)')+$/);
     if (unionMatch && typeof propValue === 'string') {
       const allowed = spec.type

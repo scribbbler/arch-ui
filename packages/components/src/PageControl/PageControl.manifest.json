@@ -47,8 +47,8 @@
       "description": "Called when the user selects a different page dot."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size of the dots: 4, 8 or 12 pixels."
     },
     "maxDots": {
@@ -84,7 +84,7 @@
   "usage": {
     "do": [
       "Use for carousel or onboarding step indicators.",
-      "Name the row with labels.pages, such as \"Photos of the bowl\".",
+      "Name the row with labels.pages, such as \"Photos of the product\".",
       "Set maxDots when there are more than about seven pages."
     ],
     "dont": [
@@ -96,10 +96,8 @@
     "border-width-focus",
     "color-accent-control-hover",
     "color-background-default",
-    "color-background-inverse",
     "color-border-focus",
     "color-icon-disabled",
-    "color-icon-inverse",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "page-control-dot",
@@ -108,13 +106,11 @@
     "page-control-dot-size-large",
     "page-control-gap",
     "radius-component-full",
-    "radius-component-lg",
-    "size-mark-small",
+    "radius-component-large",
     "size-mark-xsmall",
     "size-scale-selected",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-medium",
+    "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-focus-offset"
   ]

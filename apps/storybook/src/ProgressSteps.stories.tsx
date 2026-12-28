@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { Button, FormControl, FormLabel, Input, ProgressSteps } from '@superuikit/components';
-import { BrushIcon } from '@superuikit/icons/BrushIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
 import { LocalShippingIcon } from '@superuikit/icons/LocalShippingIcon';
 import { PaymentsIcon } from '@superuikit/icons/PaymentsIcon';
 
@@ -78,8 +78,8 @@ export const Accessibility: Story = {
 /* ─── Icons, dots, errors and content ────────────────────────────────────────── */
 
 const order = [
-  { label: 'Clay', description: 'Stoneware' },
-  { label: 'Glaze', icon: <BrushIcon /> },
+  { label: 'Cart', description: '2 items' },
+  { label: 'Address', icon: <HomeIcon /> },
   { label: 'Gift note', isOptional: true },
   { label: 'Delivery', icon: <LocalShippingIcon /> },
   { label: 'Payment', icon: <PaymentsIcon /> },
@@ -100,20 +100,20 @@ export const WithAProblem: Story = {
 
 export const DotsWithAProblem: Story = { args: { ...WithAProblem.args, marker: 'dot' } };
 
-function BookAClass() {
+function PlaceAnOrder() {
   const [step, setStep] = useState(0);
-  const next = (label: string) => <Button size="compact" onClick={() => setStep(step + 1)}>{label}</Button>;
+  const next = (label: string) => <Button size="small" onClick={() => setStep(step + 1)}>{label}</Button>;
   return (
     <ProgressSteps
       orientation="vertical"
       currentStep={step}
       steps={[
         { label: 'Your name', content: <div style={{ display: 'grid', gap: '16px', justifyItems: 'start' }}><FormControl><FormLabel>Name</FormLabel><Input /></FormControl>{next('Next')}</div> },
-        { label: 'What to bring', isOptional: true, content: next('Skip') },
+        { label: 'Gift note', isOptional: true, content: next('Skip') },
         { label: 'Payment', content: next('Pay') },
       ]}
     />
   );
 }
 
-export const ContentInside: Story = { render: () => <BookAClass /> };
+export const ContentInside: Story = { render: () => <PlaceAnOrder /> };

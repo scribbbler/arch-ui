@@ -14,7 +14,7 @@
 
 .superui-radio-group__legend {
   padding: 0;
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
@@ -28,17 +28,44 @@
   color: var(--color-text-danger);
 }
 
+/* Over a List, in line with the text of its rows. */
+.superui-radio-group:has(.superui-list) > .superui-radio-group__legend {
+  padding-inline-start: var(--spacing-cell-padding-x);
+}
+
 /* ─── Items container ────────────────────────────────────────────────────────── */
 
 .superui-radio-group__items {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-medium);
+}
+
+.superui-radio-group__items > :is(.superui-radio, .superui-radio-v2) {
+  /* Keeps the area below behind the label, so a link in the label still works. */
+  isolation: isolate;
+}
+
+/* Half of the space above and below belongs to each choice, so there is no gap where a
+   press does nothing. It never covers the next choice, or what is around the group. */
+.superui-radio-group__items:not(.superui-radio-group__items--horizontal) > :is(.superui-radio, .superui-radio-v2)::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-semantic-behind);
+  inset: calc(var(--spacing-component-medium) / -2) 0;
+}
+
+.superui-radio-group__items > :is(.superui-radio, .superui-radio-v2):first-child::before {
+  inset-block-start: 0;
+}
+
+.superui-radio-group__items > :is(.superui-radio, .superui-radio-v2):last-child::before {
+  inset-block-end: 0;
 }
 
 .superui-radio-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium) var(--spacing-component-large);
   align-items: center;
 }

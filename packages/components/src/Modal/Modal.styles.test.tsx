@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
 import { contrast } from '../test-utils/contrast';
-import { Modal, ModalHeader } from './Modal';
+import { Modal, ModalBody, ModalHeader } from './Modal';
 
 /** The focus rings an element shows, as an outline or as shadows. */
 const getRings = (element: Element, resolve: ReturnType<typeof createStyleResolver>) =>
@@ -49,6 +49,18 @@ describe('Modal styles', () => {
     expect(resolveStyle(trap, 'outline', ['focus-visible'])).toBe('none');
     expect(resolveStyle(panel, 'outline', ['focus-visible'], '', trap)).toContain('--color-border-focus');
   });
+
+  it('has a close button of 36px, black text, and the title close to its text', () => {
+    render(
+      <Modal isOpen onClose={() => undefined}>
+        <ModalHeader onClose={() => undefined}>Title</ModalHeader>
+        <ModalBody>Text</ModalBody>
+      </Modal>
+    );
+    expect(resolveStyle(screen.getByRole('button', { name: /close/i }), 'inline-size')).toBe('var(--size-control-small)');
+    expect(resolveStyle(screen.getByText('Text'), 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Text'), 'padding-block-start')).toBe('var(--spacing-component-small)');
+  });
 });
 
 describe.each(['light', 'dark'] as const)('Modal colors in the %s theme', (theme) => {
@@ -66,9 +78,33 @@ describe.each(['light', 'dark'] as const)('Modal colors in the %s theme', (theme
 });
 
 describe('Modal focus ring', () => {
+  it('is on top of a full screen and inside the window, so the footer does not cover it', () => {
+    const resolve = createStyleResolver(['Modal/Modal.css']);
+    render(<Modal isOpen onClose={() => undefined} size="full">Text</Modal>);
+    const panel = screen.getByRole('dialog');
+    const trap = panel.parentElement as HTMLElement;
+    expect(resolve(panel, 'outline', ['focus', 'focus-visible'])).toBe('none');
+    /* With focus on the trap, when nothing inside can take it. */
+    expect(resolve(panel, 'outline', ['focus-visible'], '', trap)).toBe('none');
+    expect(resolve(trap, 'border', ['focus-visible'], '::after')).toContain('--color-border-focus');
+    expect(resolve(trap, 'inset', ['focus-visible'], '::after')).toMatch(/^0(px)?$/);
+    expect(resolve(trap, 'z-index', ['focus-visible'], '::after')).toBe(resolve(panel, 'z-index'));
+  });
+
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
     render(<Modal isOpen onClose={() => undefined}><ModalHeader onClose={() => undefined}>Title</ModalHeader></Modal>);
     const resolve = createStyleResolver(['Button/Button.css', 'Modal/Modal.css']);
     expect(getRings(screen.getByRole('button', { name: /close/i }), resolve)).toHaveLength(1);
+  });
+});
+
+describe('Modal in high contrast mode', () => {
+  it.each([
+    { size: 'medium', edge: 'var(--border-width-default) solid CanvasText' },
+    { size: 'full', edge: 'none' },
+  ] as const)('draws an edge around the panel, but not at the edge of the screen ($size)', ({ size, edge }) => {
+    render(<Modal isOpen onClose={() => undefined} size={size} />);
+    const resolve = createStyleResolver(['Modal/Modal.css'], { queries: { '(forced-colors: active)': true } });
+    expect(resolve(screen.getByRole('dialog'), 'outline') || 'none').toBe(edge);
   });
 });

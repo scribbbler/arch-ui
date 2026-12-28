@@ -14,11 +14,11 @@ import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
 
 export const Behind = ({background, children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-md)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-md) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)', background}}>{children}</div>
+  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-medium)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)', background}}>{children}</div>
 );
 
 export const Surface = ({level, children}) => (
-  <div style={{flex: '1 1 160px', padding: 'var(--spacing-component-lg)', borderRadius: 'var(--radius-component-lg)', color: 'var(--color-text-default)', background: `var(--color-surface-translucent-${level})`, backdropFilter: 'blur(var(--size-blur-surface))'}}>{children}</div>
+  <div style={{flex: '1 1 160px', padding: 'var(--spacing-component-large)', borderRadius: 'var(--radius-component-large)', color: 'var(--color-text-default)', background: `var(--color-surface-translucent-${level})`, backdropFilter: 'blur(var(--size-blur-surface))'}}>{children}</div>
 );
 
 export const Three = ({background}) => (
@@ -34,7 +34,7 @@ export const Three = ({background}) => (
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Three background={`url(${useBaseUrl('/img/components/studio-shelf.svg')}) center / cover`} />
+<Three background={`url(${useBaseUrl('/img/components/landscape.svg')}) center / cover`} />
 
 ## Types
 
@@ -108,8 +108,8 @@ The lowest contrast of main text, over pure white or pure black. The blur isn't 
 |---------|-------|------|
 | Thin | 7.3:1 | 7.7:1 |
 | Medium | 11.4:1 | 11.2:1 |
-| Thick | 16.8:1 | 13.0:1 |
-| Thick, subtle text | 5.2:1 | 10.0:1 |
+| Thick | 16.7:1 | 13.0:1 |
+| Thick, subtle text | 5.1:1 | 10.0:1 |
 
 Icons need 3:1, and pass on all three.
 

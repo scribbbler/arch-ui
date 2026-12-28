@@ -1,5 +1,5 @@
 /* PlaceMarker — Super UI component styles
-   A light fill with a dark edge, so one of the two shows on any map. See decision 0027. */
+   A light fill with a soft shadow, as the other parts of a map. See decision 0027. */
 
 .superui-place-marker {
   display: inline-block;
@@ -32,7 +32,7 @@
 }
 
 .superui-place-marker--entrance .superui-place-marker__shape {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
@@ -84,7 +84,7 @@
 }
 
 .superui-place-marker--entrance .superui-place-marker__mark--button {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 /* Keeps the area that can be pressed at 44px or more, without changing the look. */

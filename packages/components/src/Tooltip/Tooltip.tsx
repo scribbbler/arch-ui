@@ -94,6 +94,9 @@ function Tooltip({
   const tooltipId = useId();
   const [ownIsOpen, setOwnIsOpen] = useState(defaultIsOpen);
   const visible = isOpen ?? ownIsOpen;
+  /* In a closed tab, for example. There is nothing left to point at. */
+  const [isTriggerHidden, setIsTriggerHidden] = useState(false);
+  const isShown = visible && !isTriggerHidden;
   const [coords, setCoords] = useState<Place | null>(null);
   const showTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const tooltipRef = useRef<HTMLDivElement | null>(null);
@@ -170,16 +173,28 @@ function Tooltip({
 
   /* Re-compute position after tooltip becomes visible. */
   useEffect(() => {
-    if (visible && isMounted) {
+    if (isShown && isMounted) {
       updatePosition();
     }
-  }, [visible, isMounted, updatePosition]);
-  useFollowTrigger(tooltipRef, visible && isMounted, updatePosition);
+  }, [isShown, isMounted, updatePosition]);
+  useFollowTrigger(tooltipRef, isShown && isMounted, updatePosition);
+
+  /* One that people opened closes with its trigger. One that the app opened comes back with it. */
+  useEffect(() => {
+    if (!visible || typeof ResizeObserver === 'undefined' || !triggerRef.current) return undefined;
+    const observer = new ResizeObserver(([entry]) => {
+      const isHidden = entry.target.getClientRects().length === 0;
+      setIsTriggerHidden(isHidden);
+      if (isHidden && isAskedForRef.current) hide();
+    });
+    observer.observe(triggerRef.current);
+    return () => observer.disconnect();
+  }, [visible, hide]);
 
   /* Escape closes only the tooltip, not a dialog around it, so nothing else hears the key.
      A press anywhere else closes it too, because a finger never "leaves" the trigger. */
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!isShown) return undefined;
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
       event.preventDefault();
@@ -196,7 +211,7 @@ function Tooltip({
       window.removeEventListener('keydown', handleKeyDown, true);
       document.removeEventListener('pointerdown', handlePress, true);
     };
-  }, [visible, hide, hasCloseButton]);
+  }, [isShown, hide, hasCloseButton]);
 
   /* Its time only runs while nobody is reading it. */
   const [isHeld, setIsHeld] = useState(false);
@@ -310,7 +325,7 @@ function Tooltip({
 
   const classes = [
     'superui-tooltip',
-    visible ? 'superui-tooltip--visible' : 'superui-tooltip--hidden',
+    isShown ? 'superui-tooltip--visible' : 'superui-tooltip--hidden',
     `superui-tooltip--${coords?.side ?? position}`,
     align !== 'center' && `superui-tooltip--align-${align}`,
     hasCloseButton && 'superui-tooltip--closable',
@@ -342,11 +357,11 @@ function Tooltip({
           {hasCloseButton ? (
             <>
               <div id={tooltipId} role="tooltip" className="superui-tooltip__text">{content}</div>
-              {visible && (
+              {isShown && (
                 <Button
                   ref={closeRef}
                   kind="tertiary"
-                  size="micro"
+                  size="xxsmall"
                   shape="circle"
                   className="superui-tooltip__close"
                   aria-label={words.close}

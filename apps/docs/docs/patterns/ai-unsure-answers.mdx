@@ -18,7 +18,7 @@ import { Sample } from '@site/src/components/Samples';
 No answer at all? Go to [Refusals](/patterns/ai-cannot-help).
 
 <Sample>
-  <AiMessage name="Studio helper" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask at the desk before you eat from it." sources={<AiSourceList items={[{title: 'Glaze safety list', href: '#glaze-list', detail: 'Tested in March', excerpt: 'Blue 4 passed the food test. Blue 7 has not been tested.'}]} />}>The blue glaze is probably safe for food, but I found no test for Blue 7.</AiMessage>
+  <AiMessage name="Help assistant" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask the shop before you order." sources={<AiSourceList items={[{title: 'Charger test results', href: '#charger-tests', detail: 'Tested in March', excerpt: 'Charger A works with Model 4. Model 7 has not been tested.'}]} />}>Charger A probably works with your phone, but I found no test for Model 7.</AiMessage>
 </Sample>
 
 AI sounds just as sure when it is wrong. So the page has to show the difference.
@@ -28,7 +28,7 @@ AI sounds just as sure when it is wrong. So the page has to show the difference.
 | How sure | What to show |
 |----------|--------------|
 | **It found the answer in your own pages** | The answer and its [sources](/components/ai-source). |
-| **It found a part, or old pages** | The answer, its sources, and a warning that says what is missing. |
+| **It found only some of it, or old pages** | The answer, its sources, and a warning that says what is missing. |
 | **It found nothing** | No answer. Say so, and offer another way. |
 
 Your app decides which one it is. For example, count an answer as sure only if it rests on a page you own. Don't ask the AI how sure it is. It doesn't know.
@@ -39,9 +39,9 @@ Say what is uncertain, then what to do. People can act on that.
 
 | Instead of | Write |
 |------------|-------|
-| This may be inaccurate | I found no test for Blue 7 |
+| This may be inaccurate | I found no test for Model 7 |
 | Confidence: 62% | I'm not sure about this |
-| Please verify | Ask at the desk before you eat from it |
+| Please verify | Ask the shop before you order |
 
 Leave out percentages. They look exact, and nobody knows what to do with 62%.
 
@@ -52,7 +52,7 @@ The warning stands under the answer. Some people stop reading before that. Start
 ## Sources
 
 <Sample>
-  <p>Blue 4 passed the food test in March. <AiSource number={1} title="Glaze safety list" href="#glaze-list" /></p>
+  <p>Charger A works with Model 4. <AiSource number={1} title="Charger test results" href="#charger-tests" /></p>
 </Sample>
 
 Put the source right after the fact. Show the passage, so checking takes seconds.

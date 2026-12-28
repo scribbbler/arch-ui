@@ -15,7 +15,7 @@ export type ButtonTimedKind =
   | 'dangerSecondary'
   | 'dangerTertiary';
 
-export type ButtonTimedSize = 'mini' | 'compact' | 'default' | 'large';
+export type ButtonTimedSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface ButtonTimedProps {
   /** Countdown duration in seconds. Changing it restarts the countdown. */
@@ -24,7 +24,7 @@ export interface ButtonTimedProps {
   onTimeout: () => void;
   /** Visual style. Defaults to 'primary'. */
   kind?: ButtonTimedKind;
-  /** Size. Defaults to 'default'. */
+  /** Size. Defaults to 'medium'. */
   size?: ButtonTimedSize;
   /**
    * Stops the countdown, and people can still press the button. It goes on from the same moment.
@@ -62,9 +62,9 @@ const kindClassMap: Record<ButtonTimedKind, string> = {
 };
 
 const sizeClassMap: Record<ButtonTimedSize, string> = {
-  mini: 'superui-button-timed--mini',
-  compact: 'superui-button-timed--compact',
-  default: 'superui-button-timed--default',
+  xsmall: 'superui-button-timed--xsmall',
+  small: 'superui-button-timed--small',
+  medium: 'superui-button-timed--medium',
   large: 'superui-button-timed--large',
 };
 
@@ -91,7 +91,7 @@ const toSeconds = (ms: number) => Math.max(0, Math.ceil(ms / 1000));
  *
  * @example
  * <ButtonTimed initialTime={60} moreTime={30} onTimeout={release} onClick={confirm}>
- *   Confirm your wheel
+ *   Confirm your seat
  * </ButtonTimed>
  */
 const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function ButtonTimed(
@@ -99,7 +99,7 @@ const ButtonTimed = forwardRef<HTMLButtonElement, ButtonTimedProps>(function But
     initialTime,
     onTimeout,
     kind = 'primary',
-    size = 'default',
+    size = 'medium',
     disabled = false,
     isPaused = false,
     moreTime,

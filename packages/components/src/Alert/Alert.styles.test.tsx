@@ -21,8 +21,10 @@ describe('Alert styles', () => {
     const close = screen.getByRole('button');
     expect(resolveStyle(close, 'block-size')).toBe('var(--size-icon-large)');
     expect(resolveStyle(close, 'overflow')).toBe('visible');
-    expect(resolveStyle(close, 'block-size', [], '::before')).toBe('var(--size-target-minimum)');
-    expect(resolveStyle(close, 'inline-size', [], '::before')).toBe('var(--size-target-minimum)');
+    /* No wider than the space around it, so it never covers a button or link beside it. */
+    const area = 'min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)))';
+    expect(resolveStyle(close, 'block-size', [], '::before')).toBe(area);
+    expect(resolveStyle(close, 'inline-size', [], '::before')).toBe(area);
   });
 });
 
@@ -42,5 +44,25 @@ describe('Alert focus ring', () => {
     render(<Alert title="T" onClose={() => undefined} />);
     const resolve = createStyleResolver(['Button/Button.css', 'Alert/Alert.css']);
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
+  });
+});
+
+describe('Alert text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Alert variant="success" title="Title" description="Message" />);
+    const root = screen.getByText('Message').closest('.superui-alert') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xsmall)');
+  });
+});
+
+describe('Alert with actions beside the text', () => {
+  it('lets them go under the text when that gets too narrow, and is only as wide as its content', () => {
+    const { container } = render(<Alert title="Room 2 is closed" actionText="See dates" onAction={() => undefined} actionPlacement="beside" />);
+    const row = screen.getByRole('button').parentElement?.parentElement as Element;
+    expect(resolveStyle(row, 'flex-wrap')).toBe('wrap');
+    expect(resolveStyle(row.firstElementChild as Element, 'flex')).toBe('1 1 var(--size-container-xsmall)');
+    expect(resolveStyle(row.firstElementChild as Element, 'max-inline-size')).toBe('max-content');
+    expect(resolveStyle(container.firstElementChild as Element, 'container')).toBe('');
   });
 });

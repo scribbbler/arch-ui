@@ -27,7 +27,7 @@ const meta = {
   title: 'Input and Selection/Combobox',
   component: Combobox,
   argTypes: {
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     multi: { control: 'boolean' },
     creatable: { control: 'boolean' },
     clearable: { control: 'boolean' },
@@ -38,7 +38,7 @@ const meta = {
   },
   args: {
     options: sampleOptions,
-    size: 'default',
+    size: 'medium',
     placeholder: 'Select a country...',
   },
 } satisfies Meta<typeof Combobox>;
@@ -178,8 +178,9 @@ export const Error: Story = {
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-export const SizeMini: Story = {
-  args: { size: 'mini' },
+export const SizeXSmall: Story = {
+  name: 'Size XSmall',
+  args: { size: 'xsmall' },
   render: (args) => {
     const [value, setValue] = useState<string>('');
     const [inputValue, setInputValue] = useState('');
@@ -195,8 +196,8 @@ export const SizeMini: Story = {
   },
 };
 
-export const SizeCompact: Story = {
-  args: { size: 'compact' },
+export const SizeSmall: Story = {
+  args: { size: 'small' },
   render: (args) => {
     const [value, setValue] = useState<string>('');
     const [inputValue, setInputValue] = useState('');
@@ -212,8 +213,8 @@ export const SizeCompact: Story = {
   },
 };
 
-export const SizeDefault: Story = {
-  args: { size: 'default' },
+export const SizeMedium: Story = {
+  args: { size: 'medium' },
   render: (args) => {
     const [value, setValue] = useState<string>('');
     const [inputValue, setInputValue] = useState('');
@@ -248,37 +249,37 @@ export const SizeLarge: Story = {
 
 /* ─── Groups, pictures, long lists ───────────────────────────────────────────── */
 
-const swatch = (
+const swatch = (color: string) => (
   <svg viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="currentColor" />
+    <circle cx="12" cy="12" r="10" fill={`var(--color-${color})`} />
   </svg>
 );
 
 export const GroupsAndPictures: Story = {
   args: {
-    'aria-label': 'Glaze',
-    placeholder: 'Search for a glaze',
+    'aria-label': 'Color',
+    placeholder: 'Search for a color',
     options: [
-      { id: 'celadon', label: 'Celadon', group: 'Glossy', description: 'Pale green', media: swatch },
-      { id: 'tenmoku', label: 'Tenmoku', group: 'Glossy', description: 'Dark brown', media: swatch },
-      { id: 'shino', label: 'Shino', group: 'Matte', description: 'Milky white', media: swatch },
+      { id: 'coral', label: 'Coral', group: 'Warm', description: 'Orange', media: swatch('orange-400') },
+      { id: 'amber', label: 'Amber', group: 'Warm', description: 'Dark yellow', media: swatch('yellow-400') },
+      { id: 'teal', label: 'Teal', group: 'Cool', description: 'Blue and green', media: swatch('teal-500') },
     ],
   },
 };
 
 export const SomethingNew: Story = {
-  args: { 'aria-label': 'Tools', multi: true, creatable: true, defaultValue: ['us', 'Sponge'] },
+  args: { 'aria-label': 'Countries', multi: true, creatable: true, defaultValue: ['us', 'Iceland'] },
 };
 
 export const FiveThousandOptions: Story = {
   args: {
-    'aria-label': 'Glaze',
-    options: Array.from({ length: 5000 }, (_, i) => ({ id: String(i), label: `Glaze ${i + 1}` })),
+    'aria-label': 'File',
+    options: Array.from({ length: 5000 }, (_, i) => ({ id: String(i), label: `File ${i + 1}` })),
     defaultValue: '2499',
   },
 };
 
-export const Loading: Story = { args: { 'aria-label': 'Teacher', options: [], loading: true } };
+export const Loading: Story = { args: { 'aria-label': 'Team', options: [], loading: true } };
 export const ReadOnly: Story = { args: { 'aria-label': 'Country', readOnly: true, defaultValue: 'us' } };
 
 /** Opens in a sheet when the window is narrower than 600px. */
@@ -288,4 +289,19 @@ export const SheetOnAPhone: Story = {
 
 export const DialogOnAPhone: Story = {
   args: { 'aria-label': 'Country', phoneLayout: 'dialog' },
+};
+
+export const ChosenOption: Story = {
+  render: () => {
+    const [value, setValue] = useState('ca');
+    return (
+      <Combobox
+        aria-label="Country"
+        searchable={false}
+        options={sampleOptions}
+        value={value}
+        onChange={(next) => setValue(next as string)}
+      />
+    );
+  },
 };

@@ -8,7 +8,7 @@
 }
 
 .superui-tile-group__legend {
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-small);
   padding: 0;
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -25,5 +25,5 @@
 .superui-tile-group__items {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--size-container-xsmall)), 1fr));
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }

@@ -37,7 +37,7 @@ describe('MapMarker — rendering', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('MapMarker — sizes', () => {
-  const sizes = ['sm', 'md', 'lg'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
@@ -46,9 +46,9 @@ describe('MapMarker — sizes', () => {
     });
   });
 
-  it('defaults to size="md"', () => {
+  it('defaults to size="medium"', () => {
     const { container } = render(<MapMarker />);
-    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker--md');
+    expect(container.querySelector('.superui-map-marker')).toHaveClass('superui-map-marker--medium');
   });
 });
 
@@ -118,8 +118,8 @@ describe('MapMarker — parts', () => {
   });
 
   it('makes its name from the label, caption and badge', () => {
-    render(<MapMarker label="Wheel" caption="Kiln Street" badge={3} badgeLabel="3 places left" />);
-    expect(screen.getByRole('img')).toHaveAccessibleName('Wheel, Kiln Street, 3 places left');
+    render(<MapMarker label="Desks" caption="Mill Street" badge={3} badgeLabel="3 places left" />);
+    expect(screen.getByRole('img')).toHaveAccessibleName('Desks, Mill Street, 3 places left');
   });
 
   it('has a name without any text', () => {
@@ -128,8 +128,8 @@ describe('MapMarker — parts', () => {
   });
 
   it('takes another name and other words', () => {
-    render(<><MapMarker label="1" aria-label="Kiln" /><MapMarker labels={{ marker: 'Kaartspeld' }} /></>);
-    expect(screen.getAllByRole('img').map((el) => el.getAttribute('aria-label'))).toEqual(['Kiln', 'Kaartspeld']);
+    render(<><MapMarker label="1" aria-label="Café" /><MapMarker labels={{ marker: 'Kaartspeld' }} /></>);
+    expect(screen.getAllByRole('img').map((el) => el.getAttribute('aria-label'))).toEqual(['Café', 'Kaartspeld']);
   });
 
   it('marks the selected, outlined and lifted states', () => {
@@ -140,11 +140,11 @@ describe('MapMarker — parts', () => {
   });
 
   it('repeats the whole shape for its edge, and once more when selected', () => {
-    const { container, rerender } = render(<MapMarker label="Slab" hasOutline />);
+    const { container, rerender } = render(<MapMarker label="Park" hasOutline />);
     const edges = () => [...container.querySelectorAll('.superui-map-marker__edge')];
     const outline = container.querySelector('.superui-map-marker__stem .superui-map-marker__tail-fill')?.getAttribute('d');
     expect(edges()).toHaveLength(1);
-    rerender(<MapMarker label="Slab" hasOutline isSelected />);
+    rerender(<MapMarker label="Park" hasOutline isSelected />);
     expect(edges()).toHaveLength(2);
     edges().forEach((edge) => {
       expect(edge).toHaveAttribute('aria-hidden', 'true');
@@ -153,12 +153,12 @@ describe('MapMarker — parts', () => {
   });
 
   it('keeps its words clear of the badge', () => {
-    const { container } = render(<MapMarker label="Wheel" badge={3} />);
+    const { container } = render(<MapMarker label="Desks" badge={3} />);
     const head = container.querySelector('.superui-map-marker__head') as Element;
     const resolve = createStyleResolver(['MapMarker/MapMarker.css']);
     /* The badge covers the last 8px of the marker, and the words stop 12px before the end. */
-    expect(resolve(head, 'padding-inline')).toBe('var(--spacing-component-md)');
-    expect(resolve(container.querySelector('.superui-map-marker__badge') as Element, 'inset-inline-start')).toContain('--spacing-component-sm');
+    expect(resolve(head, 'padding')).toBe('var(--spacing-component-xsmall) var(--spacing-component-medium)');
+    expect(resolve(container.querySelector('.superui-map-marker__badge') as Element, 'inset-inline-start')).toContain('--spacing-component-small');
   });
 
   it('gives the point that touches the map', () => {
@@ -180,7 +180,7 @@ describe('MapMarker — parts', () => {
   });
 
   it('renders on the server', () => {
-    expect(renderToString(<MapMarker label="Studio" isDraggable defaultPosition={{ x: 1, y: 2 }} />)).toContain('Studio');
+    expect(renderToString(<MapMarker label="Office" isDraggable defaultPosition={{ x: 1, y: 2 }} />)).toContain('Office');
   });
 });
 
@@ -189,23 +189,23 @@ describe('MapMarker — parts', () => {
 describe('MapMarker — pressed', () => {
   it('is a button that says if it is chosen', async () => {
     const onClick = vi.fn();
-    const { rerender } = render(<MapMarker label="Studio" onClick={onClick} />);
-    const button = screen.getByRole('button', { name: 'Studio' });
+    const { rerender } = render(<MapMarker label="Office" onClick={onClick} />);
+    const button = screen.getByRole('button', { name: 'Office' });
     expect(button).toHaveAttribute('aria-pressed', 'false');
     await userEvent.tab();
     await userEvent.keyboard('{Enter} ');
     await userEvent.click(button);
     expect(onClick).toHaveBeenCalledTimes(3);
-    rerender(<MapMarker label="Studio" onClick={onClick} isSelected />);
+    rerender(<MapMarker label="Office" onClick={onClick} isSelected />);
     expect(button).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('has no accessibility problems', async () => {
     const { container } = render(
       <>
-        <MapMarker label="Studio" badge={2} badgeLabel="2 places" caption="Kiln Street" />
-        <MapMarker label="Kiln" onClick={() => {}} isSelected />
-        <MapMarker aria-label="Meeting point" isDraggable defaultPosition={{ x: 1, y: 1 }} positionText="Kiln Street 4" />
+        <MapMarker label="Office" badge={2} badgeLabel="2 places" caption="Mill Street" />
+        <MapMarker label="Café" onClick={() => {}} isSelected />
+        <MapMarker aria-label="Meeting point" isDraggable defaultPosition={{ x: 1, y: 1 }} positionText="Mill Street 4" />
       </>
     );
     expect((await axe(container)).violations).toEqual([]);
@@ -332,17 +332,17 @@ describe('MapMarker — moved', () => {
   });
 
   it('says where it is, in words', () => {
-    setup({ positionText: 'Kiln Street 4' });
-    expect(screen.getByRole('status')).toHaveTextContent('Kiln Street 4');
+    setup({ positionText: 'Mill Street 4' });
+    expect(screen.getByRole('status')).toHaveTextContent('Mill Street 4');
   });
 });
 
 describe('MapMarker as a dot', () => {
-  it.each(['xs', 'xxs'] as const)('%s lies on the spot, and keeps its words for screen readers', (size) => {
+  it.each(['xsmall', 'xxsmall'] as const)('%s lies on the spot, and keeps its words for screen readers', (size) => {
     const { container } = render(
-      <MapMarker size={size} shape="square" stem="long" label="Studio" badge={3} badgeLabel="3 places left" endEnhancer="4.8" position={{ x: 1, y: 2 }} />
+      <MapMarker size={size} shape="square" stem="long" label="Office" badge={3} badgeLabel="3 places left" endEnhancer="4.8" position={{ x: 1, y: 2 }} />
     );
-    const root = screen.getByRole('img', { name: 'Studio, 3 places left' });
+    const root = screen.getByRole('img', { name: 'Office, 3 places left' });
     expect(root).toHaveClass('superui-map-marker--dot', 'superui-map-marker--square');
     expect(container).toHaveTextContent('');
     expect(container.querySelector('.superui-map-marker__stem, .superui-map-marker__badge')).toBeNull();
@@ -351,17 +351,17 @@ describe('MapMarker as a dot', () => {
   });
 
   it('can be pressed, and can show a name beside it', () => {
-    render(<MapMarker size="xxs" caption="Kiln" onClick={() => {}} />);
-    expect(screen.getByRole('button', { name: 'Kiln' })).toHaveTextContent('Kiln');
+    render(<MapMarker size="xxsmall" caption="Café" onClick={() => {}} />);
+    expect(screen.getByRole('button', { name: 'Café' })).toHaveTextContent('Café');
   });
 });
 
 describe('MapMarker looks', () => {
   it('draws something after the label, but does not say it', () => {
-    render(<MapMarker label="Studio" endEnhancer={<span data-testid="end">4.8</span>} />);
-    const label = screen.getByText('Studio');
+    render(<MapMarker label="Office" endEnhancer={<span data-testid="end">4.8</span>} />);
+    const label = screen.getByText('Office');
     expect(label.nextElementSibling).toContainElement(screen.getByTestId('end'));
-    expect(screen.getByRole('img', { name: 'Studio' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Office' })).toBeInTheDocument();
   });
 
   it('has a medium stem', () => {

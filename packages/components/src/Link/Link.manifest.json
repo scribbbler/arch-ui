@@ -10,6 +10,12 @@
       "description": "The URL the link points to.",
       "required": true
     },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "'a'",
+      "description": "The link of your router. It gets the href.",
+      "required": false
+    },
     "external": {
       "type": "boolean",
       "description": "Adds an icon for a link to another place. Together with target='_blank' it also adds '(opens in new tab)' for screen readers. It does not set target itself.",
@@ -75,9 +81,9 @@
     "motion-semantic-duration-fast",
     "motion-semantic-duration-slower",
     "motion-semantic-easing-default",
-    "radius-component-sm",
+    "radius-component-small",
     "size-text-height",
-    "spacing-component-xs",
+    "spacing-component-xsmall",
     "spacing-focus-offset"
   ]
 }

@@ -23,7 +23,7 @@ export interface FieldGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * @example
  * <FormControl>
- *   <FormLabel>Clay</FormLabel>
+ *   <FormLabel>Weight</FormLabel>
  *   <FieldGroup>
  *     <Input inputMode="decimal" />
  *     <Select aria-label="Unit"><option>kg</option><option>lb</option></Select>

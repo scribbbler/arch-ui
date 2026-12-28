@@ -79,10 +79,10 @@ export interface TagGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * @example
  * <TagGroup
- *   aria-label="Clay"
+ *   aria-label="Team"
  *   selectionMode="multiple"
  *   overflow="scroll"
- *   tags={clays}
+ *   tags={teams}
  *   onSelectedChange={setFilters}
  * />
  */
@@ -186,8 +186,8 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
       {onAdd && (
         <Button
           kind="tertiary"
-          size="compact"
-          className="superui-tag-group__add"
+          size="small"
+          className={`superui-tag-group__add superui-tag-group__add--${size ?? 'small'}`}
           onClick={onAdd}
           disabled={disabled}
           startEnhancer={<AddIcon />}

@@ -12,29 +12,71 @@ import TabItem from '@theme/TabItem';
 import { Breadcrumbs } from '../../../../packages/components/src/Breadcrumbs';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import { ArticlePage } from '@site/src/samples/breadcrumbs';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Glaze recipes', href: '#recipes' }, { label: 'Celadon' }]} /></Sample>
+<Sample><Breadcrumbs aria-label="Path to March" items={[{ label: 'Home', href: '#home' }, { label: 'Invoices', href: '#invoices' }, { label: 'March' }]} /></Sample>
+
+**Common alternative names**
+
+Breadcrumb trail, path, navigation trail
+
+## Anatomy
+
+Links in a row with a small arrow between them. The last one is the page people are on, and it isn't a link.
+
+## Usage
 
 Useful for people who came from a search and landed in the middle. The last word is the page they are on.
 
-## When to use
+### When to use
 
 Your pages have three levels or more, like a shop, a library or a help center.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | People go through steps, one by one | [Progress steps](/components/progress-steps) |
-| People switch between parts of one page | [Tabs](/components/tabs) |
+| People switch between sections of one page | [Tabs](/components/tabs) |
 | The main menu | [Top navigation](/components/top-navigation) |
 
+### Use cases
+
+#### Levels without a page
+
+A group of pages may have no page of its own. Show its name as plain text.
+
+<Sample><Breadcrumbs aria-label="Path to Website" items={[{ label: 'Home', href: '#home' }, { label: 'Archive' }, { label: 'Website, first version' }]} /></Sample>
+
+#### Trailing separator
+
+A small arrow after the last name shows that what follows is inside it.
+
+<Sample><Breadcrumbs aria-label="Path to Holiday photos" hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Holiday photos' }]} /></Sample>
+
 ## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Gray words. A level without a page looks the same. |
+| **Hover** | The words get the normal text color and a line under them, when people use a mouse. |
+| **Focus** | A blue ring around the words. It shows where the keyboard is. |
+| **Current page** | Slightly bolder words in the normal text color. People can't press them. |
+
+### Wrapping and truncation
+
+Names that don't fit go on in the next line. On a phone, five levels can take three rows. No level is hidden.
+
+### Touch targets
+
+The links are only as high as their words, which is small for a finger. So people need another way back too.
 
 ### Placement
 
@@ -44,31 +86,28 @@ People expect it at the top, on every page in the same place.
 
 Two people on the same page see the same line, whatever they opened before. For the last page they saw, there is the Back button.
 
-### Names
-
-If the page is called "Glaze recipes", say so here too.
-
-### Levels without a page
-
-A group of pages may have no page of its own. Show its name as plain text.
-
-<Sample><Breadcrumbs items={[{ label: 'Studio', href: '#studio' }, { label: 'Winter term' }, { label: 'Raku for beginners' }]} /></Sample>
-
-### Trailing separator
-
-A line after the last name shows that what follows is inside it.
-
-<Sample><Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '#files' }, { label: 'Glaze photos' }]} /></Sample>
-
 ## Best practices
 
-- **Use short names.** On a phone, five levels can take three rows.
-- **Offer a menu too.** People can go up with it, but not to the side.
+- **Use it when there are three levels or more.** With fewer, people already see where they are.
 
 ## Accessibility
 
 - The links are small. Never make them the only way back.
 - A screen reader says that these are breadcrumbs, and which one is the current page.
+
+## Examples
+
+### Narrow
+
+<Sample isPhone>
+  <ArticlePage name="Path to the article, on a phone" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <ArticlePage name="Path to the article" />
+</Sample>
 
 ## Related components
 
@@ -79,13 +118,19 @@ A line after the last name shows that what follows is inside it.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Links in a row with a sign between them. The last one is the page people are on, and it isn't a link.
+### Sizes
 
-## Text
+The arrow between two names is 16px.
 
-The text size comes from the small paragraph style or from around it.
+### Spacing
+
+There are 8px at each side of an arrow.
+
+## Type and color
+
+The text is as large as the text around it.
 
 <SpecTable
   label="Part"
@@ -100,14 +145,21 @@ The text size comes from the small paragraph style or from around it.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | "Breadcrumbs navigation", or the name you give it |
+| **Role** | A navigation, with a list of links |
+| **Last item** | That it is the current page |
+| **Separator** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Names
+
+If the page is called "Invoices", say so here too.
 
 - **Use the title of each page,** or a shorter form that starts with the same word.
 - **Use one to three words.** Long names wrap to a new line.
@@ -115,61 +167,87 @@ The text size comes from the small paragraph style or from around it.
 
 | Instead of | Write |
 |------------|-------|
-| Click here for glazes | Glazes |
-| You are here: Celadon | Celadon |
+| Click here for invoices | Invoices |
+| You are here: March | March |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Breadcrumbs } from '@superuikit/components';
-
-export function RecipePath() {
-  return (
-    <Breadcrumbs
-      items={[
-        { label: 'Studio', href: '/' },
-        { label: 'Glaze recipes', href: '/recipes' },
-        { label: 'Celadon' },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always put the current page last. It is never a link, also when it has an `href`.
-- Leave `href` out when there is no page. Don't use `#`.
-- Never use two on one page.
-
-## Examples
-
-### Custom separator
-
-```tsx
-<Breadcrumbs items={items} separator="·" />
-```
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `items` | `BreadcrumbItem[]` | Required | `label` and `href` of each page, from the top down. Without an `href`, a step is plain text. |
-| `separator` | `ReactNode` | `'/'` | What stands between the words |
+| `separator` | `ReactNode` | A small arrow | What stands between the words. For a slash, set `separator="/"`. |
 | `hasLastSeparator` | `boolean` | `false` | One after the last item too |
+| `aria-label` | `string` | "Breadcrumbs navigation" | Names it, when a page has more than one |
 | `className` | `string` | | |
 
 `ref` goes to the `<nav>`. Other HTML attributes aren't passed on.
 
-## Keyboard and screen readers
+## Basic usage
 
-- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
+The path to one month of invoices.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Breadcrumbs } from '@superuikit/components';
+
+export function InvoicePath() {
+  return (
+    <Breadcrumbs
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Invoices', href: '/invoices' },
+        { label: 'March' },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always put the current page last. It is never a link, also when it has an `href`.
+- Leave `href` out when there is no page. Don't use `#`.
+- Use one on a page. If there have to be two, give each a name with `aria-label`.
+
+## Variants
+
+### Custom separator
+
+```tsx
+<Breadcrumbs items={items} separator="/" />
+```
+
+### Levels as plain text
+
+```tsx
+<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Archive' }, { label: 'Website, first version' }]} />
+```
+
+### Separator at the end
+
+```tsx
+<Breadcrumbs hasLastSeparator items={[{ label: 'Files', href: '/files' }, { label: 'Holiday photos' }]} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next link. Skips the current page and levels without a page. |
+| `Enter` | Opens the link |
+
+## Accessibility implementation
+
+- It is a `<nav>` named "Breadcrumbs navigation", with an ordered list. Change the name with `aria-label`, or for the whole app with `breadcrumbs.ariaLabel` in the `locale` of `AppProvider`.
 - The last item has `aria-current="page"`.
 - The signs between the words are hidden from screen readers.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

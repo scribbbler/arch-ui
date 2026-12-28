@@ -1,0 +1,6 @@
+{
+  "put-a-long-list-in-groups": "groups",
+  "start-with-the-likely-answer": "default-answer",
+  "show-whats-already-decided": "states",
+  "read-only": "states"
+}

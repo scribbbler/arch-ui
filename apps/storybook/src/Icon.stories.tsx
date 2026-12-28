@@ -7,7 +7,7 @@ const meta = {
   title: 'Utilities/Icon',
   component: Icon,
   argTypes: {
-    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large', 'xlarge'] },
     color: { control: 'text' },
     title: { control: 'text' },
   },
@@ -18,29 +18,38 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    size: 'md',
+    size: 'medium',
     children: <CircleIcon filled />,
   },
 };
 
 export const Small: Story = {
   args: {
-    size: 'sm',
+    size: 'small',
     children: <CircleIcon filled />,
   },
 };
 
 export const Large: Story = {
   args: {
-    size: 'lg',
+    size: 'large',
     children: <CircleIcon filled />,
   },
 };
 
 export const WithTitle: Story = {
   args: {
-    size: 'md',
+    size: 'medium',
     title: 'Circle icon',
+    children: <CircleIcon filled />,
+  },
+};
+
+/** The color is the name of a token. Without it, an icon has the color of the text around it. */
+export const WithColor: Story = {
+  args: {
+    size: 'large',
+    color: 'color-text-danger',
     children: <CircleIcon filled />,
   },
 };

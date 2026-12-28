@@ -11,7 +11,7 @@
   min-inline-size: var(--size-media-xsmall);
   min-block-size: var(--size-tag-xsmall);
   padding-inline: var(--spacing-control-gap-small);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background-color: var(--ai-message-label-bg);
   color: var(--ai-message-label-text);
   font-size: var(--typography-scale-label-xsmall-font-size);
@@ -26,7 +26,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   min-inline-size: 0;
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -40,14 +40,14 @@
 }
 
 .superui-ai-message:focus-visible {
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
 }
 
 .superui-ai-message--person {
   align-items: flex-end;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   padding-inline-start: var(--spacing-container-gap-xlarge);
 }
 
@@ -58,7 +58,7 @@
   max-inline-size: 100%;
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* ─── Content ────────────────────────────────────────────────────────────────── */
@@ -74,7 +74,7 @@
 
 .superui-ai-message--person .superui-ai-message__content {
   box-sizing: border-box;
-  padding: var(--spacing-component-md) var(--spacing-component-lg);
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
   border-radius: var(--ai-message-bubble-radius);
   background-color: var(--ai-message-bubble-bg);
 }
@@ -87,7 +87,7 @@
    or your own class wins over these. */
 
 :where(.superui-ai-message__content) > * + * {
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-medium);
 }
 
 /* The page's own spacing for text doesn't count here. */
@@ -96,7 +96,7 @@
 }
 
 :where(.superui-ai-message__content) > * + :is(p, ul, ol, pre, table, blockquote, hr) {
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-medium);
 }
 
 :where(.superui-ai-message__content) :is(p, h1, h2, h3, h4, h5, h6) {
@@ -112,11 +112,11 @@
 }
 
 :where(.superui-ai-message__content) > * + :is(h1, h2, h3, h4, h5, h6) {
-  margin-block-start: var(--spacing-component-xl);
+  margin-block-start: var(--spacing-component-xlarge);
 }
 
 :where(.superui-ai-message__content) :is(ul, ol) {
-  padding-inline-start: var(--spacing-component-xl);
+  padding-inline-start: var(--spacing-component-xlarge);
 }
 
 :where(.superui-ai-message__content) li > p {
@@ -125,7 +125,7 @@
 
 :where(.superui-ai-message__content) li + li,
 :where(.superui-ai-message__content) li > :is(ul, ol) {
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 :where(.superui-ai-message__content) a {
@@ -134,21 +134,21 @@
 }
 
 :where(.superui-ai-message__content) a:focus-visible {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
 }
 
 :where(.superui-ai-message__content) :is(code, pre) {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background-color: var(--ai-message-code-bg);
   font-family: var(--typography-family-code);
-  font-size: var(--typography-scale-code-md-font-size);
-  line-height: var(--typography-scale-code-md-line-height);
+  font-size: var(--typography-scale-code-small-font-size);
+  line-height: var(--typography-scale-code-small-line-height);
 }
 
 :where(.superui-ai-message__content) code {
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
 }
 
 /* Code reads from left to right in every language. A long line scrolls on its own. */
@@ -172,8 +172,8 @@
 }
 
 :where(.superui-ai-message__content) pre {
-  padding: var(--spacing-component-md);
-  border-radius: var(--radius-component-md);
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
 }
 
 :where(.superui-ai-message__content) pre code {
@@ -200,7 +200,7 @@
 
 :where(.superui-ai-message__content) blockquote {
   margin-inline: 0;
-  padding-inline-start: var(--spacing-component-lg);
+  padding-inline-start: var(--spacing-component-large);
   border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
 }
 
@@ -294,9 +294,9 @@
 
 /* These need to be noticed, so they stand in a frame. */
 .superui-ai-message--ai:is(.superui-ai-message--failed, .superui-ai-message--unsure) .superui-ai-message__note {
-  padding: var(--spacing-component-md);
+  padding: var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--color-border-divider);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   color: var(--color-text-default);
 }
 

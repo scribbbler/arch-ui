@@ -44,6 +44,14 @@ describe('Table styles', () => {
     const row = screen.getByText('May').parentElement as Element;
     expect(resolveStyle(row, 'background-image', ['hover'])).toContain('var(--table-row-layer-hover)');
   });
+
+  it('has medium headings over a line as light as the others, and cells that share a line of text', () => {
+    renderTable();
+    const heading = screen.getByText('Month');
+    expect(resolveStyle(heading, 'font-weight')).toBe('var(--table-header-weight)');
+    expect(resolveStyle(heading, 'border-block-end-color')).not.toContain('strong');
+    expect(resolveStyle(screen.getByText('May'), 'vertical-align')).toBe('baseline');
+  });
 });
 
 describe('Table styles for lines and rows', () => {
@@ -51,7 +59,7 @@ describe('Table styles for lines and rows', () => {
     render(
       <Table caption="Sales" {...props}>
         <Tbody>
-          <Tr><Td rowSpan={2}>Kiln 1</Td><Td>May</Td></Tr>
+          <Tr><Td rowSpan={2}>Team 1</Td><Td>May</Td></Tr>
           <Tr isSelected isMarked><Td>June</Td></Tr>
         </Tbody>
       </Table>
@@ -60,20 +68,20 @@ describe('Table styles for lines and rows', () => {
 
   it('has no line under a cell that spans down to the last row', () => {
     renderRows({});
-    expect(resolveStyle(cell('Kiln 1'), 'border-block-end')).toBe('none');
+    expect(resolveStyle(cell('Team 1'), 'border-block-end')).toBe('none');
     expect(resolveStyle(cell('May'), 'border-block-end')).toContain('var(--table-divider)');
   });
 
   it('draws the line beside a cell that spans rows in every row', () => {
     renderRows({ lines: 'grid' });
-    expect(resolveStyle(cell('Kiln 1'), 'border-inline-end')).toContain('var(--table-divider)');
+    expect(resolveStyle(cell('Team 1'), 'border-inline-end')).toContain('var(--table-divider)');
     expect(resolveStyle(cell('May'), 'border-inline-start')).toContain('var(--table-divider)');
   });
 
   it('draws only the lines you ask for', () => {
     renderRows({ lines: 'vertical' });
     expect(resolveStyle(cell('May'), 'border-block-end')).toBe('none');
-    expect(resolveStyle(cell('Kiln 1'), 'border-inline-end')).toContain('var(--table-divider)');
+    expect(resolveStyle(cell('Team 1'), 'border-inline-end')).toContain('var(--table-divider)');
   });
 
   it('gives a selected row a fill, also when rows are striped', () => {
@@ -83,7 +91,7 @@ describe('Table styles for lines and rows', () => {
 
   it('pins the header and first column over the rows, and nothing shows through', () => {
     render(
-      <Table caption="Sales" isHeaderPinned isFirstColumnPinned maxHeight="200px" size="lg">
+      <Table caption="Sales" isHeaderPinned isFirstColumnPinned maxHeight="200px" size="large">
         <Thead><Tr><Th scope="col">Month</Th></Tr></Thead>
         <Tbody><Tr><Td>May</Td></Tr></Tbody>
       </Table>
@@ -97,13 +105,23 @@ describe('Table styles for lines and rows', () => {
 
   it('keeps its size and lines out of a table inside a cell', () => {
     render(
-      <Table caption="Kilns" size="sm" lines="grid">
+      <Table caption="Teams" size="small" lines="grid">
         <Tbody><Tr><Td>
-          <Table caption="Shelves"><Tbody><Tr><Td>Top</Td><Td>Cone 6</Td></Tr></Tbody></Table>
+          <Table caption="Tasks"><Tbody><Tr><Td>Top</Td><Td>6 left</Td></Tr></Tbody></Table>
         </Td></Tr></Tbody>
       </Table>
     );
     expect(resolveStyle(cell('Top'), 'padding-block')).toBe('var(--table-padding-y-medium)');
     expect(resolveStyle(cell('Top'), 'border-inline-end')).toBe('');
+  });
+});
+
+describe('Table on a panel of another color', () => {
+  it('has no color of its own until it scrolls', () => {
+    renderTable();
+    const frame = screen.getByRole('table').parentElement as Element;
+    expect(resolveStyle(frame, 'background')).toBe('');
+    frame.setAttribute('tabindex', '0');
+    expect(resolveStyle(frame, 'background')).toContain('--table-scroll-shadow');
   });
 });

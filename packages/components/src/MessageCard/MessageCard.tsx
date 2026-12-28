@@ -144,7 +144,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
           <Button
             {...(isLink ? { as: 'a' as const, href } : {})}
             kind={buttonKind ?? 'secondary'}
-            size="compact"
+            size="small"
             colors={colors && !buttonKind ? { background: colors.text, text: colors.background } : undefined}
             onClick={onClick}
             className="superui-message-card__styled-button"
@@ -165,7 +165,7 @@ const MessageCard = forwardRef<HTMLDivElement, MessageCardProps>(function Messag
       {onClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="circle"
           className={[
             'superui-message-card__close',

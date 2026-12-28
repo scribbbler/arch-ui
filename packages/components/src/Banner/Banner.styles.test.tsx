@@ -31,14 +31,14 @@ describe('Banner styles', () => {
     expect(resolveStyle(cell, 'padding-block')).toBe('var(--banner-padding)');
   });
 
-  it('puts the buttons side by side in the last column', () => {
+  it('puts the action beside the text, and the close button in the last column', () => {
     render(
       <Banner actionText="Undo" onAction={() => undefined} onClose={() => undefined}>
         Message
       </Banner>
     );
     const [action, close] = screen.getAllByRole('button');
-    expect(getCell(action)).toBe(getCell(close));
+    expect(getCell(action)).toBe(getCell(screen.getByText('Message')));
     expect(resolveStyle(getCell(close), 'grid-column-start')).toBe('3');
     // An absolutely positioned close button would cover the action.
     expect(resolveStyle(close, 'position')).toBe('');
@@ -51,7 +51,7 @@ describe('Banner styles', () => {
       </Banner>
     );
     const [action] = screen.getAllByRole('button');
-    expect(resolveStyle(getCell(screen.getByText('Message')), 'overflow-wrap')).toBe('anywhere');
+    expect(resolveStyle(screen.getByText('Message').parentElement as Element, 'overflow-wrap')).toBe('anywhere');
     expect(resolveStyle(action, 'white-space')).toBe('normal');
     expect(resolveStyle(action, 'overflow-wrap')).toBe('anywhere');
   });
@@ -68,42 +68,26 @@ describe.each(['light', 'dark'] as const)('Banner contrast in the %s theme', (th
   });
 });
 
-describe('Banner in a narrow window', () => {
-  const inWindow = (isNarrow: boolean) => createStyleResolver(['Button/Button.css', 'Banner/Banner.css'], { queries: { '(width < 600px)': isNarrow } });
-  const view = (
-    <Banner title="Kiln 2 is closed" actionText="See dates" onAction={() => undefined} onClose={() => undefined}>
-      We are fixing it.
-    </Banner>
-  );
-  const read = (resolve: typeof resolveStyle, name: string) => {
-    const button = screen.getByRole('button', { name });
-    return resolve(name === 'Dismiss banner' ? button : (button.parentElement as Element), 'grid-area').split(' / ').slice(0, 2);
-  };
+describe('Banner in a narrow place', () => {
+  const inWindow = (isPhone: boolean) => createStyleResolver(['Button/Button.css', 'Banner/Banner.css'], { queries: { '(width < 480px)': isPhone } });
 
-  it('puts the action under the text, and keeps the close button beside it', () => {
-    render(view);
-    const narrow = inWindow(true);
-    expect(resolveCells(narrow)).toEqual(['contents', 'contents']);
-    expect(read(narrow, 'See dates')).toEqual(['2', '2']);
-    expect(read(narrow, 'Dismiss banner')).toEqual(['1', '3']);
+  it('lets the action go under the text when that gets too narrow, and is only as wide as its content', () => {
+    const { container } = render(<Banner actionText="See dates" onAction={() => undefined}>We are fixing it.</Banner>);
+    const row = container.querySelector('.superui-banner__row') as Element;
+    const text = row.firstElementChild as Element;
+    expect(resolveStyle(row, 'flex-wrap')).toBe('wrap');
+    expect(resolveStyle(text, 'flex')).toBe('1 1 var(--size-container-xsmall)');
+    expect(resolveStyle(text, 'max-inline-size')).toBe('max-content');
+    expect(resolveStyle(container.firstElementChild as Element, 'container')).toBe('');
   });
 
-  it('keeps both beside the text in a wide one', () => {
-    render(view);
-    const wide = inWindow(false);
-    expect(resolveCells(wide)).toEqual(['flex', 'flex']);
-    expect(read(wide, 'See dates')).toEqual(['']);
+  it('keeps the close button beside the first line on a phone, only next to an action', () => {
+    const { container, rerender } = render(<Banner actionText="See dates" onAction={() => undefined} onClose={() => undefined}>Message</Banner>);
+    const read = (isPhone: boolean) => inWindow(isPhone)(container.querySelector('.superui-banner__trailing-button') as Element, 'align-items');
+    expect([read(true), read(false)]).toEqual(['flex-start', 'center']);
+    rerender(<Banner onClose={() => undefined}>Message</Banner>);
+    expect(read(true)).toBe('center');
   });
-
-  it('leaves a banner without actions as it is', () => {
-    render(<Banner onClose={() => undefined}>Message</Banner>);
-    expect(resolveCells(inWindow(true))).toEqual(['flex', 'flex']);
-  });
-
-  const resolveCells = (resolve: typeof resolveStyle) =>
-    ['.superui-banner__trailing', '.superui-banner__trailing-button'].map((cell) =>
-      resolve(document.querySelector(cell) as Element, 'display')
-    );
 });
 
 describe('Banner focus ring', () => {
@@ -111,5 +95,17 @@ describe('Banner focus ring', () => {
     render(<Banner onClose={() => undefined}>Message</Banner>);
     const resolve = createStyleResolver(['Button/Button.css', 'Banner/Banner.css']);
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
+  });
+});
+
+describe('Banner text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Banner variant="success" title="Title">Message</Banner>);
+    const root = screen.getByText('Message').closest('.superui-banner') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Title'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(screen.getByText('Title').parentElement as Element, 'gap')).toBe('var(--spacing-component-xsmall)');
+    // The page decides on the space around it.
+    expect(resolveStyle(root, 'margin')).toBe('');
   });
 });

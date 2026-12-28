@@ -9,7 +9,7 @@ import type { Side } from './placeByTrigger';
 /** jsdom has no layout, so every size comes from here. The gap comes from a token. */
 
 const tokens = document.createElement('style');
-tokens.textContent = '* { --spacing-component-sm: 8px; }';
+tokens.textContent = '* { --spacing-component-small: 8px; }';
 
 const layout = { width: 1000, height: 800, panel: [200, 100], trigger: [0, 0] };
 /** The trigger is always 40 by 40. */

@@ -13,7 +13,7 @@
       "$type": "dimension"
     },
     "padding-x": {
-      "$value": "{spacing.inline.md}",
+      "$value": "{spacing.inline.medium}",
       "$type": "dimension"
     },
     "weight": {
@@ -67,6 +67,14 @@
     "text-danger-strong": {
       "$value": "{color.feedback.danger-bg}",
       "$type": "color"
+    },
+    "height-small": {
+      "$value": "{size.tag.xxsmall}",
+      "$type": "dimension"
+    },
+    "radius-rectangle": {
+      "$value": "{radius.component.small}",
+      "$type": "dimension"
     }
   }
 }

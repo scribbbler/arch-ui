@@ -25,18 +25,18 @@ Looking for one topic? See [Alternative text](/foundations/alternative-text), [S
 <TabItem value="usage" label="Usage" default>
 
 <Sample isNarrow>
-  <FormControl id="a11y-email" invalid required><FormLabel>Email</FormLabel><Input type="email" defaultValue="noor@kiln" /><FormErrorMessage>{'Add the part after the dot, like noor@kiln.example'}</FormErrorMessage></FormControl>
-  <Checkbox>Tell me when my pots are ready</Checkbox>
+  <FormControl id="a11y-email" invalid required><FormLabel>Email</FormLabel><Input type="email" defaultValue="ada@example" /><FormErrorMessage>{'Add the end of the address, like ada@example.com'}</FormErrorMessage></FormControl>
+  <Checkbox>Tell me when my order is ready</Checkbox>
   <div><Button>Save</Button></div>
 </Sample>
 
-Try this without your mouse. Press Tab to move, Space to tick the box and Enter to press the button. A blue ring shows where you are.
+Try this without your mouse. Press Tab to move, Space to check the box and Enter to press the button. A blue ring shows where you are.
 
 ## Audience
 
 - Someone who is blind and listens to the page.
 - Someone who can't hold a mouse still.
-- Someone with clay on their hands, a baby on one arm or the sun on the screen.
+- Someone with wet hands, a baby on one arm or the sun on the screen.
 
 What helps the first two nearly always helps the third.
 
@@ -88,10 +88,10 @@ import { Heading, HeaderNavigation, SkipNav } from '@superuikit/components';
 export function Page({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <SkipNav targetId="classes" />
-      <HeaderNavigation aria-label="Studio">…</HeaderNavigation>
-      <main id="classes">
-        <Heading level={1}>Classes</Heading>
+      <SkipNav targetId="projects" />
+      <HeaderNavigation aria-label="Main">…</HeaderNavigation>
+      <main id="projects">
+        <Heading level={1}>Projects</Heading>
         {children}
       </main>
     </>
@@ -115,7 +115,7 @@ export function Page({ children }: { children: React.ReactNode }) {
 |-----|--------------|
 | Tab, and Shift with Tab | Next or previous thing |
 | Enter | Presses a button or opens a link |
-| Space | Presses a button, ticks a box or flips a switch |
+| Space | Presses a button, checks a box or flips a switch |
 | Arrow keys | Move inside tabs, menus, lists and sliders |
 | Escape | Closes what is on top |
 
@@ -127,7 +127,7 @@ WCAG 2.1, level AA.
 |-------|------|
 | Text | 4.5:1 contrast |
 | Large text, icons and lines people need | 3:1 contrast |
-| Things to press | 44 by 44 pixels for the main controls |
+| Things to press | At least 24px for every control, and 44px or more for main actions on touch screens |
 
 ## Test coverage
 
@@ -141,7 +141,7 @@ WCAG 2.1, level AA.
 - We haven't tested with a real screen reader yet, nor in Safari, Firefox or on phones.
 - Automatic checks find only part of the problems. We don't claim that every page you make passes.
 - The line around an empty field is fainter than 3:1. See [Color](/foundations/color).
-- Tags, breadcrumbs and links in text are smaller than 44 pixels.
+- Tags, breadcrumbs, links in text and small buttons are lower than 44px.
 
 </TabItem>
 </Tabs>

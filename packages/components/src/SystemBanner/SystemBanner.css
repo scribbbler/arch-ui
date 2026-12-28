@@ -6,11 +6,11 @@
 .superui-system-banner {
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap);
-  margin: var(--spacing-component-lg);
-  border-radius: var(--radius-component-md);
+  gap: var(--spacing-component-medium);
+  margin: var(--spacing-component-large);
+  border-radius: var(--radius-component-medium);
   font-size: var(--typography-scale-paragraph-small-font-size);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* ─── Icon ────────────────────────────────────────────────────────────────────── */
@@ -46,6 +46,7 @@
   flex: 1;
   min-inline-size: 0;
   padding: var(--system-banner-padding-y) var(--system-banner-padding-x);
+  overflow-wrap: anywhere;
 }
 
 /* ─── The whole banner as a link or a button ──────────────────────────────────── */
@@ -80,7 +81,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 }
 
 .superui-system-banner--pressable .superui-system-banner__press::after {
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 @media (hover: hover) {
@@ -112,7 +113,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 
 .superui-system-banner .superui-system-banner__action {
   flex-shrink: 0;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -126,31 +127,42 @@ a:hover:not(html):where(.superui-system-banner__press) {
   outline-offset: var(--spacing-focus-offset);
 }
 
-/* Two actions. A narrow window has no room for them, so there they go under the text. */
-.superui-system-banner__actions {
+/* Actions stand beside the text, until that gets too narrow. Then they wrap and go under it. */
+.superui-system-banner__row {
   display: flex;
-  flex-shrink: 0;
-  gap: var(--spacing-control-gap);
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: calc(var(--spacing-component-medium) + var(--spacing-component-small));
+  min-inline-size: 0;
+  padding-inline-start: var(--system-banner-padding-x);
 }
 
-@media (width < 600px) {
-  .superui-system-banner:has(> .superui-system-banner__actions) {
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
+.superui-system-banner__icon + .superui-system-banner__row {
+  padding-inline-start: 0;
+}
 
-  .superui-system-banner__actions {
-    order: 1;
-    flex-wrap: wrap;
-    inline-size: 100%;
-    padding-block-end: var(--spacing-component-xs);
-    padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-sm));
-  }
+.superui-system-banner .superui-system-banner__row > .superui-system-banner__content {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+  padding-inline-start: 0;
+}
 
-  .superui-system-banner__icon ~ .superui-system-banner__actions {
-    padding-inline-start: calc(
-      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap) - var(--spacing-component-sm)
-    );
+/* The space at the start lines the first word up with the text above. */
+.superui-system-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
+
+/* On a phone the actions often go under the text, and the close button stays next to the first line. */
+@media (width < 480px) {
+  .superui-system-banner__row + .superui-system-banner__close {
+    align-self: flex-start;
+    margin-block-start: var(--system-banner-padding-y);
   }
 }
 
@@ -170,14 +182,13 @@ a:hover:not(html):where(.superui-system-banner__press) {
   color: inherit;
 }
 
-/* A larger area to press than the button you see. */
+/* A larger area to press than the button you see. It ends before anything beside it. */
 .superui-system-banner .superui-system-banner__close::before {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: var(--size-target-minimum);
-  block-size: var(--size-target-minimum);
-  min-block-size: 0;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: calc(100% + 2 * var(--spacing-component-xsmall));
   transform: translate(-50%, -50%);
 }
 
@@ -191,7 +202,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 /* Button draws the focus ring here. */
 
 /* Keeps the last button off the edge. */
-.superui-system-banner .superui-system-banner__action:last-child,
+.superui-system-banner__row:last-child .superui-system-banner__action:last-child,
 .superui-system-banner .superui-system-banner__close {
   margin-inline-end: var(--system-banner-padding-x);
 }
@@ -200,28 +211,28 @@ a:hover:not(html):where(.superui-system-banner__press) {
 
 .superui-system-banner--info {
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Variant: success ────────────────────────────────────────────────────────── */
 
 .superui-system-banner--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
 .superui-system-banner--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Variant: error ──────────────────────────────────────────────────────────── */
 
 .superui-system-banner--error {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 /* ─── Icon colors ────────────────────────────────────────────────────────────── */

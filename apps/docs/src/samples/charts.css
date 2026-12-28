@@ -1,0 +1,25 @@
+/* The drawing of colors with a middle. No chart of ours picks colors this way. */
+.docs-chart-days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--chart-gap);
+  text-align: center;
+}
+
+.docs-chart-days__color {
+  block-size: var(--size-icon-xlarge);
+  background-color: var(--docs-chart-color);
+}
+
+.docs-chart-days__color--weak {
+  opacity: calc(5 * var(--chart-area-opacity));
+}
+
+.docs-chart-days__color--below { --docs-chart-color: var(--color-chart-above); }
+.docs-chart-days__color--middle { --docs-chart-color: var(--color-border-default); }
+.docs-chart-days__color--above { --docs-chart-color: var(--color-chart-below); }
+.docs-chart-days__color--scale-1 { --docs-chart-color: var(--color-chart-scale-1); }
+.docs-chart-days__color--scale-2 { --docs-chart-color: var(--color-chart-scale-2); }
+.docs-chart-days__color--scale-3 { --docs-chart-color: var(--color-chart-scale-3); }
+.docs-chart-days__color--scale-4 { --docs-chart-color: var(--color-chart-scale-4); }
+.docs-chart-days__color--scale-5 { --docs-chart-color: var(--color-chart-scale-5); }

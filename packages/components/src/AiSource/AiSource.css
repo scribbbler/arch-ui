@@ -11,7 +11,7 @@
   max-inline-size: min(var(--ai-source-chip-width), 100%);
   min-block-size: var(--size-tag-small);
   padding-inline: var(--spacing-control-gap-small) var(--spacing-control-gap);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background-color: var(--ai-source-chip-bg);
   color: var(--color-text-default);
   font-size: var(--typography-scale-label-xsmall-font-size);
@@ -84,7 +84,7 @@ a.superui-ai-source:focus-visible {
 }
 
 .superui-ai-source-list__label {
-  margin-block-end: var(--spacing-component-xs);
+  margin-block-end: var(--spacing-component-xsmall);
   color: var(--color-text-subtle);
   font-weight: var(--typography-emphasis-medium);
 }
@@ -99,7 +99,7 @@ a.superui-ai-source:focus-visible {
   display: flex;
   margin: 0;
   gap: var(--spacing-control-gap);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
 }
 
 .superui-ai-source-list__item + .superui-ai-source-list__item {
@@ -124,7 +124,7 @@ a.superui-ai-source:focus-visible {
 
 .superui-ai-source-list__link {
   position: relative;
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   color: var(--color-text-link);
   text-underline-position: under;
 }
@@ -159,7 +159,7 @@ a.superui-ai-source:focus-visible {
   padding: 0;
   appearance: none;
   border: none;
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   background: none;
   color: var(--color-text-default);
   font: inherit;
@@ -184,8 +184,8 @@ a.superui-ai-source:focus-visible {
 
 .superui-ai-source-list__excerpt {
   margin: 0;
-  margin-block: var(--spacing-component-xs);
-  padding-inline-start: var(--spacing-component-md);
+  margin-block: var(--spacing-component-xsmall);
+  padding-inline-start: var(--spacing-component-medium);
   border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
 }
 

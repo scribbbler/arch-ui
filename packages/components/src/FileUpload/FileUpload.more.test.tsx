@@ -28,7 +28,7 @@ const announced = () =>
 
 beforeEach(() => {
   /* jsdom has no addresses for files. */
-  URL.createObjectURL = vi.fn(() => 'blob:cup');
+  URL.createObjectURL = vi.fn(() => 'blob:team');
   URL.revokeObjectURL = vi.fn();
 });
 afterEach(() => {
@@ -37,10 +37,10 @@ afterEach(() => {
 
 describe('checking files', () => {
   it.each([
-    ['cup.png', 'image/png', 'image/*', true],
-    ['cup.png', 'image/png', 'image/jpeg, image/png', true],
-    ['cup.PNG', '', '.png', true],
-    ['cup.heic', '', 'image/*', true],
+    ['team.png', 'image/png', 'image/*', true],
+    ['team.png', 'image/png', 'image/jpeg, image/png', true],
+    ['team.PNG', '', '.png', true],
+    ['team.heic', '', 'image/*', true],
     ['bill.pdf', 'application/pdf', 'image/*', false],
     ['bill.pdf', 'application/pdf', '.png,.pdf', true],
     ['note', '', 'image/*', false],
@@ -51,12 +51,12 @@ describe('checking files', () => {
   });
 
   it.each([
-    [1, '1 byte'],
-    [900, '900 bytes'],
-    [1024, '1 KB'],
-    [1.5 * 1024 ** 2, '1.5 MB'],
-    [1024 ** 2 - 1, '1 MB'],
-    [3 * 1024 ** 3, '3 GB'],
+    [1, '1\u00a0byte'],
+    [900, '900\u00a0bytes'],
+    [1024, '1\u00a0KB'],
+    [1.5 * 1024 ** 2, '1.5\u00a0MB'],
+    [1024 ** 2 - 1, '1\u00a0MB'],
+    [3 * 1024 ** 3, '3\u00a0GB'],
   ])('writes %s as %s', (size, text) => {
     expect(formatSize(size)).toBe(text);
   });
@@ -89,7 +89,7 @@ describe('checking files', () => {
         {...{ onDrop, onReject }}
       />
     );
-    const good = file('cup.png');
+    const good = file('team.png');
     drop([good, file('bill.pdf', 'application/pdf'), file('big.png', 'image/png', 200), file('tiny.png', 'image/png', 1), file('a b.png')]);
     expect(onDrop).toHaveBeenCalledExactlyOnceWith([good]);
     expect(onReject.mock.calls[0][0].map((r: { reason: string }) => r.reason)).toEqual([
@@ -125,7 +125,7 @@ describe('checking files', () => {
   it('refuses a folder', () => {
     const onDrop = vi.fn();
     render(<FileUpload onDrop={onDrop} />);
-    drop([file('mugs', '')], [{ kind: 'file', webkitGetAsEntry: () => ({ isDirectory: true }) }]);
+    drop([file('photos', '')], [{ kind: 'file', webkitGetAsEntry: () => ({ isDirectory: true }) }]);
     expect(onDrop).not.toHaveBeenCalled();
     expect(screen.getByRole('alert')).toHaveTextContent("Folders can't be added.");
   });
@@ -142,10 +142,10 @@ describe('checking files', () => {
 
 describe('list of files', () => {
   const items: FileUploadItem[] = [
-    { id: '1', name: 'cup.png', size: 1536, status: 'uploading', progress: 40 },
-    { id: '2', name: 'bowl.png', status: 'failed', error: 'You went offline.' },
+    { id: '1', name: 'team.png', size: 1536, status: 'uploading', progress: 40 },
+    { id: '2', name: 'lake.png', status: 'failed', error: 'You went offline.' },
     { id: '3', name: 'plate.pdf', size: 2048 },
-    { id: '4', name: 'mug.png', status: 'waiting' },
+    { id: '4', name: 'logo.png', status: 'waiting' },
   ];
   const show = (props: Partial<FileUploadProps> = {}) => (
     <FileUpload multiple items={items} onRemove={vi.fn()} onRetry={vi.fn()} {...props} />
@@ -155,12 +155,12 @@ describe('list of files', () => {
     render(show());
     expect(screen.getByRole('list', { name: 'Files' })).toBeInTheDocument();
     expect(rows()).toEqual([
-      'cup.pngUploading 40% · 1.5 KB',
-      'bowl.pngYou went offline.Try again',
-      'plate.pdfUploaded · 2 KB',
-      'mug.pngWaiting',
+      'team.pngUploading 40% · 1.5\u00a0KB',
+      'lake.pngYou went offline.Try again',
+      'plate.pdfUploaded · 2\u00a0KB',
+      'logo.pngWaiting',
     ]);
-    expect(screen.getByRole('progressbar', { name: 'Uploading cup.png' })).toHaveAttribute('aria-valuenow', '40');
+    expect(screen.getByRole('progressbar', { name: 'Uploading team.png' })).toHaveAttribute('aria-valuenow', '40');
   });
 
   it('has the filled triangle of every other error next to a file that failed', () => {
@@ -174,7 +174,7 @@ describe('list of files', () => {
     const onRemove = vi.fn();
     const onRetry = vi.fn();
     render(show({ onRemove, onRetry }));
-    await userEvent.click(screen.getByRole('button', { name: 'Try again: bowl.png' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Try again: lake.png' }));
     expect(onRetry).toHaveBeenCalledWith(items[1]);
     await userEvent.click(screen.getByRole('button', { name: 'Remove plate.pdf' }));
     expect(onRemove).toHaveBeenCalledWith(items[2]);
@@ -186,24 +186,24 @@ describe('list of files', () => {
       return <FileUpload multiple items={all} onRemove={({ id }) => setAll(all.filter((i) => i.id !== id))} />;
     }
     render(<App />);
-    await userEvent.click(screen.getByRole('button', { name: 'Remove bowl.png' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Remove lake.png' }));
     expect(screen.getByRole('button', { name: 'Remove plate.pdf' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
-    expect(screen.getByRole('button', { name: 'Remove cup.png' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'Remove team.png' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     expect(document.querySelector('input')).toHaveFocus();
-    await waitFor(() => expect(announced()).toContain('cup.png removed'));
+    await waitFor(() => expect(announced()).toContain('team.png removed'));
   });
 
   it('shows a picture of an image, and gives its memory back', () => {
-    const withFile = [{ id: '1', name: 'cup.png', file: file('cup.png') }];
+    const withFile = [{ id: '1', name: 'team.png', file: file('team.png') }];
     const { container, unmount, rerender } = render(show({ items: withFile }));
-    expect(container.querySelector('img')).toHaveAttribute('src', 'blob:cup');
+    expect(container.querySelector('img')).toHaveAttribute('src', 'blob:team');
     fireEvent.error(container.querySelector('img') as Element);
     expect(container.querySelector('img')).not.toBeInTheDocument();
-    rerender(show({ items: [{ ...withFile[0], previewUrl: '/cup.png' }] }));
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:cup');
-    expect(container.querySelector('img')).toHaveAttribute('src', '/cup.png');
+    rerender(show({ items: [{ ...withFile[0], previewUrl: '/team.png' }] }));
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:team');
+    expect(container.querySelector('img')).toHaveAttribute('src', '/team.png');
     rerender(show({ items: withFile, showPreviews: false }));
     expect(container.querySelector('img')).not.toBeInTheDocument();
     unmount();
@@ -214,6 +214,16 @@ describe('list of files', () => {
     expect(container.querySelector('input')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(rows()).toHaveLength(4);
+  });
+
+  it('is wrong with its FormControl, and when it refuses a file', () => {
+    const { rerender } = render(<FormControl id="photos" invalid><FormLabel>Photos</FormLabel><FileUpload /></FormControl>);
+    const input = () => document.querySelector('input[type="file"]') as HTMLInputElement;
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
+    rerender(<FileUpload accept="image/*" />);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+    fireEvent.change(input(), { target: { files: [new File(['a'], 'bill.pdf', { type: 'application/pdf' })] } });
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('takes its name, message and state from FormControl, and passes axe', async () => {
@@ -231,7 +241,7 @@ describe('list of files', () => {
     expect(input).toHaveAccessibleDescription('One photo failed.');
     expect(zone()).toHaveClass('superui-file-upload__zone--error');
     expect(await axe(container)).toHaveNoViolations();
-    expect(renderToString(view)).toContain('cup.png');
+    expect(renderToString(view)).toContain('team.png');
   });
 });
 

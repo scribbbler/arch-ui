@@ -14,11 +14,11 @@ import './Select.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type SelectSize = 'xs' | 'sm' | 'md' | 'lg';
+export type SelectSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface SelectProps
   extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-  /** Size variant controlling height, padding, and font size. Defaults to 'md'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: SelectSize;
   /** Inserts a disabled empty-value option as a prompt. Selected until the user chooses, unless value or defaultValue is set. */
   placeholder?: string;
@@ -53,10 +53,10 @@ export interface SelectProps
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  xs: 'var(--size-control-xsmall)',
-  sm: 'var(--size-control-small)',
-  md: 'var(--size-control-medium)',
-  lg: 'var(--size-control-large)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
 } as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -87,7 +87,7 @@ const skeletonHeights = {
  */
 const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   {
-    size = 'md',
+    size = 'medium',
     placeholder,
     multiple = false,
     disabled: disabledProp,
@@ -155,7 +155,7 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
   if (loading) {
-    trailingIcon = <Spinner size="xs" />;
+    trailingIcon = <Spinner size="xsmall" />;
   } else if (complete) {
     trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {

@@ -14,9 +14,9 @@ const stop = () => screen.getByRole('button', { name: 'Stop' });
 
 const setup = (props: Partial<AiPromptProps> = {}) => {
   const onSend = vi.fn();
-  const view = render(<AiPrompt label="Ask about glazes" onSend={onSend} {...props} />);
+  const view = render(<AiPrompt label="Ask about orders" onSend={onSend} {...props} />);
   const update = (next: Partial<AiPromptProps>) =>
-    view.rerender(<AiPrompt label="Ask about glazes" onSend={onSend} {...props} {...next} />);
+    view.rerender(<AiPrompt label="Ask about orders" onSend={onSend} {...props} {...next} />);
   return { onSend, user: userEvent.setup(), ...view, update };
 };
 
@@ -34,11 +34,11 @@ afterEach(clearAnnouncer);
 describe('AiPrompt', () => {
   it('has a visible label, or a hidden one', () => {
     const { update } = setup();
-    expect(box()).toHaveAccessibleName('Ask about glazes');
-    expect(screen.getByText('Ask about glazes')).toHaveClass('superui-ai-prompt__label');
+    expect(box()).toHaveAccessibleName('Ask about orders');
+    expect(screen.getByText('Ask about orders')).toHaveClass('superui-ai-prompt__label');
     update({ isLabelHidden: true });
-    expect(box()).toHaveAccessibleName('Ask about glazes');
-    expect(screen.getByText('Ask about glazes').parentElement).toHaveClass('superui-visually-hidden');
+    expect(box()).toHaveAccessibleName('Ask about orders');
+    expect(screen.getByText('Ask about orders').parentElement).toHaveClass('superui-visually-hidden');
   });
 
   it('sends with Enter, without spaces around it, then is empty and keeps focus', async () => {
@@ -187,7 +187,7 @@ describe('AiPrompt', () => {
 });
 
 describe('AiSuggestions', () => {
-  const items = ['Which class is easiest?', 'How long is a firing?'];
+  const items = ['Where is my order?', 'How long is delivery?'];
 
   it.each(['list', 'inline'] as const)('calls onSelect with the question (%s)', async (layout) => {
     const onSelect = vi.fn();

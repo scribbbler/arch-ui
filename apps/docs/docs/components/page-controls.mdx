@@ -7,44 +7,62 @@ keywords: [page dots, carousel dots, page indicator]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PageControl } from '../../../../packages/components/src/PageControl';
+import { Box } from '../../../../packages/components/src/Box';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Dots = ({ start = 1, pages = 5, ...props }) => {
-  const [page, setPage] = useState(start);
-  return <PageControl numPages={pages} currentPage={page} onChange={setPage} labels={{ pages: 'Photos of the bowl', page: (n, count) => `Photo ${n} of ${count}` }} {...props} />;
-};
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { PhotoSample, Sample } from '@site/src/components/Samples';
+import { Dots, DotStates, Introduction, OnDark } from '@site/src/samples/page-controls';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Dots /></Demo>
+<Sample><Dots /></Sample>
 
-## Types
+**Common alternative names**
 
-| Type | When to use |
-|------|-------------|
-| **All dots** | There are up to seven pages |
-| **Shorter row** | There are more. Small dots at the ends say that the row goes on |
-| **With a background** | The dots are on top of a photo |
-| **Fixed colors** | What is behind them has one color, in the light and the dark theme |
+Page dots, page indicator, carousel dots
 
-<Demo>
-  <Dots pages={20} start={9} maxDots={7} />
-  <div style={{padding: 'var(--spacing-component-lg)', background: 'linear-gradient(90deg, var(--color-text-default), var(--color-background-muted))'}}><Dots hasBackground /></div>
-  <div data-theme="dark" style={{padding: 'var(--spacing-component-lg)', background: 'var(--color-background-default)'}}><Dots theme="dark" size="lg" /></div>
-</Demo>
+## Anatomy
 
-## When to use something else
+A dot for each page. The one people are on has a stronger color and is a little larger.
+
+## Usage
+
+A row of dots shows how many pages there are, and which one people see. It suits a few things that people look at one by one.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **All dots** | <ExamplePicture label="Five dots"><PageControl numPages={5} defaultPage={1} /></ExamplePicture> | There are up to seven pages |
+| **Shorter row** | <ExamplePicture label="A shorter row, with small dots at both ends"><PageControl numPages={20} defaultPage={9} maxDots={5} /></ExamplePicture> | There are more. Small dots at the ends say that the row goes on |
+| **With a background** | <ExamplePicture label="Dots with a fill behind them"><Box padding="spacing-component-small" background="color-background-muted" radius="radius-component-medium"><PageControl numPages={5} defaultPage={1} hasBackground /></Box></ExamplePicture> | The dots are on top of a photo |
+| **Fixed colors** | <ExamplePicture label="Dots for a dark background"><OnDark><PageControl numPages={5} defaultPage={1} theme="dark" /></OnDark></ExamplePicture> | What is behind them has one color, in the light and the dark theme |
+
+</div>
+
+Twenty pages in a shorter row, dots on a photo, and large dots on a dark surface:
+
+<Sample><Dots name="Photos of the garden" pages={20} start={9} maxDots={7} /></Sample>
+
+<PhotoSample><Dots name="Photos of the lake" hasBackground /></PhotoSample>
+
+<Sample><OnDark><Dots name="Photos at night" theme="dark" size="large" /></OnDark></Sample>
+
+### When to use
+
+- People look at a few photos or cards, one at a time.
+- An introduction has a few pages that people swipe through.
+- How many there are matters more than what each one is called.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -52,15 +70,57 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 | Pages of results | [Pagination](/components/pagination) |
 | Steps to finish | [Progress steps](/components/progress-steps) |
 
+## Behavior
+
+### States
+
+<DotStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A gray dot. |
+| **Hover** | A stronger dot, when people use a mouse. |
+| **Focus** | A blue ring around the dot. It shows where the keyboard is. |
+| **Current page** | The strongest dot, and a little larger. |
+| **Disabled** | All dots are faded, and nothing happens. |
+
+### Wrapping and truncation
+
+The dots stay on one line. A shorter row moves along with the page, and the current dot stays in the middle.
+
+### Touch targets
+
+The space around a dot can be pressed too. Even so, a dot is much smaller than a finger.
+
+### Motion
+
+A dot changes its color and its size gently. If someone has asked their device to reduce motion, it changes at once.
+
 ## Best practices
 
-- **Offer another way too.** Dots are small. Let people swipe, or add buttons.
-- **Show a number as well** when there are many pages. Nobody counts twenty dots.
+- **Offer another way too.** Let people swipe, or add buttons.
+- **One sign is enough.** When a piece of the next card is in view, leave the dots out. See [Carousel](/components/carousel).
 
 ## Accessibility
 
-- Give the row a name, such as "Photos of the bowl".
+- Give the row a name, such as "Photos of the house".
 - The arrow keys go from dot to dot.
+
+## Examples
+
+A short introduction to a calendar. Press an arrow or a dot to see the next page.
+
+### Narrow
+
+<Sample isPhone>
+  <Introduction name="Introduction, on a phone" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Introduction name="Introduction" />
+</Sample>
 
 ## Related components
 
@@ -71,50 +131,50 @@ export const Dots = ({ start = 1, pages = 5, ...props }) => {
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A dot for each page. The one people are on has a stronger color and is a little larger.
+### Sizes
 
-## Sizes
+The space around a dot can be pressed too, halfway to the next one. The active dot is also drawn a little larger. In Small, the dots at the ends are as large as the others. In Medium they are 4px, and in Large 8px.
 
-<SpecTable
-  label="Size"
-  rows={{
-    'Small (sm)': '.superui-page-control.superui-page-control--sm',
-    'Medium (md)': '.superui-page-control',
-    'Large (lg)': '.superui-page-control.superui-page-control--lg',
-  }}
-  columns={{
-    Dot: '.superui-page-control__dot => inline-size',
-    'Dot at the end': '.superui-page-control__dot.superui-page-control__dot--end[class] => inline-size',
-    'Space between': 'gap',
-  }}
-/>
+### Timing
 
-The active dot is also drawn a little larger. In Small, the dots at the ends are as large as the others.
+| What | How long |
+|------|----------|
+| **A dot changes its color and size** | 100ms |
 
-## Colors
+## Type and color
+
+### Colors by state
 
 <SpecTable
-  label="Type"
+  label="Row"
   rows={{
-    Default: '.superui-page-control',
-    Inverse: '.superui-page-control.superui-page-control--inverse',
+    Dots: '.superui-page-control',
   }}
   columns={{
     'Active dot': '.superui-page-control__dot.superui-page-control__dot--active => background-color',
     'Other dots': '.superui-page-control__dot => background-color',
+    'Disabled dots': '.superui-page-control__dot.superui-page-control__dot--disabled => background-color',
   }}
 />
 
-## Tokens
+With fixed colors, the dots have the colors of one theme everywhere.
 
-<TokenTable />
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the row** | "Page navigation", or the name you give it |
+| **Name of a dot** | "Page 3", or your own words, such as "Photo 3 of 5" |
+| **Role** | A tab, in a list of tabs |
+| **State** | Which one is selected |
+| **Place** | Its place among all pages, also in a shorter row |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Names
 
 People only hear these words.
 
@@ -123,13 +183,31 @@ People only hear these words.
 
 | Instead of | Write |
 |------------|-------|
-| Slide indicator | Photos of the bowl |
+| Slide indicator | Photos of the house |
 | 3 | Photo 3 of 5 |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `numPages` | `number` | Required |  |
+| `currentPage` | `number` |  | The page now, kept by your app. The first page is 0. |
+| `defaultPage` | `number` | `0` | The page at the start, kept by the dots |
+| `onChange` | `(page: number) => void` |  |  |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Dots of 4, 8 or 12 pixels |
+| `maxDots` | `number` | All pages | The most dots to show |
+| `theme` | `'light' \| 'dark'` | The page's theme | Keeps the dots the same in both themes: `'light'` for a light background, `'dark'` for a dark one |
+| `hasBackground` | `boolean` | `false` | A fill behind the dots |
+| `disabled` | `boolean` | `false` |  |
+| `labels` | `Partial<PageControlLabels>` |  | `pages`, and `page(number, count)` |
+| `className`, `ref` |  |  | Go to the root |
+
+## Basic usage
+
+Dots for twelve photos, in a shorter row.
 
 ```tsx
 import { useState } from 'react';
@@ -144,22 +222,20 @@ export function PhotoDots() {
       currentPage={page}
       onChange={setPage}
       maxDots={7}
-      labels={{ pages: 'Photos of the bowl', page: (number, count) => `Photo ${number} of ${count}` }}
+      labels={{ pages: 'Photos of the house', page: (number, count) => `Photo ${number} of ${count}` }}
     />
   );
 }
 ```
 
-## Rules
+### Rules
 
 - Always count from 0 in `currentPage` and `onChange`. The label counts from 1.
 - Always set `labels.pages`.
 - Use `theme` on one flat color. On a photo, use `hasBackground`.
 - Set `maxDots` to an odd number, so the current dot can be in the middle.
 
-## Props
-
-### Options
+## Variants
 
 | Name | Code |
 |------|------|
@@ -167,25 +243,23 @@ export function PhotoDots() {
 | With a background | `hasBackground` |
 | Fixed colors | `theme="light"` or `theme="dark"` |
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `numPages` | `number` | Required |  |
-| `currentPage` | `number` |  | The page now, kept by your app. The first page is 0. |
-| `defaultPage` | `number` | `0` | The page at the start, kept by the dots |
-| `onChange` | `(page: number) => void` |  |  |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Dots of 4, 8 or 12 pixels |
-| `maxDots` | `number` | All pages | The most dots to show |
-| `theme` | `'light' \| 'dark'` | The page's theme | Keeps the dots the same in both themes: `'light'` for a light background, `'dark'` for a dark one |
-| `hasBackground` | `boolean` | `false` | A fill behind the dots |
-| `disabled` | `boolean` | `false` |  |
-| `labels` | `Partial<PageControlLabels>` |  | `pages`, and `page(number, count)` |
-| `className`, `ref` |  |  | Go to the root |
+## Keyboard interaction
 
-## Keyboard and screen readers
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the current dot |
+| `Left arrow`, `Right arrow` | The page before or after. Goes around at the ends. |
+| `Home`, `End` | The first and the last page |
+
+## Accessibility implementation
 
 - A `tablist` with one `tab` for each dot. Arrow keys, Home and End change the page.
 - In a right-to-left page, the arrow keys swap.
 - In a shorter row, every dot still says its place among all pages.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

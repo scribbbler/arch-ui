@@ -48,12 +48,12 @@ describe('Button accent and sizes', () => {
   });
 
   it('fills with the main color when a secondary one is selected', () => {
-    render(<Button accent="teal" kind="secondary" isSelected>Wheel</Button>);
+    render(<Button accent="teal" kind="secondary" isSelected>Week</Button>);
     expect(resolveStyle(screen.getByRole('button'), 'background-color')).toBe('var(--color-action-primary)');
     expect(resolveStyle(screen.getByRole('button'), 'color')).toBe('var(--color-action-primary-text)');
   });
 
-  it.each([['micro', 'xxsmall'], ['xlarge', 'xlarge']] as const)('%s has its own height, also as a circle', (size, token) => {
+  it.each([['xxsmall', 'xxsmall'], ['xlarge', 'xlarge']] as const)('%s has its own height, also as a circle', (size, token) => {
     render(<Button size={size} shape="circle" aria-label="Add" startEnhancer={<svg />} />);
     const button = screen.getByRole('button');
     expect(resolveStyle(button, 'min-block-size')).toBe(`var(--button-height-${token})`);

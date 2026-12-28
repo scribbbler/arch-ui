@@ -4,16 +4,16 @@ import { SearchField } from '@superuikit/components';
 const meta = {
   title: 'Input and Selection/SearchField',
   component: SearchField,
-  args: { 'aria-label': 'Search classes' },
-  argTypes: { size: { control: 'select', options: ['xs', 'sm', 'md', 'lg'] } },
+  args: { 'aria-label': 'Search orders' },
+  argTypes: { size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] } },
 } satisfies Meta<typeof SearchField>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const WithText: Story = { args: { defaultValue: 'Raku' } };
-export const Loading: Story = { args: { defaultValue: 'Raku', loading: true } };
-export const Small: Story = { args: { size: 'sm' } };
+export const WithText: Story = { args: { defaultValue: 'Invoice' } };
+export const Loading: Story = { args: { defaultValue: 'Invoice', loading: true } };
+export const Small: Story = { args: { size: 'small' } };
 export const Disabled: Story = { args: { disabled: true } };
-export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Raku' } };
+export const ReadOnly: Story = { args: { readOnly: true, defaultValue: 'Invoice' } };

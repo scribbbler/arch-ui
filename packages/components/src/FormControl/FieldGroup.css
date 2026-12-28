@@ -89,8 +89,8 @@
 }
 
 .superui-field-group > .superui-payment-card:first-child:not(:last-child) .superui-payment-card__input {
-  border-start-start-radius: var(--radius-component-md);
-  border-start-end-radius: var(--radius-component-md);
+  border-start-start-radius: var(--radius-component-medium);
+  border-start-end-radius: var(--radius-component-medium);
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
@@ -101,5 +101,5 @@
 }
 
 .superui-field-group > .superui-payment-card:first-child + * :is(.superui-input, .superui-select) {
-  border-end-start-radius: var(--radius-component-md);
+  border-end-start-radius: var(--radius-component-medium);
 }

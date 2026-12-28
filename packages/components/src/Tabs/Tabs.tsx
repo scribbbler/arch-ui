@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useEffect, useId, useRef, useState } from 'react';
 import { isRtl } from '../motion/isRtl';
 import { keepInView } from '../motion/keepInView';
 import { readTime } from '../motion/readTime';
@@ -17,6 +17,8 @@ export interface TabItem {
   disabled?: boolean;
   /** Optional icon or artwork rendered before the tab label. */
   artwork?: React.ReactNode;
+  /** Another icon while the tab is open, such as the filled one. Without it, `artwork` stays. */
+  activeArtwork?: React.ReactNode;
   /** A short second line under the label. */
   description?: React.ReactNode;
   /** A Badge or a Tag after the label, such as the number of new messages. */
@@ -30,6 +32,11 @@ export type TabsFill = 'fixed' | 'intrinsic';
 export interface TabsProps {
   /** Array of tab definitions. */
   tabs: TabItem[];
+  /**
+   * The start of the ids of the tabs and panels, if you need to link to one: `id-tab-value` and
+   * `id-panel-value`. Without it, each Tabs makes its own, so two on one page never share an id.
+   */
+  id?: string;
   /** The open tab, if your app keeps it. */
   activeValue?: string;
   /** The tab that is open at the start, if the tabs keep it themselves. Defaults to the first one. */
@@ -123,6 +130,7 @@ function slideLine(from: DOMRect, tab: HTMLElement, isVertical: boolean): void {
 const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   {
     tabs,
+    id,
     activeValue: activeValueProp,
     defaultActiveValue,
     onChange,
@@ -140,6 +148,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
   ref
 ) {
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const ownId = useId();
+  const baseId = id ?? ownId;
 
   const [ownValue, setOwnValue] = useState(
     () => defaultActiveValue ?? tabs.find((tab) => !tab.disabled)?.value
@@ -256,7 +266,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     .join(' ');
 
   return (
-    <div ref={ref} className={rootClasses}>
+    <div ref={ref} id={id} className={rootClasses}>
       <div
         role="tablist"
         aria-orientation={orientation}
@@ -265,9 +275,10 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
         className="superui-tabs__tablist"
       >
         {tabs.map((tab, index) => {
-          const tabId = `superui-tab-${tab.value}`;
-          const panelId = `superui-tabpanel-${tab.value}`;
+          const tabId = `${baseId}-tab-${tab.value}`;
+          const panelId = `${baseId}-panel-${tab.value}`;
           const isSelected = tab.value === activeValue;
+          const artwork = (isSelected && tab.activeArtwork) || tab.artwork;
 
           return (
             <button
@@ -292,9 +303,9 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               onKeyDown={(e) => handleKeyDown(e, index)}
               type="button"
             >
-              {tab.artwork && (
+              {artwork && (
                 <span className="superui-tabs__artwork" aria-hidden="true">
-                  {tab.artwork}
+                  {artwork}
                 </span>
               )}
               {tab.description ? (
@@ -313,8 +324,8 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
       {hasEnd && <div className="superui-tabs__end">{endContent}</div>}
 
       {tabs.map((tab) => {
-        const tabId = `superui-tab-${tab.value}`;
-        const panelId = `superui-tabpanel-${tab.value}`;
+        const tabId = `${baseId}-tab-${tab.value}`;
+        const panelId = `${baseId}-panel-${tab.value}`;
         const isActive = tab.value === activeValue;
 
         if (!renderAll && !isActive) return null;

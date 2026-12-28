@@ -1,7 +1,7 @@
 ---
 sidebar_label: Corner radius
 title: "Corner radius"
-description: "Round corners make parts look soft and easy to press. Bigger parts get rounder corners."
+description: "Round corners make components look soft and easy to press. Bigger ones get rounder corners."
 keywords: [rounded corners, border radius, round, pill, square, shape]
 eyebrow: "Styles"
 status: "Draft"
@@ -15,20 +15,22 @@ import { Button } from '../../../../packages/components/src/Button';
 import { Card } from '../../../../packages/components/src/Card';
 import { Inline } from '../../../../packages/components/src/Inline';
 import { Tag } from '../../../../packages/components/src/Tag';
-import { ThemeProvider, createTheme } from '../../../../packages/components/src/Theme';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { ThemeProvider, LightTheme, createTheme } from '../../../../packages/components/src/Theme';
+import { Example } from '@site/src/components/Figures/Figure';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample, Boxes } from '@site/src/components/Samples';
 
 export const corners = [
-  { name: 'Small', radius: 'radius-component-sm' },
-  { name: 'Medium', radius: 'radius-component-md' },
-  { name: 'Large', radius: 'radius-component-lg' },
+  { name: 'Small', radius: 'radius-component-small' },
+  { name: 'Medium', radius: 'radius-component-medium' },
+  { name: 'Large', radius: 'radius-component-large' },
   { name: 'Full', radius: 'radius-component-full' },
 ];
 
-export const square = createTheme({ name: 'Square', colorScheme: 'light', overrides: { 'radius-component-sm': '0px', 'radius-component-md': '0px', 'radius-component-lg': '0px' } });
+export const square = createTheme({ name: 'Square', colorScheme: 'light', overrides: { 'radius-component-small': '0px', 'radius-component-medium': '0px', 'radius-component-large': '0px' } });
 
-export const Parts = () => <Inline gap="spacing-component-md"><Button>Book a class</Button><Tag>Beginner</Tag><Avatar name="Noor Clay" /></Inline>;
+export const Examples = () => <Inline gap="spacing-component-medium"><Button>Add to calendar</Button><Tag>Weekly</Tag><Avatar name="Mei Tanaka" /></Inline>;
 
 <PageHeader />
 
@@ -39,13 +41,13 @@ Looking for the line around something? Go to [Border](/foundations/border).
 
 <Sample><Boxes items={corners} /></Sample>
 
-You rarely choose a corner yourself. Every part already has the right one.
+You rarely choose a corner yourself. Every component already has the right one.
 
 ## Sizes
 
 | Size | Choose it for |
 |--------|---------------|
-| **Small** | Small things, like a checkbox or a tooltip |
+| **Small** | Small things, like a checkbox or a tag |
 | **Medium** | Things people press or fill in, like buttons and fields. Not sure? Start here. |
 | **Large** | Things that hold other things, like cards and dialogs |
 | **Full** | Round things, like a person's picture or a count |
@@ -54,13 +56,18 @@ You rarely choose a corner yourself. Every part already has the right one.
 
 ### Nested corners
 
-A part inside a card gets a smaller corner than the card. The two lines then follow each other.
+Something inside a card gets a smaller corner than the card. The two lines then follow each other.
 
 ### Customization
 
 Corners say something about your product. Round feels friendly, and straight feels strict. Change them in one place.
 
-<Sample><Parts /><ThemeProvider theme={square}><Parts /></ThemeProvider></Sample>
+<ThemeProvider theme={LightTheme}><Example>
+  <Stack gap="spacing-component-large">
+    <Examples />
+    <ThemeProvider theme={square}><Examples /></ThemeProvider>
+  </Stack>
+</Example></ThemeProvider>
 
 People's pictures stay round in this example, because only the first three corners changed.
 
@@ -86,16 +93,16 @@ const rounder = createTheme({
   name: 'Rounder',
   colorScheme: 'light',
   overrides: {
-    'radius-component-sm': '8px',
-    'radius-component-md': '12px',
-    'radius-component-lg': '20px',
+    'radius-component-small': '8px',
+    'radius-component-medium': '12px',
+    'radius-component-large': '20px',
   },
 });
 
 export function App() {
   return (
     <AppProvider theme={rounder}>
-      <Button>Book a class</Button>
+      <Button>Add to calendar</Button>
     </AppProvider>
   );
 }
@@ -103,7 +110,7 @@ export function App() {
 
 ## Rules
 
-- Use `radius-component-*`. Never use a primitive step such as `radius-xl` in your own parts.
+- Use `radius-component-*`. Never use a primitive step such as `radius-xlarge` in your own components.
 - Use `overrides` to set each corner. `baseRadius` gives small and medium the same one, and leaves large as it is.
 - Always write a unit, also for zero: `0px`.
 
@@ -111,12 +118,12 @@ export function App() {
 
 | Token | Value | For |
 |-------|-------|-----|
-| `radius-component-sm` | 4px | Checkbox, small buttons, tooltip, tabs, skeleton |
-| `radius-component-md` | 8px | Button, fields, menu, alert, toast, tag, table |
-| `radius-component-lg` | 12px | Card, dialog, modal, sheet, tile, file upload |
+| `radius-component-small` | 4px | Checkbox, small buttons, tag, tabs, skeleton |
+| `radius-component-medium` | 8px | Button, fields, alert, toast, tooltip, large tags, table |
+| `radius-component-large` | 12px | Card, menu, popover, dialog, modal, sheet, tile, file upload |
 | `radius-component-full` | 9999px | Avatar, badge, radio, toggle, progress bar |
 
-Most components also have a token of their own, such as `button-radius` or `card-radius`. Set it to change one kind of part.
+Most components also have a token of their own, such as `button-radius` or `card-radius`. Set it to change one kind of component.
 
 ## Known limits
 

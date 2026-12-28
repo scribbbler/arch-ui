@@ -7,49 +7,41 @@ keywords: [countdown button, undo button, timer]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { ButtonTimed } from '../../../../packages/components/src/ButtonTimed';
-import { Inline } from '../../../../packages/components/src/Inline';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
-);
-
-export const Hold = () => {
-  const [round, setRound] = useState(0);
-  const [isDone, setIsDone] = useState(false);
-  if (isDone) return <Button kind="secondary" onClick={() => { setIsDone(false); setRound(round + 1); }}>Start again</Button>;
-  return <ButtonTimed key={round} initialTime={30} moreTime={30} onTimeout={() => setIsDone(true)} onClick={() => setIsDone(true)}>Confirm my wheel</ButtonTimed>;
-};
-
-export const Pause = () => {
-  const [isPaused, setIsPaused] = useState(true);
-  return <Row><ButtonTimed kind="secondary" initialTime={60} isPaused={isPaused} onTimeout={() => setIsPaused(true)}>Undo</ButtonTimed><Button kind="tertiary" isSelected={isPaused} onClick={() => setIsPaused(!isPaused)}>Pause</Button></Row>;
-};
+import { Sample } from '@site/src/components/Samples';
+import { HoldSeat, NarrowSeats, PauseUndo, TimedStates, WideSeats } from '@site/src/samples/timed-button';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Hold /></Demo>
+<Sample>
+  <HoldSeat />
+</Sample>
 
-Press the button beside it to get more time.
+Press "Add 30 seconds" to get more time.
 
-## When to use
+**Common alternative names**
+
+Countdown button, timer button, undo button
+
+## Anatomy
+
+A [button](/components/button) with the time that is left after its words, and a layer that moves across it. A second button can add time.
+
+## Usage
+
+The time on the button says how long people have. They can press it at any moment, and don't have to wait for zero.
+
+### When to use
 
 - Something happens by itself unless people stop it, like "Undo".
-- You hold something for people for a short time, like a wheel.
+- You hold something for people for a short time, like a seat or a ticket.
 
-## When to use something else
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -57,6 +49,29 @@ Press the button beside it to get more time.
 | Something big or hard to undo | A [dialog](/components/dialog), with no countdown |
 
 ## Behavior
+
+### States
+
+<TimedStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Counting** | The number goes down each second, and the layer gets shorter. |
+| **Paused** | The number and the layer stand still. |
+| **Disabled** | A faded button without the layer. The clock stands still. |
+| **Hover, pressed and focus** | The same as for any [button](/components/button). |
+
+### Width
+
+It is as wide as its words and the number.
+
+### Wrapping and truncation
+
+Its words stay on one line. The button for more time goes below it when there is no room.
+
+### Motion
+
+The layer moves without a break. If someone has asked for less motion, it moves once a second.
 
 ### More time
 
@@ -66,16 +81,35 @@ Some people read, type or decide more slowly. If running out of time costs them 
 
 Stop the clock while people do something else, like reading the rules. They can still press the button.
 
-<Demo><Pause /></Demo>
+<Sample>
+  <PauseUndo />
+</Sample>
 
 ## Best practices
 
 - **Take the button away once people have pressed it.** Pressing it doesn't stop the clock.
-- **Give people five seconds or more.** In less, most can't read and react.
+- **Give people five seconds or more.** In less, most can't react. If there is something to read, give more.
 
 ## Accessibility
 
-People who listen to the screen hear the time at the start, near the end, and after adding some. They don't hear every second. If someone has asked for less motion, the bar moves once a second.
+- People who listen to the screen hear the time at the start, near the end, and after adding some. They don't hear every second.
+- The time is a number too, so nobody has to judge a moving layer.
+
+## Examples
+
+A seat at the theater on two screens. It is free again when the time is up.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSeats />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSeats />
+</Sample>
 
 ## Related components
 
@@ -86,11 +120,32 @@ People who listen to the screen hear the time at the start, near the end, and af
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A [Button](/components/button) with the time that is left after its words, and a layer that moves across it.
+### Sizes
 
-## Colors
+The heights, the padding and the text are those of [Button](/components/button).
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Between the button and the one for more time': '.superui-button-timed-row',
+  }}
+  columns={{
+    Space: 'gap',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Layer** | As long as the countdown |
+| **Layer with reduced motion** | One step a second |
+
+## Type and color
 
 <SpecTable
   label="Type"
@@ -108,16 +163,22 @@ A [Button](/components/button) with the time that is left after its words, and a
 
 Danger primary, the only one left, has a see-through black layer over its red: `color-background-progress`.
 
-## Tokens
+The rest comes from the tokens of [Button](/components/button).
 
-The rest comes from the tokens of [Button](/components/button?tab=specs#tokens).
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The label, and the seconds that are left |
+| **Role** | A button |
+| **Time** | At the start, at 30 and 10 seconds if half the time or more has passed, and after adding time |
+| **Layer** | Nothing |
+| **More time** | A button, such as "Add 30 seconds" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 Use the verb for what the button does, not for the time. The seconds are added for you.
 
@@ -126,40 +187,10 @@ Use the verb for what the button does, not for the time. The seconds are added f
 | Instead of | Write |
 |------------|-------|
 | 10 seconds left | Undo |
-| OK | Confirm my wheel |
+| OK | Confirm my seat |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { ButtonTimed } from '@superuikit/components';
-
-export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onRelease: () => void }) {
-  const [isOpen, setIsOpen] = useState(true);
-  if (!isOpen) return null;
-  return (
-    <ButtonTimed
-      initialTime={60}
-      moreTime={30}
-      onTimeout={() => { setIsOpen(false); onRelease(); }}
-      onClick={() => { setIsOpen(false); onConfirm(); }}
-    >
-      Confirm my wheel
-    </ButtonTimed>
-  );
-}
-```
-
-## Rules
-
-- Always remove the button after a press. The countdown goes on until you do.
-- Use `onTimeout` for what happens at zero. It never calls `onClick`.
-- Set `moreTime` unless nothing is lost at zero.
-- Use `isPaused` to pause. `disabled` pauses too, but nobody can press it then.
 
 ## Props
 
@@ -168,7 +199,7 @@ export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onR
 | `initialTime` | `number` | Required | Countdown duration in seconds. Changing it restarts the countdown from the new value. |
 | `onTimeout` | `() => void` | Required | Called once when the countdown reaches zero. onClick is not called at zero, so do any automatic action here. |
 | `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'primary'` | Visual style. Same as the matching Button kind. Button's minimal kind is not supported. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size. Same heights, padding, and text as Button. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | Size. Same heights, padding, and text as Button. |
 | `disabled` | `boolean` | `false` | Disables the button, pauses the countdown, and hides the overlay. Enabling it again resumes from the same point. |
 | `children` | `ReactNode` |  | Button label. The seconds left are added after it. |
 | `onClick` | `MouseEventHandler<HTMLButtonElement>` |  | Called when the user activates the button. It doesn't stop the countdown: unmount or disable the button if onTimeout should no longer run. |
@@ -180,18 +211,70 @@ export function HoldWheel({ onConfirm, onRelease }: { onConfirm: () => void; onR
 
 `ref` and `className` belong to the main button. With `moreTime`, a `span` holds both buttons.
 
-## Keyboard and screen readers
+## Basic usage
+
+A button that holds a seat for a minute, and lets people add time.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { ButtonTimed } from '@superuikit/components';
+
+export function HoldSeat({ onConfirm, onRelease }: { onConfirm: () => void; onRelease: () => void }) {
+  const [isOpen, setIsOpen] = useState(true);
+  if (!isOpen) return null;
+  return (
+    <ButtonTimed
+      initialTime={60}
+      moreTime={30}
+      onTimeout={() => { setIsOpen(false); onRelease(); }}
+      onClick={() => { setIsOpen(false); onConfirm(); }}
+    >
+      Confirm my seat
+    </ButtonTimed>
+  );
+}
+```
+
+### Rules
+
+- Always remove the button after a press. The countdown goes on until you do.
+- Use `onTimeout` for what happens at zero. It never calls `onClick`.
+- Set `moreTime` unless nothing is lost at zero.
+- Use `isPaused` to pause. `disabled` pauses too, but nobody can press it then.
+
+## Variants
+
+### Clock that waits
+
+```tsx
+<ButtonTimed kind="secondary" initialTime={60} isPaused={isReading} onTimeout={close} onClick={undo}>
+  Undo
+</ButtonTimed>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the button, and then to the one for more time |
+| `Enter`, `Space` | Presses it |
+
+## Accessibility implementation
 
 - The seconds left are in the button's name. Announcements come at the start, at 30 and 10 seconds if half the time or more has passed, and after adding time.
-- The bar is hidden from screen readers.
+- The layer that moves is hidden from screen readers.
 - A time limit people can't extend fails WCAG 2.2.1.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
 - The countdown runs in the page. After a reload it starts again.
 - People can add time as often as they like. If you need a limit, count in `onMoreTime`.
 - There is no `minimal` kind.
-
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

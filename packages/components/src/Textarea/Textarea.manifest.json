@@ -1,11 +1,15 @@
 {
   "name": "Textarea",
   "version": "1.0.0",
-  "description": "A multi-line text input component. Mirrors the ARIA integration of Input: when placed inside a FormControl it inherits id, required, disabled, and invalid state. Supports rows, resize behaviour, an autoResize mode that grows with content, and three size variants.",
+  "description": "A multi-line text input component. Mirrors the ARIA integration of Input: when placed inside a FormControl it inherits id, required, disabled, and invalid state. Supports rows, resize behaviour, an autoResize mode that grows with content, and four sizes.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter (newline)"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter (newline)"
+    ],
     "ariaAttributes": [
       "aria-required",
       "aria-disabled",
@@ -20,7 +24,7 @@
       "aria-required is set when the FormControl is required.",
       "aria-invalid is set when the FormControl is invalid.",
       "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
-      "Minimum touch target is met for md and lg sizes.",
+      "Minimum touch target is met for medium and large sizes.",
       "The clear button is in the tab order, after the field.",
       "While loading, the description of the field ends with \"Loading\"."
     ]
@@ -52,8 +56,8 @@
       "description": "Shows a positive (success/valid) border style."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Controls padding and font size. Mirrors the Input size tokens."
     },
     "disabled": {
@@ -97,10 +101,10 @@
     }
   },
   "sizes": {
-    "xs": "For dense layouts.",
-    "sm": "Small text and padding.",
-    "md": "The default.",
-    "lg": "Large text and padding."
+    "xsmall": "For dense layouts.",
+    "small": "Small text and padding.",
+    "medium": "The default.",
+    "large": "Large text and padding."
   },
   "usage": {
     "do": [
@@ -136,15 +140,14 @@
     "color-icon-success",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-xsmall",
     "size-icon-medium",
-    "size-icon-small",
-    "spacing-component-lg",
-    "spacing-component-sm",
-    "spacing-component-xs",
-    "spacing-control-gap",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap-small",
+    "spacing-field-icon-gap",
     "spacing-field-padding-x",
     "spacing-field-padding-y",
     "spacing-focus-offset",

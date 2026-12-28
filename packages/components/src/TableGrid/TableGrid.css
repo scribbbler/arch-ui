@@ -7,7 +7,6 @@
   display: grid;
   grid-template-columns: var(--superui-table-grid-columns);
   inline-size: 100%;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
   border: var(--border-width-default) solid var(--table-border);
   border-radius: var(--table-radius);
@@ -38,10 +37,11 @@
 .superui-table-grid__header {
   padding-block: var(--table-padding-y-small);
   padding-inline: var(--table-padding-x);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--table-header-text);
-  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 .superui-table-grid--pinned-header .superui-table-grid__header {
@@ -69,8 +69,21 @@
   padding-block: var(--table-padding-y-small);
   padding-inline: var(--table-padding-x);
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
   border-block-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+/* The words in a small field line up with the words beside it. The field reaches into the space of the cell. */
+.superui-table-grid__cell > .superui-input-wrapper:has(> .superui-input--xsmall) {
+  margin-block: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-control-xsmall)) / 2);
+}
+
+.superui-table-grid__cell > .superui-input-wrapper:has(> .superui-input--small) {
+  margin-block: max(
+    -1 * var(--table-padding-y-small),
+    (var(--typography-scale-paragraph-small-line-height) - var(--size-control-small)) / 2
+  );
 }
 
 .superui-table-grid__cell--span {
@@ -80,17 +93,17 @@
 
 /* ─── Sizes ─────────────────────────────────────────────────────────────────── */
 
-:is(.superui-table-grid--md, .superui-table-grid--md > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
-.superui-table-grid--md .superui-table-sort {
+:is(.superui-table-grid--medium, .superui-table-grid--medium > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
+.superui-table-grid--medium .superui-table-sort {
   padding-block: var(--table-padding-y-medium);
 }
 
-:is(.superui-table-grid--lg, .superui-table-grid--lg > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
-.superui-table-grid--lg .superui-table-sort {
+:is(.superui-table-grid--large, .superui-table-grid--large > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
+.superui-table-grid--large .superui-table-sort {
   padding-block: var(--table-padding-y-large);
 }
 
-.superui-table-grid--sm .superui-table-sort {
+.superui-table-grid--small .superui-table-sort {
   padding-block: var(--table-padding-y-small);
 }
 

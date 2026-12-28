@@ -37,9 +37,9 @@
       "description": "Text label displayed on or near the marker."
     },
     "size": {
-      "type": "'xxs' | 'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Controls the marker size. 'xs' and 'xxs' are plain dots for a crowded map. They lie on the spot itself, and the label, icon and badge only name them."
+      "type": "'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Controls the marker size. 'xsmall' and 'xxsmall' are plain dots for a crowded map. They lie on the spot itself, and the label, icon and badge only name them."
     },
     "shape": {
       "type": "'circle' | 'square'",
@@ -149,7 +149,7 @@
     "labels": {
       "type": "Partial<MapMarkerLabels>",
       "default": "{ marker: 'Map marker', move: 'Press the arrow keys to move. Hold Shift for small steps. Press Escape to put it back.' }",
-      "description": "Override default labels for internationalisation."
+      "description": "Your own words, for example in another language."
     },
     "className": {
       "type": "string",
@@ -166,8 +166,8 @@
       "Use consistent sizing across markers in the same view.",
       "Use getMapMarkerAnchor to tell a map which point touches the ground.",
       "Show the same places in a list too. A map is hard to use without sight.",
-      "Use size 'xs' or 'xxs' when many places show at once, and a larger one for the chosen place.",
-      "Say what endEnhancer means in aria-label, such as \"Studio, 4.8 stars\"."
+      "Use size 'xsmall' or 'xxsmall' when many places show at once, and a larger one for the chosen place.",
+      "Say what endEnhancer means in aria-label, such as \"Café, 4.8 stars\"."
     ],
     "dont": [
       "Do not use MapMarker for general icons — use Icon components instead.",
@@ -199,11 +199,11 @@
     "map-marker-max-width",
     "map-marker-ring-selected",
     "map-marker-shadow",
-    "map-marker-size-dot",
-    "map-marker-size-dot-small",
-    "map-marker-size-small",
     "map-marker-size-xsmall",
     "map-marker-size-xxsmall",
+    "map-marker-size-large",
+    "map-marker-size-medium",
+    "map-marker-size-small",
     "map-marker-stem-long",
     "map-marker-stem-medium",
     "map-marker-stem-short",
@@ -211,8 +211,8 @@
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "radius-component-full",
-    "radius-component-md",
-    "radius-component-sm",
+    "radius-component-medium",
+    "radius-component-small",
     "size-container-xxsmall",
     "size-icon-large",
     "size-icon-medium",
@@ -222,17 +222,23 @@
     "size-mark-xsmall",
     "size-scale-selected-subtle",
     "size-target-minimum",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
+    "typography-emphasis-medium",
     "typography-family-body",
     "typography-line-height-single",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height",
     "typography-scale-label-xsmall-font-size",
     "typography-scale-label-xsmall-font-weight",
-    "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
     "z-semantic-raised"
   ],

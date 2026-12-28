@@ -51,19 +51,19 @@ describe('Badge — variants', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('Badge — sizes', () => {
-  it('applies the "sm" size class', () => {
-    render(<Badge size="sm">Small</Badge>);
-    expect(screen.getByText('Small')).toHaveClass('superui-badge--sm');
+  it('applies the "small" size class', () => {
+    render(<Badge size="small">Small</Badge>);
+    expect(screen.getByText('Small')).toHaveClass('superui-badge--small');
   });
 
-  it('applies the "md" size class', () => {
-    render(<Badge size="md">Medium</Badge>);
-    expect(screen.getByText('Medium')).toHaveClass('superui-badge--md');
+  it('applies the "medium" size class', () => {
+    render(<Badge size="medium">Medium</Badge>);
+    expect(screen.getByText('Medium')).toHaveClass('superui-badge--medium');
   });
 
-  it('defaults to size="md"', () => {
+  it('defaults to size="medium"', () => {
     render(<Badge>Default</Badge>);
-    expect(screen.getByText('Default')).toHaveClass('superui-badge--md');
+    expect(screen.getByText('Default')).toHaveClass('superui-badge--medium');
   });
 });
 
@@ -118,8 +118,8 @@ describe('Badge — accessibility', () => {
     }
   });
 
-  it('passes axe for sm size', async () => {
-    const { container } = render(<Badge size="sm">Small</Badge>);
+  it('passes axe for small size', async () => {
+    const { container } = render(<Badge size="small">Small</Badge>);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

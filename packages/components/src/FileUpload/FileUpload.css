@@ -18,7 +18,7 @@
   width: 100%;
   color: var(--color-text-default);
   display: block;
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-small);
 }
 
 .superui-file-upload__label--disabled {
@@ -32,9 +32,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-component-sm);
-  padding-block: var(--spacing-component-lg);
-  padding-inline: var(--spacing-component-md);
+  gap: var(--spacing-component-small);
+  padding: var(--spacing-component-large);
   min-block-size: var(--file-upload-min-height);
 
   background-color: var(--file-upload-bg);
@@ -49,6 +48,11 @@
   transition:
     background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
     border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+/* Lines of text belong together. The gap keeps them apart, not the browser's own margins. */
+.superui-file-upload__zone :where(p) {
+  margin: 0;
 }
 
 /* ─── Hover state ────────────────────────────────────────────────────────────── */
@@ -125,8 +129,8 @@
   margin: 0;
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
-  padding-block: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
+  padding-block: var(--spacing-component-medium);
 }
 
 .superui-file-upload__item:not(:last-child) {
@@ -137,16 +141,22 @@
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--spacing-inline-xs);
+  gap: var(--spacing-inline-xsmall);
   min-width: 0;
 }
 
 .superui-file-upload__item-name {
   color: var(--color-text-default);
-  font-size: var(--typography-scale-label-small-font-size);
+  font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-emphasis-medium);
-  line-height: var(--typography-scale-label-small-line-height);
+  line-height: var(--typography-scale-label-medium-line-height);
   overflow-wrap: anywhere;
+}
+
+/* Less room for each file, so smaller text. */
+:is(.superui-file-upload__list--compact, .superui-file-upload__list--grid) .superui-file-upload__item-name {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
 /* On a narrow screen, "Try again" goes below the problem. */
@@ -155,7 +165,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-inline-xs) var(--spacing-component-md);
+  gap: var(--spacing-inline-xsmall) var(--spacing-component-medium);
 }
 
 .superui-file-upload__item-status {
@@ -199,7 +209,7 @@
   inline-size: var(--size-media-medium);
   block-size: var(--size-media-medium);
   overflow: hidden;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-background-subtle);
   color: var(--color-icon-default);
 }
@@ -218,9 +228,9 @@
 /* ─── Compact rows ───────────────────────────────────────────────────────────── */
 
 .superui-file-upload__list--compact .superui-file-upload__item {
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   min-block-size: var(--size-control-small);
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
 }
 
 .superui-file-upload__list--compact .superui-file-upload__preview {
@@ -234,7 +244,7 @@
   flex-flow: row wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-inline-xs) var(--spacing-component-md);
+  gap: var(--spacing-inline-xsmall) var(--spacing-component-medium);
 }
 
 /* The progress bar gets a line of its own. */
@@ -247,7 +257,7 @@
 .superui-file-upload__list--grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--file-upload-tile-width)), 1fr));
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }
 
 .superui-file-upload__list--grid .superui-file-upload__item {
@@ -255,7 +265,7 @@
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   padding: 0;
   border: none;
 }
@@ -270,23 +280,28 @@
   aspect-ratio: 1;
 }
 
+/* The words of "Try again" start where the other words do. */
+.superui-file-upload__list--grid .superui-file-upload__item-row > .superui-button {
+  margin-inline-start: calc(-1 * var(--spacing-control-padding-x-small));
+}
+
 /* Two classes win over the button's own place in the row. */
 .superui-file-upload__list--grid .superui-file-upload__remove {
   position: absolute;
-  inset-block-start: var(--spacing-component-sm);
-  inset-inline-end: var(--spacing-component-sm);
+  inset-block-start: var(--spacing-component-small);
+  inset-inline-end: var(--spacing-component-small);
 }
 
 /* ─── In place of the zone ───────────────────────────────────────────────────── */
 
 .superui-file-upload__list--in-place:not(.superui-file-upload__list--grid) .superui-file-upload__item {
-  padding: var(--spacing-component-md);
+  padding: var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--file-upload-border);
   border-radius: var(--file-upload-radius);
 }
 
 .superui-file-upload__list--in-place:not(.superui-file-upload__list--grid) .superui-file-upload__item + .superui-file-upload__item {
-  margin-block-start: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-small);
 }
 
 /* ─── Hint text — ParagraphSmall, contentTertiary ────────────────────────────── */
@@ -305,7 +320,7 @@
   color: var(--color-text-danger);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 /* Lines up with the first line of text. */
@@ -322,7 +337,7 @@
 
 .superui-file-upload__zone ~ .superui-file-upload__list,
 .superui-file-upload__error ~ .superui-file-upload__list {
-  margin-block-start: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-small);
 }
 
 /* ─── Progress message ───────────────────────────────────────────────────────── */

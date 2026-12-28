@@ -37,7 +37,7 @@ const Routes = () => {
       ))}
       <PlaceMarker name="Bus stop" size="small" showName={false} position={{ x: 10, y: 20 }} />
       <LocationDot position={{ x: 40, y: 96 }} heading={90} />
-      <MapMarker hasOutline label="Studio" position={{ x: 300, y: 236 }} />
+      <MapMarker hasOutline label="Office" position={{ x: 300, y: 236 }} />
       {routes.map(({ id, points, text, detail }) => (
         <MapLabel
           key={id}

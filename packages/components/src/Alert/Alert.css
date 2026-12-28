@@ -39,6 +39,11 @@
   font-weight: var(--alert-title-weight);
 }
 
+/* Close to its title, but a line of its own. */
+.superui-alert__title + .superui-alert__description {
+  margin-block-start: var(--spacing-component-xsmall);
+}
+
 .superui-alert__description {
   display: block;
 }
@@ -48,42 +53,43 @@
 .superui-alert__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
 }
 
 /* Lines the first word up with the text above. */
 .superui-alert__body > .superui-alert__actions {
-  margin-block: var(--spacing-component-xs) calc(-1 * var(--spacing-component-xs));
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  margin-block: var(--spacing-component-xsmall) calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
-/* Beside the text. A narrow window has no room for that, so there they go under it. */
-.superui-alert__body + .superui-alert__actions {
-  flex-shrink: 0;
+/* Beside the text, until that gets too narrow. Then they wrap and go under it. The buttons have
+   some space before their words. The margin takes it away under the text, and the gap gives it
+   back beside the text. */
+.superui-alert__row {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: calc(var(--alert-gap) + var(--spacing-component-small));
+  row-gap: var(--spacing-component-xsmall);
+  min-inline-size: 0;
 }
 
-@media (width < 600px) {
-  .superui-alert:has(> .superui-alert__actions) {
-    flex-wrap: wrap;
-  }
+.superui-alert__row > .superui-alert__body {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+}
 
-  .superui-alert__body + .superui-alert__actions {
-    order: 1;
-    flex-shrink: 1;
-    inline-size: 100%;
-    margin-block: calc(-1 * var(--spacing-component-xs));
-    margin-inline-start: calc(-1 * var(--spacing-component-sm));
-  }
-
-  .superui-alert__icon + .superui-alert__body + .superui-alert__actions {
-    margin-inline-start: calc(var(--alert-icon-size) + var(--alert-gap) - var(--spacing-component-sm));
-  }
+.superui-alert__row > .superui-alert__actions {
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-alert .superui-alert__action {
   flex-shrink: 1;
   min-inline-size: 0;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -114,14 +120,13 @@
   color: inherit;
 }
 
-/* A larger area to press than the button you see. */
+/* A larger area to press than the button you see. It ends before anything beside it. */
 .superui-alert .superui-alert__close::before {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: var(--size-target-minimum);
-  block-size: var(--size-target-minimum);
-  min-block-size: 0;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 
@@ -143,7 +148,7 @@
 .superui-alert--info {
   border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--info .superui-alert__icon {
@@ -155,7 +160,7 @@
 .superui-alert--success {
   border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--success .superui-alert__icon {
@@ -167,7 +172,7 @@
 .superui-alert--warning {
   border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--warning .superui-alert__icon {
@@ -179,7 +184,7 @@
 .superui-alert--danger {
   border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 .superui-alert--danger .superui-alert__icon {

@@ -34,8 +34,8 @@
       "description": "Called with the digits only."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "'default'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
       "description": "Height and text size."
     },
     "error": {

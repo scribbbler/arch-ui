@@ -7,7 +7,7 @@ import { readSource } from './cascade';
 
 export interface CodeProp {
   isRequired: boolean;
-  /** The words it takes, such as 'sm' and 'md', if its type is a list of words. */
+  /** The words it takes, such as 'small' and 'medium', if its type is a list of words. */
   values: string[];
 }
 
@@ -64,7 +64,7 @@ function getNamedMembers(name: string): Members {
   return new Map([...parents, ...found.members.flatMap(getMember)]);
 }
 
-/** `'sm' | 'md'` as a list. Empty for every other type. */
+/** `'small' | 'medium'` as a list. Empty for every other type. */
 function getWords(node: ts.TypeNode | undefined): string[] {
   if (!node) return [];
   if (ts.isLiteralTypeNode(node) && ts.isStringLiteral(node.literal)) return [node.literal.text];

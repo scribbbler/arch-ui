@@ -77,8 +77,8 @@
       "description": "Lets screen readers jump to the search. Turn it off for a search inside something else."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "\"md\"",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "The height: 28, 36, 48 or 56px."
     },
     "loading": {
@@ -150,7 +150,7 @@
     },
     {
       "title": "Search on a server",
-      "code": "<SearchField aria-label=\"Search glazes\" loading={isSearching} onSearch={findGlazes} />"
+      "code": "<SearchField aria-label=\"Search files\" loading={isSearching} onSearch={findFiles} />"
     }
   ],
   "relatedComponents": [

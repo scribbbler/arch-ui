@@ -36,8 +36,8 @@ export interface AiIntroProps extends Omit<React.HTMLAttributes<HTMLElement>, 't
  *
  * @example
  * <AiIntro
- *   title="Meet the studio helper"
- *   can={['Find a class that suits you']}
+ *   title="Meet the help assistant"
+ *   can={['Find an order or an invoice']}
  *   cannot={['Book or cancel for you']}
  *   onDone={rememberIntro}
  * />
@@ -91,7 +91,7 @@ const AiIntro = forwardRef<HTMLElement, AiIntroProps>(function AiIntro(
       {children && <div className="superui-ai-intro__more">{children}</div>}
       {onDone && (
         <Button
-          size="compact"
+          size="small"
           className="superui-ai-intro__done"
           onClick={(event: React.MouseEvent) => {
             onDone();

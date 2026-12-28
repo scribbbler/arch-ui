@@ -21,7 +21,7 @@
       "$type": "color"
     },
     "border": {
-      "$value": "{color.border.control}",
+      "$value": "{color.border.on-surface}",
       "$type": "color"
     },
     "bg-selected": {
@@ -37,7 +37,7 @@
       "$type": "color"
     },
     "shadow": {
-      "$value": "{shadow.component.sm}",
+      "$value": "{shadow.floating.small}",
       "$type": "shadow"
     }
   }

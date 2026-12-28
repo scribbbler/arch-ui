@@ -7,76 +7,53 @@ keywords: [dropdown, flyout, filter panel]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { Popover } from '../../../../packages/components/src/Popover';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Panel = ({children, onDone}) => (
-  <div style={{display: 'grid', gap: 'var(--spacing-component-md)', padding: 'var(--spacing-component-lg)'}}>
-    {children}
-    <Button size="compact" onClick={onDone}>Done</Button>
-  </div>
-);
-
-export const GlazePopover = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isFood, setIsFood] = useState(true);
-  return (
-    <Popover isOpen={isOpen} onClose={() => setIsOpen(false)} content={
-      <Panel onDone={() => setIsOpen(false)}>
-        <Checkbox checked={isFood} onChange={() => setIsFood(!isFood)}>Only food safe</Checkbox>
-      </Panel>
-    }>
-      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Glaze options</Button>
-    </Popover>
-  );
-};
-
-export const FilterPopover = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [days, setDays] = useState({ Monday: true, Tuesday: true, Friday: true });
-  return (
-    <>
-      <Popover isBlocking={false} closeOnOutsideClick={false} align="start" isOpen={isOpen} onClose={() => setIsOpen(false)} content={
-        <Panel onDone={() => setIsOpen(false)}>
-          {Object.keys(days).map((day) => (
-            <Checkbox key={day} checked={days[day]} onChange={() => setDays({ ...days, [day]: !days[day] })}>{day}</Checkbox>
-          ))}
-        </Panel>
-      }>
-        <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Days</Button>
-      </Popover>
-      <span>Classes on: {Object.keys(days).filter((day) => days[day]).join(', ') || 'no days'}</span>
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { FilterMessages, MeetingDays, PersonPreview, RemindMe } from '@site/src/samples/popover';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><GlazePopover /></Demo>
+<Sample isRow>
+  <FilterMessages />
+</Sample>
+
+**Common alternative names**
+
+Dropdown, flyout, filter panel
+
+## Anatomy
+
+A small panel beside its anchor, the control that opened it. An arrow toward it is optional.
+
+## Usage
 
 Use a popover for one small thing that belongs to a button. People stay where they are, and the panel goes away when they're done.
 
-## Types
+### Types
 
-| Type | When to use |
-|------|-------------|
-| **Blocking** | People finish one small thing first. A click outside closes it. This is the usual type. |
-| **Non-blocking** | People look at the page while they use the panel, such as filters next to a list. |
-| **Hover** | A preview that is nice to have. Never put something there that people need. |
+Press a button to see the panel. For the last one, point at it.
 
-## When to use something else
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Blocking** | <FilterMessages size="small" label="Filter" /> | People finish one small thing first. A press outside closes it. This is the usual type. |
+| **Non-blocking** | <MeetingDays size="small" /> | People look at the page while they use the panel, such as filters next to a list. |
+| **Hover** | <PersonPreview size="small" /> | A preview that is nice to have. Never put something there that people need. |
+
+</div>
+
+### When to use
+
+- There are one or two small choices, such as a color or a reminder.
+- People need a short explanation with a link or a button in it.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -84,30 +61,58 @@ Use a popover for one small thing that belongs to a button. People stay where th
 | A list of actions | [Menu](/components/menu) |
 | A question people must answer | [Dialog](/components/dialog) |
 | A longer form | [Drawer](/components/drawer) or [Modal](/components/modal) |
+| Show people around, step by step | [Tour](/components/tour) |
 
 ## Behavior
+
+### Width
+
+The panel is as wide as what is in it. It always leaves a little room at both sides of the window.
+
+### Motion
+
+It fades in. If someone has asked their device for less motion, it is there at once.
 
 ### Non-blocking
 
 Try a day, and watch the text next to the button. The panel stays open until people close it.
 
-<Demo><FilterPopover /></Demo>
+<Sample isRow>
+  <MeetingDays hasText />
+</Sample>
 
 ### Done button
 
-Add a "Done" button. Not everyone knows that a click outside or the Escape key closes a panel.
+Add a "Done" button. Not everyone knows that a press outside or the Escape key closes a panel.
 
 ## Best practices
 
 - **Check it near the edge of the window.** You choose a side, and the panel takes another one when there is no room.
 - **Don't open a popover from a popover.** People lose track of where they are.
 - **Use a blocking popover inside a dialog.** Screen readers can miss a non-blocking one there.
+- **Keep first steps on one page.** The [tour](/components/tour) page says how.
+
+### Purpose
+
+### Buttons
+
+### Placement
 
 ## Accessibility
 
 - The keyboard goes into the panel when it opens, and back to the button when it closes.
 - The panel has the name of its button for people who use a screen reader. If that doesn't say what's inside, give it a name of its own.
 - Keep it small. On a phone, or with large text, a big panel covers everything.
+
+## Examples
+
+### A reminder
+
+Choose a time, and the line under the title changes. People see that it worked.
+
+<Sample isNarrow>
+  <RemindMe />
+</Sample>
 
 ## Related components
 
@@ -118,11 +123,23 @@ Add a "Done" button. Not everyone knows that a click outside or the Escape key c
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A small panel beside what opened it. A pointer toward it is optional.
+### Spacing
 
-## Sizes
+The space comes from what you put in it. Use 16px.
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Space inside': '.superui-popover__padding',
+  }}
+  columns={{
+    'On every side': 'padding',
+  }}
+/>
+
+### Edges and arrow
 
 <SpecTable
   label="Part"
@@ -139,7 +156,7 @@ A small panel beside what opened it. A pointer toward it is optional.
 <SpecTable
   label="Part"
   rows={{
-    Pointer: '.superui-popover__arrow',
+    Arrow: '.superui-popover__arrow',
   }}
   columns={{
     Width: 'inline-size',
@@ -147,9 +164,14 @@ A small panel beside what opened it. A pointer toward it is optional.
   }}
 />
 
-The panel has no padding of its own. What you put in it brings the space.
+### Timing
 
-## Colors
+| What | How long |
+|------|----------|
+| **Fading in** | 200ms |
+| **Waiting, for hover** | 200ms before it opens, and 200ms before it closes |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -163,18 +185,24 @@ The panel has no padding of its own. What you put in it brings the space.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The name of its button, unless you give it one |
+| **Role** | A dialog |
+| **Button that opens it** | That it opens a dialog, and if it is open now |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
+
+**Give the panel a name of its own** if the button doesn't say what's inside.
+
+## Button labels
 
 - **Use the button to say what opens:** "Filters", "Choose a day".
-- **Give the panel a name of its own** if the button doesn't say what's inside.
-- **Keep the text to a few lines.** On a phone, a big panel covers everything.
 - **End with "Done"** when people change something inside.
 
 | Instead of | Write |
@@ -182,56 +210,14 @@ The panel has no padding of its own. What you put in it brings the space.
 | Options | Filters |
 | Close popover | Done |
 
+## Length
+
+Keep the text to a few lines. On a phone, a big panel covers everything.
+
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Button, Checkbox, Popover } from '@superuikit/components';
-
-export function GlazeOptions() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [isFoodSafe, setIsFoodSafe] = useState(true);
-  return (
-    <Popover
-      isOpen={isOpen}
-      onClose={() => setIsOpen(false)}
-      content={
-        <div className="glaze-options">
-          <Checkbox checked={isFoodSafe} onChange={() => setIsFoodSafe(!isFoodSafe)}>
-            Only food safe
-          </Checkbox>
-          <Button size="compact" onClick={() => setIsOpen(false)}>Done</Button>
-        </div>
-      }
-    >
-      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Glaze options</Button>
-    </Popover>
-  );
-}
-```
-
-## Rules
-
-- Always keep `isOpen` in your app, and set it to `false` in `onClose`.
-- Always give one trigger that can take focus, and that passes on `ref`, `id` and ARIA attributes.
-- Set `aria-label`, or `aria-labelledby` with the id of a heading, when the name of the trigger doesn't describe the panel.
-- Use `onOpen` too with `triggerType="hover"`.
-- Never use `isBlocking={false}` inside a Dialog, Modal, Drawer or Sheet.
-- The panel has no padding of its own. Add it to your content.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Blocking | Nothing extra |
-| Non-blocking | `isBlocking={false}` |
-| Hover | `triggerType="hover"` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -250,18 +236,78 @@ export function GlazeOptions() {
 | `aria-label`, `aria-labelledby` | `string` | Name of the trigger | Names the panel |
 | `children` | `ReactElement` | Required | The trigger |
 
-## Keyboard and screen readers
+## Basic usage
+
+One choice and a "Done" button.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Checkbox, Popover } from '@superuikit/components';
+
+export function MessageFilter() {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isUnread, setIsUnread] = useState(true);
+  return (
+    <Popover
+      isOpen={isOpen}
+      onClose={() => setIsOpen(false)}
+      content={
+        <div className="message-filter">
+          <Checkbox checked={isUnread} onChange={() => setIsUnread(!isUnread)}>
+            Only unread
+          </Checkbox>
+          <Button size="small" onClick={() => setIsOpen(false)}>Done</Button>
+        </div>
+      }
+    >
+      <Button kind="secondary" onClick={() => setIsOpen(!isOpen)}>Filter messages</Button>
+    </Popover>
+  );
+}
+```
+
+### Rules
+
+- Always keep `isOpen` in your app, and set it to `false` in `onClose`.
+- Always give one trigger that can take focus, and that passes on `ref`, `id` and ARIA attributes.
+- Set `aria-label`, or `aria-labelledby` with the id of a heading, when the name of the trigger doesn't describe the panel.
+- Use `onOpen` too with `triggerType="hover"`.
+- Never use `isBlocking={false}` inside a Dialog, Modal, Drawer or Sheet.
+- The panel has no padding of its own. Add it to your content, or put your content in a `div` with the class `superui-popover__padding`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Blocking | Nothing extra |
+| Non-blocking | `isBlocking={false}` |
+| Hover | `triggerType="hover"` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter`, `Space` | On the trigger, open and close the panel, if your button does that |
+| `Escape` | Closes only what is on top |
+| `Tab` | Stays inside while the panel blocks the page. Otherwise it goes from the trigger into the panel, and past its end back to the page. |
+
+## Accessibility implementation
 
 - The panel is a `dialog`. It has `aria-modal` only while it blocks the page.
 - The trigger gets `aria-haspopup="dialog"`, `aria-expanded`, and `aria-controls` while open.
 - Escape closes only what is on top. Focus goes back to the trigger, unless people have moved on.
 - With `isBlocking={false}` and on hover, Tab goes from the trigger into the panel, and past its end back to the page. With nothing to use inside, focus stays on the trigger.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
 - The panel is as wide as its content, up to the window less 8px on each side.
 - A panel taller than the window scrolls with the page. If there is no room above or below, it covers part of the trigger.
-- With `isBlocking={false}`, a click outside also presses what is there.
+- With `isBlocking={false}`, a press outside also presses what is there.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

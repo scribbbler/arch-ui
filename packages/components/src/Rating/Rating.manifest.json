@@ -60,8 +60,8 @@
       "description": "Shows the rating, but nobody can change it now."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "\"md\"",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "Controls the size of each star icon."
     },
     "icon": {
@@ -84,7 +84,7 @@
     },
     "aria-label": {
       "type": "string",
-      "description": "What people rate, such as \"Rate this class\"."
+      "description": "What people rate, such as \"Rate this delivery\"."
     },
     "className": {
       "type": "string",
@@ -106,7 +106,7 @@
     "do": [
       "Always provide an accessible label via aria-label on the Rating component.",
       "Use readOnly mode for displaying aggregate ratings or user-submitted ratings.",
-      "Use the count prop to customise the scale (e.g. count=10 for a 1-10 scale)."
+      "Keep to five stars. More are hard to tell apart, so count is for a shorter scale."
     ],
     "dont": [
       "Do not use for binary like/dislike — use Toggle or a button pair instead.",
@@ -126,10 +126,9 @@
     "rating-icon-size",
     "size-icon-small",
     "size-icon-xlarge",
-    "size-scale-selected",
     "size-text-height",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "typography-emphasis-medium",
     "typography-line-height-single",

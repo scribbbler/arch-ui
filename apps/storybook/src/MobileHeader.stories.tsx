@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { MobileHeader } from '@superuikit/components';
+import { List, ListItem, ListItemLabel, MobileHeader } from '@superuikit/components';
 import { MoreVertIcon } from '@superuikit/icons/MoreVertIcon';
 
 const meta = {
@@ -31,9 +31,17 @@ export const WithAction: Story = {
   },
 };
 
+/** A main page has no way back, so the title starts at the edge of the page. */
+export const WithoutBackButton: Story = {
+  args: {
+    title: 'Orders',
+    actions: [{ label: 'More', icon: <MoreVertIcon />, onClick: () => {} }],
+  },
+};
+
 export const TwoActions: Story = {
   args: {
-    title: 'Edit the bowl',
+    title: 'Edit photo',
     onBack: () => {},
     actions: [
       { label: 'More', icon: <MoreVertIcon />, onClick: () => {} },
@@ -43,17 +51,21 @@ export const TwoActions: Story = {
 };
 
 export const LargeTitle: Story = {
-  args: { title: 'Your classes', titleSize: 'large', onBack: () => {} },
+  args: { title: 'Your orders', titleSize: 'large', onBack: () => {} },
   render: (args) => (
     <div>
       <MobileHeader {...args} />
-      {Array.from({ length: 40 }, (_, index) => (
-        <p key={index}>Class {index + 1}</p>
-      ))}
+      <List>
+        {Array.from({ length: 20 }, (_, index) => (
+          <ListItem key={index} endEnhancer={index < 2 ? 'On its way' : 'Delivered'}>
+            <ListItemLabel description={index % 4 ? `${1 + (index % 4)} items` : "1 item"}>Order {1020 - index}</ListItemLabel>
+          </ListItem>
+        ))}
+      </List>
     </div>
   ),
 };
 
 export const Floating: Story = {
-  args: { title: 'Kilns near you', isFloating: true, onBack: () => {} },
+  args: { title: 'Cafés near you', isFloating: true, onBack: () => {} },
 };

@@ -11,6 +11,7 @@ import React, {
   type RefObject,
 } from 'react';
 import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
@@ -43,7 +44,7 @@ import './Combobox.css';
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
 export type { ComboboxOption } from './comboboxOptions';
-export type ComboboxSize = 'mini' | 'compact' | 'default' | 'large';
+export type ComboboxSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export type ComboboxPhoneLayout = 'list' | 'sheet' | 'dialog';
 
@@ -89,7 +90,7 @@ export interface ComboboxProps {
   required?: boolean;
   /** Placeholder text. Defaults to 'Select...'. */
   placeholder?: string;
-  /** Size variant. Defaults to 'default'. */
+  /** Size variant. Defaults to 'medium'. */
   size?: ComboboxSize;
   /** Shows a positive (success) border style. Also inherited from FormControl. */
   positive?: boolean;
@@ -134,9 +135,9 @@ interface InsideProps {
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  mini: 'var(--size-control-xsmall)',
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -267,7 +268,7 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
     readOnly: readOnlyProp,
     required: requiredProp,
     placeholder: givenPlaceholder,
-    size = 'default',
+    size = 'medium',
     positive: positiveProp = false,
     error: errorProp = false,
     className,
@@ -746,7 +747,7 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
   /* Determine trailing state icon: loading > complete > incomplete */
   let stateIcon: React.ReactNode = null;
   if (loading) {
-    stateIcon = <Spinner size="xs" />;
+    stateIcon = <Spinner size="xsmall" />;
   } else if (complete) {
     stateIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
@@ -836,8 +837,9 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
             </span>
           </>
         ) : (
-          option.label
+          <span className="superui-combobox__text">{option.label}</span>
         )}
+        {isSelected && <CheckIcon className="superui-combobox__check" aria-hidden="true" />}
       </li>
     );
   };
@@ -1077,7 +1079,7 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
         onInputChange={changeText}
         known={knownOptions}
         isByPointer={panel.isByPointer}
-        size={size === 'large' ? 'large' : 'default'}
+        size={size === 'large' ? 'large' : 'medium'}
         {...{ options, filterOptions, multi, creatable, clearable, searchable, placeholder, loading, loadError }}
         onCreate={
           onCreate &&
@@ -1099,9 +1101,9 @@ const ComboboxField = forwardRef<HTMLDivElement, ComboboxProps & InsideProps>(fu
  *
  * @example
  * <Combobox
- *   options={[{ id: 'stoneware', label: 'Stoneware' }, { id: 'porcelain', label: 'Porcelain' }]}
- *   value={clay}
- *   onChange={setClay}
+ *   options={[{ id: 'design', label: 'Design' }, { id: 'sales', label: 'Sales' }]}
+ *   value={team}
+ *   onChange={setTeam}
  * />
  */
 const Combobox = ComboboxField as React.ForwardRefExoticComponent<

@@ -12,7 +12,7 @@ const meta = {
   args: {
     legend: 'Preferred size',
     name: 'size',
-    value: 'md',
+    value: 'medium',
     direction: 'vertical',
   },
 } satisfies Meta<typeof RadioGroup>;
@@ -22,9 +22,9 @@ type Story = StoryObj<typeof meta>;
 
 const RadioOptions = () => (
   <>
-    <Radio value="sm">Small</Radio>
-    <Radio value="md">Medium</Radio>
-    <Radio value="lg">Large</Radio>
+    <Radio value="small">Small</Radio>
+    <Radio value="medium">Medium</Radio>
+    <Radio value="large">Large</Radio>
   </>
 );
 
@@ -52,9 +52,9 @@ export const PartiallyDisabled: Story = {
   args: {
     children: (
       <>
-        <Radio value="sm">Small</Radio>
-        <Radio value="md" disabled>Medium (unavailable)</Radio>
-        <Radio value="lg">Large</Radio>
+        <Radio value="small">Small</Radio>
+        <Radio value="medium" disabled>Medium (unavailable)</Radio>
+        <Radio value="large">Large</Radio>
       </>
     ),
   },
@@ -64,12 +64,12 @@ export const PartiallyDisabled: Story = {
 
 export const Controlled: Story = {
   render: () => {
-    const [value, setValue] = useState('md');
+    const [value, setValue] = useState('medium');
     return (
       <RadioGroup legend="Controlled size" name="ctrl-size" value={value} onChange={setValue}>
-        <Radio value="sm">Small</Radio>
-        <Radio value="md">Medium</Radio>
-        <Radio value="lg">Large</Radio>
+        <Radio value="small">Small</Radio>
+        <Radio value="medium">Medium</Radio>
+        <Radio value="large">Large</Radio>
       </RadioGroup>
     );
   },
@@ -96,7 +96,7 @@ export const GroupError: Story = {
   render: () => {
     const [size, setSize] = useState('');
     return (
-      <RadioGroup legend="Size of the bowl" name="bowl" value={size} onChange={setSize} required errorMessage={size ? undefined : 'Pick a size.'}>
+      <RadioGroup legend="Size of the box" name="box" value={size} onChange={setSize} required errorMessage={size ? undefined : 'Pick a size.'}>
         <RadioOptions />
       </RadioGroup>
     );

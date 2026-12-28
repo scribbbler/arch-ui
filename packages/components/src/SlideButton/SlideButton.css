@@ -24,7 +24,7 @@
   min-block-size: var(--superui-slide-height);
   margin: 0;
   /* Room for the handle on both sides keeps the label in the center. */
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: calc(var(--superui-slide-height) + var(--slide-button-handle-gap));
 
   appearance: none;
@@ -77,7 +77,7 @@
 .superui-slide-button__handle {
   position: absolute;
   inset-block: 0;
-  inset-inline-start: calc(var(--superui-slide-position) * (100% - var(--superui-slide-handle-size)));
+  inset-inline-start: calc(var(--superui-slide-position, 0) * (100% - var(--superui-slide-handle-size)));
   display: flex;
   align-items: center;
   justify-content: center;

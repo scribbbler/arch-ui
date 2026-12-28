@@ -52,3 +52,19 @@ describe.each(['light', 'dark'] as const)('Drawer colors in the %s theme', (them
     }
   });
 });
+
+describe('Drawer corners', () => {
+  const corners = ['start-start', 'start-end', 'end-start', 'end-end'] as const;
+  it.each([
+    ['end', ['start-start', 'end-start']],
+    ['start', ['start-end', 'end-end']],
+    ['top', ['end-start', 'end-end']],
+    ['bottom', ['start-start', 'start-end']],
+  ] as const)('are round only inside the window: %s', (position, round) => {
+    render(<div data-testid="drawer" className={`superui-drawer superui-drawer--${position}`} />);
+    const resolve = createStyleResolver(['Drawer/Drawer.css']);
+    const found = corners.filter((corner) => resolve(screen.getByTestId('drawer'), `border-${corner}-radius`) !== '');
+    expect(found).toEqual(round);
+    expect(resolve(screen.getByTestId('drawer'), 'border-radius')).toBe('');
+  });
+});

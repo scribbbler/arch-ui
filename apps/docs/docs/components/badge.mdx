@@ -3,69 +3,117 @@ sidebar_label: Badge
 title: "Badge"
 description: "A badge is a tiny label with a number or a word."
 instead: "Should people press or remove it? Use a [tag](/components/tag)."
-keywords: [count, notification, dot, status]
+keywords: [count, notification dot, dot, status]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Avatar } from '../../../../packages/components/src/Avatar';
 import { Badge } from '../../../../packages/components/src/Badge';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)'}}>{children}</div>
-);
-
-export const Spot = ({children}) => <span style={{position: 'relative', display: 'inline-flex'}}>{children}</span>;
+import { Sample } from '@site/src/components/Samples';
+import {
+  BadgeColors,
+  BadgeInside,
+  BadgeLooks,
+  BadgePlaces,
+  Bills,
+  ManyMessages,
+  OpenMessages,
+} from '@site/src/samples/badge';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Row><Spot><Avatar name="Ada Park" /><Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" label="3 unread messages">3</Badge></Spot><Badge variant="success">Open</Badge><Badge label="12 classes">12</Badge></Row></Demo>
+<Sample isRow>
+  <BadgeLooks />
+</Sample>
 
-It says how many, or how things are.
+**Common alternative names**
 
-## Types
+Counter, notification dot, status label
 
-| Type | When to use |
-|------|-------------|
-| **Number** | People want to know how many. |
-| **Word** | One word says it, like "Open". |
-| **Dot** | It's enough to know that something is new. |
+## Anatomy
 
-### Colors and emphasis
+A small box with a number or a word. A dot has no words at all.
 
-<Demo><Row><Badge>Draft</Badge><Badge variant="info">New</Badge><Badge variant="success">Fired</Badge><Badge variant="warning">Drying</Badge><Badge variant="danger">Cracked</Badge></Row><br/><Row><Badge emphasis="strong">Draft</Badge><Badge emphasis="strong" variant="info">New</Badge><Badge emphasis="strong" variant="success">Fired</Badge><Badge emphasis="strong" variant="warning">Drying</Badge><Badge emphasis="strong" variant="danger">Cracked</Badge></Row></Demo>
+## Usage
 
-Soft is right in text and tables. Use strong on a picture or an icon, where it must stand out.
+A badge says how many, or how things are.
 
-## When to use something else
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Number** | <Badge label="12 tasks">12</Badge> | People want to know how many. |
+| **Word** | <Badge variant="success">Open</Badge> | One word says it, like "Open". |
+| **Dot** | <Badge dot variant="info" aria-label="New" /> | It's enough to know that something is new. |
+
+</div>
+
+#### Colors and emphasis
+
+Soft is right in text and tables.
+
+<Sample isRow>
+  <BadgeColors />
+</Sample>
+
+Strong is for a picture or an icon, where the badge must stand out.
+
+<Sample isRow>
+  <BadgeColors emphasis="strong" />
+</Sample>
+
+### When to use
+
+- Something is new, and people want to know how much.
+- One word says how things are, like "Paid".
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | Let people press or remove it | [Tag](/components/tag) |
 | Say that something happened | [Snackbar](/components/snackbar) |
 
+### Use cases
+
+#### Badge in a menu
+
+Press "Messages", and the badge goes away.
+
+<Sample isNarrow>
+  <OpenMessages />
+</Sample>
+
 ## Behavior
 
-### Large numbers
+### Wrapping and truncation
 
-Nobody needs to know that it's 1,204. "99+" says enough.
+A badge stays on one line. Large numbers are cut, because nobody needs to know that it's 1,204.
 
-<Demo><Row><Badge max={99} label="1,204 unread messages">1204</Badge></Row></Demo>
+<Sample isRow>
+  <ManyMessages />
+</Sample>
 
 ### Placement
 
-A badge can hang over any corner or the middle of any edge. On a photo, keep it inside, so nothing cuts it off.
+A badge can hang over any corner or the middle of any edge.
 
-<Demo><Row>{['topLeft', 'top', 'topRight', 'right', 'bottomRight', 'bottom', 'bottomLeft', 'left'].map((place, index) => <Spot key={place}><span style={{inlineSize: 'var(--size-media-large)', blockSize: 'var(--size-media-large)', borderRadius: 'var(--radius-component-md)', background: 'var(--color-background-muted)'}} /><Badge placement={place} variant="info" emphasis="strong">{index + 1}</Badge></Spot>)}</Row><br/><Spot><span style={{inlineSize: 'var(--size-container-xsmall)', blockSize: 'var(--size-media-xxlarge)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}} /><Badge placement="topLeft" isInside>New glaze</Badge></Spot></Demo>
+<Sample isRow>
+  <BadgePlaces />
+</Sample>
+
+On a photo, keep it inside, so nothing cuts it off.
+
+<Sample>
+  <BadgeInside />
+</Sample>
 
 ### Removal
 
@@ -73,12 +121,36 @@ Remove the badge when the number is zero, or once people have looked.
 
 ## Best practices
 
-- **Use few badges.** If everything is new, nothing is.
-- **Don't rely on color alone.** Add a word or an icon.
+- **Let people press the whole thing, not the badge.** It's far too small to press.
+- **Don't rely on [color](/foundations/color) alone.** Use a word too.
+
+### Purpose
+
+### Icons
+
+### Color
+
+### Feedback
 
 ## Accessibility
 
 A number alone means little when it's read aloud. Give it words, like "3 unread messages".
+
+## Examples
+
+A list of bills. The word says how each one is going.
+
+### Narrow
+
+<Sample isPhone>
+  <Bills />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Bills />
+</Sample>
 
 ## Related components
 
@@ -89,42 +161,56 @@ A number alone means little when it's read aloud. Give it words, like "3 unread 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A small box with a number or a word. A dot has no words at all.
+### Sizes
 
-## Sizes
+One figure sits in a circle. With more figures or a word, the badge gets wider.
 
-<SpecTable
-  label="Type"
-  rows={{
-    'Small (sm)': '.superui-badge.superui-badge--sm.superui-badge--pill',
-    'Medium (md)': '.superui-badge.superui-badge--md.superui-badge--pill',
-    'Notification circle': '.superui-badge.superui-badge--notification-circle',
-    'Hint dot': '.superui-badge.superui-badge--hint-dot',
-  }}
-  columns={{
-    Height: 'block-size',
-    'Font size': 'font-size ?? No text',
-    Corners: 'border-radius ?? None',
-  }}
-/>
-
-## Shapes
+### Corners
 
 <SpecTable
   label="Shape"
   rows={{
-    Rectangle: '.superui-badge.superui-badge--rectangle',
-    Pill: '.superui-badge.superui-badge--pill',
+    'Every badge': '.superui-badge.superui-badge--pill',
   }}
   columns={{
     Corners: 'border-radius',
-    'Side padding': 'padding-inline',
   }}
 />
 
-## Colors
+### Dot
+
+<SpecTable
+  label="Size"
+  rows={{
+    Small: '.superui-badge.superui-badge--small.superui-badge--dot',
+    Medium: '.superui-badge.superui-badge--medium.superui-badge--dot',
+  }}
+  columns={{
+    Badge: 'block-size',
+    'Dot inside': '.superui-badge__dot => inline-size',
+  }}
+/>
+
+## Type and color
+
+### Soft
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-badge.superui-badge--secondary.superui-badge--neutral',
+    Info: '.superui-badge.superui-badge--secondary.superui-badge--info',
+    Success: '.superui-badge.superui-badge--secondary.superui-badge--success',
+    Warning: '.superui-badge.superui-badge--secondary.superui-badge--warning',
+    Danger: '.superui-badge.superui-badge--secondary.superui-badge--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
 
 ### Strong
 
@@ -143,47 +229,64 @@ A small box with a number or a word. A dot has no words at all.
   }}
 />
 
-### Secondary
+## Screen readers
 
-<SpecTable
-  label="Color"
-  rows={{
-    Neutral: '.superui-badge.superui-badge--secondary.superui-badge--neutral',
-    Info: '.superui-badge.superui-badge--secondary.superui-badge--info',
-    Success: '.superui-badge.superui-badge--secondary.superui-badge--success',
-    Warning: '.superui-badge.superui-badge--secondary.superui-badge--warning',
-    Danger: '.superui-badge.superui-badge--secondary.superui-badge--danger',
-  }}
-  columns={{
-    Text: 'color',
-    Background: 'background-color',
-  }}
-/>
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **A word** | The word |
+| **A number** | The words you give it, like "3 unread messages" |
+| **A dot** | An image with the name you give it, like "New" |
+| **A new number** | Nothing. Use the [announcer](/components/announcer) if people must know at once. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Words
 
-- **Use one word or one number.** It stays on one line.
+- **Use one word.** It stays on one line.
 - **Capitalize the first letter only,** and leave off the period.
-- **Cut large numbers** at "99+".
-- **Give a number words for screen readers,** like "3 unread messages".
 
 | Instead of | Write |
 |------------|-------|
 | Currently open | Open |
-| 1,204 | 99+ |
 | New!!! | New |
+
+## Numbers
+
+**Give a number words for screen readers.** Say the whole number, also when it's cut.
+
+| Instead of | People hear |
+|------------|-------------|
+| 3 | 3 unread messages |
+| 99+ | 1,204 unread messages |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Controls the color palette of the badge. Maps to feedback color tokens, except neutral which uses muted background. |
+| `size` | `'small' \| 'medium'` | `'medium'` | The height and the font size of the badge. The padding stays the same. |
+| `dot` | `boolean` | `false` | When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent. |
+| `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft' \| 'top' \| 'bottom' \| 'left' \| 'right'` |  | Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left. |
+| `isInside` | `boolean` | `false` | With placement, keeps the whole badge inside, such as on a photo. |
+| `content` | `ReactNode` |  | Content to display inside the badge. Alternative to children. When both content and children are provided, content takes precedence. |
+| `children` | `ReactNode` |  | Label content displayed inside the badge. |
+| `aria-label` | `string` |  | Required when dot=true and no children are provided, to give screen readers a textual description. |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | 'soft' is a pale fill, 'strong' a full one that stands out. |
+| `max` | `number` |  | The highest number to show. With 99, 120 becomes "99+". |
+| `label` | `string` |  | What screen readers hear instead of the number, such as "3 unread messages". It should say the whole number, also when max cuts it. |
+| `anchorShape` | `'square' \| 'circle'` | `'square'` | What the badge sits on, with placement. On a 'circle', such as an Avatar, a corner badge moves in to touch its edge. |
+| `offset` | `[number, number]` |  | Moves a placed badge by this many pixels: outward, then down. Negative numbers move it the other way. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+A picture of a person with the number of unread messages. At zero, there is no badge.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -192,7 +295,7 @@ import { Avatar, Badge } from '@superuikit/components';
 export function Inbox({ unread }: { unread: number }) {
   return (
     <span style={{ position: 'relative', display: 'inline-flex' }}>
-      <Avatar name="Ada Park" />
+      <Avatar name="Ada Reed" />
       {unread > 0 && (
         <Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" max={99} label={`${unread} unread messages`}>
           {unread}
@@ -203,38 +306,34 @@ export function Inbox({ unread }: { unread: number }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Always set `label` for a number, with the whole number in it.
 - Set `aria-label` on a dot without text.
 - With `placement`, give the element around it `position: relative`.
 - Use `anchorShape="circle"` on something round. Use `offset` only when an icon has empty space around it.
 
-## Props
+## Variants
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Controls the colour palette of the badge. Maps to feedback colour tokens, except neutral which uses muted background. |
-| `size` | `'sm' \| 'md'` | `'md'` | Controls the font size of the badge. Height and padding are the same for both sizes. |
-| `dot` | `boolean` | `false` | When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent. |
-| `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft' \| 'top' \| 'bottom' \| 'left' \| 'right'` |  | Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left.
-| `isInside` | `boolean` | `false` | With placement, keeps the whole badge inside, such as on a photo. |
-| `content` | `ReactNode` |  | Content to display inside the badge. Alternative to children. When both content and children are provided, content takes precedence. |
-| `children` | `ReactNode` |  | Label content displayed inside the badge. |
-| `aria-label` | `string` |  | Required when dot=true and no children are provided, to give screen readers a textual description. |
-| `emphasis` | `'soft' \| 'strong'` | `'soft'` | 'soft' is a light fill, 'strong' a dark one that stands out. |
-| `max` | `number` |  | The highest number to show. With 99, 120 becomes "99+". |
-| `label` | `string` |  | What screen readers hear instead of the number, such as "3 unread messages". It should say the whole number, also when max cuts it. |
-| `anchorShape` | `'square' \| 'circle'` | `'square'` | What the badge sits on, with placement. On a 'circle', such as an Avatar, a corner badge moves in to touch its edge. |
-| `offset` | `[number, number]` |  | Moves a placed badge by this many pixels: outward, then down. Negative numbers move it the other way. |
-| `className` | `string` |  | Additional CSS class names to apply to the root element. |
+| Name | Code |
+|------|------|
+| Number | `<Badge label="12 tasks">12</Badge>` |
+| Word | `<Badge variant="success">Open</Badge>` |
+| Dot | `<Badge dot variant="info" aria-label="New" />` |
+| Strong | `<Badge emphasis="strong" variant="danger">Overdue</Badge>` |
+| Cut number | `<Badge max={99} label="1,204 unread messages">1204</Badge>` |
+| On a photo | `<Badge placement="topLeft" isInside>New photo</Badge>` |
 
-Other HTML attributes go to the root element.
-
-## Keyboard and screen readers
+## Accessibility implementation
 
 - With `label`, the number is hidden from screen readers and the words are read.
 - In high contrast mode, a strong badge has an outline.
+- A dot with `aria-label` has `role="img"`.
+- A badge can't take focus. Put it in the button or link that people press.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

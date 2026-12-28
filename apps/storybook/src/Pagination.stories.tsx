@@ -22,7 +22,7 @@ const meta: Meta<typeof Pagination> = {
   argTypes: {
     size: {
       control: "select",
-      options: ["mini", "compact", "default", "large"],
+      options: ["xsmall", "small", "medium", "large"],
     },
     shape: { control: "radio", options: ["circle", "square"] },
     totalPages: { control: "number" },
@@ -33,8 +33,7 @@ const meta: Meta<typeof Pagination> = {
     totalPages: 10,
     currentPage: 1,
     onChange: () => {},
-    size: "compact",
-    shape: "circle",
+    size: "small",
   },
   render: (args) => <ControlledPagination {...args} />,
 };
@@ -42,11 +41,7 @@ const meta: Meta<typeof Pagination> = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: {
-    shape: "square",
-  },
-};
+export const Default: Story = {};
 
 export const Square: Story = {
   args: { shape: "square" },
@@ -62,16 +57,17 @@ export const SiblingCountTwo: Story = {
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-export const Mini: Story = {
-  args: { size: "mini" },
+export const XSmall: Story = {
+  name: "XSmall",
+  args: { size: "xsmall" },
 };
 
-export const Compact: Story = {
-  args: { size: "compact" },
+export const Small: Story = {
+  args: { size: "small" },
 };
 
-export const SizeDefault: Story = {
-  args: { size: "default" },
+export const SizeMedium: Story = {
+  args: { size: "medium" },
 };
 
 export const Large: Story = {
@@ -89,4 +85,34 @@ export const PickAPage: Story = {
 /** It keeps the page and the number of rows itself. */
 export const KeepsItself: Story = {
   render: () => <Pagination totalPages={12} defaultPage={3} pageSizes={[10, 25, 50]} defaultPageSize={25} />,
+};
+
+export const Round: Story = {
+  args: { shape: "circle" },
+};
+
+/** Fewer numbers when there is less room, so the arrows stay on the same line. */
+export const LittleRoom: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "16px" }}>
+      {["100%", "300px", "240px", "150px"].map((maxWidth) => (
+        <div key={maxWidth} style={{ maxWidth }}>
+          <Pagination totalPages={20} defaultPage={10} />
+        </div>
+      ))}
+    </div>
+  ),
+};
+
+/** The buttons to the first and last page go away, then the number of pages, and then the list. */
+export const PickAPageWithLittleRoom: Story = {
+  render: () => (
+    <div style={{ display: "grid", gap: "16px" }}>
+      {["100%", "260px", "180px", "130px"].map((maxWidth) => (
+        <div key={maxWidth} style={{ maxWidth }}>
+          <Pagination totalPages={20} defaultPage={10} hasPagePicker showFirstLast />
+        </div>
+      ))}
+    </div>
+  ),
 };

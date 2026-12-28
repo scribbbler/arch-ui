@@ -8,7 +8,7 @@ const meta = {
   component: Input,
   args: {
     placeholder: 'Enter text…',
-    size: 'md',
+    size: 'medium',
     type: 'text',
   },
   render: (args) => (
@@ -22,9 +22,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SizeSmall: Story = { args: { size: 'sm', placeholder: 'Small input' } };
-export const SizeMedium: Story = { args: { size: 'md', placeholder: 'Medium input' } };
-export const SizeLarge: Story = { args: { size: 'lg', placeholder: 'Large input' } };
+export const SizeSmall: Story = { args: { size: 'small', placeholder: 'Small input' } };
+export const SizeMedium: Story = { args: { size: 'medium', placeholder: 'Medium input' } };
+export const SizeLarge: Story = { args: { size: 'large', placeholder: 'Large input' } };
 
 export const Disabled: Story = {
   render: (args) => (
@@ -93,7 +93,7 @@ export const Accessibility: Story = {
   },
 };
 
-export const Clearable: Story = { args: { clearable: true, defaultValue: 'Celadon' } };
+export const Clearable: Story = { args: { clearable: true, defaultValue: 'Invoices' } };
 export const ShowPassword: Story = {
-  args: { type: 'password', revealable: true, defaultValue: 'celadon-9' },
+  args: { type: 'password', revealable: true, defaultValue: 'sunny-day-9' },
 };

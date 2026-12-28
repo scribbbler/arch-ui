@@ -7,72 +7,118 @@ keywords: [zoom buttons, locate me, find me, layers, map buttons]
 hide_title: true
 ---
 
-import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { LocationDot } from '../../../../packages/components/src/LocationDot';
 import { MapControls } from '../../../../packages/components/src/MapControls';
-import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{margin: 'var(--spacing-16) 0'}}>{children}</div>
-);
-
-export const Controls = ({ answer = 'found' }) => {
-  const [zoom, setZoom] = useState(1);
-  const [status, setStatus] = useState('ready');
-  const findMe = () => {
-    setStatus('busy');
-    setTimeout(() => setStatus(answer), 800);
-  };
-  return (
-    <PictureMap zoom={zoom}>
-      {status === 'found' && <LocationDot position={{ x: 92 * zoom, y: 96 * zoom }} />}
-      <MapControls
-        corner="bottom-end"
-        onZoomIn={() => setZoom(zoom + 0.5)}
-        onZoomOut={() => setZoom(zoom - 0.5)}
-        canZoomIn={zoom < 2}
-        canZoomOut={zoom > 1}
-        onLocate={findMe}
-        locateStatus={status}
-      />
-    </PictureMap>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { BikeRacks, OwnButton, ZoomingMap } from '@site/src/samples/map-controls';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Controls /></Demo>
+<ZoomingMap />
 
-Buttons for what people do most on a map. Show only the ones your map needs.
+**Common alternative names**
 
-## Types
+Zoom buttons, locate me button, map tools
 
-| Type | When to use |
-|------|-------------|
-| **Zoom** | Always, if the map can zoom. |
-| **Locate** | It helps to know where people are. |
-| **Layers** | The map can show different things, like bus lines. |
+## Anatomy
 
-You can add your own button, like one that shows the whole town again.
+Buttons for the layers of the map, for finding people, and for zoom. Leave out what your map doesn't need.
+
+## Usage
+
+These are the buttons for what people do most on a map. Show only the ones your map needs.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Zoom** | <ExamplePicture label="Two zoom buttons"><MapControls onZoomIn={() => {}} onZoomOut={() => {}} /></ExamplePicture> | Always, if the map can zoom. |
+| **Locate** | <ExamplePicture label="A locate button"><MapControls onLocate={() => {}} /></ExamplePicture> | It helps to know where people are. |
+| **Layers** | <ExamplePicture label="A layers button"><MapControls onLayersClick={() => {}} /></ExamplePicture> | The map can show different things, like bus lines. |
+
+</div>
+
+#### Your own button
+
+You can add a button, like one that shows the whole town again.
+
+<OwnButton />
+
+### When to use
+
+- People can move or zoom the map.
+- It helps people to see where they are on it.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| One main action, such as adding a place | [Floating button](/components/floating-button) |
+| Show where someone is | [Location dot](/components/location-dot) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | An icon in the normal text color, on a plain button. |
+| **Hover** | A thin layer of color on the button, when people use a mouse. |
+| **Focus** | A ring around the button. |
+| **Looking for people** | The location button spins, and can't be pressed again. |
+| **Found** | The location icon is filled and has the accent color. |
+| **Location is off** | The location icon is crossed out. A message shows after someone presses the button. |
+| **Layers are open** | The layers icon is filled and has the accent color. |
+| **Last zoom level** | That zoom button is gray and does nothing. It keeps focus. |
+
+### Touch targets
+
+Each button is large enough for a finger.
+
+### Placement
+
+The buttons sit in a corner of the map that you choose. The message opens on the side with room.
+
+### No location
+
+Press the location button to see what happens when people don't share where they are.
+
+<ZoomingMap answer="denied" />
 
 ## Best practices
 
 - **Don't ask for someone's location as the page opens.** Wait until they press the button, so they know why you ask.
-- **Plan for a no.** Press the button below to see what happens when people don't share their location.
 - **Turn off the map's own buttons,** so people see each one once.
-
-<Demo><Controls answer="denied" /></Demo>
+- **Keep the name of the map company in view.** Don't put buttons on top of it.
 
 ## Accessibility
 
-- **Always show the zoom buttons.** Not everyone can pinch or scroll.
-- **Don't depend on a location.** Let people type an address too.
+- **Always show the zoom buttons.** Some people use only a keyboard, or can't move two fingers.
+- **Don't depend on a location.** People who can't or won't share it need another way.
+
+## Examples
+
+People look for a place to park a bike. They press the location button or type an address.
+
+### Narrow
+
+<Sample isPhone>
+  <BikeRacks />
+</Sample>
+
+### Wide
+
+<Sample>
+  <BikeRacks />
+</Sample>
 
 ## Related components
 
@@ -83,11 +129,9 @@ You can add your own button, like one that shows the whole town again.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Two or three sets of buttons: zoom, find me, and your own. A message can open beside the location button.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
@@ -98,49 +142,102 @@ Two or three sets of buttons: zoom, find me, and your own. A message can open be
   columns={{
     Corners: 'border-radius',
     Border: 'border-width',
-    Shadow: 'box-shadow',
-    Background: 'background-color',
   }}
 />
 
-## States
+### Spacing
 
-- **`busy`:** the button spins and can't be pressed again.
-- **`found`:** the icon is filled.
-- **`denied`:** the icon is crossed out. A message shows after someone presses the button.
-- **Last zoom level:** the button is unavailable, and keeps focus.
+<SpecTable
+  label="Space"
+  rows={{
+    'Map buttons': '.superui-map-controls.superui-map-controls--bottom-end',
+  }}
+  columns={{
+    'Between two sets': 'gap',
+    'To the edge of the map': 'inset-inline-end',
+  }}
+/>
 
-## Tokens
+## Type and color
 
-<TokenTable />
+<SpecTable
+  label="Part"
+  rows={{
+    'Set of buttons': '.superui-map-controls__set',
+    Message: '.superui-map-controls__message',
+  }}
+  columns={{
+    Background: 'background-color',
+    Shadow: 'box-shadow',
+  }}
+/>
+
+On a light map, the shadow sets the buttons apart. A dark theme adds an edge.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **The buttons** | A group named "Map controls" |
+| **Each button** | "Map layers", "Find me", "Zoom in" or "Zoom out" |
+| **Last zoom level** | "Zoom in" or "Zoom out", and that it is unavailable |
+| **While it looks for people** | "Finding you" |
+| **When it found them** | "The map shows where you are" |
+| **When the location is off** | How to turn it on |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Names of buttons
 
-People hear these words when the screen is read aloud.
-
-- Name each button after what it does, not after its icon.
-- When the location is off, say how to turn it on.
+People hear these words when the screen is read aloud. Name each button after what it does, not after its icon.
 
 | Instead of | Write |
 |------------|-------|
 | Plus | Zoom in |
 | Geolocate | Find me |
+
+## Location is off
+
+Say how to turn it on.
+
+| Instead of | Write |
+|------------|-------|
 | Permission denied | We can’t see where you are. Allow location for this site in your browser settings. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `onZoomIn` | `() => void` |  | Shows a zoom in button. |
+| `onZoomOut` | `() => void` |  | Shows a zoom out button. |
+| `canZoomIn` | `boolean` | `true` | Set to false when the map can't zoom in further. |
+| `canZoomOut` | `boolean` | `true` | Set to false when the map can't zoom out further. |
+| `onLocate` | `() => void` |  | Shows a button that finds the person. |
+| `locateStatus` | `'ready' \| 'busy' \| 'found' \| 'denied'` | `'ready'` | How finding the person is going. |
+| `onLayersClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Shows a button for map layers. Open your own menu or panel from it. |
+| `isLayersOpen` | `boolean` |  | Whether that menu or panel is open. |
+| `corner` | `'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` |  | Puts the buttons in a corner of the box around the map. It follows the reading direction. |
+| `children` | `React.ReactNode` |  | More buttons, shown below the others. |
+| `labels` | `Partial<MapControlsLabels>` | English | Your own words, for example in another language. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+Zoom and location buttons for a map of your own.
 
 ```tsx
 import { useState } from 'react';
 import '@superuikit/tokens/css';
 import { MapControls, type MapLocateStatus } from '@superuikit/components';
 
-export function StudioMapControls() {
+export function CityMapControls() {
   const [zoom, setZoom] = useState(14);
   const [status, setStatus] = useState<MapLocateStatus>('ready');
 
@@ -167,7 +264,7 @@ export function StudioMapControls() {
 }
 ```
 
-## Rules
+### Rules
 
 - Pass a handler for each button you want. Without it, the button isn't there.
 - Set `canZoomIn` and `canZoomOut` at the limits of your map. Don't remove the handler.
@@ -175,9 +272,7 @@ export function StudioMapControls() {
 - Open your own menu or panel for layers, and set `isLayersOpen`.
 - Keep the name of the map company visible.
 
-## Props
-
-### Buttons
+## Variants
 
 | Name | Code |
 |------|------|
@@ -185,29 +280,25 @@ export function StudioMapControls() {
 | Locate | `onLocate` |
 | Layers | `onLayersClick` |
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `onZoomIn` | `() => void` |  | Shows a zoom in button. |
-| `onZoomOut` | `() => void` |  | Shows a zoom out button. |
-| `canZoomIn` | `boolean` | `true` | Set to false when the map can't zoom in further. |
-| `canZoomOut` | `boolean` | `true` | Set to false when the map can't zoom out further. |
-| `onLocate` | `() => void` |  | Shows a button that finds the person. |
-| `locateStatus` | `'ready' \| 'busy' \| 'found' \| 'denied'` | `'ready'` | How finding the person is going. |
-| `onLayersClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Shows a button for map layers. Open your own menu or panel from it. |
-| `isLayersOpen` | `boolean` |  | Whether that menu or panel is open. |
-| `corner` | `'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` |  | Puts the buttons in a corner of the box around the map. It follows the reading direction. |
-| `children` | `React.ReactNode` |  | More buttons, shown below the others. |
-| `labels` | `Partial<MapControlsLabels>` | English | Override default labels for internationalisation. |
-| `className` | `string` |  | Additional CSS class names on the root element. |
-| `ref` | `Ref` | | Points to the root element |
+## Keyboard interaction
 
-Other HTML attributes go to the root element.
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next button |
+| `Enter`, `Space` | Presses the button |
+| `Escape` | Closes the message, and focus goes back to the button |
 
-## Keyboard and screen readers
+## Accessibility implementation
 
-- A group named "Map controls". Each button has a name.
+- The root is a group with a name. Each button has a name from `labels`, because it only shows an icon.
+- At the last zoom level, the button gets `aria-disabled` and keeps focus.
+- While it looks for someone, the location button has `aria-busy`.
 - What happens after "Find me" is announced.
-- Escape closes the message, and focus goes back to the button.
+- `isLayersOpen` sets `aria-expanded` on the layers button.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

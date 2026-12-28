@@ -13,7 +13,7 @@ const meta = {
   render: (args) => <DatepickerDemo {...args} />,
   argTypes: {
     disabled: { control: 'boolean' },
-    size: { control: 'select', options: ['compact', 'default', 'large'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
     placeholder: { control: 'text' },
   },
 } satisfies Meta<typeof Datepicker>;
@@ -41,25 +41,25 @@ export const Disabled: Story = {
   },
 };
 
-export const Compact: Story = {
+export const Small: Story = {
   args: {
-    size: 'compact',
+    size: 'small',
     'aria-label': 'Select date',
   },
 };
 
 export const Typing: Story = {
-  args: { allowTyping: true, clearable: true, value: new Date(2026, 2, 12), 'aria-label': 'Class date' },
+  args: { allowTyping: true, clearable: true, value: new Date(2026, 2, 12), 'aria-label': 'Delivery date' },
 };
 
 export const WithTime: Story = {
-  args: { allowTyping: true, showTime: true, 'aria-label': 'Firing' },
+  args: { allowTyping: true, showTime: true, 'aria-label': 'Meeting' },
 };
 
 export const RangeWithTimes: Story = {
   render: () => (
     <DateRangePicker
-      aria-label="Studio booking"
+      aria-label="Team meeting"
       showTime
       clearable
       defaultValue={{ start: new Date(2026, 2, 12, 10), end: new Date(2026, 2, 12, 13) }}
@@ -68,25 +68,25 @@ export const RangeWithTimes: Story = {
 };
 
 export const ReadOnly: Story = {
-  args: { readOnly: true, value: new Date(2026, 2, 12), 'aria-label': 'Class date' },
+  args: { readOnly: true, value: new Date(2026, 2, 12), 'aria-label': 'Delivery date' },
 };
 
 export const Range: Story = {
-  render: () => <DateRangePicker aria-label="Studio rental" clearable />,
+  render: () => <DateRangePicker aria-label="Project dates" clearable />,
 };
 
 export const ApplyButton: Story = {
-  args: { needsApply: true, defaultValue: new Date(2026, 2, 12), 'aria-label': 'Class date' },
+  args: { needsApply: true, defaultValue: new Date(2026, 2, 12), 'aria-label': 'Delivery date' },
 };
 
-const rental = { start: new Date(2026, 2, 4), end: new Date(2026, 2, 12) };
+const project = { start: new Date(2026, 2, 4), end: new Date(2026, 2, 12) };
 
 export const RangeInOneField: Story = {
-  render: () => <DateRangePicker aria-label="Studio rental" isOneField needsApply cellSize="compact" defaultValue={rental} />,
+  render: () => <DateRangePicker aria-label="Project dates" isOneField needsApply cellSize="small" defaultValue={project} />,
 };
 
 export const RangeWithLockedStart: Story = {
-  render: () => <DateRangePicker aria-label="Studio rental" lockedDate="start" defaultValue={rental} />,
+  render: () => <DateRangePicker aria-label="Project dates" lockedDate="start" defaultValue={project} />,
 };
 
 export const SpinningWheel: Story = {

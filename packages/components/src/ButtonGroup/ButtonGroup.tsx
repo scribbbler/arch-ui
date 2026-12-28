@@ -24,7 +24,7 @@ export interface ButtonGroupProps extends Omit<React.HTMLAttributes<HTMLDivEleme
    * that calls `preventDefault`.
    */
   onChange?: (event: React.MouseEvent, index: number) => void;
-  /** Size applied to all child buttons. Defaults to 'default'. */
+  /** Size applied to all child buttons. Defaults to 'medium'. */
   size?: ButtonSize;
   /** Shape applied to all child buttons. Defaults to 'default'. */
   shape?: ButtonShape;
@@ -93,7 +93,7 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function Button
     defaultSelected,
     onChange,
     isOutlined = false,
-    size = 'default',
+    size = 'medium',
     shape = 'default',
     kind = 'secondary',
     disabled = false,

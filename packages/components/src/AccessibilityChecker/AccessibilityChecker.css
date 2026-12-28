@@ -7,8 +7,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--spacing-component-sm);
-  max-inline-size: calc(100% - 2 * var(--spacing-component-md));
+  gap: var(--spacing-component-small);
+  max-inline-size: calc(100% - 2 * var(--spacing-component-medium));
   color: var(--color-text-default);
   font-family: var(--typography-family-body);
   font-size: var(--typography-scale-paragraph-small-font-size);
@@ -26,28 +26,28 @@
 
 .superui-checker--bottom-start,
 .superui-checker--bottom-end {
-  inset-block-end: max(var(--spacing-component-md), env(safe-area-inset-bottom));
+  inset-block-end: max(var(--spacing-component-medium), env(safe-area-inset-bottom));
 }
 
 .superui-checker--top-start,
 .superui-checker--top-end {
   flex-direction: column-reverse;
-  inset-block-start: max(var(--spacing-component-md), env(safe-area-inset-top));
+  inset-block-start: max(var(--spacing-component-medium), env(safe-area-inset-top));
 }
 
 .superui-checker--bottom-start,
 .superui-checker--top-start {
-  inset-inline-start: var(--spacing-component-md);
+  inset-inline-start: var(--spacing-component-medium);
 }
 
 .superui-checker--bottom-end,
 .superui-checker--top-end {
-  inset-inline-end: var(--spacing-component-md);
+  inset-inline-end: var(--spacing-component-medium);
   align-items: flex-end;
 }
 
 .superui-checker .superui-checker__toggle {
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-medium);
 }
 
 /* ─── List ───────────────────────────────────────────────────────────────────── */
@@ -62,9 +62,9 @@
   max-block-size: 60dvh;
   overflow: hidden;
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-surface-overlay);
-  box-shadow: var(--shadow-component-lg);
+  box-shadow: var(--shadow-component-large);
 }
 
 /* Lower, so there is room for the element that it shows. */
@@ -86,9 +86,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-component-sm);
-  padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-md);
+  gap: var(--spacing-component-small);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-component-medium);
 }
 
 .superui-checker__footer {
@@ -97,7 +97,7 @@
 
 /* Text right under the header. The titles have room of their own. */
 .superui-checker__body > .superui-checker__text:first-child {
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-medium);
 }
 
 .superui-checker__footer > .superui-button {
@@ -109,8 +109,8 @@
   min-block-size: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding-inline: var(--spacing-component-md);
-  padding-block-end: var(--spacing-component-md);
+  padding-inline: var(--spacing-component-medium);
+  padding-block-end: var(--spacing-component-medium);
 }
 
 .superui-checker__body:not(:focus-visible) {
@@ -132,7 +132,7 @@
 }
 
 .superui-checker__heading--second {
-  margin-block-start: var(--spacing-component-lg);
+  margin-block-start: var(--spacing-component-large);
 }
 
 .superui-checker__tools {
@@ -144,13 +144,13 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   inline-size: 100%;
   margin: 0;
-  padding-block: var(--spacing-component-md);
+  padding-block: var(--spacing-component-medium);
   padding-inline: 0;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background: none;
   color: inherit;
   font: inherit;
@@ -188,7 +188,7 @@
 }
 
 .superui-checker__part {
-  padding-block-end: var(--spacing-component-md);
+  padding-block-end: var(--spacing-component-medium);
 }
 
 .superui-checker__text,
@@ -203,14 +203,14 @@
 }
 
 .superui-checker__part > .superui-checker__label:not(:first-child) {
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-medium);
 }
 
 .superui-checker__example {
   margin: 0;
-  margin-block-start: var(--spacing-component-sm);
-  padding: var(--spacing-component-sm);
-  border-radius: var(--radius-component-md);
+  margin-block-start: var(--spacing-component-small);
+  padding: var(--spacing-component-small);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-background-subtle);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   direction: ltr;
@@ -221,12 +221,12 @@
 
 .superui-checker__steps {
   margin: 0;
-  padding-block: var(--spacing-component-sm) var(--spacing-component-md);
-  padding-inline-start: var(--spacing-component-xl);
+  padding-block: var(--spacing-component-small) var(--spacing-component-medium);
+  padding-inline-start: var(--spacing-component-xlarge);
 }
 
 .superui-checker__hint {
-  margin-block-start: var(--spacing-component-sm);
+  margin-block-start: var(--spacing-component-small);
   color: var(--color-text-subtle);
 }
 
@@ -240,8 +240,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-component-sm);
-  margin-block-start: var(--spacing-component-xs);
+  gap: var(--spacing-component-small);
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 .superui-checker__path {
@@ -251,7 +251,7 @@
 }
 
 .superui-checker__element > .superui-button {
-  scroll-margin-block: var(--spacing-component-lg);
+  scroll-margin-block: var(--spacing-component-large);
   flex-shrink: 0;
 }
 

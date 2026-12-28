@@ -7,11 +7,6 @@
       "count": 2
     }
   },
-  "apps/storybook/src/CheckboxV2.stories.tsx": {
-    "@typescript-eslint/no-unused-vars": {
-      "count": 1
-    }
-  },
   "apps/storybook/src/Combobox.stories.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 1
@@ -54,7 +49,7 @@
   },
   "packages/components/src/Box/Box.css": {
     "superui/no-unknown-token": {
-      "count": 10
+      "count": 4
     }
   },
   "packages/components/src/Card/Card.tsx": {
@@ -123,11 +118,6 @@
   "packages/components/src/FileUploaderBasic/FileUploaderBasic.test.tsx": {
     "@typescript-eslint/no-unused-vars": {
       "count": 2
-    }
-  },
-  "packages/components/src/Grid/Grid.css": {
-    "superui/no-unknown-token": {
-      "count": 3
     }
   },
   "packages/components/src/Grid/Grid.test.tsx": {

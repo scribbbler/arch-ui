@@ -9,123 +9,113 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Stack } from '../../../../packages/components/src/Stack';
-import { Tag } from '../../../../packages/components/src/Tag';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Tile = ({children}) => <Box padding="spacing-component-md" background="color-background-muted" radius="radius-component-md">{children}</Box>;
+import { Sample } from '@site/src/components/Samples';
+import { InlineTags, Invitation, StackedTags, Steps, ThreeFolders } from '@site/src/samples/stack';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Stack gap="spacing-component-sm"><Tile>Wedge the clay</Tile><Tile>Center it</Tile><Tile>Open it up</Tile></Stack></Demo>
+<Sample>
+  <Steps />
+</Sample>
 
-Puts the same space between things. A stack goes down, an inline goes across.
+**Common alternative names**
 
-## Types
+Vertical stack, horizontal stack, row, column
 
-| Type | When to use |
-|------|-------------|
-| **Stack** | Things go under each other, like the parts of a form. |
-| **Inline** | Small things share a row, like tags. They move to the next row when it's full. |
+## Usage
 
-<Demo><Inline gap="spacing-component-sm"><Tag>Beginner</Tag><Tag>Weekend</Tag><Tag>Glazing</Tag><Tag>With a friend</Tag></Inline></Demo>
+Puts the same space between things. A stack goes down, an inline goes across. They show nothing by themselves.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Stack** | <StackedTags /> | Things go under each other, like the fields of a form. |
+| **Inline** | <InlineTags /> | Small things share a row, like tags. They move to the next row when it's full. |
+
+</div>
+
+### When to use
+
+- A few things need the same space between them.
+- Things share a row when there is room, and stand below each other on a phone.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Things line up in columns | [Grid](/components/grid) |
+| Space around something, or a color behind it | [Box](/components/box) |
+| Two or three buttons that belong together | [Button group](/components/button-group) |
 
 ## Behavior
 
-### Responsive direction
+### Breakpoints
 
 Put things under each other on a phone, and next to each other when there is room.
 
-<Demo><Stack direction={{base: 'column', medium: 'row'}} gap={{base: 'spacing-component-sm', medium: 'spacing-layout-content-gap'}}><Tile>Clay</Tile><Tile>Glaze</Tile><Tile>Firing</Tile></Stack></Demo>
+<Sample>
+  <ThreeFolders />
+</Sample>
 
 ### Grouping
 
-Use less space inside a group than between groups.
+Put one stack inside another. The inner one has less space, so people see what belongs together.
 
 ## Best practices
 
-- **Use two or three sizes of space on a page.** Don't make every space a bit different.
+- **Put things in the order people should hear.** Don't turn them around only for the eye.
 
 ## Accessibility
 
 Screen readers follow the order in the code, not the one people see. So don't turn things around when the order matters.
 
+## Examples
+
+An invitation. The words are close to each other, and the buttons stand apart.
+
+### Narrow
+
+<Sample isPhone>
+  <Invitation isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Invitation />
+</Sample>
+
 ## Related components
 
 - [Grid](/components/grid): puts things in columns
 - [Box](/components/box): one container with its own padding and color
-- [Divider](/components/divider): a thin line between two parts
+- [Divider](/components/divider): a thin line between two sections
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A stack shows nothing by itself. It only sets the space between the things inside it, and Inline does the same in a row.
-
-## Spacing
+### Spacing
 
 There is no space between things until you set `gap`. It takes the names of the spacing tokens, which [Spacing](/foundations/spacing) shows.
-
-## Screen sizes
-
-Every prop with `Responsive` takes one value, or a value from each screen size up.
-
-| Name | From | Usually |
-|------|------|---------|
-| `base` | 0 | A phone |
-| `small` | 480px | A big phone, or a phone on its side |
-| `medium` | 600px | A small tablet |
-| `large` | 768px | A tablet |
-| `xlarge` | 1024px | A laptop |
-| `xxlarge` | 1280px | A wide screen |
-
-They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
-
-## Tokens
-
-<TokenTable />
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Words in a row
 
 Stack and inline have no words of their own. In an inline, short words help: things that don't fit move to the next row.
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, Stack } from '@superuikit/components';
-
-export function Actions() {
-  return (
-    <Stack direction={{ base: 'column', medium: 'row' }} gap="spacing-component-sm">
-      <Button>Book a class</Button>
-      <Button kind="secondary">Ask a question</Button>
-    </Stack>
-  );
-}
-```
-
-## Rules
-
-- `gap` takes the name of a spacing token.
-- For a list, set `as="ul"` and use `<li>` inside.
-- Don't use a reversed `direction` when the order matters.
 
 ## Props
 
@@ -133,7 +123,7 @@ export function Actions() {
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `gap` | `Responsive<string>` |  | Spacing token name for gap between children (e.g. 'spacing-component-md'). |
+| `gap` | `Responsive<string>` |  | Spacing token name for gap between children (e.g. 'spacing-component-medium'). |
 | `align` | `Responsive<'start' \| 'center' \| 'end' \| 'stretch'>` | `'stretch'` | Cross-axis alignment (maps to align-items). |
 | `justify` | `Responsive<'start' \| 'center' \| 'end' \| 'space-between'>` | `'start'` | Main-axis alignment (maps to justify-content). |
 | `direction` | `Responsive<'column' \| 'column-reverse' \| 'row' \| 'row-reverse'>` | `'column'` | Which way things go. \{ base: 'column', medium: 'row' \} puts them next to each other from 600px. The reversed ones change only the look, not the reading order. |
@@ -153,9 +143,76 @@ export function Actions() {
 
 Other HTML attributes go to the root element.
 
-## Keyboard and screen readers
+### Screen sizes
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, Stack } from '@superuikit/components';
+
+export function Actions() {
+  return (
+    <Stack direction={{ base: 'column', medium: 'row' }} gap="spacing-component-small">
+      <Button>Create project</Button>
+      <Button kind="secondary">Invite people</Button>
+    </Stack>
+  );
+}
+```
+
+### Rules
+
+- `gap` takes the name of a spacing token.
+- For a list, set `as="ul"` and use `<li>` inside.
+- Don't use a reversed `direction` when the order matters.
+
+## Variants
+
+### Groups
+
+```tsx
+<Stack gap="spacing-layout-content-gap">
+  <Stack gap="spacing-component-xsmall">
+    <Label>Friday</Label>
+    <Paragraph>6 PM, dinner</Paragraph>
+  </Stack>
+  <Stack gap="spacing-component-xsmall">
+    <Label>Saturday</Label>
+    <Paragraph>10 AM, museum</Paragraph>
+  </Stack>
+</Stack>
+```
+
+### Both ends of a row
+
+```tsx
+<Inline justify="space-between">
+  <Heading>Projects</Heading>
+  <Button>New project</Button>
+</Inline>
+```
+
+## Accessibility implementation
 
 - They have no role. Set `as` when they mean something, such as `ul` or `nav`.
+
+## Related tokens
+
+<TokenTable />
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

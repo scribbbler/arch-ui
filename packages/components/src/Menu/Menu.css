@@ -6,13 +6,13 @@
 .superui-menu {
   position: relative;
   margin: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: 0;
   list-style: none;
   background-color: var(--menu-bg);
   border-radius: var(--menu-radius);
-  /* Keeps an edge over a dark panel, where a shadow doesn't show. */
-  border: var(--border-width-default) solid var(--color-border-divider);
+  /* Shows in dark only, where a shadow doesn't. */
+  border: var(--border-width-default) solid var(--menu-border);
   box-shadow: var(--menu-shadow);
   overflow: auto;
 }
@@ -31,10 +31,10 @@
   box-sizing: border-box;
   --superui-menu-room: 100dvh;
   min-inline-size: min(var(--menu-width-min), 100dvw);
-  max-inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-sm));
+  max-inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-small));
   max-block-size: min(
     var(--menu-height-max),
-    var(--superui-menu-room) - 2 * var(--spacing-component-sm)
+    var(--superui-menu-room) - 2 * var(--spacing-component-small)
   );
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
@@ -66,7 +66,7 @@
   /* Always as wide, so that it doesn't jump while people search. */
   inline-size: min(var(--menu-width-max), 100%);
   background-color: var(--menu-bg);
-  border: var(--border-width-default) solid var(--color-border-divider);
+  border: var(--border-width-default) solid var(--menu-border);
   border-radius: var(--menu-radius);
   box-shadow: var(--menu-shadow);
   padding: 0;
@@ -74,12 +74,12 @@
 }
 
 .superui-menu-search.superui-menu--floating {
-  inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-sm));
+  inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-small));
 }
 
 .superui-menu-search__field {
   flex-shrink: 0;
-  padding: var(--spacing-component-sm);
+  padding: var(--spacing-component-small);
   border-block-end: var(--border-width-default) solid var(--color-border-divider);
 }
 
@@ -101,7 +101,7 @@
   outline: none;
   background-color: transparent;
   margin-block-end: 0;
-  padding: var(--spacing-component-xl);
+  padding: var(--spacing-component-xlarge);
 }
 
 /* ─── Optgroup header ──────────────────────────────────────────────────────── */
@@ -116,9 +116,9 @@
   display: block;
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-subtle);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-medium) var(--spacing-component-xsmall);
   padding-inline: var(--menu-padding-x);
 }
 
@@ -129,12 +129,13 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-medium);
+  min-block-size: var(--menu-item-height);
   color: var(--color-text-default);
   cursor: pointer;
   background-color: transparent;
   margin-block-end: 0;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   padding-inline: var(--menu-padding-x);
   transition:
     color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
@@ -151,10 +152,13 @@
   outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-/* ─── Compact size ─────────────────────────────────────────────────────────── */
+/* ─── Compact ──────────────────────────────────────────────────────────────── */
 
 .superui-menu--compact .superui-menu__item {
-  padding-block: var(--spacing-component-xs);
+  min-block-size: var(--menu-item-height-compact);
+  padding-block: var(--spacing-component-xsmall);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Item: highlighted ────────────────────────────────────────────────────── */
@@ -184,8 +188,8 @@
   /* Room for a finger, without moving the label far. */
   align-self: stretch;
   min-inline-size: var(--size-icon-medium);
-  margin-block: calc(-1 * var(--spacing-component-sm));
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  margin-block: calc(-1 * var(--spacing-component-small));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
   color: var(--color-icon-subtle);
   cursor: grab;
   touch-action: none;
@@ -224,7 +228,7 @@
   box-sizing: border-box;
   inline-size: var(--size-selection-track-x-xsmall);
   block-size: var(--size-selection-track-y-xsmall);
-  padding: var(--spacing-inline-xs);
+  padding: var(--spacing-inline-xsmall);
   background-color: var(--color-background-muted);
   border: var(--border-width-strong) solid var(--color-border-control);
   border-radius: var(--radius-component-full);
@@ -318,12 +322,8 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   block-size: var(--size-icon-small);
 }
 
-.superui-menu__item--person {
-  gap: var(--spacing-component-md);
-}
-
 .superui-menu__item--person .superui-menu__item-label {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* ─── Marks, extra text and arrows ─────────────────────────────────────────── */
@@ -346,6 +346,7 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   min-inline-size: 0;
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-inline-xsmall);
 }
 
 .superui-menu__item-description {
@@ -378,8 +379,8 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-component-xl);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--menu-padding-x);
   transition:
     color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
     background-color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
@@ -409,22 +410,20 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  margin-inline-start: var(--spacing-component-lg);
+  margin-inline-start: var(--spacing-component-large);
 }
 
 .superui-menu__profile-title {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   margin: 0;
 }
 
-.superui-menu__profile-subtitle {
-  color: var(--color-text-default);
-  margin: 0;
-}
-
+.superui-menu__profile-subtitle,
 .superui-menu__profile-body {
-  color: var(--color-text-default);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   margin: 0;
 }
 
@@ -432,8 +431,8 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
 
 .superui-menu__divider {
   block-size: 0;
-  margin-block: var(--spacing-component-xs);
-  margin-inline: var(--spacing-component-md);
+  margin-block: var(--spacing-component-small);
+  margin-inline: 0;
   border: none;
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
   list-style: none;
@@ -450,6 +449,11 @@ a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .su
 /* The browser gives disabled the same colors, so this uses the system's gray. */
 
 @media (forced-colors: active) {
+  .superui-menu,
+  .superui-menu-search {
+    border-color: CanvasText;
+  }
+
   .superui-menu__item--disabled {
     color: GrayText;
   }

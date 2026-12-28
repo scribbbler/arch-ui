@@ -1,11 +1,14 @@
 {
   "name": "Input",
   "version": "1.0.0",
-  "description": "A single-line text input component. Integrates with FormControl context to receive id, required, disabled, and invalid state automatically. Supports optional leading and trailing element slots (icon, button, adornment) and three sizes.",
+  "description": "A single-line text input component. Integrates with FormControl context to receive id, required, disabled, and invalid state automatically. Supports optional leading and trailing element slots (an icon, a unit) and four sizes.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-required",
       "aria-disabled",
@@ -18,7 +21,7 @@
       "aria-required is set when the FormControl is required.",
       "aria-invalid is set when the FormControl is invalid.",
       "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
-      "Minimum touch target for md and lg sizes meets the 44x44px requirement.",
+      "Minimum touch target for medium and large sizes meets the 44x44px requirement.",
       "leftElement and rightElement are aria-hidden so decorative icons do not pollute the accessible name.",
       "The clear and show password buttons are in the tab order, after the field.",
       "The show password button keeps its name and says whether it is pressed.",
@@ -32,9 +35,9 @@
       "description": "The HTML input type."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Controls the input height, padding, and font size. xs is a compact size for dense UIs. md and lg meet the 44px minimum touch target."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Controls the input height, padding, and font size. xsmall is a compact size for dense UIs. medium and large meet the 44px minimum touch target."
     },
     "leftElement": {
       "type": "ReactNode",
@@ -102,21 +105,21 @@
     }
   },
   "sizes": {
-    "xs": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
-    "sm": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
-    "md": "48px high. The default.",
-    "lg": "56px high, for prominent fields."
+    "xsmall": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
+    "small": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
+    "medium": "48px high. The default.",
+    "large": "56px high, for prominent fields."
   },
   "usage": {
     "do": [
       "Always pair with a FormLabel (via FormControl) to provide an accessible name.",
       "Use leftElement for leading icons that visually clarify the input purpose (e.g., search icon, currency symbol).",
-      "Use rightElement for trailing actions like show/hide password or clear buttons.",
-      "Use size='sm' only in dense UI contexts like data tables where 44px targets are not achievable.",
+      "Use rightElement for an icon or a unit, such as EUR. For buttons, use clearable and revealable: screen readers can't reach rightElement.",
+      "Use size='small' only in dense UI contexts like data tables where 44px targets are not achievable.",
       "Set autoComplete, so browsers and password managers can fill in the field."
     ],
     "dont": [
-      "Do not place interactive elements in leftElement or rightElement without making them keyboard-accessible separately.",
+      "Do not place buttons or links in leftElement or rightElement. They are hidden from screen readers.",
       "Do not use inline styles to adjust input appearance — add a token and use var(--token-name) in the CSS.",
       "Do not omit a label — if a visible label is not possible, provide aria-label directly on the Input."
     ]
@@ -143,15 +146,14 @@
     "color-icon-success",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
     "size-icon-medium",
-    "size-icon-small",
-    "spacing-control-gap",
     "spacing-control-gap-small",
+    "spacing-field-icon-gap",
     "spacing-field-padding-x",
     "spacing-focus-offset",
     "typography-scale-paragraph-large-font-size",

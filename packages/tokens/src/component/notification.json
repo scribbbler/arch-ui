@@ -1,7 +1,7 @@
 {
   "notification": {
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "padding": {

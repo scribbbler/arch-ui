@@ -86,7 +86,7 @@ export const FilledLastRow: Story = {
 
 export const OwnGap: Story = {
   render: () => (
-    <FlexGrid gap={{ base: 'spacing-component-sm', large: 'spacing-layout-content-gap' }}>
+    <FlexGrid gap={{ base: 'spacing-component-small', large: 'spacing-layout-content-gap' }}>
       <FlexGridItem span={{ base: 12, medium: 8 }}><Cell>8</Cell></FlexGridItem>
       <FlexGridItem span={{ base: 12, medium: 4 }}><Cell>4</Cell></FlexGridItem>
       <FlexGridItem span={6}><Cell>6</Cell></FlexGridItem>

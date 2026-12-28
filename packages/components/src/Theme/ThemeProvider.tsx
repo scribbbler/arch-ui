@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useCallback, useEffect, useMemo, useRef } from 'react';
+import React, { createContext, useContext, useCallback, useInsertionEffect, useMemo, useRef } from 'react';
 import type { Accent, Density, Theme } from './types';
 import { themeToStyleVars } from './createTheme';
 import { useThemeContrastCheck } from './useThemeContrastCheck';
@@ -60,7 +60,12 @@ export function ThemeProvider({
   const { colorScheme } = theme;
   useFieldFocusTracking();
 
-  useEffect(() => {
+  /* Runs before every layout effect. In a later one, a component inside that measures itself makes the
+     browser work out the colors first, and people then see them fade from black to the accent.
+     It does nothing on a server, so a page made there needs the attributes on its html element.
+     Afterwards the page gets back what was there before, also when the server wrote the same values:
+     they belong to the page, and the provider can't tell who they were for. */
+  useInsertionEffect(() => {
     if (!applyToRoot) return;
     const root = document.documentElement;
     const attributes = { 'data-theme': colorScheme, 'data-accent': accent, 'data-density': density };

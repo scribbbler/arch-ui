@@ -9,29 +9,30 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const ExtraSmall: Story = {
-  args: { size: 'xs' },
+export const XSmall: Story = {
+  name: 'XSmall',
+  args: { size: 'xsmall' },
 };
 
 export const Small: Story = {
-  args: { size: 'sm' },
+  args: { size: 'small' },
 };
 
 export const Medium: Story = {
-  args: { size: 'md' },
+  args: { size: 'medium' },
 };
 
 export const Large: Story = {
-  args: { size: 'lg' },
+  args: { size: 'large' },
 };
 
 export const CustomAriaLabel: Story = {
-  args: { size: 'md', 'aria-label': 'Saving changes' },
+  args: { size: 'medium', 'aria-label': 'Saving changes' },
 };
 
 export const Accessibility: Story = {
   name: 'Accessibility',
-  args: { size: 'lg', 'aria-label': 'Loading dashboard data' },
+  args: { size: 'large', 'aria-label': 'Loading dashboard data' },
   parameters: {
     docs: {
       description: {

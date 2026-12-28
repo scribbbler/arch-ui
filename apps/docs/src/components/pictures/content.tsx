@@ -48,31 +48,31 @@ import { TreeView } from '../../../../../packages/components/src/TreeView';
 import { PictureMap } from '../../../../../packages/components/src/test-utils/PictureMap';
 import { nothing, type Pictures } from './types';
 
-const block = <Box className="docs-picture__block" background="color-background-inverse" radius="radius-component-sm" />;
+const block = <Box className="docs-picture__block" background="color-background-inverse" radius="radius-component-small" />;
 
-const firings = (
-  <Table caption="Firings">
+const orders = (
+  <Table caption="Orders">
     <Thead>
       <Tr>
-        <Th scope="col">Firing</Th>
-        <Th scope="col">Cone</Th>
+        <Th scope="col">Order</Th>
+        <Th scope="col">Status</Th>
         <Th scope="col">Day</Th>
       </Tr>
     </Thead>
     <Tbody>
       <Tr>
-        <Td>Bisque</Td>
-        <Td>04</Td>
+        <Td>1041</Td>
+        <Td>Paid</Td>
         <Td>Tuesday</Td>
       </Tr>
       <Tr>
-        <Td>Glaze</Td>
-        <Td>6</Td>
+        <Td>1042</Td>
+        <Td>Sent</Td>
         <Td>Friday</Td>
       </Tr>
       <Tr>
-        <Td>Raku</Td>
-        <Td>06</Td>
+        <Td>1043</Td>
+        <Td>Overdue</Td>
         <Td>Sunday</Td>
       </Tr>
     </Tbody>
@@ -86,24 +86,24 @@ export const content: Pictures = {
       <Accordion
         defaultExpanded={[0]}
         items={[
-          { title: 'How do I wash it?', content: 'By hand, with warm water.' },
-          { title: 'What if it breaks?', content: '' },
+          { title: 'When will it arrive?', content: 'In two or three days.' },
+          { title: 'Can I send it back?', content: '' },
         ]}
       />
     ),
   },
   avatar: {
     show: () => (
-      <Inline gap="spacing-component-md">
-        <Avatar name="Ada Park" />
-        <Avatar name="Bo Lindqvist" />
+      <Inline gap="spacing-component-medium">
+        <Avatar name="Ada Reed" />
+        <Avatar name="Omar Haddad" />
         <Avatar />
       </Inline>
     ),
   },
   badge: {
     show: () => (
-      <Inline gap="spacing-component-md">
+      <Inline gap="spacing-component-medium">
         <Badge variant="success">Open</Badge>
         <Badge variant="danger" emphasis="strong">
           3
@@ -115,8 +115,8 @@ export const content: Pictures = {
   card: {
     show: () => (
       <Card>
-        <CardHeader>Wheel throwing</CardHeader>
-        <CardBody>Friday, 18:00. Clay and an apron are included.</CardBody>
+        <CardHeader>Team meeting</CardHeader>
+        <CardBody>Friday, 10 AM. Bring your questions.</CardBody>
       </Card>
     ),
   },
@@ -124,10 +124,10 @@ export const content: Pictures = {
     isFull: true,
     show: () => (
       <div className="docs-picture__row">
-        {['First bowls', 'Glazing', 'Raku', 'Mugs'].map((name) => (
+        {['Beach', 'City', 'Forest', 'Garden'].map((name) => (
           <Card key={name}>
             <CardHeader>{name}</CardHeader>
-            <CardBody>Friday, 18:00</CardBody>
+            <CardBody>12 photos</CardBody>
           </Card>
         ))}
       </div>
@@ -135,10 +135,10 @@ export const content: Pictures = {
   },
   divider: {
     show: () => (
-      <Stack gap="spacing-component-md">
-        <span>Bisque firing, Tuesday</span>
+      <Stack gap="spacing-component-medium">
+        <span>Project review, Tuesday</span>
         <Divider />
-        <span>Glaze firing, Friday</span>
+        <span>Team meeting, Friday</span>
       </Stack>
     ),
   },
@@ -148,9 +148,9 @@ export const content: Pictures = {
         aria-label="Steps"
         onChange={nothing}
         items={[
-          { id: 'wedge', label: 'Wedge the clay' },
-          { id: 'center', label: 'Center it' },
-          { id: 'open', label: 'Open it up' },
+          { id: 'draft', label: 'Write a draft' },
+          { id: 'review', label: 'Ask for a review' },
+          { id: 'publish', label: 'Publish' },
         ]}
       />
     ),
@@ -159,10 +159,10 @@ export const content: Pictures = {
     show: () => (
       <List>
         <ListItem artwork={<ScheduleIcon />}>
-          <ListItemLabel description="Friday, 18:00">Wheel throwing</ListItemLabel>
+          <ListItemLabel description="Tuesday, 2 PM">Project review</ListItemLabel>
         </ListItem>
         <ListItem artwork={<ScheduleIcon />}>
-          <ListItemLabel description="Sunday, all day">Open studio</ListItemLabel>
+          <ListItemLabel description="Friday, 10 AM">Team meeting</ListItemLabel>
         </ListItem>
       </List>
     ),
@@ -170,8 +170,8 @@ export const content: Pictures = {
   'list-item': {
     show: () => (
       <List>
-        <ListItem artwork={<ScheduleIcon />} endEnhancer={<Button size="mini" kind="secondary">Book</Button>}>
-          <ListItemLabel description="Friday, 18:00">Wheel throwing</ListItemLabel>
+        <ListItem artwork={<ScheduleIcon />} endEnhancer={<Button size="xsmall" kind="secondary">Join</Button>}>
+          <ListItemLabel description="Friday, 10 AM">Team meeting</ListItemLabel>
         </ListItem>
       </List>
     ),
@@ -180,9 +180,9 @@ export const content: Pictures = {
     show: () => (
       <SectionHeading
         title="This week"
-        description="Book by noon the day before."
+        description="Three meetings and two deadlines."
         endEnhancer={
-          <Button kind="secondary" size="compact">
+          <Button kind="secondary" size="small">
             See all
           </Button>
         }
@@ -191,8 +191,8 @@ export const content: Pictures = {
   },
   tag: {
     show: () => (
-      <Inline gap="spacing-component-sm">
-        <Tag>Stoneware</Tag>
+      <Inline gap="spacing-component-small">
+        <Tag>Office</Tag>
         <Tag variant="success">In stock</Tag>
         <Tag variant="warning">Last two</Tag>
       </Inline>
@@ -208,18 +208,18 @@ export const content: Pictures = {
         onChange={nothing}
         items={[
           { key: 'home', label: 'Home', icon: <HomeIcon filled /> },
-          { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
+          { key: 'dates', label: 'Calendar', icon: <CalendarMonthIcon /> },
           { key: 'you', label: 'You', icon: <PersonIcon /> },
         ]}
       />
     ),
   },
-  breadcrumbs: { show: () => <Breadcrumbs items={[{ label: 'Shop', href: '#' }, { label: 'Clay', href: '#' }, { label: 'Raku' }]} /> },
+  breadcrumbs: { show: () => <Breadcrumbs items={[{ label: 'Files', href: '#' }, { label: 'Photos', href: '#' }, { label: 'Summer' }]} /> },
   link: { show: () => <Link href="#">See the opening hours</Link> },
   'mobile-header': {
     isFull: true,
     show: () => (
-      <MobileHeader title="Blue bowl" onBack={nothing} actions={[{ label: 'Share', icon: <ShareIcon />, onClick: nothing }]} />
+      <MobileHeader title="Order 1042" onBack={nothing} actions={[{ label: 'Share', icon: <ShareIcon />, onClick: nothing }]} />
     ),
   },
   'navigation-header': {
@@ -228,29 +228,29 @@ export const content: Pictures = {
     show: () => (
       <HeaderNavigation>
         <HeaderNavigationLeft>
-          <strong>Kiln Street</strong>
+          <strong>My app</strong>
         </HeaderNavigationLeft>
         <HeaderNavigationRight>
-          <Button size="compact" kind="tertiary">
-            Classes
+          <Button size="small" kind="tertiary">
+            Projects
           </Button>
-          <Button size="compact">Sign in</Button>
+          <Button size="small">Sign in</Button>
         </HeaderNavigationRight>
       </HeaderNavigation>
     ),
   },
   'page-controls': { show: () => <PageControl numPages={5} currentPage={2} onChange={nothing} /> },
-  pagination: { show: () => <Pagination aria-label="Classes" totalPages={4} currentPage={2} onChange={nothing} /> },
+  pagination: { show: () => <Pagination totalPages={4} currentPage={2} onChange={nothing} /> },
   'side-navigation': {
     show: () => (
       <SideNavigation
-        aria-label="Studio"
-        activeItemId="classes"
+        aria-label="Main"
+        activeItemId="projects"
         onChange={nothing}
         items={[
           { itemId: 'home', title: 'Home', icon: <HomeIcon /> },
-          { itemId: 'classes', title: 'Classes', icon: <CalendarMonthIcon /> },
-          { itemId: 'teachers', title: 'Teachers', icon: <PersonIcon /> },
+          { itemId: 'projects', title: 'Projects', icon: <CalendarMonthIcon />, activeIcon: <CalendarMonthIcon filled /> },
+          { itemId: 'people', title: 'People', icon: <PersonIcon /> },
         ]}
       />
     ),
@@ -258,13 +258,13 @@ export const content: Pictures = {
   tabs: {
     show: () => (
       <Tabs
-        aria-label="Studio"
-        activeValue="classes"
+        aria-label="Project"
+        activeValue="tasks"
         onChange={nothing}
         tabs={[
-          { value: 'classes', label: 'Classes', content: 'Twelve classes this week.' },
-          { value: 'teachers', label: 'Teachers', content: '' },
-          { value: 'kilns', label: 'Kilns', content: '' },
+          { value: 'tasks', label: 'Tasks', content: 'Twelve tasks this week.' },
+          { value: 'files', label: 'Files', content: '' },
+          { value: 'people', label: 'People', content: '' },
         ]}
       />
     ),
@@ -274,12 +274,12 @@ export const content: Pictures = {
     isWide: true,
     show: () => (
       <AppNavBar
-        aria-label="Studio"
-        title="Kiln Street"
+        aria-label="Main"
+        title="My app"
         items={[
-          { label: 'Classes', href: '#', active: true },
-          { label: 'Shop', href: '#' },
-          { label: 'About us', href: '#' },
+          { label: 'Projects', href: '#', active: true },
+          { label: 'Reports', href: '#' },
+          { label: 'Settings', href: '#' },
         ]}
       />
     ),
@@ -287,20 +287,20 @@ export const content: Pictures = {
   'tree-view': {
     show: () => (
       <TreeView
-        aria-label="Recipes"
+        aria-label="Files"
         showGuides
-        selectedId="celadon"
+        selectedId="summer"
         items={[
           {
-            id: 'glazes',
-            label: 'Glazes',
+            id: 'photos',
+            label: 'Photos',
             isExpanded: true,
             children: [
-              { id: 'celadon', label: 'Celadon' },
-              { id: 'shino', label: 'Shino' },
+              { id: 'summer', label: 'Summer' },
+              { id: 'team', label: 'Team' },
             ],
           },
-          { id: 'clays', label: 'Clays', children: [{ id: 'raku', label: 'Raku' }] },
+          { id: 'invoices', label: 'Invoices', children: [{ id: 'march', label: 'March' }] },
         ]}
       />
     ),
@@ -308,14 +308,14 @@ export const content: Pictures = {
 
   box: {
     show: () => (
-      <Box padding="spacing-component-xl" background="color-background-muted" radius="radius-component-md">
-        Bring an apron.
+      <Box padding="spacing-component-xlarge" background="color-background-muted" radius="radius-component-medium">
+        Your trial ends on Friday.
       </Box>
     ),
   },
   grid: {
     show: () => (
-      <Grid columns={3} gap="spacing-component-md">
+      <Grid columns={3} gap="spacing-component-medium">
         {[1, 2, 3, 4, 5, 6].map((number) => (
           <React.Fragment key={number}>{block}</React.Fragment>
         ))}
@@ -326,15 +326,15 @@ export const content: Pictures = {
     isWide: true,
     show: () => (
       <Layout className="docs-picture__layout">
-        <LayoutHeader>Kiln Street</LayoutHeader>
-        <LayoutSidebar aria-label="Pages">Classes</LayoutSidebar>
-        <LayoutContent>The classes of this week</LayoutContent>
+        <LayoutHeader>My app</LayoutHeader>
+        <LayoutSidebar aria-label="Pages">Projects</LayoutSidebar>
+        <LayoutContent>All projects</LayoutContent>
       </Layout>
     ),
   },
   stack: {
     show: () => (
-      <Stack gap="spacing-component-md">
+      <Stack gap="spacing-component-medium">
         {block}
         {block}
         {block}
@@ -346,30 +346,30 @@ export const content: Pictures = {
     isWide: true,
     show: () => (
       <BarChart
-        title="Bookings by class"
-        summary="Wheel throwing is booked most."
+        title="Orders by country"
+        summary="Most orders come from Spain."
         data={[
-          { name: 'Wheel', bookings: 58 },
-          { name: 'By hand', bookings: 36 },
-          { name: 'Glazing', bookings: 25 },
+          { name: 'Spain', orders: 58 },
+          { name: 'Japan', orders: 36 },
+          { name: 'Kenya', orders: 25 },
         ]}
         x="name"
-        xName="Class"
-        y={[{ key: 'bookings', name: 'Bookings' }]}
+        xName="Country"
+        y={[{ key: 'orders', name: 'Orders' }]}
       />
     ),
   },
   'data-table': {
     isWide: true,
     show: () => (
-      <Stack gap="spacing-component-md">
-        <Inline gap="spacing-component-sm">
-          <Button size="compact" kind="secondary">
+      <Stack gap="spacing-component-medium">
+        <Inline gap="spacing-component-small">
+          <Button size="small" kind="secondary">
             Filter
           </Button>
-          <Tag>Large kiln</Tag>
+          <Tag>This week</Tag>
         </Inline>
-        {firings}
+        {orders}
       </Stack>
     ),
   },
@@ -379,19 +379,19 @@ export const content: Pictures = {
       <List>
         {[4811, 4812, 4813, 4814, 4815].map((number) => (
           <ListItem key={number}>
-            <ListItemLabel>Glaze test {number}</ListItemLabel>
+            <ListItemLabel>Invoice {number}</ListItemLabel>
           </ListItem>
         ))}
       </List>
     ),
   },
-  table: { isWide: true, show: () => firings },
+  table: { isWide: true, show: () => orders },
   'table-data': {
     show: () => (
-      <Stack gap="spacing-component-sm">
-        <strong>2 of 48 glazes</strong>
-        <span>Celadon, green, cone 10</span>
-        <span>Moss, green, cone 6</span>
+      <Stack gap="spacing-component-small">
+        <strong>2 of 48 products</strong>
+        <span>Desk lamp, green, €45</span>
+        <span>Office chair, green, €189</span>
       </Stack>
     ),
   },
@@ -425,7 +425,7 @@ export const content: Pictures = {
     show: () => (
       <PictureMap>
         <PlaceMarker name="Café" icon={<LocalCafeIcon />} position={{ x: 56, y: 60 }} />
-        <MapMarker hasOutline label="Studio" position={{ x: 180, y: 150 }} />
+        <MapMarker hasOutline label="Library" position={{ x: 180, y: 150 }} />
       </PictureMap>
     ),
   },
@@ -443,7 +443,7 @@ export const content: Pictures = {
           ]}
         />
         <LocationDot position={{ x: 40, y: 40 }} />
-        <MapMarker hasOutline label="Studio" position={{ x: 260, y: 150 }} />
+        <MapMarker hasOutline label="Library" position={{ x: 260, y: 150 }} />
       </PictureMap>
     ),
   },
@@ -453,9 +453,9 @@ export const content: Pictures = {
     show: () => (
       <AiStart
         level={3}
-        title="Ask the studio helper"
-        description="It knows our classes and kiln times."
-        suggestions={['Which class is best for a beginner?']}
+        title="Ask the help assistant"
+        description="It knows our help pages."
+        suggestions={['How do I share a file?']}
         onSelect={nothing}
       />
     ),
@@ -464,16 +464,16 @@ export const content: Pictures = {
   'ai-message': {
     isWide: true,
     show: () => (
-      <Stack gap="spacing-component-lg">
-        <AiMessage from="person">Which clay is best for mugs?</AiMessage>
-        <AiMessage name="Studio helper">Stoneware is a good choice. It holds heat well.</AiMessage>
+      <Stack gap="spacing-component-large">
+        <AiMessage from="person">When is the report due?</AiMessage>
+        <AiMessage name="Help assistant">On Friday, March 6. Mei still has to review it.</AiMessage>
       </Stack>
     ),
   },
-  'ai-prompt': { show: () => <AiPrompt label="Ask about classes" onSend={nothing} /> },
+  'ai-prompt': { show: () => <AiPrompt label="Ask about this report" onSend={nothing} /> },
   'ai-source': {
     show: () => (
-      <AiSourceList items={[{ title: 'Firing guide', href: '#', detail: 'Studio handbook, page 12' }]} />
+      <AiSourceList items={[{ title: 'Travel costs', href: '#', detail: 'Staff handbook, page 12' }]} />
     ),
   },
 };

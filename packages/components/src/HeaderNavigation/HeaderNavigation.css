@@ -4,12 +4,25 @@
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
 .superui-header-navigation {
+  box-sizing: border-box;
   display: flex;
+  align-items: center;
+  /* What doesn't fit on a phone goes to the next line. */
+  flex-wrap: wrap;
+  gap: var(--spacing-component-small) var(--spacing-component-xlarge);
+  min-block-size: var(--size-control-large);
   padding-block: var(--header-navigation-padding-y);
   padding-inline: var(--header-navigation-padding-x);
   color: var(--color-text-default);
   border-block-end: var(--border-width-default) solid var(--header-navigation-divider);
   background-color: var(--color-surface-base);
+}
+
+/* Weaker than any class, so an app can set its own type. */
+:where(.superui-header-navigation) {
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
 }
 
 /* ─── Links ─────────────────────────────────────────────────────────────────── */
@@ -34,15 +47,17 @@
 
 .superui-header-navigation__left {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-small) var(--spacing-component-xlarge);
 }
 
 /* ─── Right section ────────────────────────────────────────────────────────── */
 
 .superui-header-navigation__right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-control-gap);
+  gap: var(--spacing-component-small) var(--spacing-component-xlarge);
   margin-inline-start: auto;
 }

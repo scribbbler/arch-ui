@@ -40,11 +40,11 @@ describe('Card — rendering', () => {
 describe('Card — padding', () => {
   it('sets CSS custom property for padding using the token name', () => {
     const { container } = render(
-      <Card padding="spacing-component-lg">Content</Card>
+      <Card padding="spacing-component-large">Content</Card>
     );
     const card = container.firstChild as HTMLElement;
     expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
-      'var(--spacing-component-lg)'
+      'var(--spacing-component-large)'
     );
   });
 
@@ -196,5 +196,27 @@ describe('Card — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Card — the link of a router', () => {
+  const RouterLink = React.forwardRef<HTMLAnchorElement, React.ComponentProps<'a'>>((props, ref) => <a data-router ref={ref} {...props} />);
+
+  it('draws a card with an address', async () => {
+    const ref = React.createRef<HTMLElement>();
+    const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
+    render(<Card ref={ref} clickable href="/report" linkComponent={RouterLink} onClick={onClick}>Report</Card>);
+    const link = screen.getByRole('link', { name: 'Report' });
+    expect(link).toHaveAttribute('data-router');
+    expect(link).toHaveAttribute('href', '/report');
+    expect(link).toHaveClass('superui-card--clickable');
+    expect(ref.current).toBe(link);
+    await userEvent.click(link);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('does nothing without an address', () => {
+    render(<Card clickable linkComponent={RouterLink}>Choose</Card>);
+    expect(screen.getByRole('button')).not.toHaveAttribute('data-router');
   });
 });

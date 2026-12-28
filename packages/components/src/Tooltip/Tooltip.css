@@ -5,18 +5,19 @@
   z-index: var(--z-semantic-tooltip);
   background-color: var(--tooltip-bg);
   color: var(--tooltip-text);
-  box-shadow: var(--shadow-component-md);
+  box-shadow: var(--shadow-component-large);
   padding-block: var(--tooltip-padding-y);
   padding-inline: var(--tooltip-padding-x);
   border-radius: var(--tooltip-radius);
   overflow-wrap: anywhere;
   font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-paragraph-small-line-height);
   /* As wide as its content, wherever it is, with room at both edges of the window. */
   inline-size: max-content;
   max-inline-size: min(
     var(--tooltip-max-width),
-    calc(100% - 2 * (var(--spacing-component-sm) + var(--tooltip-padding-x)))
+    calc(100% - 2 * (var(--spacing-component-small) + var(--tooltip-padding-x)))
   );
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
@@ -96,7 +97,7 @@
 .superui-tooltip--closable {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
 }
 
 .superui-tooltip__text {
@@ -143,16 +144,16 @@
 }
 
 .superui-tooltip--visible.superui-tooltip--top::before {
-  inset-block-end: calc(-1 * var(--spacing-component-sm));
+  inset-block-end: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-tooltip--visible.superui-tooltip--bottom::before {
-  inset-block-start: calc(-1 * var(--spacing-component-sm));
+  inset-block-start: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-tooltip--visible.superui-tooltip--start::before,
 .superui-tooltip--visible.superui-tooltip--end::before {
-  inset-inline: calc(-1 * var(--spacing-component-sm));
+  inset-inline: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-tooltip--hidden {

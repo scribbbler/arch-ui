@@ -1,7 +1,7 @@
 {
   "name": "MobileHeader",
   "version": "1.0.0",
-  "description": "Mobile-optimised header with a back button, centred title, and an optional trailing action area. Designed for mobile navigation patterns where screen-level context and a return path are essential.",
+  "description": "Mobile-optimised header with a back button, a title, and an optional trailing action area. Designed for mobile navigation patterns where screen-level context and a return path are essential.",
   "status": "stable",
   "accessibility": {
     "role": "banner",
@@ -12,14 +12,15 @@
       "The back button includes an accessible label via backLabel prop or defaults to 'Back'.",
       "The title is rendered as a heading element for screen reader navigation.",
       "Name the actionIcon button with actionLabel. A button in actions is named by its label.",
-      "With a large title there is one heading. The copy in the bar is hidden from screen readers."
+      "With a large title there is one heading. The copy in the bar is hidden from screen readers.",
+      "Every button is at least 44px wide and high, so it is easy to press with a thumb."
     ]
   },
   "props": {
     "title": {
       "type": "string",
       "default": "undefined",
-      "description": "Title text displayed in the centre of the header."
+      "description": "Title text. It stands after the back button. In a floating header it is in the middle."
     },
     "onBack": {
       "type": "() => void",
@@ -48,7 +49,7 @@
     "actions": {
       "type": "MobileHeaderAction[]",
       "default": "[]",
-      "description": "Up to two actions at the end: { label, icon?, onClick, disabled? }. Without an icon, the label is shown as a word."
+      "description": "Actions at the end, two at most, because all of them are drawn: { label, icon?, onClick, disabled? }. Without an icon, the label is shown as a word."
     },
     "titleSize": {
       "type": "'small' | 'large'",
@@ -99,17 +100,16 @@
     "mobile-header-title-height",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-medium",
-    "size-control-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
-    "spacing-focus-offset",
+    "size-target-minimum",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "typography-emphasis-medium",
-    "typography-emphasis-strong",
     "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-font-weight",
     "typography-scale-label-large-font-size",
     "typography-scale-label-large-line-height",
     "typography-scale-label-medium-font-size",

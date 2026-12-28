@@ -14,6 +14,7 @@ import { useOwnText } from '../field/useOwnText';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_INPUT_LABELS, type InputLabels } from './Input.labels';
+import { useSlotWidth } from './useSlotWidth';
 import './Input.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -27,7 +28,7 @@ export type InputType =
   | 'url'
   | 'tel';
 
-export type InputSize = 'xs' | 'sm' | 'md' | 'lg';
+export type InputSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface InputProps
   extends Omit<
@@ -36,7 +37,7 @@ export interface InputProps
   > {
   /** HTML input type. Defaults to 'text'. */
   type?: InputType;
-  /** Size variant controlling height, padding, and font size. Defaults to 'md'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: InputSize;
   /** Node rendered in the leading (inline-start) slot — typically an icon. */
   leftElement?: React.ReactNode;
@@ -60,7 +61,7 @@ export interface InputProps
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the input. */
   preloading?: boolean;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<InputLabels>;
   /** Additional CSS class names applied to the outer wrapper div. */
   className?: string;
@@ -68,10 +69,10 @@ export interface InputProps
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  xs: 'var(--size-control-xsmall)',
-  sm: 'var(--size-control-small)',
-  md: 'var(--size-control-medium)',
-  lg: 'var(--size-control-large)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
 } as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -98,7 +99,7 @@ const skeletonHeights = {
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     type = 'text',
-    size = 'md',
+    size = 'medium',
     leftElement,
     rightElement,
     clearable = false,
@@ -137,6 +138,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     },
     [ref]
   );
+  const startRef = useSlotWidth('--superui-input-start-width');
+  const endRef = useSlotWidth('--superui-input-end-width');
   const labels = useWords('input', DEFAULT_INPUT_LABELS, labelsProp);
   const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
     id: idProp,
@@ -175,7 +178,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
   /* ── State-driven right element (complete > incomplete > loading > rightElement) */
   const stateRightElement = loading ? (
-    <Spinner size="xs" />
+    <Spinner size="xsmall" />
   ) : complete ? (
     <CheckCircleIcon filled />
   ) : incomplete ? (
@@ -214,6 +217,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <div className={wrapperClasses}>
       {leftElement && (
         <span
+          ref={startRef}
           className="superui-input__element superui-input__element--left"
           aria-hidden="true"
         >
@@ -245,7 +249,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {showClear && (
             <Button
               kind="tertiary"
-              size="compact"
+              size="small"
               shape="square"
               className="superui-input__clear"
               onClick={() => clearField(internalRef.current)}
@@ -256,7 +260,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           {canReveal && (
             <Button
               kind="tertiary"
-              size="compact"
+              size="small"
               shape="square"
               className="superui-input__reveal"
               onClick={() => setIsRevealed(!isRevealed)}
@@ -270,6 +274,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
       {resolvedRightElement && (
         <span
+          ref={endRef}
           className="superui-input__element superui-input__element--right"
           aria-hidden="true"
         >

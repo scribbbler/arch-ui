@@ -3,10 +3,10 @@ import { render } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
 import { BarChart, LineChart, PieChart, SankeyChart } from '.';
 
-const many = Array.from({ length: 8 }, (_, i) => `Kiln ${i + 1}`);
+const many = Array.from({ length: 8 }, (_, i) => `Team ${i + 1}`);
 const row = (month: string, more: number) => ({ month, ...Object.fromEntries(many.map((name, i) => [name, i + more])) });
 const data = [row('2026-01', 1), row('2026-02', 3)];
-const words = { title: 'Firings', summary: 'Every kiln was busier in February.', locale: 'en-US' };
+const words = { title: 'Orders', summary: 'Every team had more orders in February.', locale: 'en-US' };
 
 const files = ['Charts/Charts.css'];
 const resolve = createStyleResolver(files, { queries: { '(forced-colors: active)': false } });
@@ -19,6 +19,12 @@ const get = (selector: string) => {
 };
 
 describe('Charts — styles', () => {
+  it('starts "Show as table" at the edge when it has no room beside the title', () => {
+    render(<BarChart {...words} data={data} x="month" y={many} />);
+    /* The space beside the words of an xsmall button. */
+    expect(resolve(get('.superui-chart__switch'), 'margin-inline-start')).toBe('calc(-1 * var(--spacing-control-padding-x-xsmall))');
+  });
+
   it('shows a ring around the picture for the Tab key only', () => {
     render(<BarChart {...words} data={data} x="month" y={many} />);
     const plot = get('.superui-chart__plot');

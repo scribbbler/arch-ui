@@ -1,7 +1,7 @@
 ---
 sidebar_label: Slider
 title: "Slider"
-description: "A slider is a handle people drag along a line, for answers where close enough is good enough."
+description: "A slider is a handle people drag along a track, for answers where close enough is good enough."
 instead: "Do people need an exact number? Use an [input](/components/input)."
 keywords: [range, volume, price range, two handles]
 hide_title: true
@@ -9,16 +9,14 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
+import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
 import { RangeSlider } from '../../../../packages/components/src/RangeSlider';
 import { Slider } from '../../../../packages/components/src/Slider';
 import { VolumeDownIcon } from '@superuikit/icons/VolumeDownIcon';
 import { VolumeUpIcon } from '@superuikit/icons/VolumeUpIcon';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
+import { Sample } from '@site/src/components/Samples';
+import { NarrowStays, SliderStates, WideStays } from '@site/src/samples/slider';
 
 export const degrees = (value) => `${value}°`;
 export const euros = (value) => `€${value}`;
@@ -28,18 +26,49 @@ export const euros = (value) => `€${value}`;
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
+<Sample isNarrow>
   <FormControl><FormLabel>Volume</FormLabel><Slider defaultValue={40} /></FormControl>
-</Demo>
+</Sample>
 
-## When to use
+**Common alternative names**
+
+Range slider, range input, volume control
+
+## Anatomy
+
+A track, a fill, and a handle people drag. Marks, words at the ends and the value above the handle are optional.
+
+### Iconography
+
+[Icons](/foundations/icons) can stand at the ends instead of words, like a quiet and a loud speaker.
+
+<Sample isNarrow>
+  <Slider aria-label="Volume, with icons" defaultValue={40} startContent={<VolumeDownIcon />} endContent={<VolumeUpIcon />} />
+</Sample>
+
+## Usage
+
+People drag until it looks or sounds right.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **One handle** | <Slider aria-label="Brightness" defaultValue={60} /> | People set one thing, like the volume. |
+| **Two handles** | <RangeSlider aria-label="Price" defaultValue={[20, 60]} /> | People set a lowest and a highest, like a price. |
+
+</div>
+
+### When to use
 
 - People care about "a bit more" or "a bit less", not an exact number.
 - They see or hear the result right away.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | An exact number, like an amount to pay | [Input](/components/input) |
 | A small number, like 1 to 10 | [Stepper](/components/stepper) |
@@ -47,49 +76,77 @@ export const euros = (value) => `€${value}`;
 
 ## Behavior
 
+### States
+
+<SliderStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The track is filled up to the handle. |
+| **Hover and pressed** | The handle changes its color a little. |
+| **Focus** | A blue ring around the handle. It shows where the keyboard is. |
+| **Error** | The fill and the handle are red. |
+| **Read-only** | A hollow handle. There is a value, but nothing to move. |
+| **Disabled** | Everything is gray. |
+
+### Width
+
+It fills the space it is in. Give it the full width on a phone.
+
+### Touch targets
+
+The area people can press is much higher than the track. They can also press the track, and the handle comes to them.
+
 ### Value
 
 Show it all the time, or only while people move the handle.
 
-<Demo>
-  <FormControl><FormLabel>Kiln temperature</FormLabel><Slider min={600} max={1300} step={10} defaultValue={1000} showValue="always" formatValue={degrees} /></FormControl>
+<Sample isNarrow>
+  <FormControl><FormLabel>Room temperature</FormLabel><Slider min={10} max={30} defaultValue={20} showValue="always" formatValue={degrees} /></FormControl>
   <FormControl><FormLabel>Most you'd pay</FormLabel><Slider defaultValue={40} showValue="drag" formatValue={euros} /></FormControl>
-</Demo>
-
-### End labels
-
-Use words or [icons](/foundations/icons).
-
-<Demo>
-  <FormControl><FormLabel>Finish</FormLabel><Slider defaultValue={30} startContent="Matte" endContent="Glossy" /></FormControl>
-  <Slider aria-label="Volume" defaultValue={40} startContent={<VolumeDownIcon />} endContent={<VolumeUpIcon />} />
-</Demo>
+</Sample>
 
 ### Marks
 
-<Demo>
-  <FormControl><FormLabel>Kiln temperature</FormLabel><Slider min={600} max={1300} step={10} defaultValue={1000} formatValue={degrees} marks={[{ value: 600, label: '600°' }, { value: 1000, label: 'Terracotta' }, { value: 1300, label: '1300°' }]} /></FormControl>
-</Demo>
+Marks name a few places on the track. Use three at most, with short words. Long ones can overlap.
+
+<Sample isNarrow>
+  <FormControl><FormLabel>Room temperature</FormLabel><Slider min={10} max={30} defaultValue={20} formatValue={degrees} marks={[{ value: 10, label: '10°' }, { value: 20, label: 'Comfortable' }, { value: 30, label: '30°' }]} /></FormControl>
+</Sample>
 
 ### Range
 
-With two handles, press anywhere and the nearest one comes to you.
+With two handles, press anywhere and the nearest one comes to you. The two can meet, but not cross.
 
-<Demo>
-  <FormControl><FormLabel>Price of a class</FormLabel><RangeSlider defaultValue={[20, 60]} step={5} showValue="always" formatValue={euros} /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <FormControl><FormLabel>Price per night</FormLabel><RangeSlider defaultValue={[20, 60]} step={5} showValue="always" formatValue={euros} /></FormControl>
+</Sample>
 
 ## Best practices
 
-- **Use big steps, or add a field to type in.** Exact numbers are hard to hit with a thumb.
-- **Give it the full width on a phone.**
-- **Use three marks at most, with short words.** Long ones can overlap.
+- **Use bigger steps for numbers with a unit,** like steps of €5 for a price. Exact numbers are hard to hit with a thumb.
 
 ## Accessibility
 
 - **Give it a name people can see.**
 - **Show the number.** The handle alone doesn't say how much.
 - **Arrow keys move it one step.** Pick steps that don't take forever.
+
+## Examples
+
+Finding a place to stay on two screens. The list changes while people drag.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowStays />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideStays />
+</Sample>
 
 ## Related components
 
@@ -100,11 +157,11 @@ With two handles, press anywhere and the nearest one comes to you.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A track, a fill, and a handle people drag. Marks, words at the ends and the value above the handle are optional.
+### Sizes
 
-## Sizes
+There is one size, and the track fills the row.
 
 <SpecTable
   label="Part"
@@ -115,9 +172,45 @@ A track, a fill, and a handle people drag. Marks, words at the ends and the valu
   columns={{
     Height: 'block-size',
     Width: 'inline-size ?? Fills the row',
-    Color: 'background-color',
   }}
 />
+
+### Spacing
+
+<SpecTable
+  label="Words or icons at the ends"
+  rows={{
+    'At the start': '.superui-slider-wrapper .superui-slider__end.superui-slider__end--start',
+    'At the end': '.superui-slider-wrapper .superui-slider__end.superui-slider__end--end',
+  }}
+  columns={{
+    'Space before the track': 'margin-inline-end ?? None',
+    'Space after the track': 'margin-inline-start ?? None',
+  }}
+/>
+
+### Corners
+
+The track and the handle are fully round. The value sits in a box with rounded corners.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Track: '.superui-slider::-webkit-slider-runnable-track',
+    Value: '.superui-slider-wrapper .superui-slider__value',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Value that shows while people drag** | 100ms to fade in |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -133,78 +226,51 @@ A track, a fill, and a handle people drag. Marks, words at the ends and the valu
   }}
 />
 
-## States
+### Colors by state
 
-| State | Look |
-|-------|------|
-| Error | Red |
-| Read-only | Hollow handle |
-| Disabled | Gray |
+| State | Fill and handle | Track |
+|-------|-----------------|------|
+| **Enabled** | `slider-fill-bg`, `slider-thumb-bg` | `slider-track-bg` |
+| **Hover** | A layer of `color-accent-layer-hover` on the handle | The same |
+| **Pressed** | A layer of `color-accent-layer-active` on the handle | The same |
+| **Focus** | A ring of `color-border-focus` around the handle | The same |
+| **Error** | `color-field-border-danger` | The same |
+| **Read-only** | The handle is `color-field-bg-readonly`, with an outline in the color of the fill | The same |
+| **Disabled** | `color-icon-disabled` | `color-background-disabled` |
 
-## Tokens
+## Screen readers
 
-<TokenTable components="Slider, RangeSlider" />
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A slider. With two handles, a group with two sliders in it. |
+| **Handles** | With two, "Lowest" and "Highest" |
+| **Value** | The number, or your words for it, like "20°" |
+| **Marks, and the value on the screen** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 - Name what changes, like "Volume".
-- Use a pair of words at the ends that people would say aloud.
+
+| Instead of | Write |
+|------------|-------|
+| Price range filter | Price per night |
+
+## Words at the ends
+
+- Use a pair of words that people would say aloud.
 
 | Instead of | Write |
 |------------|-------|
 | Min / Max | Quiet / Loud |
-| Price range filter | Price of a class |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { FormControl, FormLabel, RangeSlider, Slider } from '@superuikit/components';
-
-export function KilnFilters() {
-  const [heat, setHeat] = useState(1000);
-  const [price, setPrice] = useState<[number, number]>([20, 60]);
-
-  return (
-    <>
-      <FormControl>
-        <FormLabel>Kiln temperature</FormLabel>
-        <Slider min={600} max={1300} step={10} value={heat} onChange={setHeat}
-          showValue="always" formatValue={(value) => `${value}°`} />
-      </FormControl>
-      <FormControl>
-        <FormLabel>Price of a class</FormLabel>
-        <RangeSlider step={5} value={price} onChange={setPrice}
-          showValue="always" formatValue={(value) => `€${value}`} />
-      </FormControl>
-    </>
-  );
-}
-```
-
-## Rules
-
-- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
-- Set `formatValue` when the number has a unit. Screen readers say it too.
-- Use `onChangeEnd` for slow work, like a request. `onChange` runs on every step.
-- With a `name`, a form receives the number. A `RangeSlider` sends two, with `startName` and `endName`.
-- Never rely on `marks` or `showValue` alone for meaning. They are hidden from screen readers.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Slider with one handle | `<Slider>` |
-| Slider with two handles | `<RangeSlider>` |
 
 ### Shared props
 
@@ -213,7 +279,7 @@ export function KilnFilters() {
 | `min`, `max`, `step` | `number` | `0`, `100`, `1` | |
 | `showValue` | `'drag' \| 'always'` | | Shows the value above the handle |
 | `formatValue` | `(value: number) => string` | | Value in words |
-| `marks` | `{ value: number; label?: string }[]` | | Places below the line |
+| `marks` | `{ value: number; label?: string }[]` | | Places below the track |
 | `startContent`, `endContent` | `ReactNode` | | A word or an icon at each end |
 | `isError`, `readOnly`, `disabled` | `boolean` | From `FormControl` | |
 | `className` | `string` | | On the wrapper |
@@ -239,24 +305,98 @@ Other `<input>` attributes work too.
 | `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
 | `ref` | `Ref` | | Points to the group |
 
-## Keyboard and screen readers
+## Basic usage
 
-| Key | What it does |
-|-----|--------------|
+A slider with one handle, and one with two.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { FormControl, FormLabel, RangeSlider, Slider } from '@superuikit/components';
+
+export function RoomFilters() {
+  const [temperature, setTemperature] = useState(20);
+  const [price, setPrice] = useState<[number, number]>([20, 60]);
+
+  return (
+    <>
+      <FormControl>
+        <FormLabel>Room temperature</FormLabel>
+        <Slider min={10} max={30} value={temperature} onChange={setTemperature}
+          showValue="always" formatValue={(value) => `${value}°`} />
+      </FormControl>
+      <FormControl>
+        <FormLabel>Price per night</FormLabel>
+        <RangeSlider step={5} value={price} onChange={setPrice}
+          showValue="always" formatValue={(value) => `€${value}`} />
+      </FormControl>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Set `formatValue` when the number has a unit. Screen readers say it too.
+- Use `onChangeEnd` for slow work, like a request. `onChange` runs on every step.
+- With a `name`, a form receives the number. A `RangeSlider` sends two, with `startName` and `endName`.
+- Never rely on `marks` or `showValue` alone for meaning. They are hidden from screen readers.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Slider with one handle | `<Slider>` |
+| Slider with two handles | `<RangeSlider>` |
+
+### Slider with words at the ends
+
+```tsx
+<Slider defaultValue={30} startContent="Small file" endContent="Sharp photo" />
+```
+
+### Named places on the track
+
+```tsx
+<Slider
+  min={10}
+  max={30}
+  defaultValue={20}
+  formatValue={(value) => `${value}°`}
+  marks={[
+    { value: 10, label: '10°' },
+    { value: 20, label: 'Comfortable' },
+    { value: 30, label: '30°' },
+  ]}
+/>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the handle, and then to the second one |
 | Arrow keys | One step |
-| Page Up, Page Down | A bigger step, set by the browser |
-| Home, End | To the end. In `RangeSlider`, up to the other handle |
+| `Page Up`, `Page Down` | A bigger step, set by the browser |
+| `Home`, `End` | To the end. In `RangeSlider`, up to the other handle |
+
+## Accessibility implementation
 
 - Every handle is a native range input. `RangeSlider` is a group with the name from `FormLabel`.
 - The area to press is at least 44px high.
+- With `readOnly`, `Tab` still goes to the handle, and the arrow keys do nothing.
+
+## Related tokens
+
+<TokenTable components="Slider, RangeSlider" />
 
 ## Known limits
 
 - It is always horizontal.
-- The value above a handle stays inside the line, so it can be a little off its middle.
+- The value above a handle stays inside the track, so it can be a little off its middle.
 - `marks` don't hold the handle. Use `step` for that.
 - The two handles can meet, but not cross.
-
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

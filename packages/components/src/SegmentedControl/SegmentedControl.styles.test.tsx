@@ -11,9 +11,9 @@ import { SegmentedControl, type SegmentedControlSize } from './SegmentedControl'
 const resolveStyle = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
 const themes: Theme[] = ['light', 'dark'];
 const heights: [SegmentedControlSize, string][] = [
-  ['mini', 'xsmall'],
-  ['compact', 'small'],
-  ['default', 'medium'],
+  ['xsmall', 'xsmall'],
+  ['small', 'small'],
+  ['medium', 'medium'],
   ['large', 'large'],
 ];
 
@@ -56,6 +56,37 @@ describe('SegmentedControl styles', () => {
         ).toBeGreaterThanOrEqual(4.5);
       });
     });
+  });
+
+  it.each(themes)('keeps the selected part apart from the control in the %s theme', (theme) => {
+    renderControl();
+    const track = resolveStyle(screen.getByRole('radiogroup'), 'background-color');
+    expect(contrast('var(--segmented-control-bg-selected)', [track], theme)).toBeGreaterThan(1.1);
+  });
+
+  it('has an edge around the selected part in the dark theme only', () => {
+    renderControl();
+    const track = resolveStyle(screen.getByRole('radiogroup'), 'background-color');
+    const edge = 'var(--segmented-control-border-selected)';
+    expect(resolveStyle(screen.getByRole('radio', { name: 'Day' }), 'box-shadow')).toContain(edge);
+    expect(contrast(edge, [track], 'dark')).toBeGreaterThanOrEqual(3);
+    expect(contrast(edge, [track], 'light')).toBe(1);
+  });
+
+  it('has no edge around the selected part when it is disabled', () => {
+    render(<SegmentedControl aria-label="View" disabled activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }]} />);
+    expect(resolveStyle(screen.getByRole('radio'), 'box-shadow')).toBe('var(--shadow-component-small)');
+  });
+
+  it('gives up the space beside the words before it scrolls', () => {
+    renderControl('small');
+    const segment = screen.getByRole('radio', { name: 'Day' });
+    expect(resolveStyle(segment, 'flex')).toBe('1 1 auto');
+    expect(resolveStyle(segment, 'min-inline-size')).toBe('min-content');
+    const space = 'minmax(var(--spacing-component-small), var(--superui-segment-padding))';
+    expect(resolveStyle(segment, 'grid-template-columns')).toBe(`${space} auto ${space}`);
+    expect(resolveStyle(segment, '--superui-segment-padding')).toBe('var(--spacing-control-padding-x-small)');
+    expect(resolveStyle(screen.getByText('Day'), 'grid-column')).toBe('2');
   });
 
   it.each(themes)('keeps a gray badge apart from the control in the %s theme', (theme) => {
@@ -102,5 +133,27 @@ describe('SegmentedControl styles', () => {
     expect(resolveStyle(segment, 'outline-offset', ['focus-visible'])).toBe(
       'calc(-1 * var(--border-width-focus))'
     );
+  });
+});
+
+describe('SegmentedControl label', () => {
+  it('has the same weight when chosen, so the others stay where they are', () => {
+    render(<SegmentedControl aria-label="View" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }]} />);
+    const resolve = createStyleResolver(['SegmentedControl/SegmentedControl.css']);
+    expect(resolve(screen.getByRole('radio', { name: 'Day' }), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+  });
+
+  it('shows the other icon only while the segment is chosen', () => {
+    const icons = { artwork: <i data-testid="line" />, activeArtwork: <i data-testid="filled" /> };
+    render(<SegmentedControl aria-label="View" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day', ...icons }, { id: 'week', label: 'Week', ...icons }]} />);
+    expect(screen.getByRole('radio', { name: 'Day' })).toContainElement(screen.getByTestId('filled'));
+    expect(screen.getByRole('radio', { name: 'Week' })).toContainElement(screen.getByTestId('line'));
+  });
+});
+
+describe('SegmentedControl, the smallest size', () => {
+  it('stays as high as it says with an icon', () => {
+    const { container } = render(<SegmentedControl aria-label="View" size="xsmall" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day', artwork: <svg /> }]} />);
+    expect(resolveStyle(container.querySelector('svg') as Element, 'max-block-size')).toBe('var(--size-icon-medium)');
   });
 });

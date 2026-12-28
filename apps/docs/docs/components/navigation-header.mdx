@@ -9,11 +9,9 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { HeaderNavigation, HeaderNavigationLeft, HeaderNavigationRight } from '../../../../packages/components/src/HeaderNavigation';
-import { Label } from '../../../../packages/components/src/Label';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import { LibrarySite, SmallHeader } from '@site/src/samples/navigation-header';
 
 <PageHeader />
 
@@ -21,27 +19,50 @@ import { Sample } from '@site/src/components/Samples';
 <TabItem value="usage" label="Usage" default>
 
 <Sample>
-  <HeaderNavigation aria-label="Example">
-    <HeaderNavigationLeft><Label>Kiln Street</Label></HeaderNavigationLeft>
-    <HeaderNavigationRight><a href="#classes">Classes</a><Button size="compact">Sign in</Button></HeaderNavigationRight>
-  </HeaderNavigation>
+  <SmallHeader />
 </Sample>
+
+**Common alternative names**
+
+Header, top bar, app bar, menu bar, site header
+
+## Anatomy
+
+A row with a place at the start and one at the end. You decide what goes in each.
+
+## Usage
 
 Your name on one side, what people can do on the other. That's all it does, and for a small site that is enough.
 
-## When to use
+### When to use
 
 You have up to three short links, and they fit next to each other on a phone.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
-|-----------|-----|
+| Need | Use |
+|------|-----|
 | More links, or a menu | [Top navigation](/components/top-navigation) |
 | An app on a phone, with a title and Back | [Mobile header](/components/mobile-header) |
 | Many places in a tool for work | [Side navigation](/components/side-navigation) |
 
 ## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A link in the color of the text, without a line. |
+| **Hover** | A line under the link, when people use a mouse. |
+| **Focus** | A blue ring around the link. It shows where the keyboard is. |
+
+### Wrapping and truncation
+
+What doesn't fit goes to the next line, and the bar gets taller. Links don't move into a menu on a phone.
+
+### Scrolling
+
+It scrolls away with the page. That leaves more room to read.
 
 ### Home link
 
@@ -53,28 +74,37 @@ Same links, same order, on every page. Then people stop looking and start knowin
 
 ## Best practices
 
-- **Keep links few and short.** They don't move into a menu on a phone, and long ones fall off the screen.
-- **Expect it to scroll away with the page.** That leaves more room to read.
+- **Make the whole name a link,** also when it is a picture. People press it when they are lost.
 
 ## Accessibility
 
 - Mark the page people are on, and not with color alone.
 - Give people a way to skip the links and go right to the text.
 
+## Examples
+
+### A small site
+
+Three pages with one header. The page you are on is bold, and the name always leads home.
+
+<Sample>
+  <LibrarySite />
+</Sample>
+
 ## Related components
 
 - [Top navigation](/components/top-navigation): the main places, in a bar at the top
 - [Mobile header](/components/mobile-header): the bar at the top of a phone screen
-- [Tabs](/components/tabs): switches between parts of one page
+- [Tabs](/components/tabs): switches between sections of one page
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A row with a place at the start, the middle and the end. You decide what goes in each.
+### Sizes
 
-## Sizes
+It is as wide as the page. It gets higher when the links need more lines.
 
 <SpecTable
   label="Part"
@@ -84,13 +114,15 @@ A row with a place at the start, the middle and the end. You decide what goes in
     End: '.superui-header-navigation__right',
   }}
   columns={{
+    'Lowest height': 'min-block-size ?? Fits its content',
     'Above and below': 'padding-block ?? None',
     Sides: 'padding-inline ?? None',
-    'Space between': 'gap ?? None',
+    'Between parts': 'column-gap ?? None',
+    'Between lines': 'row-gap ?? None',
   }}
 />
 
-## Colors
+## Type and color
 
 <SpecTable
   label="Part"
@@ -103,57 +135,40 @@ A row with a place at the start, the middle and the end. You decide what goes in
   }}
 />
 
-## Tokens
+A line below it keeps it apart from the page.
 
-<TokenTable />
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | "Header navigation", until you give it one |
+| **Role** | Navigation |
+| **Link of this page** | "Current page", if you mark it |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Links
 
-- **Use one word for each link,** or two. They share one row, also on a phone.
+- **Use one word for each link,** or two. Then they fit in one row, also on a phone.
 - **Use the names of the pages.** People should recognize the title when they arrive.
-- **Start buttons with a verb,** like "Sign in".
 
 | Instead of | Write |
 |------------|-------|
-| Our offering | Classes |
+| Our offering | Products |
+
+## Button labels
+
+Start buttons with a verb, like "Sign in".
+
+| Instead of | Write |
+|------------|-------|
 | My account area | Sign in |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, HeaderNavigation, HeaderNavigationLeft, HeaderNavigationRight } from '@superuikit/components';
-
-export function StudioHeader({ onSignIn }: { onSignIn: () => void }) {
-  return (
-    <HeaderNavigation aria-label="Main">
-      <HeaderNavigationLeft>
-        <a href="/">Kiln Street</a>
-      </HeaderNavigationLeft>
-      <HeaderNavigationRight>
-        <a href="/classes" aria-current="page">Classes</a>
-        <Button size="compact" onClick={onSignIn}>Sign in</Button>
-      </HeaderNavigationRight>
-    </HeaderNavigation>
-  );
-}
-```
-
-## Rules
-
-- Set `aria-label` when a page has more than one navigation.
-- Set `aria-current="page"` on the link of the current page, and give it a look of its own.
-- Use `<SkipNav>` before it. See [Accessibility](/foundations/accessibility).
-
 ## Props
-
-### Parts
 
 | Part | Code |
 |------|------|
@@ -163,14 +178,54 @@ export function StudioHeader({ onSignIn }: { onSignIn: () => void }) {
 
 All three take `children`, `className`, `ref` and any HTML attribute.
 
-## Keyboard and screen readers
+## Basic usage
+
+A name, a link and a button.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, HeaderNavigation, HeaderNavigationLeft, HeaderNavigationRight } from '@superuikit/components';
+
+export function SiteHeader({ onSignIn }: { onSignIn: () => void }) {
+  return (
+    <HeaderNavigation aria-label="Main">
+      <HeaderNavigationLeft>
+        <a href="/">My app</a>
+      </HeaderNavigationLeft>
+      <HeaderNavigationRight>
+        <a href="/projects" aria-current="page">Projects</a>
+        <Button size="small" onClick={onSignIn}>Sign in</Button>
+      </HeaderNavigationRight>
+    </HeaderNavigation>
+  );
+}
+```
+
+### Rules
+
+- Set `aria-label` when a page has more than one navigation.
+- Set `aria-current="page"` on the link of the current page, and give it a style of its own.
+- Use `<SkipNav>` before it. See [Accessibility](/foundations/accessibility).
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | To the next link or button, or the one before |
+| `Enter` | Opens the link |
+
+## Accessibility implementation
 
 - It is a `<nav>`, named "Header navigation" until you set `aria-label`. It isn't a `<header>`, so put it in one if your page needs it.
 - Plain links in it have no line until people point at them. With the keyboard they get the blue ring.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
-- It doesn't wrap, stick to the top or have a menu.
+- It doesn't stick to the top or have a menu.
 - There is no look for the current page.
 
 </TabItem>

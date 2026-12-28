@@ -1,113 +1,70 @@
 ---
 sidebar_label: Table
 title: "Table"
-description: "A table helps people compare facts in rows and columns, like which firing was hottest."
+description: "A table helps people compare facts in rows and columns, like which plan costs the least."
 instead: "Do people search, filter or pick many rows? Use a [data table](/components/data-table)."
 keywords: [simple table, grid, rows and columns, tabular data]
 hide_title: true
 ---
 
-import React from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { EmptyState } from '../../../../packages/components/src/EmptyState';
-import { Table, TableColumnFilter, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td } from '../../../../packages/components/src/Table';
-import { useTableData } from '../../../../packages/components/src/table-data';
+import ExamplePicture from '@site/src/components/ExamplePicture';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{margin: 'var(--spacing-component-lg) 0'}}>{children}</div>
-);
-
-export const Clays = (props) => (
-  <Table caption="Clays in stock" {...props}>
-    <Thead><Tr><Th scope="col">Clay</Th><Th scope="col">Cone</Th><Th scope="col">Price</Th></Tr></Thead>
-    <Tbody>
-      <Tr><Td>Stoneware</Td><Td>6</Td><Td>$18</Td></Tr>
-      <Tr><Td>Porcelain</Td><Td>10</Td><Td>$32</Td></Tr>
-      <Tr><Td>Raku</Td><Td>-6</Td><Td>$24</Td></Tr>
-    </Tbody>
-  </Table>
-);
-
-export const firings = [
-  { id: 1, name: 'Bisque', kiln: 'Large', cone: 4 },
-  { id: 2, name: 'Glaze', kiln: 'Small', cone: 6 },
-  { id: 3, name: 'Raku', kiln: 'Yard', cone: -6 },
-  { id: 4, name: 'Porcelain', kiln: 'Large', cone: 10 },
-  { id: 5, name: 'Test tiles', kiln: 'Small', cone: 6 },
-  { id: 6, name: 'Slow cool', kiln: 'Large', cone: 5 },
-];
-export const firingColumns = [{ key: 'name', type: 'text' }, { key: 'kiln', type: 'category' }, { key: 'cone', type: 'number' }];
-
-export const Firings = () => {
-  const { sort, toggleSort, visible } = useTableData({ rows: firings, columns: firingColumns, defaultSort: { key: 'cone', direction: 'desc' } });
-  const header = (key, title) => (
-    <Th scope="col" sort={sort?.key === key ? sort.direction : 'none'} onSort={() => toggleSort(key)}>{title}</Th>
-  );
-  return (
-    <Table caption="Firings this month" maxHeight="240px" isHeaderPinned>
-      <Thead><Tr>{header('name', 'Firing')}{header('kiln', 'Kiln')}{header('cone', 'Cone')}</Tr></Thead>
-      <Tbody>{visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.cone}</Td></Tr>)}</Tbody>
-    </Table>
-  );
-};
-
-export const FilteredFirings = () => {
-  const { filters, setFilter, visible, sort, toggleSort } = useTableData({ rows: firings, columns: firingColumns, defaultFilters: { kiln: { type: 'category', in: ['Large'] } } });
-  return (
-    <Table caption="Firings by kiln">
-      <Thead>
-        <Tr>
-          <Th scope="col" sort={sort?.key === 'name' ? sort.direction : 'none'} onSort={() => toggleSort('name')}>Firing</Th>
-          <Th scope="col" action={<TableColumnFilter column="Kiln" options={['Large', 'Small', 'Yard']} value={filters.kiln?.in ?? []} onChange={(kilns) => setFilter('kiln', { type: 'category', in: kilns })} />}>Kiln</Th>
-          <Th scope="col">Cone</Th>
-        </Tr>
-      </Thead>
-      <Tbody>
-        {visible.map(({ id, row }) => <Tr key={id}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.cone}</Td></Tr>)}
-      </Tbody>
-    </Table>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { FilteredTasks, Invoices, LoadingGuests, NoGuests, Plans, Prices, SortedTasks, Week } from '@site/src/samples/table';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <Clays />
-</Demo>
+<Sample>
+  <Plans />
+</Sample>
+
+**Common alternative names**
+
+Simple table, basic table, comparison table
+
+## Anatomy
+
+A row of column headings, and rows of cells under it. A caption above says what the table shows. A footer row is optional.
+
+## Usage
 
 A table lines facts up, so people can look down a column and across a row.
 
-## Lines
+### Types
 
-| Lines | When to use |
-|-------|-------------|
-| **Horizontal** | People read across. Not sure which to pick? Start here. |
-| **Vertical** | People read down, like a list of prices. |
-| **Grid** | Some cells cover two rows or columns, like a class schedule. |
-| **None** | The table is tiny, or every other row has a tint. |
+The lines help people read in one direction.
 
-### Grid
+<div className="docs-variants docs-variants--wide">
 
-<Demo>
-  <Table caption="Classes this week" lines="grid">
-    <Thead><Tr><Th scope="col">Day</Th><Th scope="col">Morning</Th><Th scope="col">Evening</Th></Tr></Thead>
-    <Tbody>
-      <Tr><Th scope="row" rowSpan={2}>Monday</Th><Td>Wheel</Td><Td>Glazing</Td></Tr>
-      <Tr><Td colSpan={2}>Open studio</Td></Tr>
-      <Tr><Th scope="row">Tuesday</Th><Td>Handbuilding</Td><Td>Wheel</Td></Tr>
-    </Tbody>
-  </Table>
-</Demo>
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Horizontal** | <ExamplePicture label="A small table with lines between the rows"><Prices lines="horizontal" /></ExamplePicture> | People read across. Not sure which to pick? Start here. |
+| **Vertical** | <ExamplePicture label="A small table with a line between the columns"><Prices lines="vertical" /></ExamplePicture> | People read down, like a list of prices. |
+| **Grid** | <ExamplePicture label="A small table with lines around every cell"><Prices lines="grid" /></ExamplePicture> | Some cells cover two rows or columns, like a schedule. |
+| **None** | <ExamplePicture label="A small table with no lines between the rows"><Prices lines="none" /></ExamplePicture> | The table is tiny, or every other row has a tint. |
 
-## When to use something else
+</div>
 
-| Situation | Use |
+#### Grid
+
+<Sample>
+  <Week />
+</Sample>
+
+### When to use
+
+- People compare a few things by the same facts, like plans or prices.
+- People look up one value, like the time of a workshop.
+- There are few rows, so nobody needs a search.
+
+### When to use something else
+
+| Need | Use |
 |-----------|-----|
 | Search, filter by numbers or dates, or pick many rows | [Data table](/components/data-table) |
 | Read one fact about each thing | [List](/components/list) |
@@ -115,13 +72,48 @@ A table lines facts up, so people can look down a column and across a row.
 
 ## Behavior
 
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Plain rows, with a thin line between them. |
+| **Hover** | A thin layer of color over the row or the column name under the mouse. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A blue ring in the column name. When the table scrolls, the ring can also be on its frame. |
+| **Selected** | A gray row. |
+| **Marked** | A strong bar at the start of the row, like the one that is open beside the table. |
+
+#### Empty state
+
+Say why there are no rows, and what people can do.
+
+<Sample>
+  <NoGuests />
+</Sample>
+
+### Loading
+
+Gray bars keep the place of the rows until they are there.
+
+<Sample>
+  <LoadingGuests />
+</Sample>
+
+### Wrapping and truncation
+
+The text in a row shares one line, also beside a tag or a button. Long text wraps, and the row gets taller. Column names stay on one line.
+
+### Breakpoints
+
+On a phone, a wide table scrolls sideways in its own frame. The first column can stay in view while the rest moves.
+
 ### Sorting
 
 Press a column name. The arrow shows which way the rows go. A third press puts them back.
 
-<Demo>
-  <Firings />
-</Demo>
+<Sample>
+  <SortedTasks />
+</Sample>
 
 The names stay in view while the rows scroll.
 
@@ -129,36 +121,12 @@ The names stay in view while the rows scroll.
 
 The button beside a column name opens a list. The number on it says how many are chosen. Use it for columns where the same few words come back.
 
-<Demo>
-  <FilteredFirings />
-</Demo>
-
-### Loading
-
-<Demo>
-  <Table caption="Bookings" isLoading>
-    <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Class</Th></Tr></Thead>
-    <Tbody><TableLoadingRows columns={2} /></Tbody>
-  </Table>
-</Demo>
-
-### Empty state
-
-<Demo>
-  <Table caption="Bookings">
-    <Thead><Tr><Th scope="col">Name</Th><Th scope="col">Class</Th></Tr></Thead>
-    <Tbody>
-      <TableEmptyRow columns={2}>
-        <EmptyState size="small" level={4} title="No bookings yet" description="Share the class to get your first." action={<Button size="compact">Share class</Button>} />
-      </TableEmptyRow>
-    </Tbody>
-  </Table>
-</Demo>
+<Sample>
+  <FilteredTasks />
+</Sample>
 
 ## Best practices
 
-- **Put the most useful column first.** Wide tables scroll sideways on a phone, and it can stay in view while the rest moves.
-- **Use a data table after about 50 rows,** so people can search.
 - **Show a checked box on a selected row.** A tint alone says nothing.
 
 ## Accessibility
@@ -166,7 +134,25 @@ The button beside a column name opens a list. The number on it says how many are
 - **Name every table.** The line above it is read aloud first, so people know if they want the rest.
 - **Name every column,** even one that only holds buttons.
 - People can scroll a table with the arrow keys, and sort it with Enter.
-- **If a filter leaves nothing,** say so, and keep the column names. People need the button to take the filter out.
+- **Keep the column names when a filter leaves nothing.** People need the button to take the filter out.
+
+## Examples
+
+The same invoices on two screens.
+
+### Narrow
+
+The names stay in view while the rest scrolls.
+
+<Sample isPhone>
+  <Invoices isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Invoices />
+</Sample>
 
 ## Related components
 
@@ -177,37 +163,48 @@ The button beside a column name opens a list. The number on it says how many are
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A header row, the rows, and an optional footer row. A caption above says what the table shows.
+### Sizes
 
-## Sizes
+{/* The row, the pictures and the table come from src/measurements/table.tsx. */}
 
-`Table` and `TableGrid`:
+`TableGrid` has the same sizes. `TableSemantic` has the same space on all sides of a cell:
+
+| Size | `TableSemantic`, all around |
+|------|------|
+| Small | 12px |
+| Medium | 16px |
+| Large | 24px |
+
+All sizes follow the density setting, except Large in `TableSemantic`.
 
 <SpecTable
-  label="Size"
+  label="Part"
   rows={{
-    'Small (sm)': '.superui-table.superui-table--sm',
-    'Medium (md)': '.superui-table',
-    'Large (lg)': '.superui-table.superui-table--lg',
+    'Filter icon in a header': '.superui-button.superui-table-filter.superui-table-filter.superui-button--xsmall svg',
   }}
   columns={{
-    'Cell, above and below': '.superui-tr .superui-td => padding-block',
-    'Cell, sides': '.superui-tr .superui-td => padding-inline',
-    'Font size': '.superui-tr .superui-td => font-size',
+    Size: 'inline-size',
   }}
 />
 
-| Size | `Table` and `TableGrid`, above and below | `TableSemantic`, all around |
-|------|------|------|
-| Small | `sm`, 8px | `compact`, 12px |
-| Medium | `md`, 12px | `default`, 16px |
-| Large | `lg`, 16px | `spacious`, 24px |
+### Frame and lines
 
-`Table` and `TableGrid` have 16px at the sides of a cell. All sizes but `spacious` follow the density setting.
+<SpecTable
+  label="Table"
+  rows={{
+    Table: '.superui-table-wrapper',
+  }}
+  columns={{
+    Frame: 'border-color',
+    'Frame width': 'border-width',
+  }}
+/>
 
-## Text
+The line under the header is as light as the lines between rows. `TableGrid` has the same frame, and `TableSemantic` has none.
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -224,8 +221,6 @@ A header row, the rows, and an optional footer row. A caption above says what th
   }}
 />
 
-## Colors
-
 <SpecTable
   label="Row"
   rows={{
@@ -237,111 +232,72 @@ A header row, the rows, and an optional footer row. A caption above says what th
   }}
 />
 
-Every second row of a striped table, the header line and the selection line have tokens of their own, under Tokens.
+Every second row of a striped table, the lines and the selection line have tokens of their own, under [Related tokens](/components/table?tab=code#related-tokens).
 
-## Tokens
+### Colors by state
 
-<TokenTable components="Table, TableSemantic, TableGrid" />
+A column name people can sort by:
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-table-sort',
+    Hover: '.superui-table-sort:hover',
+    Pressed: '.superui-table-sort:active',
+    Focus: '.superui-table-sort:focus-visible',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+A row gets the same two layers, on top of its own color.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The line above the table |
+| **Role** | A table |
+| **Row heading** | Its words, before each value in the row |
+| **Column people sort by** | A button, and which way the rows go |
+| **Filter button** | Its column and how many are chosen, like "Filter by Team, 2 chosen" |
+| **Rows that are loading** | "Loading rows.", once |
+| **Marked row** | That it is the current one |
+| **Selected row** | Nothing. The checkbox in the row says it. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Table names
 
-Keep column names to one or two words. Put the unit there, not in every cell.
+Say what the rows are, and from when.
 
 | Instead of | Write |
 |------------|-------|
-| Table 1 | Firings this month |
-| Temperature reached at the top of the kiln | Top heat (°C) |
-| N/A | Leave it empty, or say why |
+| Table 1 | Tasks this month |
+
+## Column names
+
+Keep column names to one or two words.
+
+| Instead of | Write |
+|------------|-------|
+| Number of gigabytes that are in use | Storage (GB) |
+
+## Empty cells
+
+Leave the cell empty, or say why nothing is there.
+
+## Numbers and dates
+
+Write them the same way in the whole column. See [Writing](/foundations/writing#numbers-and-dates).
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Table, Tbody, Td, Th, Thead, Tr, useTableData, type TableDataColumn } from '@superuikit/components';
-
-interface Firing { id: number; name: string; cone: number }
-
-const columns: TableDataColumn<Firing>[] = [
-  { key: 'name', type: 'text' },
-  { key: 'cone', type: 'number' },
-];
-
-export function Firings({ rows }: { rows: Firing[] }) {
-  const { sort, toggleSort, visible } = useTableData({ rows, columns });
-  const getSort = (key: string) => (sort?.key === key ? sort.direction : 'none');
-
-  return (
-    <Table caption="Firings this month" maxHeight="320px" isHeaderPinned>
-      <Thead>
-        <Tr>
-          <Th scope="col" sort={getSort('name')} onSort={() => toggleSort('name')}>Firing</Th>
-          <Th scope="col" sort={getSort('cone')} onSort={() => toggleSort('cone')}>Cone</Th>
-        </Tr>
-      </Thead>
-      <Tbody>
-        {visible.map(({ id, row }) => (
-          <Tr key={id}>
-            <Td>{row.name}</Td>
-            <Td>{row.cone}</Td>
-          </Tr>
-        ))}
-      </Tbody>
-    </Table>
-  );
-}
-```
-
-A filter in a column heading:
-
-```tsx
-const { filters, setFilter, visible } = useTableData({ rows, columns });
-const kilns = filters.kiln?.type === 'category' ? filters.kiln.in : [];
-
-<Th
-  scope="col"
-  action={
-    <TableColumnFilter
-      column="Kiln"
-      options={['Large', 'Small', 'Yard']}
-      value={kilns}
-      onChange={(chosen) => setFilter('kiln', { type: 'category', in: chosen })}
-    />
-  }
->
-  Kiln
-</Th>
-```
-
-## Rules
-
-- Always set `caption`, and `scope` on every `Th`.
-- Set `maxHeight` together with `isHeaderPinned`. A header can only stay in view when the rows scroll under it.
-- Use `useTableData` to sort, or sort the rows yourself in `onSort`.
-- Use `isSelected` only together with a checkbox in the row.
-- Never use `isFirstColumnPinned` when a cell in the first column covers several rows.
-- Use `Table` for a table inside a table. The styles of `TableSemantic` reach the inner one.
-
 ## Props
-
-### Types
-
-There are three simple tables. Start with `Table`.
-
-| Name | Code |
-|------|------|
-| Table | `Table`, with `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th`, and `Td` |
-| Table around your own HTML | `TableSemantic`, with `<thead>`, `<tr>`, `<th>`, and so on |
-| Table with columns of any width, or cells people edit | `TableGrid`, with `TableGridRow`, `TableGridHeader`, and `TableGridCell` |
-| Lines between rows | `lines="horizontal"` |
-| Lines between columns | `lines="vertical"` |
-| Lines everywhere | `lines="grid"` |
-| No lines | `lines="none"` |
 
 ### Table
 
@@ -351,7 +307,7 @@ There are three simple tables. Start with `Table`.
 | `lines` | `'horizontal' \| 'vertical' \| 'grid' \| 'none'` | `'horizontal'` | Lines between cells |
 | `bordered` | `boolean` | `false` | The same as `lines="grid"` |
 | `striped` | `boolean` | `false` | Tints every other row |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Space in the cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Space in the cells |
 | `maxHeight` | `string` | | The tallest it gets, such as `'320px'` |
 | `isHeaderPinned` | `boolean` | `false` | Keeps the header in view |
 | `isFirstColumnPinned` | `boolean` | `false` | Keeps the first column in view |
@@ -377,7 +333,7 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
 | `lines` | As `Table` | `'horizontal'` | Lines between cells |
-| `size` | `'compact' \| 'default' \| 'spacious'` | `'default'` | Space in the cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Space in the cells |
 | `striped` | `boolean` | `false` | Tints every other row |
 | `hoverable` | `boolean` | `false` | Adds a stronger tint under the pointer |
 | `maxHeight` | `string` | | The tallest it gets. The header always stays in view. |
@@ -390,12 +346,160 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 | `role` | `'grid' \| 'table'` | `'grid'` | Set `'table'` for facts people only read |
 | `hasCellNavigation` | `boolean` | `false` | Moves between cells with the arrow keys. For cells people edit. |
 | `lines` | As `Table` | `'horizontal'` | Lines between cells |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'sm'` | Space in the cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'small'` | Space in the cells |
 | `maxHeight`, `isHeaderPinned` | As `Table` | | |
 
 `TableGridHeader` takes `sort` and `onSort`. It and `TableGridCell` take `colSpan` and `rowSpan`.
 
-## Keyboard and screen readers
+## Basic usage
+
+Tasks that people can sort. The header stays in view.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Table, Tbody, Td, Th, Thead, Tr, useTableData, type TableDataColumn } from '@superuikit/components';
+
+interface Member { id: number; name: string; tasks: number }
+
+const columns: TableDataColumn<Member>[] = [
+  { key: 'name', type: 'text' },
+  { key: 'tasks', type: 'number' },
+];
+
+export function TaskCount({ rows }: { rows: Member[] }) {
+  const { sort, toggleSort, visible } = useTableData({ rows, columns });
+  const getSort = (key: string) => (sort?.key === key ? sort.direction : 'none');
+
+  return (
+    <Table caption="Tasks this month" maxHeight="320px" isHeaderPinned>
+      <Thead>
+        <Tr>
+          <Th scope="col" sort={getSort('name')} onSort={() => toggleSort('name')}>Name</Th>
+          <Th scope="col" sort={getSort('tasks')} onSort={() => toggleSort('tasks')}>Tasks</Th>
+        </Tr>
+      </Thead>
+      <Tbody>
+        {visible.map(({ id, row }) => (
+          <Tr key={id}>
+            <Td>{row.name}</Td>
+            <Td>{row.tasks}</Td>
+          </Tr>
+        ))}
+      </Tbody>
+    </Table>
+  );
+}
+```
+
+### Rules
+
+- Always set `caption`, and `scope` on every `Th`.
+- Set `maxHeight` together with `isHeaderPinned`. A header can only stay in view when the rows scroll under it.
+- Use `useTableData` to sort, or sort the rows yourself in `onSort`.
+- Use `isSelected` only together with a checkbox in the row.
+- Never use `isFirstColumnPinned` when a cell in the first column covers several rows.
+- Use `Table` for a table inside a table. The styles of `TableSemantic` reach the inner one.
+
+## Variants
+
+There are three simple tables. Start with `Table`.
+
+| Name | Code |
+|------|------|
+| Table | `Table`, with `Thead`, `Tbody`, `Tfoot`, `Tr`, `Th`, and `Td` |
+| Table around your own HTML | `TableSemantic`, with `<thead>`, `<tr>`, `<th>`, and so on |
+| Table with columns of any width, or cells people edit | `TableGrid`, with `TableGridRow`, `TableGridHeader`, and `TableGridCell` |
+| Lines between rows | `lines="horizontal"` |
+| Lines between columns | `lines="vertical"` |
+| Lines everywhere | `lines="grid"` |
+| No lines | `lines="none"` |
+
+### Filter button in a header
+
+```tsx
+const { filters, setFilter, visible } = useTableData({ rows, columns });
+const teams = filters.team?.type === 'category' ? filters.team.in : [];
+
+<Th
+  scope="col"
+  action={
+    <TableColumnFilter
+      column="Team"
+      options={['Design', 'Sales', 'Support']}
+      value={teams}
+      onChange={(chosen) => setFilter('team', { type: 'category', in: chosen })}
+    />
+  }
+>
+  Team
+</Th>
+```
+
+### Numbers at the end of a column
+
+`Table` has no setting for this, so give the cells a class.
+
+```tsx
+<Th scope="col" className="amount">Amount ($)</Th>
+<Td className="amount">1,340.00</Td>
+```
+
+```css
+.superui-th.amount,
+.superui-td.amount {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+```
+
+### Dates on one line
+
+```tsx
+<Td className="date">March 12, 2026</Td>
+```
+
+```css
+.date {
+  white-space: nowrap;
+}
+```
+
+### First column that stays
+
+```tsx
+<Table caption="Invoices" isFirstColumnPinned>…</Table>
+```
+
+### No rows after a filter
+
+```tsx
+<Tbody>
+  <TableEmptyRow columns={2}>
+    <EmptyState size="small" title="No tasks for Omar" action={<Button size="small" onClick={showAll}>Show all tasks</Button>} />
+  </TableEmptyRow>
+</Tbody>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to a column name people can sort by, a filter button, and a table that scrolls |
+| `Enter`, `Space` | Sorts, or opens the list of a filter |
+| Arrow keys | Scroll a table that has focus |
+| `Escape` | Closes the list of a filter |
+
+In `TableGrid` with `hasCellNavigation`, `Tab` stops once. Then:
+
+| Key | Action |
+|-----|--------|
+| Arrow keys | Move between cells |
+| `Home`, `End` | Go to the ends of a row |
+| `Ctrl` with `Home` or `End` | Goes to the first or last cell |
+| `Enter` | Goes into a cell |
+| `Escape` | Comes back |
+
+## Accessibility implementation
 
 - `Table` and `TableSemantic` are real HTML tables. `Table` always has a `<caption>`.
 - A header people can sort by holds a real button. `aria-sort` is on the header cell.
@@ -403,10 +507,14 @@ All parts take other HTML attributes, `className`, and `ref`, except `TableLoadi
 - When a table is bigger than its frame, the frame takes focus and is a region with the name of the table.
 - `TableLoadingRows` says "Loading rows." once. A marked row has `aria-current="true"`.
 - Selected and marked rows have an outline or bar in high contrast mode.
-- In `TableGrid` with `hasCellNavigation`, Tab stops once. Arrow keys move, Home and End go to the ends of a row, and Ctrl with them to the first or last cell. Enter goes into a cell, and Escape comes back.
+
+## Related tokens
+
+<TokenTable components="Table, TableSemantic, TableGrid" />
 
 ## Known limits
 
+- **Alignment:** all cells start at the same side. For numbers, see [Numbers at the end of a column](#numbers-at-the-end-of-a-column).
 - `Table` draws no double line under a cell that covers the last two, three, or four rows. For more, it does.
 - A scrolling table has no fade at the edge in `TableSemantic` and `TableGrid`.
 - `TableGrid` keeps `role="grid"` by default, so set `role="table"` for facts people read.

@@ -31,7 +31,7 @@ import './Datepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type DatepickerSize = 'compact' | 'default' | 'large';
+export type DatepickerSize = 'small' | 'medium' | 'large';
 
 /** What Datepicker and DateRangePicker have in common. */
 export interface DateFieldOptions extends CalendarOptions {
@@ -43,7 +43,7 @@ export interface DateFieldOptions extends CalendarOptions {
   readOnly?: boolean;
   /** Shows a button that empties the field. */
   clearable?: boolean;
-  /** Controls the input height, padding, and font size. Defaults to 'default'. */
+  /** Controls the input height, padding, and font size. Defaults to 'medium'. */
   size?: DatepickerSize;
   /** Date format string used to display the selected date. Defaults to the one of the language. */
   formatString?: string;
@@ -134,7 +134,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
     disabled: disabledProp,
     readOnly: readOnlyProp,
     clearable = false,
-    size = 'default',
+    size = 'medium',
     formatString: givenPattern,
     placeholder: givenPlaceholder,
     labels,
@@ -280,7 +280,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
         <Wheel key={popup.popupKey} columns={columns} />
         {!needsApply && (
           <div className="superui-datepicker__apply">
-            <Button size="compact" onClick={handleWheelDone}>{text.done}</Button>
+            <Button size="small" onClick={handleWheelDone}>{text.done}</Button>
           </div>
         )}
       </>
@@ -395,7 +395,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
               <div className="superui-datepicker__time">
                 <Timepicker
                   aria-label={text.time}
-                  size="compact"
+                  size="small"
                   format={timeFormat}
                   step={timeStep}
                   value={chosen ? formatTime(getMinutes(chosen), timeFormat) : null}
@@ -405,7 +405,7 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
                     if (minutes !== null && isDayAllowed(day, limits)) setChosen(withTime(day, minutes));
                   }}
                 />
-                {!needsApply && <Button size="compact" onClick={popup.close}>{text.done}</Button>}
+                {!needsApply && <Button size="small" onClick={popup.close}>{text.done}</Button>}
               </div>
             )}
             {needsApply && (

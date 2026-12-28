@@ -1,0 +1,7 @@
+{
+  "tick-everything-at-once": "select-all",
+  "say-what-is-wrong": "states",
+  "ask-for-one-thing": "single-checkbox",
+  "error": "states",
+  "content-guidelines": "labels"
+}

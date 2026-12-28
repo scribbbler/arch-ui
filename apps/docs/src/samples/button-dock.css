@@ -1,0 +1,57 @@
+/* A small screen with a page on it, for drawings and examples. Floating button has it too. */
+.docs-dock-screen {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  inline-size: 100%;
+  block-size: var(--size-container-small);
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-large);
+  background-color: var(--color-background-default);
+}
+
+.docs-dock-screen--low {
+  block-size: var(--size-container-xxsmall);
+  border-radius: var(--radius-component-small);
+}
+
+.docs-dock-screen--fits {
+  block-size: auto;
+}
+
+/* The page. What doesn't fit goes on below, or above when people have scrolled to its end. */
+.docs-dock-screen__page {
+  flex: 1;
+  min-block-size: 0;
+  overflow: hidden;
+  padding: var(--spacing-component-large);
+}
+
+.docs-dock-screen__page--at-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+/* People can scroll it, and the bar stays. */
+.docs-dock-screen--scrolls {
+  display: block;
+  overflow: auto;
+}
+
+.docs-dock-screen--scrolls .docs-dock-screen__page {
+  overflow: visible;
+}
+
+.docs-dock-screen--scrolls:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* The bar lies over the page. */
+.docs-dock-screen__bar--over {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+}

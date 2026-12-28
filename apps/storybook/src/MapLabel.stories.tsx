@@ -16,7 +16,7 @@ const meta = {
   argTypes: {
     placement: { control: 'select', options: placements },
     position: { control: false },
-    size: { control: 'select', options: ['sm', 'md', 'lg'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
     spot: { control: 'select', options: [undefined, 'circle', 'square'] },
     icon: { control: false },
     endEnhancer: { control: 'text' },
@@ -47,7 +47,7 @@ export const OnADarkMap: Story = { render: () => <PictureMap tone="dark"><Sides 
 const Spots = () => (
   <>
     {spots.map(({ placement, position }, i) => (
-      <MapLabel key={placement} text={placement} size="sm" spot={i % 2 ? 'square' : 'circle'} placement={placement} position={position} />
+      <MapLabel key={placement} text={placement} size="small" spot={i % 2 ? 'square' : 'circle'} placement={placement} position={position} />
     ))}
   </>
 );
@@ -58,10 +58,10 @@ export const WithItsSpotOnADarkMap: Story = { render: () => <PictureMap tone="da
 export const SizesAndColors: Story = {
   render: () => (
     <PictureMap>
-      {(['sm', 'md', 'lg'] as const).map((size, i) => (
+      {(['small', 'medium', 'large'] as const).map((size, i) => (
         <React.Fragment key={size}>
-          <MapLabel text="12 min" detail="By the river" size={size} icon={<DirectionsWalkIcon />} endEnhancer={<ChevronRightIcon />} position={{ x: 90, y: 70 + i * 90 }} />
-          <MapLabel text="Closed" size={size} isSelected={i === 1} colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 250, y: 70 + i * 90 }} />
+          <MapLabel text="12 min" detail="By the river" size={size} icon={<DirectionsWalkIcon />} endEnhancer={<ChevronRightIcon />} position={{ x: 110, y: [64, 156, 266][i] }} />
+          <MapLabel text="Closed" size={size} isSelected={i === 1} colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 290, y: [64, 156, 266][i] }} />
         </React.Fragment>
       ))}
     </PictureMap>
@@ -76,7 +76,7 @@ const Moving = () => {
         <MapLabel text="12 min" detail="By the river" icon={<DirectionsWalkIcon />} position={{ x: x * 3, y: 40 }} />
         <MapLabel text="Free label" placement="center" position={{ x: x * 3, y: 200 }} />
       </PictureMap>
-      <Slider label="Move the point" value={x} onChange={setX} />
+      <Slider aria-label="Move the point" value={x} onChange={setX} />
     </>
   );
 };
@@ -84,5 +84,5 @@ const Moving = () => {
 export const StaysOnTheMap: Story = { render: () => <Moving /> };
 
 export const LongText: Story = {
-  args: { text: 'Kiln Street Community Pottery', detail: 'Next to the old mill, behind the bakery' },
+  args: { text: 'Mill Street Community Library', detail: 'Next to the station, behind the bakery' },
 };

@@ -1,0 +1,17 @@
+/* Drawings of mistakes for the page of Link. Our own link always has its line. */
+
+.docs-link-drawing {
+  color: var(--color-text-link);
+}
+
+.docs-link-drawing--bold {
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.docs-link-drawing--gray {
+  color: var(--color-text-subtle);
+}
+
+.docs-link-drawing--colored {
+  color: var(--color-text-info);
+}

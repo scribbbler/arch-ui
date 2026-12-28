@@ -29,7 +29,7 @@
   margin: 0;
   appearance: none;
   border: var(--border-width-control) solid var(--color-field-border);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-field-bg);
   color: var(--color-field-text);
   caret-color: var(--color-field-text);
@@ -51,25 +51,25 @@
 
 /* ─── Sizes ─────────────────────────────────────────────────────────────────────── */
 
-.superui-input--xs {
+.superui-input--xsmall {
   block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-input--sm {
+.superui-input--small {
   block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-input--md {
+.superui-input--medium {
   block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.superui-input--lg {
+.superui-input--large {
   block-size: var(--size-control-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
@@ -158,13 +158,13 @@
   inset-inline-end: var(--spacing-field-padding-x);
 }
 
-/* Room for the icon, so text never runs under it. */
+/* Room for the icon or the word, so text never runs under it. useSlotWidth measures it. */
 .superui-input-wrapper--has-left .superui-input {
-  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-start: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-start-width, var(--size-icon-medium))) + var(--spacing-field-icon-gap));
 }
 
 .superui-input-wrapper--has-right .superui-input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--spacing-field-icon-gap));
 }
 
 .superui-input-wrapper--complete .superui-input__element--right {
@@ -178,15 +178,16 @@
 /* ─── Clear and show password ───────────────────────────────────────────────────── */
 
 /* Buttons, made small enough for every size of field. A status icon stays at the end. */
+/* The cross is as far from the edge as any other icon. */
 .superui-input__buttons {
   position: absolute;
-  inset-inline-end: var(--spacing-control-gap-small);
+  inset-inline-end: calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2);
   display: inline-flex;
   align-items: center;
 }
 
 .superui-input-wrapper--has-right .superui-input__buttons {
-  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap-small));
+  inset-inline-end: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--spacing-control-gap-small));
 }
 
 .superui-input-wrapper .superui-input__buttons .superui-button {
@@ -196,30 +197,31 @@
   min-block-size: 0;
 }
 
-.superui-input__buttons svg {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+/* Two classes more than Button's own size for icons. */
+.superui-input-wrapper .superui-input__buttons .superui-button svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* Room for one button, or two, so text never runs under them. */
 .superui-input-wrapper--has-button .superui-input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-input-wrapper--has-buttons .superui-input {
-  padding-inline-end: calc(2 * var(--size-control-xsmall) + 2 * var(--spacing-control-gap-small));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + 2 * var(--size-control-xsmall));
 }
 
 .superui-input-wrapper--has-right.superui-input-wrapper--has-button .superui-input {
   padding-inline-end: calc(
-    var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--size-control-xsmall) +
+    var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--size-control-xsmall) +
       2 * var(--spacing-control-gap-small)
   );
 }
 
 .superui-input-wrapper--has-right.superui-input-wrapper--has-buttons .superui-input {
   padding-inline-end: calc(
-    var(--spacing-field-padding-x) + var(--size-icon-medium) + 2 * var(--size-control-xsmall) +
+    var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + 2 * var(--size-control-xsmall) +
       2 * var(--spacing-control-gap-small)
   );
 }

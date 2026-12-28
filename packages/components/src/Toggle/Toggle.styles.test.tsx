@@ -103,4 +103,26 @@ describe('Toggle styles', () => {
     expect(resolve(thumb, 'background-color')).toBe('currentcolor');
     expect(resolve(thumb, 'color')).toBe('inherit');
   });
+
+  it('has a medium label in the middle of the switch', () => {
+    const { getByText } = render(<Toggle checked onChange={() => undefined}>Reminders</Toggle>);
+    const label = getByText('Reminders');
+    expect(resolveStyle(label, 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(label, 'padding-block-start')).toBe('var(--spacing-inline-xsmall)');
+  });
+
+  it('has the smallest switch in the middle of a row of 24px', () => {
+    const { container, getByText } = render(<Toggle size="xsmall" checked onChange={() => undefined}>Reminders</Toggle>);
+    expect(resolveStyle(container.querySelector('.superui-toggle') as Element, 'min-block-size')).toBe('var(--size-control-xxsmall)');
+    expect(resolveStyle(container.querySelector('.superui-toggle__track') as Element, 'margin-block')).toBe(
+      'calc((var(--size-control-xxsmall) - var(--size-selection-track-y-xsmall)) / 2)'
+    );
+    /* A line of 20px, in the middle of 24px. */
+    expect(resolveStyle(getByText('Reminders'), 'padding-block-start')).toBe('var(--spacing-inline-xsmall)');
+  });
+
+  it('never has a larger label on a smaller switch', () => {
+    const { getByText } = render(<Toggle size="xsmall" checked onChange={() => undefined}>Reminders</Toggle>);
+    expect(resolveStyle(getByText('Reminders'), 'font-size')).toBe('var(--typography-scale-paragraph-small-font-size)');
+  });
 });

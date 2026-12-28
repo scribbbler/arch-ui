@@ -21,8 +21,10 @@ describe('Notification styles', () => {
     const close = screen.getByRole('button');
     expect(resolveStyle(close, 'block-size')).toBe('var(--size-icon-large)');
     expect(resolveStyle(close, 'overflow')).toBe('visible');
-    expect(resolveStyle(close, 'block-size', [], '::before')).toBe('var(--size-target-minimum)');
-    expect(resolveStyle(close, 'inline-size', [], '::before')).toBe('var(--size-target-minimum)');
+    /* No wider than the space around it, so it never covers a button or link beside it. */
+    const area = 'min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)))';
+    expect(resolveStyle(close, 'block-size', [], '::before')).toBe(area);
+    expect(resolveStyle(close, 'inline-size', [], '::before')).toBe(area);
   });
 });
 
@@ -42,5 +44,15 @@ describe('Notification focus ring', () => {
     render(<Notification title="T" closeable onClose={() => undefined} />);
     const resolve = createStyleResolver(['Button/Button.css', 'Notification/Notification.css']);
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
+  });
+});
+
+describe('Notification text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Notification variant="success" title="Title">Message</Notification>);
+    const root = screen.getByText('Message').closest('.superui-notification') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(screen.getByText('Title'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
+    expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xsmall)');
   });
 });

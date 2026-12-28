@@ -67,6 +67,11 @@ describe('Dialog styles', () => {
     const { body } = renderDialog();
     expect(resolverFor(false)(body, 'outline', ['focus-visible'])).toContain('--color-border-focus');
   });
+
+  it('puts the title closer to its text than to the icon above it', () => {
+    const { title } = renderDialog();
+    expect(resolverFor(false)(title, 'margin-block-end')).toBe('calc(-1 * var(--spacing-component-xsmall))');
+  });
 });
 
 describe.each(['light', 'dark'] as const)('Dialog colors in the %s theme', (theme) => {
@@ -80,5 +85,13 @@ describe.each(['light', 'dark'] as const)('Dialog colors in the %s theme', (them
     if (theme === 'dark') {
       expect(contrast(background, ['var(--color-background-default)'], theme)).toBeGreaterThan(1.2);
     }
+  });
+
+  it('shows the round surface behind an icon', () => {
+    render(<Dialog isOpen onClose={() => undefined} onConfirm={() => undefined} title="Title" icon={<svg data-testid="icon" />} />);
+    const resolveStyle = resolverFor(false);
+    const surface = resolveStyle(screen.getByTestId('icon').parentElement as HTMLElement, 'background-color');
+    const panel = resolveStyle(screen.getByRole('alertdialog'), 'background-color');
+    expect(contrast(surface, [panel], theme)).toBeGreaterThan(1.1);
   });
 });

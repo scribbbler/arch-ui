@@ -17,7 +17,7 @@
       "$type": "color"
     },
     "floating-shadow": {
-      "$value": "{shadow.floating.sm}",
+      "$value": "{shadow.floating.small}",
       "$type": "shadow"
     }
   }

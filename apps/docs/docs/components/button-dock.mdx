@@ -13,30 +13,47 @@ import { Button } from '../../../../packages/components/src/Button';
 import { ButtonDock } from '../../../../packages/components/src/ButtonDock';
 import { Checkbox } from '../../../../packages/components/src/Checkbox';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { FixedDock, NarrowGroceries, StickyDock, WideGroceries } from '@site/src/samples/button-dock';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <ButtonDock position="sticky" note="Free to cancel until Friday" primaryAction={<Button>Book this class</Button>} secondaryAction={<Button kind="secondary">Save for later</Button>} />
-</Demo>
+<Sample>
+  <ButtonDock position="sticky" note="Total: €48.00" primaryAction={<Button>Place order</Button>} secondaryAction={<Button kind="secondary" fullWidth>Save for later</Button>} />
+</Sample>
+
+**Common alternative names**
+
+Action bar, bottom bar, sticky footer, sticky buttons
+
+## Anatomy
+
+A bar along the bottom with the main button. It can have up to three more buttons, and a note above them.
+
+## Usage
 
 People can scroll through a long page, and the button never goes away.
 
-## Placement
+### Types
 
-| Place | When to use |
-|-------|-------------|
-| **Fixed** | The button belongs to the whole page. It stays at the bottom of the screen. |
-| **Sticky** | The button belongs to one part, like a panel. It stays until that part ends. |
+<div className="docs-variants docs-variants--wide">
 
-## When to use something else
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Fixed** | <ExamplePicture label="A dock below the whole page"><FixedDock /></ExamplePicture> | The button belongs to the whole page. It stays at the bottom of the screen. |
+| **Sticky** | <ExamplePicture label="A dock below one part of the page"><StickyDock /></ExamplePicture> | The button belongs to one part, like a panel. It stays until that part ends. |
+
+</div>
+
+### When to use
+
+- The page is long, and the button at its end would be out of sight.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -45,38 +62,68 @@ People can scroll through a long page, and the button never goes away.
 
 ## Behavior
 
-### Note
+### Width
 
-Say what helps people decide, such as a price or a deadline. A checkbox works too.
+The dock is as wide as the page, or as the part it belongs to.
 
-<Demo>
-  <ButtonDock position="sticky" note={<Checkbox>I have fired clay before</Checkbox>} primaryAction={<Button>Reserve a kiln</Button>} />
-</Demo>
+### Wrapping and truncation
 
-### Secondary button
+On a phone, the buttons go below each other, so longer words have room. Words in other languages often take [more room](/foundations/writing).
 
-<Demo>
-  <ButtonDock position="sticky" primaryAction={<Button>Save recipe</Button>} secondaryAction={<Button kind="secondary">Save a draft</Button>} dismissAction={<Button kind="tertiary">Discard</Button>} />
-</Demo>
+### Breakpoints
 
 On a phone the buttons are stacked. On a wide screen they share one row.
+
+### Order of the buttons
+
+The main button is on top on a phone. On a wide screen it stands at the end of the row, and the others at its start.
+
+<Sample>
+  <ButtonDock position="sticky" primaryAction={<Button>Publish</Button>} secondaryAction={<Button kind="secondary" fullWidth>Save a draft</Button>} dismissAction={<Button kind="tertiary" fullWidth>Discard</Button>} />
+</Sample>
+
+The dock does this by itself. [Button](/components/button#order-of-the-buttons) has the order for other places.
 
 ### Several buttons
 
 There is room for four buttons. Fewer is easier, so ask yourself if each one is needed here.
 
-<Demo>
-  <ButtonDock position="sticky" primaryAction={<Button>Fire this piece</Button>} secondaryAction={<Button kind="secondary">Save</Button>} moreActions={<><Button kind="secondary">Print the label</Button><Button kind="secondary">Share</Button></>} />
-</Demo>
+<Sample>
+  <ButtonDock position="sticky" primaryAction={<Button>Pay invoice</Button>} secondaryAction={<Button kind="secondary" fullWidth>Save</Button>} moreActions={<><Button kind="secondary" fullWidth>Print</Button><Button kind="secondary" fullWidth>Share</Button></>} />
+</Sample>
+
+### Note
+
+Say what helps people decide, such as a price or a deadline. A checkbox works too.
+
+<Sample>
+  <ButtonDock position="sticky" note={<Checkbox>I have read the rental terms</Checkbox>} primaryAction={<Button>Rent this car</Button>} />
+</Sample>
 
 ## Best practices
 
-- **Leave space below your content** when the bar is fixed. It covers the end of the page.
-- **Keep the note short.** One line is best, two is the most. A long one takes over a phone screen.
+- **Use one dock on a page.** Two of them stack up and hide what people read.
 
 ## Accessibility
 
-The main button comes first with a keyboard, also when it sits at the end of the row. The note is read before it.
+- The main button comes first with a keyboard, also when it sits at the end of the row.
+- The note is read before it.
+
+## Examples
+
+Groceries on two screens. Scroll the list, and the button stays.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowGroceries />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideGroceries />
+</Sample>
 
 ## Related components
 
@@ -87,72 +134,88 @@ The main button comes first with a keyboard, also when it sits at the end of the
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A bar along the bottom with the main button, one or two more, and an optional note above them.
+### Sizes
 
-## Sizes
+The dock has no size of its own. It is as high as its note and its buttons.
+
+- The buttons share one row when there is 600px or more inside the padding.
+
+### Spacing
 
 - Padding: 16px. Space between the note and the buttons: 8px.
-- The buttons share one row when there is 600px or more inside the padding.
+- At the bottom of a phone, the padding grows to make room for the home bar.
 
 <SpecTable
   label="Part"
   rows={{
     Dock: '.superui-button-dock',
     'Row of buttons': '.superui-button-dock__actions',
-    Note: '.superui-button-dock__note',
+    'Other buttons': '.superui-button-dock__action-group',
   }}
   columns={{
     'Padding at the top': 'padding-block-start ?? None',
-    Gap: 'gap ?? None',
-    'Font size': 'font-size ?? From the buttons',
+    Gap: 'gap',
   }}
 />
 
-## Tokens
+## Type and color
 
-<TokenTable />
+<SpecTable
+  label="Note"
+  rows={{
+    Text: '.superui-button-dock__note',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Dock"
+  rows={{
+    Bar: '.superui-button-dock',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+It has no line and no shadow above it.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Dock** | Nothing. It is no area of its own. |
+| **Note** | Its words, before the buttons |
+| **Buttons** | The main one first, then the others, and the way out last |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Button labels
 
-- **Start the main button with a verb,** and say what it does: "Book class".
+- **Start the main button with a verb,** and say what it does: "Place order".
+
+| Instead of | Write |
+|------------|-------|
+| Continue | Place order |
+
+## Notes
+
 - **Use the note for one fact** that helps people decide, such as a price or a deadline.
 - **Keep the note to one line.** Two is the most.
 
 | Instead of | Write |
 |------------|-------|
-| Continue | Book class |
 | Please note that you can cancel at no cost until Friday | Free to cancel until Friday |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, ButtonDock } from '@superuikit/components';
-
-export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () => void }) {
-  return (
-    <ButtonDock
-      note="Free to cancel until Friday"
-      primaryAction={<Button fullWidth onClick={onBook}>Book this class</Button>}
-      secondaryAction={<Button kind="secondary" fullWidth onClick={onSave}>Save for later</Button>}
-    />
-  );
-}
-```
-
-## Rules
-
-- Use one `primary` button, and four buttons at most.
-- Always leave room at the end of the page for a `fixed` dock.
-- Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
 
 ## Props
 
@@ -162,20 +225,93 @@ export function BookingBar({ onBook, onSave }: { onBook: () => void; onSave: () 
 | `secondaryAction` | `ReactNode` |  | A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding. |
 | `moreActions` | `ReactNode` |  | More secondary buttons, after secondaryAction. Together with the others, four at most. |
 | `dismissAction` | `ReactNode` |  | A dismiss/cancel link rendered below the secondary action, or after it when the dock has 600px or more inside its padding. |
-| `position` | `'fixed' \| 'sticky'` | `'fixed'` | Controls whether the dock is fixed to the viewport or sticky within its scroll container. |
+| `position` | `'fixed' \| 'sticky'` | `'fixed'` | `'sticky'` stays in sight and keeps its own room, if the dock is last on the page. `'fixed'` lies over the page, so the page must leave room. |
 | `note` | `ReactNode` |  | A short note or other content above the buttons, such as a price or a checkbox. |
 | `className` | `string` |  | Additional CSS class names applied to the root element. |
 
-## Keyboard and screen readers
+## Basic usage
+
+A dock with a note and two buttons, last on the page.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, ButtonDock } from '@superuikit/components';
+
+export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: () => void }) {
+  return (
+    <ButtonDock
+      note="Free to cancel until Friday"
+      primaryAction={<Button fullWidth onClick={onOrder}>Place order</Button>}
+      secondaryAction={<Button kind="secondary" fullWidth onClick={onSave}>Save for later</Button>}
+      position="sticky"
+    />
+  );
+}
+```
+
+### Rules
+
+- Use one `primary` button, and four buttons at most.
+- Use `position="sticky"`, and put the dock last on the page. It then takes up its own room, and nothing ends up behind it.
+- A `fixed` dock lies over the page. Leave as much room at the end of the page as the dock is high.
+- Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
+- Never put two docks on one page.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Fixed | `position="fixed"` |
+| Sticky | `position="sticky"` |
+
+### Four buttons
+
+```tsx
+<ButtonDock
+  position="sticky"
+  primaryAction={<Button fullWidth>Pay invoice</Button>}
+  secondaryAction={<Button kind="secondary" fullWidth>Save</Button>}
+  moreActions={<Button kind="secondary" fullWidth>Print</Button>}
+  dismissAction={<Button kind="tertiary" fullWidth>Cancel</Button>}
+/>
+```
+
+### Page that can be shorter than the screen
+
+A sticky dock sits right below the content. Let the content grow, and the dock is still at the bottom.
+
+```css
+.page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.page > main {
+  flex: 1;
+}
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves through the note, the main button, and then the others |
+
+## Accessibility implementation
 
 - The main button is first in tab order in both layouts. In a row, it is drawn at the end.
 - The note comes before the buttons.
 - It has no role. If it is the footer of your page, put it in a `<footer>`.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
-- The dock doesn't measure itself, so it can't add the space below your content.
-
+- A `fixed` dock doesn't measure itself, so it can't add the space below your content. A `sticky` one doesn't need it.
+- Give the smaller buttons `fullWidth` when you set `moreActions`. Without it, they are only as wide as their words on a phone.
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

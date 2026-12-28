@@ -83,7 +83,7 @@ describe('FormCounter and FormSuccessMessage', () => {
   }
 
   it('counts, and describes the field', () => {
-    render(<StrictMode><Bio start="Potter" /></StrictMode>);
+    render(<StrictMode><Bio start="Writer" /></StrictMode>);
     expect(screen.getByText('6/20')).toHaveAttribute('aria-hidden', 'true');
     expect(screen.getByLabelText('About you')).toHaveAccessibleDescription(
       'Shown on your page. 14 characters left'
@@ -113,7 +113,7 @@ describe('FormCounter and FormSuccessMessage', () => {
   it('shows and says success when it comes', () => {
     const show = (positive: boolean, invalid = false) => (
       <FormControl positive={positive} invalid={invalid}>
-        <FormLabel>Studio name</FormLabel>
+        <FormLabel>Team name</FormLabel>
         <Input />
         <FormSuccessMessage>That name is free.</FormSuccessMessage>
         <FormErrorMessage>That name is taken.</FormErrorMessage>
@@ -124,7 +124,7 @@ describe('FormCounter and FormSuccessMessage', () => {
     rerender(show(true));
     wait(200);
     expect(announced()).toEqual(['That name is free.']);
-    const field = screen.getByLabelText('Studio name');
+    const field = screen.getByLabelText('Team name');
     expect(field).toHaveClass('superui-input--positive');
     expect(field).toHaveAccessibleDescription('That name is free.');
 
@@ -142,9 +142,9 @@ describe('FormCounter and FormSuccessMessage', () => {
 });
 
 describe('FieldGroup', () => {
-  const clay = (
-    <FormControl id="clay" invalid>
-      <FormLabel>Clay</FormLabel>
+  const weight = (
+    <FormControl id="weight" invalid>
+      <FormLabel>Weight</FormLabel>
       <FieldGroup>
         <Input inputMode="decimal" />
         <Select aria-label="Unit"><option>kg</option><option>lb</option></Select>
@@ -155,11 +155,11 @@ describe('FieldGroup', () => {
   );
 
   it('gives the label to one field and the name of the group', () => {
-    const { container } = render(clay);
-    expect(screen.getByRole('group', { name: 'Clay' })).toBeInTheDocument();
-    expect(screen.getByRole('textbox', { name: 'Clay' })).toHaveAttribute('id', 'clay');
+    const { container } = render(weight);
+    expect(screen.getByRole('group', { name: 'Weight' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: 'Weight' })).toHaveAttribute('id', 'weight');
     expect(screen.getByRole('combobox', { name: 'Unit' })).not.toHaveAttribute('id');
-    expect(container.querySelectorAll('[id="clay"]')).toHaveLength(1);
+    expect(container.querySelectorAll('[id="weight"]')).toHaveLength(1);
     expect(screen.getByRole('combobox', { name: 'Unit' })).toHaveAccessibleDescription('Enter a number.');
   });
 
@@ -171,9 +171,9 @@ describe('FieldGroup', () => {
   });
 
   it('passes axe and renders on a server', async () => {
-    const { container } = render(clay);
+    const { container } = render(weight);
     expect(await axe(container)).toHaveNoViolations();
-    expect(renderToString(clay)).toContain('superui-field-group');
+    expect(renderToString(weight)).toContain('superui-field-group');
   });
 });
 

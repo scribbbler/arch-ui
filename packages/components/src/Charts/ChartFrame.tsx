@@ -37,6 +37,11 @@ export interface ChartBaseProps
   defaultView?: ChartView;
   /** Called when someone presses "Show as table" or "Show as chart". */
   onViewChange?: (view: ChartView) => void;
+  /**
+   * Hides "Show as table", for a small chart in a card. Screen readers still get the table. Say the numbers
+   * near the chart too, for people who can't read them from the picture.
+   */
+  hideTableButton?: boolean;
   /** How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function. */
   format?: ChartNumberFormat;
   /** What is counted, such as "bookings", or a function that picks "booking" for 1. It follows the number in the details. */
@@ -90,6 +95,7 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
     view,
     defaultView = 'chart',
     onViewChange,
+    hideTableButton = false,
     labels,
     kind,
     isEmpty,
@@ -154,8 +160,8 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
         <p id={summaryId} className="superui-chart__summary">
           {summary}
         </p>
-        {state === 'ready' && (
-          <Button kind="tertiary" size="mini" className="superui-chart__switch" onClick={toggle}>
+        {state === 'ready' && !hideTableButton && (
+          <Button kind="tertiary" size="xsmall" className="superui-chart__switch" onClick={toggle}>
             {isTable ? labels.showChart : labels.showTable}
           </Button>
         )}
@@ -171,9 +177,34 @@ export const ChartFrame = forwardRef<HTMLElement, FrameProps>(function ChartFram
             </div>
           </>
         )}
+        {state === 'ready' && !isTable && hideTableButton && (
+          /* A plain table: the other one gets focus when it scrolls, and nobody would see that. */
+          <div className="superui-chart__hidden">
+            <table>
+              <caption>{title}</caption>
+              <thead>
+                <tr>
+                  {table.columns.map((column, i) => (
+                    <th key={i} scope="col">{column}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map(([head, ...cells], row) => (
+                  <tr key={row}>
+                    <th scope="row">{head}</th>
+                    {cells.map((cell, i) => (
+                      <td key={i}><bdi>{cell}</bdi></td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
         {isTable && (
           <div className="superui-chart__table">
-            <Table caption={title} size="sm">
+            <Table caption={title} size="small">
               <Thead>
                 <Tr>
                   {table.columns.map((column, i) => (

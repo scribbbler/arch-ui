@@ -36,8 +36,8 @@
       "description": "Visual style. Same as the matching Button kind. Button's minimal kind is not supported."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size. Same heights, padding, and text as Button."
     },
     "disabled": {

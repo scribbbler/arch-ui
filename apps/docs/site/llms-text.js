@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readManifests } from './components.js';
+import { createExampleText, readExamples } from './examples.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -25,7 +26,7 @@ const MAIN_TOKENS = [
 const readTokens = () => JSON.parse(fs.readFileSync(TOKENS, 'utf8'));
 const listTokens = (tokens) => Object.entries(tokens).filter(([, { layer }]) => layer === 'semantic');
 
-/** `spacing-component-lg` stays as it is. The sizes of text are one line for each group. */
+/** `spacing-component-large` stays as it is. The sizes of text are one line for each group. */
 function getMainTokens(tokens) {
   const names = listTokens(tokens).map(([name]) => name);
   const lines = MAIN_TOKENS.map(([label, pattern]) => `- ${label}: ${names.filter((name) => pattern.test(name)).join(', ')}`);
@@ -145,12 +146,17 @@ function createLlmsFiles(pages, siteUrl) {
     return `- [${name}](${siteUrl}/llms/${name}.txt) (${status}): ${sentence}`;
   });
 
+  const examples = readExamples();
+
   const guide = [
     intro,
     '## Components\nOpen the file of a component before you use it. It has the props, the values they take, the sizes and the tokens. These files are made from the code.',
     components.join('\n'),
     `## Main tokens\nIn CSS, write var(--name). In a prop that takes a token, write the name alone. [All tokens with their values](${siteUrl}/llms/tokens.txt)`,
     getMainTokens(readTokens()),
+    `## Examples\nWhole screens made with Super UI, with all their code. Read one before you build something like it.\n${examples
+      .map(({ id, title, description }) => `- [${title}](${siteUrl}/llms/examples/${id}.txt): ${description}`)
+      .join('\n')}`,
     `## Pages on this site\nEvery component has a page too, with live examples. All of them: ${siteUrl}/components/\nAdd ?tab=code to the address of a page for the tab with code.`,
     ...['Get started', 'Foundations', 'Patterns'].map((label) => `### ${label}\n${inFolder(label.toLowerCase().replace(' ', '-'))}`),
     doNot,
@@ -162,6 +168,7 @@ function createLlmsFiles(pages, siteUrl) {
     const page = pageOf(component.manifest.name);
     files[`llms/${component.manifest.name}.txt`] = createComponentText(component, page && siteUrl + page.url);
   }
+  for (const example of examples) files[`llms/examples/${example.id}.txt`] = createExampleText(example, siteUrl);
   return files;
 }
 

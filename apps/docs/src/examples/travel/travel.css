@@ -1,0 +1,16 @@
+/* Small things for all three examples that no component does. */
+
+/* Keeps a page in the middle of a wide screen. Box can set how wide it is, but not center it. */
+.travel-centered {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--size-container-page) + 2 * var(--spacing-layout-edge));
+  margin-inline: auto;
+  padding-inline: var(--spacing-layout-page-gutter);
+}
+
+@media (width >= 768px) {
+  .travel-centered {
+    padding-inline: var(--spacing-layout-edge);
+  }
+}

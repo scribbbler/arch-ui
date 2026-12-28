@@ -4,8 +4,7 @@
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-/* It clips the rows at its corners. A shadow shows at an edge while there is more to
-   scroll to: the first two layers move with the table and hide it at the ends. */
+/* It clips the rows at its corners. */
 .superui-table-wrapper {
   display: flex;
   flex-direction: column;
@@ -13,6 +12,12 @@
   overflow-x: auto;
   border: var(--border-width-default) solid var(--table-border);
   border-radius: var(--table-radius);
+}
+
+/* A shadow shows at an edge while there is more to scroll to: the first two layers move with the
+   table and hide it at the ends. They have the color of the page, so on a panel of another color
+   they would show. That is why only a table that scrolls has them. */
+.superui-table-wrapper[tabindex] {
   background:
     linear-gradient(to right, var(--color-background-default) 50%, transparent) left / var(--table-scroll-cover) 100% no-repeat local,
     linear-gradient(to left, var(--color-background-default) 50%, transparent) right / var(--table-scroll-cover) 100% no-repeat local,
@@ -40,7 +45,7 @@
 
 .superui-table__caption {
   caption-side: top;
-  padding-block: var(--table-padding-y-small);
+  padding-block: var(--table-padding-y-medium);
   padding-inline: var(--table-padding-x);
   color: var(--color-text-subtle);
   text-align: start;
@@ -54,15 +59,16 @@
   padding-inline: var(--table-padding-x);
   border-block-end: var(--border-width-divider) solid var(--table-divider);
   text-align: start;
-  vertical-align: top;
+  /* Words line up with a tag, a button or a picture beside them, and long text still starts at the top. */
+  vertical-align: baseline;
 }
 
 /* Rules for the whole table reach its own cells, not those of a table inside a cell. */
-:is(.superui-table--sm, .superui-table--sm > *) > .superui-tr > :is(.superui-th, .superui-td) {
+:is(.superui-table--small, .superui-table--small > *) > .superui-tr > :is(.superui-th, .superui-td) {
   padding-block: var(--table-padding-y-small);
 }
 
-:is(.superui-table--lg, .superui-table--lg > *) > .superui-tr > :is(.superui-th, .superui-td) {
+:is(.superui-table--large, .superui-table--large > *) > .superui-tr > :is(.superui-th, .superui-td) {
   padding-block: var(--table-padding-y-large);
 }
 
@@ -70,10 +76,6 @@
   color: var(--table-header-text);
   font-weight: var(--table-header-weight);
   white-space: nowrap;
-}
-
-.superui-thead .superui-th {
-  border-block-end-color: var(--color-border-strong);
 }
 
 /* The wrapper draws the last line, so it follows the rounded corners. A cell that spans down
@@ -162,11 +164,11 @@
   cursor: pointer;
 }
 
-.superui-table--sm .superui-table-sort {
+.superui-table--small .superui-table-sort {
   padding-block: var(--table-padding-y-small);
 }
 
-.superui-table--lg .superui-table-sort {
+.superui-table--large .superui-table-sort {
   padding-block: var(--table-padding-y-large);
 }
 
@@ -215,7 +217,7 @@
 }
 
 .superui-th--sortable .superui-th__action {
-  padding-inline-end: var(--spacing-component-sm);
+  padding-inline-end: var(--spacing-component-small);
 }
 
 /* ─── Header and first column that stay in view ──────────────────────────────── */

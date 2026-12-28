@@ -39,7 +39,7 @@ export interface CarouselProps
   defaultIndex?: number;
   /** Called with the first item in view, after the row stops at another item. */
   onIndexChange?: (index: number) => void;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<CarouselLabels>;
 }
 

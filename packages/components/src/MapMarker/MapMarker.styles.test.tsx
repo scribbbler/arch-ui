@@ -12,8 +12,8 @@ const themes: Theme[] = ['light', 'dark'];
 const variants: MapMarkerVariant[] = ['default', 'active', 'muted'];
 
 function renderMarker(variant: MapMarkerVariant) {
-  render(<MapMarker label="Studio" variant={variant} />);
-  const label = screen.getByText('Studio');
+  render(<MapMarker label="Office" variant={variant} />);
+  const label = screen.getByText('Office');
   const head = label.parentElement;
   if (!head) throw new Error('The label has no parent');
   return { label, head };
@@ -30,6 +30,23 @@ describe('MapMarker styles', () => {
   });
 
   it('has rounded corners', () => {
-    expect(resolveStyle(renderMarker('default').head, 'border-radius')).toBe('var(--radius-component-md)');
+    expect(resolveStyle(renderMarker('default').head, 'border-radius')).toBe('var(--radius-component-medium)');
+  });
+
+  it.each([
+    ['small', 'var(--spacing-component-xsmall) var(--spacing-component-small)'],
+    ['medium', 'var(--spacing-component-xsmall) var(--spacing-component-medium)'],
+    ['large', 'var(--spacing-component-small) var(--spacing-component-large)'],
+  ] as const)('leaves room beside the words in size %s', (size, padding) => {
+    render(<MapMarker label="Office" size={size} />);
+    const head = screen.getByText('Office').parentElement as HTMLElement;
+    expect(resolveStyle(head, 'padding')).toBe(padding);
+  });
+
+  it('is a circle around an icon alone', () => {
+    const { container } = render(<MapMarker icon={<svg />} aria-label="Café" />);
+    const head = container.querySelector<HTMLElement>('.superui-map-marker__head') as HTMLElement;
+    expect(resolveStyle(head, 'padding')).toMatch(/^0(px)?$/);
+    expect(resolveStyle(head, 'min-inline-size')).toBe(resolveStyle(head, 'min-block-size'));
   });
 });

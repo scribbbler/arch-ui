@@ -25,7 +25,7 @@
       "When error is true, the border uses var(--color-border-danger). When it is also checked, the circle is filled with var(--color-action-destructive).",
       "The label is associated with the input via htmlFor/id pairing.",
       "The description is linked via aria-describedby for screen reader access.",
-      "Touch target is at minimum 44px via min-block-size on the wrapper."
+      "Only what you see can be pressed, at least 24px tall, so a press never reaches the choice above or below. In a group, the space between the choices belongs to them."
     ]
   },
   "props": {
@@ -123,14 +123,14 @@
     "radio-gap",
     "radio-radius",
     "radio-size",
-    "size-target-minimum",
-    "spacing-component-xs",
-    "spacing-control-gap-small",
+    "size-control-xxsmall",
     "spacing-focus-offset",
+    "spacing-inline-xsmall",
+    "typography-emphasis-medium",
     "typography-emphasis-regular",
-    "typography-line-height-text",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
-    "typography-scale-paragraph-small-font-size"
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

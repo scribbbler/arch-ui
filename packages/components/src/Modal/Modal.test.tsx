@@ -15,12 +15,12 @@ function ModalFixture({
   initialOpen = false,
   closeOnOverlayClick = true,
   closeOnEscape = true,
-  size = 'md' as const,
+  size = 'medium' as const,
 }: {
   initialOpen?: boolean;
   closeOnOverlayClick?: boolean;
   closeOnEscape?: boolean;
-  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  size?: 'small' | 'medium' | 'large' | 'xlarge' | 'full';
 }) {
   const [isOpen, setIsOpen] = useState(initialOpen);
   return (
@@ -80,8 +80,8 @@ describe('Modal — rendering', () => {
   });
 
   it('applies size class', () => {
-    render(<ModalFixture initialOpen size="lg" />);
-    expect(screen.getByRole('dialog')).toHaveClass('superui-modal--lg');
+    render(<ModalFixture initialOpen size="large" />);
+    expect(screen.getByRole('dialog')).toHaveClass('superui-modal--large');
   });
 
   it('renders ModalHeader, ModalBody, and ModalFooter', () => {
@@ -238,8 +238,8 @@ describe('Modal — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('passes axe for size=sm', async () => {
-    const { container } = render(<ModalFixture initialOpen size="sm" />);
+  it('passes axe for size=small', async () => {
+    const { container } = render(<ModalFixture initialOpen size="small" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

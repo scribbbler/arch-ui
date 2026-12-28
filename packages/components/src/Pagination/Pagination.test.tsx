@@ -47,8 +47,8 @@ describe('Pagination — rendering', () => {
 
   it('renders previous and next buttons', () => {
     render(<ControlledPagination />);
-    expect(screen.getByRole('button', { name: 'Prev' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to next page' })).toBeInTheDocument();
   });
 
   it('does not render first/last buttons by default', () => {
@@ -108,28 +108,28 @@ describe('Pagination — boundary disabled states', () => {
   it('previous button is disabled on page 1', () => {
     render(<ControlledPagination initialPage={1} />);
     expect(
-      screen.getByRole('button', { name: 'Prev' })
+      screen.getByRole('button', { name: 'Go to previous page' })
     ).toBeDisabled();
   });
 
   it('next button is disabled on the last page', () => {
     render(<ControlledPagination totalPages={5} initialPage={5} />);
     expect(
-      screen.getByRole('button', { name: 'Next' })
+      screen.getByRole('button', { name: 'Go to next page' })
     ).toBeDisabled();
   });
 
   it('previous button is not disabled when past page 1', () => {
     render(<ControlledPagination totalPages={5} initialPage={2} />);
     expect(
-      screen.getByRole('button', { name: 'Prev' })
+      screen.getByRole('button', { name: 'Go to previous page' })
     ).not.toBeDisabled();
   });
 
   it('next button is not disabled before the last page', () => {
     render(<ControlledPagination totalPages={5} initialPage={4} />);
     expect(
-      screen.getByRole('button', { name: 'Next' })
+      screen.getByRole('button', { name: 'Go to next page' })
     ).not.toBeDisabled();
   });
 
@@ -199,7 +199,7 @@ describe('Pagination — onChange', () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
     render(<ControlledPagination totalPages={5} initialPage={2} onChange={handleChange} />);
-    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await user.click(screen.getByRole('button', { name: 'Go to next page' }));
     expect(handleChange).toHaveBeenCalledWith(3);
   });
 
@@ -207,7 +207,7 @@ describe('Pagination — onChange', () => {
     const user = userEvent.setup();
     const handleChange = vi.fn();
     render(<ControlledPagination totalPages={5} initialPage={3} onChange={handleChange} />);
-    await user.click(screen.getByRole('button', { name: 'Prev' }));
+    await user.click(screen.getByRole('button', { name: 'Go to previous page' }));
     expect(handleChange).toHaveBeenCalledWith(2);
   });
 
@@ -224,7 +224,7 @@ describe('Pagination — onChange', () => {
     const handleChange = vi.fn();
     render(<ControlledPagination totalPages={5} initialPage={1} onChange={handleChange} />);
     await user.click(
-      screen.getByRole('button', { name: 'Prev' })
+      screen.getByRole('button', { name: 'Go to previous page' })
     ).catch(() => { /* pointer-events:none may prevent event */ });
     expect(handleChange).not.toHaveBeenCalled();
   });
@@ -267,10 +267,18 @@ describe('Pagination — labels (i18n)', () => {
     render(<ControlledPagination totalPages={5} initialPage={1} showFirstLast />);
     expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to first page' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Prev' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to next page' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to last page' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Go to page 1' })).toBeInTheDocument();
+  });
+
+  it('can have its own name, which wins over the shared words', () => {
+    const { rerender } = render(<Pagination totalPages={3} aria-label="Pages of orders" labels={{ pagination: 'Pages', nextPage: 'Later' }} />);
+    expect(screen.getByRole('navigation', { name: 'Pages of orders' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Later' })).toBeInTheDocument();
+    rerender(<Pagination totalPages={3} labels={{ pagination: 'Pages' }} />);
+    expect(screen.getByRole('navigation', { name: 'Pages' })).toBeInTheDocument();
   });
 
   it('accepts custom labels', () => {
@@ -309,7 +317,7 @@ describe('Pagination — labels (i18n)', () => {
     );
     expect(screen.getByRole('navigation', { name: 'Pages' })).toBeInTheDocument();
     // Other labels remain default
-    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to next page' })).toBeInTheDocument();
   });
 });
 
@@ -364,5 +372,12 @@ describe('Pagination — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Pagination — shape', () => {
+  it('gives its buttons the corners of any other button', () => {
+    render(<Pagination totalPages={3} currentPage={1} onChange={() => undefined} />);
+    expect(screen.getAllByRole('button')[0]).toHaveClass('superui-button--shape-square');
   });
 });

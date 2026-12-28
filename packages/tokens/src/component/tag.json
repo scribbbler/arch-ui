@@ -1,11 +1,11 @@
 {
   "tag": {
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.small}",
       "$type": "dimension"
     },
     "radius-large": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "gap": {
@@ -33,19 +33,19 @@
       "$type": "dimension"
     },
     "padding-x-xsmall": {
-      "$value": "{spacing.component.xs}",
+      "$value": "{spacing.component.xsmall}",
       "$type": "dimension"
     },
     "padding-x-small": {
-      "$value": "{spacing.component.sm}",
+      "$value": "{spacing.component.small}",
       "$type": "dimension"
     },
     "padding-x-medium": {
-      "$value": "{spacing.component.sm}",
+      "$value": "{spacing.component.medium}",
       "$type": "dimension"
     },
     "padding-x-large": {
-      "$value": "{spacing.component.md}",
+      "$value": "{spacing.component.medium}",
       "$type": "dimension"
     },
     "bg-neutral": {
@@ -123,6 +123,10 @@
     "text-danger-strong": {
       "$value": "{color.feedback.danger-bg}",
       "$type": "color"
+    },
+    "gap-large": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
     }
   }
 }

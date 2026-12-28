@@ -7,104 +7,170 @@ keywords: [confirmation, prompt, alert dialog]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Dialog } from '../../../../packages/components/src/Dialog';
-import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Show = ({label, children}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
-      {children(isOpen, () => setIsOpen(false))}
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import {
+  AskAtBottom,
+  AskInCorner,
+  BusyDialog,
+  DeleteFile,
+  OneButton,
+  ProjectSettings,
+  TeamMember,
+  ThreeButtons,
+  TwoButtons,
+  WithIcon,
+  WithPicture,
+} from '@site/src/samples/dialog';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <Show label="Delete recipe">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} variant="danger" icon={<DeleteIcon />} title="Delete this recipe?" confirmLabel="Delete recipe" cancelLabel="Keep it">Everyone in the studio loses access to it.</Dialog>
-  )}</Show>
-</Demo>
+<Sample isRow>
+  <DeleteFile />
+</Sample>
+
+**Common alternative names**
+
+Alert dialog, confirmation, prompt, popup
+
+## Anatomy
+
+A title, and one to three buttons. A short message, and a picture or an icon above the title, are optional.
+
+### Iconography
+
+An icon says what kind of question it is. It sits on a round surface, which is red for something dangerous. A picture suits good news. Leave both out when they add nothing.
+
+<Sample isRow>
+  <WithIcon />
+  <WithPicture />
+</Sample>
+
+## Usage
 
 A dialog stops people for a moment. Use it only when that's worth it.
 
-## Types
+### Types
 
-| Type | When to use |
-|------|-------------|
-| **One button** | There is news people have to see, and nothing to choose |
-| **Two buttons** | People go ahead, or go back. This is the usual one. |
-| **Three buttons** | There are two ways to go ahead, such as "Save" and "Don't save" |
-| **Danger** | Going ahead removes something |
+Press a button to see the dialog.
 
-<Demo>
-  <Show label="One button">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} size="small" showCancel={false} confirmLabel="Got it" title="Your pots are done">Collect them from shelf 4 this week.</Dialog>
-  )}</Show>
-  <Show label="Three buttons">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} onAlternative={close} alternativeLabel="Don’t save" confirmLabel="Save" title="Save your recipe?">You changed the glaze.</Dialog>
-  )}</Show>
-</Demo>
+<div className="docs-variants">
 
-## When to use something else
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **One button** | <OneButton /> | There is news people have to see, and nothing to choose. |
+| **Two buttons** | <TwoButtons /> | People go ahead, or go back. This is the usual one. |
+| **Three buttons** | <ThreeButtons /> | There are two ways to go ahead, such as "Save" and "Don't save". |
+| **Danger** | <DeleteFile isInTable /> | Going ahead removes something. |
+
+</div>
+
+#### Corner placement
+
+If the answer can wait, put the question in a corner. People keep working, and answer when they like.
+
+<Sample isRow>
+  <AskInCorner />
+</Sample>
+
+#### Top and bottom placement
+
+At the top or the bottom, a dialog leaves the middle of the page free. That helps when the question is about what people see there.
+
+<Sample isRow>
+  <AskAtBottom />
+</Sample>
+
+### When to use
+
+- People are about to lose something, like a file or their changes.
+- There is one question, and people can answer it right away.
+- Nobody should miss the news.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | A form, or more than a few lines | [Modal](/components/modal) |
 | News that doesn't need an answer | [Toast](/components/toast) or [Snackbar](/components/snackbar) |
-| Something about one part of the page | [Popover](/components/popover) |
+| Something about one thing on the page | [Popover](/components/popover) |
 
 ## Behavior
 
-### Corner placement
+### Loading
 
-If the answer can wait, put the question in a corner. People keep working, and answer when they like.
+When the answer takes a moment, the main button shows a spinner. The dialog stays open until it's done.
 
-<Demo>
-  <Show label="Ask in the corner">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom-end" isBlocking={false} size="small" cancelLabel="Not now" confirmLabel="Rate it" title="How was your class?">It takes a few seconds.</Dialog>
-  )}</Show>
-</Demo>
+<Sample isRow>
+  <BusyDialog openLabel="Publish page" title="Publish this page?" confirmLabel="Publish" cancelLabel="Not yet">Everyone with the link can read it.</BusyDialog>
+</Sample>
 
-### Top and bottom placement
+### Width
 
-At the top or the bottom, a dialog leaves the middle of the page free. That helps when the question is about what people see there.
+There are four widths. Pick the one that fits the words, and use the same one for the same kind of question.
 
-<Demo>
-  <Show label="Ask at the bottom">{(isOpen, close) => (
-    <Dialog isOpen={isOpen} onClose={close} onConfirm={close} placement="bottom" isBlocking={false} size="small" cancelLabel="Undo" confirmLabel="Keep it" title="Keep this layout?">You moved three shelves.</Dialog>
-  )}</Show>
-</Demo>
+### Wrapping and truncation
 
-### Icons and pictures
+A long title goes on in the next line. A long text scrolls, and the title and the buttons stay in view.
 
-An icon says what kind of question it is. A picture suits good news. Leave both out when they add nothing.
+### Motion
+
+It fades in and moves up a little. If someone has asked their device to reduce motion, it is there at once.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | It is at the bottom, close to the thumb, unless you place it at the top. The buttons are below each other, with the main one on top. |
+| **Tablet and computer** | It is in the middle, unless you place it somewhere else. The buttons are side by side, with the main one at the end. |
+
+### Order of the buttons
+
+The main button is last in the row, and on top on a phone. The dialog does this by itself. [Button](/components/button#order-of-the-buttons) has the order for other places.
+
+### Closing
+
+Every answer closes the dialog. Escape and a press outside it do the same as Cancel. While people can use the page next to it, a press outside leaves it open.
 
 ## Best practices
 
-- **Use few dialogs.** Too many teach people to press the button without reading.
 - **Use the corner only for questions that can wait.** A dialog there is easy to miss.
 - **Check it on a phone.** The buttons are below each other there, with the main one on top.
+
+### Purpose
+
+### Buttons
+
+### Placement
 
 ## Accessibility
 
 - People can always leave with the Escape key.
 - For a dangerous question, let the keyboard start on the safe button.
 - The icon isn't read out loud, so the title must say it all.
+
+## Examples
+
+### Unsaved changes
+
+Change a field, then close the settings. The question only comes when something would get lost.
+
+<Sample isNarrow>
+  <ProjectSettings />
+</Sample>
+
+### A person leaves the team
+
+The dialog says what the person loses, and the page shows that it worked.
+
+<Sample>
+  <TeamMember />
+</Sample>
 
 ## Related components
 
@@ -116,33 +182,26 @@ An icon says what kind of question it is. A picture suits good news. Leave both 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A title, a short message, and one to three buttons. A picture or an icon above the title is optional.
+### Sizes
 
-## Sizes
+XSmall is for a few words and one button. The title sits 4px closer to its text than the other parts do.
 
-<SpecTable
-  label="Size"
-  rows={{
-    'Extra small (xsmall)': '.superui-dialog.superui-dialog--xsmall',
-    Small: '.superui-dialog.superui-dialog--small',
-    Medium: '.superui-dialog',
-    Large: '.superui-dialog.superui-dialog--large',
-  }}
-  columns={{
-    Width: 'inline-size',
-    Padding: 'padding',
-    'Space between parts': 'gap',
-    Corners: 'border-radius',
-  }}
-/>
+On a window under 600px wide it leaves 16px at each side.
 
-Extra small is for a few words and one button.
+### Picture and icon
 
-On a window under 600px wide it leaves 16px at each side. The picture is 240px high, and gives up height in a low window. Long text scrolls, and the title and buttons stay.
+The picture is 240px high, and gives up height in a low window. The icon is 32px, on a round surface of 64px.
 
-## Text
+### Timing
+
+| What | How long |
+|------|----------|
+| **Opening** | 200ms |
+| **Closing** | At once |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -157,7 +216,7 @@ On a window under 600px wide it leaves 16px at each side. The picture is 240px h
   }}
 />
 
-## Colors
+The title keeps its color in both types. Only the icon and the main button turn red.
 
 <SpecTable
   label="Type"
@@ -172,78 +231,34 @@ On a window under 600px wide it leaves 16px at each side. The picture is 240px h
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The title |
+| **Role** | An alert dialog. When people can use the page next to it, it is a dialog. |
+| **Description** | The text below the title |
+| **Icon** | Nothing |
+| **Picture** | Its text alternative, if it has one |
+| **Main button while it works** | That it is busy |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 The title is the question. The main button repeats its verb.
 
-- Name the thing in the title, so people know which recipe goes away.
-- In the text, say what people lose, and if they can get it back.
+## Message
 
-| Instead of | Write |
-|------------|-------|
-| Are you sure? | Delete this recipe? |
-| Yes / No | Delete recipe / Keep it |
+## Button labels
+
+Each button says what it does, like "Delete file" and "Keep it", not "Yes" and "No". See [Button](/components/button?tab=content).
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Button, Dialog } from '@superuikit/components';
-import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
-
-export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete recipe</Button>
-      <Dialog
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        onConfirm={() => {
-          onDelete();
-          setIsOpen(false);
-        }}
-        variant="danger"
-        icon={<DeleteIcon />}
-        title="Delete this recipe?"
-        confirmLabel="Delete recipe"
-        cancelLabel="Keep it"
-      >
-        Everyone in the studio loses access to it.
-      </Dialog>
-    </>
-  );
-}
-```
-
-## Rules
-
-- Always close it yourself in `onConfirm` and `onAlternative`. Only Cancel, Escape and a click outside call `onClose`.
-- Set `initialFocus="cancel"` when the text has a link and the question is dangerous. Without a link, Cancel has focus first anyway.
-- Always give a `picture` an `alt` text, or an empty one if it is decorative.
-- Never use `isBlocking={false}` for a question people must answer.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| One button | `showCancel={false}` |
-| Two buttons | Nothing extra |
-| Three buttons | `alternativeLabel` and `onAlternative` |
-| Danger | `variant="danger"` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -264,12 +279,117 @@ export function DeleteRecipe({ onDelete }: { onDelete: () => void }) {
 | `initialFocus` | `'first' \| 'cancel' \| 'confirm' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
 | `className`, `ref` | | | Go to the panel |
 
-## Keyboard and screen readers
+## Basic usage
+
+A button that asks before it deletes.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Dialog } from '@superuikit/components';
+import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
+
+export function DeleteFile({ onDelete }: { onDelete: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete file</Button>
+      <Dialog
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        onConfirm={() => {
+          onDelete();
+          setIsOpen(false);
+        }}
+        variant="danger"
+        icon={<DeleteIcon />}
+        title="Delete this file?"
+        confirmLabel="Delete file"
+        cancelLabel="Keep it"
+      >
+        Everyone in the project loses access to it.
+      </Dialog>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always close it yourself in `onConfirm` and `onAlternative`. Only Cancel, Escape and a click outside call `onClose`.
+- Set `initialFocus="cancel"` when the text has a link and the question is dangerous. Without a link, Cancel has focus first anyway.
+- Always give a `picture` an `alt` text, or an empty one if it is decorative.
+- Never use `isBlocking={false}` for a question people must answer.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| One button | `showCancel={false}` |
+| Two buttons | Nothing extra |
+| Three buttons | `alternativeLabel` and `onAlternative` |
+| Danger | `variant="danger"` |
+
+### Dialog beside the page
+
+```tsx
+<Dialog
+  isOpen={isOpen}
+  onClose={close}
+  onConfirm={rate}
+  placement="bottom-end"
+  isBlocking={false}
+  size="small"
+  title="How was the video call?"
+  confirmLabel="Rate it"
+  cancelLabel="Not now"
+>
+  It takes a few seconds.
+</Dialog>
+```
+
+### Three ways out
+
+```tsx
+<Dialog
+  isOpen={isOpen}
+  onClose={close}
+  onConfirm={saveAndClose}
+  alternativeLabel="Don’t save"
+  onAlternative={closeWithoutSaving}
+  confirmLabel="Save"
+  title="Save your changes?"
+>
+  You changed the title and the due date.
+</Dialog>
+```
+
+### Busy main button
+
+```tsx
+<Dialog isOpen={isOpen} onClose={close} onConfirm={publish} isConfirmLoading={isPublishing} title="Publish this page?" />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | Moves through the dialog, and starts again at the end. With `isBlocking={false}` it can leave. |
+| `Enter`, `Space` | Presses the button that has focus |
+| `Escape` | Calls `onClose` |
+| Arrow keys | Scroll a long text, once it has focus |
+
+## Accessibility implementation
 
 - It is an `alertdialog` with `aria-modal`. With `isBlocking={false}` it is a `dialog` without it.
 - The title names it, and the text describes it.
 - Focus stays inside, and goes back when it closes.
 - While the main button is busy, focus is on the dialog itself.
+- A long text with nothing to press inside gets a tab stop, so the keyboard can scroll it.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

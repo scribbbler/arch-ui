@@ -16,24 +16,24 @@ import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
 export const columns = [
-  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true },
-  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true },
-  { key: 'pots', title: 'Pots', type: 'number', sortable: true },
+  { key: 'name', title: 'Customer', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'shipping', title: 'Shipping', type: 'category', isFilterable: true },
+  { key: 'items', title: 'Items', type: 'number', sortable: true },
   { key: 'day', title: 'Day', type: 'date', sortable: true },
 ];
 
-export const firings = [
-  { id: 1, name: 'Bisque', kiln: 'Large', pots: 42, day: '2027-05-04' },
-  { id: 2, name: 'Glaze', kiln: 'Small', pots: 18, day: '2027-05-07' },
-  { id: 3, name: 'Raku', kiln: 'Yard', pots: 9, day: '2027-05-08' },
-  { id: 4, name: 'Porcelain', kiln: 'Large', pots: 31, day: '2027-05-11' },
-  { id: 5, name: 'Test tiles', kiln: 'Small', pots: 60, day: '2027-05-12' },
-  { id: 6, name: 'Stoneware', kiln: 'Large', pots: 38, day: '2027-05-18' },
-  { id: 7, name: 'Second glaze', kiln: 'Small', pots: 16, day: '2027-05-21' },
+export const orders = [
+  { id: 1, name: 'Ada Reed', shipping: 'Standard', items: 42, day: '2027-05-04' },
+  { id: 2, name: 'Omar Haddad', shipping: 'Express', items: 18, day: '2027-05-07' },
+  { id: 3, name: 'Mei Tanaka', shipping: 'Pickup', items: 9, day: '2027-05-08' },
+  { id: 4, name: 'Lucia Ferri', shipping: 'Standard', items: 31, day: '2027-05-11' },
+  { id: 5, name: 'Jonas Berg', shipping: 'Express', items: 60, day: '2027-05-12' },
+  { id: 6, name: 'Priya Nair', shipping: 'Standard', items: 38, day: '2027-05-18' },
+  { id: 7, name: 'Sam Okoro', shipping: 'Express', items: 16, day: '2027-05-21' },
 ];
 
-export const Firings = () => (
-  <DataTable caption="Firings in May" columns={columns} data={firings} sortable isSearchable isSelectable defaultPageSize={5} getRowName={(row) => row.name} renderBulkActions={() => <Button kind="secondary" size="mini">Print labels</Button>} />
+export const Orders = () => (
+  <DataTable caption="Orders in May" columns={columns} data={orders} sortable isSearchable isSelectable defaultPageSize={5} getRowName={(row) => row.name} renderBulkActions={() => <Button kind="secondary" size="xsmall">Print labels</Button>} />
 );
 
 <PageHeader />
@@ -43,9 +43,9 @@ Want to show a trend, not every number? Use a [chart](/components/charts).
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Firings /></Sample>
+<Sample><Orders /></Sample>
 
-Search, sort by the number of pots, and tick two rows. A bar appears with what you can do.
+Search, sort by the number of items, and check two rows. A bar appears with what you can do.
 
 ## Display options
 
@@ -101,23 +101,23 @@ Search, sort by the number of pots, and tick two rows. A bar appears with what y
 import '@superuikit/tokens/css';
 import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
 
-interface Firing { id: number; name: string; kiln: string; pots: number; day: string }
+interface Order { id: number; name: string; shipping: string; items: number; day: string }
 
-const columns: DataTableColumn<Firing>[] = [
-  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true },
-  { key: 'kiln', title: 'Kiln', type: 'category', isFilterable: true },
-  { key: 'pots', title: 'Pots', type: 'number', sortable: true },
+const columns: DataTableColumn<Order>[] = [
+  { key: 'name', title: 'Customer', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'shipping', title: 'Shipping', type: 'category', isFilterable: true },
+  { key: 'items', title: 'Items', type: 'number', sortable: true },
   { key: 'day', title: 'Day', type: 'date', sortable: true },
 ];
 
-interface FiringsProps { firings: Firing[]; onPrint: (ids: (string | number)[]) => void }
+interface OrdersProps { orders: Order[]; onPrint: (ids: (string | number)[]) => void }
 
-export function Firings({ firings, onPrint }: FiringsProps) {
+export function Orders({ orders, onPrint }: OrdersProps) {
   return (
     <DataTable
-      caption="Firings in May"
+      caption="Orders in May"
       columns={columns}
-      data={firings}
+      data={orders}
       sortable
       isSearchable
       isSelectable
@@ -125,7 +125,7 @@ export function Firings({ firings, onPrint }: FiringsProps) {
       defaultSort={{ key: 'day', direction: 'desc' }}
       getRowName={(row) => row.name}
       renderBulkActions={({ selectedIds }) => (
-        <Button kind="secondary" size="mini" onClick={() => onPrint(selectedIds)}>Print labels</Button>
+        <Button kind="secondary" size="xsmall" onClick={() => onPrint(selectedIds)}>Print labels</Button>
       )}
     />
   );

@@ -9,74 +9,109 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Carousel } from '../../../../packages/components/src/Carousel';
-import { Card, CardBody } from '../../../../packages/components/src/Card';
-import { Tile } from '../../../../packages/components/src/Tile';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-24)', margin: 'var(--spacing-16) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>{children}</div>
-);
-
-export const classes = [
-  ['Wheel for beginners', 'Monday, 6 pm'], ['Hand building', 'Tuesday, 10 am'], ['Glaze lab', 'Wednesday, 6 pm'],
-  ['Slab plates', 'Thursday, 7 pm'], ['Open studio', 'Friday, 2 pm'], ['Teapots', 'Saturday, 10 am'],
-  ['Family clay', 'Saturday, 2 pm'], ['Raku firing', 'Sunday, 11 am'],
-];
-
-export const cards = classes.map(([name, time]) => (
-  <Card key={name}><CardBody><strong>{name}</strong><br />{time}</CardBody></Card>
-));
-
-export const glazes = ['Celadon', 'Tenmoku', 'Shino', 'Copper red', 'Ash', 'Oribe', 'Matte white', 'Clear'].map((name) => <Tile key={name}>{name}</Tile>);
+import { Sample } from '@site/src/components/Samples';
+import { Events, LakePhotos, Topics } from '@site/src/samples/carousel';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <Carousel label="Classes this week" header={<strong>Classes this week</strong>}>{cards}</Carousel>
-</Demo>
+<Sample>
+  <Events />
+</Sample>
 
-People swipe, scroll, or press the arrows. The next card peeks in, so they know there is more.
+**Common alternative names**
 
-## Sizes
+Slider, slideshow, gallery, card row
+
+## Anatomy
+
+A header with a title, a count and two arrow buttons, and under it the items in one row.
+
+## Usage
+
+People swipe, scroll, or press the arrows.
+
+### Types
 
 | Type | When to use |
 |------|-------------|
 | **Medium** | Cards hold a title and a line or two. Not sure which to pick? Start here. |
 | **Small** | Items are mostly a picture or a short word. |
 | **Large** | Cards hold more to read, or a big picture. |
-| **Full** | Each item deserves full attention, like photos of one bowl. |
-| **Auto** | Items differ in width, like glaze names. |
+| **Full** | Each item deserves full attention, like photos of one product. |
+| **Auto** | Items differ in width, like topics. |
 
-If people need to compare everything, show a grid or a list. If the order matters, like the steps of a booking, use [progress steps](./progress-steps).
+#### Full
 
-### Full
+<Sample>
+  <LakePhotos title="Photos of the garden" itemSize="full" />
+</Sample>
 
-<Demo>
-  <Carousel label="Classes, one at a time" itemSize="full">{cards.slice(0, 4)}</Carousel>
-</Demo>
+#### Auto
 
-### Auto
+<Sample>
+  <Topics />
+</Sample>
 
-<Demo>
-  <Carousel label="Glazes" itemSize="auto">{glazes}</Carousel>
-</Demo>
+### When to use
+
+- People browse things that belong together, like photos or events.
+- It's fine if nobody sees the last item.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Compare everything at once | [Grid](/components/grid) or [list](/components/list) |
+| Show steps in an order | [Progress steps](/components/progress-steps) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Start and end** | The arrow that can't go further is gray, and keeps focus. |
+| **Everything fits** | No arrows and no count. The title stays. |
+| **One item** | The same. In a narrow place, it fills the width. |
+
+### Width
+
+More items fit on a wider screen. When the width changes, the first item in view stays first.
+
+### Motion
+
+The row slides to the next items. It jumps for people who ask for less motion.
 
 ## Best practices
 
-- **Put the best items first,** and link to a page with all of them. Many people never reach the end.
-- **Keep important things out of it.** Show prices, warnings and deadlines where people see them right away.
-- **Expect a plain row on wide screens.** The arrows go away when everything fits. A short row then looks like cards side by side.
+- **Link to a page with all items.** Many people never reach the end.
+- **Expect a plain row on wide screens.** A short row that fits looks like cards side by side.
 - **Offer another way to find items.** Searching the page in the browser only finds words in items that are in view.
 
 ## Accessibility
 
 - **Give the row a name.** People who hear the screen read aloud use it to decide if they want to go in.
-- **Let people set the pace.** The row never moves by itself, so nobody has to chase a card.
 - **Describe each picture** that says something the words don't.
+
+## Examples
+
+What is on this week. Few cards fit on a phone, and more on a wide screen.
+
+### Narrow
+
+<Sample isPhone>
+  <Events count={5} label="Five events this week" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Events itemSize="small" label="All events this week" />
+</Sample>
 
 ## Related components
 
@@ -87,15 +122,13 @@ If people need to compare everything, show a grid or a list. If the order matter
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A header with a title, a count and two arrow buttons, and under it the items in one row.
-
-## Sizes
+### Sizes
 
 How many items fit side by side. The width is that of the carousel, not the window.
 
-| Width | `small` | `medium` | `large` | `full` |
+| Width | Small | Medium | Large | Full |
 |-------|------|------|------|------|
 | Under 480px | 2 | 1 | 1 | 1 |
 | 480px | 3 | 2 | 1 | 1 |
@@ -104,34 +137,48 @@ How many items fit side by side. The width is that of the carousel, not the wind
 
 At 320px a small item is about 130px wide. Long words don't fit there.
 
+### Spacing
+
 <SpecTable
   label="Part"
   rows={{
     Items: '.superui-carousel__track',
     Buttons: '.superui-carousel__controls',
-    Count: '.superui-carousel__count',
   }}
   columns={{
-    'Space between': 'gap ?? None',
-    'Font size': 'font-size ?? From the page',
+    'Space between': 'gap',
   }}
 />
 
-## States
+## Type and color
 
-- **Start and end:** the button that can't go further is unavailable, and keeps focus.
-- **Everything fits:** no buttons and no count. The header stays.
-- **One item:** as above. Under 480px it fills the width.
-- **Resized:** the first item in view stays first.
+<SpecTable
+  label="Part"
+  rows={{
+    Count: '.superui-carousel__count',
+  }}
+  columns={{
+    Color: 'color',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **The row** | Its name and "carousel" |
+| **Each item** | "slide" and its place, like "3 of 8" |
+| **The arrows** | "Previous" and "Next" |
+| **An arrow at the end of the row** | That it is unavailable |
+| **After each move** | What is in view, like "2–4 of 8" |
+| **Items out of view** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Name of the row
 
 Name the row after what is in it.
 
@@ -140,34 +187,53 @@ Name the row after what is in it.
 
 | Instead of | Write |
 |------------|-------|
-| Featured | Classes this week |
-| Carousel | Photos of the studio |
-| You may also like | Glazes that suit stoneware |
+| Featured | Events this week |
+| Carousel | Photos of the lake |
+| You may also like | Lamps that go with this desk |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | Name of the row for screen readers |
+| `children` | `ReactNode` | | The items |
+| `header` | `ReactNode` | | Shown on the same line as the buttons |
+| `itemSize` | `'small' \| 'medium' \| 'large' \| 'full' \| 'auto'` | `'medium'` | How wide the items are |
+| `index` | `number` | | First item in view, from 0. Controls the row |
+| `defaultIndex` | `number` | `0` | First item in view at the start |
+| `onIndexChange` | `(index: number) => void` | | Runs after the row stops at another item |
+| `labels` | `Partial<CarouselLabels>` | English | Words: `carousel`, `item`, `previous`, `next`, `position`, `showing` |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref<HTMLElement>` | | Points to the root `<section>` |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+A row of cards with a title above it.
 
 ```tsx
 import '@superuikit/tokens/css';
 import { Card, CardBody, Carousel, Heading } from '@superuikit/components';
 
-const classes = [
-  { name: 'Wheel for beginners', time: 'Monday, 6 pm' },
-  { name: 'Hand building', time: 'Tuesday, 10 am' },
-  { name: 'Glaze lab', time: 'Wednesday, 6 pm' },
-  { name: 'Slab plates', time: 'Thursday, 7 pm' },
-  { name: 'Open studio', time: 'Friday, 2 pm' },
+const events = [
+  { name: 'Product demo', time: 'Monday, 6 PM' },
+  { name: 'Design review', time: 'Tuesday, 10 AM' },
+  { name: 'Book club', time: 'Wednesday, 6 PM' },
+  { name: 'Language exchange', time: 'Thursday, 7 PM' },
+  { name: 'Office tour', time: 'Friday, 2 PM' },
 ];
 
-export function ClassesThisWeek() {
+export function EventsThisWeek() {
   return (
     <Carousel
-      label="Classes this week"
-      header={<Heading level={2} size="small">Classes this week</Heading>}
+      label="Events this week"
+      header={<Heading level={2} size="small">Events this week</Heading>}
     >
-      {classes.map(({ name, time }) => (
+      {events.map(({ name, time }) => (
         <Card key={name}>
           <CardBody>
             <strong>{name}</strong>
@@ -181,7 +247,7 @@ export function ClassesThisWeek() {
 }
 ```
 
-## Rules
+### Rules
 
 - Import `Carousel` from `@superuikit/components`.
 - Always set `label`. It is not shown, so also set `header` if people should see a title.
@@ -190,9 +256,7 @@ export function ClassesThisWeek() {
 - Never move `index` on a timer.
 - Never put a carousel in a carousel.
 
-## Props
-
-### Types
+## Variants
 
 | Name | Code |
 |------|------|
@@ -202,29 +266,26 @@ export function ClassesThisWeek() {
 | Full | `<Carousel itemSize="full">` |
 | Auto | `<Carousel itemSize="auto">` |
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `label` | `string` | required | Name of the row for screen readers |
-| `children` | `ReactNode` | | The items |
-| `header` | `ReactNode` | | Shown on the same line as the buttons |
-| `itemSize` | `'small' \| 'medium' \| 'large' \| 'full' \| 'auto'` | `'medium'` | How wide the items are |
-| `index` | `number` | | First item in view, from 0. Controls the row |
-| `defaultIndex` | `number` | `0` | First item in view at the start |
-| `onIndexChange` | `(index: number) => void` | | Runs after the row stops at another item |
-| `labels` | `Partial<CarouselLabels>` | English | Words: `carousel`, `item`, `previous`, `next`, `position`, `showing` |
-| `className` | `string` | | Extra class names for the root element |
-| `ref` | `Ref<HTMLElement>` | | Points to the root `<section>` |
+## Keyboard interaction
 
-Other HTML attributes go to the root element.
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the arrows, then to the items in view and the one that peeks in |
+| `Enter`, `Space` | Presses an arrow |
+| `Left arrow`, `Right arrow` | Move the row, if the items hold nothing to focus |
 
-## Keyboard and screen readers
+## Accessibility implementation
 
-- The root is a named region that a screen reader announces as a carousel. Each item is named by its place, such as "3 of 8".
-- Buttons come before the items. Enter and Space press them.
-- Tab reaches items in view and the one that peeks in, which then moves into view.
-- If the items hold nothing to focus, the row itself takes Tab, and the left and right arrow keys move it.
-- The count is announced after each move.
-- With reduced motion, the row jumps.
+- The root is a named region with `aria-roledescription="carousel"`. Each item is a group named by its place.
+- The buttons come before the items. At the end of the row, a button gets `aria-disabled` and keeps focus.
+- An item that peeks in moves into view when it gets focus.
+- If the items hold nothing to focus, the row itself takes `Tab`.
+- Items out of view are `inert`. An item with focus never is.
+- The count is a polite live region.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

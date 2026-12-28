@@ -31,6 +31,7 @@ Set data-theme="dark" on the html element or any container, or wrap a section in
 
 ## Accent and density
 Set data-accent to black (default), blue, purple, magenta, teal, or green. Set data-density to comfortable (default) or compact. Both work on the html element, on any container, and as the accent and density props of ThemeProvider.
+With AppProvider, or ThemeProvider with applyToRoot, a page made on a server needs the same values on its html element: <html class="superui-theme" data-theme="light" data-accent="blue" data-density="compact">. Without them, people first see the light theme with black buttons. An app that runs only in the browser needs nothing more.
 
 ## Accessibility
 Built for keyboards and screen readers. Not yet tested with real screen readers. Most components have an automatic accessibility test.
@@ -62,7 +63,7 @@ Button — A button in several kinds, sizes and shapes, with a loading state. Fo
 ButtonDock — A bar at the bottom of the screen for the main and secondary actions, with room for a short note above them.
 ButtonGroup — A group of buttons to pick one (radio), pick several (checkbox), or just press. overflow="wrap" or "scroll" when they may not fit.
 ButtonTimed — A Button with a built-in countdown. Set moreTime to let people add seconds, and isPaused to stop the clock.
-Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it.
+Card — A surface container for grouping related content with optional clickability. CardMedia puts a picture above or beside the text, backgroundImage behind it. linkComponent takes the link of a router.
 Carousel — A row of cards or pictures that people swipe, scroll, or move with previous and next buttons.
 Charts — Accessible charts that take rows like a spreadsheet: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart (flows), RankingChart (places over time). Each has a title, a summary and a table view.
 Checkbox — A checkbox input with checked, indeterminate, disabled, and error states.
@@ -86,7 +87,7 @@ FlexGrid — Items of the same size with even space, or items with a span of 12.
 FloatingButton — One button that floats in a corner and stays in reach. label is always required. Solid or see-through (isSeeThrough), in the window or in a box (within="parent").
 FocusTrap — Constrains keyboard Tab cycling within a container.
 FormControl — Connects a label, a field, help, a counter, and an error or success message. FieldGroup joins fields in a row.
-Grid — Columns that change with the screen size. GridItem sets span, skip, hide and order.
+Grid — Columns that change with the screen size. GridItem sets span, skip, hide and order. Columns never get wider than the grid.
 HeaderNavigation — Horizontal header navigation with navigation items grouped into left and right sections.
 Heading — Semantic h1-h6 with independent typographic sizing. HeadingSection sets the level by nesting.
 Icon — A generic icon wrapper that sizes and colors SVG icons consistently.
@@ -96,7 +97,7 @@ InputMask — Formats a text field while someone types, with useInputMask, or wi
 Label — UI text for interactive elements.
 Layer — Manages z-index stacking context layers.
 Layout — Page-level layout with header, sidebar, content, and footer areas, and narrow, fluid or fixed margins.
-Link — Anchor element with token-based color variants and external link handling.
+Link — Anchor element with token-based color variants and external link handling. linkComponent takes the link of a router.
 List — Semantic list components for bullet, numbered, and description lists. Rows can be links (href), hold a Checkbox, Radio or Toggle (control), be disabled or loading.
 LocationDot — Shows where someone is on a map, how sure that is, and which way they face.
 MapControls — Buttons on a map: zoom, find me, and layers. Each shows only when you pass its handler.
@@ -104,6 +105,7 @@ MapLabel — One or two lines of text on a map, attached to a point or free. It 
 MapMarker — A pin for the places that matter most on a map. It can hold a label, icon, badge and caption, be pressed, and be moved with a pointer or the arrow keys.
 MapRoute — A line on a map: the way people chose, another way, or the part that is done.
 Menu — A list of actions, with submenus, groups, and items to turn on or choose.
+MenuButton — A button that opens a Menu.
 MessageCard — A card with a picture, a heading, a short text and one button or link.
 MobileHeader — Phone page header with a back button, a title that can be large or float over a map, and up to two actions.
 Modal — A full-overlay dialog with scroll lock, focus trap, and configurable size.
@@ -153,7 +155,7 @@ TabsMotion — An animated tab component with a sliding underline indicator that
 Tag — A removable categorisation label with optional icon, several sizes, and a soft or strong look.
 TagGroup — A set of Tags that people can add, remove, or turn on and off as filters (selectionMode).
 Textarea — A multi-line text input with auto-resize mode.
-Tile — A large area to press: a choice in a TileGroup, a link or a button.
+Tile — A large area to press: a choice in a TileGroup, a link or a button. linkComponent takes the link of a router.
 TileGroup — Lets people pick one or several tiles. They are real radios or checkboxes.
 Timepicker — A field for a time, with a list of times. People can type too.
 TimezonePicker — A searchable timezone selection dropdown.
@@ -167,7 +169,6 @@ Windowing — The useWindowing hook. Keeps a list or table of thousands fast by 
 
 ## Components — draft
 Calendar — A calendar on the page for one day. RangeCalendar is for the days from one date to another.
-MenuButton — A button that opens a Menu.
 
 ## Components — deprecated
 (none)

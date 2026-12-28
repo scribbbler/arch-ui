@@ -20,7 +20,7 @@ import { Stack } from '../../../../packages/components/src/Stack';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
-export const Classes = () => {
+export const Projects = () => {
   const [isLoading, setIsLoading] = useState(false);
   useEffect(() => {
     if (!isLoading) return undefined;
@@ -29,10 +29,10 @@ export const Classes = () => {
   }, [isLoading]);
   return (
     <>
-      <SkeletonGroup isLoading={isLoading} placeholder={<Stack gap="spacing-component-lg"><Skeleton /><Skeleton /><Skeleton /></Stack>}>
-        <List><ListItem>Wheel throwing for beginners</ListItem><ListItem>Hand building on Friday</ListItem><ListItem>Glaze mixing</ListItem></List>
+      <SkeletonGroup isLoading={isLoading} placeholder={<Stack gap="spacing-component-large"><Skeleton /><Skeleton /><Skeleton /></Stack>}>
+        <List><ListItem>Website</ListItem><ListItem>Yearly report</ListItem><ListItem>Move to a new office</ListItem></List>
       </SkeletonGroup>
-      <div><Button kind="secondary" isLoading={isLoading} loadingText="Loading classes" onClick={() => setIsLoading(true)}>Load the classes again</Button></div>
+      <div><Button kind="secondary" isLoading={isLoading} loadingText="Loading projects" onClick={() => setIsLoading(true)}>Load the projects again</Button></div>
     </>
   );
 };
@@ -44,7 +44,7 @@ Is it taking so long because it failed? Go to [Error handling](/patterns/errors)
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Classes /></Sample>
+<Sample><Projects /></Sample>
 
 Press the button. Gray shapes hold the place of the list, so the page doesn't jump.
 
@@ -52,7 +52,7 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 
 1. **Measure how long it takes,** on a slow phone too.
 2. **Show what you have.** The title and the menu can be there right away.
-3. **Choose a sign** for the part that is missing.
+3. **Choose a sign** for what is missing.
 4. **Say what is going on** if it takes more than a few seconds.
 5. **Say when it is done,** or when it failed.
 
@@ -71,7 +71,7 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 
 ## Perceived performance
 
-- **Show small changes at once.** Add the pot to the list, and save it after. If saving fails, put it back and say so.
+- **Show small changes at once.** Add the task to the list, and save it after. If saving fails, put it back and say so.
 - **Load the next thing early,** while people read this one.
 - **Never add waiting time** to look busy.
 
@@ -79,13 +79,13 @@ Press the button. Gray shapes hold the place of the list, so the page doesn't ju
 
 | Instead of | Write |
 |------------|-------|
-| Please wait | Saving your recipe |
+| Please wait | Saving your changes |
 | Processing | Uploading 8 photos |
 | 99% for a long time | Almost done, checking the photos |
 
 ## Best practices
 
-- **Use one sign for the whole part.** Six spinners on one page are too many.
+- **Use one sign for the whole section.** Six spinners on one page are too many.
 - **Keep the place with a skeleton.** The page then doesn't jump when the content comes.
 - **Offer "Try again" after a while,** and say that it takes long.
 - **Block a second press.** A button that is busy should not work again. Ours doesn't.
@@ -105,18 +105,18 @@ import '@superuikit/tokens/css';
 import { List, ListItem, Skeleton, SkeletonGroup, Stack } from '@superuikit/components';
 
 const shapes = (
-  <Stack gap="spacing-component-lg">
+  <Stack gap="spacing-component-large">
     <Skeleton />
     <Skeleton />
     <Skeleton />
   </Stack>
 );
 
-export function Classes({ classes }: { classes?: string[] }) {
+export function Projects({ projects }: { projects?: string[] }) {
   return (
-    <SkeletonGroup isLoading={!classes} placeholder={shapes}>
+    <SkeletonGroup isLoading={!projects} placeholder={shapes}>
       <List>
-        {classes?.map((name) => <ListItem key={name}>{name}</ListItem>)}
+        {projects?.map((name) => <ListItem key={name}>{name}</ListItem>)}
       </List>
     </SkeletonGroup>
   );
@@ -125,7 +125,7 @@ export function Classes({ classes }: { classes?: string[] }) {
 
 ## Rules
 
-- Put one `SkeletonGroup` around a part. It tells screen readers when loading starts and ends.
+- Put one `SkeletonGroup` around a section. It tells screen readers when loading starts and ends.
 - Use `isLoading` and `loadingText` on `Button`. Don't put a `Spinner` in it yourself.
 - Give `ProgressBar` a `label`, and set `indeterminate` when you don't know how far it is.
 - Give a `Spinner` its own `aria-label` when "Loading" isn't clear enough.
@@ -135,7 +135,7 @@ export function Classes({ classes }: { classes?: string[] }) {
 ### Loading button
 
 ```tsx
-<Button isLoading={isSaving} loadingText="Saving" onClick={save}>Save recipe</Button>
+<Button isLoading={isSaving} loadingText="Saving" onClick={save}>Save changes</Button>
 ```
 
 ### Optimistic updates
@@ -160,7 +160,7 @@ const upload = async () => {
 
 ## Known limits
 
-- Nothing waits a second before it shows. If your part is often quick, set `isLoading` a little later.
+- Nothing waits a second before it shows. If your page is often quick, set `isLoading` a little later.
 - With reduced motion, spinners and skeletons stand still.
 
 </TabItem>

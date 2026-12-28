@@ -1,7 +1,7 @@
 {
   "name": "Tabs",
   "version": "1.0.0",
-  "description": "A controlled tab component supporting horizontal and vertical orientations with two visual variants: line (a line under the active tab) and enclosed (tabs with a tinted active background). Fully keyboard accessible with arrow-key navigation.",
+  "description": "Tabs supporting horizontal and vertical orientations with two visual variants: line (a line under the active tab) and enclosed (tabs with a tinted active background). Fully keyboard accessible with arrow-key navigation.",
   "status": "stable",
   "accessibility": {
     "role": "tablist",
@@ -32,9 +32,13 @@
   },
   "props": {
     "tabs": {
-      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
+      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; activeArtwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
       "required": true,
-      "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label, a second line under it, and a badge after it."
+      "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label (`artwork`), another icon while the tab is open (`activeArtwork`, such as the filled one), a second line under the label, and a badge after it."
+    },
+    "id": {
+      "type": "string",
+      "description": "The start of the ids of the tabs and panels, if you need to link to one: `id-tab-value` and `id-panel-value`. Without it, each Tabs makes its own, so two on one page never share an id."
     },
     "activeValue": {
       "type": "string",
@@ -104,7 +108,7 @@
     "do": [
       "Use tabs to switch between parallel views of the same level of hierarchy.",
       "Keep tab labels short (1–3 words) so the tablist does not overflow.",
-      "Provide an activeValue and onChange — this is a controlled component.",
+      "Give defaultActiveValue when the tabs keep the open one themselves, or activeValue with onChange when your app does.",
       "Ensure each tab value is unique within the set."
     ],
     "dont": [
@@ -122,16 +126,16 @@
     "color-border-focus",
     "color-text-default",
     "color-text-disabled",
+    "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "size-column-small",
-    "spacing-component-lg",
-    "spacing-component-sm",
+    "spacing-component-large",
+    "spacing-component-small",
     "spacing-control-gap",
     "spacing-focus-offset",
     "tabs-divider",
-    "tabs-gap",
     "tabs-height",
     "tabs-indicator",
     "tabs-indicator-width",

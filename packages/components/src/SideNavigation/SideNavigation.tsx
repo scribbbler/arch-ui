@@ -18,6 +18,8 @@ export interface SideNavItem {
   content?: React.ReactNode;
   /** Optional icon rendered before the title. */
   icon?: React.ReactNode;
+  /** Another icon for the current item, such as the filled one. A group uses it while it hides the current page. */
+  activeIcon?: React.ReactNode;
   /** Optional URL. When provided, renders as an anchor instead of a button. */
   href?: string;
   /** Optional badge rendered on the right side of the item. */
@@ -80,6 +82,9 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComp
     setLastActiveId(activeItemId);
     if (isExpanded) setOpen(true);
   }
+  /* While the page itself is out of sight, its group stands in for it. */
+  const holdsCurrent = Boolean(isExpanded && (collapsed || !open));
+  const looksActive = isActive || holdsCurrent;
 
   const handleClick = (e: React.MouseEvent) => {
     if (item.disabled) return;
@@ -96,7 +101,7 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComp
 
   const classes = [
     'superui-side-navigation__item',
-    isActive && 'superui-side-navigation__item--active',
+    looksActive && 'superui-side-navigation__item--active',
     item.disabled && 'superui-side-navigation__item--disabled',
     depth > 0 && 'superui-side-navigation__item--nested',
     collapsed && 'superui-side-navigation__item--collapsed',
@@ -104,11 +109,12 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComp
     .filter(Boolean)
     .join(' ');
 
+  const icon = (looksActive && item.activeIcon) || item.icon;
   const content = (
     <>
-      {item.icon && (
+      {icon && (
         <span className="superui-side-navigation__icon" aria-hidden="true">
-          {item.icon}
+          {icon}
         </span>
       )}
       {!collapsed && <span className="superui-side-navigation__title">{item.content ?? item.title}</span>}
@@ -130,7 +136,8 @@ function SideNavItemRenderer({ item, activeItemId, onChange, collapsed, linkComp
         className={classes}
         style={{ '--superui-side-nav-level': depth } as React.CSSProperties}
         onClick={handleClick}
-        aria-current={isActive ? 'page' : undefined}
+        /* 'true' means that the current page is in here, not that this is the page. */
+        aria-current={isActive ? 'page' : holdsCurrent || undefined}
         aria-expanded={hasSubNav && !collapsed ? open : undefined}
         aria-disabled={item.disabled || undefined}
         title={collapsed ? item.title : undefined}
@@ -201,14 +208,14 @@ const SideNavigation = forwardRef<HTMLElement, SideNavigationProps>(
     const listRef = useRef<HTMLUListElement>(null);
     useEffect(() => {
       const list = listRef.current;
-      const current = list?.querySelector('[aria-current="page"]');
+      const current = list?.querySelector('[aria-current]');
       if (!list || !current) return;
       const item = current.getBoundingClientRect();
       const view = list.getBoundingClientRect();
       if (item.top < view.top || item.bottom > view.bottom) {
         list.scrollTop += item.top - view.top - (view.height - item.height) / 2;
       }
-    }, [activeItemId]);
+    }, [activeItemId, collapsed]);
 
     return (
       <nav ref={ref} className={classes} aria-label={words.navigation} {...rest}>

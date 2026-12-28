@@ -9,40 +9,40 @@ import { MenuButton } from '../MenuButton';
 import { createStyleResolver } from '../test-utils/cascade';
 import { DataTable, type DataTableColumn, type DataTableProps } from './index';
 
-interface Firing {
+interface Project {
   id: number;
   name: string;
-  kiln: string;
-  cone: number | null;
+  team: string;
+  tasks: number | null;
   day: string;
   isShared: boolean;
 }
 
-const firings: Firing[] = [
-  { id: 1, name: 'Bisque', kiln: 'large', cone: 4, day: '2026-03-02', isShared: true },
-  { id: 2, name: 'Glaze', kiln: 'small', cone: 10, day: '2026-03-09', isShared: false },
-  { id: 3, name: 'Raku', kiln: 'yard', cone: null, day: '2026-04-01', isShared: false },
-  { id: 4, name: 'Café mugs', kiln: 'small', cone: 6, day: '2026-04-12', isShared: true },
+const projects: Project[] = [
+  { id: 1, name: 'Billing', team: 'design', tasks: 4, day: '2026-03-02', isShared: true },
+  { id: 2, name: 'Growth', team: 'sales', tasks: 10, day: '2026-03-09', isShared: false },
+  { id: 3, name: 'Rebrand', team: 'web', tasks: null, day: '2026-04-01', isShared: false },
+  { id: 4, name: 'Café menu', team: 'sales', tasks: 6, day: '2026-04-12', isShared: true },
 ];
 
-const columns: DataTableColumn<Firing>[] = [
-  { key: 'name', title: 'Firing', type: 'text', sortable: true, isRowHeader: true, isFilterable: true },
+const columns: DataTableColumn<Project>[] = [
+  { key: 'name', title: 'Project', type: 'text', sortable: true, isRowHeader: true, isFilterable: true },
   {
-    key: 'kiln',
-    title: 'Kiln',
+    key: 'team',
+    title: 'Team',
     type: 'category',
-    options: [{ value: 'large', label: 'Large' }, { value: 'small', label: 'Small' }, { value: 'yard', label: 'Yard' }],
+    options: [{ value: 'design', label: 'Design' }, { value: 'sales', label: 'Sales' }, { value: 'web', label: 'Web' }],
     isFilterable: true,
   },
-  { key: 'cone', title: 'Cone', type: 'number', sortable: true, isFilterable: true },
+  { key: 'tasks', title: 'Tasks', type: 'number', sortable: true, isFilterable: true },
   { key: 'day', title: 'Day', type: 'date', sortable: true, isFilterable: true },
   { key: 'isShared', title: 'Shared', type: 'boolean', isFilterable: true },
 ];
 
-const many = Array.from({ length: 45 }, (_, index) => ({ ...firings[index % 4], id: index + 1, name: `Firing ${index + 1}` }));
+const many = Array.from({ length: 45 }, (_, index) => ({ ...projects[index % 4], id: index + 1, name: `Project ${index + 1}` }));
 
-const show = (props: Partial<DataTableProps<Firing>> = {}) =>
-  render(<DataTable caption="Firings" columns={columns} data={firings} sortable {...props} />);
+const show = (props: Partial<DataTableProps<Project>> = {}) =>
+  render(<DataTable caption="Projects" columns={columns} data={projects} sortable {...props} />);
 
 const getNames = () => screen.getAllByRole('rowheader').map((cell) => cell.textContent);
 
@@ -57,25 +57,25 @@ describe('DataTable — sorting by type', () => {
   it('sorts up, down, then back, with empty values last', async () => {
     const user = userEvent.setup();
     show();
-    const cone = screen.getByRole('button', { name: 'Cone' });
-    await user.click(cone);
-    expect(getNames()).toEqual(['Bisque', 'Café mugs', 'Glaze', 'Raku']);
-    expect(screen.getByRole('columnheader', { name: 'Cone' })).toHaveAttribute('aria-sort', 'ascending');
-    await user.click(cone);
-    expect(getNames()).toEqual(['Glaze', 'Café mugs', 'Bisque', 'Raku']);
-    await user.click(cone);
-    expect(getNames()).toEqual(['Bisque', 'Glaze', 'Raku', 'Café mugs']);
-    expect(screen.getByRole('columnheader', { name: 'Cone' })).not.toHaveAttribute('aria-sort');
+    const tasks = screen.getByRole('button', { name: 'Tasks' });
+    await user.click(tasks);
+    expect(getNames()).toEqual(['Billing', 'Café menu', 'Growth', 'Rebrand']);
+    expect(screen.getByRole('columnheader', { name: 'Tasks' })).toHaveAttribute('aria-sort', 'ascending');
+    await user.click(tasks);
+    expect(getNames()).toEqual(['Growth', 'Café menu', 'Billing', 'Rebrand']);
+    await user.click(tasks);
+    expect(getNames()).toEqual(['Billing', 'Growth', 'Rebrand', 'Café menu']);
+    expect(screen.getByRole('columnheader', { name: 'Tasks' })).not.toHaveAttribute('aria-sort');
   });
 
   it('lets the app hold the order', async () => {
     const user = userEvent.setup();
     const onSortChange = vi.fn();
     show({ sort: { key: 'name', direction: 'desc' }, onSortChange });
-    expect(getNames()[0]).toBe('Raku');
-    await user.click(screen.getByRole('button', { name: 'Cone' }));
-    expect(onSortChange).toHaveBeenCalledWith({ key: 'cone', direction: 'asc' });
-    expect(getNames()[0]).toBe('Raku');
+    expect(getNames()[0]).toBe('Rebrand');
+    await user.click(screen.getByRole('button', { name: 'Tasks' }));
+    expect(onSortChange).toHaveBeenCalledWith({ key: 'tasks', direction: 'asc' });
+    expect(getNames()[0]).toBe('Rebrand');
   });
 
   it('writes values by type, and lines numbers up at the end', () => {
@@ -86,14 +86,14 @@ describe('DataTable — sorting by type', () => {
   });
 
   it('gives render the value and the row', () => {
-    const render_ = vi.fn((value: string, row: Firing) => `${row.id}: ${value}`);
-    show({ columns: [{ key: 'x', title: 'X', getValue: (row) => row.kiln, render: render_ }] });
-    expect(screen.getByText('1: large')).toBeInTheDocument();
+    const render_ = vi.fn((value: string, row: Project) => `${row.id}: ${value}`);
+    show({ columns: [{ key: 'x', title: 'X', getValue: (row) => row.team, render: render_ }] });
+    expect(screen.getByText('1: design')).toBeInTheDocument();
   });
 
   it('shows elements that are in the data', () => {
-    render(<DataTable columns={[{ key: 'link', title: 'Link' }]} data={[{ link: <a href="#kiln">Kiln</a> }]} />);
-    expect(screen.getByRole('link', { name: 'Kiln' })).toBeInTheDocument();
+    render(<DataTable columns={[{ key: 'link', title: 'Link' }]} data={[{ link: <a href="#team">Team</a> }]} />);
+    expect(screen.getByRole('link', { name: 'Team' })).toBeInTheDocument();
   });
 });
 
@@ -104,7 +104,7 @@ describe('DataTable — search', () => {
     const user = userEvent.setup();
     const { container } = show({ isSearchable: true });
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'cafe');
-    expect(getNames()).toEqual(['Café mugs']);
+    expect(getNames()).toEqual(['Café menu']);
     expect(container.querySelector('mark')).toHaveTextContent('Café');
     expect(getCount()).toHaveTextContent('1 of 4 rows');
   });
@@ -112,7 +112,7 @@ describe('DataTable — search', () => {
   it('announces the result once people stop typing', async () => {
     const user = userEvent.setup();
     show({ isSearchable: true });
-    await user.type(screen.getByRole('searchbox'), 'raku');
+    await user.type(screen.getByRole('searchbox'), 'rebrand');
     await waitFor(
       () => expect(document.querySelector('.superui-announcer[aria-live="polite"]')).toHaveTextContent('1 of 4 rows'),
       { timeout: 2000 }
@@ -121,11 +121,11 @@ describe('DataTable — search', () => {
 
   it('says when nothing matches, and clears', async () => {
     const user = userEvent.setup();
-    const { container } = show({ isSearchable: true, emptyMessage: 'No firings yet' });
+    const { container } = show({ isSearchable: true, emptyMessage: 'No projects yet' });
     const field = screen.getByRole('searchbox');
-    await user.type(field, 'teapot');
+    await user.type(field, 'payroll');
     expect(screen.getByRole('heading', { name: 'No matches' })).toBeInTheDocument();
-    expect(screen.queryByText('No firings yet')).not.toBeInTheDocument();
+    expect(screen.queryByText('No projects yet')).not.toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     await user.click(screen.getByRole('button', { name: 'Clear all' }));
     expect(getNames()).toHaveLength(4);
@@ -148,9 +148,9 @@ describe('DataTable — filters', () => {
     await open(user);
     const panel = screen.getByRole('group', { name: 'Filters' });
     expect(screen.getByRole('button', { name: 'Filters' })).toHaveAttribute('aria-expanded', 'true');
-    expect(within(panel).getByRole('textbox', { name: 'Firing' })).toBeInTheDocument();
-    expect(within(panel).getByRole('checkbox', { name: 'Small' })).toBeInTheDocument();
-    expect(within(panel).getByRole('spinbutton', { name: 'Cone from' })).toBeInTheDocument();
+    expect(within(panel).getByRole('textbox', { name: 'Project' })).toBeInTheDocument();
+    expect(within(panel).getByRole('checkbox', { name: 'Sales' })).toBeInTheDocument();
+    expect(within(panel).getByRole('spinbutton', { name: 'Tasks from' })).toBeInTheDocument();
     expect(within(panel).getByLabelText('Day to')).toBeInTheDocument();
     expect(within(panel).getByRole('combobox', { name: 'Shared' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -160,12 +160,12 @@ describe('DataTable — filters', () => {
     const user = userEvent.setup();
     show();
     await open(user);
-    await user.click(screen.getByRole('checkbox', { name: 'Small' }));
-    expect(getNames()).toEqual(['Glaze', 'Café mugs']);
-    await user.type(screen.getByRole('spinbutton', { name: 'Cone from' }), '7');
-    expect(getNames()).toEqual(['Glaze']);
-    expect(screen.getByText('Kiln: Small')).toBeInTheDocument();
-    expect(screen.getByText('Cone: from 7')).toBeInTheDocument();
+    await user.click(screen.getByRole('checkbox', { name: 'Sales' }));
+    expect(getNames()).toEqual(['Growth', 'Café menu']);
+    await user.type(screen.getByRole('spinbutton', { name: 'Tasks from' }), '7');
+    expect(getNames()).toEqual(['Growth']);
+    expect(screen.getByText('Team: Sales')).toBeInTheDocument();
+    expect(screen.getByText('Tasks: from 7')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Filters (2)' })).toBeInTheDocument();
     await user.selectOptions(screen.getByRole('combobox', { name: 'Shared' }), 'Yes');
     expect(getCount()).toHaveTextContent('0 of 4 rows');
@@ -173,11 +173,11 @@ describe('DataTable — filters', () => {
 
   it('gives focus back when a tag is removed or the panel closes', async () => {
     const user = userEvent.setup();
-    show({ defaultFilters: { kiln: { type: 'category', in: ['small', 'yard'] }, cone: { type: 'number', min: 1, max: 6 } } });
-    expect(screen.getByText('Kiln: Small, Yard')).toBeInTheDocument();
-    expect(screen.getByText('Cone: 1 to 6')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /Remove Kiln/ }));
-    expect(getNames()).toEqual(['Bisque', 'Café mugs']);
+    show({ defaultFilters: { team: { type: 'category', in: ['sales', 'web'] }, tasks: { type: 'number', min: 1, max: 6 } } });
+    expect(screen.getByText('Team: Sales, Web')).toBeInTheDocument();
+    expect(screen.getByText('Tasks: 1 to 6')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Remove Team/ }));
+    expect(getNames()).toEqual(['Billing', 'Café menu']);
     const button = screen.getByRole('button', { name: 'Filters (1)' });
     expect(button).toHaveFocus();
     await user.click(button);
@@ -191,7 +191,7 @@ describe('DataTable — filters', () => {
   it('writes a date filter for people', () => {
     show({ locale: 'en-US', defaultFilters: { day: { type: 'date', to: '2026-03-31' } } });
     expect(screen.getByText('Day: up to Mar 31, 2026')).toBeInTheDocument();
-    expect(getNames()).toEqual(['Bisque', 'Glaze']);
+    expect(getNames()).toEqual(['Billing', 'Growth']);
   });
 });
 
@@ -202,11 +202,11 @@ describe('DataTable — selection', () => {
     const user = userEvent.setup();
     const onSelectionChange = vi.fn();
     const { container } = show({ isSelectable: true, onSelectionChange });
-    await user.click(screen.getByRole('checkbox', { name: 'Select Raku' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Select Rebrand' }));
     expect(onSelectionChange).toHaveBeenCalledWith([3]);
     expect(getCount()).toHaveTextContent('1 selected');
     expect(screen.getByRole('checkbox', { name: 'Select all 4 rows' })).toBePartiallyChecked();
-    expect(screen.getByRole('row', { name: /Raku/ })).toHaveClass('superui-data-table__tr--selected');
+    expect(screen.getByRole('row', { name: /Rebrand/ })).toHaveClass('superui-data-table__tr--selected');
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -223,10 +223,10 @@ describe('DataTable — selection', () => {
     const user = userEvent.setup();
     const onDelete = vi.fn();
     function App() {
-      const [data, setData] = useState(firings);
+      const [data, setData] = useState(projects);
       return (
         <DataTable
-          caption="Firings"
+          caption="Projects"
           columns={columns}
           data={data}
           isSelectable
@@ -234,7 +234,7 @@ describe('DataTable — selection', () => {
           renderBulkActions={({ selectedIds, selectedRows }) => (
             <Button
               onClick={() => {
-                onDelete(selectedRows.map(({ name }: Firing) => name));
+                onDelete(selectedRows.map(({ name }: Project) => name));
                 setData(data.filter(({ id }) => !selectedIds.includes(id)));
               }}
             >
@@ -247,23 +247,23 @@ describe('DataTable — selection', () => {
     render(<App />);
     const bar = screen.getByRole('group', { name: 'Selected rows' });
     await user.click(within(bar).getByRole('button', { name: 'Delete' }));
-    expect(onDelete).toHaveBeenCalledWith(['Bisque', 'Glaze']);
+    expect(onDelete).toHaveBeenCalledWith(['Billing', 'Growth']);
     expect(screen.queryByRole('group', { name: 'Selected rows' })).not.toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'Select all 2 rows' })).toHaveFocus();
   });
 
   it('leaves out rows people can’t select', async () => {
     const user = userEvent.setup();
-    show({ isSelectable: true, canSelectRow: (row) => row.isShared, getRowName: (row) => `firing ${row.id}` });
-    expect(screen.getByRole('checkbox', { name: 'Select firing 2' })).toBeDisabled();
+    show({ isSelectable: true, canSelectRow: (row) => row.isShared, getRowName: (row) => `project ${row.id}` });
+    expect(screen.getByRole('checkbox', { name: 'Select project 2' })).toBeDisabled();
     await user.click(screen.getByRole('checkbox', { name: 'Select all 2 rows' }));
     expect(getCount()).toHaveTextContent('2 selected');
   });
 
   it('has a named column for row actions, and marks a row', () => {
-    show({ markedRowId: 2, renderRowActions: (row) => <Button size="mini">Open {row.name}</Button> });
+    show({ markedRowId: 2, renderRowActions: (row) => <Button size="xsmall">Open {row.name}</Button> });
     expect(screen.getByRole('columnheader', { name: 'Actions' })).toBeInTheDocument();
-    const row = screen.getByRole('button', { name: 'Open Glaze' }).closest('tr');
+    const row = screen.getByRole('button', { name: 'Open Growth' }).closest('tr');
     expect(row).toHaveAttribute('aria-current', 'true');
   });
 
@@ -275,11 +275,11 @@ describe('DataTable — selection', () => {
         <MenuButton aria-label={`More for ${row.name}`} items={[{ label: 'Share' }]} onItemSelect={() => onItemSelect(row.id)} />
       ),
     });
-    await user.click(screen.getByRole('button', { name: 'More for Raku' }));
+    await user.click(screen.getByRole('button', { name: 'More for Rebrand' }));
     expect(await axe(container)).toHaveNoViolations();
     await user.click(screen.getByRole('menuitem', { name: 'Share' }));
     expect(onItemSelect).toHaveBeenCalledWith(3);
-    expect(screen.getByRole('button', { name: 'More for Raku' })).toHaveFocus();
+    expect(screen.getByRole('button', { name: 'More for Rebrand' })).toHaveFocus();
   });
 });
 
@@ -291,9 +291,9 @@ describe('DataTable — pages', () => {
     const { container } = show({ data: many, defaultPageSize: 10, pageSizeOptions: [10, 20] });
     expect(screen.getByText('1–10 of 45')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Go to page 2' }));
-    expect(getNames()[0]).toBe('Firing 11');
+    expect(getNames()[0]).toBe('Project 11');
     expect(screen.getByRole('table')).toHaveAttribute('aria-rowcount', '46');
-    expect(screen.getByRole('row', { name: /Firing 11/ })).toHaveAttribute('aria-rowindex', '12');
+    expect(screen.getByRole('row', { name: /Project 11/ })).toHaveAttribute('aria-rowindex', '12');
     await user.selectOptions(screen.getByRole('combobox', { name: 'Rows per page' }), '20');
     expect(screen.getByText('1–20 of 45')).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
@@ -303,9 +303,9 @@ describe('DataTable — pages', () => {
     const user = userEvent.setup();
     const onPageChange = vi.fn();
     show({ isServerDriven: true, totalRows: 340, page: 2, pageSize: 4, onPageChange, sort: { key: 'name', direction: 'desc' } });
-    expect(getNames()[0]).toBe('Bisque');
+    expect(getNames()[0]).toBe('Billing');
     expect(screen.getByText('5–8 of 340')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await user.click(screen.getByRole('button', { name: 'Go to next page' }));
     expect(onPageChange).toHaveBeenCalledWith(3);
   });
 
@@ -325,8 +325,8 @@ describe('DataTable — pages', () => {
   });
 
   it('shows your own empty state when there is no data', () => {
-    show({ data: [], emptyState: <p>Plan your first firing</p>, isSelectable: true });
-    expect(screen.getByText('Plan your first firing')).toBeInTheDocument();
+    show({ data: [], emptyState: <p>Start your first project</p>, isSelectable: true });
+    expect(screen.getByText('Start your first project')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).not.toBeInTheDocument();
   });
 });
@@ -349,14 +349,14 @@ describe('DataTable — column widths', () => {
     const user = userEvent.setup();
     const onColumnWidthsChange = vi.fn();
     const { container } = show({ resizable: true, onColumnWidthsChange });
-    const edge = screen.getByRole('separator', { name: 'Width of Firing' });
+    const edge = screen.getByRole('separator', { name: 'Width of Project' });
     expect(edge).toHaveAttribute('aria-valuenow', '100');
     /* The last column takes what is left. */
     expect(screen.getAllByRole('separator')).toHaveLength(4);
     act(() => edge.focus());
     await user.keyboard('{ArrowRight}');
     expect(edge).toHaveAttribute('aria-valuenow', '116');
-    expect(onColumnWidthsChange).toHaveBeenLastCalledWith({ name: 116, kiln: 100, cone: 100, day: 100, isShared: 100 });
+    expect(onColumnWidthsChange).toHaveBeenLastCalledWith({ name: 116, team: 100, tasks: 100, day: 100, isShared: 100 });
     await user.keyboard('{Shift>}{ArrowRight}{/Shift}');
     expect(edge).toHaveAttribute('aria-valuenow', '180');
     await user.keyboard('{Home}{ArrowLeft}');
@@ -368,7 +368,7 @@ describe('DataTable — column widths', () => {
   it('follows the pointer, and goes back with Escape', () => {
     mockLayout();
     show({ resizable: true });
-    const edge = screen.getByRole('separator', { name: 'Width of Kiln' });
+    const edge = screen.getByRole('separator', { name: 'Width of Team' });
     fireEvent.pointerDown(edge, { clientX: 200, button: 0 });
     fireEvent.pointerMove(edge, { clientX: 250 });
     expect(edge).toHaveAttribute('aria-valuenow', '150');
@@ -383,7 +383,7 @@ describe('DataTable — column widths', () => {
     const user = userEvent.setup();
     const onColumnWidthsChange = vi.fn();
     show({ resizable: true, columnWidths: { name: 200 }, onColumnWidthsChange });
-    const edge = screen.getByRole('separator', { name: 'Width of Firing' });
+    const edge = screen.getByRole('separator', { name: 'Width of Project' });
     act(() => edge.focus());
     await user.keyboard('{ArrowRight}');
     expect(onColumnWidthsChange).toHaveBeenCalledWith(expect.objectContaining({ name: 216 }));
@@ -401,7 +401,7 @@ describe('DataTable — column widths that are not whole', () => {
       return { width: this.tagName === 'TABLE' ? cells.reduce((sum, cell) => sum + width(cell), 0) : width(this) } as DOMRect;
     });
     const onColumnWidthsChange = vi.fn();
-    render(<DataTable caption="Pots" columns={wide} data={[]} resizable onColumnWidthsChange={onColumnWidthsChange} />);
+    render(<DataTable caption="Files" columns={wide} data={[]} resizable onColumnWidthsChange={onColumnWidthsChange} />);
     fireEvent.keyDown(screen.getByRole('separator', { name: 'Width of C0' }), { key: 'ArrowRight' });
     return onColumnWidthsChange.mock.calls[0][0] as Record<string, number>;
   };
@@ -418,13 +418,13 @@ describe('DataTable — column widths that are not whole', () => {
 });
 
 describe('DataTable — pinned columns', () => {
-  const pinned = columns.map((column) => (column.key === 'cone' ? { ...column, isPinned: true } : column));
+  const pinned = columns.map((column) => (column.key === 'tasks' ? { ...column, isPinned: true } : column));
 
   it('puts them first, next to the checkbox', () => {
     mockLayout();
     show({ columns: pinned, isSelectable: true });
     const headers = screen.getAllByRole('columnheader');
-    expect(headers[1]).toHaveTextContent('Cone');
+    expect(headers[1]).toHaveTextContent('Tasks');
     expect(headers[0]).toHaveClass('superui-data-table__cell--pinned');
     expect(headers[1].style.getPropertyValue('--superui-data-table-inset')).toBe('100px');
     expect(headers[2]).not.toHaveClass('superui-data-table__cell--pinned');
@@ -440,14 +440,14 @@ describe('DataTable — pinned columns', () => {
 });
 
 describe('DataTable — many rows', () => {
-  const lots = Array.from({ length: 1000 }, (_, index) => ({ ...firings[index % 4], id: index, name: `Firing ${index}` }));
+  const lots = Array.from({ length: 1000 }, (_, index) => ({ ...projects[index % 4], id: index, name: `Project ${index}` }));
 
   it('draws only some of them when it has a height, and says how many there are', async () => {
     mockLayout();
     const { container } = show({ data: lots, maxHeight: '400px' });
     expect(getNames().length).toBeLessThan(40);
     expect(screen.getByRole('table')).toHaveAttribute('aria-rowcount', '1001');
-    expect(screen.getByRole('row', { name: /Firing 3 / })).toHaveAttribute('aria-rowindex', '5');
+    expect(screen.getByRole('row', { name: /Project 3 / })).toHaveAttribute('aria-rowindex', '5');
     expect(container.querySelector('.superui-data-table__gap')).toHaveAttribute('aria-hidden', 'true');
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -458,7 +458,7 @@ describe('DataTable — many rows', () => {
   });
 
   it('draws 20 on a server', () => {
-    const html = renderToString(<DataTable caption="Firings" columns={columns} data={lots} maxHeight="400px" isSearchable />);
+    const html = renderToString(<DataTable caption="Projects" columns={columns} data={lots} maxHeight="400px" isSearchable />);
     expect(html.match(/scope="row"/g)).toHaveLength(20);
   });
 });
@@ -470,15 +470,15 @@ describe('DataTable — look and words', () => {
 
   it('is named by its caption, or by you', () => {
     const { unmount } = show();
-    expect(screen.getByRole('table', { name: 'Firings' })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Projects' })).toBeInTheDocument();
     unmount();
-    show({ caption: undefined, 'aria-label': 'Kiln log' });
-    expect(screen.getByRole('table', { name: 'Kiln log' })).toBeInTheDocument();
+    show({ caption: undefined, 'aria-label': 'Project log' });
+    expect(screen.getByRole('table', { name: 'Project log' })).toBeInTheDocument();
   });
 
   it('has sizes and lines', () => {
-    show({ size: 'lg', lines: 'vertical' });
-    const cell = screen.getByText('Raku');
+    show({ size: 'large', lines: 'vertical' });
+    const cell = screen.getByText('Rebrand');
     expect(resolveStyle(cell, 'padding-block')).toBe('var(--table-padding-y-large)');
     expect(resolveStyle(cell, 'border-block-end')).toBe('none');
     expect(resolveStyle(cell, 'border-inline-end')).toContain('var(--table-divider)');
@@ -486,7 +486,7 @@ describe('DataTable — look and words', () => {
 
   it('gives a selected row its fill, also when rows are striped', () => {
     show({ isStriped: true, isSelectable: true, defaultSelectedIds: [2] });
-    const row = screen.getByRole('row', { name: /Glaze/ });
+    const row = screen.getByRole('row', { name: /Growth/ });
     expect(resolveStyle(row, 'background-color')).toBe('var(--table-row-selected)');
   });
 
@@ -498,13 +498,13 @@ describe('DataTable — look and words', () => {
     });
     expect(screen.getByRole('searchbox', { name: 'Zoeken' })).toBeInTheDocument();
     expect(getCount()).toHaveTextContent('4 rijen');
-    expect(screen.getByRole('checkbox', { name: 'Kies Raku' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Kies Rebrand' })).toBeInTheDocument();
   });
 
   it('works in StrictMode', () => {
     render(
       <React.StrictMode>
-        <DataTable caption="Firings" columns={columns} data={firings} isSearchable isSelectable resizable />
+        <DataTable caption="Projects" columns={columns} data={projects} isSearchable isSelectable resizable />
       </React.StrictMode>
     );
     expect(getNames()).toHaveLength(4);

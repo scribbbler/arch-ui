@@ -36,10 +36,50 @@ describe('SystemBanner styles', () => {
   });
 });
 
+describe('SystemBanner on a phone', () => {
+  const desktop = createStyleResolver(['Button/Button.css', 'SystemBanner/SystemBanner.css'], { queries: { '(width < 480px)': false } });
+  const phone = createStyleResolver(['Button/Button.css', 'SystemBanner/SystemBanner.css'], { queries: { '(width < 480px)': true } });
+  const view = (
+    <SystemBanner actionLabel="Learn more" onAction={() => undefined} onClose={() => undefined}>
+      Scheduled maintenance
+    </SystemBanner>
+  );
+
+  it('keeps the close button at the top', () => {
+    render(view);
+    const close = screen.getByRole('button', { name: 'Dismiss system banner' });
+    expect(phone(close, 'align-self')).toBe('flex-start');
+    expect(desktop(close, 'align-self')).toBe('');
+  });
+
+  it('lets the action go under the message when that gets too narrow, and is only as wide as its content', () => {
+    render(view);
+    const text = screen.getByText('Scheduled maintenance');
+    expect(desktop(text.parentElement as Element, 'flex-wrap')).toBe('wrap');
+    expect(desktop(text, 'flex')).toBe('1 1 var(--size-container-xsmall)');
+    expect(desktop(text, 'max-inline-size')).toBe('max-content');
+    expect(desktop(screen.getByRole('status'), 'container')).toBe('');
+  });
+
+  it('adds no space between the action and the close button', () => {
+    render(view);
+    expect(desktop(screen.getByRole('button', { name: 'Learn more' }), 'margin-inline-end')).toBe('');
+  });
+});
+
 describe('SystemBanner focus ring', () => {
   it('shows exactly one ring on its close button, whichever way Button draws its own', () => {
     render(<SystemBanner onClose={() => undefined}>Message</SystemBanner>);
     const resolve = createStyleResolver(['Button/Button.css', 'SystemBanner/SystemBanner.css']);
     expect(getRings(screen.getByRole('button'), resolve)).toHaveLength(1);
+  });
+});
+
+describe('System banner text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<SystemBanner variant="success">Message</SystemBanner>);
+    const root = screen.getByText('Message').closest('.superui-system-banner') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+    expect(resolveStyle(root, 'font-weight')).toBe('var(--typography-emphasis-medium)');
   });
 });

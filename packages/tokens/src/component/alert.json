@@ -1,7 +1,7 @@
 {
   "alert": {
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "padding": {
@@ -21,7 +21,7 @@
       "$type": "dimension"
     },
     "title-weight": {
-      "$value": "{typography.emphasis.strong}",
+      "$value": "{typography.emphasis.medium}",
       "$type": "fontWeight"
     }
   }

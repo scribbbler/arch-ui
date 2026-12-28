@@ -47,7 +47,7 @@
     "do": [
       "Set level to match the outline of the page.",
       "Keep the end slot to one thing, with a small button or a link.",
-      "Say what the button is about, such as 'See all classes'."
+      "Say what the button is about, such as 'See all orders'."
     ],
     "doNot": [
       "Do not choose a level for its size. Use size.",
@@ -56,16 +56,16 @@
     ]
   },
   "examples": [
-    { "title": "With a description and a button", "code": "<SectionHeading title=\"This week's classes\" description=\"Book by noon the day before.\" endEnhancer={<Button kind=\"secondary\" size=\"compact\">See all classes</Button>} />" }
+    { "title": "With a description and a button", "code": "<SectionHeading title=\"This week's orders\" description=\"Change an order by noon the day before.\" endEnhancer={<Button kind=\"secondary\" size=\"small\">See all orders</Button>} />" }
   ],
   "relatedComponents": ["Heading", "Paragraph", "List", "EmptyState"],
   "tokens": [
     "color-text-subtle",
-    "radius-component-sm",
+    "radius-component-small",
     "size-column-medium",
-    "spacing-component-lg",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "typography-scale-heading-medium-line-height",
     "typography-scale-heading-small-line-height",
     "typography-scale-heading-xsmall-line-height",

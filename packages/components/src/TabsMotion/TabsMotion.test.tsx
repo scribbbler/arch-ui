@@ -45,6 +45,19 @@ describe('TabsMotion — rendering', () => {
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe('DIV');
   });
+
+  it('shows the other icon only while the tab is open', () => {
+    const icons = { artwork: <i data-testid="line" />, activeArtwork: <i data-testid="filled" /> };
+    render(
+      <TabsMotion
+        activeKey="one"
+        onChange={() => undefined}
+        tabs={[{ key: 'one', label: 'One', ...icons }, { key: 'two', label: 'Two', ...icons }]}
+      />
+    );
+    expect(screen.getByRole('tab', { name: 'One' })).toContainElement(screen.getByTestId('filled'));
+    expect(screen.getByRole('tab', { name: 'Two' })).toContainElement(screen.getByTestId('line'));
+  });
 });
 
 /* ─── Active tab ─────────────────────────────────────────────────────────────── */

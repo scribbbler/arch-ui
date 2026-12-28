@@ -37,6 +37,6 @@ describe('ButtonGroup that keeps the choice', () => {
     expect(resolveStyle(screen.getByText('Tue').closest('button') as HTMLElement, 'box-shadow')).toContain('--color-border-control');
     expect(resolveStyle(screen.getByText('Mon').closest('button') as HTMLElement, 'box-shadow') ?? '').not.toContain('--color-border-control');
     rerender(<ButtonGroup kind="minimal">{buttons}</ButtonGroup>);
-    expect(resolveStyle(screen.getByRole('group'), 'column-gap')).toBe('var(--spacing-component-lg)');
+    expect(resolveStyle(screen.getByRole('group'), 'column-gap')).toBe('var(--spacing-component-large)');
   });
 });

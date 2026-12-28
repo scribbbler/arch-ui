@@ -67,7 +67,7 @@ describe('Textarea styles', () => {
     }
   });
 
-  it.each(['xs', 'sm', 'md', 'lg'] as const)('has a skeleton as tall as the %s field', (size) => {
+  it.each(['xsmall', 'small', 'medium', 'large'] as const)('has a skeleton as tall as the %s field', (size) => {
     const field = renderField({ size });
     const line = resolveStyle(field, 'line-height');
     const padding = resolveStyle(field.parentElement as Element, '--superui-textarea-padding');
@@ -104,4 +104,10 @@ describe('Textarea styles', () => {
     expect(contrast('var(--color-field-border-success)', layers, theme)).toBeGreaterThanOrEqual(3);
     expect(contrast('var(--color-field-border-danger)', layers, theme)).toBeGreaterThanOrEqual(3);
   });
+});
+
+it('has a cross as large as the other icons in a field', () => {
+  const resolve = createStyleResolver(['Textarea/Textarea.css', 'Button/Button.css']);
+  const { container } = render(<Textarea aria-label="Field" clearable defaultValue="Text" />);
+  expect(resolve(container.querySelector('.superui-textarea__clear svg') as Element, 'inline-size')).toBe('var(--size-icon-medium)');
 });

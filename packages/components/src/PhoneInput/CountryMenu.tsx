@@ -129,7 +129,7 @@ export function CountryMenu({ id, country, countries: all, labels, buttonRef, on
         <Input
           ref={searchRef}
           id={`${id}-search`}
-          size="sm"
+          size="small"
           leftElement={<SearchIcon />}
           role="combobox"
           aria-label={labels.searchCountries}

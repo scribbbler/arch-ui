@@ -28,7 +28,7 @@ import './DurationPicker.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type DurationPickerSize = 'compact' | 'default' | 'large';
+export type DurationPickerSize = 'small' | 'medium' | 'large';
 
 export interface DurationPickerProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue' | 'children' | 'role'> {
@@ -50,7 +50,7 @@ export interface DurationPickerProps
   locale?: string;
   /** Shows a button that empties the field. Defaults to false. */
   clearable?: boolean;
-  /** Controls the height and font size. Defaults to 'default'. */
+  /** Controls the height and font size. Defaults to 'medium'. */
   size?: DurationPickerSize;
   /** Also inherited from FormControl. */
   disabled?: boolean;
@@ -76,8 +76,8 @@ export interface DurationPickerProps
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -108,7 +108,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
     step = 5,
     locale: givenLocale,
     clearable = false,
-    size = 'default',
+    size = 'medium',
     disabled: disabledProp,
     readOnly: readOnlyProp,
     required: requiredProp,
@@ -262,7 +262,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
   if (preloading) return <Skeleton width="100%" height={skeletonHeights[size]} />;
 
   let status: React.ReactNode = null;
-  if (loading) status = <Spinner size="xs" />;
+  if (loading) status = <Spinner size="xsmall" />;
   else if (complete) status = <CheckCircleIcon filled />;
   else if (incomplete) status = <CancelIcon filled />;
 
@@ -284,6 +284,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
   return (
     <div
       role="group"
+      aria-disabled={disabled || undefined}
       {...rest}
       ref={rootRef}
       aria-label={field.labelledBy ? undefined : ariaLabel}
@@ -343,7 +344,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
             <Button
               kind="tertiary"
               shape="circle"
-              size="mini"
+              size="xsmall"
               aria-label={labels.clear}
               onClick={() => {
                 change(null);

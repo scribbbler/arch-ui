@@ -21,11 +21,11 @@ import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
 
-export const Classes = () => {
+export const Orders = () => {
   const [isBack, setIsBack] = useState(false);
   return isBack
-    ? <Alert variant="success" title="The classes are back" actionText="Show the error again" onAction={() => setIsBack(false)} />
-    : <EmptyState kind="error" title="We can't show the classes" description="Our side has a problem. Your bookings are safe." action={<Button onClick={() => setIsBack(true)}>Try again</Button>} />;
+    ? <Alert variant="success" title="The orders are back" actionText="Show the error again" onAction={() => setIsBack(false)} />
+    : <EmptyState kind="error" title="We can't show your orders" description="Our side has a problem. Nothing is lost." action={<Button onClick={() => setIsBack(true)}>Try again</Button>} />;
 };
 
 <PageHeader />
@@ -35,7 +35,7 @@ Is a field filled in wrong? [Forms](/patterns/forms) shows a whole form with its
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Classes /></Sample>
+<Sample><Orders /></Sample>
 
 It says what is wrong, that nothing is lost, and what to do now.
 
@@ -54,7 +54,7 @@ This works for good news too.
 | What you want to say | Use |
 |----------------------|-----|
 | This field isn't right | The error text of a [form field](/components/form-field) |
-| Something about this part of the page | [Alert](/components/alert) |
+| Something about this section of the page | [Alert](/components/alert) |
 | Something about the whole page | [Banner](/components/banner) |
 | Something about the whole product, like a day without service | [System banner](/components/system-banner) |
 | It worked | [Toast](/components/toast) |
@@ -67,13 +67,13 @@ This works for good news too.
 ## Content guidelines
 
 <Guidance.Grid>
-  <Guidance.Do description="It names the problem and the way out."><Alert variant="danger" title="We couldn't save your recipe" description="You are offline. We'll keep it on this page until you are back." /></Guidance.Do>
+  <Guidance.Do description="It names the problem and the way out."><Alert variant="danger" title="We couldn't save your message" description="You are offline. We'll keep it on this page until you are back." /></Guidance.Do>
   <Guidance.Dont description="It blames people, and they still don't know what to do."><Alert variant="danger" title="Error 503" description="Invalid request. Please try again later." /></Guidance.Dont>
 </Guidance.Grid>
 
 | Instead of | Write |
 |------------|-------|
-| Oops! | We couldn't save your recipe |
+| Oops! | We couldn't save your message |
 | Wrong password | That password doesn't fit this email |
 | Session expired | You were away for an hour. Sign in again to go on. |
 | Payment failed | Your bank said no. Try another card. |
@@ -84,7 +84,7 @@ Only promise what is true. Don't write "saved" if it isn't.
 
 - **Offer another way after two tries.** "Try again" doesn't always work.
 - **Show one message.** If five things failed, join them.
-- **Keep the rest of the page.** One small part that failed shouldn't take over everything.
+- **Keep the rest of the page.** One small section that failed shouldn't take over everything.
 - **Keep red for things that really stopped people.** If everything is red, nothing stands out.
 
 ## Accessibility
@@ -102,27 +102,27 @@ Only promise what is true. Don't write "saved" if it isn't.
 import '@superuikit/tokens/css';
 import { Button, EmptyState, List, ListItem } from '@superuikit/components';
 
-interface ClassesProps {
-  classes: string[];
+interface OrdersProps {
+  orders: string[];
   hasFailed: boolean;
   isTrying: boolean;
   onTryAgain: () => void;
 }
 
-export function Classes({ classes, hasFailed, isTrying, onTryAgain }: ClassesProps) {
+export function Orders({ orders, hasFailed, isTrying, onTryAgain }: OrdersProps) {
   if (hasFailed) {
     return (
       <EmptyState
         kind="error"
-        title="We can't show the classes"
-        description="Our side has a problem. Your bookings are safe."
+        title="We can't show your orders"
+        description="Our side has a problem. Nothing is lost."
         action={<Button isLoading={isTrying} loadingText="Trying again" onClick={onTryAgain}>Try again</Button>}
       />
     );
   }
   return (
     <List>
-      {classes.map((name) => <ListItem key={name}>{name}</ListItem>)}
+      {orders.map((name) => <ListItem key={name}>{name}</ListItem>)}
     </List>
   );
 }
@@ -133,7 +133,7 @@ export function Classes({ classes, hasFailed, isTrying, onTryAgain }: ClassesPro
 - Set `invalid` on `FormControl` for a mistake in a field. Don't use an `Alert` for it.
 - Use `duration: 0` for a toast with bad news, so it stays.
 - Never show the text of an exception to people. Write it to your log.
-- Keep the rest of the page working when one part fails.
+- Keep the rest of the page working when one section fails.
 
 ## Variants
 

@@ -21,7 +21,7 @@
 .superui-layout__header {
   grid-area: header;
   padding-inline: var(--spacing-layout-page-gutter);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   background-color: var(--color-background-default);
   border-block-end: var(--border-width-default) solid var(--color-border-subtle);
 }
@@ -50,7 +50,7 @@
 .superui-layout__footer {
   grid-area: footer;
   padding-inline: var(--spacing-layout-page-gutter);
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
   background-color: var(--color-background-default);
   border-block-start: var(--border-width-default) solid var(--color-border-subtle);
 }

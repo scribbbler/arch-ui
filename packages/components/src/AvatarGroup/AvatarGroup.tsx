@@ -30,11 +30,11 @@ export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  * to limit visible avatars and show an overflow count badge for the rest.
  *
  * @example
- * <AvatarGroup max={3} size="md">
- *   <Avatar name="Alice Smith" src="/alice.jpg" size="md" />
- *   <Avatar name="Bob Jones" size="md" />
- *   <Avatar name="Carol White" size="md" />
- *   <Avatar name="Dan Brown" size="md" />
+ * <AvatarGroup max={3} size="medium">
+ *   <Avatar name="Alice Smith" src="/alice.jpg" size="medium" />
+ *   <Avatar name="Bob Jones" size="medium" />
+ *   <Avatar name="Carol White" size="medium" />
+ *   <Avatar name="Dan Brown" size="medium" />
  * </AvatarGroup>
  */
 const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(

@@ -7,93 +7,136 @@ keywords: [slide to confirm, swipe button, SlideButton]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
 import { SlideButton } from '../../../../packages/components/src/SlideButton';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const TryIt = ({works = true, children, ...rest}) => {
-  const [turn, setTurn] = useState(0);
-  return (
-    <>
-      <SlideButton key={turn} {...rest} onConfirm={() => new Promise((resolve, reject) => setTimeout(works ? resolve : reject, 1200))}>{children}</SlideButton>
-      <Button kind="tertiary" size="compact" onClick={() => setTurn(turn + 1)}>Start over</Button>
-    </>
-  );
-};
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { NarrowParking, SlideStates, TryIt, WideParking } from '@site/src/samples/sliding-button';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><TryIt>Slide to book</TryIt></Demo>
+<Sample>
+  <TryIt>Slide to pay</TryIt>
+</Sample>
+
+**Common alternative names**
+
+Slide to confirm, swipe button, slide to unlock
+
+## Anatomy
+
+A track with a label, and a handle people slide to the other end.
+
+### Iconography
+
+The handle has an arrow. It becomes a check mark when people have slid far enough.
+
+## Usage
 
 A normal button is easy to press by mistake, like with a phone in one hand. This one isn't.
 
-## When to use
+### Types
 
-- The action is physical or important, like opening a kiln or paying.
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Primary** | <ExamplePicture label="A sliding button"><SlideButton status="ready">Slide to pay</SlideButton></ExamplePicture> | Most things |
+| **Danger** | <ExamplePicture label="A red sliding button"><SlideButton kind="danger" status="ready">Slide to start</SlideButton></ExamplePicture> | Something that can hurt people, like a machine that starts |
+
+</div>
+
+### When to use
+
+- The action is physical or important, like opening a gate or paying.
 - Nothing is lost for good.
 - People do it on the go, often on a phone.
 - A question like "Are you sure?" would slow them down every time.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | Everyday things, like saving | [Button](/components/button) |
 | Something goes away for good | [Dialog](/components/dialog) that names what will be lost |
 | People need to read something before they decide | [Dialog](/components/dialog) |
 | It's easy to undo | A button, and a message with "Undo" |
 
-## Types
-
-| Type | When to use |
-|------|-------------|
-| **Primary** | Most things |
-| **Danger** | Something that can hurt people, like a hot kiln |
-
-<Demo><SlideButton kind="danger" status="ready">Slide to open the kiln</SlideButton></Demo>
-
 ## Behavior
 
-### Pressing instead of sliding
+### States
 
-Not everyone can slide. One press asks "Press again to confirm", and a second press does it. This works by itself.
+<SlideStates />
 
-### Loading, done and failed
+| State | What people see |
+|-------|-----------------|
+| **Ready** | The handle is at the start, with an arrow. |
+| **Sliding** | The handle follows the finger. A check mark shows when it is far enough. |
+| **Pressed once** | The label asks to press again. |
+| **Loading** | The handle is at the end, with a spinner. |
+| **Done** | The handle is at the end, with a check mark. |
+| **Failed** | The handle is at the start. The label says to try again. |
+| **Disabled** | Everything is gray. |
+| **Focus** | A blue ring around the button. It shows where the keyboard is. |
 
-The button waits with people, then says that it's done.
+### Loading
 
-<Demo>
-  <SlideButton status="loading">Slide to book</SlideButton>
-  <SlideButton status="done">Slide to book</SlideButton>
-</Demo>
+The button waits with people, then says that it's done. If it doesn't work, the handle goes back and people can try again.
 
-If it doesn't work, the handle goes back and people can try again.
-
-<Demo><TryIt works={false}>Slide to pay</TryIt></Demo>
+<Sample>
+  <TryIt works={false}>Slide to pay €20</TryIt>
+</Sample>
 
 Tell them what went wrong next to the button.
 
+### Width
+
+It fills the space it is in, up to the width of a large phone.
+
+### Wrapping and truncation
+
+Long labels take more lines, and the button gets higher. Keep yours to one line.
+
+### Motion
+
+The handle slides back when people let go too early. If someone has asked their device to reduce motion, it is back at once.
+
+### Pressing instead of sliding
+
+Not everyone can slide. One press asks "Press again to confirm", and a second press does it. This works by itself, so never write that sliding is the only way.
+
 ## Best practices
 
-- **Use it for rare things.** Sliding is slower than pressing, and people who do it many times a day get tired of it.
+- **Use it for rare things.** Sliding is slower than pressing, and people who do it often get tired of it.
 - **Keep it out of a carousel,** and away from other things that swipe sideways.
-- **Use one on a page.** Two make people wonder which one matters.
+- **Take the large size for a larger button.** All its parts grow together.
 
 ## Accessibility
 
 - **Keyboard and screen reader:** press Enter or Space twice.
 - **Second thoughts:** people can slide back before they let go. After one press, Escape cancels.
 - **Shaky hands:** a quick double press counts as one.
+
+## Examples
+
+Paying for parking on two screens. Slide, or press twice.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowParking />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideParking />
+</Sample>
 
 ## Related components
 
@@ -104,51 +147,84 @@ Tell them what went wrong next to the button.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A track with a label, and a handle people slide to the other end.
-
-## Sizes
-
-| Size | Height | Handle | Text |
-|------|--------|--------|------|
-| `medium` | 48px | 40px | 16px / 20px |
-| `large` | 56px | 48px | 18px / 24px |
+### Sizes
 
 It fills the width it gets, up to 480px. Long labels take more lines.
 
+### Spacing
+
+There are 4px between the handle and the edge of the track. The sides leave as much room as the handle needs, so the label stays in the middle.
+
+### Corners
+
 <SpecTable
-  label="Size"
+  label="Part"
   rows={{
-    Medium: '.superui-slide-button',
-    Large: '.superui-slide-button.superui-slide-button--large',
+    Handle: '.superui-slide-button__handle',
   }}
   columns={{
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-    Icon: '.superui-slide-button__handle > svg => inline-size',
+    Corners: 'border-radius',
   }}
 />
 
-## States
+### Timing
 
-| State | Look |
-|-------|------|
-| `ready` | Handle at the start, with an arrow |
-| Sliding | Handle follows the pointer. A check mark shows when it is far enough. |
-| Pressed once | The label asks to press again |
-| `loading` | Handle at the end, with a spinner |
-| `done` | Handle at the end, with a check mark |
-| `failed` | Handle at the start. The label says to try again. |
+| What | How long |
+|------|----------|
+| **Handle that goes back, or to the end** | 200ms |
+| **Pause before a second press counts** | 500ms |
 
-## Tokens
+## Type and color
 
-<TokenTable />
+<SpecTable
+  label="Type"
+  rows={{
+    Primary: '.superui-slide-button',
+    Danger: '.superui-slide-button.superui-slide-button--danger',
+    Disabled: '.superui-slide-button:disabled',
+  }}
+  columns={{
+    Track: '--superui-slide-bg',
+    Label: '--superui-slide-text',
+  }}
+/>
+
+<SpecTable
+  label="Handle"
+  rows={{
+    Primary: '.superui-slide-button',
+    Danger: '.superui-slide-button.superui-slide-button--danger',
+    Disabled: '.superui-slide-button:disabled',
+  }}
+  columns={{
+    Fill: '--superui-slide-handle-bg',
+    Icon: '--superui-slide-handle-icon',
+  }}
+/>
+
+### Colors by state
+
+| State | Color |
+|-------|-------|
+| **Enabled** | The colors of the type, as above |
+| **Hover** | A layer of `color-accent-layer-hover`, and `color-background-hover` on a red one |
+| **Focus** | A ring of `color-border-focus` outside the button |
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A button, with "Press twice to confirm" |
+| **First press** | "Press again to confirm" |
+| **Loading, done and failed** | "Just a moment", "Done", and "That didn't work. Try again." |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 Start with "Slide to" and say what happens. Keep it to one line on a phone.
 
@@ -156,49 +232,13 @@ Start with "Slide to" and say what happens. Keep it to one line on a phone.
 
 | Instead of | Write |
 |------------|-------|
-| Confirm | Slide to book |
+| Confirm | Slide to pay |
 | Swipe right to proceed | Slide to pay €20 |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { SlideButton } from '@superuikit/components';
-
-export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
-  return <SlideButton onConfirm={onBook}>Slide to book</SlideButton>;
-}
-```
-
-## Rules
-
-- Return a promise from `onConfirm` when the action takes time. If it is rejected, the button shows `failed`.
-- Always handle the error itself in your app. The button only shows that something failed.
-- Set `status="ready"` to use the button again after `done`, or give it a new `key`.
-- Never put it inside something that scrolls or swipes sideways.
-- Never use it to submit a form by itself. It is always `type="button"`.
-- Never use it to delete something for good. Ask in a [Dialog](/components/dialog) that names what will be lost.
-
-## Examples
-
-### Urgent
-
-```tsx
-<SlideButton kind="danger" onConfirm={() => stopKiln()}>Slide to stop the kiln</SlideButton>
-```
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Sliding button | `<SlideButton />` |
-| Primary | `kind="primary"` |
-| Danger | `kind="danger"` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -216,19 +256,71 @@ export function BookClass({ onBook }: { onBook: () => Promise<void> }) {
 
 Other button attributes work too, except `onClick` and `type`.
 
-## Keyboard and screen readers
+## Basic usage
+
+A button that pays an invoice, and waits until that is done.
+
+```tsx
+import '@superuikit/tokens/css';
+import { SlideButton } from '@superuikit/components';
+
+export function PayInvoice({ onPay }: { onPay: () => Promise<void> }) {
+  return <SlideButton onConfirm={onPay}>Slide to pay</SlideButton>;
+}
+```
+
+### Rules
+
+- Return a promise from `onConfirm` when the action takes time. If it is rejected, the button shows `failed`.
+- Always handle the error itself in your app. The button only shows that something failed.
+- Set `status="ready"` to use the button again after `done`, or give it a new `key`.
+- Never put it inside something that scrolls or swipes sideways.
+- Never use it to submit a form by itself. It is always `type="button"`.
+- Never use it to delete something for good. Ask in a [Dialog](/components/dialog) that names what will be lost.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Primary | `kind="primary"` |
+| Danger | `kind="danger"` |
+
+### Danger
+
+```tsx
+<SlideButton kind="danger" onConfirm={() => stopMachine()}>Slide to stop the machine</SlideButton>
+```
+
+### Short slide
+
+```tsx
+<SlideButton effort="easy" onConfirm={onUnlock}>Slide to unlock the bike</SlideButton>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the button |
+| `Enter`, `Space` | Asks to press again. The second press confirms. |
+| `Escape` | Cancels after the first press |
+
+## Accessibility implementation
 
 - It is a real button, described by "Press twice to confirm".
 - After the first press the name also has "Press again to confirm", and it is announced. So are loading, done and failed.
 - Loading and done use `aria-disabled`, so focus stays.
 - The handle lets the page scroll up and down.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
 - Only the handle can be dragged. A press anywhere on the button counts.
 - The second press counts after 500ms.
 - `failed` looks like `ready` apart from the words.
-
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

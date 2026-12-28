@@ -5,7 +5,7 @@ import './Toggle.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type ToggleSize = 'xs' | 'sm' | 'md';
+export type ToggleSize = 'xsmall' | 'small' | 'medium';
 
 export interface ToggleProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'type'> {
@@ -17,15 +17,15 @@ export interface ToggleProps
   onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
   /** Optional label text rendered beside the track. */
   children?: React.ReactNode;
-  /** Size variant. xs = 28px wide track, sm = 40px, md = 52px. Defaults to 'md'. */
+  /** Size variant. xsmall = 28px wide track, small = 40px, medium = 52px. Defaults to 'medium'. */
   size?: ToggleSize;
   /** Side of the label. Use 'start' for a list of settings. Defaults to 'end'. */
   labelPlacement?: 'start' | 'end';
   /** Takes the whole width, with the label and the switch at opposite ends. */
   fullWidth?: boolean;
-  /** Icon in the handle while it is on. Not shown at size xs. */
+  /** Icon in the handle while it is on. Not shown at size xsmall. */
   onIcon?: React.ReactNode;
-  /** Icon in the handle while it is off. Not shown at size xs. */
+  /** Icon in the handle while it is off. Not shown at size xsmall. */
   offIcon?: React.ReactNode;
   /** Additional CSS class names applied to the outermost wrapper element. */
   className?: string;
@@ -59,7 +59,7 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
     disabled: disabledProp,
     onChange,
     children,
-    size = 'md',
+    size = 'medium',
     labelPlacement = 'end',
     fullWidth = false,
     onIcon,
@@ -84,7 +84,7 @@ const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
   const disabled = disabledProp ?? ctx.disabled;
   const required = rest.required ?? ctx.required;
 
-  const hasIcons = size !== 'xs' && (onIcon != null || offIcon != null);
+  const hasIcons = size !== 'xsmall' && (onIcon != null || offIcon != null);
 
   const wrapperClasses = [
     'superui-toggle',

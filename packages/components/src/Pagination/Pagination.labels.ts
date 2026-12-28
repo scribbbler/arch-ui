@@ -22,8 +22,8 @@ export interface PaginationLabels {
 export const DEFAULT_LABELS: PaginationLabels = {
   pagination: 'Pagination',
   firstPage: 'Go to first page',
-  previousPage: 'Prev',
-  nextPage: 'Next',
+  previousPage: 'Go to previous page',
+  nextPage: 'Go to next page',
   lastPage: 'Go to last page',
   goToPage: (page: number) => `Go to page ${page}`,
   page: 'Page',

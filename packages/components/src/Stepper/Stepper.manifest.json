@@ -61,9 +61,14 @@
       "description": "Step increment/decrement amount."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size variant controlling height and font size."
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": "false",
+      "description": "As wide as the space around it, with the number in the middle. Without it, the stepper is as wide as its content."
     },
     "disabled": {
       "type": "boolean",
@@ -90,7 +95,7 @@
     },
     "aria-label": {
       "type": "string",
-      "description": "What the number is for, such as \"Bowls\"."
+      "description": "What the number is for, such as \"Copies\"."
     },
     "className": {
       "type": "string",
@@ -137,9 +142,10 @@
     "size-slot-medium",
     "size-slot-small",
     "size-slot-xsmall",
-    "spacing-component-sm",
+    "spacing-component-small",
     "stepper-border",
     "stepper-radius",
+    "typography-emphasis-medium",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",

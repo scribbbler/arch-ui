@@ -19,7 +19,7 @@
       "Enter and Space toggle the selected state.",
       "Disabled tiles have aria-disabled='true' and are not focusable.",
       "Focus indicator uses var(--color-border-focus) with a 2px solid outline.",
-      "Selected state is communicated via both a visual border change and aria-pressed.",
+      "The border shows the selected state. In a TileGroup the tile holds a real radio or checkbox that says it. On its own it has aria-pressed.",
       "With a value in a TileGroup, it is a label around a real radio or checkbox.",
       "With href it is a link, and with onClick a button. Otherwise it is a div with role='button' and aria-pressed."
     ]
@@ -58,6 +58,11 @@
       "type": "string",
       "default": "undefined",
       "description": "Makes it a link."
+    },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for a tile with href. It gets the href."
     },
     "onClick": {
       "type": "(event: MouseEvent<HTMLElement>) => void",
@@ -129,7 +134,7 @@
     "color-background-default",
     "color-background-disabled",
     "color-background-hover",
-    "color-background-muted",
+    "color-background-subtle",
     "color-border-control",
     "color-border-danger",
     "color-border-disabled",
@@ -143,17 +148,17 @@
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "radius-component-full",
-    "radius-component-sm",
+    "radius-component-small",
     "size-icon-large",
     "size-icon-medium",
     "size-icon-small",
     "size-selection-box",
     "size-selection-dot",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
     "spacing-focus-offset",
+    "spacing-inline-xsmall",
     "tile-bg-selected",
     "tile-border",
     "tile-border-selected",

@@ -112,9 +112,9 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.superui-floating-button--mini { --superui-floating-size: var(--floating-button-size-xsmall); --superui-floating-icon: var(--size-icon-medium); }
-.superui-floating-button--compact { --superui-floating-size: var(--floating-button-size-small); --superui-floating-icon: var(--size-icon-medium); }
-.superui-floating-button--default { --superui-floating-size: var(--floating-button-size-medium); --superui-floating-icon: var(--size-icon-large); }
+.superui-floating-button--xsmall { --superui-floating-size: var(--floating-button-size-xsmall); --superui-floating-icon: var(--size-icon-medium); }
+.superui-floating-button--small { --superui-floating-size: var(--floating-button-size-small); --superui-floating-icon: var(--size-icon-medium); }
+.superui-floating-button--medium { --superui-floating-size: var(--floating-button-size-medium); --superui-floating-icon: var(--size-icon-large); }
 .superui-floating-button--large { --superui-floating-size: var(--floating-button-size-large); --superui-floating-icon: var(--size-icon-large); }
 .superui-floating-button--xlarge { --superui-floating-size: var(--floating-button-size-xlarge); --superui-floating-icon: var(--size-icon-xlarge); }
 
@@ -142,7 +142,7 @@
   line-height: var(--typography-scale-label-large-line-height);
 }
 
-.superui-floating-button--with-label.superui-floating-button--mini {
+.superui-floating-button--with-label.superui-floating-button--xsmall {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
 }

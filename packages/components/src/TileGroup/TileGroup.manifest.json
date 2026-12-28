@@ -77,8 +77,8 @@
     "color-text-danger",
     "color-text-default",
     "size-container-xsmall",
-    "spacing-component-md",
-    "spacing-component-sm",
+    "spacing-component-medium",
+    "spacing-component-small",
     "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height"

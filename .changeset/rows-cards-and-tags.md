@@ -3,7 +3,7 @@
 "@superuikit/tokens": minor
 ---
 
-List rows, cards and tags can do more. Everything is optional, so what you have looks the same.
+List rows, cards and tags can do more. Everything is optional.
 
 - `ListItem`: `href` makes the row a link, and buttons at its end still work. `control` takes a `Checkbox`, `Radio` or `Toggle`, and the whole row turns it on. `disabled` and `isLoading` are new.
 - `List`: `isLoading` shows placeholder rows.

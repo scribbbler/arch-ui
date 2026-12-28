@@ -46,15 +46,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-small);
   box-shadow: var(--map-marker-shadow);
   white-space: nowrap;
   box-sizing: border-box;
 }
 
 .superui-map-marker__head--rounded {
-  border-radius: var(--radius-component-md);
-  padding-inline: var(--spacing-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 /* ─── Needle ───────────────────────────────────────────────────────────────── */
@@ -108,6 +107,9 @@
   overflow: hidden;
   text-overflow: ellipsis;
   color: inherit;
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-medium-line-height);
 }
 
 /* ─── Icon ───────────────────────────────────────────────────────────────────── */
@@ -122,12 +124,12 @@
   block-size: var(--size-icon-medium);
 }
 
-.superui-map-marker--sm .superui-map-marker__icon svg {
+.superui-map-marker--small .superui-map-marker__icon svg {
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
 }
 
-.superui-map-marker--lg .superui-map-marker__icon svg {
+.superui-map-marker--large .superui-map-marker__icon svg {
   inline-size: var(--size-icon-large);
   block-size: var(--size-icon-large);
 }
@@ -138,19 +140,24 @@
   border-radius: var(--radius-component-full);
 }
 
+/* The size of the marker leaves enough room around it. */
+.superui-map-marker.superui-map-marker--icon-only .superui-map-marker__head {
+  padding: 0;
+}
+
 /* ─── Badge ──────────────────────────────────────────────────────────────────── */
 
 .superui-map-marker__badge {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-start: calc(100% - var(--spacing-component-sm));
+  inset-inline-start: calc(100% - var(--spacing-component-small));
   display: flex;
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
   min-inline-size: var(--map-marker-badge-size);
   block-size: var(--map-marker-badge-size);
-  padding-inline: var(--spacing-component-xs);
+  padding-inline: var(--spacing-component-xsmall);
   border: var(--border-width-default) solid var(--map-marker-badge-border);
   border-radius: var(--radius-component-full);
   background-color: var(--map-marker-badge-bg);
@@ -162,10 +169,10 @@
   transform: translateY(-50%);
 }
 
-/* Room beside the words for the part of the badge that lies on the marker. The same on both
+/* In a small marker, room beside the words for the part of the badge that lies on the marker. The same on both
    sides, so the words stay above the point. */
-.superui-map-marker--badged:not(.superui-map-marker--icon-only) .superui-map-marker__head {
-  padding-inline: var(--spacing-component-md);
+.superui-map-marker--small.superui-map-marker--badged:not(.superui-map-marker--icon-only) .superui-map-marker__head {
+  padding-inline: var(--spacing-component-medium);
 }
 
 /* A caption stays clear of the badge as well. */
@@ -185,14 +192,14 @@
 }
 
 .superui-map-marker--dot .superui-map-marker__head {
-  inline-size: var(--map-marker-size-dot);
-  block-size: var(--map-marker-size-dot);
+  inline-size: var(--map-marker-size-xsmall);
+  block-size: var(--map-marker-size-xsmall);
   padding: 0;
 }
 
-.superui-map-marker--xxs .superui-map-marker__head {
-  inline-size: var(--map-marker-size-dot-small);
-  block-size: var(--map-marker-size-dot-small);
+.superui-map-marker--xxsmall .superui-map-marker__head {
+  inline-size: var(--map-marker-size-xxsmall);
+  block-size: var(--map-marker-size-xxsmall);
 }
 
 .superui-map-marker--circle :is(.superui-map-marker__head, .superui-map-marker__edge-head) {
@@ -203,43 +210,49 @@
   border-radius: 0;
 }
 
-/* ─── Size: sm ──────────────────────────────────────────────────────────────── */
+/* ─── Size: small ──────────────────────────────────────────────────────────────── */
 
-.superui-map-marker--sm .superui-map-marker__head {
-  min-inline-size: var(--map-marker-size-xxsmall);
-  min-block-size: var(--map-marker-size-xxsmall);
-  padding: var(--spacing-component-xs);
+.superui-map-marker--small .superui-map-marker__head {
+  min-inline-size: var(--map-marker-size-small);
+  min-block-size: var(--map-marker-size-small);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
 }
 
-.superui-map-marker--sm {
+.superui-map-marker--small {
   --superui-map-marker-tail: var(--size-mark-xsmall);
 }
 
-.superui-map-marker--sm .superui-map-marker__label {
-  font-size: var(--typography-scale-paragraph-small-font-size);
+.superui-map-marker--small .superui-map-marker__label {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
-/* ─── Size: md ──────────────────────────────────────────────────────────────── */
+/* ─── Size: medium ──────────────────────────────────────────────────────────────── */
 
-.superui-map-marker--md .superui-map-marker__head {
-  min-inline-size: var(--map-marker-size-xsmall);
-  min-block-size: var(--map-marker-size-xsmall);
-  padding: var(--spacing-component-xs);
+.superui-map-marker--medium .superui-map-marker__head {
+  min-inline-size: var(--map-marker-size-medium);
+  min-block-size: var(--map-marker-size-medium);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-medium);
 }
 
-.superui-map-marker--md {
+.superui-map-marker--medium {
   --superui-map-marker-tail: var(--size-mark-medium);
 }
 
-/* ─── Size: lg ──────────────────────────────────────────────────────────────── */
+/* ─── Size: large ──────────────────────────────────────────────────────────────── */
 
-.superui-map-marker--lg .superui-map-marker__head {
-  min-inline-size: var(--map-marker-size-small);
-  min-block-size: var(--map-marker-size-small);
-  padding: var(--spacing-component-sm);
+.superui-map-marker--large .superui-map-marker__head {
+  min-inline-size: var(--map-marker-size-large);
+  min-block-size: var(--map-marker-size-large);
+  padding: var(--spacing-component-small) var(--spacing-component-large);
 }
 
-.superui-map-marker--lg {
+.superui-map-marker--large .superui-map-marker__label {
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
+}
+
+.superui-map-marker--large {
   --superui-map-marker-tail: var(--size-mark-large);
 }
 
@@ -297,7 +310,7 @@
 }
 
 .superui-map-marker__edge--outer {
-  --superui-map-marker-edge: calc(2 * var(--border-width-strong));
+  --superui-map-marker-edge: calc(var(--border-width-strong) + var(--border-width-default));
   --superui-map-marker-fill: var(--map-marker-ring-selected);
 }
 
@@ -309,7 +322,7 @@
 .superui-map-marker__edge-head {
   flex: 1;
   align-self: stretch;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--superui-map-marker-fill);
   box-shadow: 0 0 0 var(--superui-map-marker-edge) var(--superui-map-marker-fill);
 }
@@ -386,7 +399,7 @@
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background: none;
   color: inherit;
   font: inherit;

@@ -16,7 +16,11 @@ export interface ButtonDockProps {
   moreActions?: React.ReactNode;
   /** Dismiss/cancel link rendered below the secondary action, or after it when wide. */
   dismissAction?: React.ReactNode;
-  /** Controls whether the dock is fixed to the viewport or sticky. Defaults to 'fixed'. */
+  /**
+   * 'sticky' stays at the bottom of the screen too, and leaves room for itself, so it never covers
+   * the end of the page. Put it last in the page. 'fixed' lies over the page, which must leave room
+   * for it. Defaults to 'fixed'.
+   */
   position?: ButtonDockPosition;
   /** Additional CSS class names. */
   className?: string;

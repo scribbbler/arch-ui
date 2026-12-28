@@ -20,7 +20,7 @@ import './Modal.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | 'full';
+export type ModalSize = 'small' | 'medium' | 'large' | 'xlarge' | 'full';
 
 export type ModalRole = 'dialog' | 'alertdialog';
 
@@ -29,7 +29,7 @@ export interface ModalProps extends UnsavedChangesProps {
   isOpen: boolean;
   /** Called when the modal should close. */
   onClose: () => void;
-  /** Controls the max-width of the modal panel. Defaults to 'md'. */
+  /** Controls the max-width of the modal panel. Defaults to 'medium'. */
   size?: ModalSize;
   /** When true, clicking the backdrop closes the modal. Defaults to true. */
   closeOnOverlayClick?: boolean;
@@ -63,7 +63,7 @@ export interface ModalHeaderProps {
   children: React.ReactNode;
   /** Handler for the close button. */
   onClose?: () => void;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<ModalLabels>;
 }
 
@@ -110,7 +110,7 @@ const ModalHeader = forwardRef<HTMLElement, ModalHeaderProps>(function ModalHead
       {onClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-modal__close"
           aria-label={mergedLabels.close}
@@ -161,7 +161,7 @@ const ModalFooter = forwardRef<HTMLElement, ModalFooterProps>(function ModalFoot
  * size. Composed from Portal, Overlay, and FocusTrap.
  *
  * @example
- * <Modal isOpen={isOpen} onClose={onClose} size="md">
+ * <Modal isOpen={isOpen} onClose={onClose} size="medium">
  *   <ModalHeader onClose={onClose}>Edit profile</ModalHeader>
  *   <ModalBody>…content…</ModalBody>
  *   <ModalFooter>
@@ -173,7 +173,7 @@ const ModalFooter = forwardRef<HTMLElement, ModalFooterProps>(function ModalFoot
 function Modal({
   isOpen,
   onClose,
-  size = 'md',
+  size = 'medium',
   closeOnOverlayClick = true,
   closeOnEscape = true,
   role = 'dialog',

@@ -27,7 +27,6 @@
 .superui-tabs__tablist {
   display: flex;
   flex-shrink: 0;
-  gap: var(--tabs-gap);
 }
 
 .superui-tabs--horizontal > .superui-tabs__tablist {
@@ -157,7 +156,7 @@
 /* ─── Second line and badge ──────────────────────────────────────────────────── */
 
 .superui-tabs .superui-tabs__tab--with-description {
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
 }
 
 .superui-tabs__text {
@@ -166,6 +165,7 @@
 }
 
 .superui-tabs__description {
+  color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   font-weight: var(--typography-emphasis-regular);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
@@ -191,7 +191,7 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-control-gap);
-  padding-inline-start: var(--spacing-component-lg);
+  padding-inline-start: var(--spacing-component-large);
 }
 
 .superui-tabs--with-end > .superui-tabs__panel {

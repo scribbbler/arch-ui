@@ -49,12 +49,12 @@ const box = () => document.querySelector('.superui-toast');
 describe('Changing an open toast', () => {
   it('goes from saving to saved in the same place, and keeps what you leave out', () => {
     start();
-    const saving = open({ title: 'Saving', description: 'Blue bowl', isLoading: true });
+    const saving = open({ title: 'Saving', description: 'Sales report', isLoading: true });
     const before = box();
     expect(before?.querySelector('.superui-loading-mark--turning')).not.toBeNull();
     expect(update(saving, { title: 'Saved', variant: 'success', isLoading: false })).toBe(true);
     expect(box()).toBe(before);
-    expect(screen.getByRole('status')).toHaveTextContent('SavedBlue bowl');
+    expect(screen.getByRole('status')).toHaveTextContent('SavedSales report');
     expect(before?.querySelector('.superui-loading-mark')).toBeNull();
     expect(before?.querySelector('.superui-toast__status-icon')).not.toBeNull();
   });
@@ -173,7 +173,7 @@ describe('The time stops', () => {
 
   it('for a snackbar too', () => {
     start();
-    act(() => { snackbar({ message: 'Bowl deleted', autoHideDuration: 1000 }); });
+    act(() => { snackbar({ message: 'File deleted', autoHideDuration: 1000 }); });
     const bar = screen.getByRole('status');
     fireEvent.mouseEnter(bar);
     wait(5000);
@@ -218,6 +218,120 @@ describe('Snackbar', () => {
     const container = document.querySelector('.superui-snackbar-container') as Element;
     expect(resolve(container, edge)).toMatch(/^0(px)?$/);
     expect(resolve(container, 'align-items')).toBe(align);
+  });
+});
+
+describe('More messages than there is room for', () => {
+  const bars = () => screen.queryAllByRole('status').map((bar) => bar.textContent);
+  const send = (message: string, options = {}) => {
+    let handle: SnackbarHandle | undefined;
+    act(() => { handle = snackbar({ message, autoHideDuration: 1000, ...options }); });
+    return handle as SnackbarHandle;
+  };
+
+  it('shows one snackbar at a time, in order, each for its full time', () => {
+    start();
+    const undo = vi.fn();
+    send('One');
+    wait(500);
+    send('Two', { actionLabel: 'Undo', onAction: undo });
+    send('Three');
+    expect(bars()).toEqual(['One']);
+    wait(500);
+    /* The first one is on its way out, and nothing lies over it. */
+    expect(bars()).toEqual(['One']);
+    wait(200);
+    expect(bars()).toEqual(['TwoUndo']);
+    wait(999);
+    expect(screen.getByRole('status')).not.toHaveClass('superui-snackbar--exiting');
+    fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(undo).toHaveBeenCalledOnce();
+    wait(1);
+    wait(200);
+    expect(bars()).toEqual(['Three']);
+  });
+
+  it('changes one that waits, and takes one that waits out of the line', () => {
+    start();
+    send('One');
+    const second = send('Two');
+    const third = send('Three');
+    act(() => second.close());
+    act(() => { expect(third.update({ message: 'Changed' })).toBe(true); });
+    expect(second.update({ message: 'Too late' })).toBe(false);
+    expect(bars()).toEqual(['One']);
+    wait(1000);
+    wait(200);
+    expect(bars()).toEqual(['Changed']);
+  });
+
+  it('lets an error go before the others, but never cuts off the open one', () => {
+    start();
+    send('One');
+    send('Two');
+    send('Offline', { variant: 'error' });
+    send('Not sent', { variant: 'error' });
+    expect(bars()).toEqual(['One']);
+    expect(screen.queryByRole('alert')).toBeNull();
+    const next = () => { wait(1000); wait(200); };
+    next();
+    expect(screen.getByRole('alert')).toHaveTextContent('Offline');
+    next();
+    expect(screen.getByRole('alert')).toHaveTextContent('Not sent');
+    next();
+    expect(bars()).toEqual(['Two']);
+  });
+
+  it('shows an error beside a snackbar that stays open, and keeps the others waiting', () => {
+    start();
+    const saving = send('Saving', { isLoading: true, autoHideDuration: undefined });
+    send('Two');
+    expect(bars()).toEqual(['Saving']);
+    send('Offline', { variant: 'error' });
+    send('Not sent', { variant: 'error' });
+    expect(bars()).toEqual(['Saving']);
+    expect(screen.getAllByRole('alert').map((bar) => bar.textContent)).toEqual(['Offline']);
+    wait(1000);
+    wait(200);
+    expect(screen.getAllByRole('alert').map((bar) => bar.textContent)).toEqual(['Not sent']);
+    act(() => { saving.update({ message: 'Saved', isLoading: false, autoHideDuration: 3000 }); });
+    wait(1000);
+    wait(200);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(bars()).toEqual(['Saved']);
+    wait(1800);
+    wait(200);
+    expect(bars()).toEqual(['Two']);
+  });
+
+  it('lets a message that waits go first when it turns into an error', () => {
+    start();
+    send('One');
+    send('Two');
+    const third = send('Three');
+    act(() => { third.update({ message: 'Failed', variant: 'error' }); });
+    wait(1000);
+    wait(200);
+    expect(screen.getByRole('alert')).toHaveTextContent('Failed');
+  });
+
+  it('shows an error as a fourth toast when three stay open, and not one more', () => {
+    start();
+    ['A', 'B', 'C'].forEach((title) => open({ title, duration: 0 }));
+    open({ title: 'D' });
+    open({ title: 'E', variant: 'danger', duration: 0 });
+    open({ title: 'F', variant: 'danger', duration: 0 });
+    expect(bars()).toEqual(['A', 'B', 'C']);
+    expect(screen.getAllByRole('alert').map((toast) => toast.textContent)).toEqual(['E']);
+  });
+
+  it('shows three toasts', () => {
+    start();
+    ['A', 'B', 'C', 'D'].forEach((title) => open({ title, duration: title === 'B' ? 500 : 1000 }));
+    expect(bars()).toEqual(['A', 'B', 'C']);
+    wait(500);
+    wait(200);
+    expect(bars()).toEqual(['A', 'C', 'D']);
   });
 });
 

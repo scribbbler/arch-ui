@@ -23,8 +23,8 @@ export const Disabled: Story = { args: { disabled: true } };
 
 export const Sizes: Story = {
   render: (args) => (
-    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)' }}>
-      {(['mini', 'compact', 'default', 'large', 'xlarge'] as const).map((size) => (
+    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)' }}>
+      {(['xsmall', 'small', 'medium', 'large', 'xlarge'] as const).map((size) => (
         <FloatingButton key={size} {...args} size={size} showLabel />
       ))}
     </div>
@@ -37,7 +37,7 @@ export const InTheWindow: Story = {
   render: (args) => (
     <div style={{ minBlockSize: '150vh' }}>
       <FloatingButton {...args} />
-      <p>Your bookings</p>
+      <p>Your orders</p>
     </div>
   ),
 };
@@ -45,9 +45,9 @@ export const InTheWindow: Story = {
 /** The words can be read on white, on black, and on anything busy. */
 export const SeeThrough: Story = {
   render: (args) => (
-    <div style={{ display: 'grid', gap: 'var(--spacing-component-md)' }}>
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-medium)' }}>
       {['white', 'black', 'repeating-linear-gradient(45deg, white 0 6px, black 6px 12px)', `url("${photo}") center / cover`].map((background) => (
-        <div key={background} style={{ background, padding: 'var(--spacing-component-lg)', display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-lg)' }}>
+        <div key={background} style={{ background, padding: 'var(--spacing-component-large)', display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-large)' }}>
           {(['neutral', 'primary', 'accent'] as const).map((kind) => (
             <FloatingButton key={kind} {...args} kind={kind} accent="blue" isSeeThrough showLabel />
           ))}

@@ -1,0 +1,11 @@
+/* Two things a cell needs a class for. The pairs of Table use them too. */
+
+.superui-td.docs-table-number,
+.superui-th.docs-table-number {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-td.docs-table-one-line {
+  white-space: nowrap;
+}

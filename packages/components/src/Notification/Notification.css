@@ -35,7 +35,11 @@
 
 .superui-notification__title {
   display: block;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-notification__title + .superui-notification__content {
+  margin-block-start: var(--spacing-component-xsmall);
 }
 
 .superui-notification__content {
@@ -58,14 +62,13 @@
   color: inherit;
 }
 
-/* A larger area to press than the button you see. */
+/* A larger area to press than the button you see. It ends before anything beside it. */
 .superui-notification .superui-notification__close::before {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: var(--size-target-minimum);
-  block-size: var(--size-target-minimum);
-  min-block-size: 0;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 
@@ -87,7 +90,7 @@
 .superui-notification--info {
   border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
 .superui-notification--info .superui-notification__icon {
@@ -99,7 +102,7 @@
 .superui-notification--success {
   border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 .superui-notification--success .superui-notification__icon {
@@ -111,7 +114,7 @@
 .superui-notification--warning {
   border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 .superui-notification--warning .superui-notification__icon {
@@ -123,7 +126,7 @@
 .superui-notification--error {
   border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 .superui-notification--error .superui-notification__icon {

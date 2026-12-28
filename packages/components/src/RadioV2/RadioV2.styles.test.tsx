@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { createStyleResolver } from '../test-utils/cascade';
 import { contrast, type Theme } from '../test-utils/contrast';
 import { RadioV2 } from './RadioV2';
@@ -81,5 +81,13 @@ describe('RadioV2 styles', () => {
     const circle = container.querySelector('.superui-radio-v2__circle') as Element;
     expect(resolve(circle, 'background-color', [], '::after')).toBe('currentcolor');
     expect(resolve(circle, 'color', [], '::after')).toBe('inherit');
+  });
+
+  it('is as tall as its text, and has no unseen area over the choice above', () => {
+    render(<RadioV2 value="a" label="Friday" />);
+    const row = screen.getByText('Friday').closest('.superui-radio-v2') as Element;
+    expect(resolveStyle(row, 'min-block-size')).toBe('var(--size-control-xxsmall)');
+    expect(resolveStyle(row, 'content', [], '::before')).toBe('');
+    expect(resolveStyle(screen.getByText('Friday'), 'font-weight')).toBe('var(--typography-emphasis-medium)');
   });
 });

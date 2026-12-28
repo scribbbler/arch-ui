@@ -54,9 +54,9 @@ const toList = (value: string | string[] | undefined) =>
  * Lets people pick one or several tiles. The tiles are real radios or checkboxes.
  *
  * @example
- * <TileGroup legend="Class" value={course} onChange={setCourse}>
- *   <Tile value="wheel" label="Wheel throwing" />
- *   <Tile value="hand" label="Hand building" />
+ * <TileGroup legend="Plan" value={plan} onChange={setPlan}>
+ *   <Tile value="basic" label="Basic" />
+ *   <Tile value="team" label="Team" />
  * </TileGroup>
  */
 const TileGroup = forwardRef<HTMLFieldSetElement, TileGroupProps>(function TileGroup(props, ref) {

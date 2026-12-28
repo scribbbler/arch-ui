@@ -43,13 +43,13 @@
   position: sticky;
   inset-block-start: 0;
   text-align: start;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   background-color: var(--color-background-default);
   white-space: nowrap;
   z-index: var(--z-semantic-raised);
-  border-block-end: var(--border-width-divider) solid var(--color-border-strong);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* A caption in the table's own voice, like Table's. */
@@ -64,9 +64,10 @@
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
 
 .superui-table-semantic td {
-  vertical-align: top;
+  vertical-align: baseline;
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Divider: horizontal (default) ─────────────────────────────────────────── */
@@ -117,19 +118,19 @@
 
 /* ─── Sizes — cell padding per size ──────────────────────────────────────────── */
 
-.superui-table-semantic--compact th,
-.superui-table-semantic--compact td {
+.superui-table-semantic--small th,
+.superui-table-semantic--small td {
   padding: var(--table-padding-y-medium);
 }
 
-.superui-table-semantic--default th,
-.superui-table-semantic--default td {
+.superui-table-semantic--medium th,
+.superui-table-semantic--medium td {
   padding: var(--table-padding-x);
 }
 
-.superui-table-semantic--spacious th,
-.superui-table-semantic--spacious td {
-  padding: var(--spacing-component-xl);
+.superui-table-semantic--large th,
+.superui-table-semantic--large td {
+  padding: var(--spacing-component-xlarge);
 }
 
 /* A header people can sort by. The button fills the cell, so all of it can be pressed. */
@@ -137,16 +138,16 @@
   padding: 0;
 }
 
-.superui-table-semantic--compact .superui-table-sort {
+.superui-table-semantic--small .superui-table-sort {
   padding: var(--table-padding-y-medium);
 }
 
-.superui-table-semantic--default .superui-table-sort {
+.superui-table-semantic--medium .superui-table-sort {
   padding: var(--table-padding-x);
 }
 
-.superui-table-semantic--spacious .superui-table-sort {
-  padding: var(--spacing-component-xl);
+.superui-table-semantic--large .superui-table-sort {
+  padding: var(--spacing-component-xlarge);
 }
 
 /* ─── Row hover ──────────────────────────────────────────────────────────────── */

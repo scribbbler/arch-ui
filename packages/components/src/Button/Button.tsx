@@ -15,7 +15,7 @@ export type ButtonKind =
   | 'dangerSecondary'
   | 'dangerTertiary';
 
-export type ButtonSize = 'micro' | 'mini' | 'compact' | 'default' | 'large' | 'xlarge';
+export type ButtonSize = 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 export type ButtonShape = 'default' | 'pill' | 'round' | 'circle' | 'square';
 
 /** Enum-like constants for button props. */
@@ -30,16 +30,16 @@ export const KIND = {
 } as const;
 
 export const SIZE = {
-  micro: 'micro',
-  mini: 'mini',
-  compact: 'compact',
-  default: 'default',
+  xxsmall: 'xxsmall',
+  xsmall: 'xsmall',
+  small: 'small',
+  medium: 'medium',
   large: 'large',
   xlarge: 'xlarge',
 } as const;
 
 export const SHAPE = {
-  default: 'default',
+  medium: 'medium',
   pill: 'pill',
   round: 'round',
   circle: 'circle',
@@ -58,7 +58,7 @@ type PolymorphicRef<E extends ElementType> = ComponentPropsWithRef<E>['ref'];
 export interface BaseButtonProps {
   /** Visual style. Defaults to 'primary'. */
   kind?: ButtonKind;
-  /** Size. 'micro' is for tight tools used with a mouse, 'xlarge' for screens seen from afar. Defaults to 'default'. */
+  /** Size. 'xxsmall' is for tight tools used with a mouse, 'xlarge' for screens seen from afar. Defaults to 'medium'. */
   size?: ButtonSize;
   /** Shape of the button. Defaults to 'default'. */
   shape?: ButtonShape;
@@ -126,10 +126,10 @@ const kindClassMap: Record<ButtonKind, string> = {
 };
 
 const sizeClassMap: Record<ButtonSize, string> = {
-  micro: 'superui-button--micro',
-  mini: 'superui-button--mini',
-  compact: 'superui-button--compact',
-  default: 'superui-button--default',
+  xxsmall: 'superui-button--xxsmall',
+  xsmall: 'superui-button--xsmall',
+  small: 'superui-button--small',
+  medium: 'superui-button--medium',
   large: 'superui-button--large',
   xlarge: 'superui-button--xlarge',
 };
@@ -148,7 +148,7 @@ type ButtonComponent = <E extends ElementType = 'button'>(
  * while keeping the visual style.
  *
  * @example
- * <Button kind="primary" size="default" onClick={handleSave}>Save</Button>
+ * <Button kind="primary" size="medium" onClick={handleSave}>Save</Button>
  * <Button as="a" href="/profile" kind="tertiary">View profile</Button>
  * <Button isLoading loadingText="Saving…">Save</Button>
  */
@@ -156,7 +156,7 @@ const Button = forwardRef(function Button(
   {
     as,
     kind = 'primary',
-    size = 'default',
+    size = 'medium',
     shape = 'default',
     isSelected,
     disabled = false,
@@ -201,7 +201,9 @@ const Button = forwardRef(function Button(
 
   const label = isLoading && loadingText ? loadingText : children;
 
-  const isDisabledElement = Tag !== 'button' && isDisabled;
+  /* The attribute would take the focus away from the button that people just pressed, so while
+     it loads, only assistive technology hears that it is disabled, and its click is stopped. */
+  const isDisabledElement = isDisabled && (Tag !== 'button' || !disabled);
   const elementProps: Record<string, unknown> = { ...rest };
 
   /* Without an address, no key, menu or assistive technology can follow the link. The role
@@ -213,7 +215,7 @@ const Button = forwardRef(function Button(
     elementProps.tabIndex ??= 0;
   }
 
-  /* Pressing Enter on a link is a click too, and so is a press by assistive technology. */
+  /* Pressing Enter on a link or in a form is a click too, and so is a press by assistive technology. */
   const stopClick = (event: React.MouseEvent) => event.preventDefault();
 
   return (
@@ -223,7 +225,7 @@ const Button = forwardRef(function Button(
       type={typeAttr}
       className={classes}
       style={getOwnColorStyle(colors, elementProps.style as React.CSSProperties)}
-      disabled={Tag === 'button' ? isDisabled : undefined}
+      disabled={Tag === 'button' ? disabled : undefined}
       aria-disabled={isDisabledElement ? true : undefined}
       aria-busy={isLoading ? true : undefined}
       data-own-accent={typeof accent === 'string' ? accent : undefined}

@@ -1,8 +1,9 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
 import { Input } from './Input';
 import {
   FormControl,
@@ -29,13 +30,13 @@ describe('Input — rendering', () => {
     expect(screen.getByRole('textbox')).toHaveClass('superui-input');
   });
 
-  it('applies the default size class superui-input--md', () => {
+  it('applies the default size class superui-input--medium', () => {
     render(<Input aria-label="field" />);
-    expect(screen.getByRole('textbox')).toHaveClass('superui-input--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-input--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['small', 'medium', 'large'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Input aria-label="field" size={size} />);
       expect(screen.getByRole('textbox')).toHaveClass(`superui-input--${size}`);
@@ -308,7 +309,7 @@ describe('Input — accessibility', () => {
 
 describe('Input — buttons', () => {
   function Search({ onChange, ...rest }: Partial<React.ComponentProps<typeof Input>>) {
-    const [value, setValue] = React.useState('raku');
+    const [value, setValue] = React.useState('report');
     return (
       <Input
         aria-label="Search"
@@ -343,7 +344,7 @@ describe('Input — buttons', () => {
   });
 
   it('clears a field that keeps its own text', async () => {
-    render(<Input aria-label="Search" clearable defaultValue="raku" />);
+    render(<Input aria-label="Search" clearable defaultValue="report" />);
     await userEvent.click(screen.getByRole('button', { name: 'Clear input' }));
     expect(screen.getByRole('textbox')).toHaveValue('');
     await userEvent.type(screen.getByRole('textbox'), 'a');
@@ -356,7 +357,7 @@ describe('Input — buttons', () => {
   });
 
   it('shows and hides the password', async () => {
-    render(<Input aria-label="Password" type="password" revealable defaultValue="celadon" />);
+    render(<Input aria-label="Password" type="password" revealable defaultValue="sunny-day" />);
     const field = screen.getByLabelText('Password');
     const button = screen.getByRole('button', { name: 'Show password' });
     expect(field).toHaveAttribute('type', 'password');
@@ -379,5 +380,29 @@ describe('Input — buttons', () => {
     expect(field).toHaveAccessibleDescription('Loading');
     await userEvent.type(field, 'a');
     expect(field).toHaveValue('a');
+  });
+});
+
+/* ─── A word at the end ──────────────────────────────────────────────────────── */
+
+describe('Input — a word at an end', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('makes room for as much as it needs', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(31);
+    const { container, rerender } = render(<Input aria-label="Price" leftElement="about" rightElement="EUR" />);
+    const field = container.firstElementChild as HTMLElement;
+    expect(field.style.getPropertyValue('--superui-input-start-width')).toBe('31px');
+    expect(field.style.getPropertyValue('--superui-input-end-width')).toBe('31px');
+    rerender(<Input aria-label="Price" />);
+    const resolve = createStyleResolver(['Input/Input.css']);
+    expect(resolve(screen.getByRole('textbox'), 'padding-inline')).not.toContain('--superui-input');
+  });
+
+  it('keeps the Clear button beside it', () => {
+    render(<Input aria-label="Price" clearable defaultValue="24" rightElement="EUR" />);
+    const resolve = createStyleResolver(['Input/Input.css']);
+    expect(resolve(screen.getByRole('button').parentElement as Element, 'inset-inline-end')).toContain('--superui-input-end-width');
+    expect(resolve(screen.getByRole('textbox'), 'padding-inline-end')).toContain('--superui-input-end-width');
   });
 });

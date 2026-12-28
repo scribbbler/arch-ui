@@ -27,7 +27,7 @@
   margin: 0;
   appearance: none;
   border: var(--border-width-control) solid var(--color-field-border);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-field-bg);
   color: var(--color-field-text);
   font-family: inherit;
@@ -46,13 +46,13 @@
   }
 }
 
-.superui-timepicker--compact .superui-timepicker__input {
+.superui-timepicker--small .superui-timepicker__input {
   block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-timepicker--default .superui-timepicker__input {
+.superui-timepicker--medium .superui-timepicker__input {
   block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -121,20 +121,20 @@
   inset-inline-start: 0;
   inset-inline-end: 0;
   z-index: var(--z-semantic-dropdown);
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
   background-color: var(--color-surface-overlay);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-component-lg);
+  border: var(--border-width-default) solid var(--color-border-floating);
+  border-radius: var(--radius-component-large);
+  box-shadow: var(--shadow-component-large);
   max-block-size: var(--timepicker-max-height);
   overflow-y: auto;
-  padding-block: var(--spacing-component-xs);
+  padding-block: var(--spacing-component-xsmall);
 }
 
 /* The same height as above, where the padding and border are added to it */
 .superui-timepicker__dropdown[popover] {
   max-block-size: calc(
-    var(--timepicker-max-height) + 2 * var(--spacing-component-xs) + 2 * var(--border-width-default)
+    var(--timepicker-max-height) + 2 * var(--spacing-component-xsmall) + 2 * var(--border-width-default)
   );
 }
 
@@ -147,16 +147,16 @@
   z-index: var(--z-semantic-dropdown);
   box-sizing: border-box;
   inline-size: var(--timepicker-wheel-width);
-  margin-block-start: var(--spacing-component-xs);
-  padding: var(--spacing-component-md);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  margin-block-start: var(--spacing-component-xsmall);
+  padding: var(--spacing-component-medium);
+  border: var(--border-width-default) solid var(--color-border-floating);
+  border-radius: var(--radius-component-large);
   background-color: var(--color-surface-overlay);
-  box-shadow: var(--shadow-component-lg);
+  box-shadow: var(--shadow-component-large);
 }
 
 .superui-timepicker__wheel .superui-wheel {
-  margin-block-end: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-medium);
 }
 
 /* ─── Option ─────────────────────────────────────────────────────────────────── */
@@ -167,10 +167,11 @@
   box-sizing: border-box;
   background: none;
   border: none;
-  padding-block: var(--spacing-component-sm);
-  padding-inline: var(--spacing-control-padding-x-small);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
+  min-block-size: var(--size-control-medium);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-field-padding-x);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
@@ -179,7 +180,7 @@
 
 .superui-timepicker__option--selected {
   background-color: var(--color-background-selected);
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* See-through layers, so they also show on the chosen option. */
@@ -227,7 +228,7 @@
 
 /* Room for the icon, so text never runs under it. */
 .superui-timepicker--has-icon .superui-timepicker__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
@@ -249,6 +250,7 @@
 /* ─── Length, next to an end time ────────────────────────────────────────────── */
 
 .superui-timepicker__length {
-  margin-inline-start: var(--spacing-control-gap);
+  /* On both sides, because these words can run the other way than the list. */
+  margin-inline: var(--spacing-control-gap);
   color: var(--color-text-subtle);
 }

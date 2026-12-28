@@ -146,8 +146,8 @@
       "description": "Lines between cells."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "sm",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "small",
       "description": "Space in the cells."
     },
     "isStriped": {
@@ -223,7 +223,7 @@
     ],
     "dont": [
       "Do not use DataTable for a few facts to compare. Use Table.",
-      "Do not hide row actions until people point at the row. Touch and keyboard users would miss them.",
+      "Do not hide row actions on your own until people point at the row. Use showRowActions: with 'hover' they still show for touch and keyboard.",
       "Do not put more than two buttons in renderRowActions. Use a menu.",
       "Do not pin more than two columns. On a small screen they scroll along with the rest."
     ]
@@ -231,15 +231,15 @@
   "examples": [
     {
       "title": "Search, sort and filter",
-      "code": "<DataTable caption=\"Firings\" columns={columns} data={firings} sortable isSearchable />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} sortable isSearchable />"
     },
     {
       "title": "Select and act",
-      "code": "<DataTable caption=\"Firings\" columns={columns} data={firings} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"mini\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"xsmall\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
     },
     {
       "title": "Thousands of rows",
-      "code": "<DataTable caption=\"Firings\" columns={columns} data={firings} maxHeight=\"480px\" isSearchable />"
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} maxHeight=\"480px\" isSearchable />"
     }
   ],
   "relatedComponents": [
@@ -260,7 +260,7 @@
     "color-border-strong",
     "color-text-default",
     "color-text-subtle",
-    "radius-component-sm",
+    "radius-component-small",
     "size-column-medium",
     "size-container-small",
     "size-container-xsmall",
@@ -268,10 +268,10 @@
     "size-control-large",
     "size-control-medium",
     "size-icon-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap-small",
     "spacing-field-label-gap",
     "spacing-focus-offset",
@@ -297,12 +297,15 @@
     "table-row-layer-hover",
     "table-row-selected",
     "table-row-striped",
-    "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height",
     "typography-scale-paragraph-xsmall-font-size",
     "typography-scale-paragraph-xsmall-line-height",
     "z-semantic-raised",
-    "z-semantic-sticky"
+    "z-semantic-sticky",
+    "color-background-subtle",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-line-height",
+    "table-name-width"
   ]
 }

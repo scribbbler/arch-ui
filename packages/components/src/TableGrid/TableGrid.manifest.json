@@ -44,8 +44,8 @@
       "description": "Moves between cells with the arrow keys. Only for cells people edit. Needs TableGridRow."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "sm",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "small",
       "description": "Controls cell padding density."
     },
     "lines": {
@@ -93,20 +93,22 @@
     "border-width-focus",
     "color-background-default",
     "color-border-focus",
-    "color-border-strong",
     "color-text-default",
     "size-control-large",
+    "size-control-small",
+    "size-control-xsmall",
     "spacing-focus-offset",
     "table-border",
     "table-divider",
     "table-header-text",
+    "table-header-weight",
     "table-padding-x",
     "table-padding-y-large",
     "table-padding-y-medium",
     "table-padding-y-small",
     "table-radius",
-    "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "z-semantic-raised"
   ]
 }

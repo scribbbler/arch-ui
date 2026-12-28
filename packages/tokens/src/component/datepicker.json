@@ -34,7 +34,7 @@
       "$type": "dimension"
     },
     "shadow": {
-      "$value": "{shadow.floating.lg}",
+      "$value": "{shadow.floating.large}",
       "$type": "shadow"
     },
     "cell-size-small": {

@@ -29,13 +29,13 @@ describe('Textarea — rendering', () => {
     expect(screen.getByRole('textbox')).toHaveClass('superui-textarea');
   });
 
-  it('applies default size class superui-textarea--md', () => {
+  it('applies default size class superui-textarea--medium', () => {
     render(<Textarea aria-label="notes" />);
-    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['small', 'medium', 'large'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Textarea aria-label="notes" size={size} />);
       expect(screen.getByRole('textbox')).toHaveClass(`superui-textarea--${size}`);
@@ -295,8 +295,8 @@ describe('Textarea — accessibility', () => {
 
 describe('Textarea — clear button and height', () => {
   it.each([
-    ['keeps its own text', { defaultValue: 'Raku' }],
-    ['is controlled', { value: 'Raku' }],
+    ['keeps its own text', { defaultValue: 'Draft' }],
+    ['is controlled', { value: 'Draft' }],
   ])('clears with one change when it %s', async (_name, props) => {
     const onChange = vi.fn((e: React.ChangeEvent<HTMLTextAreaElement>) => e.target.value);
     render(<Textarea aria-label="Note" clearable onChange={onChange} {...props} />);

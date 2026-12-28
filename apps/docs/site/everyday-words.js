@@ -12,7 +12,7 @@ export default {
   'components/badge': ['red dot', 'number', 'unread'],
   'components/banner': ['news', 'notice'],
   'components/breadcrumbs': ['path', 'where am I', 'trail'],
-  'components/button': ['press', 'save', 'submit', 'click'],
+  'components/button': ['press', 'save', 'submit', 'click', 'mini button'],
   'components/calendar': ['dates', 'month'],
   'components/button-group': ['toolbar'],
   'components/card': ['box', 'tile'],

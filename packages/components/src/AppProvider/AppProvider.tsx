@@ -27,7 +27,7 @@ const NO_WORDS: LocaleProviderProps['locale'] = {};
  * One wrapper around an app, for its look, its words and its layers.
  *
  * @example
- * <AppProvider theme={kilnStreet} locale={german}>
+ * <AppProvider theme={ownTheme} locale={german}>
  *   <App />
  * </AppProvider>
  */

@@ -173,7 +173,7 @@ export function FileList({
                 {status === 'failed' && onRetry && (
                   <Button
                     kind="tertiary"
-                    size="compact"
+                    size="small"
                     disabled={isDisabled}
                     aria-label={labels.retryFile(item.name)}
                     onClick={() => onRetry(item)}
@@ -184,7 +184,7 @@ export function FileList({
               </div>
               {isUploading && (
                 <ProgressBar
-                  size="sm"
+                  size="small"
                   label={`${labels.uploading} ${item.name}`}
                   indeterminate={!hasProgress}
                   value={item.progress}
@@ -195,7 +195,7 @@ export function FileList({
               <Button
                 /* On top of a picture it needs a background. */
                 kind={layout === 'grid' ? 'secondary' : 'tertiary'}
-                size="compact"
+                size="small"
                 shape="square"
                 className="superui-file-upload__remove"
                 disabled={isDisabled}

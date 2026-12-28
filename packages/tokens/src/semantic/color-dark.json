@@ -182,6 +182,14 @@
       "on-surface": {
         "$value": "{color.white-alpha.450}",
         "$type": "color"
+      },
+      "floating": {
+        "$value": "{color.gray-dark.300}",
+        "$type": "color"
+      },
+      "raised": {
+        "$value": "{color.accent.dark.border}",
+        "$type": "color"
       }
     },
     "feedback": {

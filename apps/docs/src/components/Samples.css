@@ -4,11 +4,10 @@
 .docs-sample {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-component-lg);
-  margin-block: var(--spacing-component-lg);
-  padding: var(--spacing-component-xl);
+  gap: var(--spacing-component-large);
+  padding: var(--spacing-component-xlarge);
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }
 
 .docs-sample--row {
@@ -21,15 +20,51 @@
   max-inline-size: var(--size-container-medium);
 }
 
+/* A field keeps room for what comes after it. The last thing in an example has nothing after it. */
+:is(.docs-sample, .docs-named-sample) > .superui-form-control:last-child,
+.docs-guidance__example .superui-form-control {
+  margin-block-end: 0;
+}
+
+/* As wide as a phone */
+.docs-sample--phone > * {
+  inline-size: 100%;
+  max-inline-size: var(--size-container-small);
+  margin-inline: auto;
+}
+
+/* A photo behind everything else */
+.docs-sample--photo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+}
+
+.docs-sample--photo > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The name is above its example, so that all names are on one line. */
+.docs-named-sample {
+  min-inline-size: 0;
+}
+
+.docs-named-sample__name {
+  margin-block-end: var(--spacing-component-small);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
 /* A color, with room to see it */
 .docs-swatch {
   min-block-size: var(--size-slot-large);
-}
-
-/* Two blocks with one step of space between them */
-.docs-block {
-  inline-size: var(--size-slot-xsmall);
-  block-size: var(--size-slot-xsmall);
 }
 
 /* Lines */
@@ -44,41 +79,6 @@
 
 .docs-line--focus {
   border-block-start: var(--border-width-focus) solid var(--color-border-focus);
-}
-
-/* A shape that crosses the row */
-.docs-motion {
-  position: relative;
-  block-size: var(--size-icon-xlarge);
-  border-radius: var(--radius-component-full);
-  background: var(--color-background-subtle);
-}
-
-.docs-motion__dot {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: var(--size-icon-xlarge);
-  block-size: var(--size-icon-xlarge);
-  border-radius: var(--radius-component-full);
-  background: var(--color-accent-fill);
-  transition: inset-inline-start var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
-}
-
-.docs-motion--moved .docs-motion__dot {
-  inset-inline-start: calc(100% - var(--size-icon-xlarge));
-}
-
-.docs-motion--fast .docs-motion__dot {
-  transition-duration: var(--motion-semantic-duration-fast);
-}
-
-.docs-motion--slow .docs-motion__dot {
-  transition-duration: var(--motion-semantic-duration-slow);
-}
-
-.docs-motion--slower .docs-motion__dot {
-  transition-duration: var(--motion-semantic-duration-slower);
 }
 
 /* A drawing in place of a photo */

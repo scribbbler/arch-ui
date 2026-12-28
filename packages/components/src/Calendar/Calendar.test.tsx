@@ -26,6 +26,17 @@ describe('Calendar', () => {
     expect(dayButton('Monday, March 16, 2026').closest('[role="gridcell"]')).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('has lists of months and years with little space, so both fit in one line on a phone', () => {
+    render(<Calendar aria-label="Class date" defaultMonth={march(1)} />);
+    const resolve = createStyleResolver(['Select/Select.css', 'Calendar/Calendar.css']);
+    const list = screen.getByRole('combobox', { name: 'Month' });
+    expect(resolve(list, 'padding-inline')).toBe(
+      'var(--spacing-component-small) calc(var(--spacing-component-small) + var(--size-icon-medium) + var(--spacing-component-xsmall))'
+    );
+    const arrow = list.parentElement?.querySelector('.superui-select__chevron') as Element;
+    expect(resolve(arrow, 'inset-inline-end')).toBe('var(--spacing-component-small)');
+  });
+
   it('leaves the day to the app when the app keeps it', async () => {
     render(<Calendar aria-label="A" value={march(12)} />);
     await userEvent.click(dayButton('Monday, March 16, 2026'));
@@ -85,14 +96,14 @@ describe('Calendar', () => {
         aria-label="A"
         defaultMonth={march(1)}
         isDateBlocked={(date) => date.getDate() === 9}
-        quickChoices={[{ label: 'Workshop', value: () => march(20) }, { label: 'Blocked', value: march(9) }]}
+        quickChoices={[{ label: 'Meeting', value: () => march(20) }, { label: 'Blocked', value: march(9) }]}
         onChange={onChange}
       />
     );
     expect(dayButton('Blocked')).toBeDisabled();
-    await userEvent.click(dayButton('Workshop'));
+    await userEvent.click(dayButton('Meeting'));
     expect(onChange).toHaveBeenCalledWith(march(20));
-    expect(dayButton('Workshop')).toHaveAttribute('aria-pressed', 'true');
+    expect(dayButton('Meeting')).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('speaks another language, with its first day of the week', () => {
@@ -180,7 +191,7 @@ describe('Calendar styles', () => {
   it('never cuts off a month or a year, and puts them on two lines without room', () => {
     /* The styles of Select come first, as in an app. A test has no layout, so this checks the rules. */
     const withSelect = createStyleResolver(['Select/Select.css', 'Calendar/Calendar.css']);
-    render(<Calendar aria-label="A" locale="de" cellSize="compact" defaultValue={march(12)} />);
+    render(<Calendar aria-label="A" locale="de" cellSize="small" defaultValue={march(12)} />);
     const month = screen.getByRole('combobox', { name: 'Month' });
     expect(withSelect(month, 'min-inline-size')).toBe('max-content');
     expect(withSelect(month.parentElement as Element, 'flex')).toBe('1 0 auto');

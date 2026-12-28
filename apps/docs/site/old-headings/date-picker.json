@@ -1,0 +1,11 @@
+{
+  "let-people-type": "typing",
+  "ask-for-a-start-and-an-end": "range",
+  "add-a-time": "date-and-time",
+  "spin-a-wheel": "wheel",
+  "wait-for-apply": "apply-button",
+  "change-only-one-date": "locked-date",
+  "speak-their-language": "language",
+  "code/types": "variants",
+  "panel": "corners"
+}

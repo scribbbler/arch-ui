@@ -1,7 +1,7 @@
 {
   "tile": {
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "border": {
@@ -13,7 +13,7 @@
       "$type": "color"
     },
     "bg-selected": {
-      "$value": "{color.accent.subtle}",
+      "$value": "{color.surface.raised}",
       "$type": "color"
     },
     "padding": {

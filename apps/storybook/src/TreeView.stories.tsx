@@ -71,9 +71,9 @@ export const WithSelection: Story = {
   },
 };
 
-function StudioTree(props: Omit<React.ComponentProps<typeof TreeView>, 'items'>) {
-  const [open, setOpen] = useState(['glazes', 'celadon']);
-  const [selected, setSelected] = useState('blue');
+function FilesTree(props: Omit<React.ComponentProps<typeof TreeView>, 'items'>) {
+  const [open, setOpen] = useState(['photos', 'events']);
+  const [selected, setSelected] = useState('picnic');
   const node = (id: string, label: string, rest: Partial<TreeNode> = {}): TreeNode => ({
     id,
     label,
@@ -82,33 +82,33 @@ function StudioTree(props: Omit<React.ComponentProps<typeof TreeView>, 'items'>)
   });
   return (
     <TreeView
-      aria-label="Recipes"
+      aria-label="Files"
       {...props}
       selectedId={selected}
       onSelect={setSelected}
       onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])}
       items={[
-        node('glazes', 'Glazes', {
+        node('photos', 'Photos', {
           endEnhancer: <Badge>{12}</Badge>,
           children: [
-            node('celadon', 'Celadon', {
+            node('events', 'Events', {
               children: [
-                node('blue', 'Blue celadon', { endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }),
-                node('green', 'Green celadon', { endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }),
+                node('picnic', 'Summer picnic', { endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }),
+                node('party', 'Winter party', { endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }),
               ],
             }),
-            node('shino', 'Shino'),
+            node('products', 'Products'),
           ],
         }),
-        node('clays', 'Clays', { children: [node('stoneware', 'Stoneware')] }),
+        node('invoices', 'Invoices', { children: [node('march', 'March')] }),
       ]}
     />
   );
 }
 
-export const Guides: Story = { args: { items: [] }, render: () => <StudioTree showGuides /> };
+export const Guides: Story = { args: { items: [] }, render: () => <FilesTree showGuides /> };
 
 export const OwnIcons: Story = {
   args: { items: [] },
-  render: () => <StudioTree showGuides keepClosed openIcon={<FolderOpenIcon />} closedIcon={<FolderIcon />} />,
+  render: () => <FilesTree showGuides keepClosed openIcon={<FolderOpenIcon />} closedIcon={<FolderIcon />} />,
 };

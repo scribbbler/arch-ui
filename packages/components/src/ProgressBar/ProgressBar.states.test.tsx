@@ -12,19 +12,19 @@ const parts = () =>
 
 describe('ProgressBar — own start and end', () => {
   it('fills by the share between them, and is done at the end', () => {
-    const { rerender } = render(<ProgressBar label="Kiln" min={20} max={220} value={70} showLabel />);
+    const { rerender } = render(<ProgressBar label="Oven" min={20} max={220} value={70} showLabel />);
     expect(bar().style.getPropertyValue('--superui-progress-value')).toBe('25%');
     expect(bar()).toHaveAttribute('aria-valuenow', '70');
     expect(bar()).toHaveAttribute('aria-valuemin', '20');
     expect(bar()).toHaveAttribute('aria-valuemax', '220');
     expect(bar()).toHaveAttribute('aria-valuetext', '25%');
     expect(bar()).not.toHaveClass('superui-progressbar--success');
-    rerender(<ProgressBar label="Kiln" min={20} max={220} value={300} />);
+    rerender(<ProgressBar label="Oven" min={20} max={220} value={300} />);
     expect(bar()).toHaveClass('superui-progressbar--success');
   });
 
   it('gives its words the share and the value', () => {
-    render(<ProgressBar label="Kiln" max={200} value={50} showLabel labels={{ value: (percent, value) => `${value} degrees, ${percent}` }} />);
+    render(<ProgressBar label="Oven" max={200} value={50} showLabel labels={{ value: (percent, value) => `${value} degrees, ${percent}` }} />);
     expect(screen.getByText('50 degrees, 25')).toBeInTheDocument();
     expect(bar()).toHaveAttribute('aria-valuetext', '50 degrees, 25');
   });
@@ -35,13 +35,13 @@ describe('ProgressBar — own start and end', () => {
   });
 
   it('says nothing extra for a plain percentage', () => {
-    render(<ProgressBar label="Kiln" value={40} />);
+    render(<ProgressBar label="Oven" value={40} />);
     expect(bar()).not.toHaveAttribute('aria-valuetext');
   });
 
   it('is empty when start and end are the same, and keeps a style', () => {
     const style = { order: 1 };
-    render(<ProgressBar label="Kiln" min={5} max={5} value={5} style={style} />);
+    render(<ProgressBar label="Oven" min={5} max={5} value={5} style={style} />);
     expect(bar().style.getPropertyValue('--superui-progress-value')).toBe('0%');
     expect(bar().style.order).toBe('1');
   });

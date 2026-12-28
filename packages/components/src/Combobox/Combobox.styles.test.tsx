@@ -82,9 +82,39 @@ describe('Combobox styles', () => {
   it.each(themes)('has readable options in %s, also when chosen and highlighted', (theme) => {
     const layers = [
       'var(--color-surface-overlay)',
-      'var(--color-background-selected)',
       'var(--color-background-active)',
     ];
     expect(contrast('var(--color-text-default)', layers, theme)).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('marks the chosen option with a check, and only the highlighted one with a fill', async () => {
+    renderCombobox({ value: 'ca', filterOptions: false });
+    await userEvent.click(screen.getByRole('combobox'));
+    const [us, ca] = screen.getAllByRole('option');
+    expect(ca.querySelector('.superui-combobox__check')).toBeInTheDocument();
+    expect(us.querySelector('.superui-combobox__check')).toBeNull();
+    expect(resolveStyle(ca, 'font-weight')).toBe('');
+    us.className = 'superui-combobox__option superui-combobox__option--focused';
+    ca.className = 'superui-combobox__option superui-combobox__option--selected';
+    expect(resolveStyle(us, 'background-color')).toBe('var(--color-background-active)');
+    expect(resolveStyle(ca, 'background-color')).not.toContain('selected');
+  });
+});
+
+describe('Combobox with little room', () => {
+  it('keeps the icons on the line of the text, and lets chosen tags go on to a new one', () => {
+    const { box, input } = renderCombobox({ clearable: true, defaultValue: 'us' });
+    expect(resolveStyle(box, 'flex-wrap')).toBe('nowrap');
+    expect(resolveStyle(input, 'min-inline-size')).toMatch(/^0(px)?$/);
+  });
+
+  it('wraps with tags', () => {
+    const { box } = renderCombobox({ multi: true, defaultValue: ['us', 'ca'] });
+    expect(resolveStyle(box, 'flex-wrap')).toBe('wrap');
+  });
+
+  it('stays as high as it says with a Clear button in the smallest size', () => {
+    renderCombobox({ size: 'xsmall', clearable: true, defaultValue: 'us' });
+    expect(resolveStyle(document.querySelector('.superui-combobox__clear-btn') as Element, 'margin-block')).toContain('-1');
   });
 });

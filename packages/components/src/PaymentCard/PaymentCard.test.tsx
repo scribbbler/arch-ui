@@ -41,7 +41,7 @@ describe('PaymentCard — rendering', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('PaymentCard — sizes', () => {
-  const sizes = ['mini', 'compact', 'default', 'large'] as const;
+  const sizes = ['xsmall', 'small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {

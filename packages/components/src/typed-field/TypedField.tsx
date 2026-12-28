@@ -42,7 +42,7 @@ export function TypedField({ children, isTyping, isReadOnly, status, clear, onCl
       {count > 0 && (
         <span className="superui-typed-field__end">
           {clear && (
-            <Button kind="tertiary" shape="circle" size="mini" aria-label={clear} onClick={onClear}>
+            <Button kind="tertiary" shape="circle" size="xsmall" aria-label={clear} onClick={onClear}>
               <CloseIcon />
             </Button>
           )}
@@ -51,7 +51,7 @@ export function TypedField({ children, isTyping, isReadOnly, status, clear, onCl
             <Button
               kind="tertiary"
               shape="circle"
-              size="mini"
+              size="xsmall"
               aria-label={opener.label}
               aria-haspopup={opener.popup}
               aria-expanded={opener.isOpen}

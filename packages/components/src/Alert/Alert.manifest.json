@@ -58,7 +58,7 @@
     "actionPlacement": {
       "type": "'beside' | 'below'",
       "default": "below",
-      "description": "Where the actions go: under the text, or next to it. In a narrow window they are always under it."
+      "description": "Where the actions go: under the text, or next to it. Next to it, they go under the text when it gets too narrow."
     },
     "onClose": {
       "type": "() => void",
@@ -78,7 +78,7 @@
     "labels": {
       "type": "Partial<AlertLabels>",
       "default": "{ dismiss: 'Close' }",
-      "description": "Override default labels for internationalisation. AlertLabels: { dismiss: string }."
+      "description": "Your own words, for example in another language. AlertLabels: { dismiss: string }."
     },
     "className": {
       "type": "string",
@@ -116,30 +116,29 @@
     "color-feedback-danger-border",
     "color-feedback-danger-strong",
     "color-feedback-danger-strong-text",
-    "color-feedback-danger-text",
     "color-feedback-info-bg",
     "color-feedback-info-border",
     "color-feedback-info-strong",
     "color-feedback-info-strong-text",
-    "color-feedback-info-text",
     "color-feedback-success-bg",
     "color-feedback-success-border",
     "color-feedback-success-strong",
     "color-feedback-success-strong-text",
-    "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-border",
     "color-feedback-warning-strong",
     "color-feedback-warning-strong-text",
-    "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-info",
     "color-icon-success",
     "color-icon-warning",
+    "color-text-default",
+    "size-container-xsmall",
     "size-icon-large",
     "size-target-minimum",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "typography-emphasis-strong",
     "typography-scale-paragraph-small-font-size",

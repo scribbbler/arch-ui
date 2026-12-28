@@ -65,7 +65,7 @@ describe('PhoneInput — country code', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('PhoneInput — sizes', () => {
-  const sizes = ['mini', 'compact', 'default', 'large'] as const;
+  const sizes = ['xsmall', 'small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {

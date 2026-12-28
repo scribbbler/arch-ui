@@ -8,9 +8,9 @@
   align-items: center;
   gap: var(--page-control-gap);
   inline-size: fit-content;
-  padding-block: var(--spacing-component-xs);
-  padding-inline: var(--spacing-component-md);
-  border-radius: var(--radius-component-lg);
+  padding-block: var(--spacing-control-gap);
+  padding-inline: var(--spacing-component-medium);
+  border-radius: var(--radius-component-large);
 }
 
 /* ─── Background protection kind ───────────────────────────────────────────── */
@@ -38,11 +38,13 @@
   position: relative;
 }
 
-/* Touch target */
-.superui-page-control__dot::before {
+/* A larger area to press than the dot you see. It meets the areas beside it halfway, and
+   stays inside the row. The active dot does nothing, so it needs none. */
+.superui-page-control__dot:not(.superui-page-control__dot--active)::before {
   content: '';
   position: absolute;
-  inset: calc(-1 * var(--spacing-component-sm));
+  inset-block: calc(-1 * var(--spacing-control-gap));
+  inset-inline: calc(var(--page-control-gap) / -2);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -73,33 +75,26 @@
   cursor: not-allowed;
 }
 
-/* ─── Medium size ──────────────────────────────────────────────────────────── */
-
-.superui-page-control--md .superui-page-control__dot {
-  inline-size: var(--size-mark-small);
-  block-size: var(--size-mark-small);
-}
-
 /* ─── Small size ───────────────────────────────────────────────────────────── */
 
-.superui-page-control--sm .superui-page-control__dot {
+.superui-page-control--small .superui-page-control__dot {
   inline-size: var(--size-mark-xsmall);
   block-size: var(--size-mark-xsmall);
 }
 
-.superui-page-control--sm {
+.superui-page-control--small {
   gap: var(--spacing-control-gap-small);
 }
 
 /* ─── Large size ───────────────────────────────────────────────────────────── */
 
-.superui-page-control--lg .superui-page-control__dot {
+.superui-page-control--large .superui-page-control__dot {
   inline-size: var(--page-control-dot-size-large);
   block-size: var(--page-control-dot-size-large);
 }
 
 /* The small dots at the ends grow along. */
-.superui-page-control--lg .superui-page-control__dot--end[class] {
+.superui-page-control--large .superui-page-control__dot--end[class] {
   inline-size: var(--page-control-dot-size);
   block-size: var(--page-control-dot-size);
 }
@@ -117,19 +112,9 @@
   background-color: var(--color-accent-control-hover);
 }
 
-/* ─── Inverse kind ─────────────────────────────────────────────────────────── */
-
-.superui-page-control--inverse .superui-page-control__dot--active {
-  background-color: var(--color-icon-inverse);
-}
-
-.superui-page-control--inverse .superui-page-control__dot:not(.superui-page-control__dot--active) {
-  background-color: var(--color-background-inverse);
-}
-
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */
 /* The browser removes fills, and the dots are nothing else. The class names are there more
-   than once, so this wins over hover and the inverse kind too. */
+   than once, so this wins over hover too. */
 
 @media (forced-colors: active) {
   .superui-page-control .superui-page-control__dot.superui-page-control__dot.superui-page-control__dot {

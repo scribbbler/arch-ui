@@ -37,8 +37,8 @@
       "description": "Called when the modal should close."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'full'",
+      "default": "medium",
       "description": "Controls the max-width of the modal panel."
     },
     "closeOnOverlayClick": {
@@ -105,7 +105,7 @@
         "labels": {
           "type": "Partial<ModalLabels>",
           "default": "{ close: 'Close' }",
-          "description": "Override default labels for internationalisation. ModalLabels: { close: string }."
+          "description": "Your own words, for example in another language. ModalLabels: { close: string }."
         }
       }
     },
@@ -146,7 +146,6 @@
     "color-background-overlay",
     "color-border-focus",
     "color-text-default",
-    "color-text-subtle",
     "modal-bg",
     "modal-padding",
     "modal-radius",
@@ -157,16 +156,17 @@
     "modal-width-xlarge",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "radius-component-sm",
-    "size-icon-large",
-    "size-icon-small",
+    "radius-component-medium",
+    "size-control-small",
+    "size-icon-medium",
     "size-target-minimum",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-xl",
-    "spacing-container-gap-medium",
-    "spacing-control-padding-x-large",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-control-gap",
     "spacing-focus-offset",
+    "spacing-inline-xsmall",
     "typography-family-heading",
     "typography-scale-heading-small-font-size",
     "typography-scale-heading-small-font-weight",

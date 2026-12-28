@@ -29,7 +29,7 @@
       },
       {
         "name": "count",
-        "description": "Such as '2 of 4'. Only with several steps.",
+        "description": "Such as '2 of 4'. Always there with several steps, and never with one.",
         "required": false
       },
       {
@@ -132,7 +132,7 @@
   },
   "usage": {
     "do": [
-      "Keep it to 3 to 5 steps.",
+      "Three steps are good, and five the most. For one new thing, use one step.",
       "Let people start it again, such as from a help page.",
       "Remember who has seen it, in your app."
     ],
@@ -145,7 +145,7 @@
   "examples": [
     {
       "title": "Tour",
-      "code": "<Tour isOpen={isOpen} onClose={() => setIsOpen(false)} steps={[{ title: 'Find a class', content: 'Search by day or teacher.', target: '#search' }]} />"
+      "code": "<Tour isOpen={isOpen} onClose={() => setIsOpen(false)} steps={[{ title: 'Find an order', content: 'Search by name or date.', target: '#search' }]} />"
     }
   ],
   "relatedComponents": [
@@ -166,9 +166,9 @@
     "motion-semantic-easing-enter",
     "size-icon-medium",
     "size-overlay-max-height",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "tour-bg",
     "tour-border",

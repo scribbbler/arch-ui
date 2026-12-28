@@ -28,13 +28,18 @@
     },
     "separator": {
       "type": "ReactNode",
-      "default": "/",
-      "description": "The separator rendered between breadcrumb items. Defaults to a forward slash."
+      "default": "<ChevronRightIcon />",
+      "description": "The separator rendered between breadcrumb items. Defaults to a small arrow, which turns around in a right-to-left page."
     },
     "hasLastSeparator": {
       "type": "boolean",
       "default": "false",
       "description": "When true, there is a separator after the last item too."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Names this trail, such as \"Order steps\", when a page has more than one. Defaults to \"Breadcrumbs navigation\"."
     },
     "className": {
       "type": "string",
@@ -51,7 +56,7 @@
     "dont": [
       "Do not use breadcrumbs for single-level sites — they add noise without value.",
       "Do not make the last item a link — it must be a span with aria-current=\"page\".",
-      "Do not provide more than 5-6 items — truncate intermediate levels if the hierarchy is deep."
+      "Do not provide more than 5-6 items. Use short names: a long path goes on to a second line, and no level is left out."
     ]
   },
   "tokens": [
@@ -64,7 +69,8 @@
     "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-sm",
+    "radius-component-small",
+    "size-icon-small",
     "spacing-focus-offset",
     "typography-emphasis-medium"
   ]

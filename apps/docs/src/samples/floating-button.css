@@ -1,0 +1,44 @@
+/* Room on a photo for buttons in its corners. */
+.docs-floating-space {
+  inline-size: 100%;
+  block-size: var(--size-container-xsmall);
+}
+
+/* Free space at the end of a page, so that a floating button never covers the last thing on it. */
+.docs-floating-end {
+  block-size: calc(var(--floating-button-size-medium) + var(--floating-button-offset));
+}
+
+/* The page scrolls below the button, and the button stays. */
+.docs-floating-frame {
+  position: relative;
+  inline-size: 100%;
+}
+
+/* Three buttons on top of each other. */
+.docs-floating-stack {
+  display: grid;
+  justify-items: end;
+  gap: var(--spacing-component-medium);
+}
+
+.docs-floating-stack,
+.docs-floating-in-corner {
+  position: absolute;
+  inset-block-end: var(--floating-button-offset);
+  inset-inline-end: var(--floating-button-offset);
+}
+
+/* On the bar at the bottom, where it should never be. */
+.docs-floating-on-bar {
+  position: absolute;
+  inset-block-end: var(--spacing-component-small);
+  inset-inline-end: var(--spacing-component-small);
+}
+
+/* Between the corner and the bar. */
+.docs-floating-above-bar {
+  position: absolute;
+  inset-block-end: calc(100% + var(--floating-button-offset));
+  inset-inline-end: var(--floating-button-offset);
+}

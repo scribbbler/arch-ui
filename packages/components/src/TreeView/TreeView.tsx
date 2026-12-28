@@ -1,4 +1,6 @@
 import React, { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import '../page-styles/pageStyles.css';
 import './TreeView.css';
 
@@ -202,7 +204,7 @@ function TreeNodeItem({
       >
         {hasChildren && (
           <span className="superui-tree-view__toggle" aria-hidden="true">
-            {isExpanded ? (openIcon ?? '\u25BE') : (closedIcon ?? '\u25B8')}
+            {isExpanded ? (openIcon ?? <KeyboardArrowDownIcon />) : (closedIcon ?? <ChevronRightIcon className="superui-tree-view__arrow" />)}
           </span>
         )}
         {!hasChildren && <span className="superui-tree-view__toggle-spacer" />}

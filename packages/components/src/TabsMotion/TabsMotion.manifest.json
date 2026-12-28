@@ -5,8 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "tablist",
-    "keyboardInteraction": ["ArrowLeft", "ArrowRight", "Home", "End"],
-    "ariaAttributes": ["aria-selected", "aria-orientation"],
+    "keyboardInteraction": [
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End"
+    ],
+    "ariaAttributes": [
+      "aria-selected",
+      "aria-orientation"
+    ],
     "notes": [
       "Each tab is a button with role='tab' inside a role='tablist' container.",
       "Arrow keys navigate between tabs. Home and End jump to first and last tab.",
@@ -19,7 +27,7 @@
     "tabs": {
       "type": "TabMotionItem[]",
       "required": true,
-      "description": "Array of tab definitions. Each item has a unique 'key' and a 'label' (ReactNode)."
+      "description": "Array of tab definitions. Each item has a unique 'key' and a 'label' (ReactNode). Optional are an icon before the label ('artwork'), and another one while the tab is open ('activeArtwork'), such as the filled one."
     },
     "activeKey": {
       "type": "string",
@@ -55,6 +63,7 @@
     ]
   },
   "tokens": [
+    "border-width-divider",
     "border-width-focus",
     "color-border-focus",
     "color-text-default",
@@ -63,8 +72,8 @@
     "motion-semantic-duration-slow",
     "motion-semantic-easing-default",
     "motion-semantic-easing-linear",
-    "spacing-component-lg",
-    "spacing-component-sm",
+    "spacing-component-large",
+    "spacing-component-small",
     "tabs-divider",
     "tabs-indicator",
     "tabs-indicator-width",

@@ -9,20 +9,20 @@
   width: 100%;
 }
 
-.superui-textarea-wrapper--xs {
-  --superui-textarea-padding: var(--spacing-component-xs);
+.superui-textarea-wrapper--xsmall {
+  --superui-textarea-padding: var(--spacing-component-xsmall);
 }
 
-.superui-textarea-wrapper--sm {
-  --superui-textarea-padding: var(--spacing-component-sm);
+.superui-textarea-wrapper--small {
+  --superui-textarea-padding: var(--spacing-component-small);
 }
 
-.superui-textarea-wrapper--md {
+.superui-textarea-wrapper--medium {
   --superui-textarea-padding: var(--spacing-field-padding-y);
 }
 
-.superui-textarea-wrapper--lg {
-  --superui-textarea-padding: var(--spacing-component-lg);
+.superui-textarea-wrapper--large {
+  --superui-textarea-padding: var(--spacing-component-large);
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────────────── */
@@ -39,7 +39,7 @@
   margin: 0;
   appearance: none;
   border: var(--border-width-control) solid var(--color-field-border);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-field-bg);
   color: var(--color-field-text);
   caret-color: var(--color-field-text);
@@ -61,22 +61,22 @@
 
 /* ─── Sizes ─────────────────────────────────────────────────────────────────────── */
 
-.superui-textarea--xs {
+.superui-textarea--xsmall {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-textarea--sm {
+.superui-textarea--small {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-textarea--md {
+.superui-textarea--medium {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.superui-textarea--lg {
+.superui-textarea--large {
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
@@ -166,16 +166,17 @@
 .superui-textarea-wrapper .superui-textarea__clear {
   position: absolute;
   inset-block-start: 0;
-  inset-inline-end: var(--spacing-control-gap-small);
+  /* The cross is as far from the edge as any other icon. */
+  inset-inline-end: calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2);
   inline-size: var(--size-control-xsmall);
   min-inline-size: 0;
   block-size: var(--size-control-xsmall);
   min-block-size: 0;
 }
 
-.superui-textarea__clear svg {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+.superui-textarea-wrapper .superui-textarea__clear.superui-button svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-textarea__trailing-icon {
@@ -195,56 +196,56 @@
 
 /* Centered on the first line of text. */
 
-.superui-textarea-wrapper--xs .superui-textarea__clear {
+.superui-textarea-wrapper--xsmall .superui-textarea__clear {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-xsmall-line-height) - var(--size-control-xsmall)) / 2
   );
 }
 
-.superui-textarea-wrapper--xs .superui-textarea__trailing-icon {
+.superui-textarea-wrapper--xsmall .superui-textarea__trailing-icon {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-xsmall-line-height) - var(--size-icon-medium)) / 2
   );
 }
 
-.superui-textarea-wrapper--sm .superui-textarea__clear {
+.superui-textarea-wrapper--small .superui-textarea__clear {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-small-line-height) - var(--size-control-xsmall)) / 2
   );
 }
 
-.superui-textarea-wrapper--sm .superui-textarea__trailing-icon {
+.superui-textarea-wrapper--small .superui-textarea__trailing-icon {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-small-line-height) - var(--size-icon-medium)) / 2
   );
 }
 
-.superui-textarea-wrapper--md .superui-textarea__clear {
+.superui-textarea-wrapper--medium .superui-textarea__clear {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-medium-line-height) - var(--size-control-xsmall)) / 2
   );
 }
 
-.superui-textarea-wrapper--md .superui-textarea__trailing-icon {
+.superui-textarea-wrapper--medium .superui-textarea__trailing-icon {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-medium-line-height) - var(--size-icon-medium)) / 2
   );
 }
 
-.superui-textarea-wrapper--lg .superui-textarea__clear {
+.superui-textarea-wrapper--large .superui-textarea__clear {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-large-line-height) - var(--size-control-xsmall)) / 2
   );
 }
 
-.superui-textarea-wrapper--lg .superui-textarea__trailing-icon {
+.superui-textarea-wrapper--large .superui-textarea__trailing-icon {
   margin-block-start: calc(
     var(--border-width-control) + var(--superui-textarea-padding) +
       (var(--typography-scale-paragraph-large-line-height) - var(--size-icon-medium)) / 2
@@ -252,11 +253,11 @@
 }
 
 .superui-textarea-wrapper--clearable .superui-textarea {
-  padding-inline-end: calc(var(--spacing-control-gap-small) + var(--size-control-xsmall) + var(--spacing-control-gap-small));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-textarea-wrapper--has-icon .superui-textarea {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-textarea-wrapper--has-icon.superui-textarea-wrapper--clearable .superui-textarea__clear {

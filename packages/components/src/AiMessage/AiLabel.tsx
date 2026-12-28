@@ -14,7 +14,7 @@ export interface AiLabelProps extends React.HTMLAttributes<HTMLSpanElement> {
  * Says in words that AI made something. Put it next to the thing it is about.
  *
  * @example
- * <p><AiLabel /> Suggested title: Wheel throwing for beginners</p>
+ * <p><AiLabel /> Suggested title: Sales in March</p>
  */
 const AiLabel = forwardRef<HTMLSpanElement, AiLabelProps>(function AiLabel(
   { children, className, ...rest },

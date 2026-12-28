@@ -42,27 +42,27 @@ export const Disabled: Story = {
   },
 };
 
-const clays = ['Stoneware', 'Porcelain', 'Earthenware', 'Raku', 'Paper clay', 'Terracotta', 'Bone china', 'Ball clay'].map(
+const teams = ['Support', 'Product', 'Design', 'Research', 'Marketing', 'Training', 'Billing', 'Accounts'].map(
   (label) => ({ id: label, label })
 );
 
 export const Filters: Story = {
-  args: { tags: clays },
+  args: { tags: teams },
   render: () => (
-    <TagGroup aria-label="Clay" selectionMode="multiple" defaultSelected={['Raku', 'Stoneware']} size="medium" tags={clays} />
+    <TagGroup aria-label="Team" selectionMode="multiple" defaultSelected={['Research', 'Support']} size="medium" tags={teams} />
   ),
 };
 
 export const OneLine: Story = {
-  args: { tags: clays },
+  args: { tags: teams },
   render: () => (
-    <TagGroup aria-label="Clay" selectionMode="single" defaultSelected={['Raku']} overflow="scroll" size="medium" tags={clays} />
+    <TagGroup aria-label="Team" selectionMode="single" defaultSelected={['Research']} overflow="scroll" size="medium" tags={teams} />
   ),
 };
 
 export const DisabledFilters: Story = {
-  args: { tags: clays },
+  args: { tags: teams },
   render: () => (
-    <TagGroup aria-label="Clay" selectionMode="multiple" defaultSelected={['Raku']} disabled tags={clays} />
+    <TagGroup aria-label="Team" selectionMode="multiple" defaultSelected={['Research']} disabled tags={teams} />
   ),
 };

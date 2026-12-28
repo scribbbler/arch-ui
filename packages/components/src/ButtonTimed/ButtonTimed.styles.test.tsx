@@ -13,7 +13,7 @@ import { ButtonTimed, type ButtonTimedKind, type ButtonTimedSize } from './Butto
 const stylesheets = ['Button/Button.css', 'ButtonTimed/ButtonTimed.css'];
 const resolveStyle = createStyleResolver(stylesheets);
 
-const sizes: ButtonTimedSize[] = ['mini', 'compact', 'default', 'large'];
+const sizes: ButtonTimedSize[] = ['xsmall', 'small', 'medium', 'large'];
 
 const layer = (token: string) => (token ? `linear-gradient(var(--${token}) 0 0)` : 'none');
 const quietLayers = { rest: '', hover: 'color-background-hover', pressed: 'color-background-active' };

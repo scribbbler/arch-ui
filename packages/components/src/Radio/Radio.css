@@ -22,27 +22,15 @@
 
 /* ─── Radio wrapper ──────────────────────────────────────────────────────────── */
 
+/* Only what you see can be pressed. A larger area would cover the choice above.
+   In a group, the space between the choices belongs to them. See decision 0062. */
 .superui-radio {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: var(--radio-gap);
   cursor: pointer;
-  margin-block: var(--spacing-component-sm);
   position: relative;
-  isolation: isolate;
-}
-
-/* A see-through layer keeps the clickable area 44px tall. It sits behind the
-   label, so a link in the label still works. */
-.superui-radio::before {
-  content: '';
-  position: absolute;
-  z-index: var(--z-semantic-behind);
-  inset-inline: 0;
-  inset-block-start: 50%;
-  block-size: 100%;
-  min-block-size: var(--size-target-minimum);
-  transform: translateY(-50%);
+  min-block-size: var(--size-control-xxsmall);
 }
 
 .superui-radio--label-start {
@@ -51,10 +39,17 @@
 
 .superui-radio--label-top {
   flex-direction: column-reverse;
+  align-items: center;
 }
 
 .superui-radio--label-bottom {
   flex-direction: column;
+  align-items: center;
+}
+
+.superui-radio--label-top .superui-radio__circle,
+.superui-radio--label-bottom .superui-radio__circle {
+  margin-block-start: 0;
 }
 
 .superui-radio--label-top .superui-radio__label,
@@ -63,7 +58,7 @@
 }
 
 .superui-radio-group--horizontal .superui-radio {
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 .superui-radio--disabled {
@@ -91,6 +86,8 @@
   box-sizing: border-box;
   inline-size: var(--radio-size);
   block-size: var(--radio-size);
+  /* Centers the circle on the first line of the label. */
+  margin-block-start: calc((var(--typography-scale-paragraph-medium-line-height) - var(--radio-size)) / 2);
   border: var(--radio-border-width) solid var(--radio-border);
   border-radius: var(--radio-radius);
   background-color: var(--radio-bg);
@@ -202,6 +199,7 @@
 
 .superui-radio__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
 }
@@ -222,7 +220,7 @@
 
 .superui-radio-group--horizontal .superui-radio__description {
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

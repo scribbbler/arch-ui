@@ -3,7 +3,7 @@ import { useClearWithParent } from '../field/useClearWithParent';
 import { useFormReset } from '../field/useFormReset';
 import { useInputMask } from '../input-mask';
 import { Input } from '../Input';
-import { INPUT_SIZES, useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
+import { useDefaultName, type CardFieldProps } from '../PaymentCard/cardField';
 import { useWords } from '../Locale/useWords';
 import { PAYMENT_CARD_EXPIRY_WORDS } from './PaymentCardExpiry.labels';
 
@@ -50,7 +50,7 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
       value,
       defaultValue = '',
       onChange,
-      size = 'default',
+      size = 'medium',
       error = false,
       placeholder,
       onKeyDown,
@@ -97,7 +97,7 @@ const PaymentCardExpiry = forwardRef<HTMLInputElement, PaymentCardExpiryProps>(
         /* Also for apps without TypeScript. */
         name={undefined}
         ref={inputRef}
-        size={INPUT_SIZES[size]}
+        size={size}
         aria-label={name}
         placeholder={words.placeholder}
         autoComplete="cc-exp"

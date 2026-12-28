@@ -7,7 +7,7 @@ const items = [{ title: 'Care', content: <a href="/care">Read more</a> }, { titl
 
 describe('Accordion looks', () => {
   it('can be compact and inset, with another heading level', () => {
-    const { container } = render(<Accordion items={items} size="compact" variant="inset" headingLevel={4} />);
+    const { container } = render(<Accordion items={items} density="compact" variant="inset" headingLevel={4} />);
     expect(container.firstChild).toHaveClass('superui-accordion--compact', 'superui-accordion--inset');
     expect(screen.getAllByRole('heading', { level: 4 })).toHaveLength(2);
   });

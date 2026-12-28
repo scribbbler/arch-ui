@@ -115,10 +115,10 @@ describe('MobileHeader — forwardRef', () => {
 
 describe('MobileHeader — level', () => {
   it.each(['small', 'large'] as const)('is a level 1 heading, or the one you give, when %s', (titleSize) => {
-    const { rerender } = render(<MobileHeader title="Kilns" titleSize={titleSize} />);
-    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Kilns');
-    rerender(<MobileHeader title="Kilns" titleSize={titleSize} level={2} />);
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Kilns');
+    const { rerender } = render(<MobileHeader title="Cafés" titleSize={titleSize} />);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Cafés');
+    rerender(<MobileHeader title="Cafés" titleSize={titleSize} level={2} />);
+    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Cafés');
     expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
   });
 });

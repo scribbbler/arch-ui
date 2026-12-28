@@ -82,18 +82,23 @@
     "progress-steps-marker-text-active",
     "progress-steps-marker-text-error",
     "radius-component-full",
+    "size-container-small",
     "size-icon-small",
-    "spacing-component-lg",
-    "spacing-component-sm",
-    "spacing-component-xl",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
     "spacing-container-gap-medium",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-medium-font-weight",
     "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
     "typography-scale-paragraph-large-font-size",
     "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height"
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

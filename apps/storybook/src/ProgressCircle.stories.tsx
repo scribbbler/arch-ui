@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button, Countdown, Inline, ProgressCircle, ProgressPill } from '@superuikit/components';
-import { LocalFireDepartmentIcon } from '@superuikit/icons/LocalFireDepartmentIcon';
+import { LocalShippingIcon } from '@superuikit/icons/LocalShippingIcon';
 
 const meta = {
   title: 'Indicators and Status/ProgressCircle',
@@ -23,13 +23,13 @@ export const Failed: Story = { args: { status: 'failed' } };
 export const Paused: Story = { args: { status: 'paused', size: 'large', showValue: true } };
 export const UnknownLength: Story = { args: { indeterminate: true } };
 export const OwnIcon: Story = {
-  args: { label: 'Heating the kiln', size: 'large', showLabel: true, children: <LocalFireDepartmentIcon /> },
+  args: { label: 'Delivering your order', size: 'large', showLabel: true, children: <LocalShippingIcon /> },
 };
 export const OnAPhoto: Story = { args: { hasBackground: true, showValue: true } };
 
 export const Pill: Story = {
   render: () => (
-    <Inline gap="spacing-component-lg" wrap>
+    <Inline gap="spacing-component-large" wrap>
       <ProgressPill label="Uploading" value={35} showValue size="small" />
       <ProgressPill label="Uploading" value={55} showValue />
       <ProgressPill label="Uploading" value={70} showValue size="large" />
@@ -39,7 +39,7 @@ export const Pill: Story = {
 
 export const PillStates: Story = {
   render: () => (
-    <Inline gap="spacing-component-lg" wrap>
+    <Inline gap="spacing-component-large" wrap>
       <ProgressPill label="Uploaded" value={100} />
       <ProgressPill label="Upload" value={50} showValue status="failed" />
       <ProgressPill label="Upload" value={50} showValue status="paused" />
@@ -47,23 +47,23 @@ export const PillStates: Story = {
   ),
 };
 
-const HoldWheel = () => {
+const HoldSeat = () => {
   const [timeLeft, setTimeLeft] = useState(75);
   const [isPaused, setIsPaused] = useState(true);
   return (
-    <Inline gap="spacing-component-lg" wrap>
+    <Inline gap="spacing-component-large" wrap>
       <Countdown
-        label="We hold your wheel"
+        label="We hold your seat"
         size="large"
         duration={120}
         timeLeft={timeLeft}
         onTimeLeftChange={setTimeLeft}
         isPaused={isPaused}
       />
-      <Button kind="secondary" size="compact" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
+      <Button kind="secondary" size="small" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
         I need more time
       </Button>
-      <Button kind="tertiary" size="compact" onClick={() => setIsPaused((on) => !on)}>
+      <Button kind="tertiary" size="small" onClick={() => setIsPaused((on) => !on)}>
         {isPaused ? 'Start' : 'Pause'}
       </Button>
     </Inline>
@@ -71,17 +71,17 @@ const HoldWheel = () => {
 };
 
 /** Starts paused, so that pictures of this story don't change. */
-export const TimeLeft: Story = { render: () => <HoldWheel /> };
+export const TimeLeft: Story = { render: () => <HoldSeat /> };
 
 export const TimeLeftPill: Story = {
-  render: () => <Countdown label="Wheel held" shape="pill" duration={120} defaultTimeLeft={65} isPaused />,
+  render: () => <Countdown label="Seat held" shape="pill" duration={120} defaultTimeLeft={65} isPaused />,
 };
 
 export const WarningAndOwnColor: Story = {
   render: () => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-lg)' }}>
-      <ProgressCircle label="Kiln almost full" tone="warning" value={92} showValue />
-      <ProgressPill label="Kiln almost full" tone="warning" value={92} showValue />
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-component-large)' }}>
+      <ProgressCircle label="Storage almost full" tone="warning" value={92} showValue />
+      <ProgressPill label="Storage almost full" tone="warning" value={92} showValue />
       <ProgressCircle label="Purple progress" accent="purple" value={40} showValue />
       <ProgressPill label="Purple progress" accent="purple" value={40} showValue />
     </div>

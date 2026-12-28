@@ -1,7 +1,3 @@
-.icon-search {
-  margin-block: var(--spacing-24);
-}
-
 .icon-search__label {
   display: block;
   margin-block-end: var(--spacing-8);
@@ -14,7 +10,7 @@
   padding-block: var(--spacing-12);
   padding-inline: var(--spacing-16);
   border: var(--border-width-default) solid var(--color-border-strong);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-background-default);
   color: var(--color-text-default);
   font: inherit;
@@ -26,17 +22,21 @@
 }
 
 .icon-search__status {
-  min-block-size: var(--spacing-24);
-  margin-block: var(--spacing-8);
+  margin: 0;
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
+}
+
+/* The line is always there, so that screen readers hear a change. Without words it takes no room. */
+.icon-search__status:not(:empty) {
+  margin-block-start: var(--spacing-8);
 }
 
 .icon-search__results {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-column-medium)), 1fr));
   gap: var(--spacing-8);
-  margin: 0;
+  margin: var(--spacing-8) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -49,7 +49,7 @@
   margin: 0;
   padding: var(--spacing-16);
   border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 .icon-search__drawings {

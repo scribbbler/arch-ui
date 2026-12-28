@@ -10,34 +10,34 @@
   align-items: center;
   flex-direction: row;
   --superui-avatar-group-size: var(--size-media-medium);
-  --superui-avatar-group-overlap: var(--spacing-component-sm);
+  --superui-avatar-group-overlap: var(--spacing-component-small);
 }
 
 /* ─── Size variants ──────────────────────────────────────────────────────────── */
 
 .superui-avatar-group--xsmall {
   --superui-avatar-group-size: var(--size-media-xsmall);
-  --superui-avatar-group-overlap: var(--spacing-component-xs);
+  --superui-avatar-group-overlap: var(--spacing-component-xsmall);
 }
 .superui-avatar-group--small {
   --superui-avatar-group-size: var(--size-media-small);
-  --superui-avatar-group-overlap: var(--spacing-component-sm);
+  --superui-avatar-group-overlap: var(--spacing-component-small);
 }
 .superui-avatar-group--medium {
   --superui-avatar-group-size: var(--size-media-medium);
-  --superui-avatar-group-overlap: var(--spacing-component-sm);
+  --superui-avatar-group-overlap: var(--spacing-component-small);
 }
 .superui-avatar-group--large {
   --superui-avatar-group-size: var(--size-media-large);
-  --superui-avatar-group-overlap: var(--spacing-component-md);
+  --superui-avatar-group-overlap: var(--spacing-component-medium);
 }
 .superui-avatar-group--xlarge {
   --superui-avatar-group-size: var(--size-media-xlarge);
-  --superui-avatar-group-overlap: var(--spacing-component-lg);
+  --superui-avatar-group-overlap: var(--spacing-component-large);
 }
 .superui-avatar-group--xxlarge {
   --superui-avatar-group-size: var(--size-media-xxlarge);
-  --superui-avatar-group-overlap: var(--spacing-component-xl);
+  --superui-avatar-group-overlap: var(--spacing-component-xlarge);
 }
 
 /* ─── Individual items ───────────────────────────────────────────────────────── */

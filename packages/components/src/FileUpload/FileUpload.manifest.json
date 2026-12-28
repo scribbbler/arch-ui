@@ -19,7 +19,7 @@
     "notes": [
       "The hidden <input type='file'> receives focus — screen readers announce it as a file upload button.",
       "The label's for/id association means clicking or activating the visible zone opens the file dialog.",
-      "Disabled state hides the input from keyboard navigation and reduces visual opacity.",
+      "Disabled state hides the input from keyboard navigation and shows the disabled colors.",
       "The error message (file too large) has role='alert'. It starts with a warning triangle, which screen readers skip.",
       "Focus indicator is applied to the hidden input via :focus-visible, with a visible outline on the drop zone.",
       "Refused files are announced with role=\"alert\". Added, uploaded, failed and removed files are announced politely.",
@@ -141,7 +141,7 @@
     "hover": "Dashed border using color-border-strong, muted background.",
     "dragover": "Solid border using color-border-focus, muted background highlight.",
     "error": "Solid border using color-border-danger, danger background tint.",
-    "disabled": "Reduced opacity, cursor: not-allowed, drag events blocked."
+    "disabled": "Disabled colors, cursor: not-allowed, drag events blocked."
   },
   "usage": {
     "do": [
@@ -151,7 +151,7 @@
       "Check the files on the server too.",
       "Pass signal to the request, so a removed file stops.",
       "Use useFileUploads, or keep items yourself.",
-      "Use layout=\"grid\" when people choose by looking, such as photos of a pot."
+      "Use layout=\"grid\" when people choose by looking, such as photos of a product."
     ],
     "dont": [
       "Do not suppress the native file dialog — some users rely on it exclusively.",
@@ -189,23 +189,26 @@
     "file-upload-tile-width",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-lg",
-    "radius-component-md",
+    "radius-component-large",
+    "radius-component-medium",
     "size-control-small",
     "size-icon-medium",
     "size-icon-small",
     "size-icon-xlarge",
     "size-media-medium",
     "size-media-small",
-    "spacing-component-lg",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-container-gap-medium",
     "spacing-control-gap-small",
+    "spacing-control-padding-x-small",
     "spacing-focus-offset",
-    "spacing-inline-xs",
+    "spacing-inline-xsmall",
     "typography-emphasis-medium",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
     "typography-scale-label-small-font-size",
     "typography-scale-label-small-line-height",
     "typography-scale-paragraph-medium-font-size",

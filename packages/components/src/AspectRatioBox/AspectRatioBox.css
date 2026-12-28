@@ -9,7 +9,7 @@
   aspect-ratio: var(--superui-aspect-ratio, 1);
   overflow: hidden;
   background-color: var(--color-background-default);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 .superui-aspect-ratio-box__inner {

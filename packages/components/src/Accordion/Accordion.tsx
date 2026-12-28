@@ -14,12 +14,12 @@ export interface AccordionItem {
   disabled?: boolean;
 }
 
-export type AccordionSize = 'default' | 'compact';
+export type AccordionDensity = 'default' | 'compact';
 export type AccordionVariant = 'default' | 'inset';
 
 export interface AccordionProps {
   /** 'compact' has smaller text and less space, for settings and side panels. Defaults to 'default'. */
-  size?: AccordionSize;
+  density?: AccordionDensity;
   /** 'inset' draws one box with round corners around the sections. Defaults to 'default'. */
   variant?: AccordionVariant;
   /** The heading level of the titles in the page outline. Defaults to 3. */
@@ -71,7 +71,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     arrowPlacement = 'end',
     disabled = false,
     onChange,
-    size = 'default',
+    density = 'default',
     variant = 'default',
     headingLevel = 3,
     className,
@@ -117,7 +117,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
 
   const classes = [
     'superui-accordion',
-    size === 'compact' && 'superui-accordion--compact',
+    density === 'compact' && 'superui-accordion--compact',
     variant === 'inset' && 'superui-accordion--inset',
     arrowPlacement === 'start' && 'superui-accordion--arrow-start',
     disabled ? 'superui-accordion--disabled' : '',
@@ -158,8 +158,9 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
             </Heading>
             <div
               id={panelId}
-              role="region"
-              aria-labelledby={triggerId}
+              /* A closed one is empty, so it is no part of the page to go to. */
+              role={isOpen ? 'region' : undefined}
+              aria-labelledby={isOpen ? triggerId : undefined}
               className="superui-accordion__panel"
               data-open={isOpen ? 'true' : 'false'}
             >

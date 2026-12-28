@@ -67,14 +67,14 @@ describe('ButtonTimed — kind variants', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('ButtonTimed — sizes', () => {
-  it('defaults to default size', () => {
+  it('defaults to medium size', () => {
     render(<ButtonTimed initialTime={5} onTimeout={vi.fn()}>Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--default');
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--medium');
   });
 
-  it('applies compact size class', () => {
-    render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} size="compact">Go</ButtonTimed>);
-    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--compact');
+  it('applies small size class', () => {
+    render(<ButtonTimed initialTime={5} onTimeout={vi.fn()} size="small">Go</ButtonTimed>);
+    expect(screen.getByRole('button')).toHaveClass('superui-button-timed--small');
   });
 
   it('applies large size class', () => {

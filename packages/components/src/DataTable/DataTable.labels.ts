@@ -17,7 +17,7 @@ export interface DataTableLabels {
   closeFilters: string;
   /** Takes out every filter and the search. */
   clearAll: string;
-  /** Names the start of a range, such as "Cone from". */
+  /** Names the start of a range, such as "Tasks from". */
   from: (column: string) => string;
   /** Names the end of a range. */
   to: (column: string) => string;
@@ -50,7 +50,7 @@ export interface DataTableLabels {
   half: (half: number) => string;
   /** What screen readers say for the small bars above a range. */
   bars: (low: string, high: string, most: string) => string;
-  /** On the tag of a filter, such as "Kiln: Large". */
+  /** On the tag of a filter, such as "Team: Design". */
   filter: (column: string, value: string) => string;
 
   /* ─── Rows ───── */
@@ -89,7 +89,7 @@ const countRows = (count: number) => `${write(count)} ${count === 1 ? 'row' : 'r
 
 export const DEFAULT_LABELS: DataTableLabels = {
   ...TABLE_LOADING,
-  emptyState: 'No rows match the filter criteria defined.',
+  emptyState: 'No rows to show.',
 
   search: 'Search',
   filters: (count) => (count ? `Filters (${count})` : 'Filters'),

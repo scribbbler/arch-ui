@@ -167,20 +167,20 @@ describe('in one field', () => {
 
 describe('how the calendar looks', () => {
   it('puts a mark with words on a day', () => {
-    render(<Calendar aria-label="Classes" value={march(4)} getDayMark={(date) => (date.getDate() === 9 ? '2 classes' : null)} />);
-    const marked = day(/March 9, 2026, 2 classes$/);
+    render(<Calendar aria-label="Meetings" value={march(4)} getDayMark={(date) => (date.getDate() === 9 ? '2 meetings' : null)} />);
+    const marked = day(/March 9, 2026, 2 meetings$/);
     expect(marked.querySelector('.superui-datepicker__day-mark')).not.toBeNull();
     expect(document.querySelectorAll('.superui-datepicker__day-mark')).toHaveLength(1);
   });
 
   it('can have smaller days', () => {
     const resolveStyle = createStyleResolver(['Calendar/Calendar.css']);
-    render(<Calendar aria-label="Classes" value={march(4)} cellSize="compact" />);
+    render(<Calendar aria-label="Meetings" value={march(4)} cellSize="small" />);
     expect(resolveStyle(day(/March 4, /), 'block-size')).toBe('var(--size-control-small)');
   });
 
   it('can stack the months, with both buttons at the top', () => {
-    render(<Calendar aria-label="Classes" value={march(4)} months={3} monthLayout="stacked" showMonthLists={false} />);
+    render(<Calendar aria-label="Meetings" value={march(4)} months={3} monthLayout="stacked" showMonthLists={false} />);
     expect(screen.getAllByRole('grid')).toHaveLength(3);
     const first = screen.getByText('March 2026').parentElement;
     expect(first).toContainElement(button('Previous month'));
@@ -249,7 +249,7 @@ describe('a locked date with a time', () => {
 });
 
 it('keeps the days of another month readable', () => {
-  render(<Calendar aria-label="Classes" value={march(4)} />);
+  render(<Calendar aria-label="Meetings" value={march(4)} />);
   const outside = document.querySelector('.superui-datepicker__day--outside:not(:disabled)') as Element;
   const getStyle = createStyleResolver(['Calendar/Calendar.css'], { queries: { '(width < 1024px)': false } });
   expect(getStyle(outside, 'color')).toBe('var(--datepicker-cell-text-outside)');

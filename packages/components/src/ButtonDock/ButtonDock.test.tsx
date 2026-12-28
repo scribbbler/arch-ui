@@ -76,14 +76,21 @@ describe('ButtonDock — position', () => {
     render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
     expect(dock()).toHaveClass('superui-button-dock--sticky');
   });
+
+  it('keeps its place in the page when sticky, so it covers nothing at the end', () => {
+    const getStyle = createStyleResolver(['ButtonDock/ButtonDock.css']);
+    render(<ButtonDock position="sticky" primaryAction={<button>Save</button>} />);
+    expect(getStyle(dock() as HTMLElement, 'position')).toBe('sticky');
+    expect(getStyle(dock() as HTMLElement, 'inset-block-end')).toBe('0px');
+  });
 });
 
 /* ─── Accessibility ──────────────────────────────────────────────────────────── */
 
 describe('ButtonDock — accessibility', () => {
   it('is not the footer of the page, so it can be next to one', async () => {
-    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Studio</footer></>);
-    expect(screen.getByRole('contentinfo')).toHaveTextContent('Studio');
+    const { container } = render(<><ButtonDock primaryAction={<button>Save</button>} /><footer>Contact</footer></>);
+    expect(screen.getByRole('contentinfo')).toHaveTextContent('Contact');
     expect(dock()).not.toHaveAttribute('role');
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -135,6 +142,15 @@ describe('ButtonDock — layout', () => {
     expect(getStyle(actions, 'justify-content')).toBe('space-between');
     expect(getStyle(group, 'flex-direction')).toBe('row');
     expect(getStyle(primary, 'inline-size')).toBe('auto');
+  });
+
+  it('makes more actions with full width as wide as their words in a wide dock', () => {
+    render(<ButtonDock moreActions={<button className="superui-button superui-button--full-width">Print</button>} />);
+    const sheets = ['ButtonDock/ButtonDock.css', 'Button/Button.css'];
+    const wide = createStyleResolver(sheets, { queries: { '(width >= 600px)': true } });
+    const narrow = createStyleResolver(sheets, { queries: { '(width >= 600px)': false } });
+    expect(wide(screen.getByText('Print'), 'inline-size')).toBe('auto');
+    expect(narrow(screen.getByText('Print'), 'inline-size')).not.toBe('auto');
   });
 
   it('keeps the primary action first in tab order', async () => {

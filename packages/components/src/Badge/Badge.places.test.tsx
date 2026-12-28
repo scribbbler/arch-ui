@@ -22,7 +22,7 @@ describe('Badge — places', () => {
   it('stays inside when asked', () => {
     render(<Badge placement="topRight" isInside>3</Badge>);
     expect(resolveStyle(badge(), 'transform')).toBe('none');
-    expect(resolveStyle(badge(), '--superui-badge-inset')).toBe('var(--spacing-component-sm)');
+    expect(resolveStyle(badge(), '--superui-badge-inset')).toBe('var(--spacing-component-small)');
   });
 
   it('has no place without placement', () => {

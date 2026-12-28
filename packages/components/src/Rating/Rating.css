@@ -24,7 +24,7 @@
   padding: 0;
   margin-block: 0;
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
   cursor: pointer;
   transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
   position: relative;
@@ -33,6 +33,11 @@
 
 .superui-rating__star:last-of-type {
   margin-inline-end: 0;
+}
+
+/* Small stars stay together. */
+.superui-rating--small .superui-rating__star:not(:last-of-type) {
+  margin-inline-end: var(--spacing-component-xsmall);
 }
 
 /* Focus */
@@ -54,16 +59,6 @@
 /* Empty star. Lighter than a filled star in both themes. */
 .superui-rating__star:not(.superui-rating__star--filled) {
   color: var(--rating-icon);
-}
-
-/* Selected state */
-.superui-rating__star--selected {
-  transform: scale(var(--size-scale-selected));
-}
-
-/* Faces are easy to tell apart, so the chosen one grows less. */
-.superui-rating__star--face.superui-rating__star--selected {
-  transform: scale(var(--size-scale-selected-subtle));
 }
 
 .superui-rating__star--readonly {
@@ -97,18 +92,18 @@
 .superui-rating--compact {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
   color: var(--color-text-default);
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
 }
 
-.superui-rating--compact.superui-rating--sm {
+.superui-rating--compact.superui-rating--small {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
 }
 
-.superui-rating--compact.superui-rating--lg {
+.superui-rating--compact.superui-rating--large {
   font-size: var(--typography-scale-label-large-font-size);
   line-height: var(--typography-scale-label-large-line-height);
 }
@@ -130,15 +125,15 @@
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.superui-rating--sm .superui-rating__star {
+.superui-rating--small .superui-rating__star {
   font-size: var(--size-icon-small);
 }
 
-.superui-rating--md .superui-rating__star {
+.superui-rating--medium .superui-rating__star {
   font-size: var(--rating-icon-size);
 }
 
-.superui-rating--lg .superui-rating__star {
+.superui-rating--large .superui-rating__star {
   font-size: var(--size-icon-xlarge);
 }
 

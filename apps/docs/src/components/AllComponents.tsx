@@ -50,7 +50,7 @@ export default function AllComponents(): React.ReactElement {
   const count = found ? found.length : componentPages.length;
 
   return (
-    <div className="docs-all">
+    <div className="docs-flow">
       <div className="docs-all__tools">
         <Input
           type="search"
@@ -84,7 +84,7 @@ export default function AllComponents(): React.ReactElement {
       {!found &&
         view === 'group' &&
         groupPages(componentPages).map(({ label, parent, pages }) => (
-          <section key={label} aria-labelledby={toId(label)}>
+          <section key={label} className="docs-flow" aria-labelledby={toId(label)}>
             <Heading as={parent ? 'h3' : 'h2'} id={toId(label)}>
               {label}
             </Heading>

@@ -3,14 +3,16 @@
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
+/* Only what you see can be pressed. A larger area would cover the choice above.
+   In a group, the space between the choices belongs to them. See decision 0062. */
 .superui-checkbox-v2 {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--checkbox-gap);
   cursor: pointer;
   user-select: none;
-  min-block-size: var(--size-target-minimum);
   position: relative;
+  min-block-size: var(--size-control-xxsmall);
 }
 
 .superui-checkbox-v2--disabled {
@@ -43,7 +45,7 @@
   block-size: var(--checkbox-size);
   /* Centers the box on the first line of the label. */
   margin-block-start: calc(
-    var(--spacing-component-xs) + (var(--typography-scale-paragraph-medium-line-height) - var(--checkbox-size)) / 2
+    (var(--typography-scale-paragraph-medium-line-height) - var(--checkbox-size)) / 2
   );
   border: var(--checkbox-border-width) solid var(--checkbox-border);
   border-radius: var(--checkbox-radius);
@@ -147,17 +149,16 @@
 .superui-checkbox-v2__content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-control-gap-small);
-  padding-block-start: var(--spacing-component-xs);
+  gap: var(--spacing-inline-xsmall);
 }
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
 .superui-checkbox-v2__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-emphasis-regular);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
-  line-height: var(--typography-line-height-text);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
 .superui-checkbox-v2--disabled .superui-checkbox-v2__label {
@@ -170,7 +171,7 @@
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-regular);
   color: var(--color-text-subtle);
-  line-height: var(--typography-line-height-text);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 .superui-checkbox-v2--disabled .superui-checkbox-v2__description {

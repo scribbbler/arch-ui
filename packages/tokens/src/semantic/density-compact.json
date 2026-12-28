@@ -25,19 +25,19 @@
   },
   "spacing": {
     "component": {
-      "sm": {
+      "small": {
         "$value": "{spacing.6}",
         "$type": "dimension"
       },
-      "md": {
+      "medium": {
         "$value": "{spacing.8}",
         "$type": "dimension"
       },
-      "lg": {
+      "large": {
         "$value": "{spacing.12}",
         "$type": "dimension"
       },
-      "xl": {
+      "xlarge": {
         "$value": "{spacing.16}",
         "$type": "dimension"
       }
@@ -66,7 +66,7 @@
     },
     "field": {
       "padding-x": {
-        "$value": "{spacing.10}",
+        "$value": "{spacing.12}",
         "$type": "dimension"
       },
       "padding-y": {
@@ -79,6 +79,10 @@
       },
       "message-gap": {
         "$value": "{spacing.6}",
+        "$type": "dimension"
+      },
+      "icon-gap": {
+        "$value": "{spacing.8}",
         "$type": "dimension"
       }
     },

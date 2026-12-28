@@ -31,6 +31,11 @@
       "default": "undefined",
       "description": "When provided with clickable=true, renders the card as an <a> element."
     },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for a card with clickable and href. It gets the href."
+    },
     "onClick": {
       "type": "() => void",
       "default": "undefined",
@@ -86,12 +91,10 @@
     ]
   },
   "tokens": [
-    "border-width-divider",
     "border-width-focus",
     "card-bg",
     "card-border",
     "card-border-width",
-    "card-divider",
     "card-layer-active",
     "card-layer-hover",
     "card-media-size",
@@ -107,14 +110,13 @@
     "color-background-subtle",
     "color-border-focus",
     "color-text-default",
-    "radius-component-lg",
-    "spacing-component-md",
+    "radius-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "spacing-layout-edge",
     "typography-family-heading",
-    "typography-scale-heading-small-font-size",
-    "typography-scale-heading-small-font-weight",
-    "typography-scale-heading-small-line-height",
     "typography-scale-heading-xsmall-font-size",
     "typography-scale-heading-xsmall-font-weight",
     "typography-scale-heading-xsmall-line-height",

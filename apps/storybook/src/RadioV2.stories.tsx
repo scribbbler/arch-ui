@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { RadioGroup, RadioV2 } from '@superuikit/components';
+import { RadioGroup, RadioV2, Stack } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/RadioV2',
@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    label: 'Option A',
+    label: 'Every week',
     name: 'options',
     value: 'a',
   },
@@ -29,8 +29,8 @@ export const Default: Story = {
 
 export const WithDescription: Story = {
   args: {
-    label: 'Option A',
-    description: 'This is the first option with a longer description.',
+    label: 'Every week',
+    description: 'We send it on Monday morning.',
     name: 'options',
     value: 'a',
   },
@@ -38,7 +38,7 @@ export const WithDescription: Story = {
 
 export const Checked: Story = {
   args: {
-    label: 'Option A',
+    label: 'Every week',
     checked: true,
     name: 'options',
     value: 'a',
@@ -48,11 +48,10 @@ export const Checked: Story = {
 export const DefaultChecked: Story = {
   args: { label: 'Every day' },
   render: () => (
-    <fieldset>
-      <legend>Email</legend>
+    <Stack role="radiogroup" aria-label="Email" gap="spacing-component-medium">
       <RadioV2 name="email" value="daily" label="Every day" defaultChecked />
       <RadioV2 name="email" value="weekly" label="Every week" />
-    </fieldset>
+    </Stack>
   ),
 };
 
@@ -72,7 +71,7 @@ export const InRadioGroup: Story = {
 
 export const Disabled: Story = {
   args: {
-    label: 'Option A',
+    label: 'Every week',
     disabled: true,
     name: 'options',
     value: 'a',
@@ -81,7 +80,7 @@ export const Disabled: Story = {
 
 export const Error: Story = {
   args: {
-    label: 'Option A',
+    label: 'Every week',
     error: true,
     name: 'options',
     value: 'a',
@@ -89,5 +88,17 @@ export const Error: Story = {
 };
 
 export const LabelOnTop: Story = {
-  args: { value: 'matte', name: 'top', labelPlacement: 'top', label: 'Matte', description: 'Soft to touch' },
+  args: { value: 'email', name: 'top', labelPlacement: 'top', label: 'Email', description: 'We reply in a day' },
+};
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  args: { value: 'email' },
+  render: () => (
+    <Stack role="radiogroup" aria-label="Contact">
+      <RadioV2 name="contact" value="email" label="Email" />
+      <RadioV2 name="contact" value="phone" label="Phone" />
+      <RadioV2 name="contact" value="post" label="Post" />
+    </Stack>
+  ),
 };

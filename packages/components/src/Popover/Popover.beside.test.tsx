@@ -63,13 +63,13 @@ describe('Popover — name', () => {
   });
 
   it('takes a name of its own', async () => {
-    await open({ 'aria-label': 'Choose a glaze' });
-    expect(panel()).toHaveAccessibleName('Choose a glaze');
+    await open({ 'aria-label': 'Choose a color' });
+    expect(panel()).toHaveAccessibleName('Choose a color');
   });
 
   it('takes its name from a heading', async () => {
-    await open({ 'aria-labelledby': 'heading', content: <h2 id="heading">Glazes</h2> });
-    expect(panel()).toHaveAccessibleName('Glazes');
+    await open({ 'aria-labelledby': 'heading', content: <h2 id="heading">Colors</h2> });
+    expect(panel()).toHaveAccessibleName('Colors');
   });
 });
 

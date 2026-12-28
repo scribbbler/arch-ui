@@ -1,7 +1,6 @@
 {
   "allow": {
     "MapLabel.css | .superui-map-label--own-colors | --superui-map-label-fill | unknown token | var(--superui-own-background)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
-    "MapLabel.css | .superui-map-label--own-colors | --superui-map-label-edge | unknown token | var(--superui-own-text)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
     "MapLabel.css | .superui-map-label--own-colors.superui-map-label--selected | --superui-map-label-fill | unknown token | var(--superui-own-text)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
     "MapLabel.css | .superui-map-label--own-colors.superui-map-label--selected | --superui-map-label-edge | unknown token | var(--superui-own-background)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",
     "MapLabel.css | .superui-map-label--own-colors :is(.superui-map-label__bubble, .superui-map-label__detail) | color | unknown token | var(--superui-own-text)": "Colors people bring, set by getOwnColorStyle. See decision 0042.",

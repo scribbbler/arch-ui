@@ -77,9 +77,9 @@ function ClassCard() {
           </div>
         }
       >
-        <p>Wheel throwing, Tuesday at 6. Two places left.</p>
+        <p>Team meeting, Tuesday at 6. Two places left.</p>
       </SkeletonGroup>
-      <Button size="compact" kind="secondary" onClick={() => setIsLoading(!isLoading)}>
+      <Button size="small" kind="secondary" onClick={() => setIsLoading(!isLoading)}>
         {isLoading ? 'Finish loading' : 'Load again'}
       </Button>
     </div>

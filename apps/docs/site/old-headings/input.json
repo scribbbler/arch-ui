@@ -1,0 +1,11 @@
+{
+  "let-people-start-over": "clear-button",
+  "let-people-check-their-password": "password",
+  "show-that-youre-looking-something-up": "loading",
+  "add-a-hint-of-what-goes-in": "leading-and-trailing-content",
+  "leading-content": "anatomy",
+  "trailing-content": "anatomy",
+  "password-1": "password-that-people-can-show",
+  "code/password": "password-that-people-can-show",
+  "search": "search-with-a-clear-button"
+}

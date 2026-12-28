@@ -43,13 +43,13 @@
       "description": "Called when the user navigates to a new page. Receives the target page number."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "compact",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "small",
       "description": "Size of the page buttons."
     },
     "shape": {
       "type": "'circle' | 'square'",
-      "default": "circle",
+      "default": "square",
       "description": "Shape of the page buttons."
     },
     "showFirstLast": {
@@ -60,12 +60,12 @@
     "siblingCount": {
       "type": "number",
       "default": 1,
-      "description": "Number of page buttons to show on each side of the current page before showing an ellipsis."
+      "description": "Number of page buttons to show on each side of the current page before showing an ellipsis. When the row doesn't fit on one line, it shows fewer."
     },
     "hasPagePicker": {
       "type": "boolean",
       "default": "false",
-      "description": "People pick the page from a list instead of numbers in a row."
+      "description": "People pick the page from a list instead of numbers in a row. When that doesn't fit on one line, the buttons to the first and last page go away, then the number of pages, and then the list itself: only the current page is left."
     },
     "pageSizes": {
       "type": "number[]",
@@ -86,7 +86,12 @@
     "labels": {
       "type": "Partial<PaginationLabels>",
       "default": "{ pagination: 'Pagination', firstPage: 'Go to first page', previousPage: 'Go to previous page', nextPage: 'Go to next page', lastPage: 'Go to last page', goToPage: (page) => `Go to page ${page}` }",
-      "description": "Override default labels for internationalisation. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
+      "description": "Your own words, for example in another language. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Names these pages, such as \"Pages of orders\", when a page has more than one. Wins over `labels`."
     },
     "className": {
       "type": "string",
@@ -97,7 +102,7 @@
   "usage": {
     "do": [
       "Keep siblingCount at 1 for compact layouts and increase to 2 for wide layouts.",
-      "Always provide an onChange handler — this is a controlled component.",
+      "Give defaultPage when it keeps the page itself, or currentPage with onChange when your app does. Load the rows in onChange.",
       "Show the total number of results adjacent to the pagination control when possible.",
       "Go to a page that exists when the number of rows changes. Page 1 is always right."
     ],
@@ -118,9 +123,9 @@
     "size-icon-large",
     "size-icon-medium",
     "size-icon-xlarge",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xl",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "typography-scale-label-large-font-size",

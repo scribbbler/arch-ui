@@ -11,9 +11,9 @@ const ownStyle = { order: 2 };
 describe('Tag looks', () => {
   it('is small unless you say otherwise', () => {
     render(<><Tag data-testid="a">A</Tag><Tag data-testid="b" size="xsmall">B</Tag><Tag data-testid="c" size="large">C</Tag></>);
-    expect(screen.getByTestId('a')).toHaveClass('superui-tag--sm');
-    expect(screen.getByTestId('b')).toHaveClass('superui-tag--xs');
-    expect(screen.getByTestId('c')).toHaveClass('superui-tag--lg');
+    expect(screen.getByTestId('a')).toHaveClass('superui-tag--small');
+    expect(screen.getByTestId('b')).toHaveClass('superui-tag--xsmall');
+    expect(screen.getByTestId('c')).toHaveClass('superui-tag--large');
   });
 
   it.each(['neutral', 'info', 'success', 'warning', 'danger'] as const)('has a strong %s', (variant) => {
@@ -45,8 +45,8 @@ describe('Tag looks', () => {
   });
 
   it('takes other words for the close button', () => {
-    render(<><Tag onRemove={() => {}} labels={{ remove: (t) => `Quitar ${t}`.trim() }}>Raku</Tag><Tag onRemove={() => {}}><b>Bold</b></Tag></>);
-    expect(screen.getByRole('button', { name: 'Quitar Raku' })).toBeInTheDocument();
+    render(<><Tag onRemove={() => {}} labels={{ remove: (t) => `Quitar ${t}`.trim() }}>Draft</Tag><Tag onRemove={() => {}}><b>Bold</b></Tag></>);
+    expect(screen.getByRole('button', { name: 'Quitar Draft' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Remove' })).toBeInTheDocument();
   });
 });

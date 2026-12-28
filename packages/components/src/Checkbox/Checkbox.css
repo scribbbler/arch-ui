@@ -3,27 +3,16 @@
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
+/* Only what you see can be pressed. A larger area would cover the choice above.
+   In a group, the space between the choices belongs to them. See decision 0062. */
 .superui-checkbox {
   position: relative;
-  isolation: isolate;
+  min-block-size: var(--size-control-xxsmall);
   display: inline-flex;
   align-items: flex-start;
   gap: var(--checkbox-gap);
   cursor: pointer;
   user-select: none;
-}
-
-/* A see-through layer keeps the clickable area 44px tall. It sits behind the
-   label, so a link in the label still works. */
-.superui-checkbox::before {
-  content: '';
-  position: absolute;
-  z-index: var(--z-semantic-behind);
-  inset-inline: 0;
-  inset-block-start: 50%;
-  block-size: 100%;
-  min-block-size: var(--size-target-minimum);
-  transform: translateY(-50%);
 }
 
 .superui-checkbox--label-start {
@@ -169,6 +158,7 @@
 
 .superui-checkbox__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
 }

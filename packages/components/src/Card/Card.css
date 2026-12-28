@@ -164,10 +164,10 @@ a:hover:not(html):where(.superui-card--clickable) {
   float: inline-end;
   inline-size: var(--card-thumbnail-size);
   block-size: var(--card-thumbnail-size);
-  margin-block-end: var(--spacing-component-md);
-  margin-inline-start: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-medium);
+  margin-inline-start: var(--spacing-component-medium);
   object-fit: cover;
-  border-radius: var(--radius-component-lg);
+  border-radius: var(--radius-component-large);
 }
 
 /* ─── Contents ───────────────────────────────────────────────────────────────── */
@@ -180,12 +180,12 @@ a:hover:not(html):where(.superui-card--clickable) {
 
 .superui-card__title {
   margin: 0;
-  margin-block-end: var(--spacing-component-md);
+  margin-block-end: var(--spacing-component-xsmall);
   padding: 0;
   font-family: var(--typography-family-heading);
-  font-size: var(--typography-scale-heading-small-font-size);
-  font-weight: var(--typography-scale-heading-small-font-weight);
-  line-height: var(--typography-scale-heading-small-line-height);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
@@ -209,12 +209,22 @@ a:hover:not(html):where(.superui-card--clickable) {
 /* The card clips at its corners, so there is always room for the focus ring of a full-width field. */
 .superui-card__body {
   flex: 1;
+  /* The card cuts off what is wider than it. Here people can scroll to it. */
+  overflow-x: auto;
   padding: max(
     var(--superui-card-padding, var(--card-padding)),
     calc(var(--border-width-focus) + var(--spacing-focus-offset))
   );
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+/* The text belongs to its title. */
+.superui-card__header + .superui-card__body {
+  padding-block-start: max(
+    var(--spacing-component-xsmall),
+    calc(var(--border-width-focus) + var(--spacing-focus-offset))
+  );
 }
 
 /* ─── Actions ────────────────────────────────────────────────────────────────── */
@@ -228,7 +238,17 @@ a:hover:not(html):where(.superui-card--clickable) {
 
 .superui-card__footer {
   padding: var(--superui-card-padding, var(--card-padding));
-  border-block-start: var(--border-width-divider) solid var(--card-divider);
+}
+
+/* The text above brings the space. */
+.superui-card__body + .superui-card__footer {
+  padding-block-start: 0;
+}
+
+.superui-card__footer:has(> .superui-button) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-small);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

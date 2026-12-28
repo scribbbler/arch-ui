@@ -1,0 +1,687 @@
+/* The drawings of a component with its parts named. Colors, lines and spacing are in look.css. */
+.docs-anatomy {
+  container-type: inline-size;
+}
+
+.docs-anatomy__panel {
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--docs-anatomy-panel-edge);
+  border-radius: var(--docs-anatomy-panel-corner);
+  background: var(--docs-anatomy-panel);
+}
+
+.docs-anatomy__drawings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.docs-anatomy__figure {
+  flex: 1 1 var(--docs-anatomy-panel-height);
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Too wide to share a row with another one. */
+.docs-anatomy__figure:has(
+  > *
+    > :is(
+      .docs-anatomy__stage--small,
+      .docs-anatomy__stage--medium,
+      .docs-anatomy__stage--large,
+      .docs-anatomy__stage--full
+    )
+) {
+  flex-basis: 100%;
+}
+
+/* On a phone they stand below each other. */
+@container (width < 600px) {
+  .docs-anatomy__figure {
+    flex-basis: 100%;
+  }
+}
+
+/* The same room on both sides, so the component is in the middle. */
+.docs-anatomy__drawing {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  min-block-size: var(--docs-anatomy-panel-height);
+  padding: var(--docs-anatomy-panel-padding) var(--spacing-32);
+}
+
+.docs-anatomy__drawing--across {
+  padding-block: var(--spacing-80);
+}
+
+.docs-anatomy:not(.docs-anatomy--sizes) .docs-anatomy__drawing--top {
+  padding-block-start: var(--spacing-96);
+}
+
+/* Without a name on one of these sides, that side needs less room. */
+.docs-anatomy:not(.docs-anatomy--sizes)
+  .docs-anatomy__drawing--across:not(.docs-anatomy__drawing--top, .docs-anatomy__drawing--narrow-top) {
+  padding-block-start: var(--spacing-48);
+}
+
+.docs-anatomy:not(.docs-anatomy--sizes)
+  .docs-anatomy__drawing--across:not(.docs-anatomy__drawing--bottom, .docs-anatomy__drawing--narrow-bottom) {
+  padding-block-end: var(--spacing-48);
+}
+
+.docs-anatomy__drawing--start,
+.docs-anatomy__drawing--end {
+  padding-inline: var(--docs-anatomy-side);
+}
+
+/* A caption below ends the picture, so there is no need for more room above it. */
+.docs-anatomy:not(.docs-anatomy--sizes) .docs-anatomy__figure--shared > .docs-anatomy__drawing {
+  min-block-size: 0;
+}
+
+.docs-anatomy:not(.docs-anatomy--sizes)
+  .docs-anatomy__figure--shared
+  > .docs-anatomy__drawing:not(.docs-anatomy__drawing--bottom, .docs-anatomy__drawing--narrow-bottom) {
+  padding-block-end: var(--spacing-32);
+}
+
+@container (width < 600px) {
+  .docs-anatomy:not(.docs-anatomy--sizes)
+    .docs-anatomy__figure--shared
+    > .docs-anatomy__drawing:not(.docs-anatomy__drawing--narrow-bottom) {
+    padding-block-end: var(--spacing-32);
+  }
+}
+
+/* Two that share a row have half of it, so they get just the room that their names need. */
+.docs-anatomy__figure--shared
+  > :is(.docs-anatomy__drawing--start, .docs-anatomy__drawing--end):not(
+    :has(> :is(.docs-anatomy__stage--small, .docs-anatomy__stage--medium, .docs-anatomy__stage--large))
+  ) {
+  padding-inline: var(--docs-anatomy-side-shared);
+}
+
+/* With names on one side, the component and its names together are in the middle. */
+.docs-anatomy__figure--shared
+  > .docs-anatomy__drawing--start:not(.docs-anatomy__drawing--end):has(> .docs-anatomy__stage--xxsmall) {
+  padding-inline: var(--size-128) var(--spacing-24);
+}
+
+.docs-anatomy__figure--shared
+  > .docs-anatomy__drawing--end:not(.docs-anatomy__drawing--start):has(> .docs-anatomy__stage--xxsmall) {
+  padding-inline: var(--spacing-24) var(--size-128);
+}
+
+.docs-anatomy__caption {
+  padding: 0 var(--spacing-component-large) var(--spacing-component-xlarge);
+  text-align: center;
+  color: var(--color-text-subtle);
+  font-size: var(--docs-anatomy-name-size);
+}
+
+.docs-anatomy--sizes .docs-anatomy__caption {
+  font-family: var(--typography-family-mono);
+}
+
+/* ─── The component ──────────────────────────────────────────────────────────── */
+
+.docs-anatomy__stage {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  user-select: none;
+  /* Keeps a bar or a panel that sticks to the screen where it is drawn. */
+  contain: layout;
+}
+
+.docs-anatomy__stage--xxsmall {
+  inline-size: var(--size-column-medium);
+}
+
+.docs-anatomy__stage--xsmall {
+  inline-size: var(--size-container-xsmall);
+}
+
+.docs-anatomy__stage--small {
+  inline-size: var(--size-container-small);
+}
+
+.docs-anatomy__stage--medium {
+  inline-size: var(--size-container-medium);
+}
+
+.docs-anatomy__stage--large {
+  inline-size: var(--size-container-large);
+}
+
+.docs-anatomy__stage--full {
+  inline-size: 100%;
+}
+
+/* A table takes the color of the page. On the gray here it needs its own. */
+.docs-anatomy__stage .superui-table-wrapper {
+  background-color: var(--color-background-default);
+}
+
+/* A ratio, so there is no token for it. */
+.docs-anatomy__stage--scale-half {
+  zoom: 0.5;
+}
+
+.docs-anatomy__stage--scale-small {
+  zoom: 1.25;
+}
+
+.docs-anatomy__stage--scale-medium {
+  zoom: 1.5;
+}
+
+.docs-anatomy__stage--scale-large {
+  zoom: 2;
+}
+
+.docs-anatomy__stage--scale-xlarge {
+  zoom: 3;
+}
+
+/* On the smallest phones the component is drawn smaller, so its parts keep their places. */
+@container (width < 320px) {
+  .docs-anatomy__stage {
+    zoom: 0.75;
+  }
+}
+
+/* A picture stands still, or the lines would point at where a part was. */
+.docs-anatomy__stage :where(*, ::before, ::after) {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* A panel sits where it is drawn, not on top of the page. */
+:is(.docs-anatomy, .docs-figure) .docs-anatomy__in-place {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  inline-size: 100%;
+  max-inline-size: none;
+  margin: 0;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* The same, but as wide as on a real page. */
+.docs-anatomy__real-width.docs-anatomy__real-width {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  margin: 0 auto;
+  transform: none;
+}
+
+/* In the row of all sizes, for a component that is wider than the page. */
+.docs-anatomy__quarter {
+  zoom: 0.25;
+}
+
+.docs-anatomy__quarter > .docs-anatomy__real-width.docs-anatomy__real-width {
+  margin-inline: 0;
+}
+
+.docs-anatomy__quarter > .superui-modal {
+  inline-size: var(--size-container-page);
+}
+
+@container (width < 600px) {
+  .docs-anatomy__quarter {
+    zoom: 0.125;
+  }
+}
+
+/* A component beside or under the thing it belongs to. */
+.docs-anatomy__column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-medium);
+}
+
+.docs-anatomy__spot {
+  position: relative;
+  display: inline-flex;
+}
+
+.docs-anatomy__hug {
+  inline-size: fit-content;
+  margin-inline: auto;
+}
+
+.docs-anatomy__grow {
+  flex: 1;
+}
+
+.docs-anatomy__wide {
+  inline-size: var(--size-container-xsmall);
+}
+
+/* Room for what hangs below a component without taking any, such as the name of a place. */
+.docs-anatomy__hanging {
+  padding-block-end: var(--spacing-32);
+}
+
+/* A field keeps room for the next field. In a picture nothing comes after it. */
+.docs-anatomy .docs-anatomy__flush {
+  margin-block-end: 0;
+}
+
+/* And without a name below it, it needs less room there. */
+.docs-anatomy__drawing--across:not(.docs-anatomy__drawing--bottom):has(.docs-anatomy__flush) {
+  padding-block-end: var(--spacing-48);
+}
+
+/* As tall as a small screen. */
+.docs-anatomy .docs-anatomy__screen {
+  min-block-size: 0;
+  block-size: var(--size-container-small);
+}
+
+/* The ring of a tour, around what it stands in. The component sets its place on a real page. */
+.docs-anatomy .docs-anatomy__ring {
+  inset: 0;
+  z-index: auto;
+}
+
+/* The filled part and the handle of a slider at 80%. The browser draws them, and gives them no element. */
+.docs-anatomy__slider {
+  --docs-slider-start: calc(var(--size-icon-medium) + var(--spacing-component-medium));
+  --docs-slider-way: calc(100% - 2 * var(--docs-slider-start) - var(--slider-thumb-size));
+  --docs-slider-below: calc(
+    var(--size-mark-medium) + var(--spacing-component-xsmall) + var(--typography-scale-paragraph-small-line-height) +
+      var(--size-control-medium) / 2
+  );
+
+  display: block;
+}
+
+.docs-anatomy__slider-fill,
+.docs-anatomy__slider-handle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.docs-anatomy__slider-fill {
+  inset-inline-start: var(--docs-slider-start);
+  inset-block-end: calc(var(--docs-slider-below) - var(--slider-track-size) / 2);
+  inline-size: calc(0.8 * var(--docs-slider-way));
+  block-size: var(--slider-track-size);
+}
+
+.docs-anatomy__slider-handle {
+  inset-inline-start: calc(var(--docs-slider-start) + 0.8 * var(--docs-slider-way));
+  inset-block-end: calc(var(--docs-slider-below) - var(--slider-thumb-size) / 2);
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+}
+
+/* White with an edge, for a quiet component that would vanish on the gray panel. The edge is on top
+   of a border that the component has itself, so there is never a second one. */
+.docs-anatomy .docs-anatomy__edged {
+  background-color: var(--color-background-default);
+  outline: var(--border-width-default) solid var(--color-border-default);
+  outline-offset: calc(-1 * var(--border-width-default));
+}
+
+/* ─── Lines and names ────────────────────────────────────────────────────────── */
+
+.docs-anatomy__lines {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.docs-anatomy__lines--waiting {
+  visibility: hidden;
+}
+
+.docs-anatomy__line {
+  fill: none;
+  stroke: var(--docs-anatomy-mark);
+  stroke-width: var(--docs-anatomy-line-width);
+}
+
+.docs-anatomy__line--on-dark {
+  stroke: var(--docs-anatomy-mark-on-dark);
+}
+
+.docs-anatomy__area {
+  fill: var(--docs-anatomy-mark);
+  fill-opacity: var(--docs-anatomy-tint);
+}
+
+.docs-anatomy__area--on-dark {
+  fill: var(--docs-anatomy-mark-on-dark);
+  fill-opacity: var(--docs-anatomy-tint);
+}
+
+.docs-anatomy__label,
+.docs-anatomy__marker {
+  fill: var(--docs-anatomy-mark);
+  font-family: var(--typography-family-body);
+  font-size: var(--docs-anatomy-name-size);
+}
+
+/* The words above the names on one side. They are no part, so they have no color. */
+.docs-anatomy__side-title {
+  fill: var(--color-text-subtle);
+  font-family: var(--typography-family-body);
+  font-size: var(--docs-anatomy-name-size);
+}
+
+.docs-anatomy__drawing--numbers .docs-anatomy__side-title {
+  display: none;
+}
+
+.docs-anatomy__name {
+  font-weight: var(--docs-anatomy-name-weight);
+}
+
+.docs-anatomy__marker {
+  display: none;
+  font-weight: var(--typography-weight-bold);
+}
+
+.docs-anatomy__marker text {
+  fill: var(--docs-anatomy-on-mark);
+}
+
+/* ─── The same parts in words ────────────────────────────────────────────────── */
+
+.docs-anatomy__need {
+  color: var(--docs-anatomy-mark);
+}
+
+.docs-anatomy table.docs-anatomy__parts {
+  display: table;
+  inline-size: 100%;
+  margin: var(--docs-space-block) 0 0;
+  border-collapse: collapse;
+}
+
+.docs-anatomy table.docs-anatomy__parts tr {
+  border: 0;
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  background: none;
+}
+
+.docs-anatomy table.docs-anatomy__parts :is(th, td) {
+  border: 0;
+  padding: var(--spacing-component-medium);
+  text-align: start;
+  vertical-align: top;
+  font-weight: var(--typography-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+/* A size, such as 48px, stays in one piece. */
+.docs-anatomy table.docs-anatomy__parts :is(th, td):nth-child(2):not(:last-child) {
+  overflow-wrap: normal;
+}
+
+.docs-anatomy table.docs-anatomy__parts thead tr {
+  background: var(--color-background-subtle);
+}
+
+.docs-anatomy table.docs-anatomy__parts :is(thead th, strong) {
+  font-weight: var(--typography-weight-bold);
+}
+
+.docs-anatomy table.docs-anatomy__parts tbody th {
+  inline-size: 34%;
+  overflow-wrap: normal;
+}
+
+/* One of the things that the part above can be. */
+.docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts .docs-anatomy__option th {
+  padding-inline-start: var(--spacing-32);
+}
+
+.docs-anatomy table.docs-anatomy__parts .docs-anatomy__option strong {
+  font-weight: var(--typography-weight-regular);
+}
+
+.docs-anatomy__narrow-word {
+  display: none;
+}
+
+/* On a phone the text needs the most room, so the longest heading is one word. */
+@container (width < 600px) {
+  .docs-anatomy__wide-word {
+    display: none;
+  }
+
+  .docs-anatomy__narrow-word {
+    display: inline;
+  }
+
+  .docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts .docs-anatomy__option th {
+    padding-inline-start: var(--spacing-24);
+  }
+
+  .docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts :is(th, td) {
+    padding-inline: var(--spacing-component-small);
+  }
+
+  .docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts tbody th {
+    inline-size: 30%;
+  }
+
+  .docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts td:last-child {
+    inline-size: 45%;
+  }
+}
+
+/* "Required or optional" fits on one line, and the text gets the rest. */
+@container (width >= 600px) {
+  .docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts tbody th {
+    inline-size: 25%;
+  }
+
+  .docs-anatomy:not(.docs-anatomy--sizes) table.docs-anatomy__parts thead th {
+    white-space: nowrap;
+  }
+}
+
+.docs-anatomy__number {
+  display: none;
+}
+
+/* ─── A phone ────────────────────────────────────────────────────────────────── */
+
+@container (width < 600px) {
+  .docs-anatomy__drawing {
+    padding-inline: var(--spacing-component-large);
+  }
+
+  .docs-anatomy__drawing--narrow-start {
+    padding-inline-start: var(--docs-anatomy-side-narrow);
+  }
+
+  .docs-anatomy__drawing--narrow-end {
+    padding-inline-end: var(--docs-anatomy-side-narrow);
+  }
+
+  .docs-anatomy__stage--scale-medium {
+    zoom: 1.25;
+  }
+
+  .docs-anatomy__stage--scale-large {
+    zoom: 1.5;
+  }
+
+  .docs-anatomy__stage--scale-xlarge {
+    zoom: 2;
+  }
+}
+
+/* The largest drawings with a number on both sides would not fit on the smallest phones. */
+@container (width < 320px) {
+  .docs-anatomy__stage--scale-xlarge {
+    zoom: 1.5;
+  }
+}
+
+/* ─── No room for the names: numbers, which the table explains ───────────────── */
+
+.docs-anatomy__drawing.docs-anatomy__drawing--numbers {
+  padding-inline: var(--spacing-component-large);
+}
+
+.docs-anatomy__drawing--numbers.docs-anatomy__drawing--narrow-start {
+  padding-inline-start: var(--spacing-48);
+}
+
+.docs-anatomy__drawing--numbers.docs-anatomy__drawing--narrow-end {
+  padding-inline-end: var(--spacing-48);
+}
+
+/* ─── One picture for each size ──────────────────────────────────────────────── */
+
+.docs-sizes {
+  container-type: inline-size;
+}
+
+.docs-sizes__narrow,
+.docs-sizes__narrowest {
+  display: none;
+}
+
+/* Room for the number of the corner, which begins outside of the component. */
+@container (width < 600px) {
+  .docs-anatomy__figure--size > .docs-anatomy__drawing--numbers.docs-anatomy__drawing--end {
+    padding-inline-end: var(--spacing-56);
+  }
+}
+
+@container (width >= 600px) {
+  .docs-anatomy__figure--size > :is(.docs-anatomy__drawing--start, .docs-anatomy__drawing--end) {
+    padding-inline: var(--size-128);
+  }
+}
+
+/* What the numbers in the picture stand for. */
+.docs-anatomy__key:is(ol) {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-small) var(--spacing-component-large);
+  margin: 0;
+  padding: 0 var(--spacing-component-xlarge) var(--spacing-component-xlarge);
+  list-style: none;
+  color: var(--docs-anatomy-mark);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.docs-anatomy__drawing--numbers ~ .docs-anatomy__key:is(ol) {
+  display: flex;
+}
+
+.docs-anatomy ol.docs-anatomy__key > li {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  margin: 0;
+}
+
+/* The parts in two columns, each with the name and the word under it, as in the picture. */
+.docs-anatomy:not(.docs-anatomy--sizes) .docs-anatomy__drawing--numbers ~ .docs-anatomy__key:is(ol) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--size-128), 1fr));
+  gap: var(--spacing-component-medium);
+}
+
+.docs-anatomy:not(.docs-anatomy--sizes) ol.docs-anatomy__key > li {
+  align-items: flex-start;
+  color: var(--docs-anatomy-mark);
+}
+
+.docs-anatomy__key strong {
+  display: block;
+  font-weight: var(--docs-anatomy-name-weight);
+}
+
+/* In a list of sizes the value follows its name. */
+.docs-anatomy--sizes .docs-anatomy__key strong {
+  display: inline;
+}
+
+.docs-anatomy__key-number {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--size-20);
+  block-size: var(--size-20);
+  border-radius: var(--radius-component-full);
+  background: var(--docs-anatomy-mark);
+  color: var(--docs-anatomy-on-mark);
+  font-size: var(--docs-anatomy-name-size);
+  font-weight: var(--typography-weight-bold);
+}
+
+/* The largest size has to fit too, and all of them are drawn alike. SCALE_WORDS has the same ratio. */
+@container (width < 600px) {
+  .docs-sizes__wide {
+    display: none;
+  }
+
+  .docs-sizes__narrow {
+    display: inline;
+  }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage {
+    zoom: 1.5;
+  }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage--scale-half {
+    zoom: 0.25;
+  }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage--scale-real {
+    zoom: 1;
+  }
+}
+
+@container (width < 320px) {
+  .docs-sizes__narrow {
+    display: none;
+  }
+
+  .docs-sizes__narrowest {
+    display: inline;
+  }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage:not(.docs-anatomy__stage--scale-half) {
+    zoom: 1;
+  }
+}
+
+/* Still there to be measured, but not shown. */
+.docs-anatomy__drawing--numbers .docs-anatomy__label {
+  visibility: hidden;
+}
+
+.docs-anatomy__drawing--numbers .docs-anatomy__marker {
+  display: inline;
+}
+
+/* The name of a data table is inside its frame, but has no color of its own. The panel would show there. */
+.docs-anatomy .superui-data-table__wrapper {
+  background: var(--color-background-default);
+}

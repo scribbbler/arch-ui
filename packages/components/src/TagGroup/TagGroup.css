@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--tag-gap);
+  gap: var(--spacing-component-small);
 }
 
 .superui-tag-group--scroll {
@@ -43,7 +43,9 @@
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-control-gap-small);
-  padding-block: var(--spacing-component-xs);
+  /* As tall as the tags beside it. */
+  min-block-size: var(--tag-height-small);
+  padding-block: 0;
   padding-inline: var(--tag-padding-x-small);
   border: var(--border-width-default) dashed var(--color-border-default);
   border-radius: var(--tag-radius);
@@ -52,6 +54,25 @@
   font-size: var(--typography-scale-label-small-font-size);
   font-weight: var(--typography-scale-label-small-font-weight);
   color: var(--color-text-subtle);
+}
+
+.superui-button.superui-tag-group__add--xsmall {
+  min-block-size: var(--tag-height-xsmall);
+  padding-inline: var(--tag-padding-x-xsmall);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+}
+
+.superui-button.superui-tag-group__add--medium {
+  min-block-size: var(--tag-height-medium);
+  padding-inline: var(--tag-padding-x-medium);
+  border-radius: var(--tag-radius-large);
+}
+
+.superui-button.superui-tag-group__add--large {
+  min-block-size: var(--tag-height-large);
+  padding-inline: var(--tag-padding-x-large);
+  border-radius: var(--tag-radius-large);
+  font-size: var(--typography-scale-label-medium-font-size);
 }
 
 .superui-button.superui-tag-group__add:hover {
@@ -64,7 +85,8 @@
   outline-offset: var(--spacing-focus-offset);
 }
 
-.superui-button.superui-tag-group__add:disabled {
+.superui-button.superui-tag-group__add.superui-tag-group__add:disabled {
+  background: none;
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }

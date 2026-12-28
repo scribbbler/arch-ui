@@ -1,5 +1,5 @@
-import type { CSSProperties, ReactNode } from 'react';
-import { getRatio } from './sliderScale';
+import { useEffect, useLayoutEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { getRatio, placeTwoValues } from './sliderScale';
 import './Slider.css';
 
 /* What a Slider and a RangeSlider can show around the line. */
@@ -28,22 +28,74 @@ export interface SliderExtraProps {
 
 const grow = (part: number) => ({ '--superui-slider-part': part }) as CSSProperties;
 
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
+/**
+ * The room of two values depends on each other, so each one pushes the other away from its handle.
+ * This puts both where a slider with one handle has its value, and apart when they would touch.
+ */
+function useValuesOverHandles(rowRef: RefObject<HTMLDivElement | null>, ratios: number[]) {
+  const place = () => {
+    const row = rowRef.current;
+    if (!row || ratios.length < 2) return;
+    const [first, second] = row.querySelectorAll<HTMLElement>('.superui-slider__value');
+    const room = row.clientWidth;
+    first.style.removeProperty('--superui-slider-shift');
+    second.style.removeProperty('--superui-slider-shift');
+    if (!room) return;
+    const isRtl = getComputedStyle(row).direction === 'rtl';
+    const line = row.getBoundingClientRect();
+    const startOf = (value: HTMLElement) => {
+      const box = value.getBoundingClientRect();
+      return isRtl ? line.right - box.right : box.left - line.left;
+    };
+    const gap = parseFloat(getComputedStyle(second).marginInlineStart) || 0;
+    const wanted = placeTwoValues([ratios[0], ratios[1]], [first.offsetWidth, second.offsetWidth], gap, room);
+    [first, second].forEach((value, index) => {
+      const shift = (wanted[index] - startOf(value)) * (isRtl ? -1 : 1);
+      value.style.setProperty('--superui-slider-shift', `${shift}px`);
+    });
+  };
+  const placeRef = useRef(place);
+  useIsomorphicLayoutEffect(() => {
+    placeRef.current = place;
+    place();
+  });
+  useEffect(() => {
+    if (!rowRef.current || ratios.length < 2 || typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => placeRef.current());
+    observer.observe(rowRef.current);
+    return () => observer.disconnect();
+  }, [rowRef, ratios.length]);
+}
+
 export function SliderValues({
+  showValue,
+  ...props
+}: SliderValuesProps) {
+  return showValue ? <Values showValue={showValue} {...props} /> : null;
+}
+
+type SliderValuesProps = Pick<SliderExtraProps, 'showValue' | 'formatValue'> & {
+  values: number[];
+  min: number;
+  max: number;
+};
+
+function Values({
   values,
   min,
   max,
   showValue,
   formatValue = String,
-}: Pick<SliderExtraProps, 'showValue' | 'formatValue'> & {
-  values: number[];
-  min: number;
-  max: number;
-}) {
-  if (!showValue) return null;
+}: SliderValuesProps) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  useValuesOverHandles(rowRef, values.map((value) => getRatio(value, min, max)));
   /* Empty parts push the values into place, so these never touch or leave the line. */
   let before = 0;
   return (
     <div
+      ref={rowRef}
       className={`superui-slider__values superui-slider__values--${showValue}`}
       aria-hidden="true"
     >

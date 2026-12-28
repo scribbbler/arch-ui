@@ -15,7 +15,7 @@ const meta = {
     format: { control: 'select', options: ['12', '24'] },
     step: { control: 'number' },
     disabled: { control: 'boolean' },
-    size: { control: 'select', options: ['compact', 'default', 'large'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
   },
 } satisfies Meta<typeof Timepicker>;
 

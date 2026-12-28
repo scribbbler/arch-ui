@@ -52,7 +52,7 @@
     ]
   },
   "tokens": [
-    "spacing-component-lg",
-    "spacing-component-sm"
+    "spacing-component-large",
+    "spacing-component-small"
   ]
 }

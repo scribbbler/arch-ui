@@ -158,7 +158,7 @@ export {
   Accordion,
   type AccordionProps,
   type AccordionItem,
-  type AccordionSize,
+  type AccordionDensity,
   type AccordionVariant,
 } from "./Accordion";
 export {

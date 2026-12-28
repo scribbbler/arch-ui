@@ -9,125 +9,132 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { SnackbarProvider, useSnackbar } from '../../../../packages/components/src/Snackbar';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Delete = () => {
-  const { snackbar } = useSnackbar();
-  return (
-    <Button
-      onClick={() => {
-        const bar = snackbar({
-          message: 'Bowl deleted',
-          actionLabel: 'Undo',
-          onAction: () => bar.update({ message: 'Bowl is back', actionLabel: undefined }),
-        });
-      }}
-    >
-      Delete the bowl
-    </Button>
-  );
-};
-
-export const Upload = () => {
-  const { snackbar } = useSnackbar();
-  const upload = () => {
-    const bar = snackbar({ message: 'Uploading 8 photos', isLoading: true, progress: 0 });
-    let progress = 0;
-    const timer = setInterval(() => {
-      progress += 20;
-      if (progress < 100) bar.update({ progress });
-      else {
-        clearInterval(timer);
-        bar.update({ message: '8 photos uploaded', isLoading: false, variant: 'success' });
-      }
-    }, 500);
-  };
-  return <Button kind="secondary" onClick={upload}>Upload photos</Button>;
-};
+import { Sample } from '@site/src/components/Samples';
+import { Default, DeletePhoto, Failed, Success, TaskList, Upload, Warning } from '@site/src/samples/snackbar';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><SnackbarProvider><Delete /></SnackbarProvider></Demo>
+<Sample isRow>
+  <DeletePhoto />
+</Sample>
 
-## Types
+**Common alternative names**
 
-| Type | When to use |
-|------|-------------|
-| **Default** | Something happened. This is the usual one. |
-| **Success** | Something that took a while has worked |
-| **Warning** | Something needs care soon |
-| **Error** | Something went wrong, and people can try again |
+Undo bar, message bar, notification, toast with action
 
-## When to use something else
+## Anatomy
+
+A short message. An icon and one action are optional.
+
+## Usage
+
+A snackbar answers what people just did, and lets them take it back. It goes away by itself.
+
+### Types
+
+Press a button to see the bar at the bottom of the screen.
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <Default /> | Something happened. This is the usual one. |
+| **Success** | <Success /> | Something that took a while has worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Error** | <Failed /> | Something went wrong, and people can try again |
+
+</div>
+
+### When to use
+
+- People did something, and may want to take it back.
+- Something slow is going on while people do something else.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
-| A short message that goes away by itself | [Toast](/components/toast) |
+| A short message with nothing to press | [Toast](/components/toast) |
 | A message next to the thing it is about | [Alert](/components/alert) |
 | A question people must answer first | [Dialog](/components/dialog) |
 
 ## Behavior
 
-### Undo
-
-Undo beats asking "Are you sure?" People go on faster, and a mistake is easy to fix.
-
-### Progress
+### Loading
 
 For something slow, show a ring that fills up. Then say that it's done, in the same bar.
 
-<Demo><SnackbarProvider position="bottom-left"><Upload /></SnackbarProvider></Demo>
+<Sample isRow>
+  <Upload />
+</Sample>
+
+### Width
+
+It is as wide as its words, within limits. On a phone, it uses almost the whole screen.
+
+### Wrapping and truncation
+
+A message can take three lines. The rest is cut off, so keep it short.
+
+### Motion
+
+It fades in and moves up a little. If someone has asked their device to reduce motion, it is there at once.
+
+### Time
+
+It goes away after a few seconds. The time stops while the mouse or the keyboard is on the bar. A new message waits until it's gone, so nobody loses an Undo.
+
+### Undo
+
+Undo beats asking "Are you sure?" People go on faster, and a mistake is easy to fix. See [Confirm and undo](/patterns/confirm-and-undo).
 
 ### Placement
 
-It sits at the bottom, in the middle. Move it when it covers something people need, such as a button.
+It sits at the bottom, in the middle. Move it when it covers something people need, such as a button. Then keep it in that place on every page.
 
 ## Best practices
 
-- **Use an [Alert](/components/alert) for what people must see.** The bar goes away by itself.
-- **Show one bar at a time.**
+- **Let a long message take a second line.** The name at the end may be what counts.
 
 ## Accessibility
 
-- The time stops while the mouse or the keyboard is on the bar.
 - Never make the bar the only way to do something. Some people won't reach it in time.
+- Screen readers read the message without moving people away from what they do.
+
+## Examples
+
+A list of tasks. Finish one, and take it back.
+
+### Narrow
+
+<Sample isPhone>
+  <TaskList isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <TaskList />
+</Sample>
 
 ## Related components
 
-- [Toast](/components/toast): a short message that goes away by itself
+- [Toast](/components/toast): a short message with nothing to press
 - [Alert](/components/alert): a message inside the page
 - [Banner](/components/banner): a message across the top of a page or section
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A short message with an optional icon and one action.
+### Sizes
 
-## Sizes
-
-<SpecTable
-  label="Part"
-  rows={{
-    Snackbar: '.superui-snackbar',
-  }}
-  columns={{
-    Corners: 'border-radius',
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-    Shadow: 'box-shadow',
-  }}
-/>
+It is between 320px and 544px wide, and never wider than the screen.
 
 <SpecTable
   label="Part"
@@ -139,7 +146,51 @@ A short message with an optional icon and one action.
   }}
 />
 
-## Colors
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Before and after the message': '.superui-snackbar__message',
+    'Before the icon': '.superui-snackbar__icon',
+  }}
+  columns={{
+    Space: 'padding-inline-start',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    Snackbar: '.superui-snackbar',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **On the screen** | 5 seconds, unless you set another time |
+| **Coming and going** | 200ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Snackbar: '.superui-snackbar',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Shadow: 'box-shadow',
+  }}
+/>
 
 <SpecTable
   label="Variant"
@@ -156,60 +207,37 @@ A short message with an optional icon and one action.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **When it appears** | The message is read aloud. An error comes first, the others wait for a pause. |
+| **New words in the same bar** | They are read too. A ring that fills up isn't. |
+| **Icon and ring** | Nothing |
+| **Action** | A button with its word |
+| **Place** | A part of the page named "Notifications", while there is a bar |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Messages
 
-- Say what happened and to what, in a few words.
-- Use one verb for the action.
+Say what happened and to what, in a few words.
 
 | Instead of | Write |
 |------------|-------|
-| Item successfully removed | Bowl deleted |
+| Item successfully removed | Photo deleted |
+
+## Action labels
+
+Use one verb for the action.
+
+| Instead of | Write |
+|------------|-------|
 | OK | Undo |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, SnackbarProvider, useSnackbar } from '@superuikit/components';
-
-function DeleteButton({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => void }) {
-  const { snackbar } = useSnackbar();
-  const handleDelete = () => {
-    onDelete();
-    const bar = snackbar({
-      message: 'Bowl deleted',
-      actionLabel: 'Undo',
-      onAction: () => {
-        onUndo();
-        bar.close();
-      },
-    });
-  };
-  return <Button onClick={handleDelete}>Delete</Button>;
-}
-
-export const App = ({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => void }) => (
-  <SnackbarProvider position="bottom-left">
-    <DeleteButton onDelete={onDelete} onUndo={onUndo} />
-  </SnackbarProvider>
-);
-```
-
-## Rules
-
-- Use one `SnackbarProvider`, around the whole app.
-- Always close or update the bar in `onAction`. The action doesn't close it.
-- Always set `isLoading` to `false` in the last update. A loading bar never closes by itself.
 
 ## Props
 
@@ -241,16 +269,80 @@ export const App = ({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => 
 
 `Snackbar` on its own also takes `onClose`, `isClosing`, `className` and `ref`.
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, SnackbarProvider, useSnackbar } from '@superuikit/components';
+
+function DeleteButton({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => void }) {
+  const { snackbar } = useSnackbar();
+  const handleDelete = () => {
+    onDelete();
+    const bar = snackbar({
+      message: 'Photo deleted',
+      actionLabel: 'Undo',
+      onAction: () => {
+        onUndo();
+        bar.close();
+      },
+    });
+  };
+  return <Button onClick={handleDelete}>Delete</Button>;
+}
+
+export const App = ({ onDelete, onUndo }: { onDelete: () => void; onUndo: () => void }) => (
+  <SnackbarProvider position="bottom-left">
+    <DeleteButton onDelete={onDelete} onUndo={onUndo} />
+  </SnackbarProvider>
+);
+```
+
+### Rules
+
+- Use one `SnackbarProvider`, around the whole app.
+- Always close or update the bar in `onAction`. The action doesn't close it.
+- Always set `isLoading` to `false` in the last update. A loading bar never closes by itself.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | `variant="default"` |
+| Success | `variant="success"` |
+| Warning | `variant="warning"` |
+| Error | `variant="error"` |
+
+### Slow task
+
+```tsx
+const bar = snackbar({ message: 'Uploading 8 photos', isLoading: true, progress: 0 });
+bar.update({ progress: 60 });
+bar.update({ message: '8 photos uploaded', isLoading: false, variant: 'success' });
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the action. The bars come after the rest of the page. |
+| `Enter`, `Space` | Does the action |
+
+## Accessibility implementation
 
 - `error` has the role `alert`. The others have `status`.
 - The ring is hidden from screen readers, so say in words what is going on.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
-- It shows three lines of text at most.
-- It has no close button. With `autoHideDuration: 0`, close it from your code.
-- In a right-to-left page, `left` and `right` swap sides.
+- **Several bars:** one shows at a time, and the others wait in line, errors first. A bar that never closes holds them up, so close it from your code. Only an error shows beside it.
+- **Long messages:** it shows three lines of text at most.
+- **Closing:** it has no close button. With `autoHideDuration: 0`, close it from your code.
+- **Right-to-left pages:** `left` and `right` swap sides.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

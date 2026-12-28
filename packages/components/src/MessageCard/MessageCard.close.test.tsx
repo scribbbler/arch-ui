@@ -7,18 +7,18 @@ import { MessageCard } from './MessageCard';
 
 describe('MessageCard close button', () => {
   it('is only there with onClose', () => {
-    render(<MessageCard heading="Your bowl is ready" />);
+    render(<MessageCard heading="Your order is ready" />);
     expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('comes last, says which message it closes, and presses nothing else', async () => {
     const onClose = vi.fn();
     const onClick = vi.fn();
-    render(<MessageCard clickable heading="Your bowl is ready" buttonLabel="Plan a pickup" onClick={onClick} onClose={onClose} />);
+    render(<MessageCard clickable heading="Your order is ready" buttonLabel="Plan a pickup" onClick={onClick} onClose={onClose} />);
     const [action, close] = screen.getAllByRole('button');
     expect(action).toHaveAccessibleName('Plan a pickup');
     expect(close).toHaveAccessibleName('Close message');
-    expect(close).toHaveAccessibleDescription('Your bowl is ready');
+    expect(close).toHaveAccessibleDescription('Your order is ready');
     await userEvent.click(close);
     expect(onClose).toHaveBeenCalledTimes(1);
     expect(onClick).not.toHaveBeenCalled();
@@ -45,14 +45,14 @@ describe('MessageCard looks like a card', () => {
   const resolveStyle = createStyleResolver(['MessageCard/MessageCard.css']);
 
   it('has a background and an edge, unless it has colors of its own', () => {
-    const { rerender } = render(<MessageCard heading="Raku" />);
+    const { rerender } = render(<MessageCard heading="Autumn sale" />);
     expect(resolveStyle(screen.getByRole('article'), 'background-color')).toBe('var(--message-card-bg)');
-    rerender(<MessageCard heading="Raku" colors={{ background: '#7a2e1d', text: '#fff4ec' }} />);
+    rerender(<MessageCard heading="Autumn sale" colors={{ background: '#7a2e1d', text: '#fff4ec' }} />);
     expect(resolveStyle(screen.getByRole('article'), 'background-color')).not.toBe('var(--message-card-bg)');
   });
 
   it('lets the picture go on top when there is no room for two columns', () => {
-    render(<MessageCard image="/a.jpg" heading="Raku" />);
+    render(<MessageCard image="/a.jpg" heading="Autumn sale" />);
     expect(resolveStyle(screen.getByRole('article'), 'flex-wrap')).toBe('wrap');
   });
 });

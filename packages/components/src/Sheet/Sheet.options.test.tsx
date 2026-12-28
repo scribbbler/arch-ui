@@ -15,7 +15,7 @@ const isAt = (height: SheetHeight) => expect(sheet()).toHaveClass(`superui-sheet
 
 const renderSheet = (props: Partial<SheetProps> = {}) => {
   const onClose = vi.fn();
-  const view = render(<Sheet isOpen title="Classes" onClose={onClose} {...props} />);
+  const view = render(<Sheet isOpen title="Orders" onClose={onClose} {...props} />);
   return { onClose, ...view };
 };
 
@@ -74,7 +74,7 @@ describe('Sheet — heights', () => {
   });
 
   it('opens at its first height again next time', async () => {
-    const view = (isOpen: boolean) => <Sheet isOpen={isOpen} onClose={() => {}} title="Classes" heights={ALL} />;
+    const view = (isOpen: boolean) => <Sheet isOpen={isOpen} onClose={() => {}} title="Orders" heights={ALL} />;
     const { rerender } = render(view(true));
     await userEvent.click(button('Resize'));
     rerender(view(false));
@@ -133,7 +133,7 @@ describe('Sheet — dragging', () => {
 
   it('forgets a drag when it closes in the middle of one', () => {
     const onHeightChange = vi.fn();
-    const ui = (isOpen: boolean) => <Sheet isOpen={isOpen} title="Classes" onClose={() => {}} heights={ALL} onHeightChange={onHeightChange} />;
+    const ui = (isOpen: boolean) => <Sheet isOpen={isOpen} title="Orders" onClose={() => {}} heights={ALL} onHeightChange={onHeightChange} />;
     const { rerender } = render(ui(true));
     send('pointerDown', handle(), 700);
     send('pointerMove', handle(), 500, 200);
@@ -272,7 +272,7 @@ describe('Sheet — steps', () => {
 describe('Sheet — next to the page', () => {
   it('has no backdrop, and closes on Escape but not on a click outside', async () => {
     const onClose = vi.fn();
-    render(<><button>On the page</button><Sheet isOpen isBlocking={false} onClose={onClose} title="Classes" /></>);
+    render(<><button>On the page</button><Sheet isOpen isBlocking={false} onClose={onClose} title="Orders" /></>);
     expect(sheet()).not.toHaveAttribute('aria-modal');
     expect(document.querySelector('.superui-overlay')).toBeNull();
     await userEvent.click(button('On the page'));
@@ -284,5 +284,18 @@ describe('Sheet — next to the page', () => {
   it.each(['center', 'side'] as const)('has a look of its own on wide screens: %s', (wideLayout) => {
     renderSheet({ wideLayout });
     expect(sheet()).toHaveClass(`superui-sheet--wide-${wideLayout}`);
+  });
+});
+
+describe('Sheet handle', () => {
+  const handle = () => document.querySelector('.superui-sheet__handle');
+
+  it('shows only when there is something to drag', () => {
+    const { rerender } = render(<Sheet isOpen title="Orders" onClose={() => {}} />);
+    expect(handle()).toBeNull();
+    rerender(<Sheet isOpen title="Orders" onClose={() => {}} closeOnSwipe />);
+    expect(handle()).not.toBeNull();
+    rerender(<Sheet isOpen title="Orders" onClose={() => {}} heights={ALL} />);
+    expect(handle()?.tagName).toBe('BUTTON');
   });
 });

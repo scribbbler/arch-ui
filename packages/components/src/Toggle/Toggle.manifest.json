@@ -5,7 +5,11 @@
   "status": "stable",
   "accessibility": {
     "role": "switch",
-    "keyboardInteraction": ["Space", "Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Space",
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-checked",
       "aria-disabled",
@@ -19,7 +23,7 @@
       "Focus indicator is a 2px solid outline on the track using var(--color-border-focus) with a 2px offset.",
       "Disabled state uses the disabled colors and sets cursor: not-allowed.",
       "prefers-reduced-motion is respected — transition is disabled when the user has opted out of motion.",
-      "The clickable area is at least 44px tall at every size, through a see-through layer on the wrapper.",
+      "Only what you see can be pressed, at least 24px tall, so a press never reaches a toggle above or below.",
       "The icons are not read aloud."
     ]
   },
@@ -50,9 +54,9 @@
       "description": "Optional label text rendered beside the track."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md'",
-      "default": "md",
-      "description": "Size variant. xs renders the smallest track for very dense UIs; sm renders a narrower track; md is the default."
+      "type": "'xsmall' | 'small' | 'medium'",
+      "default": "medium",
+      "description": "Size variant. xsmall renders the smallest track for very dense UIs; small renders a narrower track; medium is the default."
     },
     "className": {
       "type": "string",
@@ -71,23 +75,23 @@
     },
     "onIcon": {
       "type": "ReactNode",
-      "description": "Icon in the handle while it is on. Not shown at size xs."
+      "description": "Icon in the handle while it is on. Not shown at size xsmall."
     },
     "offIcon": {
       "type": "ReactNode",
-      "description": "Icon in the handle while it is off. Not shown at size xs."
+      "description": "Icon in the handle while it is off. Not shown at size xsmall."
     }
   },
   "sizes": {
-    "xs": "track is 28px wide × 16px tall — very compact, for dense UIs.",
-    "sm": "track is 40px wide × 24px tall — suitable for dense UIs.",
-    "md": "track is 52px wide × 28px tall — default."
+    "xsmall": "track is 28px wide × 16px tall — very compact, for dense UIs.",
+    "small": "track is 40px wide × 24px tall — suitable for dense UIs.",
+    "medium": "track is 52px wide × 28px tall — default."
   },
   "usage": {
     "do": [
       "Always provide a visible label (children) or aria-label so the toggle has an accessible name.",
       "Use inside a FormControl when the toggle is part of a labelled form field group.",
-      "Use size='sm' only in dense UIs such as settings panels with many options."
+      "Use size='small' only in dense UIs such as settings panels with many options."
     ],
     "dont": [
       "Do not use a Toggle for multi-step choices — use a Checkbox group or Radio group instead.",
@@ -110,6 +114,7 @@
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "motion-semantic-easing-settle",
+    "size-control-xxsmall",
     "size-icon-small",
     "size-icon-xsmall",
     "size-selection-thumb-medium",
@@ -124,11 +129,10 @@
     "size-selection-track-y-medium",
     "size-selection-track-y-small",
     "size-selection-track-y-xsmall",
-    "size-target-minimum",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-medium",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
-    "spacing-inline-xs",
+    "spacing-inline-xsmall",
     "toggle-bg-off",
     "toggle-bg-on",
     "toggle-bg-on-hover",
@@ -137,11 +141,10 @@
     "toggle-thumb-off",
     "toggle-thumb-on",
     "toggle-thumb-radius",
-    "typography-emphasis-regular",
+    "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
-    "z-semantic-behind"
+    "typography-scale-paragraph-small-line-height"
   ]
 }

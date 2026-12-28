@@ -79,7 +79,7 @@
     "labels": {
       "type": "Partial<ToastLabels>",
       "default": "{ dismiss: 'Dismiss notification' }",
-      "description": "Override default labels for internationalisation. ToastLabels: { dismiss: string }."
+      "description": "Your own words, for example in another language. ToastLabels: { dismiss: string }."
     },
     "className": {
       "type": "string",
@@ -100,7 +100,7 @@
     "labels": {
       "type": "Partial<ToastProviderLabels>",
       "default": "{ notifications: 'Notifications' }",
-      "description": "Override default labels for internationalisation. ToastProviderLabels: { notifications: string }."
+      "description": "Your own words, for example in another language. ToastProviderLabels: { notifications: string }."
     },
     "children": {
       "type": "ReactNode",
@@ -117,7 +117,8 @@
     ],
     "dont": [
       "Do not use Toast for inline validation errors — use FormControl instead.",
-      "Do not stack more than 3 toasts simultaneously.",
+      "Do not send many toasts in a row. Three show at a time. The others wait in order, errors first, and each gets its full time. Join them into one, such as '5 files deleted'.",
+      "Do not leave a toast open without an end. It holds up the ones that wait, except for an error, which then shows beside it. Update or close a loading toast when the work is done.",
       "Do not place interactive elements inside a toast."
     ]
   },
@@ -129,23 +130,20 @@
     "color-background-inverse-hover",
     "color-border-focus",
     "color-feedback-danger-bg",
-    "color-feedback-danger-text",
     "color-feedback-success-bg",
-    "color-feedback-success-text",
     "color-feedback-warning-bg",
-    "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-success",
     "color-icon-warning",
+    "color-text-default",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
     "size-icon-large",
-    "size-icon-medium",
     "size-target-minimum",
-    "spacing-component-lg",
-    "spacing-component-sm",
-    "spacing-component-xs",
-    "spacing-container-gap-medium",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "toast-bg",
     "toast-padding",
@@ -153,7 +151,7 @@
     "toast-shadow",
     "toast-text",
     "toast-width",
-    "typography-emphasis-strong",
+    "typography-emphasis-medium",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
     "typography-scale-paragraph-small-font-size",

@@ -67,7 +67,7 @@ describe('Input styles', () => {
     }
   });
 
-  it.each(['xs', 'sm', 'md', 'lg'] as const)('has a skeleton as tall as the %s field', (size) => {
+  it.each(['xsmall', 'small', 'medium', 'large'] as const)('has a skeleton as tall as the %s field', (size) => {
     const height = resolveStyle(renderField({ size }), 'block-size');
     const { container } = render(<Input aria-label="Field" size={size} preloading />);
     const wrapper = container.firstElementChild as HTMLElement;
@@ -90,5 +90,19 @@ describe('Input styles', () => {
     expect(contrast('var(--color-field-border-typing)', layers, theme)).toBeGreaterThanOrEqual(3);
     expect(contrast('var(--color-field-border-success)', layers, theme)).toBeGreaterThanOrEqual(3);
     expect(contrast('var(--color-field-border-danger)', layers, theme)).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('Input clear button', () => {
+  const resolve = createStyleResolver(['Input/Input.css', 'Button/Button.css']);
+
+  it('has a cross as large as the other icons, 16px from the edge like the arrow of a Select', () => {
+    const { container } = render(<Input aria-label="Field" clearable defaultValue="Text" />);
+    const cross = container.querySelector('.superui-input__buttons svg') as Element;
+    expect(resolve(cross, 'inline-size')).toBe('var(--size-icon-medium)');
+    expect(resolve(cross, 'block-size')).toBe('var(--size-icon-medium)');
+    expect(resolve(container.querySelector('.superui-input__buttons') as Element, 'inset-inline-end')).toBe(
+      'calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2)'
+    );
   });
 });

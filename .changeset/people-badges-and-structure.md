@@ -7,7 +7,7 @@ Nine components can do more. Everything is optional.
 
 - `DndList`: people can drag rows with a finger or a pen. Space picks a row up, Escape puts it back, and every move is announced. `hasMoveButtons`, `handleIcon` and `labels` are new.
 - `Stepper`: `isEditable` lets people type a number. `formatValue` writes it your way, such as "1 h 30 min".
-- `Accordion`: `size="compact"`, `variant="inset"` and `headingLevel`.
+- `Accordion`: `density="compact"`, `variant="inset"` and `headingLevel`.
 - `Avatar`: shows an icon when there is no `name`. `isColored` gives each person a color.
 - `Badge`: `emphasis`, `max`, `label`, `anchorShape` and `offset`.
 - `Divider`: `weight` and `isDecorative`.

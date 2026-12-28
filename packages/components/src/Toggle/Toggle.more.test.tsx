@@ -25,8 +25,8 @@ describe('Toggle', () => {
     expect(screen.getByRole('switch')).toHaveAccessibleName('A');
   });
 
-  it('has no icons at size xs', () => {
-    render(<Toggle size="xs" onIcon={<svg />} aria-label="A" />);
+  it('has no icons at size xsmall', () => {
+    render(<Toggle size="xsmall" onIcon={<svg />} aria-label="A" />);
     expect(get('.superui-toggle__icon')).toBeNull();
   });
 

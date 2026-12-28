@@ -92,8 +92,8 @@
       "description": "Marks the field as required. Also inherited from FormControl."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "'default'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
       "description": "Controls the combobox height, padding, and font size."
     },
     "positive": {

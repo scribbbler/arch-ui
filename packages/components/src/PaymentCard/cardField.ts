@@ -27,18 +27,11 @@ export interface CardFieldProps
   value?: string;
   /** The digits to start with, when you don't pass `value`. */
   defaultValue?: string;
-  /** Height and text size. Defaults to 'default'. */
+  /** Height and text size. Defaults to 'medium'. */
   size?: PaymentCardSize;
   /** Shows a red outline. */
   error?: boolean;
 }
-
-export const INPUT_SIZES = {
-  mini: 'xs',
-  compact: 'sm',
-  default: 'md',
-  large: 'lg',
-} as const;
 
 /** The name to use when nothing else names the field. */
 export function useDefaultName(name: string, props: CardFieldProps): string | undefined {

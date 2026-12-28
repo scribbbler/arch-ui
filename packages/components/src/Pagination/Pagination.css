@@ -26,9 +26,9 @@
   padding-inline: 0;
 }
 
-.superui-pagination--mini .superui-pagination__item .superui-button { min-inline-size: var(--size-control-xsmall); }
-.superui-pagination--compact .superui-pagination__item .superui-button { min-inline-size: var(--size-control-small); }
-.superui-pagination--default .superui-pagination__item .superui-button { min-inline-size: var(--size-control-medium); }
+.superui-pagination--xsmall .superui-pagination__item .superui-button { min-inline-size: var(--size-control-xsmall); }
+.superui-pagination--small .superui-pagination__item .superui-button { min-inline-size: var(--size-control-small); }
+.superui-pagination--medium .superui-pagination__item .superui-button { min-inline-size: var(--size-control-medium); }
 .superui-pagination--large .superui-pagination__item .superui-button { min-inline-size: var(--size-control-large); }
 
 /* ─── Lists to pick from ───────────────────────────────────────────────────── */
@@ -43,7 +43,7 @@
 }
 
 .superui-pagination .superui-pagination__item.superui-pagination__picker {
-  padding-inline: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-small);
 }
 
 /* Only as wide as the longest number. */
@@ -51,10 +51,15 @@
   inline-size: auto;
 }
 
+/* Without the number of pages, the space beside the list goes too. */
+.superui-pagination .superui-pagination__item.superui-pagination__picker--short {
+  padding-inline: 0;
+}
+
 /* The two parts go under each other when there is no room. */
 .superui-pagination:has(> .superui-pagination__rows) {
   flex-wrap: wrap;
-  gap: var(--spacing-component-md) var(--spacing-component-xl);
+  gap: var(--spacing-component-medium) var(--spacing-component-xlarge);
 }
 
 /* Ellipsis — match button height per size */
@@ -66,19 +71,19 @@
   user-select: none;
 }
 
-.superui-pagination--mini .superui-pagination__ellipsis {
+.superui-pagination--xsmall .superui-pagination__ellipsis {
   min-inline-size: var(--size-icon-medium);
   block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
 }
 
-.superui-pagination--compact .superui-pagination__ellipsis {
+.superui-pagination--small .superui-pagination__ellipsis {
   min-inline-size: var(--size-icon-large);
   block-size: var(--size-control-small);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
-.superui-pagination--default .superui-pagination__ellipsis {
+.superui-pagination--medium .superui-pagination__ellipsis {
   min-inline-size: var(--size-icon-xlarge);
   block-size: var(--size-control-medium);
   font-size: var(--typography-scale-label-medium-font-size);

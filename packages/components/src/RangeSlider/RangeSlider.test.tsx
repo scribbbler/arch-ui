@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { renderToString } from 'react-dom/server';
 import { axe } from 'vitest-axe';
 import { FormControl, FormErrorMessage, FormLabel } from '../FormControl';
+import { placeTwoValues } from '../Slider/sliderScale';
 import { RangeSlider, type RangeSliderProps } from '.';
 
 const euros = (value: number) => `€${value}`;
@@ -136,5 +137,25 @@ describe('RangeSlider', () => {
     expect(screen.getAllByRole('slider')[1]).toHaveAccessibleDescription('Nothing costs that.');
     expect(await axe(container)).toHaveNoViolations();
     expect(renderToString(<Field />)).toContain('superui-range-slider');
+  });
+});
+
+describe('the two values', () => {
+  it.each([
+    ['in the middle of its handle', [0, 0.5], [0, 80]],
+    ['apart when they would touch', [0.5, 0.5], [58, 102]],
+    ['on the line at the start', [0, 0], [0, 44]],
+    ['on the line at the end', [1, 1], [116, 160]],
+  ] as const)('puts each one %s', (_, ratios, starts) => {
+    expect(placeTwoValues([...ratios], [40, 40], 4, 200)).toEqual(starts);
+  });
+
+  it('moves them there', () => {
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(40);
+    render(<RangeSlider defaultValue={[0, 50]} showValue="always" formatValue={euros} />);
+    /* jsdom has every box at 0, so the shift is the whole way. */
+    expect(screen.getByText('€50').style.getPropertyValue('--superui-slider-shift')).toBe('80px');
+    vi.restoreAllMocks();
   });
 });

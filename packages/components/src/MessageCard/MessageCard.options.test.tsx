@@ -14,24 +14,24 @@ describe('MessageCard options', () => {
   });
 
   it.each([['top', 'layout-top'], ['start', 'layout-side'], ['end', 'layout-trailing']] as const)('places the picture: %s', (imagePlacement, name) => {
-    render(<MessageCard heading="Hi" image="/a.jpg" imageAlt="A bowl" imagePlacement={imagePlacement} focalPoint="top" />);
+    render(<MessageCard heading="Hi" image="/a.jpg" imageAlt="A lake" imagePlacement={imagePlacement} focalPoint="top" />);
     expect(screen.getByRole('article')).toHaveClass(`superui-message-card--${name}`);
-    expect(screen.getByRole('img', { name: 'A bowl' }).style.getPropertyValue('--superui-message-card-focal-point')).toBe('top');
+    expect(screen.getByRole('img', { name: 'A lake' }).style.getPropertyValue('--superui-message-card-focal-point')).toBe('top');
   });
 
   it('is one link when the whole card can be pressed', () => {
-    render(<MessageCard clickable href="/kiln" heading="Kiln opening" level={2} paragraph="Friday" />);
-    expect(screen.getByRole('link', { name: 'Kiln opening' })).toHaveAttribute('href', '/kiln');
-    expect(screen.getByRole('heading', { level: 2, name: 'Kiln opening' })).toBeInTheDocument();
+    render(<MessageCard clickable href="/event" heading="Open house" level={2} paragraph="Friday" />);
+    expect(screen.getByRole('link', { name: 'Open house' })).toHaveAttribute('href', '/event');
+    expect(screen.getByRole('heading', { level: 2, name: 'Open house' })).toBeInTheDocument();
     expect(screen.queryByRole('button')).toBeNull();
   });
 
   it('is one button without an address, and calls onClick once', async () => {
     const onClick = vi.fn();
-    const { rerender } = render(<MessageCard clickable heading="Kiln" onClick={onClick} />);
-    await userEvent.click(screen.getByRole('button', { name: 'Kiln' }));
+    const { rerender } = render(<MessageCard clickable heading="Meeting room" onClick={onClick} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Meeting room' }));
     expect(onClick).toHaveBeenCalledTimes(1);
-    rerender(<MessageCard clickable heading="Kiln" buttonLabel="Book" buttonKind="primary" onClick={onClick} />);
+    rerender(<MessageCard clickable heading="Meeting room" buttonLabel="Book" buttonKind="primary" onClick={onClick} />);
     expect(screen.getAllByRole('button')).toHaveLength(1);
     await userEvent.tab();
     await userEvent.keyboard('{Enter}');
@@ -39,18 +39,18 @@ describe('MessageCard options', () => {
   });
 
   it('makes the button a link with href', () => {
-    render(<MessageCard heading="Kiln" buttonLabel="Book" href="/book" />);
+    render(<MessageCard heading="Meeting room" buttonLabel="Book" href="/book" />);
     expect(screen.getByRole('link', { name: 'Book' })).toHaveAttribute('href', '/book');
   });
 
   it('turns own colors around for the button', () => {
-    render(<MessageCard heading="Clay" buttonLabel="Shop" colors={{ background: '#7a2e1d', text: '#fff4ec' }} />);
+    render(<MessageCard heading="Sale" buttonLabel="Shop" colors={{ background: '#7a2e1d', text: '#fff4ec' }} />);
     expect(screen.getByRole('article').getAttribute('style')).toMatch(/background: #7a2e1d/);
     expect(screen.getByRole('button').getAttribute('style')).toMatch(/background: #fff4ec/);
   });
 
   it('passes axe, and renders on a server', async () => {
-    const ui = <MessageCard clickable href="/a" image="/a.jpg" imagePlacement="end" heading="Kiln" paragraph="Friday" />;
+    const ui = <MessageCard clickable href="/a" image="/a.jpg" imagePlacement="end" heading="Meeting room" paragraph="Friday" />;
     const { container } = render(ui);
     expect(await axe(container)).toHaveNoViolations();
     expect(renderToString(ui)).toContain('href="/a"');

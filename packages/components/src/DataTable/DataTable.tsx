@@ -117,7 +117,7 @@ export interface DataTableProps<Row = any> extends Omit<UseTableDataOptions<Row>
 
   /** Lines between cells. Defaults to 'horizontal'. */
   lines?: DataTableLines;
-  /** Space in the cells. Defaults to 'sm'. */
+  /** Space in the cells. Defaults to 'small'. */
   size?: DataTableSize;
   /** Tints every other row. */
   isStriped?: boolean;
@@ -194,12 +194,12 @@ function useAnnounceChanges(message: string, isPaused: boolean) {
  *
  * @example
  * <DataTable
- *   caption="Firings"
+ *   caption="Projects"
  *   columns={[
  *     { key: 'name', title: 'Name', sortable: true, isRowHeader: true },
- *     { key: 'cone', title: 'Cone', type: 'number', sortable: true, isFilterable: true },
+ *     { key: 'tasks', title: 'Tasks', type: 'number', sortable: true, isFilterable: true },
  *   ]}
- *   data={firings}
+ *   data={projects}
  *   sortable
  *   isSearchable
  * />
@@ -224,7 +224,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
     showRowActions = 'always',
     markedRowId,
     lines = 'horizontal',
-    size = 'sm',
+    size = 'small',
     isStriped = false,
     maxHeight,
     isHeaderPinned = Boolean(maxHeight),
@@ -348,7 +348,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
       action={
         <Button
           kind="secondary"
-          size="compact"
+          size="small"
           onClick={() => {
             table.clearNarrowing();
             frameRef.current?.parentElement?.querySelector<HTMLElement>('.superui-data-table__toolbar :is(input, button)')?.focus();
@@ -528,6 +528,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
             offsets={widths.offsets}
             getCellText={getCellText}
             getRowName={getRowName}
+            nameKey={nameColumn && !nameColumn.width && !nameColumn.minWidth ? nameColumn.key : undefined}
             selectRow={labels.selectRow}
             canSelectRow={canSelectRow}
             onToggle={isSelectable ? table.toggleRow : undefined}
@@ -571,7 +572,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
       </div>
       {onLoadMore && (
         <div className="superui-data-table__footer superui-data-table__footer--more">
-          <Button kind="secondary" size="compact" isLoading={isLoadingMore} onClick={onLoadMore}>
+          <Button kind="secondary" size="small" isLoading={isLoadingMore} onClick={onLoadMore}>
             {labels.showMore}
           </Button>
         </div>
@@ -581,7 +582,7 @@ const DataTable = forwardRef<HTMLDivElement, DataTableProps>(function DataTable(
           {pageSizeOptions && (
             <label className="superui-data-table__page-size">
               {labels.pageSize}
-              <Select size="sm" value={String(pageSize)} onChange={(event) => table.setPageSize(Number(event.target.value))}>
+              <Select size="small" value={String(pageSize)} onChange={(event) => table.setPageSize(Number(event.target.value))}>
                 {pageSizeOptions.map((option) => (
                   <option key={option} value={option}>
                     {option}

@@ -28,6 +28,8 @@
 
 .superui-tabs-motion__tablist--horizontal {
   flex-direction: row;
+  /* The gray line. It stays in place when the tabs scroll. */
+  box-shadow: inset 0 calc(-1 * var(--border-width-divider)) 0 var(--tabs-divider);
 }
 
 .superui-tabs-motion__tablist--vertical {
@@ -106,7 +108,7 @@
 /* ─── Vertical tab alignment ────────────────────────────────────────────────── */
 
 .superui-tabs-motion__tablist--vertical .superui-tabs-motion__tab {
-  justify-content: flex-end;
+  justify-content: flex-start;
 }
 
 /* ─── Focus visible ─────────────────────────────────────────────────────────── */
@@ -136,14 +138,14 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  margin-inline-start: var(--spacing-component-lg);
+  margin-inline-start: var(--spacing-component-large);
 }
 
 /* ─── Artwork container ─────────────────────────────────────────────────────── */
 
 .superui-tabs-motion__artwork {
   display: flex;
-  margin-inline-end: var(--spacing-component-sm);
+  margin-inline-end: var(--spacing-component-small);
 }
 
 /* ─── Tab border ────────────────────────────────────────────────────────────── */
@@ -153,12 +155,16 @@
   position: relative;
 }
 
+/* The thin gray line lies under the thick active one, as in Tabs. */
+
 .superui-tabs-motion__border--horizontal {
-  block-size: var(--tabs-indicator-width);
+  block-size: var(--border-width-divider);
+  margin-block-start: calc(-1 * var(--border-width-divider));
 }
 
 .superui-tabs-motion__border--vertical {
-  inline-size: var(--tabs-indicator-width);
+  inline-size: var(--border-width-divider);
+  margin-inline-start: calc(-1 * var(--border-width-divider));
 }
 
 /* ─── Sliding indicator (highlight) ─────────────────────────────────────────── */

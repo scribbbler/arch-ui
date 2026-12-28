@@ -103,9 +103,9 @@ describe('Button — kinds', () => {
 
 describe('Button — sizes', () => {
   const sizes = [
-    { size: 'mini', expectedClass: 'superui-button--mini' },
-    { size: 'compact', expectedClass: 'superui-button--compact' },
-    { size: 'default', expectedClass: 'superui-button--default' },
+    { size: 'xsmall', expectedClass: 'superui-button--xsmall' },
+    { size: 'small', expectedClass: 'superui-button--small' },
+    { size: 'medium', expectedClass: 'superui-button--medium' },
     { size: 'large', expectedClass: 'superui-button--large' },
   ] as const;
 
@@ -117,9 +117,9 @@ describe('Button — sizes', () => {
     });
   });
 
-  it('defaults to size="default"', () => {
+  it('defaults to size="medium"', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--default');
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--medium');
   });
 });
 
@@ -249,9 +249,38 @@ describe('Button — disabled link', () => {
 /* ─── Loading state ──────────────────────────────────────────────────────────── */
 
 describe('Button — loading state', () => {
-  it('disables the button when loading', () => {
-    render(<Button isLoading>Save</Button>);
+  it('is disabled when loading, and keeps the focus', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Button>Save</Button>);
+    await user.tab();
+    rerender(<Button isLoading>Save</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).toHaveFocus();
+    rerender(<Button>Save</Button>);
+    expect(button).toHaveFocus();
+    expect(button).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('takes the focus away when it is disabled too', () => {
+    render(<Button isLoading disabled>Save</Button>);
     expect(screen.getByRole('button')).toBeDisabled();
+  });
+
+  it('sends no form a second time while loading', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <input aria-label="Name" />
+        <Button type="submit" isLoading>Save</Button>
+      </form>
+    );
+    await user.type(screen.getByRole('textbox'), 'Ada{Enter}');
+    screen.getByRole('button').focus();
+    await user.keyboard('{Enter} ');
+    screen.getByRole('button').click();
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it('sets aria-busy when loading', () => {

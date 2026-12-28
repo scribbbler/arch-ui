@@ -14,6 +14,8 @@ export interface SegmentedControlOption {
   id: string;
   /** An icon before the label. */
   artwork?: React.ReactNode;
+  /** Replaces `artwork` while the segment is chosen, such as the filled icon. */
+  activeArtwork?: React.ReactNode;
   /** When true, only the artwork shows. The label still names the segment. */
   isLabelHidden?: boolean;
   /** A short second line under the label. */
@@ -24,7 +26,7 @@ export interface SegmentedControlOption {
   disabled?: boolean;
 }
 
-export type SegmentedControlSize = 'mini' | 'compact' | 'default' | 'large';
+export type SegmentedControlSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface SegmentedControlProps {
   /** Array of segment options. */
@@ -35,7 +37,7 @@ export interface SegmentedControlProps {
   defaultActiveId?: string;
   /** Called when the user selects a segment. */
   onChange?: (id: string) => void;
-  /** Size of the control. Defaults to 'default'. */
+  /** Size of the control. Defaults to 'medium'. */
   size?: SegmentedControlSize;
   /** Disables the entire control. */
   disabled?: boolean;
@@ -52,9 +54,9 @@ export interface SegmentedControlProps {
 /* ─── Size class mapping ─────────────────────────────────────────────────────── */
 
 const sizeClassMap: Record<SegmentedControlSize, string> = {
-  mini: 'superui-segmented-control--mini',
-  compact: 'superui-segmented-control--compact',
-  default: 'superui-segmented-control--default',
+  xsmall: 'superui-segmented-control--xsmall',
+  small: 'superui-segmented-control--small',
+  medium: 'superui-segmented-control--medium',
   large: 'superui-segmented-control--large',
 };
 
@@ -85,7 +87,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
       activeId: activeIdProp,
       defaultActiveId = '',
       onChange: onChangeProp,
-      size = 'default',
+      size = 'medium',
       disabled = false,
       fullWidth = false,
       'aria-label': ariaLabel,
@@ -202,7 +204,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
                   <span className="superui-segmented-control__label-block">
                     {option.artwork && (
                       <span className="superui-segmented-control__artwork" aria-hidden="true">
-                        {option.artwork}
+                        {isActive ? (option.activeArtwork ?? option.artwork) : option.artwork}
                       </span>
                     )}
                     {!option.isLabelHidden && option.label}
@@ -213,7 +215,7 @@ const SegmentedControl = forwardRef<HTMLDivElement, SegmentedControlProps>(
                   )}
                 </>
               ) : (
-                option.label
+                <span>{option.label}</span>
               )}
             </button>
           );

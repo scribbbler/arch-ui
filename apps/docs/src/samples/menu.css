@@ -1,0 +1,25 @@
+/* Menus that opened from each other. Each next one is a step further in. */
+.docs-menu-steps {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-component-small);
+}
+
+.docs-menu-steps > :nth-child(2) {
+  margin-inline-start: var(--spacing-component-large);
+}
+
+.docs-menu-steps > :nth-child(3) {
+  margin-inline-start: calc(2 * var(--spacing-component-large));
+}
+
+.docs-menu-steps > :nth-child(4) {
+  margin-inline-start: calc(3 * var(--spacing-component-large));
+}
+
+/* A button with its open menu under it */
+.docs-menu-open {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-component-small);
+}

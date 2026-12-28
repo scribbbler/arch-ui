@@ -17,12 +17,20 @@
       "$type": "dimension"
     },
     "radius": {
-      "$value": "{radius.component.lg}",
+      "$value": "{radius.component.large}",
       "$type": "dimension"
     },
     "border": {
       "$value": "{color.border.default}",
       "$type": "color"
+    },
+    "row-height": {
+      "$value": "{size.control.xlarge}",
+      "$type": "dimension"
+    },
+    "row-height-compact": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
     }
   }
 }

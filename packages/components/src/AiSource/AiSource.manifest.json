@@ -18,6 +18,7 @@
     "ariaAttributes": [
       "aria-expanded",
       "aria-controls",
+      "aria-label",
       "aria-labelledby"
     ],
     "keyboardInteraction": [
@@ -28,7 +29,8 @@
       "Each source is named by its title. The number only helps to match it.",
       "A source that is gone is plain text with an icon and hidden words that say so.",
       "Links that open a new tab say so.",
-      "The passage opens inside the list, so nothing covers the answer."
+      "The passage opens inside the list, so nothing covers the answer.",
+      "The words above a list name it. AiSourceList is a landmark only with an aria-label, because every answer in a conversation has a list."
     ]
   },
   "props": { "title": { "type": "string", "required": true, "description": "The name of the source." },
@@ -45,7 +47,8 @@
       "description": "The sources under an answer.",
       "props": {
         "items": { "type": "AiSourceItem[]", "required": true, "description": "The sources: title, href, detail, excerpt, isUnavailable and opensNewTab. The order gives the numbers." },
-        "label": { "type": "string", "default": "labels.sources", "description": "The words above the list." },
+        "label": { "type": "string", "default": "labels.sources", "description": "The words above the list. They also name it for screen readers." },
+        "aria-label": { "type": "string", "default": "undefined", "description": "Makes this list a landmark with this name. Give each list on a page another one, and leave it out in a conversation." },
         "labels": { "type": "Partial<AiSourceLabels>", "default": "undefined", "description": "Replaces the built-in words: the same as for AiSource." },
         "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
         "ref": { "type": "Ref<HTMLElement>", "default": "undefined", "description": "Points to the root element." }
@@ -70,8 +73,8 @@
     ]
   },
   "examples": [
-    { "title": "In a sentence", "code": "<p>A bisque firing takes about 10 hours. <AiSource number={1} title=\"Firing guide\" href=\"/guides/firing\" /></p>" },
-    { "title": "List", "code": "<AiSourceList items={[{ title: \"Firing guide\", href: \"/guides/firing\", detail: \"Studio handbook, page 12\", excerpt: \"Bisque firings take 9 to 11 hours.\" }]} />" }
+    { "title": "In a sentence", "code": "<p>Standard delivery takes about 3 days. <AiSource number={1} title=\"Delivery guide\" href=\"/guides/delivery\" /></p>" },
+    { "title": "List", "code": "<AiSourceList items={[{ title: \"Delivery guide\", href: \"/guides/delivery\", detail: \"Help center, page 12\", excerpt: \"Standard orders arrive in 2 to 4 days.\" }]} />" }
   ],
   "relatedComponents": [
     "AiMessage",
@@ -93,13 +96,13 @@
     "color-text-link",
     "color-text-link-hover",
     "color-text-subtle",
-    "radius-component-sm",
+    "radius-component-small",
     "size-icon-small",
     "size-tag-medium",
     "size-tag-small",
-    "spacing-component-md",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-focus-offset",

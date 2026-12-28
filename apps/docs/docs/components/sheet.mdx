@@ -7,89 +7,53 @@ keywords: [bottom sheet, action sheet, tray]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Sheet } from '../../../../packages/components/src/Sheet';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Classes = () => (
-  <ul>{Array.from({ length: 12 }, (_, index) => <li key={index}>Class {index + 1}: on the wheel, at {index + 9}:00</li>)}</ul>
-);
-
-export const NearYou = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>Classes near you</Button>
-      <Sheet isOpen={isOpen} onClose={() => setIsOpen(false)} title="Classes near you" heights={['small', 'medium', 'large']} closeOnSwipe isBlocking={false}><Classes /></Sheet>
-    </>
-  );
-};
-
-export const Booking = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [step, setStep] = useState(1);
-  const close = () => { setIsOpen(false); setStep(1); };
-  const steps = [['Choose a class', 'On the wheel, or by hand.'], ['Choose a day', 'Tuesday or Friday.'], ['Check your booking', 'On the wheel, on Friday at ten.']];
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>Book a class</Button>
-      <Sheet
-        isOpen={isOpen}
-        onClose={close}
-        title={steps[step - 1][0]}
-        step={step}
-        stepCount={3}
-        onBack={step > 1 ? () => setStep(step - 1) : undefined}
-        wideLayout="center"
-        footer={<Button onClick={() => (step < 3 ? setStep(step + 1) : close())}>{step < 3 ? 'Next' : 'Book'}</Button>}
-      >
-        {steps[step - 1][1]}
-      </Sheet>
-    </>
-  );
-};
-
-export const Tall = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>All classes</Button>
-      <Sheet isOpen={isOpen} onClose={() => setIsOpen(false)} title="All classes" heights={['medium', 'full']} closeOnSwipe>
-        Pull it up to fill the screen.
-      </Sheet>
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { AllShops, ChangeAddress, NearYou, SendPackage, SortFiles } from '@site/src/samples/sheet';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><NearYou /></Demo>
+<Sample isRow>
+  <NearYou />
+</Sample>
 
-Pull the sheet up for more, or push it down to close it. A press on the handle does the same.
+**Common alternative names**
 
-## Types
+Bottom sheet, action sheet, tray
 
-| Type | When to use |
-|------|-------------|
-| **Default** | As high as its content. For short things, such as three choices. Not sure which to pick? Start here. |
-| **Heights** | A list that people peek at first, and then open |
-| **Steps** | Two to five short questions, one after the other |
+## Anatomy
 
-### Wide screens
+A handle, a header with a title and a Close button, a body that scrolls, and a footer. The handle, the footer and a Back button are optional.
 
-A sheet over the full width of a laptop looks lost. Show it in the center for a task, or at the side for details.
+## Usage
 
-## When to use something else
+Pull the sheet up for more. A press on the handle changes the height too. The cross closes it.
+
+### Types
+
+Press a button to see the sheet.
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <SortFiles size="small" /> | As high as its content. For short things, such as three choices. Not sure which to pick? Start here. |
+| **Heights** | <NearYou size="small" label="Shops" /> | A list that people peek at first, and then open |
+| **Steps** | <SendPackage size="small" label="Send" /> | Two to five short questions, one after the other |
+
+</div>
+
+### When to use
+
+- People mostly use a phone, and the thumb should reach everything.
+- The page above it still matters, such as a map.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -99,17 +63,38 @@ A sheet over the full width of a laptop looks lost. Show it in the center for a 
 
 ## Behavior
 
+### Wrapping and truncation
+
+Long content scrolls. The title and the footer stay in view.
+
+### Motion
+
+It slides up. People who asked their device for less motion see no sliding.
+
+### Breakpoints
+
+A sheet over the full width of a laptop looks lost. Show it in the center for a task, or at the side for details.
+
+<Sample isRow>
+  <SortFiles wideLayout="center" label="Sort in the center" />
+  <SortFiles wideLayout="side" label="Sort at the side" />
+</Sample>
+
 ### Steps
 
 Each step has a title, one question and one button. The bar shows how far along people are.
 
-<Demo><Booking /></Demo>
+<Sample isRow>
+  <SendPackage />
+</Sample>
 
 ### Full height
 
 A long list or a map with details may need all the space. Let it open lower, so people see where it came from.
 
-<Demo><Tall /></Demo>
+<Sample isRow>
+  <AllShops />
+</Sample>
 
 ### Non-blocking
 
@@ -123,14 +108,24 @@ Tell the sheet when something changed. It then asks before a swipe, the cross or
 
 - **Show people the handle.** Only the handle and the top can be dragged. A drag in the content scrolls it.
 - **Put what matters most at the top.** The lowest height shows little.
-- **Leave swiping to close off when people fill in something.** It is easy to do by mistake.
+- **Leave the title at its own size.** Then every sheet looks the same, and none of them shouts.
+- **Put the main button last.** You set the order yourself, and a phone keeps it. [Button](/components/button#order-of-the-buttons) has the order for other places.
 
 ## Accessibility
 
-- Nobody has to drag. The handle is a button, and there's always a cross.
+- Nobody has to drag. With two heights or more, the handle is a button. There's always a cross.
 - With the keyboard, the arrow keys on the handle make the sheet higher or lower.
 - At each step, a screen reader starts at the new title. So make each title different.
-- People who asked their device for less motion see no sliding.
+
+## Examples
+
+### New address
+
+Change the address and save it. The page shows the new one. Close it without saving, and it asks first.
+
+<Sample isNarrow>
+  <ChangeAddress />
+</Sample>
 
 ## Related components
 
@@ -141,35 +136,23 @@ Tell the sheet when something changed. It then asks before a swipe, the cross or
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A handle, a header with a title and a Close button, a body that scrolls, and a footer.
-
-## Sizes
+### Heights
 
 | Height | Of the screen |
 |---|---|
-| `small` | 30% |
-| `medium` | 55% |
-| `large` | 85%. A sheet without set heights stops here too. |
-| `xlarge` | 95%, over the header of the page |
-| `full` | All of it. The corners are square, and the header keeps clear of a phone's clock. |
+| **Small** | 30% |
+| **Medium** | 55% |
+| **Large** | 85%. A sheet without set heights stops here too. |
+| **XLarge** | 95%, over the header of the page |
+| **Full** | All of it. The corners are square, and the header keeps clear of a phone's clock. |
 
-`center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
+### Wide windows
 
-<SpecTable
-  label="Part"
-  rows={{
-    Title: '.superui-sheet .superui-sheet__title',
-    Body: '.superui-sheet .superui-sheet__body',
-    Footer: '.superui-sheet .superui-sheet__footer',
-  }}
-  columns={{
-    'Font size': 'font-size ?? From its parts',
-    'Line height': 'line-height ?? None',
-    Sides: 'padding-inline ?? None',
-  }}
-/>
+From 600px, `center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
+
+### Handle
 
 <SpecTable
   label="Part"
@@ -183,23 +166,45 @@ A handle, a header with a title and a Close button, a body that scrolls, and a f
   }}
 />
 
-## States
+### Timing
 
-| Action | What happens |
-|---|---|
-| Press on the handle, Enter or Space | The next height, and from the highest back to the lowest |
-| Arrow up and down, Home, End | One higher or lower, the lowest, the highest |
-| Drag | Follows, then stops at the closest height. A flick goes further. |
-| Swipe down with `closeOnSwipe` | Closes past half of the lowest height |
+| What | How long |
+|------|----------|
+| **Opening** | 200ms |
+| **Closing** | At once |
 
-## Tokens
+## Type and color
 
-<TokenTable />
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-sheet .superui-sheet__title',
+    Body: '.superui-sheet .superui-sheet__body',
+    Footer: '.superui-sheet .superui-sheet__footer',
+  }}
+  columns={{
+    'Font size': 'font-size ?? From its parts',
+    'Line height': 'line-height ?? None',
+    Weight: 'font-weight ?? Regular',
+    Sides: 'padding-inline ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The title |
+| **Role** | A dialog |
+| **Handle** | "Resize", a button, when there are two heights or more |
+| **New height** | Its name, such as "Half the screen" |
+| **Bar with steps** | "Step 2 of 3" |
+| **Cross** | "Close sheet" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 - **Give each step a different title.** A screen reader starts there.
 - **Ask one question per step,** in the title: "Which day?"
@@ -208,57 +213,25 @@ A handle, a header with a title and a Close button, a body that scrolls, and a f
 | Instead of | Write |
 |------------|-------|
 | Step 2 | Which day? |
-| Select | Book Friday |
+
+## Help text
+
+## Button labels
+
+Say what the button does.
+
+| Instead of | Write |
+|------------|-------|
+| Select | Choose Friday |
+
+## Welcome and thank you
+
+## Progress messages
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Button, Sheet } from '@superuikit/components';
-
-export function ClassesNearYou() {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button onClick={() => setIsOpen(true)}>Classes near you</Button>
-      <Sheet
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        title="Classes near you"
-        heights={['small', 'medium', 'large']}
-        closeOnSwipe
-        isBlocking={false}
-        wideLayout="side"
-      >
-        Your list
-      </Sheet>
-    </>
-  );
-}
-```
-
-## Rules
-
-- Always give it a `title`.
-- Always keep `heights` outside the component, or the same between renders, if it is long to work out.
-- Set `heightSizes` in order, from low to high. If you change what a height means, change its word in `labels` too.
-- Set `step` and change the `title` with it. Focus moves only when `step` changes.
-- Set `onBack` to `undefined` at the first step, so there is no back button.
-- Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Default | Nothing extra |
-| Heights | `heights` |
-| Steps | `step` and `stepCount` |
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
@@ -279,12 +252,80 @@ export function ClassesNearYou() {
 | `labels` | `Partial<SheetLabels>` | | `close`, `back`, `resize`, `small`, `medium`, `large`, `xlarge`, `full`, `progress`, `step(step, stepCount)` |
 | `className`, `ref` | | | Go to the panel |
 
-## Keyboard and screen readers
+## Basic usage
+
+A list that people pull up, next to a page they can still use.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Sheet } from '@superuikit/components';
+
+export function ShopsNearYou() {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setIsOpen(true)}>Shops near you</Button>
+      <Sheet
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="Shops near you"
+        heights={['small', 'medium', 'large']}
+        closeOnSwipe
+        isBlocking={false}
+        wideLayout="side"
+      >
+        Your list
+      </Sheet>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always give it a `title`.
+- Always keep `heights` outside the component, or the same between renders, if it is long to work out.
+- Set `heightSizes` in order, from low to high. If you change what a height means, change its word in `labels` too.
+- Set `step` and change the `title` with it. Focus moves only when `step` changes.
+- Set `onBack` to `undefined` at the first step, so there is no back button.
+- Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Heights | `heights` |
+| Steps | `step` and `stepCount` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter` or `Space` on the handle | The next height, and from the highest back to the lowest |
+| `Up arrow`, `Down arrow` on the handle | One higher or lower |
+| `Home`, `End` on the handle | The lowest, the highest |
+| `Escape` | Closes it, or asks first with `hasUnsavedChanges` |
+
+With a finger or a mouse:
+
+| Action | What happens |
+|---|---|
+| Press on the handle | The next height, and from the highest back to the lowest |
+| Drag | Follows, then stops at the closest height. A flick goes further. |
+| Swipe down with `closeOnSwipe` | Closes past half of the lowest height |
+
+## Accessibility implementation
 
 - It is a `dialog`, with `aria-modal` only while it blocks the page.
 - The handle is a button named "Resize", only when there are two heights or more. A change is announced politely.
 - The bar is a `progressbar` that says "Step 2 of 3".
 - Everything a drag does also works with one press, as WCAG 2.5.7 asks.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

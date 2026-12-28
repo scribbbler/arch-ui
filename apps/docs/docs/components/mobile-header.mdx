@@ -7,35 +7,34 @@ keywords: [app bar, page header, back button]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { MobileHeader } from '../../../../packages/components/src/MobileHeader';
-import { MoreVertIcon } from '@superuikit/icons/MoreVertIcon';
-import { ShareIcon } from '@superuikit/icons/ShareIcon';
-import ExamplePicture from '@site/src/components/ExamplePicture';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Phone = ({ children, label, map, scrolls }) => (
-  <div {...(scrolls ? { className: 'docs-scroll-example', tabIndex: 0, role: 'group', 'aria-label': 'Example you can scroll' } : {})} style={{position: 'relative', width: 320, height: 220, overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)', background: map ? 'repeating-linear-gradient(45deg, var(--color-background-muted) 0 24px, var(--color-background-default) 24px 48px)' : undefined}}><ExamplePicture label={label}>{children}</ExamplePicture></div>
-);
-
-export const Lines = () => ['Raku', 'Glazing', 'Bowls', 'Plates', 'Vases', 'Cups', 'Tiles', 'Handles'].map((name) => <p key={name} style={{margin: 'var(--spacing-component-lg)'}}>{name}</p>);
-
-export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {} }, { label: 'More', icon: <MoreVertIcon />, onClick: () => {} }];
+import { Sample } from '@site/src/components/Samples';
+import { Albums, LargeTitle, OverMap, SmallTitle, WithWord } from '@site/src/samples/mobile-header';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Phone label="A small title between a back button and two actions."><MobileHeader title="Blue bowl" onBack={() => {}} actions={actions} /></Phone></Demo>
+<Sample isPhone>
+  <SmallTitle />
+</Sample>
 
-## Types
+**Common alternative names**
+
+App bar, page header, title bar
+
+## Anatomy
+
+A back button at the start, the title next to it, and one or two actions at the end. All of them are optional. The title can also be large, on its own line.
+
+## Usage
+
+It stays out of the way, and answers two questions. Where am I, and how do I get back?
+
+### Types
 
 | Type | When to use |
 |------|-------------|
@@ -43,12 +42,17 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 | **Large title** | The first page of a part of your app. The title shrinks when people scroll |
 | **Floating** | The page is a map or a photo |
 
-<Demo>
-  <Phone scrolls label="A large title under the buttons, with a list below it."><MobileHeader title="Your classes" titleSize="large" onBack={() => {}} actions={actions} /><Lines /></Phone>
-  <Phone map label="A title and buttons that float over a map."><MobileHeader title="Kilns near you" isFloating onBack={() => {}} actions={actions} /></Phone>
-</Demo>
+<Sample isRow>
+  <LargeTitle />
+  <OverMap />
+</Sample>
 
-## When to use something else
+### When to use
+
+- Your app fills a phone screen, and people go from page to page.
+- Each page has a name, and at most two important actions.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -57,22 +61,55 @@ export const actions = [{ label: 'Share', icon: <ShareIcon />, onClick: () => {}
 
 ## Behavior
 
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | An icon or a word, without a background. Over a photo it has one. |
+| **Hover** | A soft gray background behind the button, when people use a mouse. |
+| **Focus** | A blue ring around the button. It shows where the keyboard is. |
+| **Disabled** | An action that is faded. It can't be used now. |
+
+### Wrapping and truncation
+
+The title stays on one line. What doesn't fit is cut off.
+
+### Touch targets
+
+Every button is large enough for a thumb, also when its icon is small.
+
+### Motion
+
+When people scroll, the large title fades into the bar.
+
 ### Actions
 
 An action can be an icon or a word. Use a word when an icon is not clear, such as Save.
 
-<Demo><Phone label="A title with the word Save at the end."><MobileHeader title="Edit the bowl" onBack={() => {}} backLabel="Cancel" actions={[{ label: 'Save', onClick: () => {} }]} /></Phone></Demo>
+<Sample isPhone>
+  <WithWord />
+</Sample>
 
 ## Best practices
 
-- **Use two or three words for the title.** Longer ones are cut off.
-- **Show two actions at most.** Put the rest in a menu.
-- **Let the back arrow go to the page people came from.** Anything else surprises them.
+- **Leave the bar in the color of the page.** A bar with its own color cuts the screen in two.
+- **Put the rest in a [menu](/components/menu)** if there are more than two actions.
 
 ## Accessibility
 
-- Every icon needs a name, so a screen reader can say what it does.
+- Every icon needs a name, so a screen reader can say what it does. The [button](/components/button) page says more.
+- Every button is large enough to press with a thumb.
 - Over a photo, each part has its own background, so people can always read it.
+
+## Examples
+
+### Albums
+
+Open an album. The first page has no arrow, and every album has one.
+
+<Sample isPhone>
+  <Albums />
+</Sample>
 
 ## Related components
 
@@ -83,11 +120,11 @@ An action can be an icon or a word. Use a word when an icon is not clear, such a
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Back at the start, the title in the middle, and one or two actions at the end. The title can also be large, on its own line.
+### Sizes
 
-## Sizes
+The back arrow sits 12px from the edge.
 
 <SpecTable
   label="Part"
@@ -98,13 +135,35 @@ Back at the start, the title in the middle, and one or two actions at the end. T
     'Action with a word': '.superui-mobile-header .superui-mobile-header__action--word',
   }}
   columns={{
-    Height: 'block-size ?? Follows its parts',
+    Height: 'grid-template-rows ?? Follows its parts',
     'Font size': 'font-size ?? From its parts',
     Weight: 'font-weight ?? Regular',
   }}
 />
 
-## Colors
+### Buttons
+
+Every button is at least 44 by 44px.
+
+<SpecTable
+  label="Button"
+  rows={{
+    Back: '.superui-mobile-header__back',
+    Action: '.superui-mobile-header__action',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size',
+    'Narrowest width': 'min-inline-size',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Large title into the bar** | 100ms |
+
+## Type and color
 
 <SpecTable
   label="Type"
@@ -118,53 +177,35 @@ Back at the start, the title in the middle, and one or two actions at the end. T
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Title** | A heading, once |
+| **Back button** | "Back", or your own words |
+| **Action with an icon** | The name you give it |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
-- Use the name of the page as the title, in two or three words.
-- Use one verb for an action in words.
+Use the name of the page as the title, in two or three words. Longer ones are cut off.
 
 | Instead of | Write |
 |------------|-------|
-| Edit product details page | Edit the bowl |
+| Edit product details page | Edit product |
+
+## Button labels
+
+Use one verb for an action in words.
+
+| Instead of | Write |
+|------------|-------|
 | Submit | Save |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { MobileHeader } from '@superuikit/components';
-import { ShareIcon } from '@superuikit/icons/ShareIcon';
-
-export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; onShare: () => void; onSave: () => void }) {
-  return (
-    <MobileHeader
-      title="Blue bowl"
-      onBack={onBack}
-      actions={[
-        { label: 'Share', icon: <ShareIcon />, onClick: onShare },
-        { label: 'Save', onClick: onSave },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Use `actions` for new code. If you use `actionIcon`, always set `actionLabel`.
-- Set `level={2}` when the page has an `<h1>` of its own.
-- Always put a floating header in a parent with `position: relative`, such as the one around the map.
-- Never set `overflow` on a box around a large header, unless that box is the one that scrolls.
 
 ## Props
 
@@ -180,10 +221,59 @@ export function BowlHeader({ onBack, onShare, onSave }: { onBack: () => void; on
 | `isFloating` | `boolean` | `false` | Lies over a map or a photo |
 | `className`, `ref` |  |  | Go to the `<header>` |
 
-## Keyboard and screen readers
+## Basic usage
+
+A way back, an icon and a word.
+
+```tsx
+import '@superuikit/tokens/css';
+import { MobileHeader } from '@superuikit/components';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
+
+export function AlbumHeader({ onBack, onShare, onSave }: { onBack: () => void; onShare: () => void; onSave: () => void }) {
+  return (
+    <MobileHeader
+      title="Summer photos"
+      onBack={onBack}
+      actions={[
+        { label: 'Share', icon: <ShareIcon />, onClick: onShare },
+        { label: 'Save', onClick: onSave },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Use `actions` for new code. If you use `actionIcon`, always set `actionLabel`.
+- Set `level={2}` when the page has an `<h1>` of its own.
+- Always put a floating header in a parent with `position: relative`, such as the one around the map.
+- Never set `overflow` on a box around a large header, unless that box is the one that scrolls.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Small title | Nothing extra |
+| Large title | `titleSize="large"` |
+| Floating | `isFloating` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | From the back button to the actions, and back |
+| `Enter`, `Space` | Presses the button |
+
+## Accessibility implementation
 
 - With a large title there is one heading. The copy in the bar is hidden from screen readers.
 - Presses between the parts of a floating header go to the map.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

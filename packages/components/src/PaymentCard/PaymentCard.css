@@ -27,7 +27,7 @@
 .superui-payment-card__indicator {
   position: absolute;
   inset-inline-start: var(--spacing-field-padding-x);
-  color: var(--color-field-text);
+  color: var(--color-text-subtle);
   pointer-events: none;
 }
 
@@ -47,17 +47,17 @@
   color: var(--color-field-text-disabled);
 }
 
-.superui-payment-card--mini .superui-payment-card__indicator {
+.superui-payment-card--xsmall .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-payment-card--compact .superui-payment-card__indicator {
+.superui-payment-card--small .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-payment-card--default .superui-payment-card__indicator {
+.superui-payment-card--medium .superui-payment-card__indicator {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
@@ -83,7 +83,7 @@
   margin: 0;
   appearance: none;
   border: var(--border-width-control) solid var(--color-field-border);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   background-color: var(--color-field-bg);
   color: var(--color-field-text);
   caret-color: var(--color-field-text);
@@ -103,19 +103,19 @@
   }
 }
 
-.superui-payment-card--mini .superui-payment-card__input {
+.superui-payment-card--xsmall .superui-payment-card__input {
   block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-payment-card--compact .superui-payment-card__input {
+.superui-payment-card--small .superui-payment-card__input {
   block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-payment-card--default .superui-payment-card__input {
+.superui-payment-card--medium .superui-payment-card__input {
   block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -208,14 +208,15 @@
 
 /* Room for the icon, so text never runs under it. */
 .superui-payment-card--has-icon .superui-payment-card__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 /* ─── Clear button ───────────────────────────────────────────────────────────── */
 
 .superui-payment-card .superui-payment-card__clear {
   position: absolute;
-  inset-inline-end: var(--spacing-control-gap-small);
+  /* The cross is as far from the edge as any other icon. */
+  inset-inline-end: calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2);
   inline-size: var(--size-control-xsmall);
   min-inline-size: 0;
   block-size: var(--size-control-xsmall);
@@ -226,13 +227,13 @@
   inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap-small));
 }
 
-.superui-payment-card__clear svg {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+.superui-payment-card .superui-payment-card__clear.superui-button svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 .superui-payment-card--has-clear .superui-payment-card__input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
 }
 
 .superui-payment-card--has-clear.superui-payment-card--has-icon .superui-payment-card__input {
@@ -253,7 +254,7 @@
 }
 
 .superui-payment-card:is(.superui-payment-card--has-icon, .superui-payment-card--has-clear) .superui-payment-card__input:dir(rtl) {
-  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap));
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
   padding-inline-end: calc(var(--spacing-field-padding-x) + var(--superui-payment-card-brand-room));
 }
 

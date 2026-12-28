@@ -53,8 +53,8 @@
       "description": "Disables all inputs."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size variant controlling input dimensions. Matches Button square sizes."
     },
     "mask": {
@@ -177,7 +177,7 @@
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
     "pin-code-gap",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-large",
     "size-control-medium",
     "size-control-small",

@@ -7,7 +7,7 @@ import { Rating } from './Rating';
 describe('Rating — icons', () => {
   it('shows five faces and lights up only the chosen one', async () => {
     const onChange = vi.fn();
-    const { container } = render(<Rating aria-label="Class" icon="face" count={3} value={4} onChange={onChange} />);
+    const { container } = render(<Rating aria-label="Delivery" icon="face" count={3} value={4} onChange={onChange} />);
     expect(screen.getAllByRole('radio').map((r) => r.getAttribute('aria-label'))).toEqual(['Very bad', 'Bad', 'Okay', 'Good', 'Very good']);
     expect(container.querySelectorAll('.superui-rating__star--filled')).toHaveLength(1);
     expect(screen.getByRole('radio', { name: 'Good' })).toBeChecked();

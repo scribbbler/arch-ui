@@ -1,0 +1,62 @@
+/* Messages between people. Super UI has bubbles only for an assistant. Every value is a token. */
+
+.travel-thread {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+/* Short conversations stay at the bottom, next to the field. */
+.travel-thread__messages {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spacing-component-large);
+  min-block-size: 0;
+  padding: var(--spacing-component-large);
+  overflow-y: auto;
+}
+
+.travel-thread__messages:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.travel-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: flex-start;
+  gap: var(--spacing-component-xsmall);
+  max-inline-size: 80%;
+  overflow-wrap: anywhere;
+}
+
+.travel-message--own {
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+.travel-message__text {
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+  border-radius: var(--radius-component-large);
+  background-color: var(--color-surface-sunken);
+}
+
+.travel-message--own .travel-message__text {
+  background-color: var(--color-accent-fill);
+}
+
+/* Room for the field below, when the page scrolls to the newest message. */
+.travel-thread__end {
+  scroll-margin-block-end: var(--size-container-xsmall);
+}
+
+.travel-thread__form {
+  display: flex;
+  gap: var(--spacing-component-small);
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  background-color: var(--color-background-default);
+}

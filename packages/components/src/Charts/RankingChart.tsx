@@ -58,20 +58,20 @@ function spreadOut(wanted: { y: number; group: number }[], line: number, bottom:
  *
  * @example
  * <RankingChart
- *   title="Most popular classes"
- *   summary="Hand building passed wheel throwing in March."
+ *   title="Most popular products"
+ *   summary="Lamps passed chairs in March."
  *   data={[
- *     { month: '2026-01', wheel: 30, hand: 22, glazing: 12 },
- *     { month: '2026-02', wheel: 34, hand: 31, glazing: 15 },
- *     { month: '2026-03', wheel: 33, hand: 38, glazing: 14 },
+ *     { month: '2026-01', chairs: 30, lamps: 22, desks: 12 },
+ *     { month: '2026-02', chairs: 34, lamps: 31, desks: 15 },
+ *     { month: '2026-03', chairs: 33, lamps: 38, desks: 14 },
  *   ]}
  *   x="month"
  *   y={[
- *     { key: 'wheel', name: 'Wheel throwing' },
- *     { key: 'hand', name: 'Hand building' },
- *     { key: 'glazing', name: 'Glazing' },
+ *     { key: 'chairs', name: 'Chairs' },
+ *     { key: 'lamps', name: 'Lamps' },
+ *     { key: 'desks', name: 'Desks' },
  *   ]}
- *   unit="bookings"
+ *   unit="orders"
  * />
  */
 export const RankingChart = forwardRef<HTMLElement, RankingChartProps>(function RankingChart(

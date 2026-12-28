@@ -18,3 +18,26 @@ describe('TreeView styles', () => {
     expect(contrast(resolveStyle(content, 'color'), [background], theme)).toBeGreaterThanOrEqual(4.5);
   });
 });
+
+describe('TreeView rows', () => {
+  it('lines up the words of rows with and without an arrow', () => {
+    const { container } = render(
+      <TreeView items={[{ id: 'a', label: 'Folder', children: [{ id: 'c', label: 'Child' }] }, { id: 'b', label: 'File' }]} />
+    );
+    const arrow = container.querySelector('.superui-tree-view__toggle') as Element;
+    const space = container.querySelector('.superui-tree-view__toggle-spacer') as Element;
+    expect(arrow.querySelector('svg')).toBeInTheDocument();
+    expect(resolveStyle(arrow, 'min-inline-size')).toBe('var(--size-icon-small)');
+    expect(resolveStyle(space, 'inline-size')).toBe('var(--size-icon-small)');
+    expect(resolveStyle(space.parentElement as Element, 'min-block-size')).toBe('var(--size-control-small)');
+  });
+});
+
+it('gives what is at the end of a selected row its own colors in high contrast mode', () => {
+  const { container } = render(<TreeView items={[{ id: 'a', label: 'Files', endEnhancer: <button type="button">Rename</button> }]} selectedId="a" />);
+  const resolve = createStyleResolver(['TreeView/TreeView.css'], { queries: { '(forced-colors: active)': true } });
+  expect(resolve(container.querySelector('.superui-tree-view__node-content') as Element, 'forced-color-adjust')).toBe('none');
+  const end = container.querySelector('.superui-tree-view__end') as Element;
+  expect(resolve(end, 'forced-color-adjust')).toBe('auto');
+  expect(resolve(end, 'background-color')).toBe('canvas');
+});

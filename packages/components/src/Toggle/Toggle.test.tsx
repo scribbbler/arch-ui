@@ -36,14 +36,14 @@ describe('Toggle — rendering', () => {
     expect(container.firstChild).toHaveClass('superui-toggle');
   });
 
-  it('applies the default md size class', () => {
+  it('applies the default medium size class', () => {
     const { container } = render(<Toggle aria-label="toggle" />);
-    expect(container.firstChild).toHaveClass('superui-toggle--md');
+    expect(container.firstChild).toHaveClass('superui-toggle--medium');
   });
 
-  it('applies the sm size class when size="sm"', () => {
-    const { container } = render(<Toggle aria-label="toggle" size="sm" />);
-    expect(container.firstChild).toHaveClass('superui-toggle--sm');
+  it('applies the small size class when size="small"', () => {
+    const { container } = render(<Toggle aria-label="toggle" size="small" />);
+    expect(container.firstChild).toHaveClass('superui-toggle--small');
   });
 
   it('applies a custom className to the wrapper', () => {

@@ -29,10 +29,13 @@ describe('Accordion — rendering', () => {
     expect(buttons).toHaveLength(3);
   });
 
-  it('renders panels with role="region"', () => {
+  it('makes only open panels a region', async () => {
+    const user = userEvent.setup();
     render(<Accordion items={items} />);
-    const regions = screen.getAllByRole('region');
-    expect(regions).toHaveLength(3);
+    expect(screen.queryAllByRole('region')).toHaveLength(0);
+    await user.click(screen.getByRole('button', { name: 'Section Two' }));
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+    expect(screen.getByRole('region', { name: 'Section Two' })).toBeInTheDocument();
   });
 
   it('applies custom className', () => {
@@ -130,16 +133,16 @@ describe('Accordion — aria-expanded', () => {
   it('aria-controls points to the panel id', () => {
     render(<Accordion items={items} />);
     const buttons = screen.getAllByRole('button');
-    const regions = screen.getAllByRole('region');
     buttons.forEach((btn, i) => {
-      const controlsId = btn.getAttribute('aria-controls');
-      expect(controlsId).toBeTruthy();
-      expect(regions[i].id).toBe(controlsId);
+      const panel = document.getElementById(btn.getAttribute('aria-controls') as string);
+      expect(panel).toHaveClass('superui-accordion__panel');
+      expect(panel).toHaveTextContent(['Content one', 'Content two', 'Content three'][i]);
     });
   });
 
-  it('panel aria-labelledby points to the trigger button id', () => {
-    render(<Accordion items={items} />);
+  it('panel aria-labelledby points to the trigger button id', async () => {
+    render(<Accordion items={items} allowMultiple />);
+    for (const button of screen.getAllByRole('button')) await userEvent.click(button);
     const buttons = screen.getAllByRole('button');
     const regions = screen.getAllByRole('region');
     regions.forEach((region, i) => {

@@ -55,7 +55,7 @@
     "doNot": [
       "Do not ask after every answer if people give many short questions.",
       "Do not make the comment required.",
-      "Do not use it to rate a class or a product. Use Rating."
+      "Do not use it to rate an order or a product. Use Rating."
     ]
   },
   "examples": [
@@ -80,12 +80,11 @@
     "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-sm",
+    "radius-component-medium",
     "size-control-small",
     "size-icon-medium",
     "size-icon-small",
-    "size-target-minimum",
-    "spacing-component-md",
+    "spacing-component-medium",
     "spacing-control-gap",
     "spacing-control-gap-small",
     "spacing-field-label-gap",

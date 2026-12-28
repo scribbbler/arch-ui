@@ -12,7 +12,7 @@ import { AiChat, AiIntro, AiLauncher, AiStart } from '.';
 const log = () => screen.getByRole('log');
 const box = () => screen.getByRole('textbox');
 const jump = () => screen.queryByRole('button', { name: 'Jump to latest' });
-const prompt = <AiPrompt label="Ask about glazes" onSend={vi.fn()} />;
+const prompt = <AiPrompt label="Ask about orders" onSend={vi.fn()} />;
 
 /** A tap. jsdom has no PointerEvent, so the kind of pointer goes on by hand. */
 const tap = (target: Element) => {
@@ -25,8 +25,8 @@ afterEach(clearAnnouncer);
 
 describe('AiChat', () => {
   it('is a named log that says nothing by itself', () => {
-    render(<AiChat label="Studio helper"><AiMessage>Hi</AiMessage></AiChat>);
-    expect(log()).toHaveAccessibleName('Studio helper');
+    render(<AiChat label="Help assistant"><AiMessage>Hi</AiMessage></AiChat>);
+    expect(log()).toHaveAccessibleName('Help assistant');
     expect(log()).toHaveAttribute('aria-live', 'off');
   });
 
@@ -47,11 +47,11 @@ describe('AiChat', () => {
   it('renders on a server, and has no accessibility violations', async () => {
     const chat = (
       <AiChat label="Helper" prompt={prompt}>
-        <AiMessage from="person">Which clay?</AiMessage>
+        <AiMessage from="person">Which plan?</AiMessage>
         <AiMessage status="thinking" />
       </AiChat>
     );
-    expect(renderToString(chat)).toContain('Which clay?');
+    expect(renderToString(chat)).toContain('Which plan?');
     const { container } = render(<div dir="rtl">{chat}</div>);
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -66,13 +66,13 @@ describe('AiChat focus', () => {
         prompt={prompt}
         start={
           step === 'intro' ? (
-            <AiIntro title="Meet the helper" can={['Find a class']} cannot={['Book']} onDone={() => setStep('start')} />
+            <AiIntro title="Meet the helper" can={['Find an order']} cannot={['Book']} onDone={() => setStep('start')} />
           ) : (
-            <AiStart title="Ask" suggestions={['Which clay?']} onSelect={() => setStep('chat')} />
+            <AiStart title="Ask" suggestions={['Which plan?']} onSelect={() => setStep('chat')} />
           )
         }
       >
-        {step === 'chat' && <AiMessage from="person">Which clay?</AiMessage>}
+        {step === 'chat' && <AiMessage from="person">Which plan?</AiMessage>}
       </AiChat>
     );
   };
@@ -81,9 +81,9 @@ describe('AiChat focus', () => {
     render(<Example />);
     await userEvent.click(screen.getByRole('button', { name: 'Got it' }));
     expect(box()).toHaveFocus();
-    screen.getByRole('button', { name: 'Which clay?' }).focus();
+    screen.getByRole('button', { name: 'Which plan?' }).focus();
     await userEvent.keyboard('{Enter}');
-    expect(screen.queryByRole('button', { name: 'Which clay?' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Which plan?' })).toBeNull();
     expect(box()).toHaveFocus();
   });
 
@@ -214,15 +214,15 @@ describe('AiStart', () => {
   it('has a heading, words, your content and questions', async () => {
     const onSelect = vi.fn();
     const { container } = render(
-      <AiStart title="Ask the helper" level={1} description="It knows our glazes." suggestions={['Which clay?']} onSelect={onSelect}>
+      <AiStart title="Ask the helper" level={1} description="It knows our products." suggestions={['Which plan?']} onSelect={onSelect}>
         <p>New here?</p>
       </AiStart>
     );
     expect(screen.getByRole('heading', { level: 1, name: 'Ask the helper' })).toBeInTheDocument();
     expect(screen.getByText('AI')).toBeInTheDocument();
     expect(screen.getByText('New here?')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Which clay?' }));
-    expect(onSelect).toHaveBeenCalledExactlyOnceWith('Which clay?');
+    await userEvent.click(screen.getByRole('button', { name: 'Which plan?' }));
+    expect(onSelect).toHaveBeenCalledExactlyOnceWith('Which plan?');
     expect(await axe(container)).toHaveNoViolations();
   });
 });
@@ -230,13 +230,13 @@ describe('AiStart', () => {
 describe('AiIntro', () => {
   it('lists what it can and cannot do, under real headings', async () => {
     const { container } = render(
-      <AiIntro title="Meet the helper" level={2} can={['Find a class']} cannot={['Book for you']}>We keep no names.</AiIntro>
+      <AiIntro title="Meet the helper" level={2} can={['Find an order']} cannot={['Book for you']}>We keep no names.</AiIntro>
     );
     expect(screen.getByRole('region', { name: 'Meet the helper' })).toBeInTheDocument();
     expect(screen.getAllByRole('heading').map((heading) => heading.tagName)).toEqual(['H2', 'H3', 'H3']);
     expect(screen.queryByRole('button')).toBeNull();
     const [can, cannot] = screen.getAllByRole('list');
-    expect(can).toHaveTextContent('Find a class');
+    expect(can).toHaveTextContent('Find an order');
     expect(cannot).toHaveTextContent('Book for you');
     expect(await axe(container, { rules: { 'heading-order': { enabled: false } } })).toHaveNoViolations();
   });
@@ -247,9 +247,9 @@ describe('AiLauncher', () => {
     const onClick = vi.fn();
     const ref = React.createRef<HTMLButtonElement>();
     const { container } = render(
-      <AiLauncher ref={ref} kind={kind} onClick={onClick} className="mine" aria-haspopup="dialog">Ask about this class</AiLauncher>
+      <AiLauncher ref={ref} kind={kind} onClick={onClick} className="mine" aria-haspopup="dialog">Ask about this order</AiLauncher>
     );
-    const button = screen.getByRole('button', { name: 'AI Ask about this class' });
+    const button = screen.getByRole('button', { name: 'AI Ask about this order' });
     expect(button).toBe(ref.current);
     expect(button).toHaveClass('mine');
     await userEvent.click(button);

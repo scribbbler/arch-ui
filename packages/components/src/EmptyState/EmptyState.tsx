@@ -59,9 +59,9 @@ const ICONS: Record<EmptyStateKind, React.ReactNode> = {
  *
  * @example
  * <EmptyState
- *   title="No recipes yet"
- *   description="Save a glaze recipe to find it here."
- *   action={<Button>Add a recipe</Button>}
+ *   title="No files yet"
+ *   description="Upload a file to find it here."
+ *   action={<Button>Upload a file</Button>}
  * />
  */
 const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(function EmptyState(

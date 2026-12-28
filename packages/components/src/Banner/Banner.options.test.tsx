@@ -56,10 +56,10 @@ describe('Where the actions go', () => {
 
 describe('Banner picture and title', () => {
   it('shows the picture instead of the icon, and keeps its name', () => {
-    const { container } = render(<Banner title="Raku" picture={<img src="bowl.jpg" alt="A blue bowl" />}>Friday</Banner>);
-    expect(screen.getByRole('img', { name: 'A blue bowl' })).toBeInTheDocument();
+    const { container } = render(<Banner title="Team lunch" picture={<img src="table.jpg" alt="A set table" />}>Friday</Banner>);
+    expect(screen.getByRole('img', { name: 'A set table' })).toBeInTheDocument();
     expect(container.querySelector('.superui-banner__icon')).toBeNull();
-    expect(screen.getByText('Raku').tagName).toBe('STRONG');
+    expect(screen.getByText('Team lunch').tagName).toBe('STRONG');
   });
 
   it('translates the close button', () => {

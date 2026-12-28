@@ -1,16 +1,16 @@
 {
   "shadow": {
     "component": {
-      "sm": {
-        "$value": "{shadow.sm}",
+      "small": {
+        "$value": "{shadow.small}",
         "$type": "shadow"
       },
-      "md": {
-        "$value": "{shadow.md}",
+      "medium": {
+        "$value": "{shadow.medium}",
         "$type": "shadow"
       },
-      "lg": {
-        "$value": "{shadow.lg}",
+      "large": {
+        "$value": "{shadow.large}",
         "$type": "shadow"
       },
       "none": {
@@ -19,19 +19,19 @@
       }
     },
     "floating": {
-      "sm": {
-        "$value": "{shadow.md}",
+      "small": {
+        "$value": "{shadow.medium}",
         "$type": "shadow",
         "$description": "Something small without a border that floats over the page. In dark mode it gets a thin light edge"
       },
-      "lg": {
-        "$value": "{shadow.lg}",
+      "large": {
+        "$value": "{shadow.large}",
         "$type": "shadow",
         "$description": "Something without a border that floats over the page. In dark mode it gets a thin light edge"
       }
     },
     "overlay": {
-      "$value": "{shadow.xl}",
+      "$value": "{shadow.xlarge}",
       "$type": "shadow"
     },
     "sheet": {

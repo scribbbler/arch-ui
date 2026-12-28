@@ -1,6 +1,6 @@
 {
   "name": "Grid",
-  "description": "CSS Grid wrapper with token-based gap and responsive columns via container queries. Columns accept a number (1–12), 'auto', or a responsive object { base, sm, md, lg, xl }.",
+  "description": "CSS Grid wrapper with token-based gap and responsive columns via container queries. Columns accept a number (1–12), 'auto', or a responsive object { base, small, medium, large, xlarge, xxlarge }.",
   "category": "layout",
   "status": "stable",
   "version": "0.1.0",
@@ -8,7 +8,7 @@
     "columns": {
       "type": "Responsive<number | 'auto'>",
       "default": "1",
-      "description": "How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size: base, small (480px), medium (600px), large (768px), xlarge (1024px), xxlarge (1280px). The old names sm, md, lg and xl still work, for 480, 768, 1024 and 1280px."
+      "description": "How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size: base, small (480px), medium (600px), large (768px), xlarge (1024px), xxlarge (1280px)."
     },
     "gap": {
       "type": "Responsive<string>",
@@ -46,6 +46,7 @@
     "do": [
       "Use Grid for multi-column layouts",
       "Use responsive columns object for container-query-based responsive layouts",
+      "Put a wide table in Table and code in <Code block>. They scroll inside their column, and columns never get wider than the grid.",
       "Start with one column, and add more from a screen size up: columns={{ base: 1, medium: 2, xlarge: 4 }}"
     ],
     "doNot": [

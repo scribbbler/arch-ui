@@ -16,7 +16,7 @@ import './Rating.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type RatingSize = 'sm' | 'md' | 'lg';
+export type RatingSize = 'small' | 'medium' | 'large';
 
 export type RatingIcon = 'star' | 'heart' | 'face' | { empty: React.ReactNode; filled: React.ReactNode };
 
@@ -46,7 +46,7 @@ export interface RatingProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 
   reviewCount?: number;
   /** Replaces the built-in words, and how numbers are written. */
   labels?: Partial<RatingLabels>;
-  /** Controls the size of each star icon. Defaults to 'md'. */
+  /** Controls the size of each star icon. Defaults to 'medium'. */
   size?: RatingSize;
   /** Additional CSS class names applied to the root wrapper element. */
   className?: string;
@@ -90,7 +90,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
     count: givenCount = 5,
     readOnly: readOnlyProp,
     disabled: disabledProp,
-    size = 'md',
+    size = 'medium',
     icon = 'star',
     isCompact = false,
     reviewCount,

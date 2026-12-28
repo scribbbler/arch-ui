@@ -1,0 +1,11 @@
+{
+  "filter-a-list": "filter",
+  "keep-filters-on-one-line": "overflow",
+  "let-people-take-tags-away": "removable",
+  "removable": "removal",
+  "on-a-photo-or-a-map": "on-a-photo",
+  "on-a-photo-1": "photo-tag",
+  "colors-and-emphasis": "colors",
+  "to-show": "anatomy",
+  "to-remove": "anatomy"
+}

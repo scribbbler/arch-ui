@@ -31,7 +31,9 @@ function getNames(folders) {
   return [...new Set(names)].filter((name) => /^([A-Z][a-z]|use[A-Z])/.test(name) && !/(Props|Handle|Context|Value)$/.test(name));
 }
 
-/** The paragraphs and list items of a text, each on one line. */
+const splitRow = (line) => line.trim().replace(/^\||\|$/g, '').split(/(?<!\\)\|/).map((cell) => cell.trim());
+
+/** The paragraphs and list items of a text, each on one line. A table is one block, with its rows. */
 function toBlocks(text) {
   const blocks = [];
   /* An example in code is left out, with the sentence that announces it. */
@@ -39,7 +41,10 @@ function toBlocks(text) {
   for (const line of words.trim().split('\n')) {
     const item = line.match(/^\s*[-*]\s+(.*)$/)?.[1];
     if (item !== undefined) blocks.push({ text: item, isItem: true });
-    else if (!line.trim()) blocks.push(undefined);
+    else if (/^\s*\|/.test(line)) {
+      if (!blocks.at(-1)?.rows) blocks.push({ text: '', isItem: false, rows: [] });
+      if (!/^[\s|:-]+$/.test(line)) blocks.at(-1).rows.push(splitRow(line));
+    } else if (!line.trim()) blocks.push(undefined);
     else if (blocks.at(-1)) blocks.at(-1).text += ` ${line.trim()}`;
     else blocks.push({ text: line.trim(), isItem: false });
   }
@@ -106,7 +111,7 @@ function createLooseTest(names) {
   return (text) => isNamed(text) || (Boolean(words) && loose.test(text.replace(/`[^`]*`/g, '`code`')));
 }
 
-/** A test for a text that starts with one of these alone: "Breadcrumb links are grey" is not about Link. */
+/** A test for a text that starts with one of these alone: "Breadcrumb links are gray" is not about Link. */
 function createSubjectTest(names) {
   const words = names.map((name) => escape(name.replace(/s$/, ''))).join('|');
   const start = new RegExp(`^(${words})s?(?![\\w,]| and )`);
@@ -116,22 +121,59 @@ function createSubjectTest(names) {
 /** Whether a text names many components at once, such as "Avatar, Card, Table and Tile have the new look". */
 const isList = (text) => /([A-Z]\w+, ){3}/.test(text.replace(/[`<>]/g, ''));
 
+const joinWords = (cell) => cell.replace(/^((?:`[^`]+`(?: \([^)]*\))?, )*`[^`]+`(?: \([^)]*\))?), (`[^`]+`(?: \([^)]*\))?)/, '$1 and $2');
+
+/**
+ * The rows of a table about these names, each as a sentence: "In `Icon`, `narrow` became `small`." A
+ * row can name several components. Only ours stay.
+ */
+function pickRows([[, ...titles], ...rows], names) {
+  return rows.flatMap(([first, ...cells]) => {
+    const [, prop = '', list] = first.match(/^(`\w+` of )?(.*)$/);
+    const own = [...list.matchAll(/`(\w+)`/g)].map(([, name]) => name).filter((name) => names.includes(name));
+    if (!own.length) return [];
+    const subject = prop + joinWords(own.map((name) => `\`${name}\``).join(', '));
+    const isRenamed = titles.join() === 'Old,New';
+    const text = isRenamed ? `In ${subject}, ${cells.map(joinWords).join(' became ')}` : `${subject} ${titles.map((title, index) => `${title.toLowerCase()} ${cells[index]}`).join(', ')}`;
+    return [{ text: /[.!?]$/.test(text) ? text : `${text}.`, isItem: true, isPicked: true }];
+  });
+}
+
+/** The blocks of a change. Of a table only our rows stay, and then also the text above it that explains it. */
+function readBlocks(change, names) {
+  const blocks = toBlocks(change);
+  return blocks.flatMap((block, index) => {
+    if (block.rows) return pickRows(block.rows, names);
+    return { ...block, isPicked: Boolean(blocks[index + 1]?.rows && pickRows(blocks[index + 1].rows, names).length) };
+  });
+}
+
+/** Every line becomes a bullet. So "What to do:" would stand there alone, and it goes. A sentence with a colon ends with a period. */
+const hideLoneTitles = (lines) =>
+  lines
+    .filter(({ text, isPicked }) => isPicked || !/^[\w ]+:$/.test(text))
+    .map((line) => (line.isPicked ? line : { ...line, text: line.text.replace(/:$/, '.') }));
+
 /**
  * The lines of a change that are about these names. When it starts with one of them, the whole
  * change counts, without the lines that name only other components.
  */
-function pickLines(change, names, allNames = getAllNames()) {
-  const blocks = toBlocks(change);
+function pickLines(change, names, allNames) {
+  return hideLoneTitles(pickAll(change, names, allNames));
+}
+
+function pickAll(change, names, allNames = getAllNames()) {
+  const blocks = readBlocks(change, names);
   if (!blocks.length) return [];
   const others = allNames.filter((name) => !names.includes(name));
   const isOwn = createNameTest(names);
-  if (blocks[0].isItem || !isOwn(blocks[0].text)) return blocks.filter(({ text }) => isOwn(text));
+  if (blocks[0].isItem || !isOwn(blocks[0].text)) return blocks.filter(({ text, isPicked }) => isPicked || isOwn(text));
 
   const isNews = isList(blocks[0].text);
   const createTest = isNews ? createLooseTest : createNameTest;
   const [isAbout, isAboutOthers, isOthersSubject] = [createTest(names), createTest(others), createSubjectTest(others)];
-  return blocks.filter(({ text }, index) => {
-    if (index === 0 || isOwn(text)) return true;
+  return blocks.filter(({ text, isPicked }, index) => {
+    if (index === 0 || isPicked || isOwn(text)) return true;
     return (isAbout(text) && !(isNews && isOthersSubject(text))) || !isAboutOthers(text);
   });
 }

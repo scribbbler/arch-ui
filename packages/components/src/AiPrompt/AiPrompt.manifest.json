@@ -33,7 +33,7 @@
     ]
   },
   "props": {
-    "label": { "type": "string", "required": true, "description": "What people can ask, such as \"Ask about classes or glazes\"." },
+    "label": { "type": "string", "required": true, "description": "What people can ask, such as \"Ask about orders or invoices\"." },
     "isLabelHidden": { "type": "boolean", "default": "false", "description": "Hides the label on screen. Screen readers still say it." },
     "onSend": { "type": "(message: string) => void", "required": true, "description": "Called with the message, without spaces around it. The box is then emptied." },
     "value": { "type": "string", "default": "undefined", "description": "The text, if your app keeps it." },
@@ -82,8 +82,8 @@
     ]
   },
   "examples": [
-    { "title": "With Stop", "code": "<AiPrompt label=\"Ask about classes or glazes\" onSend={ask} isWorking={isWorking} onStop={stop} />" },
-    { "title": "Suggestions", "code": "<AiSuggestions items={[\"Which class is best for a beginner?\", \"How long does a firing take?\"]} onSelect={ask} />" }
+    { "title": "With Stop", "code": "<AiPrompt label=\"Ask about orders or invoices\" onSend={ask} isWorking={isWorking} onStop={stop} />" },
+    { "title": "Suggestions", "code": "<AiSuggestions items={[\"Where is my order?\", \"How long does delivery take?\"]} onSelect={ask} />" }
   ],
   "relatedComponents": [
     "AiChat",
@@ -118,12 +118,12 @@
     "color-text-subtle",
     "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-medium",
     "size-icon-medium",
     "size-target-minimum",
-    "spacing-component-md",
-    "spacing-component-sm",
+    "spacing-component-medium",
+    "spacing-component-small",
     "spacing-control-gap-small",
     "spacing-field-label-gap",
     "spacing-field-padding-x",

@@ -20,7 +20,7 @@
       "When disabled, all interactive elements are disabled and the group has aria-disabled.",
       "Name the group with aria-label or aria-labelledby. Without one it is called \"Tag group\".",
       "With selectionMode, each tag is a button with aria-pressed true or false.",
-      "After a tag is removed, focus moves to the next close button, then the one before it, the add button, or the group. Screen readers hear \"Raku removed\"."
+      "After a tag is removed, focus moves to the next close button, then the one before it, the add button, or the group. Screen readers hear \"Research removed\"."
     ]
   },
   "props": {
@@ -82,7 +82,7 @@
     },
     "aria-label": {
       "type": "string",
-      "description": "What the tags are for, such as \"Clay\". Screen readers say it before the first tag."
+      "description": "What the tags are for, such as \"Team\". Screen readers say it before the first tag."
     },
     "className": {
       "type": "string",
@@ -113,13 +113,22 @@
     "color-text-default",
     "color-text-disabled",
     "color-text-subtle",
-    "spacing-component-xs",
+    "spacing-component-small",
     "spacing-control-gap-small",
     "spacing-focus-offset",
-    "tag-gap",
+    "tag-height-large",
+    "tag-height-medium",
+    "tag-height-small",
+    "tag-height-xsmall",
+    "tag-padding-x-large",
+    "tag-padding-x-medium",
     "tag-padding-x-small",
+    "tag-padding-x-xsmall",
     "tag-radius",
+    "tag-radius-large",
+    "typography-scale-label-medium-font-size",
     "typography-scale-label-small-font-size",
-    "typography-scale-label-small-font-weight"
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-xsmall-font-size"
   ]
 }

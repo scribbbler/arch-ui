@@ -37,7 +37,7 @@
       "Leave free space at the end of the page, at least the height of the button and 32px, so the button never covers the last item.",
       "A focused item can hide under the button. Set scroll-padding-bottom on the page to the same space (WCAG 2.4.11).",
       "The focus ring has a gap on both sides, so it shows on any picture.",
-      "All sizes are 40px or more. mini has a touch area 44px tall.",
+      "All sizes are 40px or more.",
       "See-through colors are tested over pure white and pure black, so the words can be read on every picture, also without the blur.",
       "With reduced transparency or high contrast on, the button is solid."
     ]
@@ -67,8 +67,8 @@
       "description": "With kind accent, another accent for this one button."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large' | 'xlarge'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'",
+      "default": "medium",
       "description": "40, 48, 56, 64 or 80px tall. With only an icon it is as wide as it is tall."
     },
     "shape": {
@@ -134,9 +134,9 @@
     "accent": "The accent of the theme, or the one given with accent."
   },
   "sizes": {
-    "mini": "40px, 20px icon, 14px label.",
-    "compact": "48px, 20px icon, 16px label.",
-    "default": "56px, 24px icon, 16px label.",
+    "xsmall": "40px, 20px icon, 14px label.",
+    "small": "48px, 20px icon, 16px label.",
+    "medium": "56px, 24px icon, 16px label.",
     "large": "64px, 24px icon, 18px label.",
     "xlarge": "80px, 32px icon, 18px label."
   },
@@ -159,7 +159,7 @@
       "Do not use it for an action people rarely need, or one that is hard to undo.",
       "Do not show two in one corner.",
       "Do not use it when a Button at the top of the list does the same.",
-      "Do not put it in a page that has a ButtonDock."
+      "Do not put it over a ButtonDock. Use within='parent' in the content above the bar."
     ]
   },
   "examples": [

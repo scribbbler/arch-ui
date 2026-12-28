@@ -21,8 +21,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--spacing-component-sm) var(--spacing-component-lg);
-  margin-block-end: var(--spacing-component-sm);
+  gap: var(--spacing-component-small) var(--spacing-component-large);
+  margin-block-end: var(--spacing-component-small);
   /* Lines up with the last item, which leaves room for its focus ring. */
   padding-inline-end: calc(var(--spacing-focus-offset) + var(--border-width-focus));
 }
@@ -39,7 +39,7 @@
 }
 
 .superui-carousel__count {
-  margin-inline-end: var(--spacing-component-xs);
+  margin-inline-end: var(--spacing-component-xsmall);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -66,7 +66,7 @@
   margin-block: calc(-1 * var(--superui-carousel-ring));
   margin-inline-start: calc(-1 * var(--superui-carousel-ring));
   padding: var(--superui-carousel-ring);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;

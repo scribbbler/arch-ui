@@ -18,25 +18,25 @@ export const Default: Story = {
     columns: '1fr 2fr 1fr',
   },
   render: (args) => (
-    <TableGrid columns={args.columns} aria-label="Classes this week">
+    <TableGrid columns={args.columns} aria-label="Events this week">
       <TableGridRow>
-        <TableGridHeader>Class</TableGridHeader>
+        <TableGridHeader>Event</TableGridHeader>
         <TableGridHeader>What you do</TableGridHeader>
         <TableGridHeader>Places</TableGridHeader>
       </TableGridRow>
       <TableGridRow>
-        <TableGridCell>Wheel throwing</TableGridCell>
-        <TableGridCell>Make your first bowls on the wheel, with help from a teacher</TableGridCell>
+        <TableGridCell>Product demo</TableGridCell>
+        <TableGridCell>See the new reports, with time for questions</TableGridCell>
         <TableGridCell>3 left</TableGridCell>
       </TableGridRow>
       <TableGridRow>
-        <TableGridCell>Glazing</TableGridCell>
-        <TableGridCell>Choose colors for the pots you made last time</TableGridCell>
+        <TableGridCell>Design review</TableGridCell>
+        <TableGridCell>Choose colors for the pages you made last time</TableGridCell>
         <TableGridCell>Full</TableGridCell>
       </TableGridRow>
       <TableGridRow>
-        <TableGridCell>Hand building</TableGridCell>
-        <TableGridCell>Build a vase from slabs and coils</TableGridCell>
+        <TableGridCell>Planning</TableGridCell>
+        <TableGridCell>Pick the tasks for next month</TableGridCell>
         <TableGridCell>5 left</TableGridCell>
       </TableGridRow>
     </TableGrid>
@@ -44,18 +44,18 @@ export const Default: Story = {
 };
 
 export const CellsPeopleEdit: Story = {
-  args: { columns: '2fr 1fr 1fr', 'aria-label': 'Clay order', hasCellNavigation: true, lines: 'grid', size: 'md' },
+  args: { columns: '2fr 1fr 1fr', 'aria-label': 'Supply order', hasCellNavigation: true, lines: 'grid', size: 'medium' },
   render: (args) => (
     <TableGrid {...args}>
       <TableGridRow>
-        <TableGridHeader>Clay</TableGridHeader>
-        <TableGridHeader>Bags</TableGridHeader>
+        <TableGridHeader>Item</TableGridHeader>
+        <TableGridHeader>Boxes</TableGridHeader>
         <TableGridHeader>Price</TableGridHeader>
       </TableGridRow>
       <TableGridRow>
-        <TableGridCell rowSpan={2}>Stoneware</TableGridCell>
+        <TableGridCell rowSpan={2}>Printer paper</TableGridCell>
         <TableGridCell>
-          <Input size="xs" aria-label="Bags of stoneware" defaultValue="2" />
+          <Input size="xsmall" aria-label="Boxes of printer paper" defaultValue="2" />
         </TableGridCell>
         <TableGridCell>$36</TableGridCell>
       </TableGridRow>

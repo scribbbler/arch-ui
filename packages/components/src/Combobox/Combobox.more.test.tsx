@@ -7,19 +7,19 @@ import { axe } from 'vitest-axe';
 import { FormControl, FormErrorMessage, FormLabel } from '../FormControl';
 import { Combobox, type ComboboxOption, type ComboboxProps } from '.';
 
-const clays: ComboboxOption[] = [
-  { id: 'stoneware', label: 'Stoneware', group: 'High fire' },
-  { id: 'terracotta', label: 'Terracotta', group: 'Low fire', description: 'Red and warm' },
-  { id: 'porcelain', label: 'Porcelain', group: 'High fire', media: <svg data-testid="dot" /> },
-  { id: 'raku', label: 'Raku', group: 'Low fire', disabled: true },
-  { id: 'sao', label: 'São Paulo red' },
+const teams: ComboboxOption[] = [
+  { id: 'support', label: 'Support', group: 'Business' },
+  { id: 'training', label: 'Training', group: 'People', description: 'Guides and events' },
+  { id: 'product', label: 'Product', group: 'Business', media: <svg data-testid="dot" /> },
+  { id: 'research', label: 'Research', group: 'People', disabled: true },
+  { id: 'sao', label: 'São Paulo office' },
 ];
-const many = Array.from({ length: 3000 }, (_, i) => ({ id: `g${i}`, label: `Glaze ${i + 1}` }));
+const many = Array.from({ length: 3000 }, (_, i) => ({ id: `g${i}`, label: `File ${i + 1}` }));
 
 const setup = (props: Partial<ComboboxProps> = {}) => {
   const onChange = vi.fn();
   const view = render(
-    <Combobox aria-label="Clay" options={clays} onChange={onChange} {...props} />
+    <Combobox aria-label="Team" options={teams} onChange={onChange} {...props} />
   );
   return { ...view, onChange, input: screen.getByRole('combobox') as HTMLInputElement };
 };
@@ -35,38 +35,38 @@ afterEach(() => {
 describe('Combobox — on its own', () => {
   it('keeps the text and the choice, and shows the choice while it has focus', async () => {
     const { input, onChange } = setup();
-    await userEvent.type(input, 'porc');
-    expect(input).toHaveValue('porc');
-    expect(names()).toEqual(['Porcelain']);
+    await userEvent.type(input, 'prod');
+    expect(input).toHaveValue('prod');
+    expect(names()).toEqual(['Product']);
     await userEvent.keyboard('{ArrowDown}{Enter}');
-    expect(onChange).toHaveBeenLastCalledWith('porcelain');
+    expect(onChange).toHaveBeenLastCalledWith('product');
     expect(input).toHaveFocus();
-    expect(input).toHaveValue('Porcelain');
+    expect(input).toHaveValue('Product');
   });
 
   it('starts a new search when people type behind the choice', async () => {
-    const { input } = setup({ defaultValue: 'porcelain' });
+    const { input } = setup({ defaultValue: 'product' });
     await userEvent.tab();
-    await userEvent.type(input, 'terra', { skipClick: true });
-    expect(input).toHaveValue('terra');
-    expect(names()).toEqual(['Terracotta Red and warm']);
+    await userEvent.type(input, 'trai', { skipClick: true });
+    expect(input).toHaveValue('trai');
+    expect(names()).toEqual(['Training Guides and events']);
   });
 
   it('shows the choice as a hint while the list is open', async () => {
-    const { input } = setup({ defaultValue: 'porcelain' });
+    const { input } = setup({ defaultValue: 'product' });
     await userEvent.click(input);
     expect(input).toHaveValue('');
-    expect(input).toHaveAttribute('placeholder', 'Porcelain');
+    expect(input).toHaveAttribute('placeholder', 'Product');
   });
 
   it('does nothing when people press a disabled option', async () => {
     const { input, onChange } = setup();
     await userEvent.click(input);
-    await userEvent.click(screen.getByRole('option', { name: 'Raku' }));
+    await userEvent.click(screen.getByRole('option', { name: 'Research' }));
     expect(onChange).not.toHaveBeenCalled();
     expect(input).toHaveFocus();
     expect(input).toHaveValue('');
-    expect(names()).toContain('Raku');
+    expect(names()).toContain('Research');
   });
 
   it('forgets a search that led to nothing when people leave', async () => {
@@ -78,18 +78,18 @@ describe('Combobox — on its own', () => {
   });
 
   it('is emptied by an app that sets the value to undefined', () => {
-    const { rerender, input } = setup({ value: 'porcelain' });
-    expect(input).toHaveValue('Porcelain');
-    rerender(<Combobox aria-label="Clay" options={clays} />);
+    const { rerender, input } = setup({ value: 'product' });
+    expect(input).toHaveValue('Product');
+    rerender(<Combobox aria-label="Team" options={teams} />);
     expect(input).toHaveValue('');
   });
 
   it('sends its choices in a form', () => {
     const { container } = render(
-      <form><Combobox options={clays} multi name="clay" defaultValue={['raku', 'sao']} /></form>
+      <form><Combobox options={teams} multi name="team" defaultValue={['research', 'sao']} /></form>
     );
     const data = new FormData(container.querySelector('form') as HTMLFormElement);
-    expect(data.getAll('clay')).toEqual(['raku', 'sao']);
+    expect(data.getAll('team')).toEqual(['research', 'sao']);
   });
 });
 
@@ -97,27 +97,27 @@ describe('Combobox — options', () => {
   it('puts groups together, and follows that order with the keys', async () => {
     const { input } = setup();
     await userEvent.click(input);
-    const high = screen.getByRole('group', { name: 'High fire' });
+    const high = screen.getByRole('group', { name: 'Business' });
     expect(within(high).getAllByRole('option')).toHaveLength(2);
     await userEvent.keyboard('{ArrowDown}{ArrowDown}');
-    expect(activeName(input)).toBe('Porcelain');
+    expect(activeName(input)).toBe('Product');
     await userEvent.keyboard('{ArrowDown}');
-    expect(activeName(input)).toBe('Terracotta Red and warm');
+    expect(activeName(input)).toBe('Training Guides and events');
     await userEvent.keyboard('{ArrowDown}');
-    expect(activeName(input)).toBe('São Paulo red');
+    expect(activeName(input)).toBe('São Paulo office');
   });
 
   it('finds letters without their accents', async () => {
     const { input } = setup();
     await userEvent.type(input, 'sao');
-    expect(names()).toEqual(['São Paulo red']);
+    expect(names()).toEqual(['São Paulo office']);
   });
 
   it('starts the arrow keys at the choice', async () => {
-    const { input } = setup({ defaultValue: 'porcelain' });
+    const { input } = setup({ defaultValue: 'product' });
     await userEvent.click(input);
     await userEvent.keyboard('{ArrowDown}');
-    expect(activeName(input)).toBe('Terracotta Red and warm');
+    expect(activeName(input)).toBe('Training Guides and events');
   });
 
   it('adds a long list bit by bit, and says how long it is', async () => {
@@ -129,18 +129,18 @@ describe('Combobox — options', () => {
     fireEvent.scroll(screen.getByRole('listbox'));
     expect(screen.getAllByRole('option')).toHaveLength(200);
     for (let i = 0; i < 22; i++) fireEvent.keyDown(input, { key: 'PageDown' });
-    expect(activeName(input)).toBe('Glaze 211');
+    expect(activeName(input)).toBe('File 211');
   });
 
   it('opens a long list at the choice', async () => {
     const { input } = setup({ options: many, defaultValue: 'g1499' });
     await userEvent.click(input);
-    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Glaze 1500');
+    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('File 1500');
   });
 
   it('leaves the server to search, and remembers what was chosen', async () => {
     const onInputChange = vi.fn();
-    const props = { 'aria-label': 'Clay', multi: true, filterOptions: false, onInputChange };
+    const props = { 'aria-label': 'Team', multi: true, filterOptions: false, onInputChange };
     const { rerender } = render(<Combobox {...props} options={[{ id: 'a', label: 'Ash' }]} />);
     const input = screen.getByRole('combobox');
     await userEvent.type(input, 'tree');
@@ -157,8 +157,8 @@ describe('Combobox — options', () => {
     await userEvent.click(input);
     expect(within(screen.getByRole('listbox')).getByText('Loading')).toBeInTheDocument();
     expect(input).toHaveAccessibleDescription('Loading');
-    rerender(<Combobox aria-label="Clay" options={[]} loadError="We can't reach the studio." />);
-    expect(screen.getByText("We can't reach the studio.")).toBeInTheDocument();
+    rerender(<Combobox aria-label="Team" options={[]} loadError="We can't reach the server." />);
+    expect(screen.getByText("We can't reach the server.")).toBeInTheDocument();
     expect(screen.queryByText('No options')).not.toBeInTheDocument();
   });
 
@@ -176,35 +176,35 @@ describe('Combobox — options', () => {
 describe('Combobox — something new', () => {
   it('keeps the text as the value', async () => {
     const { input, onChange } = setup({ creatable: true });
-    await userEvent.type(input, ' Paper clay ');
-    expect(screen.getByRole('option', { name: 'Create “Paper clay”' })).toBeInTheDocument();
+    await userEvent.type(input, ' Marketing ');
+    expect(screen.getByRole('option', { name: 'Create “Marketing”' })).toBeInTheDocument();
     await userEvent.keyboard('{Enter}');
-    expect(onChange).toHaveBeenLastCalledWith('Paper clay');
-    expect(input).toHaveValue('Paper clay');
+    expect(onChange).toHaveBeenLastCalledWith('Marketing');
+    expect(input).toHaveValue('Marketing');
   });
 
   it('keeps it when people leave, once', async () => {
     const { input, onChange } = setup({ creatable: true, multi: true });
-    await userEvent.type(input, 'Bone china');
+    await userEvent.type(input, 'Billing');
     await userEvent.tab();
-    expect(onChange.mock.calls).toEqual([[['Bone china']]]);
+    expect(onChange.mock.calls).toEqual([[['Billing']]]);
     expect(input).toHaveValue('');
-    await userEvent.type(input, 'Bone china{Enter}');
+    await userEvent.type(input, 'Billing{Enter}');
     expect(onChange).toHaveBeenCalledOnce();
   });
 
   it('takes the option when it is there already', async () => {
     const { input, onChange } = setup({ creatable: true, onCreate: vi.fn() });
-    await userEvent.type(input, 'stoneware{Enter}');
-    expect(onChange).toHaveBeenCalledWith('stoneware');
+    await userEvent.type(input, 'support{Enter}');
+    expect(onChange).toHaveBeenCalledWith('support');
   });
 
   it('lets the app add it', async () => {
     const onCreate = vi.fn();
     const { input, onChange } = setup({ creatable: true, onCreate });
-    await userEvent.type(input, 'Paper clay');
-    await userEvent.click(screen.getByRole('option', { name: 'Create “Paper clay”' }));
-    expect(onCreate).toHaveBeenCalledExactlyOnceWith('Paper clay');
+    await userEvent.type(input, 'Marketing');
+    await userEvent.click(screen.getByRole('option', { name: 'Create “Marketing”' }));
+    expect(onCreate).toHaveBeenCalledExactlyOnceWith('Marketing');
     expect(onChange).not.toHaveBeenCalled();
   });
 });
@@ -212,7 +212,7 @@ describe('Combobox — something new', () => {
 describe('Combobox — keys and clicks', () => {
   it('closes with Escape, then empties the search, then leaves the key alone', async () => {
     const onKeyDown = vi.fn();
-    render(<div onKeyDown={onKeyDown}><Combobox aria-label="Clay" options={clays} /></div>);
+    render(<div onKeyDown={onKeyDown}><Combobox aria-label="Team" options={teams} /></div>);
     const input = screen.getByRole('combobox');
     await userEvent.type(input, 'p');
     onKeyDown.mockClear();
@@ -231,7 +231,7 @@ describe('Combobox — keys and clicks', () => {
     await userEvent.tab();
     await userEvent.keyboard('{Backspace}');
     expect(onChange).toHaveBeenLastCalledWith('');
-    await userEvent.type(input, 'terra{ArrowDown}{Enter}');
+    await userEvent.type(input, 'trai{ArrowDown}{Enter}');
     await userEvent.tab();
     expect(screen.getByRole('button', { name: 'Clear selection' })).toHaveFocus();
     await userEvent.keyboard('{Enter}');
@@ -244,26 +244,26 @@ describe('Combobox — keys and clicks', () => {
     expect(input).toHaveAttribute('aria-autocomplete', 'none');
     expect(input).toHaveAttribute('aria-readonly', 'false');
     await userEvent.tab();
-    await userEvent.keyboard('te');
-    expect(activeName(input)).toBe('Terracotta Red and warm');
+    await userEvent.keyboard('tr');
+    expect(activeName(input)).toBe('Training Guides and events');
     await userEvent.keyboard('{End}');
-    expect(activeName(input)).toBe('São Paulo red');
+    expect(activeName(input)).toBe('São Paulo office');
     await userEvent.keyboard('{Enter}');
     expect(onChange).toHaveBeenCalledWith('sao');
   });
 
   it('keeps the list closed when a choice is removed', async () => {
-    const { onChange } = setup({ multi: true, defaultValue: ['sao', 'raku'] });
-    await userEvent.click(screen.getByRole('button', { name: 'Remove Raku' }));
+    const { onChange } = setup({ multi: true, defaultValue: ['sao', 'research'] });
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Research' }));
     expect(onChange).toHaveBeenCalledWith(['sao']);
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
   it('stays on the same option when the search is emptied after a choice', async () => {
     const { input } = setup({ multi: true });
-    await userEvent.type(input, 'terra{ArrowDown}{Enter}');
+    await userEvent.type(input, 'trai{ArrowDown}{Enter}');
     expect(names()).toHaveLength(5);
-    expect(activeName(input)).toBe('Terracotta Red and warm');
+    expect(activeName(input)).toBe('Training Guides and events');
   });
 
   it('can be read but not changed when read-only', async () => {
@@ -280,11 +280,11 @@ describe('Combobox — keys and clicks', () => {
 
 describe('Combobox — around it', () => {
   function Field(props: Partial<ComboboxProps>) {
-    const [value, setValue] = useState<string | string[]>(['porcelain']);
+    const [value, setValue] = useState<string | string[]>(['product']);
     return (
-      <FormControl id="clay" required invalid>
-        <FormLabel>Clay</FormLabel>
-        <Combobox options={clays} multi value={value} onChange={setValue} {...props} />
+      <FormControl id="team" required invalid>
+        <FormLabel>Team</FormLabel>
+        <Combobox options={teams} multi value={value} onChange={setValue} {...props} />
         <FormErrorMessage>Choose two.</FormErrorMessage>
       </FormControl>
     );
@@ -293,13 +293,13 @@ describe('Combobox — around it', () => {
   it('takes its name, message and state from FormControl', async () => {
     const { container } = render(<StrictMode><Field /></StrictMode>);
     const input = screen.getByRole('combobox');
-    expect(input).toHaveAttribute('id', 'clay');
-    expect(input).toHaveAccessibleName('Clay');
-    expect(input).toHaveAccessibleDescription('Choose two. Chosen: Porcelain');
+    expect(input).toHaveAttribute('id', 'team');
+    expect(input).toHaveAccessibleName('Team');
+    expect(input).toHaveAccessibleDescription('Choose two. Chosen: Product');
     expect(input).toBeRequired();
     expect(input).toBeInvalid();
     await userEvent.click(input);
-    expect(screen.getByRole('listbox', { name: 'Clay' })).toBeInTheDocument();
+    expect(screen.getByRole('listbox', { name: 'Team' })).toBeInTheDocument();
     expect(await axe(container)).toHaveNoViolations();
     expect(await axe(document.body, { rules: { region: { enabled: false } } })).toHaveNoViolations();
   });
@@ -311,6 +311,6 @@ describe('Combobox — around it', () => {
   });
 
   it('renders on a server', () => {
-    expect(renderToString(<Field />)).toContain('Porcelain');
+    expect(renderToString(<Field />)).toContain('Product');
   });
 });

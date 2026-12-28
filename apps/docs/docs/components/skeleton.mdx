@@ -7,45 +7,51 @@ keywords: [placeholder, loading, shimmer, content loader]
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Skeleton, SkeletonGroup } from '../../../../packages/components/src/Skeleton';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Cards = () => {
-  const [isLoading, setIsLoading] = useState(true);
-  return (
-    <div style={{display: 'grid', gap: 'var(--spacing-16)', maxInlineSize: 320}}>
-      <SkeletonGroup isLoading={isLoading} placeholder={<div style={{display: 'grid', gap: 'var(--spacing-16)'}}><Skeleton variant="rectangular" height="120px" /><Skeleton rows={3} /></div>}>
-        <img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="Bowls on a shelf" style={{display: 'block', inlineSize: '100%', blockSize: 120, objectFit: 'cover'}} />
-        <div style={{marginBlockStart: 'var(--spacing-16)'}}>Wheel throwing, Tuesday at 6. Two places left.</div>
-      </SkeletonGroup>
-      <Button size="compact" kind="secondary" onClick={() => setIsLoading(!isLoading)}>{isLoading ? 'Finish loading' : 'Load again'}</Button>
-    </div>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { Albums, BoxShape, CircleShape, TextShape } from '@site/src/samples/skeleton';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Cards /></Demo>
+<Sample isPhone>
+  <Albums count={1} />
+</Sample>
 
-Gray shapes in the place of things that are still loading. The page feels faster, and nothing jumps when the content comes.
+**Common alternative names**
 
-## When to use
+Placeholder, loading shapes, shimmer, content loader
 
-Use it when a page or a card takes longer than a second, and you know what it will look like.
+## Anatomy
 
-## When to use something else
+Gray shapes in the place of what is coming.
+
+## Usage
+
+The page feels faster, and nothing jumps when the content comes.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Text** | <TextShape /> | Words are coming. The last line is shorter, like the end of a paragraph. |
+| **Circular** | <CircleShape /> | A person or a round picture is coming. |
+| **Rectangular** | <BoxShape /> | A photo, a map or a chart is coming. |
+
+</div>
+
+### When to use
+
+- A page or a card takes longer than a second.
+- You know what it will look like.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -55,22 +61,47 @@ Use it when a page or a card takes longer than a second, and you know what it wi
 
 ## Behavior
 
+### Motion
+
+A light moves over the shapes, so people see that the page still works. If someone has asked their device to reduce motion, the shapes stand still.
+
 ### Shapes and sizes
 
 Use the same sizes and places as the content. Then nothing moves when it arrives.
 
 ### Level of detail
 
-A picture and a few lines are enough. Don't draw every button.
+Draw the big things, such as a picture and a few lines.
 
 ## Best practices
 
 - **Show nothing if things load in less than a second.** A skeleton would only flash.
-- **Take the shapes away if loading fails.** Say so, and offer to try again.
+
+Not sure which sign fits a wait? See [Waiting](/patterns/waiting).
+
+### Purpose
+
+### Shapes
 
 ## Accessibility
 
 Screen readers skip the shapes. A group around them says "Loading" once, and "Loaded" when it's done.
+
+## Examples
+
+Albums load. Press the button to see both moments.
+
+### Narrow
+
+<Sample isPhone>
+  <Albums count={2} />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Albums />
+</Sample>
 
 ## Related components
 
@@ -81,11 +112,9 @@ Screen readers skip the shapes. A group around them says "Loading" once, and "Lo
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Gray shapes in the place of what is coming.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Type"
@@ -114,7 +143,13 @@ Gray shapes in the place of what is coming.
   }}
 />
 
-## Colors
+### Timing
+
+| What | How long |
+|------|----------|
+| **The light, from one end to the other** | 500ms, again and again |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -126,60 +161,35 @@ Gray shapes in the place of what is coming.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Shapes** | Nothing |
+| **Group, while it loads** | "Loading", once |
+| **Group, when it's done** | "Loaded" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Spoken words
 
-A skeleton shows no words. A group around it says "Loading" once to screen readers, and "Loaded" when it's done.
+A skeleton shows no words. If there is more than one section, say what is loading.
 
-- **Say what is loading** if there is more than one part, like "Loading classes".
-- **When loading fails,** put words in its place: "We couldn't load the classes. Try again."
+| Instead of | Write |
+|------------|-------|
+| Loading | Loading projects |
+
+## Error messages
+
+When loading fails, put words in its place.
+
+| Instead of | Write |
+|------------|-------|
+| Error 503 | We couldn't load the projects. Try again. |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Skeleton, SkeletonGroup } from '@superuikit/components';
-
-export function ClassList({ classes }: { classes?: string[] }) {
-  return (
-    <SkeletonGroup isLoading={!classes} placeholder={<Skeleton rows={3} />}>
-      <ul>{classes?.map((name) => <li key={name}>{name}</li>)}</ul>
-    </SkeletonGroup>
-  );
-}
-```
-
-## Rules
-
-- Always put the shapes in one `SkeletonGroup`. Don't make a group for each shape.
-- `rows` works with the `text` shape only.
-- For `fillSpace`, the element around it needs a height.
-
-## Examples
-
-### Picture
-
-```tsx
-<AspectRatioBox aspectRatio={16 / 9}>
-  <Skeleton variant="rectangular" fillSpace />
-</AspectRatioBox>
-```
-
-### Person
-
-```tsx
-<Skeleton variant="circular" width="48px" />
-<Skeleton rows={2} />
-```
 
 ## Props
 
@@ -207,15 +217,64 @@ Other HTML attributes go to the root element.
 | `isAnnounced` | `boolean` | `true` | Tells screen readers when loading starts and ends. |
 | `labels` | `Partial<SkeletonGroupLabels>` |  | Replaces the built-in words: `loading` and `loaded`. |
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Skeleton, SkeletonGroup } from '@superuikit/components';
+
+export function ProjectList({ projects }: { projects?: string[] }) {
+  return (
+    <SkeletonGroup isLoading={!projects} placeholder={<Skeleton rows={3} />}>
+      <ul>{projects?.map((name) => <li key={name}>{name}</li>)}</ul>
+    </SkeletonGroup>
+  );
+}
+```
+
+### Rules
+
+- Always put the shapes in one `SkeletonGroup`. Don't make a group for each shape.
+- Use `rows` with the `text` shape only.
+- Always give the element around `fillSpace` a height.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Text | `variant="text"` |
+| Circular | `variant="circular"` |
+| Rectangular | `variant="rectangular"` |
+
+### Picture
+
+```tsx
+<AspectRatioBox aspectRatio={16 / 9}>
+  <Skeleton variant="rectangular" fillSpace />
+</AspectRatioBox>
+```
+
+### Person
+
+```tsx
+<Skeleton variant="circular" width="48px" />
+<Skeleton rows={2} />
+```
+
+## Accessibility implementation
 
 - The shapes have `aria-hidden="true"`. The group has `aria-busy` while loading.
 - With reduced motion, the shapes stand still.
+- The shapes can't take focus.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
-- Two groups next to each other both say "Loading". Set `isAnnounced={false}` on one.
-- Lines in `rows` have the same height, whatever the text size is.
+- **Two groups:** next to each other, both say "Loading". Set `isAnnounced={false}` on one.
+- **Lines:** those in `rows` have the same height, whatever the text size is.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

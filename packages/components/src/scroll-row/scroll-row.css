@@ -8,14 +8,14 @@
   box-sizing: border-box;
   flex-wrap: nowrap;
   align-items: center;
-  max-inline-size: calc(100% + 2 * var(--spacing-component-xs));
+  max-inline-size: calc(100% + 2 * var(--spacing-component-xsmall));
   min-block-size: var(--size-target-minimum);
-  margin: calc(-1 * var(--spacing-component-xs));
-  padding: var(--spacing-component-xs);
+  margin: calc(-1 * var(--spacing-component-xsmall));
+  padding: var(--spacing-component-xsmall);
   overflow: auto hidden;
   overscroll-behavior-inline: contain;
   /* What gets focus stops short of the faded edge. */
-  scroll-padding-inline: var(--spacing-component-xl);
+  scroll-padding-inline: var(--spacing-component-xlarge);
   scrollbar-width: none;
 }
 
@@ -57,17 +57,17 @@
 @keyframes superui-scroll-row {
   0% {
     --superui-scroll-row-start: 0px;
-    --superui-scroll-row-end: var(--spacing-component-xl);
+    --superui-scroll-row-end: var(--spacing-component-xlarge);
   }
 
   2%,
   98% {
-    --superui-scroll-row-start: var(--spacing-component-xl);
-    --superui-scroll-row-end: var(--spacing-component-xl);
+    --superui-scroll-row-start: var(--spacing-component-xlarge);
+    --superui-scroll-row-end: var(--spacing-component-xlarge);
   }
 
   100% {
-    --superui-scroll-row-start: var(--spacing-component-xl);
+    --superui-scroll-row-start: var(--spacing-component-xlarge);
     --superui-scroll-row-end: 0px;
   }
 }

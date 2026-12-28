@@ -39,7 +39,7 @@ export interface MapControlsProps
   corner?: MapControlsCorner;
   /** More buttons, shown below the others. */
   children?: React.ReactNode;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<MapControlsLabels>;
 }
 
@@ -60,6 +60,9 @@ const LOCATE_ICONS = {
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
+
+const getButtonClass = (isOn?: boolean) =>
+  `superui-map-controls__button${isOn ? ' superui-map-controls__button--on' : ''}`;
 
 /**
  * MapControls
@@ -120,7 +123,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
             as={FocusableButton}
             kind="tertiary"
             shape="square"
-            className="superui-map-controls__button"
+            className={getButtonClass(isLayersOpen)}
             aria-label={labels.layers}
             aria-expanded={isLayersOpen}
             onClick={onLayersClick}
@@ -135,7 +138,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
             as={FocusableButton}
             kind="tertiary"
             shape="square"
-            className="superui-map-controls__button"
+            className={getButtonClass(locateStatus === 'found')}
             ref={locateRef}
             aria-label={labels.locate}
             isLoading={locateStatus === 'busy'}
@@ -189,7 +192,7 @@ const MapControls = forwardRef<HTMLDivElement, MapControlsProps>(function MapCon
             {isDenied ? labels.denied : <VisuallyHidden>{hasAsked && messages[locateStatus]}</VisuallyHidden>}
           </div>
           {isDenied && (
-            <Button kind="tertiary" size="compact" shape="square" aria-label={labels.close} onClick={closeMessage}>
+            <Button kind="tertiary" size="small" shape="square" aria-label={labels.close} onClick={closeMessage}>
               <CloseIcon />
             </Button>
           )}

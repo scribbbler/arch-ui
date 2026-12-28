@@ -26,7 +26,7 @@
   },
   "props": {
     "options": {
-      "type": "Array<{ label: string; id: string; artwork?: ReactNode; isLabelHidden?: boolean; description?: ReactNode; badge?: ReactNode; disabled?: boolean }>",
+      "type": "Array<{ label: string; id: string; artwork?: ReactNode; activeArtwork?: ReactNode; isLabelHidden?: boolean; description?: ReactNode; badge?: ReactNode; disabled?: boolean }>",
       "required": true,
       "description": "Array of segment options. Each has a label and a unique id. Optional are an icon, a hidden label that still names the segment, a second line, a badge, and a disabled flag."
     },
@@ -41,9 +41,9 @@
       "default": "undefined"
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
-      "description": "Size of the control, matching Button size scale (mini=28, compact=36, default=48, large=56)."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Size of the control, matching Button size scale (xsmall=28, small=36, medium=48, large=56)."
     },
     "disabled": {
       "type": "boolean",
@@ -91,38 +91,37 @@
   "tokens": [
     "border-width-focus",
     "border-width-strong",
-    "color-action-primary",
     "color-background-active",
     "color-background-hover",
     "color-border-focus",
     "color-text-default",
     "color-text-disabled",
     "motion-semantic-duration-fast",
-    "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "segmented-control-badge-bg",
     "segmented-control-bg",
     "segmented-control-bg-selected",
+    "segmented-control-border-selected",
     "segmented-control-gap",
     "segmented-control-radius",
     "segmented-control-segment-radius",
     "segmented-control-text",
     "segmented-control-text-selected",
-    "shadow-component-sm",
+    "shadow-component-small",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
-    "size-slot-xsmall",
-    "spacing-component-lg",
-    "spacing-component-xs",
-    "spacing-control-gap-small",
+    "size-icon-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
     "spacing-control-padding-x-large",
     "spacing-control-padding-x-medium",
     "spacing-control-padding-x-small",
     "spacing-control-padding-x-xsmall",
+    "typography-emphasis-medium",
     "typography-emphasis-regular",
-    "typography-emphasis-strong",
     "typography-scale-label-large-font-size",
     "typography-scale-label-large-line-height",
     "typography-scale-label-medium-font-size",
@@ -133,7 +132,6 @@
     "typography-scale-label-xsmall-font-size",
     "typography-scale-label-xsmall-line-height",
     "typography-scale-paragraph-xsmall-font-size",
-    "typography-scale-paragraph-xsmall-line-height",
-    "z-semantic-behind"
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

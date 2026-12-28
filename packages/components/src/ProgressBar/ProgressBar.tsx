@@ -8,7 +8,7 @@ import './ProgressBar.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type ProgressBarSize = 'sm' | 'md' | 'lg';
+export type ProgressBarSize = 'small' | 'medium' | 'large';
 
 /** The same states as in ProgressCircle. */
 export type ProgressBarStatus = 'active' | 'paused' | 'done' | 'failed';
@@ -39,9 +39,9 @@ export interface ProgressBarProps extends Omit<React.HTMLAttributes<HTMLDivEleme
   labels?: Partial<ProgressBarLabels>;
   /** When true, displays an animated bar for operations of unknown duration. */
   indeterminate?: boolean;
-  /** Height of the track. sm=2px, md=4px, lg=8px. Defaults to 'md'. */
+  /** Height of the track. small=2px, medium=4px, large=8px. Defaults to 'medium'. */
   size?: ProgressBarSize;
-  /** Accessible label applied as aria-label. Required for screen readers. */
+  /** The name for screen readers. Always give one, here or as `aria-label` or `aria-labelledby`. */
   label?: string;
   /** Value at which the bar shows a success state. Defaults to `max`. */
   successValue?: number;
@@ -78,8 +78,9 @@ const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(function Progre
     labels,
     style,
     indeterminate = false,
-    size = 'md',
-    label,
+    size = 'medium',
+    'aria-label': ariaLabel,
+    label = ariaLabel,
     successValue = max,
     showLabel = false,
     className,

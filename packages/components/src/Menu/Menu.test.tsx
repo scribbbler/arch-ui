@@ -335,7 +335,7 @@ describe('Menu — kinds of items', () => {
   it('has no accessibility violations', async () => {
     const { container } = render(
       <Menu
-        aria-label="Class"
+        aria-label="Project"
         items={[
           { type: 'checkbox', label: 'Photos', checked: true },
           { type: 'group', label: 'Sort by', items: [{ type: 'radio', label: 'Day' }] },

@@ -271,13 +271,13 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
                   onKeyDown={handleKeyDown}
                 />
               ) : (
-                <div className="superui-sheet__handle" />
+                isDraggable && <div className="superui-sheet__handle" />
               )}
               <header className="superui-sheet__header">
                 {onBack && (
                   <Button
                     kind="tertiary"
-                    size="compact"
+                    size="small"
                     shape="square"
                     className="superui-sheet__back"
                     aria-label={words.back}
@@ -291,7 +291,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
                 {headerActions && <div className="superui-sheet__actions">{headerActions}</div>}
                 <Button
                   kind="tertiary"
-                  size="compact"
+                  size="small"
                   shape="square"
                   className="superui-sheet__close"
                   aria-label={words.close}

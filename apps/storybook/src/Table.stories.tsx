@@ -80,11 +80,11 @@ export const StripedAndBordered: Story = {
 };
 
 export const SmallSize: Story = {
-  args: { caption: 'Compact table', size: 'sm' },
+  args: { caption: 'Small table', size: 'small' },
 };
 
 export const MediumSize: Story = {
-  args: { caption: 'Default size table', size: 'md' },
+  args: { caption: 'Medium table', size: 'medium' },
 };
 
 export const UprightLines: Story = {
@@ -92,17 +92,17 @@ export const UprightLines: Story = {
 };
 
 export const NoLines: Story = {
-  args: { caption: 'Monthly sales data', lines: 'none', size: 'lg' },
+  args: { caption: 'Monthly sales data', lines: 'none', size: 'large' },
 };
 
 export const Loading: Story = {
-  args: { caption: 'Firings', isLoading: true },
+  args: { caption: 'Projects', isLoading: true },
   render: (args) => (
     <Table {...args}>
       <Thead>
         <Tr>
-          <Th scope="col">Firing</Th>
-          <Th scope="col">Cone</Th>
+          <Th scope="col">Project</Th>
+          <Th scope="col">Tasks</Th>
         </Tr>
       </Thead>
       <Tbody>
@@ -113,59 +113,59 @@ export const Loading: Story = {
 };
 
 export const Empty: Story = {
-  args: { caption: 'Firings' },
+  args: { caption: 'Projects' },
   render: (args) => (
     <Table {...args}>
       <Thead>
         <Tr>
-          <Th scope="col">Firing</Th>
-          <Th scope="col">Cone</Th>
+          <Th scope="col">Project</Th>
+          <Th scope="col">Tasks</Th>
         </Tr>
       </Thead>
       <Tbody>
         <TableEmptyRow columns={2}>
-          <EmptyState size="small" level={3} title="No firings yet" description="Plan one to see it here." />
+          <EmptyState size="small" level={3} title="No projects yet" description="Start one to see it here." />
         </TableEmptyRow>
       </Tbody>
     </Table>
   ),
 };
 
-const firings = [
-  { id: 1, name: 'Bisque', kiln: 'Large kiln', cone: 4 },
-  { id: 2, name: 'Glaze', kiln: 'Small kiln', cone: 6 },
-  { id: 3, name: 'Raku', kiln: 'Yard kiln', cone: -6 },
-  { id: 4, name: 'Porcelain', kiln: 'Large kiln', cone: 10 },
-  { id: 5, name: 'Test tiles', kiln: 'Small kiln', cone: 6 },
+const projects = [
+  { id: 1, name: 'Billing update', team: 'Design', tasks: 4 },
+  { id: 2, name: 'Help center', team: 'Sales', tasks: 6 },
+  { id: 3, name: 'Rebrand', team: 'Web', tasks: 2 },
+  { id: 4, name: 'Pricing page', team: 'Design', tasks: 10 },
+  { id: 5, name: 'Team page', team: 'Sales', tasks: 6 },
 ];
-const firingColumns: TableDataColumn<(typeof firings)[number]>[] = [
+const projectColumns: TableDataColumn<(typeof projects)[number]>[] = [
   { key: 'name', type: 'text' },
-  { key: 'kiln', type: 'text' },
-  { key: 'cone', type: 'number' },
+  { key: 'team', type: 'text' },
+  { key: 'tasks', type: 'number' },
 ];
 
 function SortableTable(props: React.ComponentProps<typeof Table>) {
   const { sort, toggleSort, visible } = useTableData({
-    rows: firings,
-    columns: firingColumns,
-    defaultSort: { key: 'cone', direction: 'asc' },
+    rows: projects,
+    columns: projectColumns,
+    defaultSort: { key: 'tasks', direction: 'asc' },
   });
   const getSort = (key: string) => (sort?.key === key ? sort.direction : 'none');
   return (
     <Table {...props}>
       <Thead>
         <Tr>
-          <Th scope="col" sort={getSort('name')} onSort={() => toggleSort('name')}>Firing</Th>
-          <Th scope="col" sort={getSort('kiln')} onSort={() => toggleSort('kiln')}>Kiln</Th>
-          <Th scope="col" sort={getSort('cone')} onSort={() => toggleSort('cone')}>Cone</Th>
+          <Th scope="col" sort={getSort('name')} onSort={() => toggleSort('name')}>Project</Th>
+          <Th scope="col" sort={getSort('team')} onSort={() => toggleSort('team')}>Team</Th>
+          <Th scope="col" sort={getSort('tasks')} onSort={() => toggleSort('tasks')}>Tasks</Th>
         </Tr>
       </Thead>
       <Tbody>
         {visible.map(({ id, row }) => (
           <Tr key={id}>
             <Td>{row.name}</Td>
-            <Td>{row.kiln}</Td>
-            <Td>{row.cone}</Td>
+            <Td>{row.team}</Td>
+            <Td>{row.tasks}</Td>
           </Tr>
         ))}
       </Tbody>
@@ -174,62 +174,62 @@ function SortableTable(props: React.ComponentProps<typeof Table>) {
 }
 
 export const SortableWithPinnedHeader: Story = {
-  args: { caption: 'Firings this month', maxHeight: '220px', isHeaderPinned: true },
+  args: { caption: 'Projects this month', maxHeight: '220px', isHeaderPinned: true },
   render: (args) => <SortableTable {...args} />,
 };
 
 export const CellsThatSpan: Story = {
-  args: { caption: 'Classes', lines: 'grid' },
+  args: { caption: 'Meetings', lines: 'grid' },
   render: (args) => (
     <Table {...args}>
       <Thead>
         <Tr>
           <Th scope="col">Day</Th>
           <Th scope="col">Morning</Th>
-          <Th scope="col">Evening</Th>
+          <Th scope="col">Afternoon</Th>
         </Tr>
       </Thead>
       <Tbody>
         <Tr>
           <Th scope="row" rowSpan={2}>Monday</Th>
-          <Td>Wheel</Td>
-          <Td>Glaze</Td>
+          <Td>Planning</Td>
+          <Td>Review</Td>
         </Tr>
         <Tr>
-          <Td colSpan={2}>Open studio</Td>
+          <Td colSpan={2}>Team day</Td>
         </Tr>
       </Tbody>
     </Table>
   ),
 };
 
-const filterableFirings = [
-  { name: 'Bisque', kiln: 'Large', clay: 'Stoneware' },
-  { name: 'Glaze', kiln: 'Small', clay: 'Porcelain' },
-  { name: 'Raku', kiln: 'Yard', clay: 'Raku' },
-  { name: 'Test tiles', kiln: 'Small', clay: 'Stoneware' },
+const filterableProjects = [
+  { name: 'Billing update', status: 'Active', team: 'Support' },
+  { name: 'Help center', status: 'Paused', team: 'Product' },
+  { name: 'Rebrand', status: 'Overdue', team: 'Research' },
+  { name: 'Team page', status: 'Paused', team: 'Support' },
 ];
-const clays = ['Ball clay', 'Bone china', 'Earthenware', 'Fire clay', 'Kaolin', 'Paper clay', 'Porcelain', 'Raku', 'Stoneware', 'Terracotta'];
+const teams = ['Accounts', 'Billing', 'Design', 'Finance', 'Legal', 'Marketing', 'Product', 'Research', 'Support', 'Training'];
 
 export const FilterInAColumn: Story = {
-  args: { caption: 'Firings' },
+  args: { caption: 'Projects' },
   render: function Filtered(args) {
-    const [kilns, setKilns] = useState<string[]>(['Small']);
-    const [chosenClays, setClays] = useState<string[]>([]);
+    const [statuses, setStatuses] = useState<string[]>(['Paused']);
+    const [chosenTeams, setTeams] = useState<string[]>([]);
     const passes = (chosen: string[], value: string) => !chosen.length || chosen.includes(value);
-    const rows = filterableFirings.filter((row) => passes(kilns, row.kiln) && passes(chosenClays, row.clay));
+    const rows = filterableProjects.filter((row) => passes(statuses, row.status) && passes(chosenTeams, row.team));
     return (
       <Table {...args}>
         <Thead>
           <Tr>
-            <Th scope="col">Firing</Th>
-            <Th scope="col" action={<TableColumnFilter column="Kiln" options={['Large', 'Small', 'Yard']} value={kilns} onChange={setKilns} />}>Kiln</Th>
-            <Th scope="col" action={<TableColumnFilter column="Clay" options={clays} value={chosenClays} onChange={setClays} />}>Clay</Th>
+            <Th scope="col">Project</Th>
+            <Th scope="col" action={<TableColumnFilter column="Status" options={['Active', 'Overdue', 'Paused']} value={statuses} onChange={setStatuses} />}>Status</Th>
+            <Th scope="col" action={<TableColumnFilter column="Team" options={teams} value={chosenTeams} onChange={setTeams} />}>Team</Th>
           </Tr>
         </Thead>
         <Tbody>
-          {rows.map((row) => <Tr key={row.name}><Td>{row.name}</Td><Td>{row.kiln}</Td><Td>{row.clay}</Td></Tr>)}
-          {!rows.length && <TableEmptyRow columns={3}>No firings match these filters.</TableEmptyRow>}
+          {rows.map((row) => <Tr key={row.name}><Td>{row.name}</Td><Td>{row.status}</Td><Td>{row.team}</Td></Tr>)}
+          {!rows.length && <TableEmptyRow columns={3}>No projects match these filters.</TableEmptyRow>}
         </Tbody>
       </Table>
     );
@@ -237,26 +237,26 @@ export const FilterInAColumn: Story = {
 };
 
 export const PinnedFirstColumn: Story = {
-  args: { caption: 'Kiln log', isFirstColumnPinned: true },
+  args: { caption: 'Report log', isFirstColumnPinned: true },
   render: (args) => (
     <Table {...args}>
       <Thead>
         <Tr>
-          {['Kiln', 'Started on', 'Top heat reached', 'Held for', 'Cooled down by', 'Shelves used', 'Opened by'].map((name) => (
+          {['Report', 'Started on', 'Last saved at', 'Open for', 'Finished on', 'Pages', 'Opened by'].map((name) => (
             <Th key={name} scope="col">{name}</Th>
           ))}
         </Tr>
       </Thead>
       <Tbody>
-        {['Large', 'Small', 'Yard'].map((kiln, index) => (
-          <Tr key={kiln} isMarked={index === 1}>
-            <Td>{kiln}</Td>
+        {['Orders', 'Payments', 'Visits'].map((report, index) => (
+          <Tr key={report} isMarked={index === 1}>
+            <Td>{report}</Td>
             <Td>March 2</Td>
             <Td>17:40</Td>
             <Td>20 min</Td>
             <Td>March 3</Td>
             <Td>4</Td>
-            <Td>Noor</Td>
+            <Td>Ada Reed</Td>
           </Tr>
         ))}
       </Tbody>

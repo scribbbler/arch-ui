@@ -7,51 +7,64 @@ keywords: [circular progress, progress ring, pill, countdown, timer]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Countdown, ProgressCircle, ProgressPill } from '../../../../packages/components/src/ProgressCircle';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-xl)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const HoldWheel = () => {
-  const [timeLeft, setTimeLeft] = useState(120);
-  const [isRunning, setIsRunning] = useState(false);
-  return (
-    <>
-      <Countdown label="We hold your wheel" size="large" showLabel duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} isPaused={!isRunning} />
-      <Button kind="secondary" size="compact" onClick={() => setTimeLeft((seconds) => seconds + 60)}>I need more time</Button>
-      <Button kind="tertiary" size="compact" onClick={() => setIsRunning((on) => !on)}>{isRunning ? 'Pause' : 'Start'}</Button>
-    </>
-  );
-};
+import { PhotoSample, Sample } from '@site/src/components/Samples';
+import {
+  AlmostFull,
+  Circle,
+  CircleStates,
+  Clock,
+  HoldTickets,
+  OnPhoto,
+  Pill,
+  StorageUsed,
+  Uploading,
+  VideoMessage,
+} from '@site/src/samples/progress-circle';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <ProgressCircle label="Uploading photos" size="large" value={40} showValue />
-  <ProgressPill label="Uploading" value={40} showValue />
-  <Countdown label="We hold your wheel" size="large" duration={120} defaultTimeLeft={75} isPaused />
-</Demo>
+<Sample isRow>
+  <Uploading />
+</Sample>
 
-## Types
+**Common alternative names**
 
-| Type | When to use |
-|------|-------------|
-| **Circle** | Space is tight, like on a photo or beside a name. |
-| **Pill** | You want words inside, like "Uploading 40%". |
-| **Countdown** | Time is running out, like when you hold a wheel for someone. |
+Progress ring, circular progress, radial progress, timer, countdown
 
-## When to use something else
+## Anatomy
 
-| Situation | Use |
+A track in a ring, and a fill that grows along it. A value inside is optional. The pill is the same idea with words.
+
+## Usage
+
+It shows how far one thing is, in a small place.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Circle** | <Circle /> | Space is tight, like on a photo or beside a name. |
+| **Pill** | <Pill /> | You want words inside, like "Uploading 40%". |
+| **Countdown** | <Clock /> | Time is running out, like when you hold tickets for someone. |
+
+</div>
+
+### When to use
+
+- One thing is going on, and there is no room for a wide bar.
+- People have a limited time for something.
+
+### When to use something else
+
+| Need | Use |
 |-----------|-----|
 | It takes a moment, and nobody knows how long | [Spinner](/components/spinner) |
 | There is room for a wide bar, or there are many in a list | [Progress bar](/components/progress-bar) |
@@ -59,59 +72,69 @@ export const HoldWheel = () => {
 
 ## Behavior
 
-### Done and failed
+### States
 
 Each ending has a color and a sign, so nobody has to rely on color.
 
-<Demo>
-  <ProgressCircle label="Uploaded" value={100} />
-  <ProgressCircle label="Upload" value={40} status="failed" />
-  <ProgressCircle label="Upload" value={40} status="paused" />
-  <ProgressPill label="Uploaded" value={100} />
-  <ProgressPill label="Upload" value={40} status="failed" showValue />
-</Demo>
+<CircleStates />
 
-A red circle alone doesn't help. Say what went wrong beside it, and offer to try again.
+| State | What people see |
+|-------|-----------------|
+| **Active** | The accent color on gray |
+| **Unknown length** | A quarter of the ring turns |
+| **Paused** | A gray ring and a pause icon. Only the large circle also keeps its number. |
+| **Done** | A full green ring and a check mark |
+| **Failed** | A full red ring and an exclamation mark |
+
+#### Warning
+
+Give it the warning color when people should act soon. The color doesn't say why, so the words must.
+
+<Sample isRow>
+  <AlmostFull />
+</Sample>
+
+### Width
+
+A circle has a fixed size. A pill is as wide as its words.
+
+### Wrapping and truncation
+
+Words under a circle go on in the next line. Words in a pill stay on one line, and long ones are cut off with three dots.
+
+### Motion
+
+The ring fills up smoothly. If someone has asked their device to reduce motion, nothing spins or slides.
 
 ### Label
 
 Put the words under the circle when the place doesn't explain it.
 
-<Demo>
-  <ProgressCircle label="Glaze firing" size="large" value={65} showValue showLabel />
-</Demo>
+<Sample isRow>
+  <StorageUsed />
+</Sample>
 
 ### More time
 
 Some people read slowly or need a break. Let them add time with one press.
 
-<Demo><HoldWheel /></Demo>
+<Sample isRow>
+  <HoldTickets />
+</Sample>
 
 ### On a photo
 
 Give it a background, or the ring gets lost in the picture.
 
-<Demo>
-  <div style={{padding: 'var(--spacing-component-xl)', borderRadius: 'var(--radius-component-md)', background: 'linear-gradient(135deg, var(--color-text-warning), var(--color-feedback-warning-bg))'}}>
-    <ProgressCircle label="Uploading photo" value={60} showValue hasBackground />
-  </div>
-</Demo>
-
-### Warning
-
-Turn it yellow when people should act soon. The color doesn't say why, so the words must.
-
-<Demo>
-  <ProgressCircle label="Almost full" size="large" tone="warning" value={92} showValue showLabel />
-  <ProgressPill label="Kiln almost full" tone="warning" value={92} showValue />
-  <ProgressPill label="Wheel class" accent="purple" value={40} showValue />
-</Demo>
+<PhotoSample>
+  <OnPhoto />
+</PhotoSample>
 
 ## Best practices
 
 - **Use medium or large to show a number.** The small circle has none.
-- **Use a countdown only when the time limit is real.** It makes people nervous.
-- **Use progress bars to compare several things.** They line up better than circles.
+
+A few more tips are the same as for a bar. See [Progress bar](/components/progress-bar).
 
 ## Accessibility
 
@@ -119,7 +142,21 @@ Turn it yellow when people should act soon. The color doesn't say why, so the wo
 - **It speaks at a few moments:** halfway, done and failed. A countdown speaks at 60, 30 and 10 seconds, and at the end.
 - **Turn that off when several run at once.** Announce one result for all of them.
 
-If someone has asked their device to reduce motion, nothing spins or slides.
+## Examples
+
+Someone sends a video. The circle sits at the end of the line.
+
+### Narrow
+
+<Sample isPhone>
+  <VideoMessage isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <VideoMessage />
+</Sample>
 
 ## Related components
 
@@ -130,17 +167,19 @@ If someone has asked their device to reduce motion, nothing spins or slides.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A ring that fills up, with a number or an icon inside. The pill is the same idea with words.
+### Sizes
 
-## Sizes
+The line of the ring and the words get bigger with the circle.
 
-| Size | Circle | Line | Number | Pill height | Pill text |
-|------|--------|------|--------|-------------|-----------|
-| `small` | 24px | 2px | None | 28px | 12px |
-| `medium` | 48px | 4px | 12px | 36px | 14px |
-| `large` | 80px | 6px | 18px | 48px | 16px |
+| Size | Line | Number |
+|------|------|--------|
+| Small | 2px | None |
+| Medium | 4px | 12px |
+| Large | 6px | 18px |
+
+A pill has sizes of its own. It is at least 80px wide.
 
 <SpecTable
   label="Pill"
@@ -156,7 +195,43 @@ A ring that fills up, with a number or an icon inside. The pill is the same idea
   }}
 />
 
-## Colors
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Between the ring and the words': '.superui-progress-circle',
+    'Around it, on a photo': '.superui-progress-circle.superui-progress-circle--on-photo',
+    'Around it and its words, on a photo':
+      '.superui-progress-circle.superui-progress-circle--on-photo.superui-progress-circle--labeled',
+  }}
+  columns={{
+    Gap: 'gap',
+    Padding: 'padding ?? None',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **From one value to the next** | 300ms |
+| **One turn, without a number** | 800ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Words under the ring': '.superui-progress-circle .superui-progress-circle__label',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+### Colors by state
 
 <SpecTable
   label="State"
@@ -172,82 +247,40 @@ A ring that fills up, with a number or an icon inside. The pill is the same idea
   }}
 />
 
-## States
+## Screen readers
 
-| State | Look |
-|-------|------|
-| `active` | Accent color on gray |
-| Unknown length | A quarter of the ring turns, once in 800ms |
-| `paused` | Gray ring and a pause icon. Only the large circle also keeps its number. |
-| `done` | Full green ring and a check mark |
-| `failed` | Full red ring and an exclamation mark |
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | What is in progress, such as "Uploading photos" |
+| **Role** | A progress bar |
+| **Value** | "40%", "40%, paused", "Done" or "Failed" |
+| **Unknown length** | Only that it is busy |
+| **While it runs** | "Uploading photos, 50%", then "Uploading photos done" or "Uploading photos failed" |
+| **Countdown** | "1 minute 15 seconds left". At zero, "Time's up". |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Say what is moving along, not that people have to wait.
-- For a countdown, say what happens at the end.
+Say what is moving along, not that people have to wait.
 
 | Instead of | Write |
 |------------|-------|
 | Please wait | Uploading photos |
-| Session timer | We hold your wheel |
+
+## Countdowns
+
+Say what the time is for.
+
+| Instead of | Write |
+|------------|-------|
+| Session timer | We hold your tickets |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-A countdown that people can extend.
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Button, Countdown } from '@superuikit/components';
-
-export function HoldWheel({ onRelease }: { onRelease: () => void }) {
-  const [timeLeft, setTimeLeft] = useState(120);
-  return (
-    <>
-      <Countdown
-        label="We hold your wheel"
-        showLabel
-        duration={120}
-        timeLeft={timeLeft}
-        onTimeLeftChange={setTimeLeft}
-        onTimeout={onRelease}
-      />
-      <Button kind="secondary" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
-        I need more time
-      </Button>
-    </>
-  );
-}
-```
-
-## Rules
-
-- Always set `label`. It is the name for screen readers, also when it isn't shown.
-- Use `value` from 0 to 100. At 100 it turns to `done` by itself, unless you set `status`.
-- Set `isAnnounced={false}` when several run at once.
-- Always give people a way to stop or extend a `Countdown` (WCAG 2.2.1), unless the limit can't change.
-- Always store the value from `onTimeLeftChange` when you set `timeLeft`. If you don't, the clock stops.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Circle | `<ProgressCircle />` |
-| Pill | `<ProgressPill />` |
-| Countdown | `<Countdown />`, with `shape="pill"` for a pill |
 
 ### ProgressCircle and ProgressPill
 
@@ -256,7 +289,7 @@ export function HoldWheel({ onRelease }: { onRelease: () => void }) {
 | `label` | `string` | Required | What is in progress |
 | `value` | `number` | `0` | From 0 to 100 |
 | `status` | `'active' \| 'paused' \| 'done' \| 'failed'` | From `value` | How it is going |
-| `tone` | `'default' \| 'warning'` | `'default'` | Yellow while it is going. The states keep their own colors. |
+| `tone` | `'default' \| 'warning'` | `'default'` | The warning color while it is going. The states keep their own colors. |
 | `accent` | `'black' \| 'blue' \| 'green' \| 'magenta' \| 'purple' \| 'teal'` | The theme's accent | A color for this one alone |
 | `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | |
 | `showValue` | `boolean` | `false` | Shows the number |
@@ -284,7 +317,7 @@ Only `ProgressCircle` has these:
 | `onTimeout` | `() => void` | | Called once at 0 |
 | `isPaused` | `boolean` | `false` | Stops the clock |
 | `shape` | `'circle' \| 'pill'` | `'circle'` | |
-| `tone` | `'default' \| 'warning'` | `'default'` | Yellow while it is going. The states keep their own colors. |
+| `tone` | `'default' \| 'warning'` | `'default'` | The warning color while it is going. The states keep their own colors. |
 | `accent` | `'black' \| 'blue' \| 'green' \| 'magenta' \| 'purple' \| 'teal'` | The theme's accent | A color for this one alone |
 | `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | |
 | `showLabel` | `boolean` | `true` in a pill | |
@@ -294,19 +327,69 @@ Only `ProgressCircle` has these:
 
 All three also take `className`, `ref` and other HTML attributes, for the root `<div>`.
 
-## Keyboard and screen readers
+## Basic usage
+
+A countdown that people can extend.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Countdown } from '@superuikit/components';
+
+export function HoldTickets({ onRelease }: { onRelease: () => void }) {
+  const [timeLeft, setTimeLeft] = useState(120);
+  return (
+    <>
+      <Countdown
+        label="We hold your tickets"
+        showLabel
+        duration={120}
+        timeLeft={timeLeft}
+        onTimeLeftChange={setTimeLeft}
+        onTimeout={onRelease}
+      />
+      <Button kind="secondary" onClick={() => setTimeLeft((seconds) => seconds + 60)}>
+        I need more time
+      </Button>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always set `label`. It is the name for screen readers, also when it isn't shown.
+- Use `value` from 0 to 100. At 100 it turns to `done` by itself, unless you set `status`.
+- Set `isAnnounced={false}` when several run at once.
+- Always give people a way to stop or extend a `Countdown` (WCAG 2.2.1), unless the limit can't change.
+- Always store the value from `onTimeLeftChange` when you set `timeLeft`. If you don't, the clock stops.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Circle | `<ProgressCircle />` |
+| Pill | `<ProgressPill />` |
+| Countdown | `<Countdown />`, with `shape="pill"` for a pill |
+
+## Accessibility implementation
 
 - Each one is a `progressbar` with `aria-valuenow` and the value in words in `aria-valuetext`.
 - With `indeterminate` there is no value.
 - What you see in the middle or in the pill is hidden from screen readers, because the name and value say the same.
 - In high contrast mode, the filled part is a thick line and the rest a thin one.
+- They can't take focus.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
-- A pill can't show an unknown length. Use the circle.
-- A pill is at least 80px wide. Long labels are cut off with three dots when there is no room.
-- A paused `medium` countdown shows a pause icon in place of the time. Use `large` to keep both.
-- After the time is extended past `duration`, a full circle stands for the new time.
+- **Pills:** a pill can't show an unknown length. Use the circle.
+- **Width of a pill:** it is at least 80px. Long labels are cut off with three dots when there is no room.
+- **Paused countdowns:** a paused `medium` countdown shows a pause icon in place of the time. Use `large` to keep both.
+- **More time:** after the time is extended past `duration`, a full circle stands for the new time.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

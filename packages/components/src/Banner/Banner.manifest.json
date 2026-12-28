@@ -66,7 +66,7 @@
     "actionPlacement": {
       "type": "'beside' | 'below'",
       "default": "beside",
-      "description": "Where the actions go: next to the text, or under it. In a window narrower than 600px they are always under it."
+      "description": "Where the actions go: next to the text, or under it. Next to it, they go under the text when it gets too narrow."
     },
     "onClose": {
       "type": "() => void",
@@ -85,10 +85,10 @@
   },
   "usage": {
     "do": [
-      "Place at the very top of the page above main navigation.",
+      "Place at the top of the page it is about, under the navigation. For a message about the whole product, use SystemBanner.",
       "Keep banner content brief — one or two sentences at most.",
       "Use 'danger' for maintenance windows or breaking issues.",
-      "Use 'info' for announcements or promotions."
+      "Use 'info' for news about the page. For a promotion, use MessageCard."
     ],
     "dont": [
       "Do not use Banner for form-level errors — use Alert.",
@@ -110,31 +110,29 @@
     "color-feedback-danger-bg",
     "color-feedback-danger-strong",
     "color-feedback-danger-strong-text",
-    "color-feedback-danger-text",
     "color-feedback-info-bg",
     "color-feedback-info-strong",
     "color-feedback-info-strong-text",
-    "color-feedback-info-text",
     "color-feedback-success-bg",
     "color-feedback-success-strong",
     "color-feedback-success-strong-text",
-    "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-strong",
     "color-feedback-warning-strong-text",
-    "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-info",
     "color-icon-success",
     "color-icon-warning",
-    "radius-component-sm",
+    "color-text-default",
+    "radius-component-small",
+    "size-container-xsmall",
     "size-icon-large",
-    "size-icon-medium",
     "size-target-minimum",
-    "spacing-component-lg",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
+    "typography-emphasis-medium",
     "typography-emphasis-strong",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",

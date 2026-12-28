@@ -7,7 +7,7 @@
   "props": {
     "gap": {
       "type": "Responsive<string>",
-      "description": "Spacing token name for gap between children (e.g. 'spacing-component-md').",
+      "description": "Spacing token name for gap between children (e.g. 'spacing-component-medium').",
       "required": false
     },
     "align": {

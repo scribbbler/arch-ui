@@ -6,7 +6,9 @@
   "accessibility": {
     "role": "alert (error/warning) or status (success/info)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["role"],
+    "ariaAttributes": [
+      "role"
+    ],
     "notes": [
       "Error and warning notifications use role='alert' (assertive, interrupts screen readers).",
       "Success and info notifications use role='status' (polite, waits for idle).",
@@ -67,28 +69,27 @@
     "color-border-focus",
     "color-feedback-danger-bg",
     "color-feedback-danger-border",
-    "color-feedback-danger-text",
     "color-feedback-info-bg",
     "color-feedback-info-border",
-    "color-feedback-info-text",
     "color-feedback-success-bg",
     "color-feedback-success-border",
-    "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-border",
-    "color-feedback-warning-text",
     "color-icon-danger",
     "color-icon-info",
     "color-icon-success",
     "color-icon-warning",
+    "color-text-default",
     "notification-padding",
     "notification-radius",
     "size-icon-large",
     "size-icon-medium",
     "size-target-minimum",
+    "spacing-component-medium",
+    "spacing-component-xsmall",
     "spacing-container-gap-medium",
     "spacing-focus-offset",
-    "typography-emphasis-strong",
+    "typography-emphasis-medium",
     "typography-scale-paragraph-small-font-size",
     "typography-scale-paragraph-small-line-height"
   ]

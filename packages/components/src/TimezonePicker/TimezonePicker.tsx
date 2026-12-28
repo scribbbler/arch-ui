@@ -19,7 +19,7 @@ import './TimezonePicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type TimezonePickerSize = 'compact' | 'default' | 'large';
+export type TimezonePickerSize = 'small' | 'medium' | 'large';
 
 export interface TimezonePickerProps {
   /** The id of the input, so that a label can point at it. Also inherited from FormControl. */
@@ -54,7 +54,7 @@ export interface TimezonePickerProps {
   disabled?: boolean;
   /** Shows the timezone, but nobody can change it. Also inherited from FormControl. */
   readOnly?: boolean;
-  /** Controls the input height, padding, and font size. Defaults to 'default'. */
+  /** Controls the input height, padding, and font size. Defaults to 'medium'. */
   size?: TimezonePickerSize;
   /** Additional CSS class names applied to the root wrapper element. */
   className?: string;
@@ -80,8 +80,8 @@ const useIsHydrating = () => useSyncExternalStore(neverChanges, () => false, () 
 
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -114,7 +114,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
     labels,
     disabled: disabledProp,
     readOnly: readOnlyProp,
-    size = 'default',
+    size = 'medium',
     className,
     complete = false,
     incomplete = false,
@@ -206,7 +206,7 @@ const TimezonePicker = forwardRef<HTMLDivElement, TimezonePickerProps>(function 
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
   if (loading) {
-    trailingIcon = <Spinner size="xs" />;
+    trailingIcon = <Spinner size="xsmall" />;
   } else if (complete) {
     trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {

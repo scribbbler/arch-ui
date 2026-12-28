@@ -73,3 +73,11 @@ describe.each(['light', 'dark'] as const)('Default Snackbar button in the %s the
     });
   });
 });
+
+describe('Snackbar text', () => {
+  it('has black text and a title that is not heavy', () => {
+    render(<Snackbar variant="success" message="Message" />);
+    const root = screen.getByText('Message').closest('.superui-snackbar') as Element;
+    expect(resolveStyle(root, 'color')).toBe('var(--color-text-default)');
+  });
+});

@@ -100,13 +100,30 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
     <Button
       key={action.text}
       kind="tertiary"
-      size="compact"
+      size="small"
       className="superui-system-banner__action"
       onClick={action.onAction}
     >
       {action.text}
     </Button>
   ));
+
+  const content = (
+    <span className="superui-system-banner__content">
+      {/* The message is the link or the button. The stylesheet lets it cover the banner. */}
+      {href ? (
+        <a className="superui-system-banner__press" href={href} onClick={onClick}>
+          {children}
+        </a>
+      ) : onClick ? (
+        <button type="button" className="superui-system-banner__press" onClick={onClick}>
+          {children}
+        </button>
+      ) : (
+        children
+      )}
+    </span>
+  );
 
   const classes = [
     'superui-system-banner',
@@ -125,29 +142,18 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
           {resolvedIcon}
         </span>
       )}
-      <span className="superui-system-banner__content">
-        {/* The message is the link or the button. The stylesheet lets it cover the banner. */}
-        {href ? (
-          <a className="superui-system-banner__press" href={href} onClick={onClick}>
-            {children}
-          </a>
-        ) : onClick ? (
-          <button type="button" className="superui-system-banner__press" onClick={onClick}>
-            {children}
-          </button>
-        ) : (
-          children
-        )}
-      </span>
-      {actions.length > 1 ? (
-        <span className="superui-system-banner__actions">{actionButtons}</span>
+      {actions.length > 0 ? (
+        <span className="superui-system-banner__row">
+          {content}
+          <span className="superui-system-banner__actions">{actionButtons}</span>
+        </span>
       ) : (
-        actionButtons
+        content
       )}
       {onClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-system-banner__close"
           aria-label={words.dismiss}

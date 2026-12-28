@@ -1,7 +1,15 @@
 {
   "list": {
     "row-height": {
+      "$value": "{size.control.xlarge}",
+      "$type": "dimension"
+    },
+    "row-height-compact": {
       "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "picture-width": {
+      "$value": "{size.media.large}",
       "$type": "dimension"
     },
     "padding-x": {
@@ -9,12 +17,22 @@
       "$type": "dimension"
     },
     "padding-y": {
-      "$value": "{spacing.cell.padding-y-medium}",
+      "$value": "{spacing.cell.padding-y-large}",
       "$type": "dimension"
     },
     "divider": {
       "$value": "{color.border.divider}",
       "$type": "color"
+    },
+    "text-width-min": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension",
+      "$description": "With less room than this, what is at the end of a row goes below the text"
+    },
+    "text-width-min-actions": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension",
+      "$description": "The same, for a row with two or more buttons with words at the end"
     }
   }
 }

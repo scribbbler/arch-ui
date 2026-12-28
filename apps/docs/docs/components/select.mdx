@@ -9,33 +9,39 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Select } from '../../../../packages/components/src/Select';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
+import { Sample } from '@site/src/components/Samples';
+import { CityGroups, LongChoice, NarrowReport, ProjectForm, SelectLoading, SelectStates, WideReport } from '@site/src/samples/select';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <FormControl><FormLabel>Class</FormLabel><Select placeholder="Choose a class"><option value="wheel">Wheel throwing</option><option value="hand">Hand building</option><option value="glaze">Glazing</option></Select></FormControl>
-</Demo>
+<Sample isNarrow>
+  <ProjectForm />
+</Sample>
 
-On a phone, it opens the phone's own list. People already know how it works.
+**Common alternative names**
 
-## When to use
+Dropdown, picker, select box, drop-down list
+
+## Anatomy
+
+A field with an arrow. A state icon beside the arrow and a supporting text under the field are optional.
+
+## Usage
+
+Use a select when an answer comes from a short list, and people know what to look for. On a phone, it opens the phone's own list. People already know how it works.
+
+### When to use
 
 - There are about 5 to 15 answers, and people pick one.
 - The answers are a few words each.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | 2 to 4 answers | [Radio](/components/radio), so people see them all |
 | A long list, or pictures | [Combobox](/components/combobox) |
@@ -43,33 +49,104 @@ On a phone, it opens the phone's own list. People already know how it works.
 
 ## Behavior
 
+### States
+
+<SelectStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A plain field with a thin outline. A hint is gray, and an answer has the normal text color. |
+| **Hover** | The field stays the same. Only the mouse pointer changes. |
+| **Focus** | A blue ring outside the field. It shows where the keyboard is. |
+| **Open** | A thick outline, and the arrow points up. |
+| **Error** | A red outline, with a message below that says what to do. |
+| **Success** | A green outline. Use it only when people wonder if their answer works. |
+| **Read-only** | A gray field with a thin outline and normal words. The name says "(read only)". People can read the answer, but not change it. |
+| **Disabled** | A gray field with faded words and no outline. People can't reach it with a keyboard, so say why nearby. |
+
+### Loading
+
+A spinner before the arrow shows that the field is busy. After that, a check mark says that it worked, and a cross that it didn't.
+
+<SelectLoading />
+
+People can still change their answer while it loads. A cross alone doesn't say what is wrong, so add an error message.
+
+### Width
+
+A select is as wide as the space it is in, whatever is chosen. Put it in a narrower space when the answers are short, like a size or a month.
+
+### Wrapping and truncation
+
+A long answer never goes to a second line. In the closed field, its end is cut off.
+
+<Sample isPhone>
+  <LongChoice />
+</Sample>
+
+### Touch targets
+
+Use the medium size or larger on phones. The two smaller sizes are for busy screens used with a mouse.
+
+### Motion
+
+The arrow turns around when the list opens. If someone has asked their device to reduce motion, it changes at once.
+
+### Breakpoints
+
+The field looks the same on every screen, and the list is always that of the device.
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | The phone's own list, made for fingers. |
+| **Tablet and computer** | A list at the field, drawn by the browser. |
+
 ### Groups
 
-<Demo>
-  <FormControl><FormLabel>Clay</FormLabel><Select defaultValue="stoneware"><optgroup label="High fire"><option value="stoneware">Stoneware</option><option value="porcelain">Porcelain</option></optgroup><optgroup label="Low fire"><option value="terracotta">Terracotta</option><option value="raku">Raku</option></optgroup></Select></FormControl>
-</Demo>
+Put a longer list in groups, each with a short name. People can't pick the name of a group.
+
+<Sample isNarrow>
+  <CityGroups />
+</Sample>
 
 ### Default answer
 
-If most people pick the same thing, choose it for them. If not, start with a hint like "Choose a class".
-
-### Read-only
-
-<Demo>
-  <FormControl readOnly><FormLabel>Studio</FormLabel><Select><option>Kiln Street</option></Select></FormControl>
-</Demo>
+If most people pick the same thing, choose it for them. If not, start with a hint like "Choose a team".
 
 ## Best practices
 
 - **Use it only when the choices can stay hidden.** People don't see them until they open it.
 - **Expect the open list to look different** on each device. That's on purpose.
 - **Use a combobox for pictures or second lines.** Each choice here is plain text.
+- **Wait with an error** until people had a chance to answer. [Form field](/components/form-field) shows when.
+
+### Purpose
+
+### Names and answers
+
+### Feedback
 
 ## Accessibility
 
-- **Give it a name people can see.**
+- **Give it a name people can see.** The hint is gone once people pick an answer.
 - **Put the choices in an order people expect**, like most used, or A to Z.
 - **Don't act right away.** Someone using a keyboard passes every choice on the way.
+
+## Examples
+
+The same report on two screens. People choose first, and the button shows the result.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowReport />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideReport />
+</Sample>
 
 ## Related components
 
@@ -81,104 +158,386 @@ If most people pick the same thing, choose it for them. If not, start with a hin
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A field with an arrow. The list is the one people know from their own device.
+### Sizes
 
-## Sizes
+{/* The row, the pictures and the table come from src/measurements/select.tsx. */}
+
+### Spacing
+
+These are the same in every size. The space at the end keeps the words away from the arrow and the icon.
 
 <SpecTable
-  label="Size"
+  label="Part"
   rows={{
-    'Extra small (xs)': '.superui-select.superui-select--xs',
-    'Small (sm)': '.superui-select.superui-select--sm',
-    'Medium (md)': '.superui-select.superui-select--md',
-    'Large (lg)': '.superui-select.superui-select--lg',
+    Field: '.superui-select',
+    'With a spinner, check mark or cross': '.superui-select-wrapper--has-icon .superui-select',
   }}
   columns={{
-    Height: 'block-size',
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-    Arrow: '.superui-select__chevron => inline-size ?? 20px',
+    'Space at the start': 'padding-inline-start',
+    'Space at the end': 'padding-inline-end',
   }}
 />
 
-## States
+<SpecTable
+  label="Icon"
+  rows={{
+    Arrow: '.superui-select__chevron',
+    'Spinner, check mark or cross': '.superui-select__trailing-icon svg',
+  }}
+  columns={{
+    Size: 'inline-size',
+  }}
+/>
 
-The same as [Input](/components/input).
+### Corners
 
-## Tokens
+<SpecTable
+  label="Part"
+  rows={{
+    'Field, in every size': '.superui-select',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
 
-<TokenTable />
+### Timing
+
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+| **Arrow turning around** | 200ms |
+| **Focus ring** | At once |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Answer: '.superui-select',
+    Hint: '.superui-select:has(option[value=""]:checked)',
+    Arrow: '.superui-icon.superui-select__chevron',
+    'Check mark': '.superui-select-wrapper--complete .superui-select__trailing-icon',
+    Cross: '.superui-select-wrapper--incomplete .superui-select__trailing-icon',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-select',
+    Hover: '.superui-select:hover',
+    Focus: '.superui-select:focus',
+    Open: '.superui-select.superui-select:open',
+    Error: '.superui-select.superui-select--error',
+    'Error, open': '.superui-select.superui-select--error:open',
+    Success: '.superui-select.superui-select--positive',
+    'Success, open': '.superui-select.superui-select--positive:open',
+    'Read-only': '.superui-select.superui-select--readonly',
+    Disabled: '.superui-select:disabled',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Outline: 'border-color',
+    'Ring or thick outline': 'outline-color ?? None',
+  }}
+/>
+
+The focus ring is outside the field, with a small gap. The thick outline of an open field covers the thin one, so nothing moves. In a disabled field, the arrow is as faded as the words.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label above the field. A read-only field adds "(read only)", and an optional one "(optional)". |
+| **Role** | A field with a list to pick from. Its exact name depends on the screen reader. |
+| **Value** | The answer. Before people pick one, the hint. |
+| **Description** | The hint below the field. With an error, the message comes first. |
+| **Required, error, read-only, disabled** | The field says each one that is true |
+| **Error message** | It is read aloud when it appears |
+| **Loading** | "Loading", at the end of the description |
+| **Check mark and cross** | Nothing. Say the result in words. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Start the hint with a verb, like "Choose a class".
-- Put the word that differs first in each choice.
+Use one to three words that name the answer. Leave out "Select your", and leave off the colon.
 
 | Instead of | Write |
 |------------|-------|
-| Please select... | Choose a class |
+| Please select your team: | Team |
+| Which country do you live in? | Country |
+
+## Hints
+
+Start the hint with a verb, and name what people choose.
+
+## Options
+
+Put the word that differs first in each choice.
+
+| Instead of | Write |
+|------------|-------|
+| Report for March | March report |
 | Other (please specify) | Something else |
+
+## Error messages
+
+Say what to do, in the same words as the label. Leave out "invalid" and "required".
+
+| Instead of | Write |
+|------------|-------|
+| This field is required | Choose a team |
+| Invalid selection | This room is taken. Choose another one. |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { FormControl, FormLabel, Select } from '@superuikit/components';
-
-export function ClassField() {
-  return (
-    <FormControl id="class" required>
-      <FormLabel>Class</FormLabel>
-      <Select name="class" placeholder="Choose a class">
-        <option value="wheel">Wheel throwing</option>
-        <option value="hand">Hand building</option>
-      </Select>
-    </FormControl>
-  );
-}
-```
-
-## Rules
-
-- Use `<option>` and `<optgroup>` as children. It is a native `<select>`.
-- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
-- Use `Combobox` for search, pictures, several choices, or more than about 15 options. Use `searchable={false}` on it for pictures without search.
-- Never send the form or change the page in `onChange`.
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
+| `children` | `ReactNode` | | The `<option>` and `<optgroup>` elements |
 | `placeholder` | `string` | | First option, which can't be chosen again |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | |
-| `isError`, `positive` | `boolean` | From `FormControl` | |
-| `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
-| `loading`, `complete`, `incomplete` | `boolean` | `false` | A spinner, check mark or cross before the arrow |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | Height and text size |
+| `isError` | `boolean` | From `FormControl` | A red outline, and `aria-invalid`. In a `FormControl`, it is `invalid`. |
+| `positive` | `boolean` | From `FormControl` | A green outline. An error wins. |
+| `readOnly` | `boolean` | From `FormControl` | People can reach and read it, but not change it |
+| `disabled` | `boolean` | From `FormControl` | Nobody can reach or change it |
+| `required` | `boolean` | From `FormControl` | People have to choose. The placeholder doesn't count. |
+| `loading`, `complete`, `incomplete` | `boolean` | `false` | A spinner, check mark or cross before the arrow. The first one that is true wins, in this order. |
 | `loadingLabel` | `string` | `'Loading'` | Said while loading |
 | `multiple` | `boolean` | `false` | A native list that takes several choices. Prefer `Combobox`. |
 | `preloading` | `boolean` | `false` | A gray placeholder in place of the field |
 | `className` | `string` | | On the wrapper |
 | `ref` | `Ref` | | Points to the `<select>` |
 
-Other `<select>` attributes work too.
+Other `<select>` attributes work too, such as `name`, `value`, `defaultValue` and `onChange`.
 
-## Keyboard and screen readers
+## Basic usage
 
-- Keys and screen reader support come from the browser.
+A required field with a hint. The form can't be sent until people choose.
+
+```tsx
+import '@superuikit/tokens/css';
+import { FormControl, FormLabel, Select } from '@superuikit/components';
+
+export function TeamField() {
+  return (
+    <FormControl id="team" required>
+      <FormLabel>Team</FormLabel>
+      <Select name="team" placeholder="Choose a team">
+        <option value="design">Design</option>
+        <option value="sales">Sales</option>
+      </Select>
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Use `<option>` and `<optgroup>` as children. It is a native `<select>`.
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Use `Combobox` for search, pictures, several choices, or more than about 15 options.
+- Use `searchable={false}` on `Combobox` for pictures without search.
+- Never send the form or change the page in `onChange`.
+- Always add a `FormErrorMessage` when you set `incomplete`. Screen readers don't hear the cross.
+
+## Variants
+
+### Option groups
+
+```tsx
+<Select name="city" defaultValue="berlin">
+  <optgroup label="Europe">
+    <option value="berlin">Berlin</option>
+    <option value="lisbon">Lisbon</option>
+  </optgroup>
+  <optgroup label="Asia">
+    <option value="osaka">Osaka</option>
+    <option value="singapore">Singapore</option>
+  </optgroup>
+</Select>
+```
+
+### Error message
+
+Set `invalid` on the `FormControl`. The field gets its red outline, and the message shows.
+
+```tsx
+<FormControl id="team" required invalid={hasError}>
+  <FormLabel>Team</FormLabel>
+  <Select name="team" placeholder="Choose a team">
+    <option value="design">Design</option>
+    <option value="sales">Sales</option>
+  </Select>
+  <FormErrorMessage>Choose a team.</FormErrorMessage>
+</FormControl>
+```
+
+### Success message
+
+```tsx
+<FormControl id="room" positive>
+  <FormLabel>Meeting room</FormLabel>
+  <Select name="room" defaultValue="2">
+    <option value="1">Room 1</option>
+    <option value="2">Room 2</option>
+  </Select>
+  <FormSuccessMessage>This room is free.</FormSuccessMessage>
+</FormControl>
+```
+
+### Read-only and disabled fields
+
+Use `readOnly` when people still need the answer, and `disabled` when it doesn't matter right now. A disabled field isn't sent with the form.
+
+```tsx
+<FormControl id="plan" readOnly>
+  <FormLabel>Plan</FormLabel>
+  <Select name="plan" defaultValue="team">
+    <option value="team">Team</option>
+  </Select>
+</FormControl>
+
+<FormControl id="paper" disabled>
+  <FormLabel>Paper size</FormLabel>
+  <Select name="paper" defaultValue="a4">
+    <option value="a4">A4</option>
+  </Select>
+  <FormHelperText>Connect a printer first.</FormHelperText>
+</FormControl>
+```
+
+### Loading and result
+
+The button saves the choice. The field shows a spinner, then a check mark or a cross.
+
+```tsx
+import { useState, type FormEvent } from 'react';
+import {
+  Button,
+  FormControl,
+  FormErrorMessage,
+  FormLabel,
+  FormSuccessMessage,
+  Select,
+} from '@superuikit/components';
+
+type Status = 'idle' | 'saving' | 'saved' | 'failed';
+
+type Props = { onSave: (calendar: string) => Promise<void> };
+
+export function CalendarForm({ onSave }: Props) {
+  const [calendar, setCalendar] = useState('work');
+  const [status, setStatus] = useState<Status>('idle');
+
+  async function save(event: FormEvent) {
+    event.preventDefault();
+    setStatus('saving');
+    try {
+      await onSave(calendar);
+      setStatus('saved');
+    } catch {
+      setStatus('failed');
+    }
+  }
+
+  return (
+    <form onSubmit={save}>
+      <FormControl
+        id="calendar"
+        invalid={status === 'failed'}
+        positive={status === 'saved'}
+      >
+        <FormLabel>Calendar</FormLabel>
+        <Select
+          value={calendar}
+          onChange={(event) => {
+            setCalendar(event.target.value);
+            setStatus('idle');
+          }}
+          loading={status === 'saving'}
+          loadingLabel="Saving"
+          complete={status === 'saved'}
+          incomplete={status === 'failed'}
+        >
+          <option value="work">Work</option>
+          <option value="private">Private</option>
+        </Select>
+        <FormErrorMessage>We couldn’t save it. Try again.</FormErrorMessage>
+        <FormSuccessMessage>Saved.</FormSuccessMessage>
+      </FormControl>
+      <Button type="submit">Save calendar</Button>
+    </form>
+  );
+}
+```
+
+### Small size
+
+```tsx
+<Select size="small" aria-label="Rows per page" defaultValue="20">
+  <option>20</option>
+  <option>50</option>
+</Select>
+```
+
+### Preloading
+
+A gray shape, as tall as the field, while the page around it still loads.
+
+```tsx
+<Select preloading />
+```
+
+## Keyboard interaction
+
+The browser and the device decide what the keys do. These work in most of them.
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves focus to the field. A disabled one is skipped. |
+| `Space` | Opens the list |
+| `Up arrow`, `Down arrow` | Moves through the options. Some systems open the list first, others change the answer right away. |
+| Letters | Goes to the next option that starts with them |
+| `Enter` | Picks the option in the open list |
+| `Escape` | Closes the list and keeps the answer |
+
+In a read-only field, only `Tab` and shortcuts with `Command` or `Ctrl` work.
+
+## Accessibility implementation
+
+- Keys and screen reader support come from the browser. The role is `combobox`, and `listbox` with `multiple`.
 - HTML has no read-only select. The keys and the pointer are stopped, and `aria-readonly` says why.
+- In a `FormControl`, the field gets its `id`, and `aria-describedby` points to the error and the hint.
+- `aria-required`, `aria-invalid` and `aria-disabled` are set for you.
+- `loading` adds `loadingLabel` to the description. The spinner, check mark and cross are hidden from screen readers.
+- `FormErrorMessage` has `role="alert"`, so it is read aloud when it appears.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
-- The browser draws the open list. It can't be styled.
-- A read-only select keeps its arrow, and still sends its value with the form.
+- **Open list:** the browser draws it. It can't be styled.
+- **Read-only:** the field keeps its arrow, and still sends its value with the form.
+- **Placeholder:** once people choose, they can't go back to it. Add an option such as "No team" when they may.
+- **Touch screens:** `xsmall` is 28px tall and `small` is 36px, under the 44px target. Use `medium` or `large` there.
+- **Check mark and cross:** screen readers don't hear `complete` or `incomplete`. Add a `FormSuccessMessage` or a `FormErrorMessage`.
+- **Arrow:** it only turns in browsers that know the CSS selector `:open`. In others it keeps pointing down.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

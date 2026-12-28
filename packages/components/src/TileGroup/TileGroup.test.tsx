@@ -8,10 +8,10 @@ import { FormControl, FormErrorMessage, Tile, TileGroup } from '..';
 
 const tiles = (
   <>
-    <Tile value="wheel" label="Wheel" description="Mondays" />
-    <Tile value="hand" label="Hand" />
-    <Tile value="glaze" label="Glaze" disabled />
-    <Tile value="kiln" label="Kiln" />
+    <Tile value="basic" label="Basic" description="For one person" />
+    <Tile value="team" label="Team" />
+    <Tile value="business" label="Business" disabled />
+    <Tile value="school" label="School" />
   </>
 );
 const radio = (name: RegExp) => screen.getByRole('radio', { name });
@@ -20,42 +20,42 @@ const box = (name: RegExp) => screen.getByRole('checkbox', { name });
 describe('TileGroup: pick one', () => {
   it('uses real radios with one name', async () => {
     const onChange = vi.fn();
-    render(<TileGroup legend="Class" onChange={onChange}>{tiles}</TileGroup>);
-    expect(screen.getByRole('radiogroup', { name: 'Class' })).toBeInTheDocument();
+    render(<TileGroup legend="Plan" onChange={onChange}>{tiles}</TileGroup>);
+    expect(screen.getByRole('radiogroup', { name: 'Plan' })).toBeInTheDocument();
     const radios = screen.getAllByRole('radio') as HTMLInputElement[];
     expect(new Set(radios.map((input) => input.name)).size).toBe(1);
-    await userEvent.click(screen.getByText('Mondays'));
-    expect(onChange).toHaveBeenLastCalledWith('wheel');
-    expect(radio(/Wheel/)).toBeChecked();
-    await userEvent.click(screen.getByText('Glaze'));
+    await userEvent.click(screen.getByText('For one person'));
+    expect(onChange).toHaveBeenLastCalledWith('basic');
+    expect(radio(/Basic/)).toBeChecked();
+    await userEvent.click(screen.getByText('Business'));
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
   it('moves with the arrow keys', async () => {
-    render(<TileGroup legend="Class" defaultValue="hand">{tiles}</TileGroup>);
+    render(<TileGroup legend="Plan" defaultValue="team">{tiles}</TileGroup>);
     await userEvent.tab();
-    expect(radio(/Hand/)).toHaveFocus();
+    expect(radio(/Team/)).toHaveFocus();
     await userEvent.keyboard('{ArrowDown}');
-    expect(radio(/Kiln/)).toBeChecked();
-    expect(radio(/Kiln/)).toHaveFocus();
+    expect(radio(/School/)).toBeChecked();
+    expect(radio(/School/)).toHaveFocus();
   });
 
   it('follows the value of the app', async () => {
-    render(<TileGroup legend="Class" value="hand">{tiles}</TileGroup>);
-    await userEvent.click(radio(/Wheel/));
-    expect(radio(/Hand/)).toBeChecked();
+    render(<TileGroup legend="Plan" value="team">{tiles}</TileGroup>);
+    await userEvent.click(radio(/Basic/));
+    expect(radio(/Team/)).toBeChecked();
   });
 
   it('says what is wrong', async () => {
     const { container } = render(
-      <TileGroup legend="Class" required errorMessage="Pick a class.">{tiles}</TileGroup>
+      <TileGroup legend="Plan" required errorMessage="Pick a plan.">{tiles}</TileGroup>
     );
     const group = screen.getByRole('radiogroup');
     expect(group).toBeInvalid();
     expect(group).toBeRequired();
-    expect(group).toHaveAccessibleDescription('Pick a class.');
-    expect(screen.getByRole('alert')).toHaveTextContent('Pick a class.');
-    expect(radio(/Wheel/)).toBeRequired();
+    expect(group).toHaveAccessibleDescription('Pick a plan.');
+    expect(screen.getByRole('alert')).toHaveTextContent('Pick a plan.');
+    expect(radio(/Basic/)).toBeRequired();
     expect(await axe(container)).toHaveNoViolations();
   });
 });
@@ -65,24 +65,24 @@ describe('TileGroup: pick several', () => {
     const onChange = vi.fn();
     const { container } = render(
       <form>
-        <TileGroup legend="Classes" multiple name="class" defaultValue={['hand']} onChange={onChange}>
+        <TileGroup legend="Plans" multiple name="plan" defaultValue={['team']} onChange={onChange}>
           {tiles}
         </TileGroup>
       </form>
     );
     await userEvent.tab();
     await userEvent.keyboard(' ');
-    expect(onChange).toHaveBeenLastCalledWith(['hand', 'wheel']);
-    expect(box(/Wheel/)).toBeChecked();
-    expect(new FormData(container.querySelector('form') as HTMLFormElement).getAll('class')).toEqual(['wheel', 'hand']);
-    await userEvent.click(box(/Hand/));
-    expect(onChange).toHaveBeenLastCalledWith(['wheel']);
+    expect(onChange).toHaveBeenLastCalledWith(['team', 'basic']);
+    expect(box(/Basic/)).toBeChecked();
+    expect(new FormData(container.querySelector('form') as HTMLFormElement).getAll('plan')).toEqual(['basic', 'team']);
+    await userEvent.click(box(/Team/));
+    expect(onChange).toHaveBeenLastCalledWith(['basic']);
   });
 
   it('is disabled and invalid with the FormControl around it, and passes axe', async () => {
     const view = (
-      <FormControl id="classes" disabled invalid>
-        <TileGroup legend="Classes" multiple>{tiles}</TileGroup>
+      <FormControl id="plans" disabled invalid>
+        <TileGroup legend="Plans" multiple>{tiles}</TileGroup>
         <FormErrorMessage>Pick at least one.</FormErrorMessage>
       </FormControl>
     );
@@ -93,7 +93,7 @@ describe('TileGroup: pick several', () => {
     });
     expect(screen.getByRole('group')).toHaveAccessibleDescription('Pick at least one.');
     expect(await axe(container)).toHaveNoViolations();
-    expect(renderToString(view)).toContain('Wheel');
+    expect(renderToString(view)).toContain('Basic');
   });
 
   it('forwards the ref and the class', () => {
@@ -105,9 +105,9 @@ describe('TileGroup: pick several', () => {
 
 describe('Tile: actions', () => {
   it('is a link with href', async () => {
-    const { rerender } = render(<Tile href="#classes" label="All classes" />);
-    expect(screen.getByRole('link', { name: 'All classes' })).toHaveAttribute('href', '#classes');
-    rerender(<Tile href="#classes" label="All classes" disabled />);
+    const { rerender } = render(<Tile href="#plans" label="All plans" />);
+    expect(screen.getByRole('link', { name: 'All plans' })).toHaveAttribute('href', '#plans');
+    rerender(<Tile href="#plans" label="All plans" disabled />);
     expect(screen.getByRole('link')).toHaveAttribute('aria-disabled', 'true');
     expect(screen.getByRole('link')).not.toHaveAttribute('href');
   });

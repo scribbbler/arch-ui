@@ -7,72 +7,89 @@ keywords: [virtual list, virtualized, windowing, infinite list, big data]
 hide_title: true
 ---
 
-import { useRef } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { useWindowing } from '../../../../packages/components/src/windowing';
-import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const names = ['Tenmoku', 'Shino', 'Celadon', 'Ash', 'Oribe', 'Chun'];
-export const notes = ['Runs a little.', 'Keep it off the foot of the pot. It runs a lot in a hot firing, and it sticks to the shelf.', ''];
-
-export const Tests = () => {
-  const frame = useRef(null);
-  const list = useRef(null);
-  const { parts, getItemProps, scrollToIndex } = useWindowing({ count: 10000, scrollRef: frame, listRef: list, itemSize: 48, hasChangingSizes: true });
-  return (
-    <div style={{margin: 'var(--spacing-component-lg) 0'}}>
-      <div ref={frame} role="region" aria-label="Glaze tests" tabIndex={0} style={{height: '320px', overflow: 'auto', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-md)'}}>
-        <ul ref={list} style={{margin: 0, padding: 0, listStyle: 'none'}}>
-          {parts.map((part) => part.type === 'gap'
-            ? <li key={part.key} aria-hidden="true" style={{height: part.size, margin: 0}} />
-            : <li key={part.key} {...getItemProps(part.index)} style={{margin: 0, padding: 'var(--spacing-component-md) var(--spacing-component-lg)', borderBottom: 'var(--border-width-default) solid var(--color-border-subtle)'}}>
-                Test {part.index + 1}: {names[part.index % 6]}. {notes[part.index % 3]}
-              </li>)}
-        </ul>
-      </div>
-      <div style={{marginTop: 'var(--spacing-component-md)'}}>
-        <Button kind="secondary" size="compact" onClick={() => scrollToIndex(4999, { align: 'start' })}>Go to test 5,000</Button>
-      </div>
-    </div>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { Messages } from '@site/src/samples/long-list';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Tests />
+<Sample><Messages /></Sample>
 
-This list has 10,000 glaze tests. The browser only draws the ones near what you see, so it stays quick.
+**Common alternative names**
 
-## When to use
+Virtual list, virtualized list, windowing, infinite list
+
+## Anatomy
+
+A box that scrolls, with rows in it. What is in a row is up to you, such as the parts of a [list item](/components/list-item#anatomy).
+
+## Usage
+
+This list has 10,000 messages. The browser only draws the ones near what you see, so it stays quick.
+
+### When to use
+
+- A list has more than 200 rows, and people want to scroll through them.
+- The rows are all there already, and don't arrive page by page.
 
 | Number of rows | What to do |
 |----------------|------------|
-| **Up to 200** | Show them all. |
+| **Up to 200** | Show them all in a plain [list](/components/list). It needs no extra work. |
 | **More than 200** | Use this, or split them into pages. |
 | **People look for one of them** | Add a search field first. That helps more than speed. |
 
-A [data table](/components/data-table) does this by itself.
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show a few dozen things | [List](/components/list) |
+| Sort and compare many rows | [Data table](/components/data-table). It draws only what people see by itself. |
+| Come back to the same place later | [Pagination](/components/pagination) |
 
 ## Behavior
 
-- **People can make text bigger.** Rows can grow, and the list keeps their place.
-- **Print shows every row,** not just the ones on screen.
-- **Focus stays put.** When someone scrolls away from a button and presses Tab, they go on from that button.
+### States
+
+The list has no states of its own. The rows look and work as they do anywhere else.
+
+### Width
+
+The list is as wide as the room it gets. You choose how high it is, or it scrolls with the page.
+
+### Wrapping and truncation
+
+People can make text bigger. Rows can grow, and the list keeps their place.
+
+### Focus
+
+When someone scrolls away from a button and presses Tab, they go on from that button.
+
+### Print
+
+Paper shows every row, not just the ones on screen.
 
 ## Best practices
 
 - **Always offer your own search.** Find in the browser only sees the rows that are drawn.
-- **Put nothing below a list that fills the page.** It hides a footer or a button that comes after it.
+- **Use a plain list for up to 200 rows.** This one only makes work then.
 
 ## Accessibility
 
 - Screen readers hear "3 of 10,000", not "3 of 30".
 - People can scroll the list with the arrow keys.
+
+## Examples
+
+### Narrow
+
+Messages on a phone. Long ones take more lines, and the list still keeps its place.
+
+<Sample isPhone><Messages name="Messages on a phone" /></Sample>
 
 ## Related components
 
@@ -83,73 +100,36 @@ A [data table](/components/data-table) does this by itself.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-It has no look of its own. The rows you give it look as they do anywhere else, and the scroll area is as tall as you set it.
+## Metrics
 
-## Tokens
+It has no style of its own. The rows you give it look as they do anywhere else. The scroll area is as tall as you set it.
 
-<TokenTable />
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The name you give the scroll area |
+| **Row** | Its words and its place, such as "3 of 10,000" |
+| **Rows that aren't drawn** | Nothing, until people scroll near them |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Number of things
 
-- **Say how many there are,** like "10,000 glaze tests". Nobody sees that from the rows.
+- **Say how many there are,** like "10,000 messages". Nobody sees that from the rows.
+
+## Names
+
 - **Name the list** for people who hear the page. They then hear "3 of 10,000" and know of what.
-- **Name your search after the things in the list:** "Search glaze tests".
+- **Name your search after the things in the list:** "Search messages".
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { useRef, type CSSProperties } from 'react';
-import { useWindowing } from '@superuikit/components';
-
-export function Glazes({ names }: { names: string[] }) {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const listRef = useRef<HTMLUListElement>(null);
-  const { parts, getItemProps } = useWindowing({ count: names.length, scrollRef, listRef, itemSize: 44 });
-
-  return (
-    <div ref={scrollRef} className="glazes" role="region" aria-label="Glazes" tabIndex={0}>
-      <ul ref={listRef}>
-        {parts.map((part) =>
-          part.type === 'gap' ? (
-            <li key={part.key} aria-hidden="true" className="gap" style={{ '--gap': `${part.size}px` } as CSSProperties} />
-          ) : (
-            <li key={part.key} {...getItemProps(part.index)}>{names[part.index]}</li>
-          )
-        )}
-      </ul>
-    </div>
-  );
-}
-```
-
-```css
-.glazes { block-size: 320px; overflow: auto; }
-.glazes ul { margin: 0; padding: 0; list-style: none; }
-.glazes li { box-sizing: border-box; block-size: 44px; }
-.glazes .gap { block-size: var(--gap); }
-
-@media print {
-  .glazes { block-size: auto; overflow: visible; }
-}
-```
-
-## Rules
-
-- Give the element that scrolls a height.
-- Give every part its `key`, and every item its `getItemProps`.
-- Set `hasChangingSizes` when text can wrap. `itemSize` is then only a first guess.
-- Use padding inside items, not margins between them. Margins are not measured.
-- Pass `getItemKey` when items can move, or be added at the top.
-- In a table, set `headerRows`, and put `aria-rowcount` on the table yourself.
-- Let the frame grow for print, as in the example.
-
 ## Props
+
+These are the options of the hook `useWindowing`.
 
 | Option | Type | Default | Description |
 |------|------|---------|-------------|
@@ -166,7 +146,59 @@ export function Glazes({ names }: { names: string[] }) {
 
 It returns `parts`, `getItemProps(index)`, `isDrawingAll`, and `scrollToIndex(index, { align })`. `align` is `'nearest'`, `'start'`, `'center'`, or `'end'`.
 
-### Many columns {#columns}
+## Basic usage
+
+A list of messages in a frame that scrolls.
+
+```tsx
+import { useRef, type CSSProperties } from 'react';
+import { useWindowing } from '@superuikit/components';
+
+export function Messages({ messages }: { messages: string[] }) {
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const { parts, getItemProps } = useWindowing({ count: messages.length, scrollRef, listRef, itemSize: 44 });
+
+  return (
+    <div ref={scrollRef} className="messages" role="region" aria-label="Messages" tabIndex={0}>
+      <ul ref={listRef}>
+        {parts.map((part) =>
+          part.type === 'gap' ? (
+            <li key={part.key} aria-hidden="true" className="gap" style={{ '--gap': `${part.size}px` } as CSSProperties} />
+          ) : (
+            <li key={part.key} {...getItemProps(part.index)}>{messages[part.index]}</li>
+          )
+        )}
+      </ul>
+    </div>
+  );
+}
+```
+
+```css
+.messages { block-size: 320px; overflow: auto; }
+.messages ul { margin: 0; padding: 0; list-style: none; }
+.messages li { box-sizing: border-box; block-size: 44px; }
+.messages .gap { block-size: var(--gap); }
+
+@media print {
+  .messages { block-size: auto; overflow: visible; }
+}
+```
+
+### Rules
+
+- Give the element that scrolls a height.
+- Give every part its `key`, and every item its `getItemProps`.
+- Set `hasChangingSizes` when text can wrap. `itemSize` is then only a first guess.
+- Use padding inside items, not margins between them. Margins are not measured.
+- Pass `getItemKey` when items can move, or be added at the top.
+- In a table, set `headerRows`, and put `aria-rowcount` on the table yourself.
+- Let the frame grow for print, as in the example.
+
+## Variants
+
+### Many columns
 
 `useColumnWindowing` does the same sideways, for a table with dozens of columns. A [data table](/components/data-table) has it built in, as `isColumnWindowed`.
 
@@ -199,11 +231,22 @@ const { parts, getCellProps } = useColumnWindowing({ widths, scrollRef, pinnedCo
 - Use the same `parts` for the header and for every row.
 - Put `aria-colcount` on the table yourself.
 
-## Keyboard and screen readers
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the frame, then through what can be pressed in the rows |
+| `Up arrow`, `Down arrow` | Scroll, when the frame has focus |
+
+## Accessibility implementation
 
 - Items get `aria-posinset` and `aria-setsize`, or `aria-rowindex` in a table.
 - The item with focus stays drawn, with one on each side.
 - A screen reader can only jump between the items that are drawn.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

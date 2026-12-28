@@ -9,7 +9,7 @@
       "$type": "color"
     },
     "radius": {
-      "$value": "{radius.component.sm}",
+      "$value": "{radius.component.small}",
       "$type": "dimension"
     }
   }

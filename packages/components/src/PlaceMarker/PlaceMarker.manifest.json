@@ -25,7 +25,7 @@
     "name": {
       "type": "string",
       "required": true,
-      "description": "What is there, such as \"Clay shop\" or \"North door\"."
+      "description": "What is there, such as \"Flower shop\" or \"North door\"."
     },
     "kind": {
       "type": "'place' | 'entrance'",
@@ -70,7 +70,7 @@
     "labels": {
       "type": "Partial<PlaceMarkerLabels>",
       "default": "{ entrance: (name) => `${name}, entrance` }",
-      "description": "Override default labels for internationalisation."
+      "description": "Your own words, for example in another language."
     },
     "className": {
       "type": "string",
@@ -109,13 +109,13 @@
     "place-marker-size-medium",
     "place-marker-size-small",
     "radius-component-full",
-    "radius-component-sm",
+    "radius-component-small",
     "size-container-xxsmall",
     "size-icon-medium",
     "size-icon-small",
     "size-scale-selected",
     "size-target-minimum",
-    "spacing-component-xs",
+    "spacing-component-xsmall",
     "spacing-focus-offset",
     "typography-family-body",
     "typography-scale-label-small-font-size",

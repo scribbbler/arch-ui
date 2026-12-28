@@ -35,10 +35,10 @@ export const signals = [
   { name: 'Info', token: 'color-text-info' },
 ];
 
-export const Studio = () => (
-  <Stack gap="spacing-component-lg">
-    <Alert variant="warning" title="The kiln is full on Friday" description="Your pots go in on Tuesday." />
-    <Inline gap="spacing-component-md"><Button>Book a class</Button><Button kind="secondary">Ask a question</Button><Tag>Beginner</Tag></Inline>
+export const Notice = () => (
+  <Stack gap="spacing-component-large">
+    <Alert variant="warning" title="Your storage is almost full" description="You have used 9.2 GB of 10 GB." />
+    <Inline gap="spacing-component-medium"><Button>Get more storage</Button><Button kind="secondary">See files</Button><Tag>Free plan</Tag></Inline>
   </Stack>
 );
 
@@ -60,7 +60,7 @@ Black, white and gray do most of the work. That leaves color free to mean someth
 | **Default text** | Everything people need to read |
 | **Subtle text** | Extra details, like a date under a title |
 | **Default background** | The background of the page |
-| **Subtle background** | A part that sits apart from the page |
+| **Subtle background** | A section that sits apart from the page |
 | **Primary action** | The one thing people came to do. It is black until you choose a brand color. |
 
 ### Feedback colors
@@ -80,22 +80,22 @@ Use them only for that. A red price looks like a mistake.
 
 ### Emphasis
 
-<Sample><Studio /></Sample>
+<Sample><Notice /></Sample>
 
 One warning and one black button. People see where to look first.
 
 ### Color with words
 
 <Guidance.Grid>
-  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Tag variant="success">Fired</Tag> <Tag variant="danger">Cracked</Tag></Guidance.Do>
-  <Guidance.Dont description="Two spots of color look the same to many people."><Tag variant="success">Bowl 1</Tag> <Tag variant="danger">Bowl 2</Tag></Guidance.Dont>
+  <Guidance.Do description="The words carry the meaning, so everyone gets it."><Inline gap="spacing-component-small"><Tag variant="success">Paid</Tag><Tag variant="danger">Overdue</Tag></Inline></Guidance.Do>
+  <Guidance.Dont description="Two spots of color look the same to many people."><Inline gap="spacing-component-small"><Tag variant="success">Invoice 1</Tag><Tag variant="danger">Invoice 2</Tag></Inline></Guidance.Dont>
 </Guidance.Grid>
 
 ### Dark mode
 
 Every color has a partner for [dark mode](/get-started/dark-mode). You choose the job, and we switch the color.
 
-<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-lg" background="color-background-default" radius="radius-component-md"><Studio /></Box></ThemeProvider></Sample>
+<Sample><ThemeProvider theme={DarkTheme}><Box padding="spacing-component-large" background="color-background-default" radius="radius-component-medium"><Notice /></Box></ThemeProvider></Sample>
 
 ## Best practices
 
@@ -116,12 +116,12 @@ Every color has a partner for [dark mode](/get-started/dark-mode). You choose th
 ## Quick start
 
 ```css
-.class-note {
+.event-note {
   color: var(--color-text-default);
   background: var(--color-background-subtle);
 }
 
-.class-note time {
+.event-note time {
   color: var(--color-text-subtle);
 }
 ```
@@ -170,6 +170,7 @@ Every color has a partner for [dark mode](/get-started/dark-mode). You choose th
 | `color-border-default` | `#DDDDDD` | `#484848` | Lines around things |
 | `color-border-subtle` | `#E8E8E8` | `#383838` | A softer line |
 | `color-border-control` | `#5E5E5E` | `#ABABAB` | Lines that people need to see |
+| `color-border-raised` | None | `#DEDEDE` | The edge of a chosen part on gray, such as a segment. In light mode, its shadow is enough. |
 | `color-border-focus` | `#276EF1` | `#6DAAFB` | The ring when people move with the keyboard |
 | `color-field-border` | `#C6C6C6` | `#5D5D5D` | The line around a field |
 
@@ -202,6 +203,7 @@ Charts have colors of their own. See [Charts](/components/charts).
 ## Known limits
 
 - **Colored text on gray:** in the light theme, `color-text-danger`, `-warning`, `-success` and `-info` are between 4.1:1 and 4.5:1 on `color-background-subtle`. On gray, use `color-feedback-*-text`.
+- **Links on gray:** in the light theme, `color-text-link` in a colored accent is between 3.7:1 and 4.4:1 on `color-background-subtle` and `color-background-muted`. On gray, use `color-accent-subtle-text`. Visited links are 4.3:1 and 3.9:1 there.
 - **Field line:** `color-field-border` is 1.7:1 on a white page and 2.8:1 on a dark one. That is below the 3:1 that WCAG asks for. To make it stronger, set `color-field-border` to `var(--color-border-control)`.
 - **Faint lines:** `color-border-default` is 1.4:1 in light and 2:1 in dark.
 - **Disabled text:** `color-text-disabled` is 2.4:1 in light and 2.7:1 in dark.

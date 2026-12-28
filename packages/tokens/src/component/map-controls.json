@@ -5,15 +5,15 @@
       "$type": "color"
     },
     "border": {
-      "$value": "{color.border.control}",
+      "$value": "{color.border.on-surface}",
       "$type": "color"
     },
     "radius": {
-      "$value": "{radius.component.md}",
+      "$value": "{radius.component.medium}",
       "$type": "dimension"
     },
     "shadow": {
-      "$value": "{shadow.component.md}",
+      "$value": "{shadow.component.large}",
       "$type": "shadow"
     },
     "message-width": {

@@ -2,8 +2,8 @@ import React, { useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button, useWindowing } from '@superuikit/components';
 
-const glazes = ['Tenmoku', 'Shino', 'Celadon', 'Ash', 'Oribe', 'Chun'];
-const notes = ['Runs a little.', 'Keep it off the foot of the pot, because it runs a lot at cone 10.', ''];
+const topics = ['Sales', 'Support', 'Storage', 'Orders', 'Visits', 'Payments'];
+const notes = ['Checked.', 'Some numbers are still missing, because two teams have not sent theirs yet.', ''];
 
 interface LongListProps {
   count: number;
@@ -28,18 +28,18 @@ function LongList({ count, hasChangingSizes }: LongListProps) {
         .long-list li[data-window-index] { box-sizing: border-box; min-block-size: 44px; padding: 12px 16px; border-block-end: 1px solid var(--color-border-subtle); }
         .long-list li[aria-hidden] { block-size: var(--gap); }
       `}</style>
-      <Button kind="secondary" size="compact" onClick={() => scrollToIndex(count - 1)}>
-        Go to the last test
+      <Button kind="secondary" size="small" onClick={() => scrollToIndex(count - 1)}>
+        Go to the last report
       </Button>
       {/* The frame takes focus, so people can scroll it with the arrow keys. */}
-      <div ref={scrollRef} className="long-list" role="region" aria-label="Glaze tests" tabIndex={0}>
+      <div ref={scrollRef} className="long-list" role="region" aria-label="Reports" tabIndex={0}>
         <ul ref={listRef}>
           {parts.map((part) =>
             part.type === 'gap' ? (
               <li key={part.key} aria-hidden="true" style={{ '--gap': `${part.size}px` } as React.CSSProperties} />
             ) : (
               <li key={part.key} {...getItemProps(part.index)}>
-                Test {part.index + 1}: {glazes[part.index % glazes.length]}.{' '}
+                Report {part.index + 1}: {topics[part.index % topics.length]}.{' '}
                 {hasChangingSizes && notes[part.index % notes.length]}
               </li>
             )

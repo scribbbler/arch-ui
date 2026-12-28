@@ -11,12 +11,12 @@
   pointer-events: none;
 }
 
-.superui-location-dot--sm {
+.superui-location-dot--small {
   inline-size: var(--location-dot-size-small);
   block-size: var(--location-dot-size-small);
 }
 
-.superui-location-dot--lg {
+.superui-location-dot--large {
   inline-size: var(--location-dot-size-large);
   block-size: var(--location-dot-size-large);
 }

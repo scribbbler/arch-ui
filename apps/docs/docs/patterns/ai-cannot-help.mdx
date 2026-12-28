@@ -19,7 +19,7 @@ import { Sample } from '@site/src/components/Samples';
 Is there an answer, but not a sure one? Go to [Uncertain answers](/patterns/ai-unsure-answers).
 
 <Sample>
-  <AiMessage name="Studio helper" status="cannotHelp" isAnnounced={false} actions={<AiSuggestions layout="inline" items={['When is my class?', 'What if I miss a class?']} onSelect={() => {}} />}><p>I can’t change a booking. You can do that in <Link href="#your-bookings">your bookings</Link>, or call the desk.</p></AiMessage>
+  <AiMessage name="Help assistant" status="cannotHelp" isAnnounced={false} actions={<AiSuggestions layout="inline" items={['Where is my order?', 'How long does a refund take?']} onSelect={() => {}} />}><p>I can’t change an order. You can do that in <Link href="#your-orders">your orders</Link>, or call us.</p></AiMessage>
 </Sample>
 
 People will ask for things it can't do. That is not an error, so don't show it as one.
@@ -35,8 +35,8 @@ People will ask for things it can't do. That is not an error, so don't show it a
 
 | What happened | What to do |
 |---------------|------------|
-| **It isn't allowed to**, such as changing a booking | Link to the page where people can. |
-| **It doesn't know**, such as a glaze that isn't in the list | Say that you found nothing. Never let it guess. |
+| **It isn't allowed to**, such as changing an order | Link to the page where people can. |
+| **It doesn't know**, such as a product that isn't in the list | Say that you found nothing. Never let it guess. |
 | **It shouldn't**, such as advice about an injury | Name the right help. For an emergency, put the number first. |
 | **The question isn't clear** | Ask one short question back. This is a normal answer. |
 | **Something broke** | Show the error with Try again. This is a failure, not a "no". |
@@ -45,9 +45,9 @@ People will ask for things it can't do. That is not an error, so don't show it a
 
 | Instead of | Write |
 |------------|-------|
-| I'm sorry, but as an AI I am unable to assist | I can't change a booking |
-| Your request violates our policy | I can only talk about the studio |
-| Please rephrase your question | Do you mean the Tuesday or the Friday firing? |
+| I'm sorry, but as an AI I am unable to assist | I can't change an order |
+| Your request violates our policy | I can only talk about your orders |
+| Please rephrase your question | Do you mean the order from Tuesday or from Friday? |
 
 Say sorry when you broke something. Not here.
 

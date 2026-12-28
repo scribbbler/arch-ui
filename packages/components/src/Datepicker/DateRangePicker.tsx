@@ -74,7 +74,7 @@ const USUAL_TIMES = { start: NINE, end: FIVE };
  *
  * @example
  * <DateRangePicker
- *   aria-label="Studio rental"
+ *   aria-label="Project dates"
  *   value={range}
  *   onChange={setRange}
  *   quickChoices={[{ label: 'Next 7 days', value: () => nextDays(7) }]}
@@ -107,7 +107,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
     disabled: disabledProp,
     readOnly: readOnlyProp,
     clearable = false,
-    size = 'default',
+    size = 'medium',
     formatString: givenPattern,
     labels,
     className,
@@ -344,7 +344,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
         <span id={labelId} className="superui-datepicker__time-label">{isStart ? text.startTime : text.endTime}</span>
         <Timepicker
           aria-labelledby={labelId}
-          size="compact"
+          size="small"
           format={timeFormat}
           step={timeStep}
           readOnly={isLocked(name)}
@@ -460,7 +460,7 @@ const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(functio
               <div className="superui-datepicker__time superui-datepicker__time--range">
                 {renderTime('start')}
                 {renderTime('end')}
-                {!needsApply && <Button size="compact" onClick={popup.close}>{text.done}</Button>}
+                {!needsApply && <Button size="small" onClick={popup.close}>{text.done}</Button>}
               </div>
             )}
             {needsApply && (

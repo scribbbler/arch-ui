@@ -309,7 +309,7 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
           </Heading>
           <Button
             kind="tertiary"
-            size="compact"
+            size="small"
             shape="square"
             className="superui-tour__close"
             aria-label={isSingle ? text.close : text.skip}
@@ -335,12 +335,12 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
             </span>
           )}
           {index > 0 && (
-            <Button kind="secondary" size="compact" onClick={() => goTo(index - 1)}>
+            <Button kind="secondary" size="small" onClick={() => goTo(index - 1)}>
               {text.back}
             </Button>
           )}
           <Button
-            size="compact"
+            size="small"
             onClick={() => (index === last ? onClose({ reason: 'done', dontShowAgain }) : goTo(index + 1))}
           >
             {index === last ? text.done : text.next}
@@ -364,7 +364,7 @@ const OpenTour = forwardRef<HTMLDivElement, OpenTourProps>(function OpenTour(
  *   isOpen={isOpen}
  *   onClose={() => setIsOpen(false)}
  *   steps={[
- *     { title: 'Find a class', content: 'Search by day or teacher.', target: '#search' },
+ *     { title: 'Find an order', content: 'Search by name or date.', target: '#search' },
  *     { title: 'Your bookings', content: 'Change or cancel them here.', target: bookingsRef },
  *   ]}
  * />

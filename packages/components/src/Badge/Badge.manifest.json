@@ -23,9 +23,9 @@
       "description": "Controls the colour palette of the badge. Maps to feedback colour tokens, except neutral which uses muted background."
     },
     "size": {
-      "type": "'sm' | 'md'",
-      "default": "md",
-      "description": "Controls the font size of the badge. Height and padding are the same for both sizes."
+      "type": "'small' | 'medium'",
+      "default": "medium",
+      "description": "Controls the height and the font size of the badge: small is 16px high, medium 20px."
     },
     "dot": {
       "type": "boolean",
@@ -110,8 +110,8 @@
     "badge-bg-neutral-strong",
     "badge-bg-success-strong",
     "badge-bg-warning-strong",
-    "badge-dot-size",
     "badge-height",
+    "badge-height-small",
     "badge-padding-x",
     "badge-radius",
     "badge-text-danger-strong",
@@ -121,7 +121,6 @@
     "badge-text-warning-strong",
     "badge-weight",
     "border-width-default",
-    "color-background-default",
     "color-background-muted",
     "color-feedback-danger-bg",
     "color-feedback-danger-text",
@@ -133,12 +132,10 @@
     "color-feedback-warning-text",
     "color-text-default",
     "radius-component-full",
-    "radius-component-md",
     "size-mark-small",
     "size-mark-xsmall",
-    "size-track-medium",
-    "spacing-component-sm",
-    "spacing-component-xs",
+    "spacing-component-small",
+    "spacing-component-xsmall",
     "spacing-control-gap-small",
     "typography-line-height-single",
     "typography-scale-label-small-font-size",

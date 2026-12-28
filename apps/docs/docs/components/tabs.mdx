@@ -1,71 +1,73 @@
 ---
 sidebar_label: Tabs
 title: "Tabs"
-description: "Tabs show one part of a page at a time, with the names of all parts in a row."
+description: "Tabs show one section of a page at a time, with the names of all sections in a row."
 instead: "Showing the same thing another way, such as list or map? Use a [segmented control](/components/segmented-control)."
 keywords: [tab bar, sections]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import PageTabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Badge } from '../../../../packages/components/src/Badge';
 import { Button } from '../../../../packages/components/src/Button';
 import { Tabs } from '../../../../packages/components/src/Tabs';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Studio = (props) => {
-  const [value, setValue] = useState('classes');
-  return (
-    <div style={{width: '100%'}}>
-      <Tabs
-        aria-label="Kiln Street studio"
-        activeValue={value}
-        onChange={setValue}
-        tabs={[
-          { value: 'classes', label: 'Classes', content: 'Twelve classes this week.' },
-          { value: 'teachers', label: 'Teachers', content: 'Four people teach here.' },
-          { value: 'kilns', label: 'Kilns', content: 'Two kilns are free.' },
-        ]}
-        {...props}
-      />
-    </div>
-  );
-};
-
-export const Rich = () => (
-  <Studio
-    tabs={[
-      { value: 'classes', label: 'Classes', description: '12 this week', content: 'Twelve classes this week.' },
-      { value: 'teachers', label: 'Teachers', description: '4 people', badge: <Badge content="New" />, content: 'Four people teach here.' },
-      { value: 'kilns', label: 'Kilns', description: '2 are free', content: 'Two kilns are free.' },
-    ]}
-  />
-);
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { CustomerPage, Icons, Project, Rich, TabStates } from '@site/src/samples/tabs';
 
 <PageHeader />
 
 <PageTabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Studio isAnimated /></Demo>
+<Sample><Project isAnimated /></Sample>
 
-## Types
+**Common alternative names**
 
-| Type | When to use |
-|------|-------------|
-| **Line** | Most of the time |
-| **Enclosed** | The tabs sit on a busy page and need to stand out |
-| **Vertical** | There are many tabs, or their names are long |
+Tab bar, tab list, tabbed sections
 
-<Demo><Studio variant="enclosed" /><Studio orientation="vertical" /></Demo>
+## Anatomy
 
-## When to use something else
+A row of tabs with a line under the open one, and the panel that belongs to it. A tab can have an icon and a badge.
+
+### Iconography
+
+Use a filled icon for the open tab, and outlined icons for the others.
+
+<Sample><Icons /></Sample>
+
+## Usage
+
+Tabs split one page into a few sections. People see one section at a time, and the names of the others stay in view.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Line** | <ExamplePicture label="Tabs with a line"><Tabs aria-label="Project" activeValue="line-tasks" onChange={() => {}} tabs={[{ value: 'line-tasks', label: 'Tasks', content: null }, { value: 'line-files', label: 'Files', content: null }]} /></ExamplePicture> | Most of the time |
+| **Enclosed** | <ExamplePicture label="Tabs in a box"><Tabs aria-label="Project" variant="enclosed" activeValue="enclosed-tasks" onChange={() => {}} tabs={[{ value: 'enclosed-tasks', label: 'Tasks', content: null }, { value: 'enclosed-files', label: 'Files', content: null }]} /></ExamplePicture> | The tabs sit on a busy page and need to stand out |
+| **Vertical** | <ExamplePicture label="Tabs under each other"><Tabs aria-label="Project" orientation="vertical" activeValue="vertical-tasks" onChange={() => {}} tabs={[{ value: 'vertical-tasks', label: 'Tasks', content: null }, { value: 'vertical-files', label: 'Files', content: null }]} /></ExamplePicture> | There are many tabs, or their names are long |
+
+</div>
+
+<Sample><Project variant="enclosed" /><Project orientation="vertical" /></Sample>
+
+#### Equal widths
+
+A few short names can share the whole row. All tabs are then equally wide.
+
+<Sample><Project fill="fixed" /></Sample>
+
+### When to use
+
+- One page has a few sections, and people need one of them at a time.
+- All sections are about the same thing, like one project or one customer.
+- People go back and forth between them.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -73,31 +75,84 @@ export const Rich = () => (
 | Steps in an order | [Progress steps](/components/progress-steps) |
 | Go to another page | [Side navigation](/components/side-navigation) |
 
-## Behavior
+### Use cases
 
-### Descriptions and badges
+#### Descriptions and badges
 
 A second line or a badge can tell people what is inside, so they don't have to look.
 
-<Demo><Rich /></Demo>
+<Sample><Rich /></Sample>
+
+## Behavior
+
+### States
+
+<TabStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Gray words. |
+| **Hover** | The words get the normal text color, when people use a mouse. |
+| **Focus** | A blue ring inside the edge. It shows where the keyboard is. |
+| **Selected** | Words in the normal text color, with a thick line along the tab. In an enclosed row it also has a background. |
+| **Disabled** | Faded gray words. The arrow keys skip it. |
+
+### Width
+
+A tab is as wide as its name, unless you ask for equal widths.
+
+### Wrapping and truncation
+
+A name stays on one line, and is never cut off. When the row is too long, it scrolls sideways. The open tab always scrolls into view.
+
+### Touch targets
+
+Each tab is high enough for a finger.
+
+### Motion
+
+The line can slide to the tab that people open. If someone has asked their device to reduce motion, it is there at once.
 
 ### Action
 
 A button at the end of the row stays in place, also when the tabs scroll.
 
-<Demo><Studio endContent={<Button size="compact" kind="secondary">Add</Button>} /></Demo>
+<Sample><Project endContent={<Button size="small" kind="secondary">Add</Button>} /></Sample>
 
 ## Best practices
 
 - **Use seven tabs at most.** The row scrolls, but people miss what they can't see.
-- **Put things to compare on one page.** People can't see two tabs at once.
 - **Show errors at the tab** if a form in another tab has one.
+
+### Purpose
+
+### Placement
+
+### Icons
+
+### Size
 
 ## Accessibility
 
 - With the keyboard, the arrow keys go through the tabs.
 - Does a tab take a while to load? Then let people open it with Enter, so they can pass by quickly.
 - Give the row a name, so a screen reader can say what the tabs belong to.
+
+## Examples
+
+A customer in two windows.
+
+### Narrow
+
+<Sample isPhone>
+  <CustomerPage name="Customer on a phone" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <CustomerPage name="Customer" />
+</Sample>
 
 ## Related components
 
@@ -108,11 +163,24 @@ A button at the end of the row stays in place, also when the tabs scroll.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A row of tabs with a line under the open one, and the panel that belongs to it. A tab can have an icon and a second line.
+### Sizes
 
-## Sizes
+The line along the open tab is 4px thick. A tab with a second line has 8px above and below its words, and grows when it needs to. A column of vertical tabs is at least 160px wide.
+
+### Corners
+
+An enclosed tab has corners of 4px on the side away from the line.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **The line slides** | 200ms |
+| **Words change color** | 100ms |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -122,20 +190,20 @@ A row of tabs with a line under the open one, and the panel that belongs to it. 
     Panel: '.superui-tabs .superui-tabs__panel',
   }}
   columns={{
-    'Lowest height': 'min-block-size ?? Fits the words',
-    Sides: 'padding-inline ?? None',
     'Font size': 'font-size ?? From the page',
+    'Line height': 'line-height ?? From the page',
+    Weight: 'font-weight ?? From the page',
   }}
 />
 
-## Colors
+### Colors by state
 
 <SpecTable
   label="Tab"
   rows={{
-    'At rest': '.superui-tabs__tab',
-    Open: '.superui-tabs__tab[aria-selected="true"]',
-    'Open, in Enclosed tabs': '.superui-tabs.superui-tabs--enclosed .superui-tabs__tab[aria-selected="true"]',
+    Enabled: '.superui-tabs__tab',
+    Selected: '.superui-tabs__tab[aria-selected="true"]',
+    'Selected, in Enclosed tabs': '.superui-tabs.superui-tabs--enclosed .superui-tabs__tab[aria-selected="true"]',
     Disabled: '.superui-tabs__tab[aria-disabled="true"]',
   }}
   columns={{
@@ -144,55 +212,32 @@ A row of tabs with a line under the open one, and the panel that belongs to it. 
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The name of the tab, then its second line and its badge |
+| **Role** | A tab, in a list of tabs |
+| **State** | If it is the selected one, and if it can't be used |
+| **Row** | Its name, like "Project" |
+| **Panel** | The name of its tab |
+| **Icon** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 - Use one or two words for each tab.
 - Name tabs after what is inside, never "Other".
 
 | Instead of | Write |
 |------------|-------|
-| View all of our classes | Classes |
+| View all of our tasks | Tasks |
 | Misc | Opening hours |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Tabs } from '@superuikit/components';
-
-export function StudioTabs() {
-  const [value, setValue] = useState('classes');
-  return (
-    <Tabs
-      aria-label="Kiln Street studio"
-      activeValue={value}
-      onChange={setValue}
-      tabs={[
-        { value: 'classes', label: 'Classes', description: '12 this week', content: <p>Your classes</p> },
-        { value: 'teachers', label: 'Teachers', description: '4 people', content: <p>Your teachers</p> },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always give the row an `aria-label` or an `aria-labelledby`.
-- Always use values that are different from those of other `Tabs` on the page. The ids come from them.
-- Use `activation="manual"` when a panel loads its content.
-- Never put a tab in `endContent`. It is outside the list of tabs.
 
 ## Props
 
@@ -208,6 +253,7 @@ export function StudioTabs() {
 | `activation` | `'automatic' \| 'manual'` | `'automatic'` | `'manual'` opens with Enter or Space |
 | `isAnimated` | `boolean` | `false` | The active line slides |
 | `endContent` | `ReactNode` | | Horizontal tabs only |
+| `id` | `string` | Made for you | The start of the ids of the tabs and panels |
 | `renderAll` | `boolean` | `false` | Keeps the hidden panels in the page |
 | `aria-label`, `aria-labelledby` | `string` | | Names the row |
 | `className`, `ref` | | | Go to the root |
@@ -218,21 +264,86 @@ export function StudioTabs() {
 |---|---|---|
 | `value`, `label`, `content` | | Required |
 | `artwork` | `ReactNode` | Icon before the label |
+| `activeArtwork` | `ReactNode` | Icon while the tab is open, such as the filled one |
 | `description` | `ReactNode` | Second line |
 | `badge` | `ReactNode` | After the label |
 | `disabled` | `boolean` | |
 
-## Keyboard and screen readers
+## Basic usage
 
-| Key | What it does |
+Tabs that your app keeps.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Tabs } from '@superuikit/components';
+
+export function ProjectTabs() {
+  const [value, setValue] = useState('tasks');
+  return (
+    <Tabs
+      aria-label="Project"
+      activeValue={value}
+      onChange={setValue}
+      tabs={[
+        { value: 'tasks', label: 'Tasks', description: '12 this week', content: <p>Your tasks</p> },
+        { value: 'people', label: 'People', description: '4 people', content: <p>Your team</p> },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always give the row an `aria-label` or an `aria-labelledby`.
+- With icons, pass the outlined one as `artwork` and the filled one as `activeArtwork`.
+- Set an `id` if you link to a tab. The tab is then `id-tab-value` and its panel `id-panel-value`. Without it, the ids can change.
+- Use `activation="manual"` when a panel loads its content.
+- Never put a tab in `endContent`. It is outside the list of tabs.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Line | Nothing extra |
+| Enclosed | `variant="enclosed"` |
+| Vertical | `orientation="vertical"` |
+| Equal widths | `fill="fixed"` |
+
+### Button at the end
+
+```tsx
+<Tabs aria-label="Project" tabs={tabs} endContent={<Button size="small" kind="secondary">Add</Button>} />
+```
+
+### Tabs with icons
+
+```tsx
+<Tabs
+  aria-label="Project"
+  tabs={[{ value: 'files', label: 'Files', artwork: <FolderIcon />, activeArtwork: <FolderIcon filled />, content: <Files /> }]}
+/>
+```
+
+## Keyboard interaction
+
+| Key | Action |
 |---|---|
-| Left and right, or up and down | The next tab. Skips disabled ones, and goes around. |
-| Home, End | The first and the last tab |
-| Tab | Goes to the open panel |
+| Arrow keys | The next tab. Skips disabled ones, and goes around. |
+| `Home`, `End` | The first and the last tab |
+| `Tab` | Goes to the open panel |
+| `Enter`, `Space` | Opens the tab, with `activation="manual"` |
+
+## Accessibility implementation
 
 - It has the roles `tablist`, `tab` and `tabpanel`.
 - The second line and the badge are part of the name of a tab.
 - A crowded row scrolls to the open tab by itself.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

@@ -9,8 +9,8 @@
   display: flex;
   pointer-events: none;
   inset-inline: 0;
-  margin-block: var(--spacing-component-sm);
-  margin-inline: var(--spacing-component-lg);
+  margin-block: var(--spacing-component-small);
+  margin-inline: var(--spacing-component-large);
 }
 
 /* ─── Position variants ──────────────────────────────────────────────────────── */
@@ -62,11 +62,11 @@
 .superui-toast {
   display: flex;
   align-items: flex-start;
-  gap: var(--spacing-container-gap-medium);
+  gap: var(--spacing-component-large);
   box-sizing: border-box;
   inline-size: var(--toast-width);
   max-inline-size: 100%;
-  margin-block: var(--spacing-component-sm);
+  margin-block: var(--spacing-component-small);
   padding: var(--toast-padding);
   border-radius: var(--toast-radius);
   background-color: var(--toast-bg);
@@ -85,7 +85,7 @@
 @keyframes superui-toast-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-component-sm));
+    transform: translateY(var(--spacing-component-small));
   }
   to {
     opacity: 1;
@@ -100,7 +100,7 @@
   }
   to {
     opacity: 0;
-    transform: translateY(var(--spacing-component-sm));
+    transform: translateY(var(--spacing-component-small));
   }
 }
 
@@ -131,8 +131,8 @@
 
 /* Only the built-in icons. An icon you pass in keeps its own size. */
 .superui-toast__status-icon {
-  inline-size: var(--size-icon-medium);
-  block-size: var(--size-icon-medium);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
 /* ─── Body ────────────────────────────────────────────────────────────────────── */
@@ -145,12 +145,12 @@
 
 .superui-toast__title {
   display: block;
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 .superui-toast__description {
   display: block;
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
@@ -171,14 +171,13 @@
   color: inherit;
 }
 
-/* A larger area to press than the button you see. */
+/* A larger area to press than the button you see. It ends before anything beside it. */
 .superui-toast .superui-toast__close::before {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: var(--size-target-minimum);
-  block-size: var(--size-target-minimum);
-  min-block-size: 0;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 
@@ -216,7 +215,7 @@
 
 .superui-toast--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 .superui-toast--success .superui-toast__icon {
@@ -227,7 +226,7 @@
 
 .superui-toast--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 .superui-toast--warning .superui-toast__icon {
@@ -238,7 +237,7 @@
 
 .superui-toast--danger {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 .superui-toast--danger .superui-toast__icon {

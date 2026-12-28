@@ -29,7 +29,7 @@ export const DEFAULT_LABELS: AiMessageLabels = {
   working: 'Working on it',
   writing: 'Writing',
   stopped: 'Stopped',
-  failed: 'Something went wrong, so there is no full answer.',
+  failed: 'The answer broke off.',
   notSent: 'Not sent',
   unsure: 'This may be wrong. Check it before you use it.',
   cannotHelp: "I can't help with that.",

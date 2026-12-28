@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { FocusTrap } from '@superuikit/components';
+import { Button, FocusTrap } from '@superuikit/components';
 
 const meta = {
   title: 'Accessibility/FocusTrap',
@@ -14,11 +14,13 @@ export const Active: Story = {
   args: {
     active: true,
     children: (
-      <div style={{ padding: 24, border: '2px solid #6366f1', borderRadius: 8 }}>
+      <div style={{ padding: 24, border: 'var(--border-width-strong) solid var(--color-border-strong)', borderRadius: 8 }}>
         <p style={{ marginBottom: 12 }}>Focus is trapped within this container. Use Tab to cycle.</p>
-        <button type="button" style={{ marginRight: 8 }}>First</button>
-        <button type="button" style={{ marginRight: 8 }}>Second</button>
-        <button type="button">Third</button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-small)' }}>
+          <Button kind="secondary" size="small">First</Button>
+          <Button kind="secondary" size="small">Second</Button>
+          <Button kind="secondary" size="small">Third</Button>
+        </div>
       </div>
     ),
   },
@@ -29,15 +31,17 @@ export const Toggleable: Story = {
     const [active, setActive] = useState(false);
     return (
       <div>
-        <button type="button" onClick={() => setActive(true)} style={{ marginBottom: 16 }}>
+        <Button kind="secondary" size="small" onClick={() => setActive(true)} style={{ marginBottom: 16 }}>
           Activate trap
-        </button>
+        </Button>
         <FocusTrap active={active}>
-          <div style={{ padding: 24, border: active ? '2px solid #6366f1' : '2px dashed #ccc', borderRadius: 8 }}>
+          <div style={{ padding: 24, border: active ? 'var(--border-width-strong) solid var(--color-border-strong)' : 'var(--border-width-strong) dashed var(--color-border-default)', borderRadius: 8 }}>
             <p style={{ marginBottom: 12 }}>{active ? 'Trap is active' : 'Trap is inactive'}</p>
-            <button type="button" style={{ marginRight: 8 }}>Action A</button>
-            <button type="button" style={{ marginRight: 8 }}>Action B</button>
-            <button type="button" onClick={() => setActive(false)}>Deactivate</button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-small)' }}>
+              <Button kind="secondary" size="small">Action A</Button>
+              <Button kind="secondary" size="small">Action B</Button>
+              <Button kind="secondary" size="small" onClick={() => setActive(false)}>Deactivate</Button>
+            </div>
           </div>
         </FocusTrap>
       </div>

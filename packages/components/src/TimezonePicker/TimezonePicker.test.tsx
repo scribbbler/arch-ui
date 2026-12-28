@@ -82,7 +82,7 @@ describe('TimezonePicker — a11y', () => {
 /* ─── Size classes ──────────────────────────────────────────────────────────── */
 
 describe('TimezonePicker — sizes', () => {
-  const sizes = ['compact', 'default', 'large'] as const;
+  const sizes = ['small', 'medium', 'large'] as const;
 
   sizes.forEach((size) => {
     it(`applies the "${size}" size class`, () => {
@@ -356,11 +356,11 @@ describe('TimezonePicker — zones', () => {
       <TimezonePicker
         aria-label="Timezone"
         date={july}
-        zones={['Asia/Tokyo', { id: 'Europe/Lisbon', label: 'Our studio' }, 'Europe/Oslo', 'Moon/Base']}
+        zones={['Asia/Tokyo', { id: 'Europe/Lisbon', label: 'Our office' }, 'Europe/Oslo', 'Moon/Base']}
       />
     );
     await open();
-    expect(rows()).toEqual(['Our studioUTC+01:00', 'OsloUTC+02:00', 'TokyoUTC+09:00']);
+    expect(rows()).toEqual(['Our officeUTC+01:00', 'OsloUTC+02:00', 'TokyoUTC+09:00']);
   });
 
   it('shows and finds short names, for the season', async () => {
@@ -397,21 +397,21 @@ describe('TimezonePicker — zones', () => {
 });
 
 describe('TimezonePicker — an older spelling in your own list', () => {
-  const zones = [{ id: 'Asia/Calcutta', label: 'Pune studio' }, { id: 'Asia/Kolkata', label: 'Again' }, 'Europe/Kiev'];
+  const zones = [{ id: 'Asia/Calcutta', label: 'Pune office' }, { id: 'Asia/Kolkata', label: 'Again' }, 'Europe/Kiev'];
 
   it('keeps your label, and has each place once', async () => {
     render(<TimezonePicker aria-label="Timezone" zones={zones} value="Asia/Calcutta" />);
-    expect(screen.getByRole('combobox')).toHaveValue('Pune studio (UTC+05:30)');
+    expect(screen.getByRole('combobox')).toHaveValue('Pune office (UTC+05:30)');
     await userEvent.click(screen.getByRole('combobox'));
     expect(screen.getAllByRole('option')).toHaveLength(2);
-    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Pune studio');
+    expect(screen.getByRole('option', { selected: true })).toHaveTextContent('Pune office');
   });
 
   it('gives the newer spelling', async () => {
     const onChange = vi.fn();
     render(<TimezonePicker aria-label="Timezone" zones={zones} onChange={onChange} />);
     await userEvent.click(screen.getByRole('combobox'));
-    await userEvent.click(screen.getByRole('option', { name: /Pune studio/ }));
+    await userEvent.click(screen.getByRole('option', { name: /Pune office/ }));
     expect(onChange).toHaveBeenCalledWith('Asia/Kolkata');
   });
 });

@@ -1,0 +1,68 @@
+/* The window that an example runs in. Every value is a token. */
+
+.docs-example-window iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 80svh;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-large);
+  background-color: var(--color-background-default);
+}
+
+.docs-example-window iframe:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+}
+
+/* A plain frame as wide as a phone. On a phone itself, the app is as wide as the page. */
+@media (width >= 600px) {
+  .docs-example-window--phone {
+    display: flex;
+    justify-content: center;
+    padding: var(--spacing-layout-content-gap);
+    border-radius: var(--radius-component-large);
+    background-color: var(--color-surface-sunken);
+  }
+
+  .docs-example-window--phone iframe {
+    inline-size: var(--size-overlay-small);
+    max-block-size: var(--size-container-xlarge);
+    border: var(--border-width-strong) solid var(--color-border-strong);
+    border-radius: calc(2 * var(--radius-component-large));
+  }
+}
+
+/* The app on a page of its own, below the line that says it's a demo. */
+.docs-example-screen {
+  display: flex;
+  flex-direction: column;
+  block-size: 100dvh;
+}
+
+.docs-example-screen main {
+  display: flex;
+  flex: 1;
+  min-block-size: 0;
+}
+
+.docs-example-screen .docs-example-window {
+  display: flex;
+  flex: 1;
+  border-radius: 0;
+}
+
+.docs-example-screen iframe {
+  block-size: 100%;
+  border: 0;
+  border-radius: 0;
+}
+
+@media (width >= 600px) {
+  .docs-example-screen .docs-example-window--phone {
+    align-items: center;
+  }
+
+  .docs-example-screen .docs-example-window--phone iframe {
+    border: var(--border-width-strong) solid var(--color-border-strong);
+    border-radius: calc(2 * var(--radius-component-large));
+  }
+}

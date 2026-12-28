@@ -5,7 +5,9 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": [
+      "aria-label"
+    ],
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Use HeaderNavigationLeft and HeaderNavigationRight to semantically group items.",
@@ -44,7 +46,12 @@
     "header-navigation-divider",
     "header-navigation-padding-x",
     "header-navigation-padding-y",
-    "spacing-control-gap",
-    "spacing-focus-offset"
+    "size-control-large",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-focus-offset",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height"
   ]
 }

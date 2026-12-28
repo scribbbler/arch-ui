@@ -1,0 +1,9 @@
+/* The ring of a tour around the thing it is about, in a drawing. */
+.docs-tour-target {
+  position: relative;
+  inline-size: fit-content;
+}
+
+.docs-tour-target > .superui-tour__highlight {
+  inset: 0;
+}

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { SegmentedControl } from '@superuikit/components';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
+import { GroupIcon } from '@superuikit/icons/GroupIcon';
 
 const sampleOptions = [
   { label: 'Day', id: 'day' },
@@ -22,14 +24,14 @@ const meta = {
   component: SegmentedControl,
   render: (args) => <SegmentedControlDemo {...args} />,
   argTypes: {
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     disabled: { control: 'boolean' },
     fullWidth: { control: 'boolean' },
   },
   args: {
     options: sampleOptions,
     activeId: 'week',
-    size: 'default',
+    size: 'medium',
   },
 } satisfies Meta<typeof SegmentedControl>;
 
@@ -49,7 +51,7 @@ export const Default: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
-      {(['mini', 'compact', 'default', 'large'] as const).map((size) => (
+      {(['xsmall', 'small', 'medium', 'large'] as const).map((size) => (
         <SegmentedControlDemo
           key={size}
           options={[
@@ -93,11 +95,39 @@ export const RichSegments: Story = {
         activeId={id}
         onChange={setId}
         options={[
-          { id: 'day', label: 'Day', description: '4 classes' },
-          { id: 'week', label: 'Week', description: '12 classes' },
+          { id: 'day', label: 'Day', description: '4 orders' },
+          { id: 'week', label: 'Week', description: '12 orders' },
           { id: 'month', label: 'Month', description: 'Not yet', disabled: true },
         ]}
       />
     );
   },
+};
+
+/* ─── Filled icon for the chosen segment ─────────────────────────────────────── */
+
+export const FilledWhenChosen: Story = {
+  args: {
+    activeId: 'folders',
+    options: [
+      { label: 'Folders', id: 'folders', artwork: <FolderIcon size={16} />, activeArtwork: <FolderIcon size={16} filled /> },
+      { label: 'People', id: 'people', artwork: <GroupIcon size={16} />, activeArtwork: <GroupIcon size={16} filled /> },
+    ],
+  },
+};
+
+/* ─── Little room: the space beside the words gets smaller first ─────────────── */
+
+export const LittleRoom: Story = {
+  args: {
+    size: 'large',
+    activeId: 'week',
+    options: [
+      { label: 'Day', id: 'day' },
+      { label: 'Week', id: 'week' },
+      { label: 'Month', id: 'month' },
+      { label: 'Year', id: 'year' },
+    ],
+  },
+  decorators: [(Story) => <div style={{ maxInlineSize: '16rem' }}><Story /></div>],
 };

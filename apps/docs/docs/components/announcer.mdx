@@ -7,68 +7,75 @@ keywords: [screen reader, live region, aria-live, status message]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { useAnnouncer } from '../../../../packages/components/src/announcer';
-import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Photos = () => {
-  const announce = useAnnouncer();
-  const [count, setCount] = useState(0);
-  const add = () => {
-    setCount(count + 1);
-    announce(count === 0 ? '1 photo added' : `${count + 1} photos added`);
-  };
-  return (
-    <>
-      <Button kind="secondary" onClick={add}>Add photo</Button>
-      <span>Photos of your bowl: {count}</span>
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { AddPhotos, SortTasks } from '@site/src/samples/announcer';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Photos /></Demo>
+<Sample isRow>
+  <AddPhotos />
+</Sample>
+
+**Common alternative names**
+
+Live region, status message, screen reader message
+
+## Usage
 
 Many people hear a screen read aloud by a screen reader. It reads the place they are at, so they miss a change somewhere else. An announcement tells them.
 
 It shows nothing on screen. To hear the example, turn on your screen reader and press the button.
 
-## Types
+### Types
 
 | Type | When to use |
 |------|-------------|
-| **Default** | Something finished or moved, like "Mug moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
+| **Default** | Something finished or moved, like "Task moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
 | **Urgent** | People must know right now, like "Connection lost". It cuts off whatever is being read. |
 
-## When to use something else
+### When to use
+
+- Something changed away from where people are.
+- Something moved, and only the eye can see where to.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
-| See the message too | [Toast](/components/toast) or [Alert](/components/alert). Both are read aloud already. |
-| Know that something is loading | [Spinner](/components/spinner) |
-| Fix a mistake in a form | An error beside the field |
+| Show the message to everyone | [Toast](/components/toast) or [Alert](/components/alert). Both are read aloud already. |
+| Say that something is loading | [Spinner](/components/spinner) |
+| Point out a mistake in a form | An error beside the field, in a [form field](/components/form-field) |
 
 ## Best practices
 
-- **Show a message too.** If a recipe didn't save, everyone needs to know.
-- **Announce little.** Say the result, not every step on the way.
-- **Don't repeat what people already heard.** The name of the button they pressed was read when they reached it.
+- **Keep urgent for what can't wait.** "Connection lost" may cut in, and "Saved" may not. People lose what they were listening to.
 
 ## Accessibility
 
 - An announcement never takes people away from what they are doing.
 - It is also heard while a dialog is open.
+
+## Examples
+
+People put their tasks in order. The new place is said, so nobody has to go back and look.
+
+### Narrow
+
+<Sample isPhone>
+  <SortTasks />
+</Sample>
+
+### Wide
+
+<Sample>
+  <SortTasks />
+</Sample>
 
 ## Related components
 
@@ -79,60 +86,55 @@ It shows nothing on screen. To hear the example, turn on your screen reader and 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-An announcer has no look. It is one hidden line that screen readers can reach, so there are no sizes or colors to choose.
+An announcer shows nothing. It is hidden text that screen readers can reach, so there are no sizes or colors to choose.
 
-## Tokens
+## Metrics
 
-<TokenTable />
+### Timing
+
+A message is said a tenth of a second after the call. The hidden text goes away after 5 seconds.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **A default message** | Your words, once the screen reader stops talking |
+| **An urgent message** | Your words, right away |
+| **The same message twice** | Both times |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Results
 
 Write one short sentence. Say what changed and how much.
 
 | Instead of | Write |
 |------------|-------|
 | Success | 2 photos added |
-| Item reordered | Mug moved to place 3 |
-| Error | Connection lost. Your recipe isn't saved. |
+| Item reordered | Task moved to place 3 |
+
+## What to leave out
+
+Say only what people can't notice themselves. The name of a button was already read when they reached it. Say the result, and not each step on the way.
+
+| Instead of | Write |
+|------------|-------|
+| Add photos | 2 photos added |
+| 10%, 11%, 12% | Upload done, 12 photos |
+
+## Errors
+
+Say what happened, and what it means.
+
+| Instead of | Write |
+|------------|-------|
+| Error | Connection lost. Your changes aren't saved. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, useAnnouncer } from '@superuikit/components';
-
-export function AddPhoto({ onAdd }: { onAdd: () => number }) {
-  const announce = useAnnouncer();
-  return (
-    <Button kind="secondary" onClick={() => announce(`${onAdd()} photos added`)}>
-      Add photo
-    </Button>
-  );
-}
-```
-
-## Rules
-
-- Use `useAnnouncer()` in a component. It adds the hidden regions before the first message.
-- Use `announce()` in code outside React, such as a store or a timer.
-- Set `isUrgent` only for problems people must know about now.
-- Never announce text that is already in an element with `role="status"` or `role="alert"`. It would be read twice.
-- Always pass text in the language of the page.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Default | `announce('2 photos added')` |
-| Urgent | `announce('Connection lost', { isUrgent: true })` |
 
 `announce(message, options)` returns nothing. `useAnnouncer()` returns `announce`.
 
@@ -141,12 +143,53 @@ export function AddPhoto({ onAdd }: { onAdd: () => number }) {
 | `message` | `string` | | What to say. Empty text does nothing. |
 | `options.isUrgent` | `boolean` | `false` | Interrupts what is being read |
 
-## Keyboard and screen readers
+## Basic usage
+
+A button that says how many photos were added.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, useAnnouncer } from '@superuikit/components';
+
+export function AddPhoto({ onAdd }: { onAdd: () => number }) {
+  const announce = useAnnouncer();
+  const add = () => {
+    const count = onAdd();
+    announce(count === 1 ? '1 photo added' : `${count} photos added`);
+  };
+  return (
+    <Button kind="secondary" onClick={add}>
+      Add photo
+    </Button>
+  );
+}
+```
+
+### Rules
+
+- Use `useAnnouncer()` in a component. It adds the hidden regions before the first message.
+- Use `announce()` in code outside React, such as a store or a timer.
+- Set `isUrgent` only for problems people must know about now.
+- Never announce text that is already in an element with `role="status"` or `role="alert"`. It would be read twice.
+- Always pass text in the language of the page.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | `announce('2 photos added')` |
+| Urgent | `announce('Connection lost', { isUrgent: true })` |
+
+## Accessibility implementation
 
 - There is one region with `aria-live="polite"` and one with `aria-live="assertive"`, at the end of `<body>`.
 - While a modal dialog is open, the regions are inside it, because screen readers can ignore the rest of the page.
 - Each message is an element of its own. The same one twice is read twice.
 - Focus never moves.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

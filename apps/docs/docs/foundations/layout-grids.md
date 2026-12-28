@@ -10,30 +10,25 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
 import { Grid } from '../../../../packages/components/src/Grid';
+import Anatomy from '@site/src/components/Anatomy';
+import { gridParts, GridSizes, GridSpans, GridWidths } from '@site/src/components/Figures/GridFigures';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Box isContainer><Grid columns={{base: 4, medium: 12}} gap="spacing-component-sm">{Array.from({length: 12}, (_, i) => <Box key={i} padding="spacing-component-md" background="color-background-muted" radius="radius-component-sm" />)}</Grid></Box></Demo>
-
 Columns help things line up. People find their way faster on a page where edges match.
 
 ## Anatomy
 
-- **Columns** hold the content. They get wider with the screen.
-- **Gaps** are the space between columns. They stay the same.
-- **Margins** are the space on both sides of the page.
+<Anatomy title="A page" drawings={gridParts} />
 
 ## Recommended grid
+
+<GridSizes />
 
 | Screen | Columns | Gap | Margins |
 |--------|---------|-----|---------|
@@ -53,8 +48,8 @@ We use the same six sizes everywhere, in design and in code.
 | **Small** | 480px | A big phone, or a phone on its side |
 | **Medium** | 600px | A small tablet |
 | **Large** | 768px | A tablet |
-| **Extra large** | 1024px | A laptop |
-| **Extra extra large** | 1280px | A wide screen |
+| **XLarge** | 1024px | A laptop |
+| **XXLarge** | 1280px | A wide screen |
 
 You don't need all six. Most pages change once or twice.
 
@@ -63,6 +58,18 @@ You don't need all six. Most pages change once or twice.
 ### Mobile first
 
 Put everything in one column first, in the order people need it. Then see what can go side by side.
+
+### Spans
+
+Content can take one column or several. Leave some empty to keep a text short, or to let one thing stand out.
+
+<GridSpans />
+
+### Fluid and fixed
+
+A fluid page fills the screen. It suits tables, maps and tools. A fixed page stops at 1280px and sits in the middle. It suits reading.
+
+<GridWidths />
 
 ### Container width
 
@@ -87,12 +94,12 @@ A panel on a wide screen is as narrow as a phone. Things in it should look like 
 import '@superuikit/tokens/css';
 import { Grid, GridItem, Layout, LayoutContent } from '@superuikit/components';
 
-export function ClassPage() {
+export function ProductPage() {
   return (
     <Layout margins="fixed">
       <LayoutContent>
-        <Grid columns={{ base: 4, medium: 6, xlarge: 12 }} gap={{ base: 'spacing-component-lg', xlarge: 'spacing-layout-content-gap' }}>
-          <GridItem span={{ base: 'full', xlarge: 8 }}>About this class</GridItem>
+        <Grid columns={{ base: 4, medium: 6, xlarge: 12 }} gap={{ base: 'spacing-component-large', xlarge: 'spacing-layout-content-gap' }}>
+          <GridItem span={{ base: 'full', xlarge: 8 }}>About this product</GridItem>
           <GridItem span={{ base: 'full', xlarge: 4 }}>Price</GridItem>
         </Grid>
       </LayoutContent>

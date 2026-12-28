@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
+  Button,
   HeaderNavigation,
   HeaderNavigationLeft,
   HeaderNavigationRight,
@@ -18,13 +19,23 @@ export const Default: Story = {
   render: () => (
     <HeaderNavigation>
       <HeaderNavigationLeft>
-        <strong>Logo</strong>
-        <a href="#">Home</a>
-        <a href="#">About</a>
+        <a
+          href="#"
+          style={{
+            fontSize: 'var(--typography-scale-heading-xsmall-font-size)',
+            fontWeight: 'var(--typography-scale-heading-xsmall-font-weight)',
+            lineHeight: 'var(--typography-scale-heading-xsmall-line-height)',
+          }}
+        >
+          Workspace
+        </a>
+        <a href="#product">Product</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#help">Help</a>
       </HeaderNavigationLeft>
       <HeaderNavigationRight>
-        <a href="#">Sign In</a>
-        <a href="#">Register</a>
+        <Button kind="tertiary" size="small">Sign in</Button>
+        <Button size="small">Register</Button>
       </HeaderNavigationRight>
     </HeaderNavigation>
   ),

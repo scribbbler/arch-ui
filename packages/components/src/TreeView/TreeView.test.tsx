@@ -174,15 +174,15 @@ describe('TreeView — arrow keys', () => {
     const [isExpanded, setIsExpanded] = React.useState(false);
     const items: TreeNode[] = [
       {
-        id: 'clay',
-        label: 'Clay',
+        id: 'photos',
+        label: 'Photos',
         isExpanded,
         children: [
-          { id: 'stoneware', label: 'Stoneware' },
-          { id: 'porcelain', label: 'Porcelain' },
+          { id: 'summer', label: 'Summer' },
+          { id: 'winter', label: 'Winter' },
         ],
       },
-      { id: 'glazes', label: 'Glazes' },
+      { id: 'videos', label: 'Videos' },
     ];
     return <TreeView items={items} selectedId={selectedId} onToggle={() => setIsExpanded((open) => !open)} />;
   }
@@ -201,16 +201,16 @@ describe('TreeView — arrow keys', () => {
       </>
     );
     await user.tab();
-    expect(node('Clay')).toHaveFocus();
+    expect(node('Photos')).toHaveFocus();
     await user.tab();
     expect(screen.getByRole('button', { name: 'After' })).toHaveFocus();
   });
 
   it('starts on the selected node', async () => {
     const user = userEvent.setup();
-    render(<Tree selectedId="glazes" />);
+    render(<Tree selectedId="videos" />);
     await user.tab();
-    expect(node('Glazes')).toHaveFocus();
+    expect(node('Videos')).toHaveFocus();
   });
 
   it('opens with the right arrow, then moves into the children', async () => {
@@ -218,12 +218,12 @@ describe('TreeView — arrow keys', () => {
     render(<Tree />);
     await user.tab();
     await user.keyboard('{ArrowRight}');
-    expect(node('Clay')).toHaveAttribute('aria-expanded', 'true');
-    expect(node('Clay')).toHaveFocus();
+    expect(node('Photos')).toHaveAttribute('aria-expanded', 'true');
+    expect(node('Photos')).toHaveFocus();
     await user.keyboard('{ArrowRight}');
-    expect(node('Stoneware')).toHaveFocus();
+    expect(node('Summer')).toHaveFocus();
     await user.keyboard('{ArrowRight}');
-    expect(node('Stoneware')).toHaveFocus();
+    expect(node('Summer')).toHaveFocus();
   });
 
   it('moves to the parent with the left arrow, then closes it', async () => {
@@ -231,11 +231,11 @@ describe('TreeView — arrow keys', () => {
     render(<Tree />);
     await user.tab();
     await user.keyboard('{ArrowRight}{ArrowDown}{ArrowDown}');
-    expect(node('Porcelain')).toHaveFocus();
+    expect(node('Winter')).toHaveFocus();
     await user.keyboard('{ArrowLeft}');
-    expect(node('Clay')).toHaveFocus();
+    expect(node('Photos')).toHaveFocus();
     await user.keyboard('{ArrowLeft}');
-    expect(node('Clay')).toHaveAttribute('aria-expanded', 'false');
+    expect(node('Photos')).toHaveAttribute('aria-expanded', 'false');
   });
 
   it('moves through visible nodes with up, down, Home and End, without wrapping', async () => {
@@ -243,15 +243,15 @@ describe('TreeView — arrow keys', () => {
     render(<Tree />);
     await user.tab();
     await user.keyboard('{ArrowUp}');
-    expect(node('Clay')).toHaveFocus();
+    expect(node('Photos')).toHaveFocus();
     await user.keyboard('{ArrowDown}');
-    expect(node('Glazes')).toHaveFocus();
+    expect(node('Videos')).toHaveFocus();
     await user.keyboard('{ArrowDown}');
-    expect(node('Glazes')).toHaveFocus();
+    expect(node('Videos')).toHaveFocus();
     await user.keyboard('{Home}');
-    expect(node('Clay')).toHaveFocus();
+    expect(node('Photos')).toHaveFocus();
     await user.keyboard('{End}');
-    expect(node('Glazes')).toHaveFocus();
+    expect(node('Videos')).toHaveFocus();
   });
 
   it('runs Enter once for a nested node, not for its parent too', async () => {

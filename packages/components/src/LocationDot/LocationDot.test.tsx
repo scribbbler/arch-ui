@@ -49,10 +49,10 @@ describe('LocationDot', () => {
 
   it('comes in three sizes, around the same place', () => {
     const resolve = createStyleResolver(['LocationDot/LocationDot.css']);
-    const { container, rerender } = render(<LocationDot kind="arrow" size="sm" />);
+    const { container, rerender } = render(<LocationDot kind="arrow" size="small" />);
     const root = () => container.firstChild as Element;
     expect(resolve(root(), 'inline-size')).toBe('var(--location-dot-size-small)');
-    rerender(<LocationDot kind="arrow" size="lg" position={{ x: 1, y: 2 }} />);
+    rerender(<LocationDot kind="arrow" size="large" position={{ x: 1, y: 2 }} />);
     expect(resolve(root(), 'inline-size')).toBe('var(--location-dot-size-large)');
     expect((root() as HTMLElement).style.getPropertyValue('--superui-map-anchor-x')).toBe('50%');
     rerender(<LocationDot />);

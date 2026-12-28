@@ -9,65 +9,109 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { PhoneInput } from '../../../../packages/components/src/PhoneInput';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
-);
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  DeliveryPhone,
+  GermanPhone,
+  IndianPhone,
+  NarrowDelivery,
+  NordicPhone,
+  phoneLoading,
+  phoneStates,
+  WideDelivery,
+} from '@site/src/samples/phone-input';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <FormControl id="phone-demo"><FormLabel>Your phone number</FormLabel><PhoneInput defaultCountry="GB" /><FormHelperText>We only call if a class is canceled.</FormHelperText></FormControl>
-</Demo>
+<Sample isNarrow>
+  <DeliveryPhone />
+</Sample>
 
-The first part shows the code of the country, and opens a list to search.
+**Common alternative names**
 
-## When to use
+Phone number field, telephone input, mobile number field
 
-You want to call or text people who may live in different countries.
+## Anatomy
 
-## When to use something else
+A button with the country, and next to it the field for the number. A state icon at the end is optional.
 
-| Situation | Use |
+## Usage
+
+The first part shows the code of the country, and opens a list to search. The second part takes the number.
+
+### When to use
+
+- You want to call or text people who may live in different countries.
+
+### When to use something else
+
+| Need | Use |
 |-----------|-----|
 | Everybody has a number from one country | A phone input with only that country, as below |
 | You need a country, but no number | [Country picker](/components/country-picker) |
 
+### Use cases
+
+#### Limited list
+
+A short list is quicker.
+
+<Sample isNarrow>
+  <NordicPhone />
+</Sample>
+
+#### One country
+
+With one country there is no list at all, and the code just stands in front.
+
+<Sample isNarrow>
+  <IndianPhone />
+</Sample>
+
 ## Behavior
+
+### States
+
+<NamedSamples columns={2} items={phoneStates} />
+
+The states are the same as those of an [input](/components/input). In a read-only field, the code has no arrow and can't be opened.
+
+### Loading
+
+A spinner, a check mark or a cross sits at the end of the number.
+
+<NamedSamples columns={2} items={phoneLoading} />
+
+### Width
+
+Both parts together are as wide as the space they are in. The list is as wide as the field.
+
+### Wrapping and truncation
+
+The number stays on one line, without spaces. In the list, a long name of a country goes to a second line.
+
+### Motion
+
+The arrow turns around when the list opens. If someone has asked their device to reduce motion, it changes at once.
 
 ### Default country
 
 Choose the one most people are in, or the one from their address. People then only type their number.
 
-### Limited list
-
-A short list is quicker. With one country there is no list at all, and the code just stands in front.
-
-<Demo>
-  <FormControl id="phone-nordic"><FormLabel>Studio phone</FormLabel><PhoneInput countries={['DK', 'FI', 'IS', 'NO', 'SE']} /></FormControl>
-</Demo>
-
-<Demo>
-  <FormControl id="phone-one"><FormLabel>Mobile number</FormLabel><PhoneInput countries={['IN']} /></FormControl>
-</Demo>
-
 ### Language
 
 Countries get their names in the language of your page. People still find one by its English name.
 
-<Demo>
-  <FormControl id="phone-german"><FormLabel>Telefonnummer</FormLabel><PhoneInput locale="de" defaultCountry="AT" labels={{ phoneNumber: 'Telefonnummer', searchCountries: 'Land oder Vorwahl suchen', countryMenu: 'Land wählen', countryList: 'Länder', noCountries: 'Kein Land gefunden' }} /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <GermanPhone />
+</Sample>
 
 ## Best practices
 
-- **Say why you ask.** Many people don't like to give their number.
 - **Don't be strict.** Numbers have different lengths in every country. If you have to be sure, send a code.
 - **Let people change the country at any time.** It keeps the number, so nobody has to type it again.
 
@@ -75,6 +119,22 @@ Countries get their names in the language of your page. People still find one by
 
 - **Give it a label people can see.** The words inside the field go away when they type.
 - **The list works with a keyboard.** Type a name or a code, move with the arrows, and choose with Enter.
+
+## Examples
+
+The same delivery on two screens. On the wide one, the name and the number share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowDelivery />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideDelivery />
+</Sample>
 
 ## Related components
 
@@ -85,54 +145,112 @@ Countries get their names in the language of your page. People still find one by
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A button with a country code, and next to it the field for the number. Pressing the button opens a list with a search.
+### Sizes
 
-## Sizes
+The button with the code gets wider for a longer code, but never narrower than this:
 
 <SpecTable
   label="Size"
   rows={{
-    Mini: '.superui-phone-input.superui-phone-input--mini',
-    Compact: '.superui-phone-input.superui-phone-input--compact',
-    Default: '.superui-phone-input.superui-phone-input--default',
+    XSmall: '.superui-phone-input.superui-phone-input--xsmall',
+    Small: '.superui-phone-input.superui-phone-input--small',
+    Medium: '.superui-phone-input.superui-phone-input--medium',
     Large: '.superui-phone-input.superui-phone-input--large',
   }}
   columns={{
-    Height: '.superui-phone-input__input => block-size',
-    'Font size': '.superui-phone-input__input => font-size',
-    'Line height': '.superui-phone-input__input => line-height',
     'Narrowest country button': '.superui-phone-input__country-btn => min-inline-size',
   }}
 />
 
-## States
+### Corners
 
-The same as [Input](/components/input). Read-only and with one country, the code has no arrow and can't be opened.
+<SpecTable
+  label="Part"
+  rows={{
+    'List of countries': '.superui-phone-input__menu',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
 
-## Tokens
+### Timing
 
-<TokenTable />
+| What | How long |
+|------|----------|
+| **Arrow turning around** | 200ms |
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+The colors are those of [Input](/components/input?tab=specs), in every state.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, for both parts together |
+| **Country button** | The country and its code, such as "Country code US +1" |
+| **Number** | A field for a phone number, with the name of the label |
+| **Description** | The error, then the hint |
+| **List of countries** | A window called "Choose a country", with a search in it |
+| **Nothing found** | "No countries found", when no country fits the search |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Say what you will do with the number.
-- In an error, say what looks wrong.
+Use the everyday word.
 
 | Instead of | Write |
 |------------|-------|
-| Invalid phone number | Check your number. It looks too short. |
 | MSISDN | Phone number |
+
+## Hints
+
+Say what you will do with the number. Many people don't like to give it.
+
+| Instead of | Write |
+|------------|-------|
 | Required for verification | We'll text you a code |
+
+## Error messages
+
+In an error, say what looks wrong.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | | Digits only. Going back to `undefined` clears the field. |
+| `defaultValue` | `string` | `''` | The number at the start |
+| `onChange` | `(digits: string) => void` | | |
+| `country` | `string` | | Two-letter code, such as `'GB'` |
+| `defaultCountry` | `string` | `'US'` | The country at the start. If `countries` has no `'US'`, it is the first of them. |
+| `onCountryChange` | `(country: string) => void` | | The number stays |
+| `countries` | `string[]` | All 243 | Only these. They show in the order of their names. |
+| `locale` | `string` | `lang` of the page | The language of the names, such as `'de'` |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `placeholder` | `string` | `labels.phoneNumber` | |
+| `error`, `positive`, `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
+| `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
+| `name`, `countryName` | `string` | | Send the digits and the country with a form |
+| `labels` | `Partial<PhoneInputLabels>` | | `countryMenu`, `searchCountries`, `countryList`, `noCountries`, `countryCode`, `phoneNumber`, `phoneNumberInput` |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | On the number |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the number |
+
+`COUNTRY_DIAL_CODES` gives the dial code for a two-letter code, such as `COUNTRY_DIAL_CODES.GB`.
+
+## Basic usage
+
+The app keeps the number and the country apart, and puts them together when it saves.
 
 ```tsx
 import { useState } from 'react';
@@ -153,7 +271,7 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
 - Save the dial code and the number together, like `+447700900123`. In most countries, a first zero goes away. In Italy it stays.
@@ -161,45 +279,27 @@ export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
 - With a `name`, a form receives the digits without the country. Add `countryName` to receive its two-letter code too.
 - The names follow the `lang` of the page. Translate the other words with `phoneInput` in the `locale` of `AppProvider`, or with `labels` for one field.
 
-## Props
+## Keyboard interaction
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `value` | `string` | | Digits only. Going back to `undefined` clears the field. |
-| `defaultValue` | `string` | `''` | The number at the start |
-| `onChange` | `(digits: string) => void` | | |
-| `country` | `string` | | Two-letter code, such as `'GB'` |
-| `defaultCountry` | `string` | `'US'` | The country at the start. If `countries` has no `'US'`, it is the first of them. |
-| `onCountryChange` | `(country: string) => void` | | The number stays |
-| `countries` | `string[]` | All 243 | Only these. They show in the order of their names. |
-| `locale` | `string` | `lang` of the page | The language of the names, such as `'de'` |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | |
-| `placeholder` | `string` | `labels.phoneNumber` | |
-| `error`, `positive`, `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
-| `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
-| `name`, `countryName` | `string` | | Send the digits and the country with a form |
-| `labels` | `Partial<PhoneInputLabels>` | | `countryMenu`, `searchCountries`, `countryList`, `noCountries`, `countryCode`, `phoneNumber`, `phoneNumberInput` |
-| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | On the number |
-| `className` | `string` | | |
-| `ref` | `Ref` | | Points to the number |
-
-`COUNTRY_DIAL_CODES` gives the dial code for a two-letter code, such as `COUNTRY_DIAL_CODES.GB`.
-
-## Keyboard and screen readers
-
-| Key | What it does |
-|-----|--------------|
-| Enter, Space, Up or Down, on the code | Opens the list |
+| Key | Action |
+|-----|--------|
+| `Enter`, `Space`, `Up arrow` or `Down arrow`, on the code | Opens the list |
 | Letters or digits | Searches by name, short name like UK, or code |
-| Up, Down, Home, End | Moves in the list |
-| Enter | Chooses the country |
-| Escape | Closes the list |
-| Tab | Closes the list and goes to the number |
+| `Up arrow`, `Down arrow`, `Home`, `End` | Moves in the list |
+| `Enter` | Chooses the country |
+| `Escape` | Closes the list |
+| `Tab` | Closes the list and goes to the number |
+
+## Accessibility implementation
 
 - Both parts are a `group` with the name of the label.
 - The code is a button, such as "Country code US +1". It opens a `dialog` with a search and a `listbox`. After a choice, focus goes back to it.
 - When the search finds nothing, screen readers say so.
 - The number has `type="tel"`, so phones show digits.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

@@ -115,7 +115,7 @@
 .superui-sheet__handle {
   display: flex;
   justify-content: center;
-  padding-block: var(--spacing-component-sm);
+  padding-block: var(--spacing-component-small);
 }
 
 .superui-sheet__handle::after {
@@ -145,7 +145,8 @@ button.superui-sheet__handle::before {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  block-size: var(--size-target-minimum);
+  /* Down to the title, but not over it. */
+  block-size: calc(100% + var(--spacing-component-xlarge));
 }
 
 button.superui-sheet__handle:hover::after {
@@ -163,9 +164,9 @@ button.superui-sheet__handle:focus-visible::after {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-component-sm);
-  padding-block-start: var(--spacing-component-xl);
-  padding-inline: var(--spacing-component-xl);
+  gap: var(--spacing-component-small);
+  padding-block-start: var(--spacing-component-xlarge);
+  padding-inline: var(--spacing-component-xlarge);
   flex-shrink: 0;
 }
 
@@ -181,15 +182,15 @@ button.superui-sheet__handle:focus-visible::after {
   outline: none;
   overflow-wrap: anywhere;
   font-family: var(--typography-family-heading);
-  font-size: var(--typography-scale-heading-medium-font-size);
-  font-weight: var(--typography-scale-heading-medium-font-weight);
-  line-height: var(--typography-scale-heading-medium-line-height);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   margin: 0;
 }
 
 .superui-sheet__title:focus-visible {
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
 }
@@ -198,13 +199,13 @@ button.superui-sheet__handle:focus-visible::after {
   display: flex;
   flex-shrink: 0;
   align-items: center;
-  gap: var(--spacing-component-xs);
+  gap: var(--spacing-component-xsmall);
 }
 
 /* Lines the arrow up with the edge of the content. */
 .superui-sheet .superui-sheet__back {
   flex-shrink: 0;
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-sheet__back-icon:dir(rtl) {
@@ -212,18 +213,13 @@ button.superui-sheet__handle:focus-visible::after {
 }
 
 .superui-sheet__progress {
-  margin-block-start: var(--spacing-component-md);
+  margin-block-start: var(--spacing-component-medium);
 }
 
 /* ─── Close button ──────────────────────────────────────────────────────────── */
 
 .superui-sheet .superui-sheet__close {
   flex-shrink: 0;
-  color: var(--color-text-subtle);
-}
-
-.superui-sheet .superui-sheet__close:hover {
-  color: var(--color-text-default);
 }
 
 .superui-sheet .superui-sheet__close:focus-visible {
@@ -233,8 +229,8 @@ button.superui-sheet__handle:focus-visible::after {
 }
 
 .superui-sheet__close-icon {
-  inline-size: var(--size-icon-small);
-  block-size: var(--size-icon-small);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
@@ -242,10 +238,10 @@ button.superui-sheet__handle:focus-visible::after {
 .superui-sheet__body {
   /* It scrolls, so it clips. The extra room keeps the focus ring of a field whole. */
   --superui-sheet-ring-room: calc(var(--border-width-focus) + var(--spacing-focus-offset));
-  margin-block-start: calc(var(--spacing-component-sm) - var(--superui-sheet-ring-room));
-  margin-block-end: calc(var(--spacing-component-xl) - var(--superui-sheet-ring-room));
+  margin-block-start: calc(var(--spacing-component-small) - var(--superui-sheet-ring-room));
+  margin-block-end: calc(var(--spacing-component-xlarge) - var(--superui-sheet-ring-room));
   padding-block: var(--superui-sheet-ring-room);
-  padding-inline: var(--spacing-component-xl);
+  padding-inline: var(--spacing-component-xlarge);
   overflow-y: auto;
   flex: 1;
   color: var(--color-text-default);
@@ -272,7 +268,7 @@ button.superui-sheet__handle:focus-visible::after {
   flex-shrink: 0;
   flex-wrap: wrap;
   gap: var(--spacing-control-gap);
-  padding-block: var(--spacing-component-md) max(var(--spacing-component-lg), env(safe-area-inset-bottom));
+  padding-block: var(--spacing-component-medium) max(var(--spacing-component-large), env(safe-area-inset-bottom));
   padding-inline: var(--sheet-padding);
   border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
@@ -283,7 +279,7 @@ button.superui-sheet__handle:focus-visible::after {
 
 @media (width >= 600px) {
   .superui-sheet .superui-sheet__footer {
-    padding-inline: var(--spacing-component-xl);
+    padding-inline: var(--spacing-component-xlarge);
   }
 }
 
@@ -294,7 +290,7 @@ button.superui-sheet__handle:focus-visible::after {
   .superui-sheet.superui-sheet--wide-center {
     inset-block: 0;
     margin: auto;
-    inline-size: calc(100% - 2 * var(--spacing-component-xl));
+    inline-size: calc(100% - 2 * var(--spacing-component-xlarge));
     max-inline-size: var(--sheet-width-center);
     block-size: fit-content;
     max-block-size: var(--size-overlay-max-height);
@@ -331,7 +327,7 @@ button.superui-sheet__handle:focus-visible::after {
 @keyframes superui-sheet-enter-center {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-component-lg));
+    transform: translateY(var(--spacing-component-large));
   }
 }
 

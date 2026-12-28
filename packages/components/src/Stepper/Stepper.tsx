@@ -14,7 +14,7 @@ import './Stepper.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type StepperSize = 'mini' | 'compact' | 'default' | 'large';
+export type StepperSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange' | 'defaultValue'> {
   /** Current numeric value. Leave it out to let the stepper keep its own. */
@@ -31,7 +31,7 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   max?: number;
   /** Step increment/decrement amount. Defaults to 1. */
   step?: number;
-  /** Size variant controlling height and font size. Defaults to 'default'. */
+  /** Size variant controlling height and font size. Defaults to 'medium'. */
   size?: StepperSize;
   /**
    * Lets people type a number between the buttons. A number that is too high or too low becomes
@@ -42,6 +42,8 @@ export interface StepperProps extends Omit<React.HTMLAttributes<HTMLDivElement>,
   formatValue?: (value: number) => string;
   /** Replaces the built-in words. */
   labels?: Partial<StepperLabels>;
+  /** As wide as the space around it, with the number in the middle. Defaults to false. */
+  fullWidth?: boolean;
   /** Disables the stepper. */
   disabled?: boolean;
   /** Shows the number, but nobody can change it. */
@@ -74,12 +76,13 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
     min = 0,
     max = Infinity,
     step = 1,
-    size = 'default',
+    size = 'medium',
     disabled: disabledProp,
     readOnly: readOnlyProp,
     isEditable = false,
     formatValue = String,
     labels,
+    fullWidth = false,
     className,
     id: idProp,
     'aria-label': ariaLabel,
@@ -109,19 +112,8 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
   useFormReset(rootRef, resetValue);
 
-  const handleDecrement = () => {
-    const next = value - step;
-    if (next >= min) {
-      onChange(next);
-    }
-  };
-
-  const handleIncrement = () => {
-    const next = value + step;
-    if (next <= max) {
-      onChange(next);
-    }
-  };
+  /* The last step is shorter when it doesn't land on the limit, as with the arrow keys. */
+  const goTo = (next: number) => onChange(Math.min(max, Math.max(min, next)));
 
   const text = useWords('stepper', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
@@ -185,6 +177,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   const classes = [
     'superui-stepper',
     `superui-stepper--${size}`,
+    fullWidth && 'superui-stepper--full-width',
     isInvalid && 'superui-stepper--invalid',
     disabled && 'superui-stepper--disabled',
     className,
@@ -213,7 +206,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         size={size}
         shape="square"
         disabled={isLocked || atMin}
-        onClick={handleDecrement}
+        onClick={() => goTo(value - step)}
         aria-label={text.decrease}
         startEnhancer={<RemoveIcon />}
         className="superui-stepper__button superui-stepper__button--minus"
@@ -258,7 +251,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         size={size}
         shape="square"
         disabled={isLocked || atMax}
-        onClick={handleIncrement}
+        onClick={() => goTo(value + step)}
         aria-label={text.increase}
         startEnhancer={<AddIcon />}
         className="superui-stepper__button superui-stepper__button--plus"

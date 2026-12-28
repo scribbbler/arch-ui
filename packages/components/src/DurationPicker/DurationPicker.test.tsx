@@ -18,6 +18,15 @@ const setup = (props: Partial<DurationPickerProps> = {}) => {
 };
 beforeEach(clearAnnouncer);
 
+describe('Disabled', () => {
+  it('says so for the whole field, with the units in it', () => {
+    const { rerender } = setup({ disabled: true });
+    expect(screen.getByRole('group')).toHaveAttribute('aria-disabled', 'true');
+    rerender(<DurationPicker aria-label="Class length" />);
+    expect(screen.getByRole('group')).not.toHaveAttribute('aria-disabled');
+  });
+});
+
 describe('formatDuration', () => {
   it.each([
     [90, {}, '1 hr 30 min'],
@@ -131,8 +140,8 @@ describe('DurationPicker', () => {
     expect(screen.getAllByRole('spinbutton').map((input) => input.getAttribute('aria-label'))).toEqual(['jours', 'heures', 'minutes']);
     expect(texts()).toEqual(['2', '2', '0']);
     expect(container).toHaveTextContent('jhmin');
-    rerender(<DurationPicker aria-label="A" units={['hours']} defaultValue={3000} labels={{ units: { hours: { name: 'Kiln hours', short: 'h' } } }} />);
-    expect(part('Kiln hours')).toHaveValue('50');
+    rerender(<DurationPicker aria-label="A" units={['hours']} defaultValue={3000} labels={{ units: { hours: { name: 'Work hours', short: 'h' } } }} />);
+    expect(part('Work hours')).toHaveValue('50');
   });
 
   it('works in a FormControl, and in a form', async () => {

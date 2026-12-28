@@ -7,45 +7,61 @@ keywords: [selection card, option card, radio card, choice card]
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Tile } from '../../../../packages/components/src/Tile';
-import { Tag } from '../../../../packages/components/src/Tag';
-import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
-import { TileGroup } from '../../../../packages/components/src/TileGroup';
-import { BackHandIcon } from '@superuikit/icons/BackHandIcon';
-import { BrushIcon } from '@superuikit/icons/BrushIcon';
-import { LocalCafeIcon } from '@superuikit/icons/LocalCafeIcon';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const nothing = () => {};
+import { Sample } from '@site/src/components/Samples';
+import { Covers, Delivery, Ends, Missing, PickOne, PickSeveral, Plans, Shortcuts, TileStates } from '@site/src/samples/tile';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <TileGroup legend="Class" defaultValue="wheel">
-    <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" media={<LocalCafeIcon />} />
-    <Tile value="hand" label="Hand building" description="Fridays, 4 pm" media={<BackHandIcon />} />
-    <Tile value="glaze" label="Glazing" description="Full until May" media={<BrushIcon />} disabled />
-  </TileGroup>
-</Demo>
+<Sample>
+  <Delivery />
+</Sample>
 
-## When to use
+**Common alternative names**
+
+Choice card, option card, selectable card
+
+## Anatomy
+
+An icon or a picture, a label, and a description. A tile people choose has a box or a circle in the corner.
+
+### Iconography
+
+An icon or a picture stands beside the label, above it, or fills the top of the tile.
+
+<Sample>
+  <Covers />
+</Sample>
+
+## Usage
+
+People press anywhere on a tile. Most tiles are a choice, and some are a shortcut.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **One choice** | <PickOne /> | People pick one. Circles show it. |
+| **Several choices** | <PickSeveral /> | Squares in place of circles show that more than one is fine. |
+| **Shortcut** | <Shortcuts /> | A soft gray tile does something right away, or opens a page. |
+
+</div>
+
+### When to use
 
 - There are two to six options, and a line of text or a picture helps people choose.
-- The choice matters, like a plan or a class.
+- The choice matters, like a plan or a way to pay.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | Short options in a form | [Radio](/components/radio) or [Checkbox](/components/checkbox) |
 | Many options | [Select](/components/select) |
@@ -53,66 +69,70 @@ export const nothing = () => {};
 
 ## Behavior
 
-### Multiple selection
+### States
 
-Squares in place of circles show that more than one is fine.
+<TileStates />
 
-<Demo>
-  <TileGroup legend="What do you want to make?" multiple defaultValue={['cups']}>
-    <Tile value="cups" label="Cups" />
-    <Tile value="bowls" label="Bowls" />
-    <Tile value="vases" label="Vases" />
-  </TileGroup>
-</Demo>
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A thin edge around a choice, or a soft gray shortcut |
+| **Hover** | A thin layer of color over the tile |
+| **Pressed** | A slightly stronger layer |
+| **Focus** | A ring around the tile |
+| **Selected** | A thick edge, and a mark in a group |
+| **Disabled** | Gray text. Say in the tile why |
+| **Loading** | A spinner. People can't use it until it is done |
+
+### Width
+
+Tiles in a group share a row while there is room, and are all equally wide. On a phone they stand below each other.
 
 ### Error
 
-<Demo>
-  <TileGroup legend="Class" required errorMessage="Pick a class to go on.">
-    <Tile value="wheel" label="Wheel throwing" />
-    <Tile value="hand" label="Hand building" />
-  </TileGroup>
-</Demo>
+When people go on without a choice, all tiles get a red edge. The message is below them.
 
-### Pictures
-
-<Demo>
-  <TileGroup legend="Class" defaultValue="wheel">
-    <Tile value="wheel" label="Wheel throwing" description="Mondays" media={<img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" />} mediaPlacement="cover" />
-    <Tile value="hand" label="Hand building" description="Fridays" media={<img src={useBaseUrl('/img/components/studio-shelf.svg')} alt="" />} mediaPlacement="cover" />
-  </TileGroup>
-</Demo>
+<Sample>
+  <Missing />
+</Sample>
 
 ### End icon or tag
 
 An arrow says that a page opens. A tag says what is new.
 
-<Demo>
-  <Tile label="See the studio" href="#tile" endContent={<ArrowForwardIcon />} />{' '}
-  <Tile label="Raku" onClick={nothing} media={<BrushIcon />} mediaPlacement="top" align="center" endContent={<Tag size="xsmall">New</Tag>} />
-</Demo>
-
-### Shortcut
-
-A gray tile does something right away, or opens a page.
-
-<Demo>
-  <Tile label="Book a class" description="Next one is on Monday" onClick={nothing} />{' '}
-  <Tile label="See the studio" href="#tile" />{' '}
-  <Tile label="Saving" loading onClick={nothing} />
-</Demo>
+<Sample>
+  <Ends />
+</Sample>
 
 ## Best practices
 
 - **Don't put buttons or links in a tile.** The whole tile is one.
-- **Don't pick for people** if the choice costs money.
-- **Keep the text short,** and the same length in each tile.
+
+### Choice
+
+### Picture shape
+
+### Placement
 
 ## Accessibility
 
 - **Tiles in a group are real radios and checkboxes.** The arrow keys, Space and forms work as people know them.
 - **The mark shows what is picked,** not only the color.
-- **Say why a tile can't be picked,** like "Full until May".
+
+## Examples
+
+Three plans, with none picked.
+
+### Narrow
+
+<Sample isPhone>
+  <Plans isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Plans />
+</Sample>
 
 ## Related components
 
@@ -124,11 +144,9 @@ A gray tile does something right away, or opens a page.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-An icon or a picture, a label, and a description. A tile people choose has a box or a circle in the corner.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
@@ -145,19 +163,6 @@ An icon or a picture, a label, and a description. A tile people choose has a box
 <SpecTable
   label="Part"
   rows={{
-    Label: '.superui-tile .superui-tile__label',
-    Description: '.superui-tile .superui-tile__description',
-  }}
-  columns={{
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-    Color: 'color',
-  }}
-/>
-
-<SpecTable
-  label="Part"
-  rows={{
     Icon: '.superui-tile__media svg',
     'Box or circle': '.superui-tile__mark',
     'Check mark': '.superui-tile__mark svg',
@@ -168,14 +173,49 @@ An icon or a picture, a label, and a description. A tile people choose has a box
   }}
 />
 
-## Colors
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-tile .superui-tile__label',
+    Description: '.superui-tile .superui-tile__description',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-tile.superui-tile--action',
+    Hover: '.superui-tile.superui-tile--action:hover:not(.superui-tile--disabled)',
+    Pressed: '.superui-tile.superui-tile--action:active:not(.superui-tile--disabled)',
+    Focus: '.superui-tile:focus-visible',
+    Disabled: '.superui-tile.superui-tile--selection.superui-tile--disabled',
+    Error: '.superui-tile.superui-tile--error.superui-tile--selection',
+  }}
+  columns={{
+    Layer: 'background-image ?? None',
+    Text: 'color',
+    Edge: 'box-shadow ?? None',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+### Colors of types
 
 <SpecTable
   label="Type"
   rows={{
-    Action: '.superui-tile.superui-tile--action',
-    Selection: '.superui-tile.superui-tile--selection',
-    Selected: '.superui-tile.superui-tile--selection.superui-tile--selected',
+    'One choice, several choices': '.superui-tile.superui-tile--selection',
+    'The same, chosen': '.superui-tile.superui-tile--selection.superui-tile--selected',
+    Shortcut: '.superui-tile.superui-tile--action',
   }}
   columns={{
     Background: 'background-color',
@@ -184,53 +224,49 @@ An icon or a picture, a label, and a description. A tile people choose has a box
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable components="Tile, TileGroup" />
+| What | Announced |
+|------|-----------|
+| **Group** | The question above the tiles |
+| **Role** | A radio, a checkbox, a button or a link |
+| **Name** | The label and the description |
+| **Selected** | Checked, or pressed for a tile on its own |
+| **Error** | The message, as soon as it shows |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## The question
+
+Ask it above the tiles. If people can't pick them all, say how many they can.
+
+## Labels and descriptions
 
 - Put what differs in the label, and one useful detail in the description.
+
+| Instead of | Write |
+|------------|-------|
+| Option 1 | At home |
+
+## Tiles people can’t pick
+
 - When people can't pick a tile, write the reason on it.
 
 | Instead of | Write |
 |------------|-------|
-| Option 1 | Wheel throwing |
-| Not available | Full until May |
-| Selection required | Pick a class to go on. |
+| Not available | Full until Monday |
+
+## Error messages
+
+Say what to do next.
+
+| Instead of | Write |
+|------------|-------|
+| Selection required | Pick a delivery to go on. |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Tile, TileGroup } from '@superuikit/components';
-
-export function ClassPicker() {
-  const [course, setCourse] = useState('wheel');
-
-  return (
-    <TileGroup legend="Class" value={course} onChange={setCourse}>
-      <Tile value="wheel" label="Wheel throwing" description="Mondays, 6 pm" />
-      <Tile value="hand" label="Hand building" description="Fridays, 4 pm" />
-    </TileGroup>
-  );
-}
-```
-
-## Rules
-
-- In a `TileGroup`, give each tile a `value`.
-- With `multiple`, `value` and `onChange` use an array.
-- Use `href` or `onClick` for a shortcut, not in a group.
-- Never put another control inside a tile, also not a switch in `endContent`. For a row with a switch, use a [list](/components/list).
-- Use `alt=""` for a picture that repeats the label.
 
 ## Props
 
@@ -242,10 +278,11 @@ export function ClassPicker() {
 | `media` | `ReactNode` | | Icon or small picture at the start |
 | `mediaPlacement` | `'start' \| 'top' \| 'cover'` | `'start'` | start puts the media beside the text and top above it. cover is for a picture that fills the top of the tile, from edge to edge. |
 | `align` | `'start' \| 'center' \| 'end'` | `'start'` | Lines up the text, and media at the top. |
-| `endContent` | `ReactNode` |  | A badge, an arrow or a tick at the end. Only to look at: the whole tile is one control. |
+| `endContent` | `ReactNode` |  | A badge, an arrow or a check mark at the end. Only to look at: the whole tile is one control. |
 | `children` | `ReactNode` | | Your own content, below the text |
 | `value` | `string` | | Needed in a `TileGroup` |
 | `href` | `string` | | Makes it a link |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a tile with `href` |
 | `onClick` | `(event) => void` | | Makes it a button |
 | `selected` | `boolean` | `false` | For a tile on its own |
 | `defaultSelected` | `boolean` |  | Whether it is selected at the start, if a tile on its own keeps that itself. |
@@ -271,10 +308,94 @@ export function ClassPicker() {
 | `className` | `string` | | |
 | `ref` | `Ref` | | Points to the `<fieldset>` |
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Tile, TileGroup } from '@superuikit/components';
+
+export function DeliveryPicker() {
+  const [delivery, setDelivery] = useState('home');
+
+  return (
+    <TileGroup legend="Delivery" value={delivery} onChange={setDelivery}>
+      <Tile value="home" label="At home" description="In 2 or 3 days" />
+      <Tile value="shop" label="In a shop" description="From tomorrow" />
+    </TileGroup>
+  );
+}
+```
+
+### Rules
+
+- In a `TileGroup`, give each tile a `value`.
+- With `multiple`, `value` and `onChange` use an array.
+- Use `href` or `onClick` for a shortcut, not in a group.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
+- Never put another control inside a tile, also not a switch in `endContent`. For a row with a switch, use a [list](/components/list).
+- Use `alt=""` for a picture that repeats the label.
+
+## Variants
+
+### More than one choice
+
+```tsx
+<TileGroup legend="What do you want to see?" multiple value={chosen} onChange={setChosen}>
+  <Tile value="museums" label="Museums" />
+  <Tile value="parks" label="Parks" />
+</TileGroup>
+```
+
+### Up to two
+
+The group doesn't count. Say the limit in `legend`, and keep it yourself:
+
+```tsx
+<TileGroup
+  legend="Which days suit you? Pick up to two."
+  multiple
+  value={days}
+  onChange={(next) => next.length <= 2 && setDays(next)}
+>
+```
+
+### Two beside each other on a phone
+
+Tiles in a group stand below each other when there is little room. For short labels, set the columns yourself:
+
+```tsx
+<TileGroup legend="Delivery">
+  <Grid columns={2} gap="spacing-component-medium">
+    <Tile value="standard" label="Standard" />
+    <Tile value="express" label="Express" />
+  </Grid>
+</TileGroup>
+```
+
+### Picture over the whole top
+
+```tsx
+<Tile value="lake" label="Lake" media={<img src={photo} alt="" />} mediaPlacement="cover" />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------------|
+| `Tab` | Goes to a group of radios, to each checkbox, and to each tile on its own |
+| Arrow keys | Pick the next radio |
+| `Space` | Picks or presses it |
+| `Enter` | Presses a shortcut |
+
+## Accessibility implementation
 
 - A group is a `<fieldset>` with a `<legend>`. The error message belongs to it, and is announced.
 - Radios move with the arrow keys. Checkboxes are one Tab stop each.
+
+## Related tokens
+
+<TokenTable components="Tile, TileGroup" />
 
 ## Known limits
 

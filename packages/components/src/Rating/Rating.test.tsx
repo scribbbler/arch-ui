@@ -31,8 +31,8 @@ describe('Rating — rendering', () => {
   });
 
   it('applies size class', () => {
-    render(<Rating aria-label="Rating" size="lg" />);
-    expect(screen.getByRole('radiogroup')).toHaveClass('superui-rating--lg');
+    render(<Rating aria-label="Rating" size="large" />);
+    expect(screen.getByRole('radiogroup')).toHaveClass('superui-rating--large');
   });
 
   it('forwards a ref to the root element', () => {

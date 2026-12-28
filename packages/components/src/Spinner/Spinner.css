@@ -29,24 +29,24 @@
   cursor: wait;
 }
 
-/* ─── Sizes — xs=16px, sm=24px, md=28px, lg=32px ─────────────── */
+/* ─── Sizes — xsmall=16px, small=24px, medium=28px, large=32px ─────────────── */
 
-.superui-spinner--xs {
+.superui-spinner--xsmall {
   inline-size: var(--size-icon-small);
   block-size: var(--size-icon-small);
 }
 
-.superui-spinner--sm {
+.superui-spinner--small {
   inline-size: var(--size-icon-large);
   block-size: var(--size-icon-large);
 }
 
-.superui-spinner--md {
+.superui-spinner--medium {
   inline-size: var(--size-icon-emphasis);
   block-size: var(--size-icon-emphasis);
 }
 
-.superui-spinner--lg {
+.superui-spinner--large {
   inline-size: var(--size-icon-xlarge);
   block-size: var(--size-icon-xlarge);
 }

@@ -5,11 +5,19 @@
       "$type": "dimension"
     },
     "shadow-drag": {
-      "$value": "{shadow.floating.lg}",
+      "$value": "{shadow.floating.large}",
       "$type": "shadow"
     },
     "bg": {
       "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "row-height": {
+      "$value": "{size.control.xlarge}",
+      "$type": "dimension"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
       "$type": "color"
     }
   }

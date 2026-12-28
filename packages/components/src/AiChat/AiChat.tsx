@@ -10,7 +10,7 @@ import './AiChat.css';
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export interface AiChatProps extends React.HTMLAttributes<HTMLDivElement> {
-  /** The name of the conversation for screen readers, such as "Studio helper". */
+  /** The name of the conversation for screen readers, such as "Help assistant". */
   label: string;
   /** The messages, oldest first. Each needs a key that stays the same. */
   children?: React.ReactNode;
@@ -31,9 +31,9 @@ export interface AiChatProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * @example
  * <AiChat
- *   label="Studio helper"
- *   start={<AiStart title="Ask the studio helper" suggestions={questions} onSelect={ask} />}
- *   prompt={<AiPrompt label="Ask about classes or glazes" onSend={ask} />}
+ *   label="Help assistant"
+ *   start={<AiStart title="Ask the help assistant" suggestions={questions} onSelect={ask} />}
+ *   prompt={<AiPrompt label="Ask about orders or invoices" onSend={ask} />}
  * >
  *   {messages.map((message) => <AiMessage key={message.id} {...message} />)}
  * </AiChat>
@@ -82,7 +82,7 @@ const AiChat = forwardRef<HTMLDivElement, AiChatProps>(function AiChat(
           {hasMore && (
             <Button
               kind="secondary"
-              size="compact"
+              size="small"
               shape="pill"
               className="superui-ai-chat__jump"
               startEnhancer={<ArrowDownwardIcon />}

@@ -2,10 +2,11 @@
  * Fills in the parts of a component page that come from the code. A page writes one of these
  * tags, and the build puts a table or a list in its place, so the facts can't get old:
  *
- *   <SpecTable rows={{ Mini: '.superui-button.superui-button--mini' }} columns={{ Height: 'min-block-size' }} />
+ *   <SpecTable rows={{ XSmall: '.superui-button.superui-button--xsmall' }} columns={{ Height: 'min-block-size' }} />
  *   <TokenTable />
  *   <ComponentStatus />
  *   <ComponentChanges />
+ *   <TokenFigure name="EasingCurves" tokens="motion-semantic-easing-*" />, a picture with the values of these tokens
  *
  * They are about the component of the page. `components="Modal, Button"` names other folders
  * in packages/components/src.
@@ -14,7 +15,7 @@ import path from 'node:path';
 import { getChanges } from './changes.js';
 import { getPageComponents } from './component-groups.js';
 import { describePage } from './components.js';
-import { isColorToken, listTokens, lookUp } from './css-values.js';
+import { findTokens, isColorToken, listTokens, lookUp } from './css-values.js';
 import { DOCS } from './front-matter.js';
 
 const STATUS_TEXTS = {
@@ -34,6 +35,12 @@ const tag = (name, attributes, children = []) => ({
   attributes: Object.entries(attributes).map(([key, value]) => ({ type: 'mdxJsxAttribute', name: key, value })),
   children,
 });
+/** A value with a sample of its color. The sample stays on the line of the first word. */
+function toColor(token, words) {
+  const [first, ...rest] = words.split(' ');
+  const start = tag('span', { className: 'docs-color-value' }, [tag('ColorSample', { token }), text(` ${first}`)]);
+  return rest.length ? [start, text(` ${rest.join(' ')}`)] : [start];
+}
 const paragraph = (children) => ({ type: 'paragraph', children });
 const heading = (words) => ({ type: 'heading', depth: 3, children: [text(words)] });
 const cell = (children) => ({ type: 'tableCell', children });
@@ -80,9 +87,9 @@ function toWords(value, property) {
 function toValueCell(found, property, hasNames) {
   const color = found.tokens.find(isColorToken);
   const words = toWords(found.text, property);
-  const sample = color && words !== 'None' ? [tag('ColorSample', { token: color }), text(' ')] : [];
+  const value = color && words !== 'None' ? toColor(color, words) : [text(words)];
   const names = (hasNames ? found.tokens : []).flatMap((name) => [tag('br', {}), tag('small', {}, [code(name)])]);
-  return [...sample, text(words), ...names];
+  return [...value, ...names];
 }
 
 /**
@@ -104,12 +111,26 @@ function createSpecTable({ rows, columns, label = 'Size' }, folders) {
       throw new Error(`no rule sets ${property} on ${target}. Write "${question} ?? your words" if that is right`);
     }),
   ]);
-  return [table([[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines])];
+  const rowsOfTable = [[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines];
+  return [{ data: { hProperties: { className: ['docs-spec-table'] } }, ...table(rowsOfTable) }];
 }
+
+/** A table of sizes: a name and then the values in each row. <TokenTable> has the names of the tokens. */
+const createValueTable = (head, rows) => ({
+  data: { hProperties: { className: ['docs-value-table'] } },
+  ...table([
+    head.map((name) => [text(name)]),
+    ...rows.map(([name, ...values]) => [
+      [{ type: 'strong', children: [text(name)] }],
+      ...values.map((value) => toValueCell(value, '')),
+    ]),
+  ]),
+});
 
 /** What a token is for, from the properties it is used in. */
 const PURPOSES = [
-  ['Text and icons', /^(color|fill|stroke|caret-color)$/],
+  ['Text and icons', /^(color|fill|caret-color)$/],
+  ['Lines', /^stroke/],
   ['Background', /^background/],
   ['Border', /^border(?!.*radius)/],
   ['Corners', /radius/],
@@ -120,12 +141,13 @@ const PURPOSES = [
   ['Text style', /^(font|line-height|letter-spacing|text)/],
   ['Movement', /^(transition|animation|transform|translate)/],
   ['Opacity', /^opacity$/],
+  ['What is on top', /^z-index$/],
+  ['Blur behind it', /^backdrop-filter$/],
 ];
 
 function toPurpose(properties) {
   const found = PURPOSES.filter(([, pattern]) => properties.some((name) => pattern.test(name))).map(([words]) => words);
-  if (found.length) return found.join(', ');
-  return properties.every((name) => name.startsWith('--')) ? 'Set in one place, used in several' : 'Other';
+  return found.join(', ') || 'Other';
 }
 
 function createTokenTable(_, folders) {
@@ -135,7 +157,7 @@ function createTokenTable(_, folders) {
   const head = ['Token', 'Value', ...(hasDark ? ['In dark mode'] : []), 'Used for'];
   const rows = tokens.map(({ name, type, value, dark, properties }) => [
     [code(name)],
-    [...(type === 'color' ? [tag('ColorSample', { token: name }), text(' ')] : []), text(value)],
+    type === 'color' ? toColor(name, value) : [text(value)],
     ...(hasDark ? [[text(dark && dark !== value ? dark : 'Same')]] : []),
     [text(toPurpose(properties))],
   ]);
@@ -163,7 +185,13 @@ function createChanges(_, folders) {
   ]);
 }
 
-const PIECES = { SpecTable: createSpecTable, TokenTable: createTokenTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
+/** The picture itself comes from src/components/Figures, and the page imports it. */
+function createTokenFigure({ name, tokens }) {
+  const values = Object.fromEntries(tokens.split(/\s+/).flatMap(findTokens));
+  return [{ type: 'mdxJsxFlowElement', name, attributes: [{ type: 'mdxJsxAttribute', name: 'values', value: JSON.stringify(values) }], children: [] }];
+}
+
+const PIECES = { TokenFigure: createTokenFigure, SpecTable: createSpecTable, TokenTable: createTokenTable, ComponentStatus: createStatus, ComponentChanges: createChanges };
 
 /** The settings of a tag. They are plain values from our own pages, never something to run. */
 function readSettings({ attributes }) {
@@ -172,6 +200,11 @@ function readSettings({ attributes }) {
   );
 }
 
+/** The line above the other names of a component. It looks like a title, and is not a heading. */
+const NAMES_TITLE = 'Common alternative names';
+const isNamesTitle = ({ type, children }) =>
+  type === 'paragraph' && children.length === 1 && children[0].type === 'strong' && children[0].children[0]?.value === NAMES_TITLE;
+
 /** The remark plugin that puts them in the page. */
 function pagePieces() {
   return (tree, file) => {
@@ -179,6 +212,7 @@ function pagePieces() {
     const visit = (node) => {
       if (!node.children) return;
       node.children = node.children.flatMap((child) => {
+        if (isNamesTitle(child)) child.data = { hProperties: { className: ['docs-names-title'] } };
         const create = /^mdxJsx/.test(child.type) && PIECES[child.name];
         if (!create) {
           visit(child);
@@ -197,4 +231,4 @@ function pagePieces() {
   };
 }
 
-export { pagePieces };
+export { createValueTable, pagePieces };

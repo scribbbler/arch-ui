@@ -7,35 +7,45 @@ keywords: [drag and drop, reorder, sortable]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { DndList } from '../../../../packages/components/src/DndList';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Steps = (props) => {
-  const [items, setItems] = useState([{id: 'wedge', label: 'Wedge'}, {id: 'center', label: 'Center'}, {id: 'open', label: 'Open'}, {id: 'pull', label: 'Pull'}]);
-  return <DndList aria-label="Steps" {...props} items={items} onChange={setItems} />;
-};
+import { Sample } from '@site/src/components/Samples';
+import { Playlist, Steps } from '@site/src/samples/draggable-list';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Steps /></Demo>
+<Sample><Steps /></Sample>
+
+**Common alternative names**
+
+Sortable list, reorder list, drag and drop list
+
+## Anatomy
+
+Each row has a handle and a label. Buttons to move or remove it are optional.
+
+### Iconography
+
+The handle has an icon that says "drag me". Keep it, so people know that rows can move.
+
+### Shape
+
+The rows touch each other and make one block with round corners.
+
+## Usage
 
 People drag a row with a mouse or a finger, or move it with the keyboard.
 
-## When to use
+### When to use
 
-Use it when the order is a choice, like the steps of a recipe or what to do first.
+- The order is a choice, like the songs in a playlist or what to do first.
+- The list is short enough to see most of it at once.
 
-## When to use something else
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -44,11 +54,38 @@ Use it when the order is a choice, like the steps of a recipe or what to do firs
 
 ## Behavior
 
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A row with a handle at the start. |
+| **Hover** | A soft gray background, when people use a mouse. |
+| **Focus** | A blue ring around the handle or a button. It shows where the keyboard is. |
+| **Picked up** | The row floats above the others with a shadow. With a keyboard, it has a strong frame. |
+
+### Width
+
+The list is as wide as the room it gets.
+
+### Wrapping and truncation
+
+A name stays on one line. If it gets too long, its end is cut off.
+
+### Touch targets
+
+With a finger or a pen, people drag by the handle. The rest of the row scrolls the page, so nothing moves by accident. With a mouse, they can drag the row anywhere. Near the edge of the screen, the page scrolls along.
+
+The buttons that move and remove a row look small, but the area people can press is as large as a finger needs.
+
+### Motion
+
+The other rows slide out of the way. If someone has asked their device to reduce motion, they jump there at once.
+
 ### Move buttons
 
-Dragging is hard for some people, and for everyone in a long list.
+Dragging is hard for some people, and for everyone in a long list. Two small arrows do the same.
 
-<Demo><Steps hasMoveButtons removable /></Demo>
+<Sample><Steps name="Tasks with buttons" hasMoveButtons removable /></Sample>
 
 ### Saving
 
@@ -60,12 +97,19 @@ When a row can be removed, show a [Snackbar](/components/snackbar) with "Undo".
 
 ## Best practices
 
-- **Keep the list short.** The page scrolls while people drag, but 50 rows is a lot of dragging.
 - **Use short names.** They are cut after one line.
 
 ## Accessibility
 
-Screen readers hear every move, like "Center moved to 2 of 4". Give the list a name, so people know what they're sorting.
+Screen readers hear every move, like "Write moved to 2 of 4". Give the list a name, so people know what they're sorting.
+
+## Examples
+
+### Narrow
+
+A playlist on a phone. The first song plays next.
+
+<Sample isPhone><Playlist /></Sample>
 
 ## Related components
 
@@ -76,102 +120,133 @@ Screen readers hear every move, like "Center moved to 2 of 4". Give the list a n
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Each row has a handle, a label, and an optional Remove button.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
   rows={{
     Row: '.superui-dnd-list__item',
-    Label: '.superui-dnd-list__item .superui-dnd-list__label',
-    Handle: '.superui-dnd-list__item .superui-dnd-list__handle',
-    'Remove button': '.superui-dnd-list__item .superui-dnd-list__remove',
   }}
   columns={{
-    'Above and below': 'padding-block ?? None',
-    Sides: 'padding-inline ?? None',
-    'Font size': 'font-size ?? From the label',
-    Width: 'inline-size ?? Fills the row',
+    'Lowest height': 'min-block-size',
   }}
 />
 
-## States
+<SpecTable
+  label="Part"
+  rows={{
+    Handle: '.superui-dnd-list__item .superui-dnd-list__handle',
+    'Remove and move buttons': '.superui-dnd-list__item .superui-dnd-list__remove',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size ?? As wide as high',
+  }}
+/>
+
+The area people can press is 44px high.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Row: '.superui-dnd-list__item',
+  }}
+  columns={{
+    'Above and below': 'padding-block',
+    'Side padding': 'padding-inline',
+    'Space after the handle': '.superui-dnd-list__handle => margin-inline-end',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Row that is picked up': '.superui-dnd-list__item--dragging',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+The top of the first row and the bottom of the last one have the same corners.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **The other rows make room** | 100ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-dnd-list__item .superui-dnd-list__label',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight',
+  }}
+/>
+
+### Colors by state
 
 <SpecTable
   label="State"
   rows={{
-    'At rest': '.superui-dnd-list__item',
+    Enabled: '.superui-dnd-list__item',
     'Picked up': '.superui-dnd-list__item.superui-dnd-list__item--dragging',
+    'Picked up with a keyboard': '.superui-dnd-list__item.superui-dnd-list__item--picked',
   }}
   columns={{
-    Border: 'border-color',
+    Border: 'border-color ?? None',
     Background: 'background-color',
-    Corners: 'border-radius ?? None',
     Shadow: 'box-shadow ?? None',
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name of the list** | The name you give it |
+| **Handle** | "Reorder Write", that it is sortable, and how to use it |
+| **Row is picked up** | "Write picked up. It is 2 of 4." |
+| **Row moves** | "Write moved to 2 of 4" |
+| **Row is put down** | "Write dropped at 2 of 4" |
+| **Escape** | "Canceled. Write is back at 3 of 4." |
+| **Move buttons** | "Move Write up", "Move Write down" |
+| **Remove button** | "Remove Write", then "Write removed" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Row names
 
 - **Put the word that differs first.** A name is cut after one line.
-- **Use the same kind of name in every row,** such as all verbs: "Center", "Open", "Shape".
-- **Name the list after what people sort,** like "Steps of the recipe".
+- **Use the same kind of name in every row,** such as all verbs: "Pack", "Weigh", "Send".
 
 | Instead of | Write |
 |------------|-------|
-| Step where you center the clay | Center |
-| List | Steps of the recipe |
+| Task where you write the text | Write the text |
+
+## List names
+
+- **Name the list after what people sort,** like "Tasks for this week".
+
+| Instead of | Write |
+|------------|-------|
+| List | Tasks for this week |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { DndList, type DndItem } from '@superuikit/components';
-
-export function Steps() {
-  const [steps, setSteps] = useState<DndItem[]>([
-    { id: 'wedge', label: 'Wedge' },
-    { id: 'center', label: 'Center' },
-  ]);
-  return <DndList aria-label="Steps" items={steps} onChange={setSteps} hasMoveButtons />;
-}
-```
-
-## Rules
-
-- Always save the new `items` in `onChange`. If you don't, the row goes back.
-- Always give it an `aria-label`.
-- Give each item an `id` that stays the same. Never use its place in the list.
-- Set `name` on an item whose `label` isn't plain text.
-
-## Examples
-
-### Language
-
-```tsx
-<DndList
-  labels={{
-    reorder: (item) => `${item} verschieben`,
-    moved: (item, place, total) => `${item} ist jetzt ${place} von ${total}`,
-  }}
-  items={steps}
-  onChange={setSteps}
-/>
-```
 
 ## Props
 
@@ -198,17 +273,68 @@ Other HTML attributes go to the root element.
 | `label` | `ReactNode` | Required | What the row shows. |
 | `name` | `string` |  | What screen readers call it, when `label` isn't plain text. |
 
-## Keyboard and screen readers
+## Basic usage
+
+A list with buttons to move rows. Your app keeps the order.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { DndList, type DndItem } from '@superuikit/components';
+
+export function Steps() {
+  const [steps, setSteps] = useState<DndItem[]>([
+    { id: 'pack', label: 'Pack' },
+    { id: 'weigh', label: 'Weigh' },
+  ]);
+  return <DndList aria-label="Tasks" items={steps} onChange={setSteps} hasMoveButtons />;
+}
+```
+
+### Rules
+
+- Always save the new `items` in `onChange`. If you don't, the row goes back.
+- Always give it an `aria-label`.
+- Give each item an `id` that stays the same. Never use its place in the list.
+- Set `name` on an item whose `label` isn't plain text.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Move buttons | `hasMoveButtons` |
+| Rows that can be removed | `removable` |
+
+### Language
+
+```tsx
+<DndList
+  labels={{
+    reorder: (item) => `${item} verschieben`,
+    moved: (item, place, total) => `${item} ist jetzt ${place} von ${total}`,
+  }}
+  items={steps}
+  onChange={setSteps}
+/>
+```
+
+## Keyboard interaction
+
+| Key, on the handle | Action |
+|-----|--------|
+| `Up arrow`, `Down arrow` | Move the row |
+| `Space`, `Enter` | Pick up the row, or drop it |
+| `Escape` | Puts everything back, if the row was picked up. Also stops a drag. |
+| `Delete` | Removes the row, with `removable` |
+
+## Accessibility implementation
 
 - Focus stays on the handle while a row moves. After a removal it goes to the next row.
 - Dragging is never the only way: the arrow keys always work, and `hasMoveButtons` adds buttons.
 
-| Key, on the handle | Result |
-|-----|--------|
-| Up and down arrows | Move the row |
-| `Space`, `Enter` | Pick up the row, or drop it |
-| `Escape` | Puts everything back, if the row was picked up. Also stops a drag. |
-| `Delete` | Removes the row, with `removable` |
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Dialog } from '@superuikit/components';
+import { MailIcon } from '@superuikit/icons/MailIcon';
+import { Button, Dialog } from '@superuikit/components';
 
 function DialogDemo(props: React.ComponentProps<typeof Dialog>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>Open Dialog</button>
+      <Button size="small" onClick={() => setIsOpen(true)}>Open the dialog</Button>
       <Dialog
         {...props}
         isOpen={isOpen}
@@ -35,8 +36,8 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     isOpen: false,
-    title: 'Confirm action',
-    children: 'Are you sure you want to proceed?',
+    title: 'Send the report?',
+    children: 'Everyone in the design team gets it by email.',
     onClose: () => {},
     onConfirm: () => {},
   },
@@ -45,8 +46,8 @@ export const Default: Story = {
 export const DangerVariant: Story = {
   args: {
     isOpen: false,
-    title: 'Delete item?',
-    children: 'This action cannot be undone.',
+    title: 'Delete this report?',
+    children: 'You can’t get it back.',
     variant: 'danger',
     confirmLabel: 'Delete',
     onClose: () => {},
@@ -57,17 +58,21 @@ export const DangerVariant: Story = {
 const base = { isOpen: false, onClose: () => {}, onConfirm: () => {} };
 
 export const OneButton: Story = {
-  args: { ...base, title: 'Your pots are done', children: 'Collect them from shelf 4 this week.', showCancel: false, confirmLabel: 'Got it', size: 'small' },
+  args: { ...base, title: 'Your order is ready', children: 'Collect it from the front desk this week.', showCancel: false, confirmLabel: 'Got it', size: 'small' },
 };
 
 export const ThreeButtons: Story = {
-  args: { ...base, title: 'Save your recipe?', children: 'You changed the glaze.', alternativeLabel: 'Don’t save', onAlternative: () => {}, confirmLabel: 'Save' },
+  args: { ...base, title: 'Save your report?', children: 'You changed the title.', alternativeLabel: 'Don’t save', onAlternative: () => {}, confirmLabel: 'Save' },
 };
 
 export const InACorner: Story = {
-  args: { ...base, title: 'How was your class?', placement: 'bottom-end', isBlocking: false, size: 'small', cancelLabel: 'Not now', confirmLabel: 'Rate it' },
+  args: { ...base, title: 'How was your delivery?', placement: 'bottom-end', isBlocking: false, size: 'small', cancelLabel: 'Not now', confirmLabel: 'Rate it' },
 };
 
 export const AtTheBottom: Story = {
   args: { ...base, title: 'Keep this layout?', placement: 'bottom', isBlocking: false, size: 'xsmall', cancelLabel: 'Undo', confirmLabel: 'Keep it' },
+};
+
+export const WithIcon: Story = {
+  args: { ...base, title: 'Check your email', children: 'We sent you a link to sign in.', icon: <MailIcon />, showCancel: false, confirmLabel: 'Got it', size: 'small' },
 };

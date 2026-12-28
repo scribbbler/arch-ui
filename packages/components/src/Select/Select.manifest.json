@@ -15,6 +15,7 @@
     ],
     "ariaAttributes": [
       "aria-required",
+      "aria-readonly",
       "aria-disabled",
       "aria-invalid",
       "aria-describedby"
@@ -25,15 +26,15 @@
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-invalid is set when the FormControl is invalid or isError prop is true.",
       "While its list is open, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field.",
-      "Minimum touch target for md and lg sizes meets the 44x44px requirement.",
+      "Minimum touch target for medium and large sizes meets the 44x44px requirement.",
       "A native select has no read-only state, so the keys and the pointer are stopped and aria-readonly says why."
     ]
   },
   "props": {
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Controls the select height, padding, and font size. xs is a compact size for dense UIs. md and lg meet the 44px minimum touch target."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Controls the select height, padding, and font size. xsmall is a compact size for dense UIs. medium and large meet the 44px minimum touch target."
     },
     "placeholder": {
       "type": "string",
@@ -102,10 +103,10 @@
     }
   },
   "sizes": {
-    "xs": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
-    "sm": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
-    "md": "48px high. The default.",
-    "lg": "56px high, for prominent fields."
+    "xsmall": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
+    "small": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
+    "medium": "48px high. The default.",
+    "large": "56px high, for prominent fields."
   },
   "usage": {
     "do": [
@@ -114,7 +115,7 @@
       "Use isError or FormControl invalid prop to signal validation failures."
     ],
     "dont": [
-      "Do not use for more than ~10 options without considering a searchable combobox instead.",
+      "Do not use for more than about 15 options without considering a searchable combobox instead.",
       "Do not use multiple unless the interface clearly communicates that multi-selection is available.",
       "Do not omit a label — if a visible label is not possible, provide aria-label directly on the Select."
     ]
@@ -143,13 +144,13 @@
     "motion-semantic-duration-fast",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
-    "radius-component-md",
+    "radius-component-medium",
     "size-control-large",
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
     "size-icon-medium",
-    "spacing-control-gap",
+    "spacing-field-icon-gap",
     "spacing-field-padding-x",
     "spacing-field-padding-y",
     "spacing-focus-offset",

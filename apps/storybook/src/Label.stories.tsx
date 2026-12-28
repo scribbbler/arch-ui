@@ -25,6 +25,7 @@ export const Small: Story = {
 };
 
 export const XSmall: Story = {
+  name: 'XSmall',
   args: { size: 'xsmall', children: 'Label XSmall — 12px / 500' },
 };
 

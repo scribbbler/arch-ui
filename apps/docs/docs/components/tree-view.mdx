@@ -1,44 +1,51 @@
 ---
 sidebar_label: Tree view
 title: "Tree view"
-description: "A tree view shows things inside other things, like recipes in folders."
+description: "A tree view shows things inside other things, like files in folders."
 instead: "Is there only one level? Use a [list](/components/list)."
 keywords: [folders, hierarchy, nested list]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { TreeView } from '../../../../packages/components/src/TreeView';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Recipes = () => {
-  const [open, setOpen] = useState(['glazes']);
-  const [selected, setSelected] = useState('celadon');
-  const row = (id, label, more) => ({id, label, isExpanded: open.includes(id), ...more});
-  return <TreeView aria-label="Recipes" showGuides selectedId={selected} onSelect={setSelected} onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])} items={[row('glazes', 'Glazes', {children: [row('celadon', 'Celadon', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>}), row('shino', 'Shino', {endEnhancer: <Button size="mini" kind="tertiary">Rename</Button>})]}), row('clays', 'Clays', {children: [row('stoneware', 'Stoneware'), row('porcelain', 'Porcelain')]})]} />;
-};
+import { Sample } from '@site/src/components/Samples';
+import { Company, Files, ThreeLevels } from '@site/src/samples/tree-view';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Recipes /></Demo>
+<Sample><Files /></Sample>
 
-Things inside other things, like recipes in folders. People open only what they need.
+**Common alternative names**
 
-## When to use
+Folder tree, file tree, nested list, hierarchy
 
-Use it when there are at least two levels, and people move between them a lot.
+## Anatomy
 
-## When to use something else
+Rows that open to show more rows. An arrow marks a row that opens, and each level sits a little further in.
+
+### Iconography
+
+An arrow says that a row opens. Folder icons can take its place, one for open and one for closed.
+
+### Shape
+
+The background of a row has slightly round corners.
+
+## Usage
+
+Things inside other things, like files in folders. People open only what they need.
+
+### When to use
+
+- There are at least two levels.
+- People move between them a lot, and want to see where they are.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -48,9 +55,31 @@ Use it when there are at least two levels, and people move between them a lot.
 
 ## Behavior
 
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The name, without a background. |
+| **Hover** | A soft gray background. |
+| **Focus** | A blue ring inside the row. It shows where the keyboard is. |
+| **Selected** | A background. One row can be selected at a time. |
+| **Open and closed** | The arrow points down, or to the side. |
+
+### Width
+
+The tree is as wide as the room it gets. Each level has a little less.
+
+### Wrapping and truncation
+
+A long name goes on in the next line, and nothing is cut off.
+
+### Touch targets
+
+People can press a row anywhere. A press on a branch selects it, and also opens or closes it.
+
 ### Guide lines
 
-Lines on the side help when there are three levels or more.
+Lines on the side show what belongs together in a deep tree. A small tree doesn't need them.
 
 ### Row actions
 
@@ -63,11 +92,24 @@ Show people where they are. Open every branch above the chosen row.
 ## Best practices
 
 - **Use four levels at most.** Rows get narrow, most of all on a phone.
-- **Give each row a different name.** Say what makes them different.
 
 ## Accessibility
 
 With a keyboard, people type the first letters of a name to jump there. Start names with the word that matters.
+
+## Examples
+
+### Narrow
+
+Three levels still fit on a phone.
+
+<Sample isPhone><ThreeLevels /></Sample>
+
+### Counts
+
+A number at the end says how much is inside, so people don't open a branch for nothing.
+
+<Sample><Company /></Sample>
 
 ## Related components
 
@@ -78,11 +120,9 @@ With a keyboard, people type the first letters of a name to jump there. Start na
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Rows that open to show more rows. An arrow marks a row that opens, and each level sits a little further in.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
@@ -90,18 +130,9 @@ Rows that open to show more rows. An arrow marks a row that opens, and each leve
     Row: '.superui-tree-view__node-content',
   }}
   columns={{
+    'Lowest height': 'min-block-size',
     'Above and below': 'padding-block',
     Sides: 'padding-inline',
-  }}
-/>
-
-<SpecTable
-  label="Part"
-  rows={{
-    'Next level': '.superui-tree-view__group',
-  }}
-  columns={{
-    'Further in': 'padding-inline-start',
   }}
 />
 
@@ -115,12 +146,41 @@ Rows that open to show more rows. An arrow marks a row that opens, and each leve
   }}
 />
 
-## Colors
+### Spacing
 
 <SpecTable
-  label="Row"
+  label="Part"
   rows={{
-    'At rest': '.superui-tree-view__node',
+    'Next level': '.superui-tree-view__group',
+  }}
+  columns={{
+    'Before the line': 'margin-inline-start',
+    'After the line': 'padding-inline-start',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    Row: '.superui-tree-view__node-content',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+## Type and color
+
+The words have the size of the text around the tree.
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-tree-view__node',
     Selected: '.superui-tree-view__node.superui-tree-view__node--selected',
   }}
   columns={{
@@ -129,14 +189,21 @@ Rows that open to show more rows. An arrow marks a row that opens, and each leve
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name of the tree** | The name you give it |
+| **Role** | A tree |
+| **Row** | Its name, its level and its place on that level |
+| **Branch** | If it is open or closed |
+| **Selected row** | That it is selected |
+| **Arrow and lines** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Names
 
 - **Start names with the word that matters.** People type the first letters to jump there.
 - **Give rows different names,** also in different branches.
@@ -144,62 +211,11 @@ Rows that open to show more rows. An arrow marks a row that opens, and each leve
 
 | Instead of | Write |
 |------------|-------|
-| Recipe folder 2 | Celadon recipes |
-| Misc | Test tiles |
+| Folder 2 | Summer photos |
+| Misc | Old invoices |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { TreeView } from '@superuikit/components';
-
-export function Recipes() {
-  const [open, setOpen] = useState(['glazes']);
-  const [selected, setSelected] = useState('celadon');
-  return (
-    <TreeView
-      aria-label="Recipes"
-      showGuides
-      selectedId={selected}
-      onSelect={setSelected}
-      onToggle={(id) => setOpen(open.includes(id) ? open.filter((item) => item !== id) : [...open, id])}
-      items={[
-        {
-          id: 'glazes',
-          label: 'Glazes',
-          isExpanded: open.includes('glazes'),
-          children: [{ id: 'celadon', label: 'Celadon' }],
-        },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always keep what is open and selected yourself. The tree shows what you give it.
-- Always give it an `aria-label`.
-- Give every row its own `id`, also in different branches.
-- A press on a branch calls both `onSelect` and `onToggle`.
-
-## Examples
-
-### Row actions
-
-```tsx
-{ id: 'celadon', label: 'Celadon', endEnhancer: <Button size="mini" kind="tertiary">Rename</Button> }
-```
-
-### Custom icons
-
-```tsx
-<TreeView openIcon={<FolderOpenIcon />} closedIcon={<FolderIcon />} items={items} />
-```
 
 ## Props
 
@@ -230,14 +246,70 @@ Other HTML attributes go to the root element.
 | `isExpanded` | `boolean` | `false` | Shows the rows inside it. |
 | `endEnhancer` | `ReactNode` |  | Something at the end, such as a count or a button. |
 
-## Keyboard and screen readers
+## Basic usage
 
-- The tree is one tab stop. Buttons in other rows than the current one are skipped with Tab.
+A folder with one file. Your app keeps what is open and what is selected.
 
-| Key | Result |
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { TreeView } from '@superuikit/components';
+
+export function Files() {
+  const [open, setOpen] = useState(['photos']);
+  const [selected, setSelected] = useState('summer');
+  return (
+    <TreeView
+      aria-label="Files"
+      showGuides
+      selectedId={selected}
+      onSelect={setSelected}
+      onToggle={(id) => setOpen(open.includes(id) ? open.filter((item) => item !== id) : [...open, id])}
+      items={[
+        {
+          id: 'photos',
+          label: 'Photos',
+          isExpanded: open.includes('photos'),
+          children: [{ id: 'summer', label: 'Summer' }],
+        },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always keep what is open and selected yourself. The tree shows what you give it.
+- Always give it an `aria-label`.
+- Give every row its own `id`, also in different branches.
+- A press on a branch calls both `onSelect` and `onToggle`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Lines | `showGuides` |
+| Own icons | `openIcon` and `closedIcon` |
+
+### Buttons in a row
+
+```tsx
+{ id: 'summer', label: 'Summer', endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }
+```
+
+### Custom icons
+
+```tsx
+<TreeView openIcon={<FolderOpenIcon />} closedIcon={<FolderIcon />} items={items} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
 |-----|--------|
 | `Tab` | Moves to the current row, then to its buttons, then out |
-| Up and down arrows | Move between rows |
+| `Up arrow`, `Down arrow` | Move between rows |
 | Right arrow | Opens a branch, or moves into it |
 | Left arrow | Closes a branch, or moves to the one around it |
 | `Home`, `End` | Move to the first or last row |
@@ -245,6 +317,14 @@ Other HTML attributes go to the root element.
 | Letters | Jump to a row that starts with them |
 
 The arrows keep these directions from right to left too.
+
+## Accessibility implementation
+
+- The tree is one tab stop. Buttons in other rows than the current one are skipped with Tab.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

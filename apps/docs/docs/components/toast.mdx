@@ -9,54 +9,52 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { ToastProvider, useToast } from '../../../../packages/components/src/Toast';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Save = () => {
-  const { toast } = useToast();
-  const save = () => {
-    const saving = toast({ title: 'Saving', isLoading: true });
-    setTimeout(() => saving.update({ title: 'Saved', variant: 'success', isLoading: false }), 1500);
-  };
-  return <Button onClick={save}>Save the bowl</Button>;
-};
-
-export const Kinds = () => {
-  const { toast } = useToast();
-  return (
-    <>
-      <Button kind="secondary" onClick={() => toast({ title: 'New booking', description: 'Friday at ten' })}>Default</Button>
-      <Button kind="secondary" onClick={() => toast({ title: 'Booking saved', variant: 'success' })}>Success</Button>
-      <Button kind="secondary" onClick={() => toast({ title: 'Your plan ends on Friday', variant: 'warning' })}>Warning</Button>
-      <Button kind="secondary" onClick={() => toast({ title: "Couldn't save", description: 'Check your connection.', variant: 'danger', duration: 0 })}>Danger</Button>
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { Danger, Default, Profile, SaveChanges, Success, Warning } from '@site/src/samples/toast';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><ToastProvider><Save /></ToastProvider></Demo>
+<Sample isRow>
+  <SaveChanges />
+</Sample>
 
-## Types
+**Common alternative names**
 
-| Type | When to use |
-|------|-------------|
-| **Default** | Something happened. This is the usual one. |
-| **Success** | Something that people started has worked |
-| **Warning** | Something needs care soon |
-| **Danger** | Something went wrong |
+Notification, message, popup message, growl
 
-<Demo><ToastProvider><Kinds /></ToastProvider></Demo>
+## Anatomy
 
-## When to use something else
+A title. A status icon, a description and a Close button are optional.
+
+## Usage
+
+A toast tells people that something happened. They don't have to do anything.
+
+### Types
+
+Press a button to see the toast in the corner of the screen.
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <Default /> | Something happened. This is the usual one. |
+| **Success** | <Success /> | Something that people started has worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Danger** | <Danger /> | Something went wrong |
+
+</div>
+
+### When to use
+
+- Something that people started is done, and nothing on the page shows it.
+- Something slow goes on while people do other things.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -65,6 +63,30 @@ export const Kinds = () => {
 | A question people must answer first | [Dialog](/components/dialog) |
 
 ## Behavior
+
+### Loading
+
+While something is going on, a ring turns or fills up in place of the icon. The toast then stays open.
+
+### Width
+
+All toasts have the same width. On a narrow phone, they use the whole screen.
+
+### Wrapping and truncation
+
+Long words go on in the next line. Nothing is cut off.
+
+### Touch targets
+
+The cross looks small, but the area that people can press is larger.
+
+### Motion
+
+It fades in and moves up a little. If someone has asked their device to reduce motion, it is there at once.
+
+### Time
+
+It goes away after a few seconds. The time stops while the mouse or the keyboard is on the toast. New words start the time again. Three show at most, and more wait in line.
 
 ### Updates
 
@@ -76,19 +98,33 @@ A toast that says something failed should stay until people close it.
 
 ### Placement
 
-Six places are possible. Use the same one everywhere in your product.
+Six places are possible: at the top or the bottom, in a corner or in the middle.
 
 ## Best practices
 
 - **Show it on the page too** if people need it later. The toast will be gone.
-- **Join toasts.** For ten saved photos, show one toast that says so.
 - **Show a new toast** if a task fails after people closed the first one.
 
 ## Accessibility
 
-- The time stops while the mouse or the keyboard is on the toast.
 - A screen reader reads the toast, and reads it again when the words change.
 - Give longer messages more time.
+
+## Examples
+
+Someone changes a profile and saves it. The page looks the same, so a toast says that it worked.
+
+### Narrow
+
+<Sample isPhone>
+  <Profile isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Profile />
+</Sample>
 
 ## Related components
 
@@ -99,24 +135,45 @@ Six places are possible. Use the same one everywhere in your product.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A status icon, a title, a description, and at the end an action or a Close button.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
   rows={{
     Toast: '.superui-toast',
+    'Status icon': '.superui-toast__status-icon',
   }}
   columns={{
     Width: 'inline-size',
-    Padding: 'padding',
-    Corners: 'border-radius',
-    Shadow: 'box-shadow',
   }}
 />
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Between the title and the description': '.superui-toast__description',
+    'Above and below a toast': '.superui-toast',
+  }}
+  columns={{
+    Space: 'margin-block-start',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **On the screen** | 5 seconds, unless you set another time |
+| **Coming and going** | 200ms |
+
+- New words or a new type start the time again. A ring that fills up doesn't.
+- The time stops under the mouse, and while the keyboard is inside.
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -131,8 +188,6 @@ A status icon, a title, a description, and at the end an action or a Close butto
   }}
 />
 
-## Colors
-
 <SpecTable
   label="Variant"
   rows={{
@@ -145,68 +200,43 @@ A status icon, a title, a description, and at the end an action or a Close butto
     Text: 'color',
     Background: 'background-color',
     Icon: '.superui-toast__icon => color',
+    Shadow: 'box-shadow ?? As the default',
   }}
 />
 
-## States
+## Screen readers
 
-- New words or a new `variant` start the time again. New `progress` doesn't.
-- The time stops under the mouse, and while the keyboard is inside.
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **When it appears** | The title and the description are read aloud. An error comes first, the others wait for a pause. |
+| **New words in the same toast** | They are read too. A ring that fills up isn't. |
+| **Icon and ring** | Nothing |
+| **Close button** | "Close" |
+| **Place** | A part of the page named "Notifications", while there is a toast |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
-- Say what happened in the title, in two or three words.
-- Leave out "successfully". The icon says that.
+Say what happened, in two or three words. Leave out "successfully". The icon says that.
 
 | Instead of | Write |
 |------------|-------|
-| Success! | Booking saved |
+| Success! | Event saved |
+
+For the period at the end of a sentence, see [Writing](/foundations/writing).
+
+## Error messages
+
+Say what didn't work. The description says what to do.
+
+| Instead of | Write |
+|------------|-------|
 | An error occurred | Couldn't save |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, ToastProvider, useToast } from '@superuikit/components';
-
-function SaveButton({ save }: { save: () => Promise<void> }) {
-  const { toast } = useToast();
-  const handleSave = async () => {
-    const saving = toast({ title: 'Saving', isLoading: true });
-    try {
-      await save();
-      saving.update({ title: 'Saved', variant: 'success', isLoading: false });
-    } catch {
-      const failed = { title: "Couldn't save", variant: 'danger', isLoading: false, duration: 0 } as const;
-      /* False when people already closed the first one. */
-      if (!saving.update(failed)) toast(failed);
-    }
-  };
-  return <Button onClick={handleSave}>Save</Button>;
-}
-
-export const App = ({ save }: { save: () => Promise<void> }) => (
-  <ToastProvider position="top-right">
-    <SaveButton save={save} />
-  </ToastProvider>
-);
-```
-
-## Rules
-
-- Use one `ToastProvider`, around the whole app.
-- Always set `isLoading` to `false` in the last update. A loading toast never closes by itself.
-- Always add braces in an effect: `useEffect(() => { toast(…); }, [])`. `toast()` gives back a handle.
 
 ## Props
 
@@ -239,15 +269,77 @@ export const App = ({ save }: { save: () => Promise<void> }) => (
 
 `Toast` on its own also takes `onClose`, `isClosing`, `pauseOnHover`, `labels`, `className` and `ref`.
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, ToastProvider, useToast } from '@superuikit/components';
+
+function SaveButton({ save }: { save: () => Promise<void> }) {
+  const { toast } = useToast();
+  const handleSave = async () => {
+    const saving = toast({ title: 'Saving', isLoading: true });
+    try {
+      await save();
+      saving.update({ title: 'Saved', variant: 'success', isLoading: false });
+    } catch {
+      const failed = { title: "Couldn't save", variant: 'danger', isLoading: false, duration: 0 } as const;
+      /* False when people already closed the first one. */
+      if (!saving.update(failed)) toast(failed);
+    }
+  };
+  return <Button onClick={handleSave}>Save</Button>;
+}
+
+export const App = ({ save }: { save: () => Promise<void> }) => (
+  <ToastProvider position="top-right">
+    <SaveButton save={save} />
+  </ToastProvider>
+);
+```
+
+### Rules
+
+- Use one `ToastProvider`, around the whole app.
+- Always set `isLoading` to `false` in the last update. A loading toast never closes by itself.
+- Always add braces in an effect: `useEffect(() => { toast(…); }, [])`. `toast()` gives back a handle.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | `variant="default"` |
+| Success | `variant="success"` |
+| Warning | `variant="warning"` |
+| Danger | `variant="danger"` |
+
+### Problem that stays
+
+```tsx
+toast({ title: "Couldn't send the invoice", variant: 'danger', duration: 0 });
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the close button. The toasts come after the rest of the page. |
+| `Enter`, `Space` | Closes the toast |
+
+## Accessibility implementation
 
 - `danger` has the role `alert`. The others have `status`.
 - The ring is hidden from screen readers, so say in words what is going on.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
-- In a right-to-left page, `left` and `right` swap sides.
-- Closing a toast with the keyboard doesn't move focus back to where it was.
+- **Several toasts:** three show at a time, and the others wait in line, errors first. A toast that never closes keeps its place, so close or update it from your code. When all three stay open, an error shows beside them.
+- **Right-to-left pages:** `left` and `right` swap sides.
+- **Focus:** closing a toast with the keyboard doesn't move focus back to where it was.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

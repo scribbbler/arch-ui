@@ -6,7 +6,7 @@ import './TableGrid.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type TableGridSize = 'sm' | 'md' | 'lg';
+export type TableGridSize = 'small' | 'medium' | 'large';
 
 /** Which lines the table draws between its cells. */
 export type TableGridLines = 'horizontal' | 'vertical' | 'grid' | 'none';
@@ -18,7 +18,7 @@ export interface TableGridProps extends Omit<React.HTMLAttributes<HTMLDivElement
   role?: 'grid' | 'table';
   /** Moves between cells with the arrow keys. Only for cells people edit. Needs TableGridRow. */
   hasCellNavigation?: boolean;
-  /** Cell padding density. Defaults to 'sm'. */
+  /** Cell padding density. Defaults to 'small'. */
   size?: TableGridSize;
   /** Which lines to draw between cells. Defaults to 'horizontal'. */
   lines?: TableGridLines;
@@ -164,14 +164,14 @@ const CELLS = '[role="columnheader"], [role="gridcell"], [role="cell"]';
  * A CSS Grid-based table layout for complex data display.
  *
  * @example
- * <TableGrid columns="1fr 2fr 1fr" role="table" aria-label="Glazes">
+ * <TableGrid columns="1fr 2fr 1fr" role="table" aria-label="Projects">
  *   <TableGridRow>
  *     <TableGridHeader>Name</TableGridHeader>
  *     <TableGridHeader>Description</TableGridHeader>
  *     <TableGridHeader>Status</TableGridHeader>
  *   </TableGridRow>
  *   <TableGridRow>
- *     <TableGridCell>Celadon</TableGridCell>
+ *     <TableGridCell>Website</TableGridCell>
  *     <TableGridCell>A pale green that pools in carved lines</TableGridCell>
  *     <TableGridCell>In stock</TableGridCell>
  *   </TableGridRow>
@@ -182,7 +182,7 @@ const TableGrid = forwardRef<HTMLDivElement, TableGridProps>(function TableGrid(
     columns,
     role = 'grid',
     hasCellNavigation = false,
-    size = 'sm',
+    size = 'small',
     lines = 'horizontal',
     maxHeight,
     isHeaderPinned = false,

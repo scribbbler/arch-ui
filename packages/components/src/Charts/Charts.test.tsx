@@ -22,56 +22,56 @@ import { textWidth } from './text';
 
 /* ─── Data ───────────────────────────────────────────────────────────────────── */
 
-const classes = [
-  { class: 'Wheel throwing', bookings: 42 },
-  { class: 'Hand building', bookings: 31 },
-  { class: 'Glazing', bookings: 18 },
+const products = [
+  { product: 'Office chairs', orders: 42 },
+  { product: 'Floor lamps', orders: 31 },
+  { product: 'Desks', orders: 18 },
 ];
 const months = [
-  { month: '2026-01', wheel: 30, hand: 22 },
-  { month: '2026-02', wheel: 34, hand: null },
-  { month: '2026-03', wheel: 42, hand: 28 },
+  { month: '2026-01', chairs: 30, lamps: 22 },
+  { month: '2026-02', chairs: 34, lamps: null },
+  { month: '2026-03', chairs: 42, lamps: 28 },
 ];
 const groups = [
-  { key: 'wheel', name: 'Wheel' },
-  { key: 'hand', name: 'Hand building' },
+  { key: 'chairs', name: 'Chairs' },
+  { key: 'lamps', name: 'Floor lamps' },
 ];
-const firings = [
-  { clay: 'Stoneware', temperature: 1220, hours: 11, pieces: 40, name: 'Firing 1' },
-  { clay: 'Stoneware', temperature: 1240, hours: 12, pieces: 10, name: 'Firing 2' },
-  { clay: 'Earthenware', temperature: 1040, hours: 8.5, pieces: 25, name: 'Firing 3' },
+const deliveries = [
+  { region: 'North', distance: 1220, hours: 11, boxes: 40, name: 'Delivery 1' },
+  { region: 'North', distance: 1240, hours: 12, boxes: 10, name: 'Delivery 2' },
+  { region: 'South', distance: 1040, hours: 8.5, boxes: 25, name: 'Delivery 3' },
 ];
 const money = [
-  { step: 'Class fees', amount: 4200, total: true },
+  { step: 'Subscriptions', amount: 4200, total: true },
   { step: 'Shop sales', amount: 800 },
   { step: 'Rent', amount: -2200 },
   { step: 'Left over', total: true },
 ];
-const clays = [
-  { clay: 'White', family: 'Porcelain', kilos: 30 },
-  { clay: 'Speckled', family: 'Stoneware', kilos: 120 },
-  { clay: 'Dark', family: 'Stoneware', kilos: 50 },
+const folders = [
+  { folder: 'Campaigns', kind: 'Videos', size: 30 },
+  { folder: 'Products', kind: 'Photos', size: 120 },
+  { folder: 'People', kind: 'Photos', size: 50 },
 ];
 const visits = [
-  { from: 'Website', to: 'Trial class', people: 60 },
-  { from: 'A friend', to: 'Trial class', people: 40 },
-  { from: 'Trial class', to: 'Course', people: 70 },
-  { from: 'A friend', to: 'Course', people: 10 },
+  { from: 'Website', to: 'Free trial', people: 60 },
+  { from: 'A friend', to: 'Free trial', people: 40 },
+  { from: 'Free trial', to: 'Paid plan', people: 70 },
+  { from: 'A friend', to: 'Paid plan', people: 10 },
 ];
-const words = { title: 'Classes booked', summary: 'Wheel throwing is the most popular class.', locale: 'en-US' };
+const words = { title: 'Orders by product', summary: 'Office chairs sell the most.', locale: 'en-US' };
 
 const charts: [string, React.ReactElement<{ data: unknown }>][] = [
-  ['BarChart', <BarChart {...words} data={classes} x="class" y="bookings" />],
-  ['BarChart sideways', <BarChart {...words} data={classes} x="class" y="bookings" direction="sideways" />],
+  ['BarChart', <BarChart {...words} data={products} x="product" y="orders" />],
+  ['BarChart sideways', <BarChart {...words} data={products} x="product" y="orders" direction="sideways" />],
   ['BarChart stacked', <BarChart {...words} data={months} x="month" y={groups} layout="stacked" />],
   ['LineChart', <LineChart {...words} data={months} x="month" y={groups} />],
   ['AreaChart', <AreaChart {...words} data={months} x="month" y={groups} />],
-  ['PieChart', <PieChart {...words} data={classes} x="class" y="bookings" />],
-  ['Histogram', <Histogram {...words} data={firings} x="hours" />],
-  ['ScatterChart', <ScatterChart {...words} data={firings} x="temperature" y="hours" group="clay" name="name" />],
-  ['bubble ScatterChart', <ScatterChart {...words} data={firings} x="temperature" y="hours" bubble="pieces" />],
+  ['PieChart', <PieChart {...words} data={products} x="product" y="orders" />],
+  ['Histogram', <Histogram {...words} data={deliveries} x="hours" />],
+  ['ScatterChart', <ScatterChart {...words} data={deliveries} x="distance" y="hours" group="region" name="name" />],
+  ['bubble ScatterChart', <ScatterChart {...words} data={deliveries} x="distance" y="hours" bubble="boxes" />],
   ['WaterfallChart', <WaterfallChart {...words} data={money} x="step" y="amount" />],
-  ['TreemapChart', <TreemapChart {...words} data={clays} x="clay" y="kilos" />],
+  ['TreemapChart', <TreemapChart {...words} data={folders} x="folder" y="size" />],
   ['SankeyChart', <SankeyChart {...words} data={visits} from="from" to="to" y="people" />],
   ['RankingChart', <RankingChart {...words} data={months} x="month" y={groups} />],
 ];
@@ -120,8 +120,8 @@ describe.each(charts)('%s', (_name, chart) => {
 
   it('is a figure with a title and a summary', () => {
     render(chart);
-    expect(screen.getByRole('figure', { name: 'Classes booked' })).toHaveAccessibleDescription(words.summary);
-    expect(plot()).toHaveAccessibleName('Classes booked');
+    expect(screen.getByRole('figure', { name: 'Orders by product' })).toHaveAccessibleDescription(words.summary);
+    expect(plot()).toHaveAccessibleName('Orders by product');
     expect(plot()).toHaveAccessibleDescription(/arrow keys/);
   });
 
@@ -136,6 +136,20 @@ describe.each(charts)('%s', (_name, chart) => {
     expect(await axe(container)).toHaveNoViolations();
     fireEvent.click(screen.getByRole('button', { name: 'Show as table' }));
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('can go without "Show as table", and still gives screen readers the table', async () => {
+    const { container, rerender } = render(<BarChart title="Orders" summary="Chairs sell best." data={products} x="product" y="orders" hideTableButton />);
+    expect(screen.queryByRole('button', { name: 'Show as table' })).not.toBeInTheDocument();
+    const table = screen.getByRole('table', { name: 'Orders' });
+    expect(table.closest('.superui-chart__hidden')).not.toBeNull();
+    expect(within(table).getAllByRole('columnheader')).toHaveLength(2);
+    expect(within(within(table).getByRole('rowheader', { name: 'Desks' }).closest('tr') as HTMLElement).getByRole('cell')).toHaveTextContent('18');
+    /* Nothing in it gets focus, because nobody would see where that is. */
+    expect(table.querySelector('[tabindex]')).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+    rerender(<BarChart title="Orders" summary="Chairs sell best." data={products} x="product" y="orders" hideTableButton view="table" />);
+    expect(screen.getByRole('table', { name: 'Orders' }).closest('.superui-chart__hidden')).toBeNull();
   });
 
   it('is one tab stop, after "Show as table"', async () => {
@@ -174,7 +188,7 @@ describe.each(charts)('%s', (_name, chart) => {
   it('swaps with a table and back', async () => {
     render(chart);
     await userEvent.click(screen.getByRole('button', { name: 'Show as table' }));
-    expect(screen.getByRole('table', { name: 'Classes booked' })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Orders by product' })).toBeInTheDocument();
     expect(screen.queryByRole('application')).not.toBeInTheDocument();
     const back = screen.getByRole('button', { name: 'Show as chart' });
     expect(back).toHaveFocus();
@@ -203,7 +217,7 @@ describe.each(charts)('%s', (_name, chart) => {
     const { rerender } = render(React.cloneElement(chart, { data: rows.slice(0, 1) }));
     expect(plot()).toBeInTheDocument();
     expect(drawing()).not.toMatch(/NaN|Infinity|undefined/);
-    rerender(React.cloneElement(chart, { data: [{ class: 'Raku' }] }));
+    rerender(React.cloneElement(chart, { data: [{ product: 'Rugs' }] }));
     expect(screen.queryByRole('application')).not.toBeInTheDocument();
   });
 
@@ -247,13 +261,13 @@ describe.each(charts)('%s', (_name, chart) => {
 /* ─── The frame ──────────────────────────────────────────────────────────────── */
 
 describe('the frame around a chart', () => {
-  const chart = <BarChart {...words} data={classes} x="class" y="bookings" unit="bookings" />;
+  const chart = <BarChart {...words} data={products} x="product" y="orders" unit="orders" />;
 
   it('makes the title a heading only when asked', () => {
     const { rerender } = render(chart);
     expect(screen.queryByRole('heading')).not.toBeInTheDocument();
     rerender(React.cloneElement(chart, { headingLevel: 3 }));
-    expect(screen.getByRole('heading', { level: 3, name: 'Classes booked' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 3, name: 'Orders by product' })).toBeInTheDocument();
   });
 
   it('starts as a table when asked', () => {
@@ -272,7 +286,7 @@ describe('the frame around a chart', () => {
   });
 
   it('says that it is loading, and keeps a chart that is already there', () => {
-    const { rerender } = render(<BarChart {...words} data={[]} x="class" y="bookings" loading />);
+    const { rerender } = render(<BarChart {...words} data={[]} x="product" y="orders" loading />);
     expect(screen.getByRole('status')).toHaveTextContent('Loading chart');
     expect(screen.getByRole('figure')).toHaveAttribute('aria-busy', 'true');
     expect(screen.queryByText('Nothing to show yet')).not.toBeInTheDocument();
@@ -305,7 +319,7 @@ describe('the frame around a chart', () => {
 
   it('ignores a page language that does not exist', () => {
     document.documentElement.lang = 'not a language';
-    render(<BarChart title="Sales" summary="Fine." data={classes} x="class" y="bookings" />);
+    render(<BarChart title="Sales" summary="Fine." data={products} x="product" y="orders" />);
     expect(plot()).toBeInTheDocument();
   });
 
@@ -332,11 +346,11 @@ describe('the frame around a chart', () => {
 
   it('keeps working when the data gets shorter while its details are open', async () => {
     function Shrinks() {
-      const [rows, setRows] = useState(classes);
+      const [rows, setRows] = useState(products);
       return (
         <>
           {React.cloneElement(chart, { data: rows })}
-          <button type="button" onClick={() => setRows(classes.slice(0, 1))}>Less</button>
+          <button type="button" onClick={() => setRows(products.slice(0, 1))}>Less</button>
         </>
       );
     }
@@ -347,29 +361,29 @@ describe('the frame around a chart', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Less' }));
     expect(details()).not.toBeInTheDocument();
     await userEvent.keyboard('{ArrowRight}');
-    expect(spoken()).toBe('Wheel throwing, 42 bookings');
+    expect(spoken()).toBe('Office chairs, 42 orders');
   });
 
   it('picks another word for one', async () => {
-    render(<BarChart {...words} data={[{ c: 'Raku', n: 1 }, { c: 'Glazing', n: 2 }]} x="c" y="n" unit={(n: number) => (n === 1 ? 'booking' : 'bookings')} />);
+    render(<BarChart {...words} data={[{ c: 'Rugs', n: 1 }, { c: 'Desks', n: 2 }]} x="c" y="n" unit={(n: number) => (n === 1 ? 'order' : 'orders')} />);
     await userEvent.tab();
     await userEvent.tab();
-    expect(spoken()).toBe('Raku, 1 booking');
+    expect(spoken()).toBe('Rugs, 1 order');
     await userEvent.keyboard('{ArrowRight}');
-    expect(spoken()).toBe('Glazing, 2 bookings');
+    expect(spoken()).toBe('Desks, 2 orders');
   });
 });
 
 /* ─── Mouse and touch ────────────────────────────────────────────────────────── */
 
 describe('mouse and touch', () => {
-  const chart = <BarChart {...words} data={classes} x="class" y="bookings" unit="bookings" />;
+  const chart = <BarChart {...words} data={products} x="product" y="orders" unit="orders" />;
 
   it('shows the details of the bar under the mouse, and hides them when it leaves', () => {
     box(640, 240);
     render(chart);
     point('pointerMove', 330, 100);
-    expect(details()).toHaveTextContent('Hand building31 bookings');
+    expect(details()).toHaveTextContent('Floor lamps31 orders');
     /* Hover is not spoken: someone who listens did not ask for it. */
     expect(spoken()).toBe('');
     fireEvent.pointerLeave(plot(), { pointerType: 'mouse' });
@@ -380,7 +394,7 @@ describe('mouse and touch', () => {
     box(1280, 480);
     render(chart);
     point('pointerMove', 660, 200);
-    expect(details()).toHaveTextContent('Hand building');
+    expect(details()).toHaveTextContent('Floor lamps');
   });
 
   it('keeps the details after a tap, until a tap somewhere else', () => {
@@ -388,8 +402,8 @@ describe('mouse and touch', () => {
     render(<>{chart}<p>Outside</p></>);
     point('pointerDown', 600, 100, 'touch');
     fireEvent.pointerLeave(plot(), { pointerType: 'touch' });
-    expect(details()).toHaveTextContent('Glazing18 bookings');
-    expect(spoken()).toBe('Glazing, 18 bookings');
+    expect(details()).toHaveTextContent('Desks18 orders');
+    expect(spoken()).toBe('Desks, 18 orders');
     fireEvent.pointerDown(screen.getByText('Outside'), { pointerType: 'touch' });
     expect(details()).not.toBeInTheDocument();
   });
@@ -404,10 +418,10 @@ describe('mouse and touch', () => {
 
   it('finds the nearest dot', () => {
     box(640, 240);
-    render(<ScatterChart {...words} data={firings} x="temperature" y="hours" name="name" />);
+    render(<ScatterChart {...words} data={deliveries} x="distance" y="hours" name="name" />);
     const dot = numbersIn(all('.superui-chart__dot')[0], 'transform');
     point('pointerMove', dot[0] + 10, dot[1] + 5);
-    expect(details()).toHaveTextContent(/Firing \d/);
+    expect(details()).toHaveTextContent(/Delivery \d/);
     point('pointerMove', 300, 100);
     expect(details()).not.toBeInTheDocument();
   });
@@ -415,11 +429,11 @@ describe('mouse and touch', () => {
   it('finds the slice under the mouse, and nothing in the hole', () => {
     box(200, 200);
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(200);
-    render(<PieChart {...words} data={classes} x="class" y="bookings" />);
+    render(<PieChart {...words} data={products} x="product" y="orders" />);
     const [, , width, height] = numbersIn(plot().querySelector('svg'), 'viewBox');
     expect([width, height]).toEqual([200, 200]);
     point('pointerMove', 185, 100);
-    expect(details()).toHaveTextContent('Wheel throwing42 (46%)');
+    expect(details()).toHaveTextContent('Office chairs42 (46%)');
     point('pointerMove', 100, 100);
     expect(details()).not.toBeInTheDocument();
   });
@@ -432,13 +446,13 @@ describe('BarChart', () => {
   const bars = () => all('.superui-chart__bar');
 
   it('puts bars in the order you ask for, with missing ones last', () => {
-    const data = [...classes].reverse().concat({ class: 'Raku', bookings: null as never });
-    const { rerender } = render(<BarChart {...words} data={data} x="class" y="bookings" direction="sideways" />);
-    expect(names()).toEqual(['Glazing', 'Hand building', 'Wheel throwing', 'Raku']);
-    rerender(<BarChart {...words} data={data} x="class" y="bookings" direction="sideways" order="most-first" />);
-    expect(names()).toEqual(['Wheel throwing', 'Hand building', 'Glazing', 'Raku']);
-    rerender(<BarChart {...words} data={data} x="class" y="bookings" direction="sideways" order="least-first" />);
-    expect(names()).toEqual(['Glazing', 'Hand building', 'Wheel throwing', 'Raku']);
+    const data = [...products].reverse().concat({ product: 'Rugs', orders: null as never });
+    const { rerender } = render(<BarChart {...words} data={data} x="product" y="orders" direction="sideways" />);
+    expect(names()).toEqual(['Desks', 'Floor lamps', 'Office chairs', 'Rugs']);
+    rerender(<BarChart {...words} data={data} x="product" y="orders" direction="sideways" order="most-first" />);
+    expect(names()).toEqual(['Office chairs', 'Floor lamps', 'Desks', 'Rugs']);
+    rerender(<BarChart {...words} data={data} x="product" y="orders" direction="sideways" order="least-first" />);
+    expect(names()).toEqual(['Desks', 'Floor lamps', 'Office chairs', 'Rugs']);
   });
 
   it('has no bar for a missing number, and says "No data"', async () => {
@@ -447,7 +461,7 @@ describe('BarChart', () => {
     await userEvent.tab();
     await userEvent.tab();
     await userEvent.keyboard('{ArrowRight}{ArrowDown}');
-    expect(spoken()).toBe('February 2026, Hand building, No data');
+    expect(spoken()).toBe('February 2026, Floor lamps, No data');
     fireEvent.click(screen.getByRole('button'));
     expect(within(screen.getByRole('row', { name: /February/ })).getByText('No data')).toBeInTheDocument();
   });
@@ -467,7 +481,7 @@ describe('BarChart', () => {
   });
 
   it('draws all zeros as an empty axis with zeros', () => {
-    render(<BarChart {...words} data={classes.map((row) => ({ ...row, bookings: 0 }))} x="class" y="bookings" />);
+    render(<BarChart {...words} data={products.map((row) => ({ ...row, orders: 0 }))} x="product" y="orders" />);
     expect(bars()).toHaveLength(0);
     expect(texts('.superui-chart__label--value')).toEqual(['0', '0', '0']);
   });
@@ -482,12 +496,12 @@ describe('BarChart', () => {
     expect(details()).not.toHaveTextContent('Total');
     rerender(<BarChart {...words} data={months} x="month" y={groups} layout="percent" />);
     await userEvent.keyboard('{Home}');
-    expect(spoken()).toBe('January 2026, Wheel, 30 (58%)');
+    expect(spoken()).toBe('January 2026, Chairs, 30 (58%)');
     expect(texts()).toContain('100%');
   });
 
   it('adds up everything after the seventh group in a stack, but not in the table', () => {
-    const many = Array.from({ length: 12 }, (_, i) => `Kiln ${i + 1}`);
+    const many = Array.from({ length: 12 }, (_, i) => `Team ${i + 1}`);
     const row = Object.fromEntries(many.map((name) => [name, 1]));
     render(<BarChart {...words} data={[{ month: '2026-01', ...row }]} x="month" y={many} layout="stacked" />);
     const legend = within(screen.getByRole('list')).getAllByRole('listitem').map((item) => item.textContent);
@@ -497,8 +511,8 @@ describe('BarChart', () => {
   });
 
   it('shortens long names on the picture, not in the details', async () => {
-    const long = 'Introduction to wheel throwing for complete beginners on Saturday mornings';
-    render(<BarChart {...words} data={[{ c: long, n: 3 }, { c: 'Raku', n: 2 }, { c: 'Clay', n: 2 }]} x="c" y="n" direction="sideways" />);
+    const long = 'Adjustable office chairs with wide armrests for meeting rooms and small home offices';
+    render(<BarChart {...words} data={[{ c: long, n: 3 }, { c: 'Rugs', n: 2 }, { c: 'Mirrors', n: 2 }]} x="c" y="n" direction="sideways" />);
     expect(names().some((name) => name?.endsWith('…'))).toBe(true);
     await userEvent.tab();
     await userEvent.tab();
@@ -506,9 +520,9 @@ describe('BarChart', () => {
   });
 
   it('writes numbers at the bars unless told not to', () => {
-    const { rerender } = render(<BarChart {...words} data={classes} x="class" y="bookings" />);
+    const { rerender } = render(<BarChart {...words} data={products} x="product" y="orders" />);
     expect(texts('.superui-chart__label--value')).toEqual(['42', '31', '18']);
-    rerender(<BarChart {...words} data={classes} x="class" y="bookings" showValues={false} />);
+    rerender(<BarChart {...words} data={products} x="product" y="orders" showValues={false} />);
     expect(texts('.superui-chart__label--value')).toEqual([]);
   });
 });
@@ -545,13 +559,13 @@ describe('LineChart and AreaChart', () => {
   });
 
   it('names lines at their ends when they fit, and in a legend when not', () => {
-    const apart = [{ d: 'a', Wheel: 1, Glazing: 9 }, { d: 'b', Wheel: 1, Glazing: 9 }];
-    const { rerender } = render(<LineChart {...words} data={apart} x="d" y={['Wheel', 'Glazing']} />);
-    expect(texts('.superui-chart__label--end')).toEqual(['Wheel', 'Glazing']);
+    const apart = [{ d: 'a', Chairs: 1, Desks: 9 }, { d: 'b', Chairs: 1, Desks: 9 }];
+    const { rerender } = render(<LineChart {...words} data={apart} x="d" y={['Chairs', 'Desks']} />);
+    expect(texts('.superui-chart__label--end')).toEqual(['Chairs', 'Desks']);
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
-    rerender(<LineChart {...words} data={[{ d: 'a', Wheel: 1, Glazing: 1 }, { d: 'b', Wheel: 1, Glazing: 1.1 }]} x="d" y={['Wheel', 'Glazing']} />);
+    rerender(<LineChart {...words} data={[{ d: 'a', Chairs: 1, Desks: 1 }, { d: 'b', Chairs: 1, Desks: 1.1 }]} x="d" y={['Chairs', 'Desks']} />);
     expect(texts('.superui-chart__label--end')).toEqual([]);
-    expect(screen.getByRole('list')).toHaveTextContent('WheelGlazing');
+    expect(screen.getByRole('list')).toHaveTextContent('ChairsDesks');
   });
 
   it('gives each line its own shape', () => {
@@ -567,9 +581,9 @@ describe('LineChart and AreaChart', () => {
   });
 
   it('draws one area from zero, and several on top of each other', () => {
-    const { rerender } = render(<AreaChart {...words} data={months} x="month" y="wheel" />);
+    const { rerender } = render(<AreaChart {...words} data={months} x="month" y="chairs" />);
     expect(all('.superui-chart__wash')).toHaveLength(1);
-    const full = months.map((row) => ({ ...row, hand: 5 }));
+    const full = months.map((row) => ({ ...row, lamps: 5 }));
     rerender(<AreaChart {...words} data={full} x="month" y={groups} />);
     expect(all('.superui-chart__layer')).toHaveLength(2);
     rerender(<AreaChart {...words} data={full} x="month" y={groups} layout="overlap" />);
@@ -599,7 +613,7 @@ describe('LineChart and AreaChart', () => {
   });
 
   it('draws the ninth line and later ones in gray', () => {
-    const many = Array.from({ length: 11 }, (_, i) => `Kiln ${i + 1}`);
+    const many = Array.from({ length: 11 }, (_, i) => `Team ${i + 1}`);
     const row = (n: number) => Object.fromEntries(many.map((name, i) => [name, i + n]));
     render(<LineChart {...words} data={[{ d: 'a', ...row(1) }, { d: 'b', ...row(2) }]} x="d" y={many} />);
     expect(all('.superui-chart__line--rest')).toHaveLength(3);
@@ -612,17 +626,17 @@ describe('LineChart and AreaChart', () => {
 
 describe('PieChart', () => {
   it('lists the parts with their numbers and shares, and the total in the middle', () => {
-    render(<PieChart {...words} data={classes} x="class" y="bookings" />);
+    render(<PieChart {...words} data={products} x="product" y="orders" />);
     expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual([
-      'Wheel throwing4246%',
-      'Hand building3134%',
-      'Glazing1820%',
+      'Office chairs4246%',
+      'Floor lamps3134%',
+      'Desks1820%',
     ]);
     expect(texts()).toEqual(['91', 'Total']);
   });
 
   it('has no hole as a pie', () => {
-    render(<PieChart {...words} data={classes} x="class" y="bookings" shape="pie" />);
+    render(<PieChart {...words} data={products} x="product" y="orders" shape="pie" />);
     expect(texts()).toEqual([]);
   });
 
@@ -637,16 +651,16 @@ describe('PieChart', () => {
   });
 
   it('leaves out a part below zero, and says so in the table', () => {
-    render(<PieChart {...words} data={[...classes, { class: 'Refunds', bookings: -4 }]} x="class" y="bookings" />);
+    render(<PieChart {...words} data={[...products, { product: 'Refunds', orders: -4 }]} x="product" y="orders" />);
     expect(screen.getAllByRole('listitem')).toHaveLength(3);
     fireEvent.click(screen.getByRole('button'));
     expect(screen.getByRole('row', { name: /Refunds/ })).toHaveTextContent('Refunds-4No data');
   });
 
   it('draws one part as a full ring, and zeros as an empty one', () => {
-    const { rerender } = render(<PieChart {...words} data={classes.slice(0, 1)} x="class" y="bookings" />);
+    const { rerender } = render(<PieChart {...words} data={products.slice(0, 1)} x="product" y="orders" />);
     expect(all('.superui-chart__slice')).toHaveLength(1);
-    rerender(<PieChart {...words} data={[{ class: 'Raku', bookings: 0 }]} x="class" y="bookings" />);
+    rerender(<PieChart {...words} data={[{ product: 'Rugs', orders: 0 }]} x="product" y="orders" />);
     expect(all('.superui-chart__empty-ring')).toHaveLength(1);
     expect(drawing()).not.toMatch(/NaN/);
   });
@@ -655,10 +669,10 @@ describe('PieChart', () => {
 describe('Histogram', () => {
   it('counts for you', async () => {
     const data = [8.1, 8.6, 9.2, 9.4, 9.9, 11].map((hours) => ({ hours }));
-    render(<Histogram {...words} data={data} x="hours" bins={3} unit="firings" />);
+    render(<Histogram {...words} data={data} x="hours" bins={3} unit="deliveries" />);
     await userEvent.tab();
     await userEvent.tab();
-    expect(spoken()).toBe('8 to 9, 2 firings');
+    expect(spoken()).toBe('8 to 9, 2 deliveries');
     fireEvent.click(screen.getByRole('button'));
     expect(screen.getAllByRole('row').slice(1).map((row) => row.textContent)).toEqual(['8 to 92', '9 to 103', '10 to 111']);
   });
@@ -666,22 +680,22 @@ describe('Histogram', () => {
 
 describe('ScatterChart', () => {
   it('moves between groups with up and down, to the nearest dot', async () => {
-    render(<ScatterChart {...words} data={firings} x="temperature" y="hours" group="clay" name="name" xName="Temperature" yName="Hours" />);
+    render(<ScatterChart {...words} data={deliveries} x="distance" y="hours" group="region" name="name" xName="Distance" yName="Hours" />);
     await userEvent.tab();
     await userEvent.tab();
-    expect(spoken()).toBe('Firing 1, Stoneware, Temperature 1,220, Hours 11');
+    expect(spoken()).toBe('Delivery 1, North, Distance 1,220, Hours 11');
     await userEvent.keyboard('{ArrowDown}');
-    expect(spoken()).toBe('Firing 3, Earthenware, Temperature 1,040, Hours 8.5');
+    expect(spoken()).toBe('Delivery 3, South, Distance 1,040, Hours 8.5');
   });
 
   it('shows a third number as size, and says what it means', () => {
-    render(<ScatterChart {...words} data={firings} x="temperature" y="hours" bubble="pieces" bubbleName="Pieces" />);
-    expect(screen.getByText('Bigger dots mean more: Pieces')).toBeInTheDocument();
+    render(<ScatterChart {...words} data={deliveries} x="distance" y="hours" bubble="boxes" bubbleName="Boxes" />);
+    expect(screen.getByText('Bigger dots mean more: Boxes')).toBeInTheDocument();
     expect(new Set(all('.superui-chart__dot--bubble').map((dot) => dot.getAttribute('d'))).size).toBe(3);
   });
 
   it('leaves out a dot without both numbers, but lists it in the table', () => {
-    render(<ScatterChart {...words} data={[...firings, { temperature: 1000, hours: null }]} x="temperature" y="hours" />);
+    render(<ScatterChart {...words} data={[...deliveries, { distance: 1000, hours: null }]} x="distance" y="hours" />);
     expect(all('.superui-chart__dot')).toHaveLength(3);
     fireEvent.click(screen.getByRole('button'));
     expect(screen.getAllByRole('row')).toHaveLength(5);
@@ -719,36 +733,36 @@ describe('TreemapChart', () => {
   const area = (node: Element) => Number(node.getAttribute('width')) * Number(node.getAttribute('height'));
 
   it('sizes boxes by their number', () => {
-    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" />);
-    const [speckled, dark, white] = boxes().map(area);
-    expect(speckled / dark).toBeCloseTo(120 / 50, 0);
-    expect(dark / white).toBeCloseTo(50 / 30, 0);
+    render(<TreemapChart {...words} data={folders} x="folder" y="size" />);
+    const [products, people, campaigns] = boxes().map(area);
+    expect(products / people).toBeCloseTo(120 / 50, 0);
+    expect(people / campaigns).toBeCloseTo(50 / 30, 0);
   });
 
   it('keeps groups together, in the same color, and says which one', async () => {
-    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" group="family" unit="kg" />);
-    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Stoneware', 'Porcelain']);
+    render(<TreemapChart {...words} data={folders} x="folder" y="size" group="kind" unit="GB" />);
+    expect(screen.getAllByRole('listitem').map((item) => item.textContent)).toEqual(['Photos', 'Videos']);
     expect(boxes()[0].getAttribute('class')).toBe(boxes()[1].getAttribute('class'));
     expect(boxes()[2].getAttribute('class')).not.toBe(boxes()[1].getAttribute('class'));
     await userEvent.tab();
     await userEvent.tab();
-    expect(spoken()).toBe('Speckled, Stoneware, 120 kg (60%)');
+    expect(spoken()).toBe('Products, Photos, 120 GB (60%)');
     await userEvent.keyboard('{ArrowRight}');
-    expect(spoken()).toBe('Dark, Stoneware, 50 kg (25%)');
+    expect(spoken()).toBe('People, Photos, 50 GB (25%)');
     await userEvent.keyboard('{ArrowDown}');
-    expect(spoken()).toBe('White, Porcelain, 30 kg (15%)');
+    expect(spoken()).toBe('Campaigns, Videos, 30 GB (15%)');
   });
 
   it('gives a group the same color when its size changes', () => {
     const colorOf = (name: string) => screen.getByText(name).parentElement?.querySelector('rect')?.getAttribute('class');
-    const { rerender } = render(<TreemapChart {...words} data={clays} x="clay" y="kilos" group="family" />);
-    const before = colorOf('Porcelain');
-    rerender(<TreemapChart {...words} data={clays.map((row) => ({ ...row, kilos: 200 - row.kilos }))} x="clay" y="kilos" group="family" />);
-    expect(colorOf('Porcelain')).toBe(before);
+    const { rerender } = render(<TreemapChart {...words} data={folders} x="folder" y="size" group="kind" />);
+    const before = colorOf('Videos');
+    rerender(<TreemapChart {...words} data={folders.map((row) => ({ ...row, size: 200 - row.size }))} x="folder" y="size" group="kind" />);
+    expect(colorOf('Videos')).toBe(before);
   });
 
   it('puts the smallest groups together after eight, at the end', () => {
-    const data = Array.from({ length: 10 }, (_, i) => ({ n: `Box ${i}`, g: `Shelf ${i}`, v: i + 1 }));
+    const data = Array.from({ length: 10 }, (_, i) => ({ n: `Box ${i}`, g: `Folder ${i}`, v: i + 1 }));
     render(<TreemapChart {...words} data={data} x="n" y="v" group="g" />);
     const names = screen.getAllByRole('listitem').map((item) => item.textContent);
     expect(names).toHaveLength(8);
@@ -758,29 +772,29 @@ describe('TreemapChart', () => {
 
   it('hides names that do not fit, and shows them in the details', async () => {
     vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(40);
-    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" />);
+    render(<TreemapChart {...words} data={folders} x="folder" y="size" />);
     expect(texts()).toEqual([]);
     await userEvent.tab();
     await userEvent.tab();
-    expect(details()).toHaveTextContent('Speckled');
+    expect(details()).toHaveTextContent('Products');
   });
 
   it('leaves out zero, less than zero and missing numbers, but lists them', () => {
-    const data = [...clays, { clay: 'Red', kilos: 0 }, { clay: 'Buff', kilos: -5 }, { clay: 'Raku', kilos: null }];
-    render(<TreemapChart {...words} data={data} x="clay" y="kilos" group="family" groupName="Family" />);
+    const data = [...folders, { folder: 'Notes', size: 0 }, { folder: 'Drafts', size: -5 }, { folder: 'Archive', size: null }];
+    render(<TreemapChart {...words} data={data} x="folder" y="size" group="kind" groupName="Kind" />);
     expect(boxes()).toHaveLength(3);
     fireEvent.click(screen.getByRole('button'));
-    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Clay', 'Family', 'Kilos', 'Share']);
-    expect(screen.getAllByRole('row').slice(4).map((row) => row.textContent)).toEqual(['Red00%', 'Buff-5No data', 'RakuNo dataNo data']);
+    expect(screen.getAllByRole('columnheader').map((cell) => cell.textContent)).toEqual(['Folder', 'Kind', 'Size', 'Share']);
+    expect(screen.getAllByRole('row').slice(4).map((row) => row.textContent)).toEqual(['Notes00%', 'Drafts-5No data', 'ArchiveNo dataNo data']);
   });
 
   it('finds the box under the mouse', () => {
     box(640, 240);
-    render(<TreemapChart {...words} data={clays} x="clay" y="kilos" />);
+    render(<TreemapChart {...words} data={folders} x="folder" y="size" />);
     point('pointerMove', 20, 100);
-    expect(details()).toHaveTextContent('Speckled120 (60%)');
+    expect(details()).toHaveTextContent('Products120 (60%)');
     point('pointerMove', 630, 235);
-    expect(details()).toHaveTextContent('White');
+    expect(details()).toHaveTextContent('Campaigns');
   });
 });
 
@@ -792,7 +806,7 @@ describe('SankeyChart', () => {
     render(chart);
     expect(all('.superui-chart__step')).toHaveLength(4);
     expect(bands()).toHaveLength(4);
-    expect(texts('.superui-chart__label--name').sort()).toEqual(['A friend', 'Course', 'Trial class', 'Website']);
+    expect(texts('.superui-chart__label--name').sort()).toEqual(['A friend', 'Free trial', 'Paid plan', 'Website']);
   });
 
   it('moves between steps with up and down, and through their bands with left and right', async () => {
@@ -805,9 +819,9 @@ describe('SankeyChart', () => {
       await userEvent.keyboard('{ArrowDown}');
     }
     expect(said.slice(0, 2).sort()).toEqual(['A friend, 50 people', 'Website, 60 people']);
-    expect(said.slice(2)).toEqual(['Trial class, In 100 people, Out 70 people', 'Course, 80 people']);
+    expect(said.slice(2)).toEqual(['Free trial, In 100 people, Out 70 people', 'Paid plan, 80 people']);
     await userEvent.keyboard('{ArrowUp}{ArrowRight}');
-    expect(spoken()).toBe('Trial class to Course, 70 people, 70% of Trial class');
+    expect(spoken()).toBe('Free trial to Paid plan, 70 people, 70% of Free trial');
     expect(all('.superui-chart__flow--active')).toHaveLength(1);
     await userEvent.keyboard('{ArrowLeft}');
     expect(all('.superui-chart__flow--active')).toHaveLength(3);
@@ -815,7 +829,7 @@ describe('SankeyChart', () => {
   });
 
   it('leaves out what goes back to an earlier step, and says so', () => {
-    const data = [...visits, { from: 'Course', to: 'Website', people: 5 }, { from: 'Course', to: 'Course', people: 3 }];
+    const data = [...visits, { from: 'Paid plan', to: 'Website', people: 5 }, { from: 'Paid plan', to: 'Paid plan', people: 3 }];
     render(<SankeyChart {...words} data={data} from="from" to="to" y="people" />);
     expect(bands()).toHaveLength(4);
     expect(screen.getByText('2 flows go back to earlier steps. See them in the table.')).toBeInTheDocument();
@@ -851,8 +865,8 @@ describe('SankeyChart', () => {
 
   it('never lets two names touch, and leaves out the smallest', () => {
     const data = [
-      ['Website', 'Trial class', 170], ['Walked past', 'Trial class', 45], ['Trial class', 'Left', 145], ['Trial class', 'Course', 130],
-      ['Left', 'Newsletter', 60], ['Course', 'Kiln pass', 52], ['Course', 'Own shelf', 40], ['Course', 'Tiny', 1],
+      ['Website', 'Free trial', 170], ['An ad', 'Free trial', 45], ['Free trial', 'Left', 145], ['Free trial', 'Paid plan', 130],
+      ['Left', 'Newsletter', 60], ['Paid plan', 'Add-ons', 52], ['Paid plan', 'More seats', 40], ['Paid plan', 'Tiny', 1],
     ].map(([from, to, people]) => ({ from, to, people }));
     for (const width of [900, 350]) {
       vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(width);
@@ -882,13 +896,13 @@ describe('SankeyChart', () => {
 
 describe('RankingChart', () => {
   const data = [
-    { month: '2026-01', wheel: 30, hand: 22, glazing: 12 },
-    { month: '2026-02', wheel: 34, hand: 34, glazing: null },
-    { month: '2026-03', wheel: 33, hand: 38, glazing: 14 },
+    { month: '2026-01', chairs: 30, lamps: 22, desks: 12 },
+    { month: '2026-02', chairs: 34, lamps: 34, desks: null },
+    { month: '2026-03', chairs: 33, lamps: 38, desks: 14 },
   ];
-  const three = [...groups, { key: 'glazing', name: 'Glazing' }];
+  const three = [...groups, { key: 'desks', name: 'Desks' }];
   const cells = () => screen.getAllByRole('row').slice(1).map((row) => within(row).getAllByRole('cell').map((cell) => cell.textContent));
-  const chart = <RankingChart {...words} data={data} x="month" y={three} unit="bookings" />;
+  const chart = <RankingChart {...words} data={data} x="month" y={three} unit="orders" />;
 
   it('works out the places, with ties and gaps', () => {
     render(React.cloneElement(chart, { defaultView: 'table' }));
@@ -914,7 +928,7 @@ describe('RankingChart', () => {
     expect(texts('.superui-chart__label--number')).toEqual(['1', '2', '3']);
     const heights = all('.superui-chart__label--number').map((label) => Number(label.getAttribute('y')));
     expect(heights).toEqual([...heights].sort((a, b) => a - b));
-    expect(texts('.superui-chart__label--end')).toEqual(['Wheel', 'Hand building', 'Glazing', 'Hand building', 'Wheel', 'Glazing']);
+    expect(texts('.superui-chart__label--end')).toEqual(['Chairs', 'Floor lamps', 'Desks', 'Floor lamps', 'Chairs', 'Desks']);
     expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 
@@ -935,7 +949,7 @@ describe('RankingChart', () => {
   });
 
   it('names everyone in a tie, and stops a very long list', async () => {
-    const names = Array.from({ length: 20 }, (_, i) => `Glaze ${i + 1}`);
+    const names = Array.from({ length: 20 }, (_, i) => `Idea ${i + 1}`);
     const tied = [{ m: 'a', ...Object.fromEntries(names.map((name, i) => [name, i < 11 ? 5 : i - 20])) }];
     render(<RankingChart {...words} data={tied} x="m" y={names} />);
     await userEvent.tab();
@@ -946,18 +960,18 @@ describe('RankingChart', () => {
   });
 
   it('counts the rest of a tie that is too long to list', async () => {
-    const names = Array.from({ length: 20 }, (_, i) => `Glaze ${i + 1}`);
+    const names = Array.from({ length: 20 }, (_, i) => `Idea ${i + 1}`);
     render(<RankingChart {...words} data={[{ m: 'a', ...Object.fromEntries(names.map((name) => [name, 5])) }]} x="m" y={names} />);
     await userEvent.tab();
     await userEvent.tab();
     expect(details()?.querySelectorAll('.superui-chart__details-row')).toHaveLength(13);
     expect(details()).toHaveTextContent(/Other8$/);
     await userEvent.keyboard('{ArrowUp}{ArrowDown>19/}');
-    expect(details()?.querySelector('.superui-chart__details-row--active')).toHaveTextContent('Glaze 20');
+    expect(details()?.querySelector('.superui-chart__details-row--active')).toHaveTextContent('Idea 20');
   });
 
   it('keeps every mark and line inside the picture', () => {
-    const names = Array.from({ length: 12 }, (_, i) => `Glaze ${i + 1}`);
+    const names = Array.from({ length: 12 }, (_, i) => `Idea ${i + 1}`);
     const tied = ['a', 'b'].map((m, row) => ({ m, ...Object.fromEntries(names.map((name, i) => [name, row ? 5 : i])) }));
     render(<RankingChart {...words} data={tied} x="m" y={names} />);
     const height = Number(plot().querySelector('svg')?.getAttribute('height'));
@@ -981,12 +995,12 @@ describe('RankingChart', () => {
     render(chart);
     await userEvent.tab();
     await userEvent.tab();
-    expect(spoken()).toBe('January 2026, Wheel, place 1 of 3, 30 bookings');
+    expect(spoken()).toBe('January 2026, Chairs, place 1 of 3, 30 orders');
     await userEvent.keyboard('{ArrowRight}');
-    expect(spoken()).toBe('February 2026, Wheel, place 1 of 2, tied, 34 bookings');
+    expect(spoken()).toBe('February 2026, Chairs, place 1 of 2, tied, 34 orders');
     await userEvent.keyboard('{ArrowUp}{ArrowDown}{ArrowDown}');
-    expect(spoken()).toBe('February 2026, Glazing, No data');
-    expect(details()?.querySelector('.superui-chart__details-row--active')).toHaveTextContent('GlazingNo data');
+    expect(spoken()).toBe('February 2026, Desks, No data');
+    expect(details()?.querySelector('.superui-chart__details-row--active')).toHaveTextContent('DesksNo data');
   });
 });
 

@@ -3,14 +3,14 @@ import './Icon.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+export type IconSize = 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 
 export interface IconProps {
-  /** Controls the rendered size of the icon. Defaults to 'md'. */
+  /** Controls the rendered size of the icon. Defaults to 'medium'. */
   size?: IconSize;
   /**
-   * CSS custom property name (without '--') for the icon colour.
-   * Must be a valid colour token.
+   * The name of a color token without '--', such as 'color-text-danger'. Defaults to the color
+   * of the text around it. Anything else, such as a hex value, does nothing.
    */
   color?: string;
   /** Accessible label. When provided, the icon is announced by screen readers. */
@@ -29,18 +29,18 @@ export interface IconProps {
  * A generic icon wrapper that sizes and colors SVG icons consistently.
  *
  * @example
- * <Icon size="md" color="color-text-default" title="Search">
+ * <Icon size="medium" color="color-text-default" title="Search">
  *   <svg>...</svg>
  * </Icon>
  *
  * @example
  * // Decorative icon (hidden from assistive technology)
- * <Icon size="sm">
+ * <Icon size="small">
  *   <svg>...</svg>
  * </Icon>
  */
 const Icon = forwardRef<HTMLSpanElement, IconProps>(
-  function Icon({ size = 'md', color, title, children, className }, ref) {
+  function Icon({ size = 'medium', color, title, children, className }, ref) {
     const classes = [
       'superui-icon',
       `superui-icon--${size}`,

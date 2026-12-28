@@ -8,17 +8,24 @@
   display: flex;
   align-items: stretch;
   box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: 100%;
   border: var(--border-width-control) solid var(--stepper-border);
   border-radius: var(--stepper-radius);
   overflow: hidden;
   block-size: var(--size-control-medium);
 }
 
+/* Both classes, so it still wins after a minifier has moved the rules */
+.superui-stepper.superui-stepper--full-width {
+  inline-size: 100%;
+}
+
 /* ─── Sizes ────────────────────────────────────────────────────────────────── */
 
-.superui-stepper--mini { block-size: var(--size-control-xsmall); }
-.superui-stepper--compact { block-size: var(--size-control-small); }
-.superui-stepper--default { block-size: var(--size-control-medium); }
+.superui-stepper--xsmall { block-size: var(--size-control-xsmall); }
+.superui-stepper--small { block-size: var(--size-control-small); }
+.superui-stepper--medium { block-size: var(--size-control-medium); }
 .superui-stepper--large { block-size: var(--size-control-large); }
 
 /* ─── Buttons ───────────────────────────────────────────────────────────────── */
@@ -68,9 +75,9 @@
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-default);
-  border-inline: var(--border-width-control) solid var(--stepper-border);
+  font-weight: var(--typography-emphasis-medium);
   user-select: none;
-  padding-inline: var(--spacing-component-sm);
+  padding-inline: var(--spacing-component-small);
 }
 
 /* Without typing there is no field to turn gray. */
@@ -80,19 +87,19 @@
 
 /* ─── Value sizes — match button sizes ────────────────────────────────────── */
 
-.superui-stepper--mini .superui-stepper__value {
+.superui-stepper--xsmall .superui-stepper__value {
   min-inline-size: var(--size-slot-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.superui-stepper--compact .superui-stepper__value {
+.superui-stepper--small .superui-stepper__value {
   min-inline-size: var(--size-slot-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.superui-stepper--default .superui-stepper__value {
+.superui-stepper--medium .superui-stepper__value {
   min-inline-size: var(--size-slot-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -110,7 +117,7 @@
   min-inline-size: 0;
   margin: 0;
   background: transparent;
-  border-block: none;
+  border: none;
   border-radius: 0;
   text-align: center;
   text-overflow: ellipsis;

@@ -3,11 +3,13 @@
  * no Space key, no link between a tab and its panel, and does not open the tab a heading is in.
  *
  * An address can open a tab (`?tab=code`), or a heading in it (`#props`). Links from
- * before the tabs and headings had these names still work, see site/page-tabs.js.
+ * before the tabs and headings had these names still work, see site/page-tabs.js and the files of
+ * single pages in site/old-headings.
  */
 import React, { useEffect, useId, useRef, type ReactElement } from 'react';
 import { useHistory, useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
+import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import {
   sanitizeTabsChildren,
   useScrollPositionBlocker,
@@ -22,9 +24,16 @@ const isWithHeading = (panel: HTMLElement, hash: string) => {
   return Boolean(heading) && panel.contains(heading as HTMLElement);
 };
 
+/** Is this heading on the page, or in this tab of it? */
+const hasHeading = (id: string, tab?: string) => {
+  const heading = document.getElementById(id);
+  return Boolean(heading) && (!tab || heading?.closest<HTMLElement>('[data-tab]')?.dataset.tab === tab);
+};
+
 /** Turns an address from before into the one of now, such as `?tab=build#copy-this`. */
 function useOldAddress(values: string[]) {
   const { hash, pathname, search } = useLocation();
+  const { old_headings: oldHeadings } = useDoc().frontMatter as { old_headings?: Record<string, string> };
   const history = useHistory();
   const known = useRef(values);
   known.current = values;
@@ -34,30 +43,35 @@ function useOldAddress(values: string[]) {
     const tab = asked && getTab(asked);
     if (tab && tab !== asked && known.current.includes(tab)) query.set('tab', tab);
     const id = hash && decodeURIComponent(hash.slice(1));
-    const heading = id && getHeadingId(id, asked, (wanted: string) => Boolean(document.getElementById(wanted)), pathname);
+    const heading = id && getHeadingId(id, asked, hasHeading, oldHeadings);
     const next = { pathname, search: query.toString() && `?${query}`, hash: heading && `#${heading}` };
     if (query.get('tab') !== asked || heading !== id) history.replace(next);
-  }, [hash, history, pathname, search]);
+  }, [hash, history, oldHeadings, pathname, search]);
 }
 
 function TabSet(props: Props) {
   const { selectedValue, selectValue, tabValues } = useTabs(props);
   const { blockElementScrollPositionUntilNextRender } = useScrollPositionBlocker();
-  const { hash, pathname } = useLocation();
+  const { hash, pathname, search } = useLocation();
   const id = useId();
   const tabs = useRef(new Map<string, HTMLButtonElement | null>());
   const panels = useRef<HTMLDivElement>(null);
   const items = React.Children.toArray(props.children) as ReactElement<TabItemProps>[];
 
-  /* A link to a heading in the other tab opens that tab, then goes to the heading. */
+  /* A link to a heading in the other tab opens that tab, then goes to the heading. The address can
+     also name a tab that the heading was in before. */
   const select = useRef(selectValue);
   select.current = selectValue;
+  const askedTab = useRef<string | null>(null);
+  askedTab.current = new URLSearchParams(search).get('tab');
   useOldAddress(tabValues.map(({ value }) => value));
   useEffect(() => {
     if (!hash || !panels.current) return undefined;
     const own = Array.from(panels.current.children) as HTMLElement[];
     const panel = own.find((candidate) => isWithHeading(candidate, hash));
-    if (!panel?.hidden || !panel.dataset.tab) return undefined;
+    if (!panel?.dataset.tab) return undefined;
+    const isInAnotherTab = askedTab.current !== null && getTab(askedTab.current) !== panel.dataset.tab;
+    if (!panel.hidden && !isInAnotherTab) return undefined;
     select.current(panel.dataset.tab);
     const frame = requestAnimationFrame(() =>
       document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView(),
@@ -124,6 +138,7 @@ function TabSet(props: Props) {
           <div
             key={item.props.value}
             role="tabpanel"
+            className="docs-flow"
             id={`${id}-${item.props.value}-panel`}
             aria-labelledby={`${id}-${item.props.value}`}
             data-tab={item.props.value}

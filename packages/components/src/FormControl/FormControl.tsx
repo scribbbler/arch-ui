@@ -104,7 +104,7 @@ export interface FormControlProps {
   optional?: boolean;
   /** Says that what was typed is right. Shows FormSuccessMessage. `invalid` wins. */
   positive?: boolean;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<FormControlLabels>;
   children?: React.ReactNode;
   className?: string;

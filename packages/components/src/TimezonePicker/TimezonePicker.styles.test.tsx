@@ -13,6 +13,14 @@ const ring = 'var(--border-width-focus) solid var(--color-border-focus)';
 const thick = 'var(--border-width-strong) solid var(--color-field-border-typing)';
 
 describe('TimezonePicker styles', () => {
+  it('has a list with the edge of the other lists', async () => {
+    const { container } = render(<TimezonePicker aria-label="Field" />);
+    await userEvent.click(screen.getByRole('combobox'));
+    expect(resolveStyle(container.querySelector('.superui-timezone-picker__dropdown') as Element, 'border')).toBe(
+      'var(--border-width-default) solid var(--color-border-floating)'
+    );
+  });
+
   it('keeps the ring from Tab with its list open, until the first edit', async () => {
     const user = userEvent.setup();
     render(<TimezonePicker aria-label="Field" />);

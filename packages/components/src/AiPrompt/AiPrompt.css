@@ -105,7 +105,7 @@
 
 /* Fits the corner of the box. Two classes, to win over Button. */
 .superui-ai-prompt .superui-ai-prompt__send {
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
 }
 
 /* ─── Note ───────────────────────────────────────────────────────────────────── */
@@ -144,7 +144,7 @@
 }
 
 .superui-ai-suggestions__label {
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-small);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
@@ -160,7 +160,7 @@
 .superui-ai-suggestions--inline .superui-ai-suggestions__list {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
 }
 
 .superui-ai-suggestions .superui-ai-suggestions__item {
@@ -178,7 +178,7 @@
 .superui-ai-suggestions__button {
   display: flex;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
   box-sizing: border-box;
   max-inline-size: 100%;
   min-block-size: var(--size-target-minimum);
@@ -199,13 +199,13 @@
 
 .superui-ai-suggestions--list .superui-ai-suggestions__button {
   inline-size: 100%;
-  padding: var(--spacing-component-md) var(--spacing-component-sm);
+  padding: var(--spacing-component-medium) var(--spacing-component-small);
 }
 
 .superui-ai-suggestions--inline .superui-ai-suggestions__button {
-  padding: var(--spacing-component-sm) var(--spacing-component-md);
+  padding: var(--spacing-component-small) var(--spacing-component-medium);
   border: var(--border-width-default) solid var(--color-border-control);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
@@ -238,7 +238,7 @@
 }
 
 .superui-ai-suggestions__button:focus-visible {
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
 }

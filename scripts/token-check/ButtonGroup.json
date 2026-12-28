@@ -1,5 +1,0 @@
-{
-  "allow": {
-    "ButtonGroup.css | .superui-button-group--joined .superui-button-group__item + .superui-button-group__item::before | background-color | wrong purpose | var(--color-border-subtle)": "A divider line drawn as a background, so the border colour is right."
-  }
-}

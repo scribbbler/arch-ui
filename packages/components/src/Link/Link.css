@@ -29,7 +29,7 @@
   outline: var(--border-width-focus) solid var(--color-border-focus);
   outline-offset: var(--spacing-focus-offset);
   text-decoration: none;
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
 }
 
 /* Stronger than `a:hover { … }` on the page. */
@@ -110,7 +110,7 @@ a:hover:not(html):where(.superui-link--animate-underline) {
 /* External indicator */
 .superui-link__external-icon {
   display: inline-block;
-  margin-inline-start: var(--spacing-component-xs);
+  margin-inline-start: var(--spacing-component-xsmall);
   vertical-align: middle;
   width: var(--size-text-height);
   height: var(--size-text-height);

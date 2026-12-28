@@ -8,7 +8,7 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-component-sm);
+  gap: var(--spacing-component-small);
   box-sizing: border-box;
   max-inline-size: 100%;
   vertical-align: middle;
@@ -155,15 +155,15 @@
 .superui-progress-circle--on-photo {
   /* Stays round in a row that stretches its items. */
   block-size: fit-content;
-  padding: var(--spacing-component-xs);
+  padding: var(--spacing-component-xsmall);
   border-radius: var(--radius-component-full);
   background-color: var(--progress-circle-bg);
-  box-shadow: var(--shadow-component-sm);
+  box-shadow: var(--shadow-component-small);
 }
 
 .superui-progress-circle--on-photo.superui-progress-circle--labeled {
-  padding: var(--spacing-component-md);
-  border-radius: var(--radius-component-lg);
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-large);
 }
 
 /* ─── Pill ───────────────────────────────────────────────────────────────────── */

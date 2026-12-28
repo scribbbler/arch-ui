@@ -34,8 +34,8 @@
 
 /* It hugs each line, also when a long name takes two. */
 .superui-map-text__plate {
-  padding: var(--border-width-strong) var(--spacing-component-xs);
-  border-radius: var(--radius-component-sm);
+  padding: var(--border-width-strong) var(--spacing-component-xsmall);
+  border-radius: var(--radius-component-small);
   background-color: var(--color-background-default);
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -54,11 +54,11 @@
 }
 
 .superui-map-text--top {
-  inset-block-end: calc(100% + var(--spacing-component-xs));
+  inset-block-end: calc(100% + var(--spacing-component-xsmall));
 }
 
 .superui-map-text--bottom {
-  inset-block-start: calc(100% + var(--spacing-component-xs));
+  inset-block-start: calc(100% + var(--spacing-component-xsmall));
 }
 
 .superui-map-text--start,
@@ -68,21 +68,21 @@
 }
 
 .superui-map-text--start {
-  inset-inline-end: calc(100% + var(--spacing-component-xs));
+  inset-inline-end: calc(100% + var(--spacing-component-xsmall));
   text-align: end;
 }
 
 .superui-map-text--end {
-  inset-inline-start: calc(100% + var(--spacing-component-xs));
+  inset-inline-start: calc(100% + var(--spacing-component-xsmall));
 }
 
 /* A chosen marker is larger, so its name moves out. */
 :is(.superui-map-marker--selected, .superui-place-marker--selected) :is(.superui-map-text--start, .superui-map-text--end) {
-  margin-inline: var(--spacing-component-xs);
+  margin-inline: var(--spacing-component-xsmall);
 }
 
 :is(.superui-map-marker--selected, .superui-place-marker--selected) :is(.superui-map-text--top, .superui-map-text--bottom) {
-  margin-block: var(--spacing-component-xs);
+  margin-block: var(--spacing-component-xsmall);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

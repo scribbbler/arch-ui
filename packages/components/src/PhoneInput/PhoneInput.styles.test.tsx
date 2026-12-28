@@ -19,6 +19,14 @@ const setup = (props: Partial<React.ComponentProps<typeof PhoneInput>> = {}) => 
 };
 
 describe('PhoneInput styles', () => {
+  it('has a list with the edge of the other lists', async () => {
+    const { container } = render(<PhoneInput aria-label="Phone" />);
+    await userEvent.click(screen.getAllByRole('button')[0]);
+    expect(resolveStyle(container.querySelector('.superui-phone-input__menu') as Element, 'border')).toBe(
+      'var(--border-width-default) solid var(--color-border-floating)'
+    );
+  });
+
   it('has a thin outline in the color of its state', () => {
     expect(resolveStyle(setup({ error: true }).field, 'border-color')).toBe('var(--color-field-border-danger)');
   });

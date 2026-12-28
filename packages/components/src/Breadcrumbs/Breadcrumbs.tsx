@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 import { useWords } from '../Locale/useWords';
 import { BREADCRUMBS_WORDS } from './Breadcrumbs.labels';
 import '../page-styles/pageStyles.css';
@@ -16,10 +17,12 @@ export interface BreadcrumbItem {
 export interface BreadcrumbsProps {
   /** Ordered array of breadcrumb items. Last item is the current page. */
   items: BreadcrumbItem[];
-  /** Separator rendered between items. Defaults to '/'. */
+  /** Separator rendered between items. Defaults to a small arrow. */
   separator?: React.ReactNode;
   /** When true, there is a separator after the last item too. Defaults to false. */
   hasLastSeparator?: boolean;
+  /** Names this trail, such as "Order steps", when a page has more than one. Defaults to "Breadcrumbs navigation". */
+  'aria-label'?: string;
   /** Additional class names applied to the nav element. */
   className?: string;
 }
@@ -45,14 +48,14 @@ export interface BreadcrumbsProps {
  * />
  */
 const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrumbs(
-  { items, separator = '/', hasLastSeparator = false, className },
+  { items, separator = <ChevronRightIcon className="superui-breadcrumbs__arrow" />, hasLastSeparator = false, 'aria-label': ownLabel, className },
   ref
 ) {
   const { ariaLabel } = useWords('breadcrumbs', BREADCRUMBS_WORDS);
   const classes = ['superui-breadcrumbs', className].filter(Boolean).join(' ');
 
   return (
-    <nav ref={ref} aria-label={ariaLabel} className={classes}>
+    <nav ref={ref} aria-label={ownLabel ?? ariaLabel} className={classes}>
       <ol className="superui-breadcrumbs__list">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

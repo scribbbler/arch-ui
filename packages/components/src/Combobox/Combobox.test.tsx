@@ -44,9 +44,9 @@ describe('Combobox — rendering', () => {
 
   it('applies size class', () => {
     const { container } = render(
-      <Combobox options={defaultOptions} size="compact" />
+      <Combobox options={defaultOptions} size="small" />
     );
-    expect(container.firstChild).toHaveClass('superui-combobox--compact');
+    expect(container.firstChild).toHaveClass('superui-combobox--small');
   });
 
   it('forwards a ref to the root element', () => {
@@ -125,10 +125,10 @@ describe('Combobox — accessibility', () => {
 
 describe('Combobox — list', () => {
   it.each([
-    ['mini', 'var(--spacing-component-xs)', 'var(--size-control-xsmall)'],
-    ['compact', 'var(--spacing-component-sm)', 'var(--size-control-small)'],
-    ['default', 'var(--spacing-component-md)', 'var(--size-control-medium)'],
-    ['large', 'var(--spacing-component-lg)', 'var(--size-control-large)'],
+    ['xsmall', 'var(--spacing-component-xsmall)', 'var(--size-control-xsmall)'],
+    ['small', 'var(--spacing-component-small)', 'var(--size-control-small)'],
+    ['medium', 'var(--spacing-component-medium)', 'var(--size-control-medium)'],
+    ['large', 'var(--spacing-component-large)', 'var(--size-control-large)'],
   ] as const)('gives %s options their padding and height', async (size, padding, height) => {
     render(<Combobox options={defaultOptions} size={size} />);
     await userEvent.click(screen.getByRole('combobox'));

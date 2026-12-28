@@ -9,36 +9,56 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Inline } from '../../../../packages/components/src/Inline';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
-import { Spinner } from '../../../../packages/components/src/Spinner';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import { InSize, Messages, OlderMessages } from '@site/src/samples/spinner';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample isRow><Spinner aria-label="Loading classes" /><Paragraph>Loading classes</Paragraph></Sample>
+<Sample isRow>
+  <Messages />
+</Sample>
+
+**Common alternative names**
+
+Loader, loading circle, activity indicator, throbber
+
+## Anatomy
+
+A ring with one stronger part that turns. The words beside it are your own text.
+
+## Usage
 
 It tells people that you are working on it. It can't say how long it takes.
 
-## Sizes
+### Types
 
-<Sample isRow><Spinner size="xs" aria-label="Extra small" /><Spinner size="sm" aria-label="Small" /><Spinner size="md" aria-label="Medium" /><Spinner size="lg" aria-label="Large" /></Sample>
+There is one spinner, in four sizes.
 
-| Size | When to use |
-|------|-------------|
-| **Extra small** | Next to small text |
-| **Small** | Next to normal text |
-| **Medium** | A small part of a page. Not sure which to pick? Start here. |
-| **Large** | A bigger part, on its own |
+#### Choosing a size
 
-## When to use something else
+<div className="docs-variants">
 
-| Situation | Use |
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **XSmall** | <InSize size="xsmall" name="An XSmall spinner" /> | Next to small text |
+| **Small** | <InSize size="small" name="A small spinner" /> | Next to normal text |
+| **Medium** | <InSize size="medium" name="A medium spinner" /> | A small area of a page. Not sure which to pick? Start here. |
+| **Large** | <InSize size="large" name="A large spinner" /> | A bigger area, on its own |
+
+</div>
+
+### When to use
+
+- Something takes more than a second, and nobody knows how long.
+- You don't know yet what will come.
+
+### When to use something else
+
+| Need | Use |
 |-----------|-----|
 | It takes less than a second | Nothing |
 | A list or a card is loading | [Skeleton](/components/skeleton) |
@@ -47,22 +67,37 @@ It tells people that you are working on it. It can't say how long it takes.
 
 ## Behavior
 
+### Motion
+
+It turns at the same speed all the time. If someone has asked their device to reduce motion, it stands still. Then only the words help, so always add them.
+
 ### Label
 
-After a few seconds people start to wonder. "Loading classes" tells them they are in the right place.
-
-### One for each part
-
-Three circles on a page look like three problems. Use one for the whole part.
+After a few seconds people start to wonder. "Loading messages" tells them they are in the right place.
 
 ## Best practices
 
-- **Take it away when things go wrong,** and say so. A spinner never says that something failed.
-- **Add words.** For people who turned movement off it stands still, and then only the words help.
+Not sure which sign fits a wait? See [Waiting](/patterns/waiting).
 
 ## Accessibility
 
 People who listen to the page hear "Loading". Say what is loading, if that isn't clear.
+
+## Examples
+
+The newest messages are there. Older ones load at the end of the list.
+
+### Narrow
+
+<Sample isPhone>
+  <OlderMessages isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <OlderMessages />
+</Sample>
 
 ## Related components
 
@@ -73,89 +108,111 @@ People who listen to the page hear "Loading". Say what is loading, if that isn't
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A ring with one stronger part that turns.
+### Sizes
 
-## Sizes
+The line of the ring is as thick in every size.
 
 <SpecTable
-  label="Size"
+  label="Part"
   rows={{
-    'Extra small (xs)': '.superui-spinner.superui-spinner--xs',
-    'Small (sm)': '.superui-spinner.superui-spinner--sm',
-    'Medium (md)': '.superui-spinner.superui-spinner--md',
-    'Large (lg)': '.superui-spinner.superui-spinner--lg',
+    Ring: '.superui-spinner',
   }}
   columns={{
-    Width: 'inline-size',
-    Height: 'block-size',
     Line: 'border-width',
   }}
 />
 
-## Tokens
+### Timing
 
-<TokenTable />
+| What | How long |
+|------|----------|
+| **One turn** | 800ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Ring: '.superui-spinner',
+  }}
+  columns={{
+    'Part that turns': 'border-block-start-color',
+    'Rest of the ring': 'border-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | What is loading, such as "Loading messages". Without your words, "Loading". |
+| **Role** | A status |
+| **When it appears** | The name is read aloud, without stopping what is being read |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Say what is loading, in two or three words.
-- Name the thing, not the work of the computer.
+Say what is loading, in two or three words. Name the thing, not the work of the computer.
 
 | Instead of | Write |
 |------------|-------|
-| Please wait | Loading classes |
-| Processing | Saving your recipe |
+| Please wait | Loading messages |
+| Processing | Saving your changes |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Inline, Spinner } from '@superuikit/components';
-
-export function LoadingClasses() {
-  return (
-    <Inline gap="spacing-component-md" align="center">
-      <Spinner size="sm" aria-label="Loading classes" />
-      <span aria-hidden="true">Loading classes</span>
-    </Inline>
-  );
-}
-```
-
-## Rules
-
-- Set `aria-label` to what is loading. "Loading" is the default.
-- Always add words for people to see. A circle that stands still says nothing.
-- Never put it in a `Button`. Use `isLoading` and `loadingText` there.
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | How large it is |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | How large it is |
 | `aria-label` | `string` | `'Loading'` | What screen readers say. Wins over `labels`. |
 | `labels` | `Partial<SpinnerLabels>` | | Replaces the built-in word: `loading` |
 | `className` | `string` | | |
 
 Other `<span>` attributes and `ref` go to the root element.
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Inline, Spinner } from '@superuikit/components';
+
+export function LoadingMessages() {
+  return (
+    <Inline gap="spacing-component-medium" align="center">
+      <Spinner size="small" aria-label="Loading messages" />
+      <span aria-hidden="true">Loading messages</span>
+    </Inline>
+  );
+}
+```
+
+### Rules
+
+- Set `aria-label` to what is loading. "Loading" is the default.
+- Always add words for people to see. A circle that stands still says nothing.
+- Never put it in a `Button`. Use `isLoading` and `loadingText` there.
+
+## Accessibility implementation
 
 - It has the role `status`, so its name is spoken when it appears.
 - Hide words next to it from screen readers when they say the same, or people hear them twice.
+- It can't take focus.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
-- It shows at once. For something that is often quick, wait a moment before you show it.
-- With reduced motion it stands still.
+- **Quick things:** it shows at once. For something that is often quick, wait a moment before you show it.
+- **Reduced motion:** it stands still.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

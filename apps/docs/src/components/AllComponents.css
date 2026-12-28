@@ -2,7 +2,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium);
 }
 
 .docs-all__tools > :first-child {
@@ -10,14 +10,13 @@
 }
 
 .docs-all__count {
-  margin-block: var(--spacing-component-md) var(--spacing-component-xl);
   color: var(--color-text-subtle);
 }
 
 .docs-all__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-container-xsmall)), 1fr));
-  gap: var(--spacing-component-lg);
+  gap: var(--spacing-component-large);
   margin: 0;
   padding: 0;
   list-style: none;

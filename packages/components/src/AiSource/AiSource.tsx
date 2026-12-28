@@ -28,7 +28,7 @@ export interface AiSourceProps extends Omit<React.HTMLAttributes<HTMLElement>, '
  * Names a source right after the sentence it supports.
  *
  * @example
- * <p>A bisque firing takes about 10 hours. <AiSource number={1} title="Firing guide" href="/guides/firing" /></p>
+ * <p>Standard delivery takes about 3 days. <AiSource number={1} title="Delivery guide" href="/guides/delivery" /></p>
  */
 const AiSource = forwardRef<HTMLElement, AiSourceProps>(function AiSource(
   { title, href, number, isUnavailable = false, opensNewTab = false, labels, className, ...rest },

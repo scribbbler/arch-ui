@@ -19,7 +19,7 @@ import './PaymentCard.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type PaymentCardSize = 'mini' | 'compact' | 'default' | 'large';
+export type PaymentCardSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 
 export interface PaymentCardProps {
@@ -46,9 +46,9 @@ export interface PaymentCardProps {
   'aria-describedby'?: string;
   /** Called when people leave the field. A good time to check the number. */
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<PaymentCardLabels>;
-  /** Size variant controlling height, padding, and font size. Defaults to 'default'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: PaymentCardSize;
   /** Shows an error (invalid) border style. */
   error?: boolean;
@@ -70,18 +70,11 @@ const cardMask = (digits: string) => CARD_MASKS[getCardType(digits)];
 
 /* ─── Size map ────────────────────────────────────────────────────────────────── */
 
-const SIZE_MAP: Record<PaymentCardSize, string> = {
-  mini: 'mini',
-  compact: 'compact',
-  default: 'default',
-  large: 'large',
-};
-
 /** The skeleton is as tall as the field it stands for. */
 const skeletonHeights = {
-  mini: 'var(--size-control-xsmall)',
-  compact: 'var(--size-control-small)',
-  default: 'var(--size-control-medium)',
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
   large: 'var(--size-control-large)',
 } as const;
 
@@ -114,7 +107,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
-    size = 'default',
+    size = 'medium',
     error: errorProp = false,
     positive: positiveProp = false,
     labels: labelsProp,
@@ -170,12 +163,10 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
     if (cardName && document.activeElement === inputRef.current) announce(cardName);
   }, [cardName, announce]);
 
-  const sizeClass = SIZE_MAP[size];
-
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
   if (loading) {
-    trailingIcon = <Spinner size="xs" />;
+    trailingIcon = <Spinner size="xsmall" />;
   } else if (complete) {
     trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
@@ -186,7 +177,7 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
 
   const wrapperClasses = [
     'superui-payment-card',
-    `superui-payment-card--${sizeClass}`,
+    `superui-payment-card--${size}`,
     error ? 'superui-payment-card--error' : '',
     positive ? 'superui-payment-card--positive' : '',
     disabled ? 'superui-payment-card--disabled' : '',
@@ -231,12 +222,12 @@ const PaymentCard = forwardRef<HTMLInputElement, PaymentCardProps>(function Paym
         aria-label={ariaLabel ?? defaultName}
         aria-labelledby={labelledBy}
         aria-describedby={[cardName && brandId, describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined}
-        className={`superui-payment-card__input superui-payment-card__input--${sizeClass}`}
+        className={`superui-payment-card__input superui-payment-card__input--${size}`}
       />
       {showClear && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-payment-card__clear"
           aria-label={labels.clear}

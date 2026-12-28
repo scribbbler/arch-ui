@@ -1,0 +1,10 @@
+/* Four spaces that are almost the same. Only for the pair that says not to. */
+.docs-stack-uneven {
+  display: grid;
+}
+
+.docs-stack-uneven > :nth-child(2) { margin-block-start: var(--spacing-component-medium); }
+.docs-stack-uneven > :nth-child(3) { margin-block-start: calc(2 * var(--spacing-component-large)); }
+.docs-stack-uneven > :nth-child(4) { margin-block-start: var(--spacing-component-xsmall); }
+.docs-stack-uneven > :nth-child(5) { margin-block-start: var(--spacing-component-large); }
+.docs-stack-uneven > :nth-child(6) { margin-block-start: calc(3 * var(--spacing-component-small)); }

@@ -55,3 +55,39 @@ describe('ProgressSteps styles', () => {
     ]);
   });
 });
+
+describe('ProgressSteps with little room', () => {
+  const inPlace = (width: number) =>
+    createStyleResolver(['ProgressSteps/ProgressSteps.css'], {
+      queries: { '(width < 280px)': width < 280, '(width < 480px)': width < 480, '(width < 600px)': width < 600 },
+    });
+  const resolve = inPlace(260);
+  const size = (count: number, width: number) => {
+    render(<ProgressSteps steps={Array.from({ length: count }, (_, index) => ({ label: `Step ${index + 1}` }))} currentStep={0} />);
+    return inPlace(width)(screen.getByText('Step 1'), 'font-size').replace(/.*label-(\w+)-.*/, '$1');
+  };
+
+  it.each([
+    [3, 500, 'medium'],
+    [3, 300, 'medium'],
+    [3, 260, 'small'],
+    [4, 500, 'medium'],
+    [4, 260, 'small'],
+    [5, 340, 'small'],
+  ])('writes %i steps at %ipx in the %s size, so the words stay whole', (count, width, expected) => {
+    expect(size(count, width)).toBe(expected);
+  });
+
+  it('looks at its own width, and gives longer words more of it', () => {
+    render(<ProgressSteps steps={steps} currentStep={1} />);
+    expect(resolve(screen.getByRole('list'), 'container')).toContain('inline-size');
+    expect(resolve(screen.getAllByRole('listitem')[0], 'flex-basis')).toBe('min-content');
+  });
+
+  it('draws each line in two halves of one color', () => {
+    render(<ProgressSteps steps={steps} currentStep={1} />);
+    const color = (index: number, half: '::before' | '::after') => resolve(screen.getAllByRole('listitem')[index], 'background-color', [], half);
+    expect([color(0, '::before'), color(0, '::after'), color(1, '::before')]).toEqual(['', 'var(--progress-steps-line-complete)', 'var(--progress-steps-line-complete)']);
+    expect([color(1, '::after'), color(2, '::before'), color(2, '::after')]).toEqual(['var(--progress-steps-line)', 'var(--progress-steps-line)', '']);
+  });
+});

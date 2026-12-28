@@ -4,7 +4,7 @@
 
 **Breaking:** text fields, lists to choose from, pickers and file uploads have the new look. Props stay the same.
 
-- Fields are white with a thin outline. Read-only and disabled fields are grey. A read-only field with an error or success keeps its thin red or green outline.
+- Fields are white with a thin outline. Read-only and disabled fields are gray. A read-only field with an error or success keeps its thin red or green outline.
 - Clicked into or typed in, a field has a thick outline in the accent color. The blue focus ring only shows when you reach the field with Tab, until you start typing.
 - Error and success have a thin outline, which gets thick while you type.
 - `FormErrorMessage` starts with a warning triangle. Labels are a little smaller, messages a little larger.

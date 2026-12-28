@@ -104,7 +104,7 @@ export function Plot({
     const box = detailsRef.current;
     if (!box || !active) return;
     const { x, y, reach = 0 } = drawing.at(active);
-    const space = parseFloat(getComputedStyle(box).getPropertyValue('--spacing-component-sm')) || 0;
+    const space = parseFloat(getComputedStyle(box).getPropertyValue('--spacing-component-small')) || 0;
     const { offsetWidth, offsetHeight } = box;
     const sides = [x + reach + space, x - reach - space - offsetWidth];
     /* After the point first, in the direction people read. */

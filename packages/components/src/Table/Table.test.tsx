@@ -8,7 +8,7 @@ import { Table, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td
 
 /* ─── Fixture ────────────────────────────────────────────────────────────────── */
 
-function BasicTable({ striped = false, bordered = false, size = 'md' as const }) {
+function BasicTable({ striped = false, bordered = false, size = 'medium' as const }) {
   return (
     <Table caption="Monthly revenue" striped={striped} bordered={bordered} size={size}>
       <Thead>
@@ -127,14 +127,14 @@ describe('Table — bordered', () => {
 /* ─── Size ───────────────────────────────────────────────────────────────────── */
 
 describe('Table — size', () => {
-  it('defaults to size md', () => {
+  it('defaults to size medium', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).toHaveClass('superui-table--md');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--medium');
   });
 
-  it('applies superui-table--sm class when size=sm', () => {
-    render(<BasicTable size="sm" />);
-    expect(screen.getByRole('table')).toHaveClass('superui-table--sm');
+  it('applies superui-table--small class when size=small', () => {
+    render(<BasicTable size="small" />);
+    expect(screen.getByRole('table')).toHaveClass('superui-table--small');
   });
 });
 
@@ -233,8 +233,8 @@ describe('Table — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('passes axe with size=sm', async () => {
-    const { container } = render(<BasicTable size="sm" />);
+  it('passes axe with size=small', async () => {
+    const { container } = render(<BasicTable size="small" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
@@ -246,8 +246,8 @@ describe('Table — headers people can sort by', () => {
   const renderSortable = (props: Partial<React.ComponentProps<typeof Th>> = {}) => {
     const onSort = vi.fn();
     const view = render(
-      <Table caption="Firings">
-        <Thead><Tr><Th scope="col" onSort={onSort} {...props}>Cone</Th></Tr></Thead>
+      <Table caption="Projects">
+        <Thead><Tr><Th scope="col" onSort={onSort} {...props}>Tasks</Th></Tr></Thead>
         <Tbody><Tr><Td>6</Td></Tr></Tbody>
       </Table>
     );
@@ -257,7 +257,7 @@ describe('Table — headers people can sort by', () => {
   it('is a button that works with a mouse and with keys', async () => {
     const user = userEvent.setup();
     const { onSort } = renderSortable();
-    await user.click(screen.getByRole('button', { name: 'Cone' }));
+    await user.click(screen.getByRole('button', { name: 'Tasks' }));
     await user.keyboard('{Enter} ');
     expect(onSort).toHaveBeenCalledTimes(3);
   });
@@ -267,7 +267,7 @@ describe('Table — headers people can sort by', () => {
     ['desc', 'descending'],
   ] as const)('says %s on the header cell', async (sort, value) => {
     const { container } = renderSortable({ sort });
-    expect(screen.getByRole('columnheader', { name: 'Cone' })).toHaveAttribute('aria-sort', value);
+    expect(screen.getByRole('columnheader', { name: 'Tasks' })).toHaveAttribute('aria-sort', value);
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -290,7 +290,7 @@ describe('Table — headers people can sort by', () => {
 
 describe('Table — lines, height and pinned parts', () => {
   const renderWith = (props: Partial<React.ComponentProps<typeof Table>>) => {
-    render(<Table caption="Firings" {...props}><Tbody><Tr><Td>6</Td></Tr></Tbody></Table>);
+    render(<Table caption="Projects" {...props}><Tbody><Tr><Td>6</Td></Tr></Tbody></Table>);
     return screen.getByRole('table');
   };
 
@@ -315,12 +315,12 @@ describe('Table — lines, height and pinned parts', () => {
 
   it('passes other attributes to the table, its sections and its rows', () => {
     render(
-      <Table caption="Firings" id="firings" size="lg">
-        <Tbody id="body"><Tr id="row" data-kiln="2"><Td>6</Td></Tr></Tbody>
+      <Table caption="Projects" id="projects" size="large">
+        <Tbody id="body"><Tr id="row" data-team="2"><Td>6</Td></Tr></Tbody>
       </Table>
     );
-    expect(screen.getByRole('table')).toHaveAttribute('id', 'firings');
-    expect(screen.getByRole('row')).toHaveAttribute('data-kiln', '2');
+    expect(screen.getByRole('table')).toHaveAttribute('id', 'projects');
+    expect(screen.getByRole('row')).toHaveAttribute('data-team', '2');
     expect(document.querySelector('#body')).toHaveClass('superui-tbody');
   });
 });
@@ -330,7 +330,7 @@ describe('Table — lines, height and pinned parts', () => {
 describe('Table — rows', () => {
   it('shows a selected and a marked row', () => {
     render(
-      <Table caption="Firings">
+      <Table caption="Projects">
         <Tbody><Tr isSelected><Td>5</Td></Tr><Tr isMarked><Td>6</Td></Tr></Tbody>
       </Table>
     );
@@ -342,8 +342,8 @@ describe('Table — rows', () => {
 
   it('says once that rows are loading', async () => {
     const { container } = render(
-      <Table caption="Firings" isLoading>
-        <Thead><Tr><Th scope="col">Kiln</Th><Th scope="col">Cone</Th></Tr></Thead>
+      <Table caption="Projects" isLoading>
+        <Thead><Tr><Th scope="col">Team</Th><Th scope="col">Tasks</Th></Tr></Thead>
         <Tbody><TableLoadingRows columns={2} rows={4} /></Tbody>
       </Table>
     );
@@ -355,13 +355,13 @@ describe('Table — rows', () => {
   });
 
   it('takes your words for loading', () => {
-    render(<Table caption="Firings"><Tbody><TableLoadingRows columns={1} labels={{ loading: 'Lädt' }} /></Tbody></Table>);
+    render(<Table caption="Projects"><Tbody><TableLoadingRows columns={1} labels={{ loading: 'Lädt' }} /></Tbody></Table>);
     expect(screen.getByText('Lädt')).toBeInTheDocument();
   });
 
   it('says over all columns why there are no rows', () => {
-    render(<Table caption="Firings"><Tbody><TableEmptyRow columns={3}>No firings yet</TableEmptyRow></Tbody></Table>);
-    expect(screen.getByRole('cell', { name: 'No firings yet' })).toHaveAttribute('colspan', '3');
+    render(<Table caption="Projects"><Tbody><TableEmptyRow columns={3}>No projects yet</TableEmptyRow></Tbody></Table>);
+    expect(screen.getByRole('cell', { name: 'No projects yet' })).toHaveAttribute('colspan', '3');
   });
 
   it('renders on a server', () => {

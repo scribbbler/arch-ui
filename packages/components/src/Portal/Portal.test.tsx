@@ -148,7 +148,7 @@ describe('Portal — theme', () => {
     const { rerender } = render(<ThemeProvider theme={light} accent="blue">{dialog}</ThemeProvider>);
     expect(wrapper()).toHaveAttribute('data-theme', 'light');
     expect(wrapper()).toHaveClass('superui-theme');
-    expect(wrapper().style.getPropertyValue('--radius-component-md')).toBe('2px');
+    expect(wrapper().style.getPropertyValue('--radius-component-medium')).toBe('2px');
 
     rerender(<ThemeProvider theme={light} accent="green">{dialog}</ThemeProvider>);
     expect(wrapper()).toHaveAttribute('data-accent', 'green');
@@ -157,7 +157,7 @@ describe('Portal — theme', () => {
     expect(wrapper()).toHaveAttribute('data-theme', 'dark');
     expect(wrapper()).toHaveClass('dark');
     expect(wrapper()).not.toHaveAttribute('data-accent');
-    expect(wrapper().style.getPropertyValue('--radius-component-md')).toBe('');
+    expect(wrapper().style.getPropertyValue('--radius-component-medium')).toBe('');
   });
 
   it('follows a theme that is added, changed and removed later, and keeps the content', async () => {

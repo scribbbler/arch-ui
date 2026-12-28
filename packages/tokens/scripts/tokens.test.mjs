@@ -64,7 +64,7 @@ test('dark has shadows of its own, and light gets its own back in a light part',
 test('a semantic token follows its primitive, so overriding the older name still works', () => {
   const root = rule(':root');
   for (const [name, link] of Object.entries({
-    'spacing-component-md': 'spacing-12', 'radius-component-md': 'radius-md', 'border-width-focus': 'border-width-medium',
+    'spacing-component-medium': 'spacing-12', 'radius-component-medium': 'radius-medium', 'border-width-focus': 'border-width-medium',
     'motion-semantic-duration-fast': 'motion-duration-fast', 'typography-family-body': 'typography-family-sans',
   })) {
     assert.equal(root.get(name), `var(--${link})`);

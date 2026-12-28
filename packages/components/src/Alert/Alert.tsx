@@ -44,7 +44,7 @@ export interface AlertProps {
    * When undefined, the default icon for the variant is used.
    */
   icon?: React.ReactNode;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<AlertLabels>;
   /** Additional CSS class names. */
   className?: string;
@@ -70,7 +70,7 @@ const defaultIcons: Record<AlertVariant, React.ReactNode> = {
  *
  * @example
  * <Alert variant="success" title="Saved" description="Your changes have been saved." />
- * <Alert variant="danger" title="Error" description="Something went wrong." onClose={() => setOpen(false)} />
+ * <Alert variant="danger" title="Your card was declined" description="Check the number, or use another card." onClose={() => setOpen(false)} />
  */
 const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   {
@@ -106,10 +106,18 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   const actionGroup = actions.length > 0 && (
     <span className="superui-alert__actions">
       {actions.map(({ text, onClick }) => (
-        <Button key={text} kind="tertiary" size="compact" className="superui-alert__action" onClick={onClick}>
+        <Button key={text} kind="tertiary" size="small" className="superui-alert__action" onClick={onClick}>
           {text}
         </Button>
       ))}
+    </span>
+  );
+
+  const body = (
+    <span className="superui-alert__body">
+      {title && <strong className="superui-alert__title">{title}</strong>}
+      {description && <span className="superui-alert__description">{description}</span>}
+      {actionPlacement === 'below' && actionGroup}
     </span>
   );
 
@@ -129,20 +137,18 @@ const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
           {resolvedIcon}
         </span>
       )}
-      <span className="superui-alert__body">
-        {title && (
-          <strong className="superui-alert__title">{title}</strong>
-        )}
-        {description && (
-          <span className="superui-alert__description">{description}</span>
-        )}
-        {actionPlacement === 'below' && actionGroup}
-      </span>
-      {actionPlacement === 'beside' && actionGroup}
+      {actionGroup && actionPlacement === 'beside' ? (
+        <span className="superui-alert__row">
+          {body}
+          {actionGroup}
+        </span>
+      ) : (
+        body
+      )}
       {showClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
           className="superui-alert__close"
           aria-label={mergedLabels.dismiss}

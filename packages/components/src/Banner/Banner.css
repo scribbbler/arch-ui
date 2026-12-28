@@ -8,7 +8,6 @@
   /* Both can shrink, so long text or a long action wraps instead of pushing the
      close button out of the banner. */
   grid-template-columns: min-content minmax(0, 1fr) fit-content(65%);
-  margin: var(--spacing-component-lg);
   border-radius: var(--banner-radius);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
@@ -33,8 +32,8 @@
 
 /* Only the built-in icons. An icon you pass in keeps its own size. */
 .superui-banner__status-icon {
-  inline-size: var(--size-icon-medium);
-  block-size: var(--size-icon-medium);
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
 /* ─── Picture ─────────────────────────────────────────────────────────────────── */
@@ -45,7 +44,7 @@
   block-size: var(--banner-picture-size);
   margin-block: var(--banner-padding);
   margin-inline-start: var(--banner-padding);
-  border-radius: var(--radius-component-sm);
+  border-radius: var(--radius-component-small);
   overflow: hidden;
 }
 
@@ -64,6 +63,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: var(--spacing-component-xsmall);
   padding-block: var(--banner-padding);
   padding-inline: var(--banner-gap) var(--banner-padding);
   overflow-wrap: anywhere;
@@ -75,16 +75,16 @@
 }
 
 .superui-banner__title {
-  font-weight: var(--typography-emphasis-strong);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 /* Lines the first word up with the text above. */
 .superui-banner__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--spacing-component-xs);
-  margin-block: var(--spacing-component-xs) calc(-1 * var(--spacing-component-xs));
-  margin-inline-start: calc(-1 * var(--spacing-component-sm));
+  gap: var(--spacing-component-xsmall);
+  margin-block: var(--spacing-component-xsmall) calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
 /* The close button then goes to the top, next to the first line. */
@@ -108,41 +108,54 @@
   padding-inline-end: var(--banner-padding);
 }
 
-.superui-banner__beside {
+/* Actions stand beside the text, until that gets too narrow. Then they wrap and go under it. */
+.superui-banner__row {
+  grid-column: 2 / 3;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--banner-gap);
+  justify-content: space-between;
+  column-gap: calc(var(--banner-padding) + var(--spacing-component-small));
+  row-gap: var(--spacing-component-medium);
   min-inline-size: 0;
+  padding-block: var(--banner-padding);
+  padding-inline: var(--banner-gap);
 }
 
-/* A narrow window has no room for actions beside the text, so there they go under it. */
-@media (width < 600px) {
-  .superui-banner:has(.superui-banner__beside) {
-    grid-template-columns: min-content minmax(0, 1fr) min-content;
-  }
+/* Without an icon, the text has the same space at the start as at the top. */
+.superui-banner__row:first-child {
+  padding-inline-start: var(--banner-padding);
+}
 
-  .superui-banner__trailing:has(.superui-banner__beside),
-  .superui-banner__trailing-button:has(.superui-banner__beside) {
-    display: contents;
-  }
+/* Without a close button, the actions have the same space at the end. */
+.superui-banner__row:last-child {
+  grid-column-end: 4;
+  padding-inline-end: var(--banner-padding);
+}
 
-  .superui-banner__beside {
-    grid-area: 2 / 2 / auto / -1;
-    flex-wrap: wrap;
-    gap: var(--spacing-component-xs);
-    /* Lines the first word up with the text above. */
-    padding-inline: calc(var(--banner-gap) - var(--spacing-component-sm)) var(--banner-padding);
-    margin-block: calc(var(--spacing-component-xs) - var(--banner-padding)) calc(var(--banner-padding) - var(--spacing-component-xs));
-  }
+.superui-banner .superui-banner__row > .superui-banner__message {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+  padding: 0;
+}
 
-  .superui-banner__message:first-child + .superui-banner__trailing .superui-banner__beside {
-    padding-inline-start: calc(var(--banner-padding) - var(--spacing-component-sm));
-  }
+/* The margins at the top and the bottom keep a banner with one line of text as high as without
+   actions. The one at the start lines the first word up with the text above. */
+.superui-banner__beside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xsmall) var(--banner-gap);
+  min-inline-size: 0;
+  margin-block: calc(-1 * var(--spacing-component-small));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
 
-  .superui-banner .superui-banner__beside + .superui-banner__close {
-    grid-area: 1 / 3;
-    margin-block-start: var(--banner-padding);
-    margin-inline-end: var(--banner-padding);
+/* On a phone they often go under it, and the close button stays next to the first line. */
+@media (width < 480px) {
+  .superui-banner__row + .superui-banner__trailing .superui-banner__trailing-button {
+    align-items: flex-start;
+    padding-block-start: var(--banner-padding);
   }
 }
 
@@ -150,7 +163,7 @@
 
 .superui-banner .superui-banner__action {
   flex-shrink: 1;
-  padding: var(--spacing-component-xs) var(--spacing-component-sm);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
   font-weight: var(--typography-emphasis-strong);
@@ -181,14 +194,13 @@
   color: inherit;
 }
 
-/* A larger area to press than the button you see. */
+/* A larger area to press than the button you see. It ends before anything beside it. */
 .superui-banner .superui-banner__close::before {
   content: '';
   position: absolute;
   inset: 50% auto auto 50%;
-  inline-size: var(--size-target-minimum);
-  block-size: var(--size-target-minimum);
-  min-block-size: 0;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
   transform: translate(-50%, -50%);
 }
 
@@ -205,7 +217,7 @@
 
 .superui-banner--info {
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
 .superui-banner--info .superui-banner__icon {
@@ -216,7 +228,7 @@
 
 .superui-banner--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
 .superui-banner--success .superui-banner__icon {
@@ -227,7 +239,7 @@
 
 .superui-banner--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
 .superui-banner--warning .superui-banner__icon {
@@ -238,7 +250,7 @@
 
 .superui-banner--danger {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
 .superui-banner--danger .superui-banner__icon {

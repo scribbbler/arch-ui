@@ -78,7 +78,7 @@
     "skeleton-bg",
     "skeleton-bg-highlight",
     "skeleton-radius",
-    "spacing-component-sm"
+    "spacing-component-small"
   ],
   "subcomponents": {
     "SkeletonGroup": "Shows a placeholder until the content is there, and tells screen readers. Props: isLoading, placeholder, children, isAnnounced, labels."

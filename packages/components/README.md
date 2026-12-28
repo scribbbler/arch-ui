@@ -13,7 +13,7 @@ import { AppProvider, Button } from '@superuikit/components';
 export function App() {
   return (
     <AppProvider>
-      <Button>Book a class</Button>
+      <Button>Add item</Button>
     </AppProvider>
   );
 }

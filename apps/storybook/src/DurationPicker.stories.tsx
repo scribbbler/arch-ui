@@ -5,7 +5,7 @@ const meta = {
   title: 'Input and Selection/DurationPicker',
   component: DurationPicker,
   args: { 'aria-label': 'Class length', defaultValue: 90 },
-  argTypes: { size: { control: 'select', options: ['compact', 'default', 'large'] } },
+  argTypes: { size: { control: 'select', options: ['small', 'medium', 'large'] } },
 } satisfies Meta<typeof DurationPicker>;
 
 export default meta;

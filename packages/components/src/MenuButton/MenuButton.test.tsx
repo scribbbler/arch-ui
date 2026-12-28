@@ -119,7 +119,7 @@ describe('MenuButton — closing', () => {
 
   it('leaves a dialog around it open', async () => {
     const onClose = vi.fn();
-    render(<Dialog isOpen onClose={onClose} title="Class"><MenuButton items={items}>Actions</MenuButton></Dialog>);
+    render(<Dialog isOpen onClose={onClose} title="Order"><MenuButton items={items}>Actions</MenuButton></Dialog>);
     await userEvent.click(button());
     await userEvent.keyboard('{Escape}');
     expect(menu()).not.toBeInTheDocument();

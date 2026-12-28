@@ -10,16 +10,17 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
-import { Code } from '../../../../packages/components/src/Code';
-import { Display } from '../../../../packages/components/src/Display';
-import { Grid } from '../../../../packages/components/src/Grid';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Label } from '../../../../packages/components/src/Label';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
-import { Stack } from '../../../../packages/components/src/Stack';
+import Anatomy from '@site/src/components/Anatomy';
+import {
+  DisplayStyles,
+  HeadingStyles,
+  NumberWidths,
+  ParagraphStyles,
+  TextAnatomy,
+  hierarchyParts,
+  introParts,
+} from '@site/src/components/Figures/TypeFigures';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample } from '@site/src/components/Samples';
 
 <PageHeader />
 
@@ -28,56 +29,44 @@ Looking for what to write, not how it looks? Go to [Writing](/foundations/writin
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample>
-  <Stack gap="spacing-component-sm">
-    <Heading level={2} size="medium">Throw your first bowl</Heading>
-    <Paragraph>Two hours at the wheel, with a teacher next to you. We bring the clay.</Paragraph>
-    <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
-  </Stack>
-</Sample>
+<Anatomy title="A short text" drawings={introParts} />
 
-Big and bold says what it is about. Plain text explains. Small text adds a detail.
+## Anatomy
+
+<TextAnatomy />
 
 ## Types
 
 | Type | Choose it for |
 |------|---------------|
-| **Heading** | The name of a page or a part of it |
+| **Heading** | The name of a page or a section |
 | **Paragraph** | Sentences. Not sure which to pick? Start here. |
 | **Label** | A few words on their own, like a name or a date |
 | **Display** | One very large line, on a page that welcomes people |
 
 ### Heading
 
-<Sample>
-  <Heading level={3} size="large">Large, for a page</Heading>
-  <Heading level={3} size="small">Small, for a part of it</Heading>
-  <Heading level={3} size="xsmall">Extra small, for a card</Heading>
-</Sample>
+<TokenFigure name="HeadingStyles" tokens="typography-scale-heading-*" />
 
 ### Paragraph
 
-<Sample>
-  <Paragraph size="large">Large, for the first lines of a page.</Paragraph>
-  <Paragraph>Medium, for almost everything.</Paragraph>
-  <Paragraph size="small">Small, for notes and help.</Paragraph>
-  <Paragraph size="xsmall">Extra small, for the fine print.</Paragraph>
-</Sample>
+<TokenFigure name="ParagraphStyles" tokens="typography-scale-paragraph-*" />
 
 ### Display
 
-<Sample><Display size="xsmall">Make it by hand</Display></Sample>
+<TokenFigure name="DisplayStyles" tokens="typography-scale-display-*" />
 
 ### Monospaced numbers
 
-<Sample>
-  <Label isMono>18:45</Label>
-  <Label isMono>09:11</Label>
-</Sample>
+<NumberWidths />
 
 Here every letter and number is equally wide, so prices and times line up.
 
 ## Guidelines
+
+### Hierarchy
+
+<Anatomy title="A page" drawings={hierarchyParts} />
 
 ### Number of sizes
 
@@ -94,7 +83,7 @@ Put less space below a heading than above it. People then see what belongs toget
 ## Best practices
 
 - **Use a smaller size on phones.** Text doesn't shrink by itself, and a very large line can fill the whole screen.
-- **Keep extra small text for details.** It is hard to read, so never use it for something people need.
+- **Keep XSmall text for details.** It is hard to read, so never use it for something people need.
 - **Load our font.** Without it, people see the font of their own device. This is for the person building the page.
 
 ## Accessibility
@@ -112,11 +101,11 @@ Put less space below a heading than above it. People then see what belongs toget
 import '@superuikit/tokens/css';
 import { Heading, Label, Paragraph, Stack } from '@superuikit/components';
 
-export function ClassIntro() {
+export function ProjectIntro() {
   return (
-    <Stack gap="spacing-component-sm">
-      <Heading level={2} size="medium">Throw your first bowl</Heading>
-      <Paragraph>Two hours at the wheel, with a teacher next to you.</Paragraph>
+    <Stack gap="spacing-component-small">
+      <Heading level={2} size="medium">Plan your first project</Heading>
+      <Paragraph>Add the tasks, invite your team and choose a date.</Paragraph>
       <Label size="small" color="color-text-subtle">Saturday, 10 in the morning</Label>
     </Stack>
   );
@@ -127,7 +116,7 @@ export function ClassIntro() {
 
 - Use the components. Never set a font size yourself.
 - Set `level` on `Heading` from the outline of the page, and `size` from how it should look.
-- Use `HeadingSection` when a part can move. Headings inside it go one level down.
+- Use `HeadingSection` when a section can move. Headings inside it go one level down.
 - Always load Inter yourself. See [Installation](/get-started/set-it-up).
 - In your own CSS, use all four values of a size together.
 
@@ -147,7 +136,7 @@ export function ClassIntro() {
 ### Custom CSS
 
 ```css
-.class-note {
+.project-note {
   font-family: var(--typography-family-body);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -160,10 +149,10 @@ export function ClassIntro() {
 
 ```tsx
 <Heading level={2} isMono>$1,234.00</Heading>
-<Label isMono>18:45</Label>
+<Label isMono>6:45 PM</Label>
 ```
 
-If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The words then keep their usual look.
+If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The letters then keep their usual width.
 
 ## Sizes
 
@@ -177,7 +166,7 @@ Letters / line, in pixels:
 | Label | | | 18 / 24 | 16 / 20 | 14 / 16 | 12 / 16 |
 
 - **Weight:** 700 for display and headings, 500 for labels, 400 for paragraphs.
-- **Code:** 14 / 20 for `code-md`, 12 / 20 for `code-sm`.
+- **Code:** 14 / 20 for `code-small`, 12 / 20 for `code-xsmall`.
 - **Heading without a `size`:** level 1 is `xxlarge`, level 2 `xlarge`, and so on to level 6 with `xsmall`.
 - **Without a `size`:** `Paragraph` and `Label` are `medium`, `Display` is `large`.
 

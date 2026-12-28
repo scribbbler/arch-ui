@@ -5,7 +5,7 @@ import './Badge.css';
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type BadgeVariant = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
-export type BadgeSize = 'sm' | 'md';
+export type BadgeSize = 'small' | 'medium';
 /** 'top', 'bottom', 'left' and 'right' are the middle of that edge. Left and right swap from right to left. */
 export type BadgePlacement =
   | 'topRight'
@@ -22,7 +22,7 @@ export type BadgeEmphasis = 'soft' | 'strong';
 export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 'content'> {
   /** Colour palette variant. Defaults to 'neutral'. */
   variant?: BadgeVariant;
-  /** Size of the badge. Defaults to 'md'. */
+  /** Size of the badge. Defaults to 'medium'. */
   size?: BadgeSize;
   /**
    * When true, renders a small circular dot indicator instead of text.
@@ -76,12 +76,12 @@ export interface BadgeProps extends Omit<React.HTMLAttributes<HTMLSpanElement>, 
  * @example
  * <Badge variant="success">Active</Badge>
  * <Badge variant="danger" dot aria-label="Error" />
- * <Badge variant="info" size="sm">3</Badge>
+ * <Badge variant="info" size="small">3</Badge>
  */
 const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   {
     variant = 'neutral',
-    size = 'md',
+    size = 'medium',
     dot = false,
     placement,
     isInside = false,
@@ -102,6 +102,10 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   const isNumber = typeof given === 'number' || (typeof given === 'string' && /^\d+$/.test(given));
   const resolvedContent = max !== undefined && isNumber && Number(given) > max ? `${max}+` : given;
 
+  const isSingle =
+    (typeof resolvedContent === 'number' || typeof resolvedContent === 'string') &&
+    String(resolvedContent).length === 1;
+
   /* The offset is measured by whoever uses the badge, so it can't be in the stylesheet. */
   const rootStyle = offset
     ? ({
@@ -118,6 +122,7 @@ const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
     `superui-badge--${variant}`,
     `superui-badge--${size}`,
     dot && 'superui-badge--dot',
+    !dot && isSingle && 'superui-badge--single',
     placement && 'superui-badge--placed',
     placement && `superui-badge--${placement}`,
     placement && isInside && 'superui-badge--inside',

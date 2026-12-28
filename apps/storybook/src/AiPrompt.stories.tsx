@@ -7,7 +7,7 @@ const meta = {
   title: 'AI/AiPrompt',
   component: AiPrompt,
   args: {
-    label: 'Ask about classes, wheels or glazes',
+    label: 'Ask about orders, invoices or your account',
     note: 'AI can make mistakes. Check what matters.',
     onSend: noop,
     onStop: noop,
@@ -18,14 +18,14 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
-export const WithText: Story = { args: { defaultValue: 'Which class is best for a beginner?' } };
+export const WithText: Story = { args: { defaultValue: 'Where is my order?' } };
 export const Working: Story = { args: { isWorking: true } };
 export const LongText: Story = {
-  args: { defaultValue: 'I made six mugs last week.\nTwo have a crack near the handle.\nWhat did I do wrong?\n\nThe clay was quite wet.\nI joined the handles on the same day.\nThen they dried by the window.\nIt was sunny.\nShould I cover them?' },
+  args: { defaultValue: 'I ordered six chairs last week.\nTwo have a scratch near the back.\nWhat should I do?\n\nThe box was not damaged.\nI opened it on the same day.\nI still have the box.\nI can send photos.\nShould I return them?' },
 };
 export const Disabled: Story = { args: { disabled: true } };
 
-const questions = ['Which class is best for a beginner?', 'How long does a firing take?', 'Is the blue glaze safe for food?'];
+const questions = ['Where is my order?', 'How long does delivery take?', 'Can I still change my address?'];
 
 export const Suggestions: Story = {
   render: () => <AiSuggestions label="Try asking" items={questions} onSelect={noop} />,

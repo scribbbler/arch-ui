@@ -2,67 +2,101 @@
 sidebar_label: Accordion
 title: "Accordion"
 description: "An accordion is a list of titles that people open to read more."
-instead: "Switching between parts of the same size? Use [tabs](/components/tabs)."
+instead: "Switching between sections of the same size? Use [tabs](/components/tabs)."
 keywords: [faq, collapse, expand, disclosure]
 hide_title: true
 ---
 
-import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
 import { Accordion } from '../../../../packages/components/src/Accordion';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const care = [{title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees. Let it warm up with the oven.'}, {title: 'How do I wash it?', content: 'By hand, with warm water.'}, {title: 'What if it breaks?', content: 'Bring it in. We repair it with gold.'}];
-
-export const visit = [{title: 'Where do I park?', content: 'Behind the studio, for free.'}, {title: 'What do I wear?', content: 'Something that can get dirty.'}, {title: 'Can I bring a friend?', content: 'Yes. Book two places.'}];
-
-export const firing = [{title: 'When is the kiln on?', content: 'On Tuesday and Friday.'}, {title: 'How long does it take?', content: 'Two days, with the time to cool down.'}, {title: 'Who loads the kiln?', content: 'We do. Leave your pots on the shelf.'}];
-
-export const OpenAll = () => {
-  const [open, setOpen] = useState([]);
-  const isAll = open.length === firing.length;
-  return (
-    <>
-      <Button kind="tertiary" size="compact" onClick={() => setOpen(isAll ? [] : [0, 1, 2])}>{isAll ? 'Close all' : 'Open all'}</Button>
-      <Accordion allowMultiple arrowPlacement="start" items={firing} expanded={open} onChange={setOpen} />
-    </>
-  );
-};
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import { Care, Delivery, OpenAll, Settings, TitleStates, TYPES } from '@site/src/samples/accordion';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Accordion defaultExpanded={[0]} headingLevel={2} items={care} /></Demo>
+<Sample><Care /></Sample>
+
+**Common alternative names**
+
+FAQ, collapse, expander, disclosure
+
+## Anatomy
+
+Each item has a header people press, an arrow, and the content below it. The arrow can also be before the title.
+
+### Iconography
+
+The arrow points down when a section is closed, and up when it is open. It is at the end of every title, or at the start of every title.
+
+### Shape
+
+An accordion has lines and no corners. An inset one is a box with round corners.
+
+## Usage
 
 Titles people open to read more. It keeps a long page short.
 
-## Types
+### Types
 
-| Type | When to use |
-|------|-------------|
-| **Default** | It is part of a page, like common questions. |
-| **Inset** | It stands on its own, next to cards or forms. |
-| **Compact** | Space is short, like in a side panel. |
+<div className="docs-variants docs-variants--wide">
 
-<Demo><Accordion variant="inset" size="compact" items={visit} /></Demo>
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <ExamplePicture label="A default accordion"><Accordion items={TYPES} /></ExamplePicture> | It is part of a page, like common questions. |
+| **Inset** | <ExamplePicture label="An inset accordion"><Accordion variant="inset" items={TYPES} /></ExamplePicture> | It stands on its own, next to cards or forms. |
+| **Compact** | <ExamplePicture label="A compact accordion"><Accordion density="compact" items={TYPES} /></ExamplePicture> | Space is short, like in a side panel. |
 
-## When to use something else
+</div>
+
+### When to use
+
+- A page has several topics, and most people need only one or two.
+- The titles alone help people decide what to read.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
-| Switch between parts of the same size | [Tabs](/components/tabs) |
+| Switch between sections of the same size | [Tabs](/components/tabs) |
 | Open folders inside folders | [Tree view](/components/tree-view) |
 | Read everything | Headings and text |
 
 ## Behavior
+
+### States
+
+<NamedSamples columns={3} items={TitleStates} />
+
+| State | What people see |
+|-------|-----------------|
+| **Closed** | A title with an arrow that points down. |
+| **Open** | The arrow points up, and the text is below the title. |
+| **Hover** | A soft gray background, when people use a mouse. |
+| **Focus** | A blue ring inside the edge. It shows where the keyboard is. |
+| **Pressed** | A stronger gray background. |
+| **Disabled** | A faded gray title. The section can't be opened. |
+
+### Width
+
+An accordion is as wide as the room it gets.
+
+### Wrapping and truncation
+
+A long title goes on in the next line. The arrow stays in the middle beside it. A long text makes the page longer, and never scrolls inside its section.
+
+### Touch targets
+
+People can press the whole row, not only the words or the arrow.
+
+### Motion
+
+A section opens smoothly, and the arrow turns. If someone has asked their device to reduce motion, both happen at once.
 
 ### Several open sections
 
@@ -72,7 +106,7 @@ By default, opening one section closes the other. If people need two at once, le
 
 With many sections, a button that opens them all helps people who want to search, print or read on.
 
-<Demo><OpenAll /></Demo>
+<Sample><OpenAll /></Sample>
 
 ### Open by default
 
@@ -80,27 +114,43 @@ If most people come for one answer, show it right away.
 
 ## Best practices
 
-- **Keep what people need in view.** Prices and deadlines don't belong in a closed section.
-- **Use one level.** In an accordion inside an accordion, people get lost.
+- **Let the page grow with a long text.** Never put a box that scrolls into a section.
+- **Keep all arrows on the same side.** The accordion does this by itself.
 
 ## Accessibility
 
 Each title is a heading, so people can jump between them. Set the level to fit the page.
 
+## Examples
+
+### Narrow
+
+Settings on a phone, in a box of their own.
+
+<Sample isPhone><Settings /></Sample>
+
+### Wide
+
+Questions about an order, in a box with small rows.
+
+<Sample><Delivery /></Sample>
+
 ## Related components
 
-- [Tabs](/components/tabs): switches between parts of one page
+- [Tabs](/components/tabs): switches between sections of one page
 - [Card](/components/card): things that belong together, in one box
 - [Tree view](/components/tree-view): folders inside folders
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Each item has a header people press, an arrow, and the content below it. An icon before the title is optional.
+### Sizes
 
-## Sizes
+A title with two lines makes its row higher.
+
+### Spacing
 
 <SpecTable
   label="Size"
@@ -109,15 +159,12 @@ Each item has a header people press, an arrow, and the content below it. An icon
     Compact: '.superui-accordion.superui-accordion--compact',
   }}
   columns={{
-    'Header, above and below': '.superui-accordion__trigger => padding-block',
-    'Header, sides': '.superui-accordion__trigger => padding-inline',
-    Title: '.superui-accordion__trigger => font-size',
-    Arrow: '.superui-accordion__arrow => inline-size',
-    Content: '.superui-accordion__content => font-size',
+    'Title, above and below': '.superui-accordion__trigger => padding-block',
+    'Below the text': '.superui-accordion__content => padding-block-end',
   }}
 />
 
-## Shapes
+### Corners
 
 <SpecTable
   label="Type"
@@ -131,27 +178,68 @@ Each item has a header people press, an arrow, and the content below it. An icon
   }}
 />
 
-## Colors
+### Timing
+
+| What | How long |
+|------|----------|
+| **A section opens or closes** | 200ms |
+
+## Type and color
 
 <SpecTable
   label="Part"
   rows={{
-    Content: '.superui-accordion__content',
-    Icon: '.superui-accordion__icon',
+    Title: '.superui-accordion__trigger',
+    Text: '.superui-accordion__content',
   }}
   columns={{
-    Text: 'color',
+    Color: 'color',
+    'Font size': 'font-size',
+    Weight: 'font-weight ?? Regular',
   }}
 />
 
-## Tokens
+<SpecTable
+  label="Part"
+  rows={{
+    Arrow: '.superui-accordion__icon',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
 
-<TokenTable />
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-accordion__trigger',
+    Hover: '.superui-accordion__trigger:hover:not([aria-disabled="true"])',
+    Pressed: '.superui-accordion__trigger:active:active:not([aria-disabled="true"])',
+    Disabled: '.superui-accordion__trigger[aria-disabled="true"]',
+  }}
+  columns={{
+    Title: 'color ?? No change',
+    Background: 'background-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The title of the section |
+| **Role** | A button in a heading |
+| **State** | If the section is open or closed |
+| **Open section** | A region with the title as its name |
+| **Closed section** | Nothing, until people open it |
+| **Arrow** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 Write each title so that people know what's inside before they open it.
 
@@ -167,40 +255,6 @@ Write each title so that people know what's inside before they open it.
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Accordion } from '@superuikit/components';
-
-export function CareTips() {
-  return (
-    <Accordion
-      allowMultiple
-      items={[
-        { title: 'Can I use it in the oven?', content: 'Yes, up to 200 degrees.' },
-        { title: 'How do I wash it?', content: 'By hand, with warm water.' },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Set `headingLevel` to one more than the heading above.
-- Never put another `Accordion` in `content`.
-- `onChange` gives the open sections as texts, such as `['0', '2']`.
-
-## Examples
-
-```tsx
-const [open, setOpen] = useState<string[]>([]);
-
-<Button onClick={() => setOpen(['0', '1', '2'])}>Open all</Button>
-<Accordion allowMultiple items={tips} expanded={open} onChange={setOpen} />
-```
-
 ## Props
 
 | Prop | Type | Default | Description |
@@ -211,7 +265,7 @@ const [open, setOpen] = useState<string[]>([]);
 | `expanded` | `ReadonlyArray<number \| string>` |  | The open sections, when your app keeps them. Change it in onChange, whose texts can go straight in here. |
 | `disabled` | `boolean` | `false` | When true, all accordion panels are disabled and cannot be toggled. |
 | `onChange` | `(expandedItems: string[]) => void` |  | Called when the set of expanded items changes. Receives indices of expanded items as string array. |
-| `size` | `'default' \| 'compact'` | `'default'` | 'compact' has smaller text and less space, for settings and side panels. |
+| `density` | `'default' \| 'compact'` | `'default'` | 'compact' has smaller text and less space, for settings and side panels. |
 | `variant` | `'default' \| 'inset'` | `'default'` | 'inset' draws one box with round corners around the sections. |
 | `arrowPlacement` | `'start' \| 'end'` | `'end'` | start puts the arrow before the title. |
 | `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level of the titles in the page outline. |
@@ -219,17 +273,67 @@ const [open, setOpen] = useState<string[]>([]);
 
 Each item has a `title`, `content`, and an optional `disabled`.
 
-## Keyboard and screen readers
+## Basic usage
 
-- Each title is a button in a heading, with `aria-expanded`. Each panel is a region with the title as its name.
-- What is in a closed section can't get focus.
+Two questions with their answers. Both can be open.
 
-| Key | Result |
+```tsx
+import '@superuikit/tokens/css';
+import { Accordion } from '@superuikit/components';
+
+export function CareTips() {
+  return (
+    <Accordion
+      allowMultiple
+      items={[
+        { title: 'Can I leave it outside?', content: 'Yes, all year.' },
+        { title: 'How do I clean it?', content: 'With a soft cloth and warm water.' },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Set `headingLevel` to one more than the heading above.
+- Never put another `Accordion` in `content`.
+- `onChange` gives the open sections as texts, such as `['0', '2']`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Inset | `variant="inset"` |
+| Compact | `density="compact"` |
+
+### A button that opens all
+
+```tsx
+const [open, setOpen] = useState<string[]>([]);
+
+<Button onClick={() => setOpen(['0', '1', '2'])}>Open all</Button>
+<Accordion allowMultiple items={tips} expanded={open} onChange={setOpen} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
 |-----|--------|
 | `Tab` | Moves to the next title, or into an open section |
 | `Enter`, `Space` | Opens or closes |
-| Up and down arrows | Move between titles |
+| `Up arrow`, `Down arrow` | Move between titles |
 | `Home`, `End` | Move to the first or last title |
+
+## Accessibility implementation
+
+- Each title is a button in a heading, with `aria-expanded`. An open panel is a region with the title as its name.
+- What is in a closed section can't get focus.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

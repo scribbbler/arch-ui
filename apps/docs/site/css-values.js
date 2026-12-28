@@ -148,12 +148,14 @@ function readSelector(selector) {
 }
 
 const toKey = (token) => token.replace(/["'\s]/g, '');
+/** `:has(option)` counts when the element is written with the same words. */
+const toName = ({ token, inside }) => toKey(inside === undefined ? token : `${token}(${inside})`);
 
 /**
  * An element with the ones around it, from `.superui-card .superui-card__title:hover`. What isn't
  * named isn't true, so a rule with `:not(:disabled)` counts and one with `:disabled` doesn't.
  */
-const readElement = (selector) => readSelector(selector).map(({ tests }) => new Set(tests.map(({ token }) => toKey(token))));
+const readElement = (selector) => readSelector(selector).map(({ tests }) => new Set(tests.map(toName)));
 
 /** `[1, 2, 0]` for how much a selector counts, or undefined when it isn't about this element. */
 function match(steps, chain) {
@@ -174,8 +176,10 @@ function match(steps, chain) {
       if (token === ':not' ? found.length : !found.length) return undefined;
       if (token !== ':where') add((token === ':not' ? options.map(weigh) : found).sort(compare).at(-1));
     } else if (token === '*') continue;
-    else if (inside !== undefined) return undefined;
-    else if (element.has(toKey(token))) add(weighToken(token));
+    else if (inside !== undefined) {
+      if (token !== ':has' || !element.has(toName({ token, inside }))) return undefined;
+      add(splitCommas(inside).map((part) => weigh(readSelector(part))).sort(compare).at(-1));
+    } else if (element.has(toKey(token))) add(weighToken(token));
     else return undefined;
   }
   if (steps.length === 1) return weight;
@@ -308,15 +312,28 @@ function lookUp(folders, element, property) {
   return { text: texts.join(' '), tokens: [...new Set(answers.flatMap((answer) => answer?.tokens ?? []))] };
 }
 
+/** Every `[property, value]` in the CSS of `folders`. */
+const listDeclarations = (folders) =>
+  folders.flatMap((folder) => {
+    const css = getRules(folder).css.replace(/\/\*[\s\S]*?\*\//g, '');
+    return [...css.matchAll(/(?<=[{;]\s*)([\w-]+)\s*:\s*([^;{}]+)/g)].map(([, property, value]) => [property, value]);
+  });
+
+/** What a property is for. A variable such as `--superui-floating-bg` stands for the properties that use it. */
+function followProperty(property, declarations, seen = []) {
+  if (!property.startsWith('--')) return [property];
+  if (seen.includes(property)) return [];
+  const users = declarations.filter(([, value]) => new RegExp(`var\\(${property}(?![\\w-])`).test(value));
+  return users.flatMap(([user]) => followProperty(user, declarations, [...seen, property]));
+}
+
 /** Every token in the CSS of `folders`, with the properties it is used for. */
 function listTokens(folders) {
   const found = new Map();
-  for (const folder of folders) {
-    const css = getRules(folder).css.replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const [, property, value] of css.matchAll(/(?<=[{;]\s*)([\w-]+)\s*:\s*([^;{}]+)/g)) {
-      for (const [, name] of value.matchAll(/var\(--([\w-]+)/g)) {
-        if (TOKENS[name]) found.set(name, new Set([...(found.get(name) ?? []), property]));
-      }
+  const declarations = listDeclarations(folders);
+  for (const [property, value] of declarations) {
+    for (const [, name] of value.matchAll(/var\(--([\w-]+)/g)) {
+      if (TOKENS[name]) found.set(name, new Set([...(found.get(name) ?? []), ...followProperty(property, declarations)]));
     }
   }
   return [...found]
@@ -324,6 +341,13 @@ function listTokens(folders) {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** `[name, value]` of one token, or of all that start with what is before the `*`. */
+function findTokens(question) {
+  const names = Object.keys(TOKENS).filter((name) => (question.endsWith('*') ? name.startsWith(question.slice(0, -1)) : name === question));
+  if (!names.length) throw new Error(`there is no token ${question}`);
+  return names.map((name) => [name, String(TOKENS[name].$value)]);
+}
+
 const isColorToken = (name) => TOKENS[name]?.$type === 'color';
 
-export { isColorToken, listTokens, lookUp };
+export { findTokens, isColorToken, listTokens, lookUp };

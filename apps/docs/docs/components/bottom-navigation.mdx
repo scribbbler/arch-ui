@@ -7,70 +7,110 @@ keywords: [tab bar, phone menu]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { BottomNavigation } from '../../../../packages/components/src/BottomNavigation';
-import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
-import { HomeIcon } from '@superuikit/icons/HomeIcon';
-import { MailIcon } from '@superuikit/icons/MailIcon';
-import { PersonIcon } from '@superuikit/icons/PersonIcon';
-import { SettingsIcon } from '@superuikit/icons/SettingsIcon';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-lg)', padding: 'var(--spacing-component-xl)', margin: 'var(--spacing-component-lg) 0', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-lg)'}}>{children}</div>
-);
-
-export const Bar = ({ items, ...props }) => {
-  const [key, setKey] = useState('home');
-  const all = [
-    { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
-    { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
-    { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
-    { key: 'you', label: 'You', icon: <PersonIcon />, badge: true },
-    { key: 'settings', label: 'Settings', icon: <SettingsIcon /> },
-  ];
-  return <div style={{width: '100%', maxWidth: 390}}><BottomNavigation aria-label="Kiln Street app" items={all.slice(0, items)} activeKey={key} onChange={setKey} {...props} /></div>;
-};
+import { Sample } from '@site/src/components/Samples';
+import { AppScreen, Bar } from '@site/src/samples/bottom-navigation';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Bar items={3} /></Demo>
+<Sample isPhone><Bar name="Example app" items={3} /></Sample>
 
-## Number of places
+**Common alternative names**
 
-Three to five places fit well. With more, the last one is More. It opens a list with the rest.
+Bottom bar, tab bar, bottom app bar
 
-<Demo><Bar items={5} maxItems={4} /></Demo>
+## Anatomy
 
-## When to use something else
+A row of places, each with an icon and a word under it. A badge can sit on the icon.
+
+### Iconography
+
+Every place has an icon. Fill the icon of the current place, so it's clear at a glance.
+
+## Usage
+
+The main places of a phone app, close to the thumb. The bar is on every page, so people can switch at any time.
+
+### When to use
+
+- Your app has three to five places that matter equally.
+- People switch between them often.
+- Most people use the app on a phone.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | A menu on a wide screen | [Side navigation](/components/side-navigation) or [Top navigation](/components/top-navigation) |
-| Parts of one page | [Tabs](/components/tabs) |
-| Something to do, such as Book | [Button](/components/button) |
+| Sections of one page | [Tabs](/components/tabs) |
+| Something to do, such as New message | [Button](/components/button) |
 
 ## Behavior
 
-- Put the place people visit most first.
-- Use a number when it helps, such as unread messages. Use a dot when "something is new" is enough.
-- Fill the icon of the current place, so it's clear at a glance.
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A gray icon with a gray word. |
+| **Hover** | The icon and the word get the normal text color, when people use a mouse. |
+| **Focus** | A blue ring around the icon and the word. It shows where the keyboard is. |
+| **Current place** | The icon and the word have the normal text color. The icon can also be filled. |
+
+### Width
+
+The bar is as wide as the screen. Every place gets the same room.
+
+### Wrapping and truncation
+
+A word stays on one line and is never cut off, so keep it short. In the list behind More, a long name can go on in the next line.
+
+### Touch targets
+
+Each place can be pressed anywhere between its neighbors, not only on the icon.
+
+### Number of places
+
+Three to five places fit well. Your team can set how many show. The last one is then More, and it opens a list with the rest.
+
+<Sample><Bar name="Example app with More" items={5} maxItems={4} /></Sample>
+
+### Badges
+
+Use a number when it helps, such as unread messages. Use a dot when "something is new" is enough. When something is new behind More, More gets a dot too.
 
 ## Best practices
 
-- **Give every place a word.** With icons alone, people guess wrong.
+- **Put the place people visit most first.**
 - **Use few badges.** If all places ask for attention, none gets it.
 - **Keep the main places out of More.** Many people never open it.
+
+### Purpose
+
+### Placement
+
+### Icons
+
+### Feedback
 
 ## Accessibility
 
 - A screen reader says the badge together with the name, and says which place is the current one.
 - Leave room at the end of the page, so the bar never covers the last line.
+
+## Examples
+
+### Messages
+
+Two messages are new, and the bar says so. Press another place and come back.
+
+<Sample isPhone>
+  <AppScreen />
+</Sample>
 
 ## Related components
 
@@ -81,11 +121,40 @@ Three to five places fit well. With more, the last one is More. It opens a list 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A row of places, each with an icon and a word under it. A badge can sit on the icon.
+### Sizes
 
-## Sizes
+<SpecTable
+  label="Part"
+  rows={{
+    'Row in the More list': '.superui-bottom-navigation__row',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size',
+    'Space after the icon': 'gap',
+  }}
+/>
+
+A dot is 8px, and a number is at least 16px wide.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-bottom-navigation__list',
+    Item: '.superui-bottom-navigation__item',
+  }}
+  columns={{
+    'Space between': 'gap ?? None',
+    'Side padding': 'padding-inline ?? None',
+  }}
+/>
+
+There are 12px above the icons and below the words. On a phone with a line at the bottom, there is as much room as the line needs.
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -105,20 +174,6 @@ A row of places, each with an icon and a word under it. A badge can sit on the i
   rows={{
     Bar: '.superui-bottom-navigation__list',
     Item: '.superui-bottom-navigation__item',
-  }}
-  columns={{
-    'Space between': 'gap ?? None',
-    'Side padding': 'padding-inline ?? None',
-  }}
-/>
-
-## Colors
-
-<SpecTable
-  label="Part"
-  rows={{
-    Bar: '.superui-bottom-navigation__list',
-    Item: '.superui-bottom-navigation__item',
     Badge: '.superui-bottom-navigation__badge',
   }}
   columns={{
@@ -127,57 +182,46 @@ A row of places, each with an icon and a word under it. A badge can sit on the i
   }}
 />
 
-## Tokens
+### Colors by state
 
-<TokenTable />
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-bottom-navigation__item',
+    Hover: '.superui-bottom-navigation__item:hover',
+    'Current place': '.superui-bottom-navigation__item.superui-bottom-navigation__item--active',
+  }}
+  columns={{
+    'Icon and word': 'color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the bar** | "Bottom navigation", or the name you give it |
+| **Name of a place** | Its word |
+| **Role** | A link or a button, in a navigation |
+| **Badge** | The number after the word. For a dot, "something new". |
+| **Current place** | That it is the current page |
+| **More** | That it opens a dialog, and if it is open |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 - Use one word for each place. It sits under a small icon, on a small screen.
 - Name places after what is there, not after what people do.
 
 | Instead of | Write |
 |------------|-------|
-| My upcoming bookings | Your dates |
+| My upcoming meetings | Calendar |
 | Notifications center | Messages |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { BottomNavigation } from '@superuikit/components';
-import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
-import { HomeIcon } from '@superuikit/icons/HomeIcon';
-import { MailIcon } from '@superuikit/icons/MailIcon';
-
-export function AppBar() {
-  const [place, setPlace] = useState('home');
-  return (
-    <BottomNavigation
-      activeKey={place}
-      onChange={setPlace}
-      items={[
-        { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
-        { key: 'dates', label: 'Your dates', icon: <CalendarMonthIcon /> },
-        { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always put the bar at the bottom of the screen yourself. It has no position of its own.
-- Use `href` when each place has an address. Set `linkComponent` to the link of your router.
-- Set `maxItems={5}` when there can be more than five items.
 
 ## Props
 
@@ -200,11 +244,79 @@ export function AppBar() {
 | `badge` | `string \| number \| boolean` | `true` is a dot |
 | `href` | `string` | Makes the item a link |
 
-## Keyboard and screen readers
+## Basic usage
+
+A bar with three places. Your app keeps the current one.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { BottomNavigation } from '@superuikit/components';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { HomeIcon } from '@superuikit/icons/HomeIcon';
+import { MailIcon } from '@superuikit/icons/MailIcon';
+
+export function AppBar() {
+  const [place, setPlace] = useState('home');
+  return (
+    <BottomNavigation
+      activeKey={place}
+      onChange={setPlace}
+      items={[
+        { key: 'home', label: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
+        { key: 'dates', label: 'Calendar', icon: <CalendarMonthIcon /> },
+        { key: 'mail', label: 'Messages', icon: <MailIcon />, badge: 3 },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always put the bar at the bottom of the screen yourself. It has no position of its own.
+- Use `href` when each place has an address. Set `linkComponent` to the link of your router.
+- Set `maxItems={5}` when there can be more than five items.
+
+## Variants
+
+### Links of your router
+
+```tsx
+<BottomNavigation
+  linkComponent={RouterLink}
+  activeKey="home"
+  items={[
+    { key: 'home', label: 'Home', icon: <HomeIcon />, href: '/' },
+    { key: 'mail', label: 'Messages', icon: <MailIcon />, href: '/messages' },
+  ]}
+/>
+```
+
+### Places behind More
+
+```tsx
+<BottomNavigation items={places} maxItems={5} activeKey={place} onChange={setPlace} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next place |
+| `Enter` | Goes to the place, or opens More |
+| `Space` | The same, for places without an address |
+| `Escape` | Closes More |
+
+## Accessibility implementation
 
 - A `<nav>` with links or buttons. The current one has `aria-current="page"`.
 - "More" opens a modal dialog. Focus goes back to it when the dialog closes.
 - The bar keeps clear of the line at the bottom of some phones. This needs `viewport-fit=cover` on your page.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

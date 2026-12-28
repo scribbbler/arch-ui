@@ -10,15 +10,8 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { EasingCurves, Speeds } from '@site/src/components/Figures/MotionFigures';
 import PageHeader from '@site/src/components/PageHeader';
-import { Sample, Speeds } from '@site/src/components/Samples';
-
-export const speeds = [
-  { name: 'Fast', speed: 'fast' },
-  { name: 'Normal', speed: 'normal' },
-  { name: 'Slow', speed: 'slow' },
-  { name: 'Slower', speed: 'slower' },
-];
 
 <PageHeader />
 
@@ -27,11 +20,13 @@ Showing that something takes time? Go to [Loading states](/patterns/waiting).
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Sample><Speeds speeds={speeds} /></Sample>
+<TokenFigure name="Speeds" tokens="motion-semantic-duration-* motion-semantic-easing-default" />
+
+There is a mark for every 50 milliseconds. More marks mean that it takes longer. Where they are close together, the movement is slow.
 
 All of these are quick. People should notice what changed, not the movement.
 
-If nothing slides here, your device may be set to show less motion. We follow that.
+If nothing slides when you press the button, your device may be set to show less motion. We follow that.
 
 ## Durations
 
@@ -42,7 +37,13 @@ If nothing slides here, your device may be set to show less motion. We follow th
 | **Slow** | Something that travels, like a line that moves to another tab |
 | **Slower** | A quiet movement in the background while people wait |
 
-Our components already move at the right speed. You only choose for parts you make yourself.
+Our components already move at the right speed. You only choose for components you make yourself.
+
+## Easing
+
+<TokenFigure name="EasingCurves" tokens="motion-semantic-easing-*" />
+
+Each curve goes from the start of a movement to its end. Where it is steep, the movement is fast.
 
 ## Guidelines
 
@@ -72,11 +73,11 @@ When two things move, people don't know which to follow.
 ## Quick start
 
 ```css
-.recipe-row {
+.file-row {
   transition: background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.recipe-panel {
+.file-panel {
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 ```
@@ -109,7 +110,7 @@ When two things move, people don't know which to follow.
 | `motion-semantic-easing-enter` | cubic-bezier(0, 0, 0.2, 1) | Things that appear |
 | `motion-semantic-easing-exit` | cubic-bezier(0.4, 0, 1, 1) | Things that go away |
 | `motion-semantic-easing-linear` | linear | Turning, and progress |
-| `motion-semantic-easing-settle` | cubic-bezier(0.27, 1.06, 0.18, 1) | A small bounce at the end. The toggle uses it. |
+| `motion-semantic-easing-settle` | cubic-bezier(0.27, 1.06, 0.18, 1) | Very fast at first, then a soft stop. The toggle uses it. |
 
 ### Delay
 

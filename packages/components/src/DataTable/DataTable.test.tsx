@@ -62,6 +62,12 @@ describe('DataTable — empty state', () => {
     expect(screen.getByText('No results')).toBeInTheDocument();
   });
 
+  it('says nothing about filters when there are none', () => {
+    render(<DataTable columns={columns} data={[]} />);
+    expect(screen.getByText('No rows to show.')).toBeInTheDocument();
+    expect(screen.queryByText(/filter/i)).not.toBeInTheDocument();
+  });
+
   it('renders empty cell spanning all columns', () => {
     render(<DataTable columns={columns} data={[]} emptyMessage="No results" />);
     const cell = screen.getByText('No results');
