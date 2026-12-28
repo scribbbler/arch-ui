@@ -7,115 +7,48 @@ keywords: [data grid, spreadsheet, sortable table, filter, bulk actions, paginat
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
-import { Button } from '../../../../packages/components/src/Button';
-import { DataTable } from '../../../../packages/components/src/DataTable';
-import { EmptyState } from '../../../../packages/components/src/EmptyState';
-import { MenuButton } from '../../../../packages/components/src/MenuButton';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div>{children}</div>
-);
-
-export const kinds = ['Report', 'Invoice', 'Contract', 'Photo', 'Budget', 'Plan', 'Notes'];
-export const folders = ['Finance', 'Design', 'Legal'];
-export const makeFiles = (count) => Array.from({ length: count }, (_, index) => ({
-  id: index + 1,
-  name: `${kinds[index % 7]} ${index + 1}`,
-  folder: folders[index % 3],
-  size: [4, 6, 2, 10, 6, 5, 10][index % 7],
-  day: `2026-0${1 + (index % 9)}-${String(1 + ((index * 5) % 28)).padStart(2, '0')}`,
-  isShared: index % 4 === 0,
-}));
-export const files = makeFiles(48);
-export const many = makeFiles(10000);
-
-export const columns = [
-  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true },
-  { key: 'folder', title: 'Folder', type: 'category', sortable: true, isFilterable: true },
-  { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
-  { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
-  { key: 'isShared', title: 'Shared', type: 'boolean', isFilterable: true },
-];
-
-export const uploaded = many.slice(0, 200).map((row) => ({ ...row, uploaded: `${row.day}T${String(7 + (row.id % 14)).padStart(2, '0')}:30` }));
-export const filterColumns = [
-  { key: 'name', title: 'File', type: 'text', isRowHeader: true },
-  { key: 'folder', title: 'Folder', type: 'category', isFilterable: true, canFilterExcept: true },
-  { key: 'size', title: 'Size (MB)', type: 'number', isFilterable: true, filterBars: true },
-  { key: 'uploaded', title: 'Uploaded', type: 'date', isFilterable: true, dateFilters: ['weekday', 'month', 'quarter', 'time'] },
-];
-
-export const visitColumns = [
-  { key: 'name', title: 'Page', type: 'text', isRowHeader: true, isPinned: true, minWidth: '112px' },
-  ...Array.from({ length: 59 }, (_, index) => ({
-    key: `t${index}`,
-    title: `${Math.floor(index / 6)}:${(index % 6)}0`,
-    type: 'number',
-    getValue: (row) => 20 + index * 18 + ((row.id * 7) % 30),
-    minWidth: '72px',
-  })),
-];
-export const visitRows = ['Home', 'Prices', 'Blog', 'Support', 'About us', 'Contact'].map((name, index) => ({ id: index + 1, name }));
-
-export const Selectable = () => {
-  const [rows, setRows] = useState(files);
-  return (
-    <DataTable
-      caption="Files to clean up"
-      paginationLabels={{ pagination: 'Pages of files to clean up' }}
-      columns={columns.map((column) => ({ ...column, isFilterable: false }))}
-      data={rows}
-      sortable
-      isSelectable
-      defaultSelectedIds={[1, 3]}
-      defaultPageSize={5}
-      renderBulkActions={({ selectedIds }) => (
-        <Button kind="dangerSecondary" size="xsmall" onClick={() => setRows(rows.filter(({ id }) => !selectedIds.includes(id)))}>Delete</Button>
-      )}
-      renderRowActions={(row) => (
-        <MenuButton
-          kind="tertiary"
-          size="xsmall"
-          shape="square"
-          align="end"
-          showArrow={false}
-          aria-label={`More for ${row.name}`}
-          items={[{ label: row.isShared ? 'Stop sharing' : 'Share' }]}
-          onItemSelect={() => setRows(rows.map((other) => (other.id === row.id ? { ...row, isShared: !row.isShared } : other)))}
-        >
-          <MoreHorizIcon />
-        </MenuButton>
-      )}
-    />
-  );
-};
-
-export const wide = [
-  { key: 'name', title: 'File', type: 'text', isRowHeader: true, isPinned: true, minWidth: '120px' },
-  { key: 'folder', title: 'Folder', type: 'category', minWidth: '120px' },
-  { key: 'size', title: 'Size (MB)', type: 'number', minWidth: '80px' },
-  { key: 'day', title: 'Changed', type: 'date', minWidth: '140px' },
-  { key: 'by', title: 'Added by', getValue: (row) => ['Ada', 'Omar', 'Mei', 'Lucia'][row.id % 4], minWidth: '120px' },
-  { key: 'notes', title: 'Notes', getValue: (row) => (row.id % 3 ? '' : 'Ask Omar before you share this one.'), minWidth: '320px' },
-];
+import { Sample } from '@site/src/components/Samples';
+import { Files, FilteredFiles, LoadingFiles, ManyFiles, NoFiles, Orders, SelectedFiles, SharedFiles, Visits } from '@site/src/samples/data-table';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <DataTable caption="Files" paginationLabels={{ pagination: 'Pages of files' }} columns={columns} data={files} sortable isSearchable defaultPageSize={8} />
-</Demo>
+<Sample>
+  <Files />
+</Sample>
+
+**Common alternative names**
+
+Data grid, sortable table, grid view
+
+## Anatomy
+
+From top to bottom: a search field and a filter button, the column headings with the rows under them, and the page controls. A bar with actions shows when rows are chosen.
+
+## Usage
 
 A data table helps people find the few rows they need, and do something with them.
 
-## Features
+### When to use
+
+- People look for a few rows among many.
+- People put rows in their own order, or see only one kind.
+- People change many rows at once, like deleting ten files.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| Compare a few facts | [Table](/components/table) |
+| Pick one thing from a list | [List](/components/list) or [Select](/components/select) |
+| Look at pictures | A grid of [cards](/components/card) |
+
+### Use cases
 
 Start with the rows. Add one thing at a time.
 
@@ -128,85 +61,93 @@ Start with the rows. Add one thing at a time.
 | Do something with one row | **Row actions** |
 | Compare columns that are far apart | **Pinned column** |
 
-### Filters
+#### Filters
 
 Open the filters below.
 
-<Demo>
-  <DataTable
-    caption="Files from this year"
-    paginationLabels={{ pagination: 'Pages of files from this year' }}
-    columns={filterColumns}
-    data={uploaded}
-    defaultPageSize={5}
-    defaultFilters={{ folder: { type: 'category', in: ['Legal'], isExcept: true }, uploaded: { type: 'date', part: 'weekday', in: [6, 0] } }}
-  />
-</Demo>
+<Sample>
+  <FilteredFiles />
+</Sample>
 
 - **Dates that come back,** like every Saturday, or all mornings.
 - **All except these,** when it's quicker to say what to leave out.
 - **Small bars above a range** show where most rows are, so people don't end up with nothing.
 
-### Selection and actions
+#### Selection and actions
 
-<Demo>
-  <Selectable />
-</Demo>
+<Sample>
+  <SelectedFiles />
+</Sample>
 
 Checking the box at the top selects the rows on this page. People then get a second step to select all pages.
 
-The last column has a [menu button](/components/menu) for each row.
+The last column has a [menu button](/components/menu) for each row. If the menus make a long table noisy, they can hide until people point at the row. They always show on a touch screen, and can be reached with the Tab key. If people don't know the table yet, keep them in view.
 
-### Column width
-
-Names stay on one line, up to 240px. Longer ones wrap. When there is no more room, the table scrolls inside its frame.
-
-Drag the edge of a column, or move it with the arrow keys. The first column stays in view.
-
-<Demo>
-  <DataTable caption="Shared files" columns={wide} data={files.slice(0, 5)} resizable lines="grid" />
-</Demo>
-
-### Many rows
+#### Many rows
 
 This table has 10,000 rows. Give it a height, and it only draws the ones near what you see.
 
-<Demo>
-  <DataTable caption="All files" columns={columns} data={many} sortable isSearchable maxHeight="360px" />
-</Demo>
+<Sample>
+  <ManyFiles />
+</Sample>
 
-### Many columns
+#### Many columns
 
 This table has 60 columns. It only draws the ones near what you see, so it stays quick. Pinned columns always stay.
 
-<Demo>
-  <DataTable caption="Visits every ten minutes" columns={visitColumns} data={visitRows} isColumnWindowed lines="vertical" />
-</Demo>
+<Sample>
+  <Visits />
+</Sample>
 
 Most people don't need 60 columns. Ask first which ones they look at.
 
-## When to use something else
-
-| Situation | Use |
-|-----------|-----|
-| Compare a few facts | [Table](/components/table) |
-| Pick one thing from a list | [List](/components/list) or [Select](/components/select) |
-| Look at pictures | A grid of [cards](/components/card) |
-
 ## Behavior
 
-### Empty state
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Plain rows, with a thin line between them. |
+| **Hover** | A thin layer of color over the row or the column name under the mouse. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A blue ring in the column name, or around the control. When the table scrolls, its frame can have the ring. |
+| **Selected** | A checked box and a gray row. |
+| **Marked** | A strong bar at the start of the row, like the one that is open beside the table. |
+| **Match** | The words people searched for are bold and underlined. |
+
+#### Empty state
 
 "Nothing here yet" and "nothing matches" are different. The table writes the second one for you.
 
-<Demo>
-  <DataTable
-    caption="New files"
-    columns={columns}
-    data={[]}
-    emptyState={<EmptyState size="small" level={4} title="No files yet" description="Upload one to see it here." action={<Button size="small">Upload file</Button>} />}
-  />
-</Demo>
+<Sample>
+  <NoFiles />
+</Sample>
+
+### Loading
+
+Gray bars keep the place of the rows. You can also cover the rows with a short message while new ones load.
+
+<Sample>
+  <LoadingFiles />
+</Sample>
+
+### Width
+
+Names stay on one line, and only very long ones wrap. When there is no more room, the table scrolls inside its frame.
+
+Drag the edge of a column, or move it with the arrow keys. The first column stays in view.
+
+<Sample>
+  <SharedFiles />
+</Sample>
+
+### Wrapping and truncation
+
+Long text wraps, and the row gets taller. Numbers and dates stay on one line. After people change a width, a column name that is too long gets cut off.
+
+### Breakpoints
+
+On a phone, the table scrolls sideways in its frame. Pinned columns stay, unless they would fill most of it.
 
 ### Pagination
 
@@ -217,15 +158,30 @@ Most people don't need 60 columns. Ask first which ones they look at.
 ## Best practices
 
 - **Repeat how many rows are selected** before you delete anything. Some can be out of sight.
-- **Hide row actions until people point at a row** only if they make a long table noisy. They always show on a touch screen and can be reached with the Tab key. If people don't know the table yet, keep them in view.
-- **Turn on only what helps.** Ten rows don't need a search field.
-- **Show few columns.** Put details on the page of the row.
 
 ## Accessibility
 
 - **Name the table and its rows.** A checkbox is then read as "Select Report 1", not "Select".
 - **Results are read aloud** after a search, filter, or sort, like "12 of 340 rows".
 - **Find in the browser** misses rows that aren't drawn. Turn on search in a long table.
+
+## Examples
+
+The orders of one week on two screens.
+
+### Narrow
+
+Only the columns that people need while they pack.
+
+<Sample isPhone>
+  <Orders isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Orders />
+</Sample>
 
 ## Related components
 
@@ -237,31 +193,19 @@ Most people don't need 60 columns. Ask first which ones they look at.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-From top to bottom: search and filters, the header, the rows, and a footer with pages. A bar with actions shows when rows are chosen.
+### Sizes
 
-## Sizes
+{/* The row, the pictures and the table come from src/measurements/data-table.tsx. */}
 
-<SpecTable
-  label="Size"
-  rows={{
-    Small: '.superui-data-table',
-    Medium: '.superui-data-table.superui-data-table--medium',
-    Large: '.superui-data-table.superui-data-table--large',
-  }}
-  columns={{
-    Corners: '.superui-data-table__wrapper => border-radius',
-    'Cell, above and below': '.superui-data-table__td => padding-block',
-    'Header, above and below': '.superui-data-table__th => padding-block',
-    Sides: '.superui-data-table__td => padding-inline',
-    'Font size': '.superui-data-table__td => font-size',
-  }}
-/>
+All sizes follow the density setting. The text in a row shares one line, and all lines are equally light.
 
-A header has 12px in `small` and `medium`. All sizes follow the density setting. The text in a row shares one line, and all lines are equally light.
+### Widths
 
-## Colors
+A name stays on one line up to 240px, and wraps when it is longer. With the arrow keys, the edge of a column moves 16px, and with Shift 64px.
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -278,112 +222,74 @@ A header has 12px in `small` and `medium`. All sizes follow the density setting.
   }}
 />
 
-## Tokens
+### Colors by state
 
-<TokenTable />
+<SpecTable
+  label="Part"
+  rows={{
+    'Row, hover': '.superui-data-table__tbody .superui-data-table__tr:hover',
+    'Row, pressed': '.superui-data-table__tbody .superui-data-table__tr:active',
+    'Column name, hover': '.superui-data-table__sort-button:hover',
+    'Column name, pressed': '.superui-data-table__sort-button:active',
+    'Column name, focus': '.superui-data-table__sort-button:focus-visible',
+    'Found words': '.superui-data-table__match',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The line above the table |
+| **Role** | A table |
+| **Checkbox of a row** | "Select" and the name of the row, like "Select Report 1" |
+| **Checkbox at the top** | How many rows it selects, like "Select all 5 rows" |
+| **After a sort** | The column and the way, like "Sorted by File, up" |
+| **After a search or a filter** | How many rows are left, like "12 of 340 rows" |
+| **After a selection** | How many are selected, and how many of those are not shown |
+| **Edge of a column** | "Width of" and the name of the column |
+| **Bars above a range** | One sentence, like "From 1 to 10. Most are 4 to 6." |
+| **Rows that are loading** | "Loading rows." |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Column names
 
-- Name columns with one or two words, and use the same words in the filters.
-- Say how many rows an action is about, right on its button.
+Name columns with one or two words, and use the same words in the filters.
+
+## Values
+
+Write what people would say, not what your data has.
+
+| Instead of | Write |
+|------------|-------|
+| Shared: true | Shared: Yes |
+
+## Action labels
+
+Say how many rows an action is about, right on its button.
+
+| Instead of | Write |
+|------------|-------|
+| Execute | Delete 3 files |
+
+## Empty states
+
+Say what is missing, and what people can do. "Nothing yet" needs other words than "nothing found".
 
 | Instead of | Write |
 |------------|-------|
 | No data | No files yet |
-| Execute | Delete 3 files |
-| Shared: true | Shared: Yes |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
-
-interface FileRow { id: number; name: string; folder: string; size: number; day: string }
-
-const columns: DataTableColumn<FileRow>[] = [
-  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true },
-  { key: 'folder', title: 'Folder', type: 'category', isFilterable: true },
-  { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
-  { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
-];
-
-interface FilesProps { files: FileRow[]; onDelete: (ids: (string | number)[]) => void }
-
-export function Files({ files, onDelete }: FilesProps) {
-  return (
-    <DataTable
-      caption="Files"
-      columns={columns}
-      data={files}
-      sortable
-      isSearchable
-      isSelectable
-      defaultPageSize={20}
-      renderBulkActions={({ selectedIds }) => (
-        <Button kind="dangerSecondary" size="xsmall" onClick={() => onDelete(selectedIds)}>Delete</Button>
-      )}
-    />
-  );
-}
-```
-
-### Server data
-
-Hold the choices yourself, and pass only the rows of this page.
-
-```tsx
-<DataTable
-  caption="Files"
-  columns={columns}
-  data={result.rows}
-  totalRows={result.total}
-  isServerDriven
-  loading={isLoading}
-  loadingRows={20}
-  sortable
-  sort={sort}
-  onSortChange={setSort}
-  page={page}
-  onPageChange={setPage}
-  pageSize={20}
-/>
-```
-
-## Rules
-
-- Always set `caption` or `aria-label`, and `isRowHeader` on one column.
-- Set `type` on each column. It decides how values are sorted, filtered, and written.
-- Write `columns` outside the component, or in `useMemo`. Keep `data` the same between renders too.
-- Give each row an `id`, or pass `getRowId`.
-- Turn on `sortable` for the table and for each column people can sort.
-- With `maxHeight` and many rows, also set `isSearchable`.
-- With `isServerDriven`, set `options` on every category column you filter.
-- To hold a choice in your app, pass the value and its `on…Change`. To only set where it starts, pass `default…`.
-
 ## Props
-
-### Features
-
-| Name | Code |
-|------|------|
-| Search | `isSearchable` |
-| Sort | `sortable` |
-| Filters | `isFilterable` on a column |
-| Selection | `isSelectable` |
-| Bar with actions | `renderBulkActions` |
-| Row actions | `renderRowActions` |
-| Pinned column | `isPinned` on a column |
-| Only draw the columns near what you see | `isColumnWindowed` |
-| Marked row | `markedRowId` |
-| Pages | `defaultPageSize` |
-| Show more | `onLoadMore` |
 
 ### Table
 
@@ -414,10 +320,10 @@ Hold the choices yourself, and pass only the rows of this page.
 | `isSearchable` | `boolean` | `false` | Adds a search field |
 | `sort` | `{ key, direction } \| null` | | Also `defaultSort` and `onSortChange` |
 | `search` | `string` | | Also `defaultSearch` and `onSearchChange` |
-| `filters` | `Record<string, TableFilter>` | | Also `defaultFilters` and `onFiltersChange`. See [Table data](/components/table-data?tab=specs). |
+| `filters` | `Record<string, TableFilter>` | | Also `defaultFilters` and `onFiltersChange`. See [Table data](/components/table-data?tab=code#a-filter). |
 | `locale` | `string` | `lang` of the page | The language to sort and write in |
 
-### Selection and actions
+### Rows people select
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -468,7 +374,149 @@ Hold the choices yourself, and pass only the rows of this page.
 | `options` | `{ value, label }[]` | The categories to choose from |
 | `compare` | `(a, b) => number` | Your own order |
 
-## Keyboard and screen readers
+## Basic usage
+
+Files that people can search, sort, filter and delete.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
+
+interface FileRow { id: number; name: string; folder: string; size: number; day: string }
+
+const columns: DataTableColumn<FileRow>[] = [
+  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'folder', title: 'Folder', type: 'category', isFilterable: true },
+  { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
+  { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
+];
+
+interface FilesProps { files: FileRow[]; onDelete: (ids: (string | number)[]) => void }
+
+export function Files({ files, onDelete }: FilesProps) {
+  return (
+    <DataTable
+      caption="Files"
+      columns={columns}
+      data={files}
+      sortable
+      isSearchable
+      isSelectable
+      defaultPageSize={20}
+      renderBulkActions={({ selectedIds }) => (
+        <Button kind="dangerSecondary" size="xsmall" onClick={() => onDelete(selectedIds)}>Delete</Button>
+      )}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always set `caption` or `aria-label`, and `isRowHeader` on one column.
+- Set `type` on each column. It decides how values are sorted, filtered, and written.
+- Write `columns` outside the component, or in `useMemo`. Keep `data` the same between renders too.
+- Give each row an `id`, or pass `getRowId`.
+- Turn on `sortable` for the table and for each column people can sort.
+- With `maxHeight` and many rows, also set `isSearchable`.
+- With `isServerDriven`, set `options` on every category column you filter.
+- To hold a choice in your app, pass the value and its `on…Change`. To only set where it starts, pass `default…`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Search | `isSearchable` |
+| Sort | `sortable` |
+| Filters | `isFilterable` on a column |
+| Selection | `isSelectable` |
+| Bar with actions | `renderBulkActions` |
+| Row actions | `renderRowActions` |
+| Pinned column | `isPinned` on a column |
+| Only draw the columns near what you see | `isColumnWindowed` |
+| Marked row | `markedRowId` |
+| Pages | `defaultPageSize` |
+| Show more | `onLoadMore` |
+
+### Server data
+
+Hold the choices yourself, and pass only the rows of this page.
+
+```tsx
+<DataTable
+  caption="Files"
+  columns={columns}
+  data={result.rows}
+  totalRows={result.total}
+  isServerDriven
+  loading={isLoading}
+  loadingRows={20}
+  sortable
+  sort={sort}
+  onSortChange={setSort}
+  page={page}
+  onPageChange={setPage}
+  pageSize={20}
+/>
+```
+
+### Row actions on hover
+
+```tsx
+<DataTable
+  caption="Files"
+  columns={columns}
+  data={files}
+  showRowActions="hover"
+  renderRowActions={(row) => (
+    <MenuButton
+      kind="tertiary"
+      size="xsmall"
+      shape="square"
+      showArrow={false}
+      aria-label={`More for ${row.name}`}
+      items={[{ label: 'Share' }]}
+      onItemSelect={() => share(row)}
+    >
+      <MoreHorizIcon />
+    </MenuButton>
+  )}
+/>
+```
+
+### Header that stays
+
+```tsx
+<DataTable caption="Stock" columns={columns} data={products} maxHeight="480px" />
+```
+
+### No match for a search
+
+```tsx
+<DataTable
+  caption="Orders"
+  columns={columns}
+  data={orders}
+  isSearchable
+  search={search}
+  onSearchChange={setSearch}
+  labels={{ noMatchTitle: `No order for “${search}”` }}
+/>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves through the search, the filters, the column names, the rows and the pages |
+| `Enter`, `Space` | Sorts by a column, or presses a button |
+| `Space` | Checks a box |
+| Arrow keys | Scroll a table that has focus |
+| `Left arrow`, `Right arrow` | Move the edge of a column. With `Shift`, in bigger steps |
+| `Home` | Makes the column as narrow as it goes |
+| `Escape` | Stops a drag |
+
+## Accessibility implementation
 
 - It's a real `<table>`, so the reading keys of a screen reader work.
 - `aria-sort` is on the header cell. The button in it sorts.
@@ -477,6 +525,10 @@ Hold the choices yourself, and pass only the rows of this page.
 - When a bar, tag, or panel goes away, focus moves to a control that is still there.
 - When the table scrolls, its frame takes focus, so the arrow keys work.
 - Selected and marked rows have an outline or bar in high contrast mode.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
@@ -490,6 +542,8 @@ Hold the choices yourself, and pass only the rows of this page.
 - When only some rows are drawn, columns get their width from the first rows. Set `minWidth` when later rows are wider.
 - "Show more" is a button. Rows don't load by themselves at the end.
 - Built-in words are in English until you change them. Use `datatable` in the `locale` of `AppProvider` for every table, or `labels` for one.
+- **Height:** without `maxHeight`, the column names scroll away with the page.
+- **No rows at all:** the built-in text only says that there are none. Set `emptyState` or `emptyMessage` to say why, and what to do.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

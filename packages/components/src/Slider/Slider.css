@@ -72,6 +72,8 @@
   font-variant-numeric: tabular-nums;
   line-height: var(--typography-scale-label-small-line-height);
   white-space: nowrap;
+  /* With two handles, each value makes the other one move. This takes that away. */
+  translate: var(--superui-slider-shift, 0);
 }
 
 .superui-slider__value + .superui-slider__part + .superui-slider__value {

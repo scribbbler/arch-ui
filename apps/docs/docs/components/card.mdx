@@ -7,47 +7,72 @@ keywords: [panel, picture card, image card]
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Card, CardMedia, CardHeader, CardBody } from '../../../../packages/components/src/Card';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Grid2 = ({children}) => (
-  <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', gap: 'var(--spacing-component-large)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
+import {
+  Albums,
+  BackgroundPicture,
+  Cropping,
+  OwnColors,
+  PlainCard,
+  PressableCard,
+  SidePictures,
+  TopPicture,
+  Trips,
+} from '@site/src/samples/card';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Grid2><Card clickable href="#lake"><CardMedia src={useBaseUrl('/img/components/landscape.svg')} alt="" /><CardHeader>A weekend at the lake</CardHeader><CardBody>12 photos, shared by Mei Tanaka.</CardBody></Card><Card clickable href="#mountains" backgroundImage={useBaseUrl('/img/components/mountains.svg')}><CardHeader>Mountains in spring</CardHeader><CardBody>31 photos, shared by Omar Haddad.</CardBody></Card></Grid2></Demo>
+<Sample>
+  <Albums />
+</Sample>
+
+**Common alternative names**
+
+Panel, content box, summary card
+
+## Anatomy
+
+A picture on top, a title, the content, and actions or a footer at the end. Every part is optional.
+
+## Usage
 
 The subject can be a project, an article or a product.
 
-## Types
+### Types
 
-| Type | When to use |
-|------|-------------|
-| **Default** | It shows something, and maybe has a button inside. |
-| **Clickable** | The card leads to one place. |
+<div className="docs-variants docs-variants--wide">
 
-### Picture placement
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <PlainCard /> | It shows something, and maybe has a button inside. |
+| **Clickable** | <PressableCard /> | The card leads to one place. |
 
-| Place | When to use |
-|-------|-------------|
-| **Top** | The picture helps people choose. |
-| **Start or end** | The words matter more, or there is little height. |
-| **Background** | One card should stand out, with few words. |
+</div>
 
-<Demo><Grid2><Card><CardMedia src={useBaseUrl('/img/components/landscape.svg')} alt="" placement="start" /><CardHeader>Five quiet lakes</CardHeader><CardBody>Easy to reach by train, also in winter.</CardBody></Card><Card><CardMedia src={useBaseUrl('/img/components/landscape.svg')} alt="" placement="end" /><CardHeader>Five quiet lakes</CardHeader><CardBody>Easy to reach by train, also in winter.</CardBody></Card></Grid2></Demo>
+#### Picture placement
 
-## When to use something else
+<div className="docs-variants docs-variants--wide">
+
+| Place | Component variant | When to use |
+|-------|-------------------|-------------|
+| **Top** | <TopPicture /> | The picture helps people choose. |
+| **Start or end** | <SidePictures /> | The words matter more, or there is little height. |
+| **Background** | <BackgroundPicture /> | One card should stand out, with few words. |
+
+</div>
+
+### When to use
+
+- A few things, each with a picture, some text or a button.
+- People look around, and then choose one to open.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -57,23 +82,77 @@ The subject can be a project, an article or a product.
 
 ## Behavior
 
-### Custom colors
+### States
 
-<Demo><Grid2><Card colors={{background: '#7a2e1d', text: '#fff4ec'}}><CardHeader>Autumn sale</CardHeader><CardBody>All desk lamps at half the price.</CardBody></Card><Card><CardHeader>New in the shop</CardHeader><CardBody>A desk lamp that follows the daylight.</CardBody></Card></Grid2></Demo>
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A box with a thin edge |
+| **Hover** | A thin layer of color over a clickable card |
+| **Pressed** | A slightly stronger layer |
+| **Focus** | A ring around a clickable card |
+
+Other cards don't change. Only the buttons in them do.
+
+### Width
+
+A card is as wide as the space it gets. Cards in one row have the same height.
+
+### Breakpoints
+
+A picture beside the text stays beside it on a phone.
 
 ### Picture cropping
 
-Pictures are cut to fit. If the subject isn't in the middle, tell us where it is.
+Pictures are cut to fit. If the subject isn't in the middle, say where it is.
+
+<Sample>
+  <Cropping />
+</Sample>
+
+### Custom colors
+
+One card can have colors of its own, like the one for a sale.
+
+<Sample>
+  <OwnColors />
+</Sample>
 
 ## Best practices
 
 - **Choose a clickable card or buttons inside, not both.** Otherwise nobody knows what they'll hit.
-- **Use a background picture without words.** They end up under your text.
-- **Keep titles to one or two lines,** so cards have about the same height.
+- **Leave room for the last card.** A row that moves sideways follows the same rules as a [carousel](/components/carousel).
+
+### Purpose
+
+### Order
+
+### Height
+
+### Pictures
+
+### Buttons
+
+### Color
 
 ## Accessibility
 
 Describe a picture only if it says something the words don't. A picture behind the text is always skipped by screen readers.
+
+## Examples
+
+Three trips. Each card opens one.
+
+### Narrow
+
+<Sample isPhone>
+  <Trips isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Trips />
+</Sample>
 
 ## Related components
 
@@ -85,16 +164,31 @@ Describe a picture only if it says something the words don't. A picture behind t
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A picture on top, a title, the content, and actions or a footer at the end. Every part is optional.
-
-## Sizes
+### Sizes
 
 - A picture on top is 16 by 9. Beside the text it is 112px wide and as tall as the text.
 - A card with a picture behind it is at least 240px tall.
 
-## Box and text
+### Spacing
+
+{/* The picture and the table come from src/measurements/card.tsx. */}
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-card .superui-card__header',
+    Footer: '.superui-card .superui-card__footer',
+  }}
+  columns={{
+    Padding: 'padding',
+  }}
+/>
+
+The body has the same sides as the footer. It sits close under the title, and the buttons follow without a line between them.
+
+### Corners
 
 <SpecTable
   label="Part"
@@ -107,6 +201,8 @@ A picture on top, a title, the content, and actions or a footer at the end. Ever
   }}
 />
 
+## Type and color
+
 <SpecTable
   label="Part"
   rows={{
@@ -114,15 +210,10 @@ A picture on top, a title, the content, and actions or a footer at the end. Ever
     Footer: '.superui-card .superui-card__footer',
   }}
   columns={{
-    Padding: 'padding',
     'Font size': 'font-size ?? From the page',
     Weight: 'font-weight ?? Regular',
   }}
 />
-
-The body has the same sides as the footer. It sits close under the title, and the buttons follow without a line between them.
-
-## Colors
 
 <SpecTable
   label="Part"
@@ -136,6 +227,24 @@ The body has the same sides as the footer. It sits close under the title, and th
   }}
 />
 
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-card.superui-card--clickable',
+    Hover: '.superui-card.superui-card--clickable:hover',
+    Pressed: '.superui-card.superui-card--clickable:active',
+    Focus: '.superui-card.superui-card--clickable:focus-visible',
+  }}
+  columns={{
+    Layer: 'background-image ?? None',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+### Card with a picture behind it
+
 <SpecTable
   label="Part"
   rows={{
@@ -148,90 +257,43 @@ The body has the same sides as the footer. It sits close under the title, and th
 
 Words on that picture use the dark theme, so they are light.
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | All the text in a clickable card |
+| **Role** | A link or a button, if people can press it. Nothing for other cards |
+| **Picture** | What you wrote about it, or nothing |
+| **Picture behind the text** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 - **Put the subject in the title:** the name of the project, article or product.
 - **Keep the title to one or two lines** and the text to two or three.
-- **Say what differs first.** In a row of cards, people compare the same line.
 
 | Instead of | Write |
 |------------|-------|
 | Product details | Desk lamp, green |
+
+## Text
+
+- **Say what differs first.** In a row of cards, people compare the same line.
+
+| Instead of | Write |
+|------------|-------|
 | Price information: €45 per person | €45 per person |
+
+## Buttons and pictures
+
+Say what a button does, like in every [button](/components/button?tab=content). Read how to describe a picture in [Alternative text](/foundations/alternative-text).
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Card, CardBody, CardHeader, CardMedia } from '@superuikit/components';
-
-export function AlbumCard({ photo }: { photo: string }) {
-  return (
-    <Card clickable href="/albums/lake">
-      <CardMedia src={photo} alt="" />
-      <CardHeader>A weekend at the lake</CardHeader>
-      <CardBody>12 photos</CardBody>
-    </Card>
-  );
-}
-```
-
-## Rules
-
-- Put `CardMedia` first.
-- Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
-- Never put a button or link in a `clickable` card.
-- Set `linkComponent` to the link of your router, so the page doesn't load again.
-- Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
-
-## Examples
-
-### Link of your router
-
-```tsx
-import NextLink from 'next/link';
-
-<Card clickable href="/orders/1042" linkComponent={NextLink}>
-  <CardBody>Order 1042</CardBody>
-</Card>
-```
-
-It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
-
-### Background picture
-
-```tsx
-<Card backgroundImage={photo} focalPoint="30% 20%">
-  <CardHeader>Mountains in spring</CardHeader>
-</Card>
-```
-
-### Custom colors
-
-```tsx
-<Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
-  <CardBody>All desk lamps at half the price.</CardBody>
-</Card>
-```
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Default | `<Card>` |
-| Clickable | `clickable`, with `href` or `onClick` |
 
 ### Card
 
@@ -260,21 +322,104 @@ It gets the `href`. If your router uses another name, such as `to`, pass a small
 
 `CardHeader`, `CardBody` and `CardFooter` take `children` and `className`.
 
-## Keyboard and screen readers
+## Basic usage
 
-- With `clickable` and `href` it is a link. With `clickable` and `onClick` it has `role="button"`.
-- A screen reader reads all the text in a card you can press as its name. Keep it short.
+```tsx
+import '@superuikit/tokens/css';
+import { Card, CardBody, CardHeader, CardMedia } from '@superuikit/components';
 
-| Key | Result |
+export function AlbumCard({ photo }: { photo: string }) {
+  return (
+    <Card clickable href="/albums/lake">
+      <CardMedia src={photo} alt="" />
+      <CardHeader>A weekend at the lake</CardHeader>
+      <CardBody>12 photos</CardBody>
+    </Card>
+  );
+}
+```
+
+### Rules
+
+- Put `CardMedia` first.
+- Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
+- Never put a button or link in a `clickable` card.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
+- Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | `<Card>` |
+| Clickable | `clickable`, with `href` or `onClick` |
+
+### Link of your router
+
+```tsx
+import NextLink from 'next/link';
+
+<Card clickable href="/orders/1042" linkComponent={NextLink}>
+  <CardBody>Order 1042</CardBody>
+</Card>
+```
+
+It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
+
+### Background picture
+
+```tsx
+<Card backgroundImage={photo} focalPoint="30% 20%">
+  <CardHeader>Mountains in spring</CardHeader>
+</Card>
+```
+
+### Card colors
+
+```tsx
+<Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
+  <CardBody>All desk lamps at half the price.</CardBody>
+</Card>
+```
+
+### Buttons across the card
+
+```tsx
+<CardFooter>
+  <Button fullWidth>Book this room</Button>
+</CardFooter>
+```
+
+### One line in a color
+
+```tsx
+<CardBody>
+  <Paragraph>€12 a month</Paragraph>
+  <Paragraph color="color-text-success">2 months free</Paragraph>
+</CardBody>
+```
+
+## Keyboard interaction
+
+| Key | Action |
 |-----|--------|
 | `Tab` | Moves to a card you can press |
 | `Enter` | Opens or presses it |
 | `Space` | Presses a card with `onClick` |
 
+## Accessibility implementation
+
+- With `clickable` and `href` it is a link. With `clickable` and `onClick` it has `role="button"`.
+- A screen reader reads all the text in a card you can press as its name. Keep it short.
+
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
 - The dark layer keeps text readable on a white picture. Text you color yourself isn't checked there.
-- A picture beside the text stays beside it on a phone.
+- Long titles aren't cut. They make the card taller.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

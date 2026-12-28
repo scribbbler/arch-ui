@@ -8,7 +8,7 @@
     "description": "A person's message is a bubble at the end side. An AI answer has the full width and a label in words.",
     "parts": [
       { "name": "label", "description": "The word AI, then the name of the assistant. AI messages only.", "required": true },
-      { "name": "content", "description": "The words, or any React content.", "required": false },
+      { "name": "content", "description": "The words, or any React content. A new answer can start empty.", "required": true },
       { "name": "progress", "description": "Three dots with \"Working on it\" or \"Writing\".", "required": false },
       { "name": "note", "description": "A warning, an error or \"Stopped\", with a Try again button if onRetry is set.", "required": false },
       { "name": "sources", "description": "Where the answer comes from.", "required": false },

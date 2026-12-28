@@ -1,0 +1,10 @@
+{
+  "waiting": "loading",
+  "thinking-and-streaming": "loading",
+  "something-went-wrong": "failed",
+  "it-isnt-sure": "unsure",
+  "it-cant-help": "cant-help",
+  "label-other-things-that-ai-made": "ai-label",
+  "content-guidelines": "answers",
+  "states-1": "states"
+}

@@ -10,7 +10,9 @@ export default [
     scale: 'medium',
     show: () => (
       <div className="docs-anatomy__column">
-        <Button kind="secondary">Options</Button>
+        <Button className="docs-anatomy__edged" kind="secondary">
+          Dates
+        </Button>
         <div className="superui-popover superui-popover--visible superui-popover--arrow-bottom docs-anatomy__in-place">
           <div className="superui-popover__arrow" />
           <div className="superui-popover__padding">
@@ -34,7 +36,7 @@ export default [
           </div>
         }
       >
-        <Button kind="secondary">Options</Button>
+        <Button kind="secondary">Dates</Button>
       </Popover>
     ),
     parts: [

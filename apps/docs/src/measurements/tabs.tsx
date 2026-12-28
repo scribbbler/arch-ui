@@ -4,14 +4,15 @@ import { Tabs } from '../../../../packages/components/src/Tabs';
 import { nothing, type MeasureDrawing } from '../components/Anatomy/types';
 
 export default {
-  width: 'small',
+  width: 'xxsmall',
+  scale: 'large',
   show: () => (
     <Tabs
       aria-label="Project"
       activeValue="files"
       onChange={nothing}
       tabs={[
-        { value: 'files', label: 'Files', artwork: <FolderIcon />, content: 'Three files, all up to date.' },
+        { value: 'files', label: 'Files', artwork: <FolderIcon />, content: 'Three files' },
         { value: 'tasks', label: 'Tasks', content: '' },
       ]}
     />
@@ -27,8 +28,8 @@ export default {
     {
       name: 'Side padding',
       find: '.superui-tabs .superui-tabs__tab',
-      property: 'padding-inline-end',
-      area: 'end',
+      property: 'padding-inline-start',
+      area: 'start',
       side: 'top',
     },
     {

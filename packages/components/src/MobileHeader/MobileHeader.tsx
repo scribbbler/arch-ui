@@ -19,7 +19,7 @@ export interface MobileHeaderAction {
 }
 
 export interface MobileHeaderProps extends React.HTMLAttributes<HTMLElement> {
-  /** Title text displayed in the centre of the header. */
+  /** Title text. It stands after the back button, or in the middle of a floating header. */
   title?: string;
   /** Callback fired when the back button is pressed. */
   onBack?: () => void;
@@ -31,7 +31,7 @@ export interface MobileHeaderProps extends React.HTMLAttributes<HTMLElement> {
   onAction?: () => void;
   /** Names the action of `actionIcon`, for screen readers. */
   actionLabel?: string;
-  /** Up to two actions at the end, as icons or as words. They come after `actionIcon`. */
+  /** Actions at the end, as icons or as words. Two at most, because all of them are drawn. They come after `actionIcon`. */
   actions?: MobileHeaderAction[];
   /**
    * 'large' shows the title under the buttons. It goes into the bar when people scroll, and

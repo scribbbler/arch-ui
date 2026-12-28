@@ -70,7 +70,7 @@
     "labels": {
       "type": "Partial<PlaceMarkerLabels>",
       "default": "{ entrance: (name) => `${name}, entrance` }",
-      "description": "Override default labels for internationalisation."
+      "description": "Your own words, for example in another language."
     },
     "className": {
       "type": "string",

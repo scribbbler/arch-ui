@@ -7,29 +7,18 @@ keywords: [credit card, debit card, checkout, cvc, expiry date]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage, FieldGroup } from '../../../../packages/components/src/FormControl';
-import { PaymentCard, getCardType } from '../../../../packages/components/src/PaymentCard';
-import { PaymentCardCode } from '../../../../packages/components/src/PaymentCardCode';
-import { PaymentCardExpiry } from '../../../../packages/components/src/PaymentCardExpiry';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const Card = (props) => {
-  const [number, setNumber] = useState('');
-  return (
-    <FieldGroup>
-      <PaymentCard value={number} onChange={setNumber} {...props} />
-      <PaymentCardExpiry />
-      <PaymentCardCode cardType={getCardType(number)} />
-    </FieldGroup>
-  );
-};
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  CardField,
+  cardLoading,
+  cardStates,
+  DeclinedCard,
+  NarrowCheckout,
+  WideCheckout,
+} from '@site/src/samples/payment-card';
 
 <PageHeader />
 
@@ -38,18 +27,55 @@ export const Card = (props) => {
 
 **Use your payment provider's own fields for real cards.** They keep card data off your site and your servers. These fields are for prototypes, and for teams that have been approved to handle card data themselves.
 
-<Demo>
-  <FormControl id="card-demo"><FormLabel>Card</FormLabel><Card /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <CardField />
+</Sample>
 
-Please don't type a real card here. 4242 4242 4242 4242 is a number for testing.
+**Common alternative names**
 
-## When to use
+Credit card field, card number field, card form
+
+## Anatomy
+
+The card icon changes with the card number. The expiry date and the security code have fields of their own.
+
+## Usage
+
+Three fields that ask for what is on a card. Please don't type a real card here. 4242 4242 4242 4242 is a number for testing.
+
+### When to use
 
 - You try out a checkout before the real one exists.
 - Your team is approved to handle card data.
 
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Payments with real cards | The fields of your payment provider |
+| A gift card or a member card | [Input](/components/input) |
+
 ## Behavior
+
+### States
+
+<NamedSamples columns={2} items={cardStates} />
+
+The states are the same as those of an [input](/components/input).
+
+### Loading
+
+A spinner, a check mark or a cross sits at the end of the number. While the payment is on its way, nobody can change the number.
+
+<NamedSamples columns={2} items={cardLoading} />
+
+### Width
+
+The fields are as wide as the space they are in. The number always has a row of its own.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
 
 ### Joined fields
 
@@ -57,27 +83,39 @@ People read them from one card, so one label and one message are enough.
 
 ### Declined card
 
-<Demo>
-  <FormControl id="card-refused" invalid><FormLabel>Card</FormLabel><Card value="4111111111111111" onChange={() => {}} /><FormErrorMessage>Your bank said no. Try another card.</FormErrorMessage></FormControl>
-</Demo>
+Keep the number, and say who refused it.
 
-### Loading
-
-<Demo>
-  <PaymentCard value="5555555555554444" readOnly loading />
-</Demo>
+<Sample isNarrow>
+  <DeclinedCard />
+</Sample>
 
 ## Best practices
 
 - **Don't check while people type.** Wait until they leave the field.
 - **Don't ask again** for a card you can already charge through your provider.
-- **Don't show a whole number** after it is saved. The last four digits are enough.
+- **Don't show a whole number** after it is saved.
 
 ## Accessibility
 
 - **Browsers and phones can fill in all three fields.**
 - **Each field has a name of its own** for screen readers, also when they share a label.
 - **The kind of card is only a hint.** Screen readers say its full name, such as American Express.
+
+## Examples
+
+The same checkout on two screens. On the wide one, the name stands beside the card.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowCheckout />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideCheckout />
+</Sample>
 
 ## Related components
 
@@ -88,75 +126,119 @@ People read them from one card, so one label and one message are enough.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A field with a card icon that changes with the number, and next to it the date and the security code.
+### Sizes
 
-## Sizes
+The cross of the Clear button is 20px. It sits 16px from the edge, or 12px in compact density.
 
-<SpecTable
-  label="Size"
-  rows={{
-    XSmall: '.superui-payment-card.superui-payment-card--xsmall',
-    Small: '.superui-payment-card.superui-payment-card--small',
-    Medium: '.superui-payment-card.superui-payment-card--medium',
-    Large: '.superui-payment-card.superui-payment-card--large',
-  }}
-  columns={{
-    Height: '.superui-payment-card__input => block-size',
-    'Font size': '.superui-payment-card__input => font-size',
-    'Line height': '.superui-payment-card__input => line-height',
-  }}
-/>
+### Timing
 
-<SpecTable
-  label="Part"
-  rows={{
-    'Clear icon': '.superui-payment-card .superui-payment-card__clear.superui-button svg',
-  }}
-  columns={{
-    Size: 'inline-size',
-  }}
-/>
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
 
-The cross sits 16px from the edge, or 12px in compact density.
+## Type and color
 
-## Colors
+### Colors by state
 
 <SpecTable
   label="State"
   rows={{
-    'Empty or filled': '.superui-payment-card',
+    Enabled: '.superui-payment-card',
     Success: '.superui-payment-card.superui-payment-card--positive',
     Error: '.superui-payment-card.superui-payment-card--error',
   }}
   columns={{
-    Border: '.superui-payment-card__input => border-color',
+    Outline: '.superui-payment-card__input => border-color',
   }}
 />
 
-## Tokens
+The other colors are those of [Input](/components/input?tab=specs).
 
-<TokenTable />
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label names the number. The others are "Expiry date" and "Security code". |
+| **Group** | All three belong together, under the name of the label |
+| **Value** | What people typed, with spaces between the digits |
+| **Description** | The full name of the card, such as "American Express". It is also read when it changes. |
+| **Clear button** | "Clear card number", when the field has one |
+| **Loading** | "Loading", at the end of the description |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Say who refused the card, and what people can try next.
-- Use the words that are on the card, like "Expiry date".
+Use the words that are on the card, like "Expiry date".
 
 | Instead of | Write |
 |------------|-------|
-| Transaction declined | Your bank said no. Try another card. |
-| Invalid PAN | Check the card number. A digit may be missing. |
 | CVV2 | Security code |
+
+## Error messages
+
+Say who refused the card, and what people can try next.
+
+| Instead of | Write |
+|------------|-------|
+| Invalid PAN | Check the card number. A digit may be missing. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+### PaymentCard
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value`, `defaultValue` | `string` | | Digits only |
+| `onChange` | `(digits: string) => void` | | |
+| `onBlur` | `(event) => void` | | A good time to check |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `error`, `positive` | `boolean` | From `FormControl` | Red or green outline |
+| `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon at the end |
+| `clearable` | `boolean` | `false` | Adds a button that empties the field |
+| `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
+| `placeholder` | `string` | `'Card number'` | |
+| `preloading` | `boolean` | `false` | Gray shape while the page loads |
+| `labels` | `Partial<PaymentCardLabels>` | | `cardNumber`, `clear`, `loading`, `brands` for the names in the field, and `brandNames` for the full ones |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<input>` |
+
+### PaymentCardExpiry
+
+`value` and `onChange` use four digits, such as `0528`. It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `MM/YY`.
+
+### PaymentCardCode
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `cardType` | `CardType` | | Amex takes 4 digits, the others 3. Without it, both fit. |
+
+It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `CVC`.
+
+### getCardType
+
+`getCardType(digits)` looks at the first digits.
+
+| It returns | Name in the field | Digits | Groups | Code |
+|------------|------------------|--------|--------|------|
+| `'visa'`, `'mastercard'`, `'discover'` | Visa, MC, Discover | 16 | 4 4 4 4 | 3 |
+| `'amex'` | Amex | 15 | 4 6 5 | 4 |
+| `'diners'` (Diners Club) | Diners | 14 | 4 6 4 | 3 |
+| `'jcb'` | JCB | 16 | 4 4 4 4 | 3 |
+| `'unionpay'` | UnionPay | 16 to 19 | 4 4 4 4 3 | 3 |
+| `'maestro'` | Maestro | 12 to 19 | 4 4 4 4 3 | 3 |
+| `'elo'` | Elo | 16 | 4 4 4 4 | 3 |
+| `'uatp'` | UATP | 15 | 4 5 6 | 3 |
+| `'unknown'` | A card icon | Up to 19 | 4 4 4 4 3 | 3 or 4 |
+
+## Basic usage
 
 Only for prototypes, or if your team is approved to handle card data. Otherwise use your payment provider's fields.
 
@@ -191,7 +273,7 @@ export function CardFields() {
 }
 ```
 
-## Rules
+### Rules
 
 - **Always prefer your payment provider's own fields for real cards.** Whoever handles card data has to follow strict security rules.
 - Never save, log or put card data in an address, in analytics or in an error report. Never keep the security code, not even encrypted.
@@ -201,60 +283,22 @@ export function CardFields() {
 - Put `PaymentCard` first in a `FieldGroup`. It gets a row of its own.
 - While you send, use `readOnly` with `loading`. `disabled` would take the focus away.
 
-## Props
+## Keyboard interaction
 
-### PaymentCard
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves from the number to the date, then to the code |
+| Digits | The spaces and the slash come by themselves |
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `value`, `defaultValue` | `string` | | Digits only |
-| `onChange` | `(digits: string) => void` | | |
-| `onBlur` | `(event) => void` | | A good time to check |
-| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
-| `error`, `positive` | `boolean` | From `FormControl` | Red or green outline |
-| `complete`, `incomplete`, `loading` | `boolean` | `false` | An icon at the end |
-| `clearable` | `boolean` | `false` | Adds a button that empties the field |
-| `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
-| `placeholder` | `string` | `'Card number'` | |
-| `preloading` | `boolean` | `false` | Grey shape while the page loads |
-| `labels` | `Partial<PaymentCardLabels>` | | `cardNumber`, `clear`, `loading`, `brands` for the names in the field, and `brandNames` for the full ones |
-| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
-| `className` | `string` | | |
-| `ref` | `Ref` | | Points to the `<input>` |
-
-### PaymentCardExpiry
-
-`value` and `onChange` use four digits, such as `0528`. It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `MM/YY`.
-
-### PaymentCardCode
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `cardType` | `CardType` | | Amex takes 4 digits, the others 3. Without it, both fit. |
-
-It takes the same `size` and `error`, and everything else that [Input](/components/input) takes, except `name`. `placeholder` is `CVC`.
-
-### getCardType
-
-`getCardType(digits)` looks at the first digits.
-
-| It returns | Name in the field | Digits | Groups | Code |
-|------------|------------------|--------|--------|------|
-| `'visa'`, `'mastercard'`, `'discover'` | Visa, MC, Discover | 16 | 4 4 4 4 | 3 |
-| `'amex'` | Amex | 15 | 4 6 5 | 4 |
-| `'diners'` (Diners Club) | Diners | 14 | 4 6 4 | 3 |
-| `'jcb'` | JCB | 16 | 4 4 4 4 | 3 |
-| `'unionpay'` | UnionPay | 16 to 19 | 4 4 4 4 3 | 3 |
-| `'maestro'` | Maestro | 12 to 19 | 4 4 4 4 3 | 3 |
-| `'elo'` | Elo | 16 | 4 4 4 4 | 3 |
-| `'uatp'` | UATP | 15 | 4 5 6 | 3 |
-| `'unknown'` | A card icon | Up to 19 | 4 4 4 4 3 | 3 or 4 |
-
-## Keyboard and screen readers
+## Accessibility implementation
 
 - The full name of the card describes the field, and is announced when it changes.
 - The fields have `autocomplete` set to `cc-number`, `cc-exp` and `cc-csc`.
 - In a `FieldGroup`, the `FormLabel` names the card number. The other two are "Expiry date" and "Security code". Use `aria-label` for another language.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

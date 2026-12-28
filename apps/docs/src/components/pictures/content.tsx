@@ -116,7 +116,7 @@ export const content: Pictures = {
     show: () => (
       <Card>
         <CardHeader>Team meeting</CardHeader>
-        <CardBody>Friday, 10:00. Bring your questions.</CardBody>
+        <CardBody>Friday, 10 AM. Bring your questions.</CardBody>
       </Card>
     ),
   },
@@ -159,10 +159,10 @@ export const content: Pictures = {
     show: () => (
       <List>
         <ListItem artwork={<ScheduleIcon />}>
-          <ListItemLabel description="Tuesday, 14:00">Project review</ListItemLabel>
+          <ListItemLabel description="Tuesday, 2 PM">Project review</ListItemLabel>
         </ListItem>
         <ListItem artwork={<ScheduleIcon />}>
-          <ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel>
+          <ListItemLabel description="Friday, 10 AM">Team meeting</ListItemLabel>
         </ListItem>
       </List>
     ),
@@ -171,7 +171,7 @@ export const content: Pictures = {
     show: () => (
       <List>
         <ListItem artwork={<ScheduleIcon />} endEnhancer={<Button size="xsmall" kind="secondary">Join</Button>}>
-          <ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel>
+          <ListItemLabel description="Friday, 10 AM">Team meeting</ListItemLabel>
         </ListItem>
       </List>
     ),
@@ -466,7 +466,7 @@ export const content: Pictures = {
     show: () => (
       <Stack gap="spacing-component-large">
         <AiMessage from="person">When is the report due?</AiMessage>
-        <AiMessage name="Help assistant">On Friday, 6 March. Mei still has to review it.</AiMessage>
+        <AiMessage name="Help assistant">On Friday, March 6. Mei still has to review it.</AiMessage>
       </Stack>
     ),
   },

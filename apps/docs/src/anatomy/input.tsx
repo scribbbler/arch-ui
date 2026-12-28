@@ -1,6 +1,6 @@
 import React from 'react';
 import { MailIcon } from '@superuikit/icons/MailIcon';
-import { FormControl, FormHelperText, FormLabel } from '../../../../packages/components/src/FormControl';
+import { FormControl, FormCounter, FormHelperText, FormLabel } from '../../../../packages/components/src/FormControl';
 import { Input } from '../../../../packages/components/src/Input';
 import { Stack } from '../../../../packages/components/src/Stack';
 import type { AnatomyData } from '../components/Anatomy/types';
@@ -12,7 +12,7 @@ export default [
     scale: 'small',
     show: () => (
       <FormControl className="docs-anatomy__flush">
-        <FormLabel endContent="0 of 25">Label</FormLabel>
+        <FormLabel endContent={<FormCounter count={0} max={25} />}>Label</FormLabel>
         <Input placeholder="Placeholder" />
         <FormHelperText>Supporting text</FormHelperText>
       </FormControl>

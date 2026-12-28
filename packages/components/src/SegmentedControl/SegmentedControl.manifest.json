@@ -91,14 +91,12 @@
   "tokens": [
     "border-width-focus",
     "border-width-strong",
-    "color-action-primary",
     "color-background-active",
     "color-background-hover",
     "color-border-focus",
     "color-text-default",
     "color-text-disabled",
     "motion-semantic-duration-fast",
-    "motion-semantic-duration-normal",
     "motion-semantic-easing-default",
     "segmented-control-badge-bg",
     "segmented-control-bg",
@@ -114,8 +112,7 @@
     "size-control-medium",
     "size-control-small",
     "size-control-xsmall",
-    "size-slot-xsmall",
-    "spacing-component-large",
+    "size-icon-medium",
     "spacing-component-small",
     "spacing-component-xsmall",
     "spacing-control-gap",
@@ -135,7 +132,6 @@
     "typography-scale-label-xsmall-font-size",
     "typography-scale-label-xsmall-line-height",
     "typography-scale-paragraph-xsmall-font-size",
-    "typography-scale-paragraph-xsmall-line-height",
-    "z-semantic-behind"
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

@@ -86,7 +86,7 @@
     "labels": {
       "type": "Partial<PaginationLabels>",
       "default": "{ pagination: 'Pagination', firstPage: 'Go to first page', previousPage: 'Go to previous page', nextPage: 'Go to next page', lastPage: 'Go to last page', goToPage: (page) => `Go to page ${page}` }",
-      "description": "Override default labels for internationalisation. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
+      "description": "Your own words, for example in another language. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
     },
     "aria-label": {
       "type": "string",
@@ -102,7 +102,7 @@
   "usage": {
     "do": [
       "Keep siblingCount at 1 for compact layouts and increase to 2 for wide layouts.",
-      "Always provide an onChange handler — this is a controlled component.",
+      "Give defaultPage when it keeps the page itself, or currentPage with onChange when your app does. Load the rows in onChange.",
       "Show the total number of results adjacent to the pagination control when possible.",
       "Go to a page that exists when the number of rows changes. Page 1 is always right."
     ],

@@ -11,7 +11,12 @@ export default [
       </Banner>
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'A wide row for one message.', find: '.superui-banner' },
+      {
+        name: 'Container',
+        need: 'required',
+        use: 'A wide row for one message.',
+        find: '.superui-banner',
+      },
       {
         name: 'Icon',
         need: 'optional',
@@ -20,16 +25,27 @@ export default [
         side: 'bottom',
         narrowSide: 'start',
       },
-      { name: 'Title', need: 'optional', use: 'Says it in a few words.', find: '.superui-banner__title', side: 'top' },
+      {
+        name: 'Title',
+        need: 'optional',
+        use: 'Says it in a few words.',
+        find: '.superui-banner__title',
+        side: 'top',
+      },
       {
         name: 'Message',
-        need: 'required',
-        use: 'The rest of the message.',
+        need: 'optional',
+        use: 'Says more, when the title isn’t enough.',
         find: '.superui-banner__content',
         side: 'bottom',
-        narrowSide: 'end',
       },
-      { name: 'Action', need: 'optional', use: 'Takes people there.', find: '.superui-banner__action', side: 'bottom' },
+      {
+        name: 'Action',
+        need: 'optional',
+        use: 'Takes people there.',
+        find: '.superui-banner__action',
+        side: 'bottom',
+      },
       {
         name: 'Close button',
         need: 'optional',

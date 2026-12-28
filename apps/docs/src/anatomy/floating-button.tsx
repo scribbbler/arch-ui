@@ -18,7 +18,7 @@ export default [
       },
       {
         name: 'Icon',
-        need: 'required',
+        need: 'optional',
         use: 'Shows what the button does.',
         find: '.superui-floating-button svg',
         side: 'bottom',

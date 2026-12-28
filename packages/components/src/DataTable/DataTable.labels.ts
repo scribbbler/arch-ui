@@ -89,7 +89,7 @@ const countRows = (count: number) => `${write(count)} ${count === 1 ? 'row' : 'r
 
 export const DEFAULT_LABELS: DataTableLabels = {
   ...TABLE_LOADING,
-  emptyState: 'No rows match the filter criteria defined.',
+  emptyState: 'No rows to show.',
 
   search: 'Search',
   filters: (count) => (count ? `Filters (${count})` : 'Filters'),

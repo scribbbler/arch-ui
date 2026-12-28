@@ -7,48 +7,61 @@ keywords: [wizard, stepper, checkout, onboarding]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { ProgressSteps } from '../../../../packages/components/src/ProgressSteps';
 import PageHeader from '@site/src/components/PageHeader';
-import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Order = () => {
-  const [step, setStep] = useState(0);
-  const next = (words) => <Button size="small" onClick={() => setStep(step + 1)}>{words}</Button>;
-  return <ProgressSteps aria-label="Order" orientation="vertical" currentStep={step} steps={[{label: 'Choose a delivery', content: next('At home')}, {label: 'Write a gift card', isOptional: true, content: next('Skip')}, {label: 'Pay', content: next('Pay $45')}]} />;
-};
+import { Sample } from '@site/src/components/Samples';
+import {
+  Checkout,
+  Dot,
+  Failed,
+  GiftOrder,
+  Horizontal,
+  OrderSteps,
+  Parcel,
+  StepStates,
+  Vertical,
+} from '@site/src/samples/progress-steps';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><ProgressSteps aria-label="Order" currentStep={1} steps={[{label: 'Address'}, {label: 'Delivery'}, {label: 'Payment'}]} /></Demo>
+<Sample>
+  <OrderSteps />
+</Sample>
 
-Shows the steps of a longer task, what is done, and what comes next.
+**Common alternative names**
 
-## Types
+Step indicator, wizard steps, progress tracker, timeline
+
+## Anatomy
+
+A circle for each step. A check mark shows that it's done, and before that it has a number or an icon. Each step has a label. A description and a note for an optional step can go with it.
+
+## Usage
+
+It shows the steps of a longer task, what is done, and what comes next.
+
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Horizontal** | <ExamplePicture label="Two steps next to each other"><ProgressSteps aria-label="Order" currentStep={1} steps={[{label: 'Address'}, {label: 'Payment'}]} /></ExamplePicture> | There are three to five steps with short names. |
-| **Vertical** | <ExamplePicture label="Two steps under each other"><ProgressSteps aria-label="Order" currentStep={1} orientation="vertical" steps={[{label: 'Address'}, {label: 'Payment'}]} /></ExamplePicture> | The names are long, or people are on a phone. |
-| **Dot** | <ExamplePicture label="Two steps with dots"><ProgressSteps aria-label="Order" currentStep={1} marker="dot" steps={[{label: 'Address'}, {label: 'Payment'}]} /></ExamplePicture> | It should stay quiet, like the state of an order. |
+| **Horizontal** | <Horizontal /> | There are three to five steps with short names. |
+| **Vertical** | <Vertical /> | The names are long, or people are on a phone. |
+| **Dot** | <Dot /> | It should stay quiet, like the state of an order. |
 
 </div>
 
-<Demo><ProgressSteps aria-label="Order" marker="dot" currentStep={2} steps={[{label: 'Ordered'}, {label: 'Packed'}, {label: 'Sent'}, {label: 'Delivered'}]} /></Demo>
+### When to use
 
-## When to use something else
+- People do a longer task in a fixed order, such as an order or an application.
+- People follow something that happens elsewhere, such as a parcel.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -56,29 +69,83 @@ Shows the steps of a longer task, what is done, and what comes next.
 | Let people switch between sections | [Tabs](/components/tabs) |
 | Let people pick a number | [Stepper](/components/stepper) |
 
+### Use cases
+
+#### State of an order
+
+Dots show where something is. People have nothing to do here.
+
+<Sample>
+  <Parcel />
+</Sample>
+
 ## Behavior
+
+### States
+
+<StepStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Done** | A check mark. The line after it is stronger. |
+| **Current** | A ring around the circle. |
+| **Coming** | A gray circle with a number, and gray words. |
+| **Failed** | An exclamation mark and words in red. |
+
+#### Failed step
+
+Mark the step, and say what to do.
+
+<Sample>
+  <Failed />
+</Sample>
+
+### Width
+
+Steps next to each other share the width equally.
+
+### Wrapping and truncation
+
+A long name goes on in the next line. Nothing is cut off.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | From four steps next to each other, the text gets smaller. |
+| **Tablet and computer** | The usual text |
 
 ### Content in a step
 
 In a list from top to bottom, a form can sit right under the step it belongs to.
 
-<Demo><Order /></Demo>
-
-### Failed step
-
-Mark the step, and say what to do.
-
-<Demo><ProgressSteps aria-label="Order" currentStep={2} steps={[{label: 'Account'}, {label: 'Address', hasError: true, description: 'Add a zip code'}, {label: 'Payment'}]} /></Demo>
+<Sample>
+  <GiftOrder />
+</Sample>
 
 ## Best practices
 
-- **Use it for three steps or more.** For fewer, just show the form.
-- **Count all steps from the start,** also ones that appear later.
-- **Use one or two words for a name.**
+- **Let people go back.** They can't press a step, so add a "Back" button.
 
 ## Accessibility
 
 A screen reader reads "Step 2 of 3: Delivery". When people move on, put focus on the heading of the new step, so they know something changed.
+
+## Examples
+
+Someone orders a gift. On a phone, each form sits under its step.
+
+### Narrow
+
+<Sample isPhone>
+  <Checkout isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Checkout />
+</Sample>
 
 ## Related components
 
@@ -89,11 +156,9 @@ A screen reader reads "Step 2 of 3: Delivery". When people move on, put focus on
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A circle for each step with a number, an icon or a check mark, a line between them, and a label with a description.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
@@ -110,81 +175,77 @@ A circle for each step with a number, an icon or a check mark, a line between th
   }}
 />
 
-With five steps or more next to each other on a phone, a label is 14px and a description 12px.
+Next to each other in little room, a label is 14px and a description 12px: from four steps in a space under 480px wide, and always under 280px.
 
-## Colors
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Between a circle and the words below it': '.superui-progress-steps--horizontal .superui-progress-steps__text',
+    'Between two steps under each other':
+      '.superui-progress-steps--vertical .superui-progress-steps__step:not(:last-child)',
+    'Between a circle and the words beside it': '.superui-progress-steps--vertical .superui-progress-steps__body',
+  }}
+  columns={{
+    Space: 'margin-block-start ?? None',
+    Padding: 'padding-block-end ?? None',
+    Gap: 'gap ?? None',
+  }}
+/>
+
+## Type and color
+
+### Colors by state
 
 <SpecTable
   label="Step"
   rows={{
-    Upcoming: '.superui-progress-steps__step',
+    Coming: '.superui-progress-steps__step',
     Current: '.superui-progress-steps__step.superui-progress-steps__step--current',
-    Completed: '.superui-progress-steps__step.superui-progress-steps__step--completed',
+    Done: '.superui-progress-steps__step.superui-progress-steps__step--completed',
+    Failed: '.superui-progress-steps__step.superui-progress-steps__step--error',
   }}
   columns={{
     Circle: '.superui-progress-steps__circle => background-color',
     Number: '.superui-progress-steps__circle => color',
+    Label: '.superui-progress-steps__label => color',
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | What the steps are for, such as "Order" |
+| **Role** | A list, with the number of steps |
+| **Current step** | "Step 2 of 3: Delivery" |
+| **Done** | The name, then "Done" |
+| **Problem** | The name, then "Has a problem", and the description |
+| **Skipping** | "Optional", after the name |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Step names
 
-- **Name a step after what people do there,** in one or two words.
-- **Use the same kind of word for each step:** "Address", "Delivery", "Payment".
-- **When a step has a problem,** say what to do under its name.
+Name a step after what people do there, in one or two words. Use the same kind of word for each step: "Address", "Delivery", "Payment".
 
 | Instead of | Write |
 |------------|-------|
 | Step 1 | Address |
 | Enter your payment details | Payment |
 
+## Error messages
+
+When a step has a problem, say what to do under its name.
+
+| Instead of | Write |
+|------------|-------|
+| Invalid address | Add a zip code |
+
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { ProgressSteps } from '@superuikit/components';
-
-export function OrderSteps({ step }: { step: number }) {
-  return (
-    <ProgressSteps
-      aria-label="Order"
-      currentStep={step}
-      steps={[{ label: 'Address' }, { label: 'Delivery' }, { label: 'Payment' }]}
-    />
-  );
-}
-```
-
-## Rules
-
-- `currentStep` starts at 0. When everything is done, set it to the number of steps.
-- Use `content` only with `orientation="vertical"`.
-- With `hasError`, say what is wrong in `description`.
-
-## Examples
-
-### Form in a step
-
-```tsx
-<ProgressSteps
-  orientation="vertical"
-  currentStep={step}
-  steps={[
-    { label: 'Your name', content: <NameForm onDone={next} /> },
-    { label: 'Gift card', isOptional: true, content: <Button onClick={next}>Skip</Button> },
-  ]}
-/>
-```
 
 ## Props
 
@@ -212,16 +273,65 @@ Other HTML attributes go to the root element.
 | `isOptional` | `boolean` | `false` | Writes "Optional" under its name. |
 | `content` | `ReactNode` |  | What people do in the step. Shows only while it is the current one. |
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { ProgressSteps } from '@superuikit/components';
+
+export function OrderSteps({ step }: { step: number }) {
+  return (
+    <ProgressSteps
+      aria-label="Order"
+      currentStep={step}
+      steps={[{ label: 'Address' }, { label: 'Delivery' }, { label: 'Payment' }]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always start `currentStep` at 0. When everything is done, set it to the number of steps.
+- Use `content` only with `orientation="vertical"`.
+- Always say what is wrong in `description` when you set `hasError`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Horizontal | `orientation="horizontal"` |
+| Vertical | `orientation="vertical"` |
+| Dot | `marker="dot"` |
+
+### Form in a step
+
+```tsx
+<ProgressSteps
+  orientation="vertical"
+  currentStep={step}
+  steps={[
+    { label: 'Your name', content: <NameForm onDone={next} /> },
+    { label: 'Gift card', isOptional: true, content: <Button onClick={next}>Skip</Button> },
+  ]}
+/>
+```
+
+## Accessibility implementation
 
 - It is an ordered list. The current step has `aria-current="step"`.
 - Steps that are done or have a problem say so in words, not only with color.
+- The steps can't take focus. What you put in `content` keeps its own keys.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
-- People can't press a step. Add a "Back" button to `content`.
-- `content` leaves the page when the step is no longer current. Keep what people typed yourself.
-- On a phone, the text gets smaller from five steps. For long names, use `orientation="vertical"`.
+- **Pressing a step:** people can't. Add a "Back" button to `content`.
+- **Forms:** `content` leaves the page when the step is no longer current. Keep what people typed yourself.
+- **Small screens:** in a space under 480px wide, the text gets smaller from four steps, and under 280px always. For long names, use `orientation="vertical"`.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

@@ -9,13 +9,10 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { AiLauncher } from '../../../../packages/components/src/AiChat';
 import HelpAssistant from '@site/src/components/HelpAssistant';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
+import { FirstTime, OnAPhone, ReportWithHelper, WaysIn } from '@site/src/samples/ai-chat';
 
 <PageHeader />
 
@@ -26,18 +23,51 @@ export const Demo = ({children}) => (
 
 Press a question and watch the answer come in. Nothing here goes to a real AI.
 
-Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first.
+**Common alternative names**
 
-## Parts
+Chatbot, AI assistant, conversation, chat window
 
-| Part | When to use |
-|------|-------------|
+## Anatomy
+
+The conversation, and the message field below it.
+
+## Usage
+
+People ask, read the answer, and ask again. Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first.
+
+### Types
+
+A conversation can use four components. The example on top shows the first two.
+
+| Component | When to use |
+|-----------|-------------|
 | **Chat** | People can ask more than one question. It holds everything else. |
 | **Start** | Nobody has asked anything yet. Show what is possible, with a few questions. |
 | **Intro** | Someone is here for the first time. Say what AI can and can't do. |
 | **Launcher** | The conversation is not on the page yet. |
 
-## When to use something else
+#### Launcher
+
+Use the button next to other actions. Use the field where people would start typing.
+
+<Sample>
+  <WaysIn />
+</Sample>
+
+#### Intro
+
+The list of what it can't do saves people from trying. Show this the first time only.
+
+<Sample>
+  <FirstTime />
+</Sample>
+
+### When to use
+
+- People have questions that lead to more questions.
+- People know what they want, but not where to find it or what it is called.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -47,24 +77,25 @@ Not sure that you need AI? Read [When to use AI](/patterns/ai-when-to-use) first
 
 ## Behavior
 
-### Launcher
+### States
 
-Use the button next to other actions. Use the field where people would start typing.
+| State | What people see |
+|-------|-----------------|
+| **Empty** | The start, with a few questions, or the intro. |
+| **An answer comes in** | The question stops near the top, and the answer grows below it. |
+| **Reading further up** | The page stands still, and "Jump to latest" shows. |
 
-<Demo>
-  <div style={{display: 'grid', gap: 'var(--spacing-component-large)', justifyItems: 'start'}}>
-    <AiLauncher>Ask about this report</AiLauncher>
-    <AiLauncher kind="field">Ask about projects, files or your account</AiLauncher>
-  </div>
-</Demo>
+### Width
 
-Both say "AI" in words. Say what people can ask, not only "Ask AI".
+It fills the space it gets. On a wide screen, the messages and the message box stay in the middle, so lines are easy to read.
 
-### Intro
+### Motion
 
-<HelpAssistant hasIntro />
+It jumps to a new place at once, so nothing slides past.
 
-The list of what it can't do saves people from trying. Show this the first time only.
+### Breakpoints
+
+It fits on the smallest phones. When the keyboard leaves little height, the note below the message box goes away. The box also stops growing earlier.
 
 ## Best practices
 
@@ -78,6 +109,20 @@ The list of what it can't do saves people from trying. Show this the first time 
 - Screen readers say "Working on it", then the whole answer once.
 - The page never moves while someone reads further up. Read [Chat scrolling](/patterns/ai-scrolling).
 
+## Examples
+
+### Narrow
+
+<OnAPhone />
+
+### Wide
+
+People read a report, and have a question about it. The conversation opens beside it.
+
+<Sample>
+  <ReportWithHelper />
+</Sample>
+
 ## Related components
 
 - [AI message](/components/ai-message): one question or answer
@@ -88,24 +133,22 @@ The list of what it can't do saves people from trying. Show this the first time 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-From top to bottom: the welcome or the messages, a button that jumps to the newest message, and the message box with a note below it.
-
-## Sizes
+### Sizes
 
 - Messages and message box: at most 640px wide, in the middle. Works from 320px.
 - The question stops 16px from the top while a long answer comes in.
-- In a window under 400px high, the note under the message box is hidden on screen, and the box grows to 96px instead of 200px.
+- In a window under 400px high, the note under the message box is hidden on screen, and the box grows to about 104px instead of 208px.
 
-## Spacing
+### Spacing
 
 <SpecTable
   label="Part"
   rows={{
     Messages: '.superui-ai-chat__content',
     'Message box': '.superui-ai-chat__prompt',
-    'First screen': '.superui-ai-start',
+    Start: '.superui-ai-start',
   }}
   columns={{
     'Space between': 'gap ?? None',
@@ -113,46 +156,123 @@ From top to bottom: the welcome or the messages, a button that jumps to the newe
   }}
 />
 
-## Welcome card
+### Intro card
 
 <SpecTable
   label="Part"
   rows={{
     Card: '.superui-ai-intro',
-    'Heading of a list': '.superui-ai-intro .superui-ai-intro__heading',
   }}
   columns={{
     Padding: 'padding ?? None',
     Corners: 'border-radius ?? None',
-    Background: 'background-color ?? None',
-    'Font size': 'font-size',
   }}
 />
 
-## Tokens
+## Type and color
 
-<TokenTable />
+<SpecTable
+  label="Part"
+  rows={{
+    Intro: '.superui-ai-intro',
+    'Heading of a list': '.superui-ai-intro .superui-ai-intro__heading',
+    'Launcher as a field': '.superui-ai-launcher.superui-ai-launcher--field',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Background: 'background-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, such as "Help assistant" |
+| **Role** | A log, which is a list of messages in order |
+| **A new answer** | "Working on it", then the whole answer once |
+| **Questions to start with** | A list named "Suggested questions" |
+| **Launcher** | "AI" and its words, as a button |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Names
 
 Name the helper after what it knows, not after a technology.
 
-- Write the starter questions as people would ask them, with a question mark.
-- Say in one line what it can't do, such as ordering or paying.
+| Instead of | Write |
+|------------|-------|
+| Smart assistant | Help assistant |
+
+## What people can ask
+
+Say it in the box, in the title and on the button that opens the conversation. "Ask AI" alone isn't enough. "AI" is there in words anyway.
+
+## Starter questions
+
+Write the starter questions as people would ask them, with a question mark.
 
 | Instead of | Write |
 |------------|-------|
-| Ask me anything | Ask about projects or files |
-| Smart assistant | Help assistant |
 | Get started | How do I share a file? |
+
+## What it can’t do
+
+Say in one line what it can't do, such as ordering or paying.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+### AiChat
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | Name of the conversation for screen readers |
+| `children` | `ReactNode` | | The messages, oldest first |
+| `start` | `ReactNode` | | Shows while there are no messages |
+| `prompt` | `ReactNode` | | The message box |
+| `labels` | `Partial<AiChatLabels>` | | `jumpToLatest` |
+
+### AiStart
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `ReactNode` | Required | What people can do here |
+| `description` | `ReactNode` | | One or two sentences more |
+| `suggestions` | `string[]` | | Questions to start with |
+| `onSelect` | `(question) => void` | | Called with the question people pressed |
+| `level` | `1` to `6` | `2` | Heading level |
+| `children` | `ReactNode` | | Anything else, above the questions |
+| `labels` | `Partial<AiStartLabels>` | | `ai`, `suggestions` |
+
+### AiIntro
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `ReactNode` | Required | A short welcome |
+| `can`, `cannot` | `string[]` | Required | The two lists |
+| `children` | `ReactNode` | | What happens with people's words |
+| `onDone` | `() => void` | | Shows the Got it button |
+| `level` | `1` to `6` | `3` | Heading level. The lists are one lower. |
+| `labels` | `Partial<AiIntroLabels>` | | `ai`, `can`, `cannot`, `done` |
+
+### AiLauncher
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | Required | What people can do |
+| `kind` | `'button' \| 'field'` | `'button'` | What it looks like |
+| `onClick` | `(event) => void` | | Opens the conversation |
+| `labels` | `Partial<AiLauncherLabels>` | | `ai` |
+
+All four take `className`, `ref` and other HTML attributes. They go to the root element.
+
+## Basic usage
+
+A whole conversation. It asks your server, shows the answer as it comes in, and can stop it.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -212,7 +332,7 @@ export function HelpAssistant({ askServer }: { askServer: AskServer }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Set a height on the element around `AiChat`, such as `100dvh` or a panel.
 - Set `interactive-widget=resizes-content` in the viewport meta tag, so an on-screen keyboard makes the page shorter in browsers that support it.
@@ -221,9 +341,7 @@ export function HelpAssistant({ askServer }: { askServer: AskServer }) {
 - Use `AiIntro` once for each person, and remember it in your app.
 - Set `aria-haspopup="dialog"` on `AiLauncher` when it opens a [drawer](/components/drawer) or [modal](/components/modal).
 
-## Props
-
-### Types
+## Variants
 
 | Name | Code |
 |------|------|
@@ -232,55 +350,24 @@ export function HelpAssistant({ askServer }: { askServer: AskServer }) {
 | Intro | `<AiIntro>` |
 | Launcher | `<AiLauncher>` |
 
-### AiChat
+## Keyboard interaction
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `label` | `string` | Required | Name of the conversation for screen readers |
-| `children` | `ReactNode` | | The messages, oldest first |
-| `start` | `ReactNode` | | Shows while there are no messages |
-| `prompt` | `ReactNode` | | The message box |
-| `labels` | `Partial<AiChatLabels>` | | `jumpToLatest` |
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves through the conversation, its links and buttons, and the message box |
+| Arrow keys | Scroll the conversation, once it has focus |
+| `Enter`, `Space` | Presses a question, or the button that opens the conversation |
 
-### AiStart
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `title` | `ReactNode` | Required | What people can do here |
-| `description` | `ReactNode` | | One or two sentences more |
-| `suggestions` | `string[]` | | Questions to start with |
-| `onSelect` | `(question) => void` | | Called with the question people pressed |
-| `level` | `1` to `6` | `2` | Heading level |
-| `children` | `ReactNode` | | Anything else, above the questions |
-| `labels` | `Partial<AiStartLabels>` | | `ai`, `suggestions` |
-
-### AiIntro
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `title` | `ReactNode` | Required | A short welcome |
-| `can`, `cannot` | `string[]` | Required | The two lists |
-| `children` | `ReactNode` | | What happens with people's words |
-| `onDone` | `() => void` | | Shows the Got it button |
-| `level` | `1` to `6` | `3` | Heading level. The lists are one lower. |
-| `labels` | `Partial<AiIntroLabels>` | | `ai`, `can`, `cannot`, `done` |
-
-### AiLauncher
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `children` | `ReactNode` | Required | What people can do |
-| `kind` | `'button' \| 'field'` | `'button'` | What it looks like |
-| `onClick` | `(event) => void` | | Opens the conversation |
-| `labels` | `Partial<AiLauncherLabels>` | | `ai` |
-
-All four take `className`, `ref` and other HTML attributes. They go to the root element.
-
-## Keyboard and screen readers
+## Accessibility implementation
 
 - The conversation is a `log` with `aria-live="off"`. [AiMessage](/components/ai-message) does the talking.
 - It is a Tab stop while part of it is cut off.
 - When a pressed button disappears, focus goes to the message box. After a tap it goes to the conversation, so the on-screen keyboard stays closed.
+- `AiStart` and `AiIntro` have real headings. Set `level` to match the outline of the page.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

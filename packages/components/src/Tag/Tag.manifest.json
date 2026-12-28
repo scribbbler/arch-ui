@@ -154,6 +154,9 @@
     "color-text-disabled",
     "shadow-component-medium",
     "size-icon-medium",
+    "size-icon-small",
+    "size-icon-xsmall",
+    "size-target-minimum",
     "spacing-focus-offset",
     "tag-bg-danger-strong",
     "tag-bg-info-strong",
@@ -164,7 +167,10 @@
     "tag-bg-success-strong",
     "tag-bg-warning-strong",
     "tag-border-neutral",
+    "tag-edge-on-photo",
+    "tag-edge-on-photo-strong",
     "tag-gap",
+    "tag-gap-large",
     "tag-height-large",
     "tag-height-medium",
     "tag-height-small",
@@ -179,8 +185,6 @@
     "tag-text-info-strong",
     "tag-text-neutral",
     "tag-text-neutral-strong",
-    "tag-edge-on-photo",
-    "tag-edge-on-photo-strong",
     "tag-text-on-photo",
     "tag-text-primary",
     "tag-text-success-strong",
@@ -188,9 +192,6 @@
     "tag-weight",
     "typography-scale-label-medium-font-size",
     "typography-scale-label-small-font-size",
-    "typography-scale-label-xsmall-font-size",
-    "size-icon-small",
-    "size-icon-xsmall",
-    "tag-gap-large"
+    "typography-scale-label-xsmall-font-size"
   ]
 }

@@ -75,7 +75,7 @@ export interface ToastProps extends ToastOptions {
   pauseOnHover?: boolean;
   /** When true, it closes with its animation, and then calls onClose. Defaults to false. */
   isClosing?: boolean;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<ToastLabels>;
   /** Additional CSS class names. */
   className?: string;
@@ -84,7 +84,7 @@ export interface ToastProps extends ToastOptions {
 export interface ToastProviderProps {
   /** Stack position on screen. Defaults to 'top-right'. */
   position?: ToastPosition;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<ToastProviderLabels>;
   /** App content to wrap. */
   children: React.ReactNode;
@@ -195,13 +195,21 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   );
 });
 
+/** Three at a time. See decisions/0065-messages-wait-for-a-place.md. */
+const LINE = {
+  most: 3,
+  isError: ({ variant }: ToastOptions) => variant === 'danger',
+  staysOpen: ({ isLoading, duration }: ToastOptions) => duration === 0 || (isLoading === true && duration === undefined),
+};
+
 /* ─── ToastProvider ──────────────────────────────────────────────────────────── */
 
 /**
  * ToastProvider
  *
  * Place once at the root of your application. Provides the useToast hook and
- * renders a portal-mounted toast stack.
+ * renders a portal-mounted toast stack. It shows three toasts at most. The next one waits, and
+ * then gets its full time. An error goes before the others that wait.
  *
  * @example
  * <ToastProvider position="top-right">
@@ -210,7 +218,7 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
  */
 function ToastProvider({ position = 'top-right', labels, children }: ToastProviderProps) {
   const mergedProviderLabels = useWords('toast', DEFAULT_PROVIDER_LABELS, labels);
-  const { items: toasts, add: addToast, remove: removeToast } = useMessageStack<ToastOptions>('toast');
+  const { items: toasts, add: addToast, remove: removeToast } = useMessageStack<ToastOptions>('toast', LINE);
 
   const containerClasses = [
     'superui-toast-container',

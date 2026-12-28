@@ -61,16 +61,6 @@
   color: var(--rating-icon);
 }
 
-/* Selected state */
-.superui-rating__star--selected {
-  transform: scale(var(--size-scale-selected));
-}
-
-/* Faces are easy to tell apart, so the chosen one grows less. */
-.superui-rating__star--face.superui-rating__star--selected {
-  transform: scale(var(--size-scale-selected-subtle));
-}
-
 .superui-rating__star--readonly {
   cursor: default;
 }

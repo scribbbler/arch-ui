@@ -1,5 +1,6 @@
 import React from 'react';
 import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
+import { Box } from '../../../../packages/components/src/Box';
 import { Button } from '../../../../packages/components/src/Button';
 import { DataTable } from '../../../../packages/components/src/DataTable';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
@@ -8,29 +9,31 @@ export default [
   {
     width: 'full',
     show: () => (
-      <DataTable
-        sortable
-        caption="Invoices"
-        isSearchable
-        isSelectable
-        getRowName={(row) => row.id}
-        getRowId={(row) => row.id}
-        selectedIds={['1042']}
-        onSelectionChange={nothing}
-        renderRowActions={(row) => (
-          <Button size="xsmall" kind="tertiary" aria-label={`More for ${row.id}`} startEnhancer={<MoreHorizIcon />} />
-        )}
-        columns={[
-          { key: 'id', title: 'Invoice', sortable: true, isRowHeader: true },
-          { key: 'status', title: 'Status', isFilterable: true },
-        ]}
-        data={[
-          { id: '1042', status: 'Paid' },
-          { id: '1043', status: 'Overdue' },
-          { id: '1044', status: 'Paid' },
-        ]}
-        pageSize={2}
-      />
+      <Box className="docs-anatomy__edged" padding="spacing-component-xsmall">
+        <DataTable
+          sortable
+          caption="Invoices"
+          isSearchable
+          isSelectable
+          getRowName={(row) => row.id}
+          getRowId={(row) => row.id}
+          selectedIds={['1042']}
+          onSelectionChange={nothing}
+          renderRowActions={(row) => (
+            <Button size="xsmall" kind="tertiary" aria-label={`More for ${row.id}`} startEnhancer={<MoreHorizIcon />} />
+          )}
+          columns={[
+            { key: 'id', title: 'Invoice', sortable: true, isRowHeader: true },
+            { key: 'status', title: 'Status', isFilterable: true },
+          ]}
+          data={[
+            { id: '1042', status: 'Paid' },
+            { id: '1043', status: 'Open' },
+            { id: '1044', status: 'Paid' },
+          ]}
+          pageSize={2}
+        />
+      </Box>
     ),
     parts: [
       {
@@ -60,6 +63,12 @@ export default [
         use: 'Names a column. It can sort the rows.',
         find: 'thead th:nth-child(3)',
         side: 'end',
+      },
+      {
+        name: 'Row',
+        need: 'required',
+        use: 'One thing, with a value in each column.',
+        find: 'tbody tr',
       },
       {
         name: 'Checkbox',

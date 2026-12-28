@@ -15,14 +15,14 @@ export default [
         sources={<AiSourceList items={[{ title: 'Team calendar', href: '#' }]} />}
         actions={<AiFeedback />}
       >
-        The meeting is on Friday at 14:00.
+        The meeting is on Friday at 2 PM.
       </AiMessage>
     ),
     parts: [
       {
         name: 'Name',
         need: 'required',
-        use: 'Says that an AI wrote this.',
+        use: 'Says who wrote this. The label “AI” stands before it.',
         find: '.superui-ai-message__name',
         side: 'start',
       },
@@ -34,6 +34,13 @@ export default [
         side: 'end',
       },
       {
+        name: 'Note',
+        need: 'optional',
+        use: 'A short warning.',
+        find: '.superui-ai-message__note',
+        side: 'end',
+      },
+      {
         name: 'Sources',
         need: 'optional',
         use: 'Where the answer comes from.',
@@ -41,7 +48,6 @@ export default [
         side: 'start',
         isGroup: true,
       },
-      { name: 'Note', need: 'optional', use: 'A short warning.', find: '.superui-ai-message__note', side: 'end' },
       {
         name: 'Actions',
         need: 'optional',

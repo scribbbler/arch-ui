@@ -47,7 +47,7 @@ export interface TileProps {
   align?: TileAlign;
   /** A badge, an arrow or a tick at the end. Only to look at: the whole tile is one control. */
   endContent?: React.ReactNode;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<TileLabels>;
   /** Tile content. */
   children?: React.ReactNode;

@@ -1,0 +1,11 @@
+{
+  "everywhere": "grid",
+  "let-people-sort": "sorting",
+  "let-people-filter-a-column": "column-filter",
+  "say-when-rows-are-on-their-way": "loading",
+  "say-why-there-are-none": "empty-state",
+  "its-parts": "parts",
+  "lines": "types",
+  "code/types": "variants",
+  "content-guidelines": "table-names"
+}

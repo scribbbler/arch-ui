@@ -3,7 +3,7 @@ import { Radio } from '../../../../packages/components/src/Radio';
 import { nothing, type MeasureDrawing } from '../components/Anatomy/types';
 
 export default {
-  scale: 'large',
+  scale: 'xlarge',
   show: () => (
     <Radio value="a" checked name="measured" onChange={nothing}>
       Standard

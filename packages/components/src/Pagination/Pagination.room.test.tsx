@@ -42,8 +42,8 @@ describe('Pagination with little room', () => {
     render(<Pagination totalPages={20} defaultPage={10} />);
     expect(row()).toEqual(pages);
     expect(screen.getByRole('button', { name: 'Go to page 10' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByRole('button', { name: 'Prev' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to previous page' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Go to next page' })).toBeInTheDocument();
   });
 
   it('keeps the way back to the first page when people are on the last one', () => {
@@ -98,7 +98,7 @@ describe('Pagination with little room', () => {
       fit(width);
       render(<Pagination totalPages={20} defaultPage={10} hasPagePicker showFirstLast />);
       expect(names()).toHaveLength(buttons);
-      expect(names()).toContain('Next');
+      expect(names()).toContain('Go to next page');
       expect(screen.getByRole('combobox', { name: 'Page' })).toHaveValue('10');
       /* Screen readers still hear it. */
       expect(screen.getByText('of 20').classList.contains('superui-visually-hidden')).toBe(number === 'hidden');
@@ -108,7 +108,7 @@ describe('Pagination with little room', () => {
       fit(3);
       render(<Pagination totalPages={20} defaultPage={10} hasPagePicker showFirstLast />);
       expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
-      expect(names()).toEqual(['Prev', 'Go to page 10', 'Next']);
+      expect(names()).toEqual(['Go to previous page', 'Go to page 10', 'Go to next page']);
       expect(screen.getByRole('button', { name: 'Go to page 10' })).toHaveAttribute('aria-current', 'page');
     });
   });

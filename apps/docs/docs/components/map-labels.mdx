@@ -7,51 +7,34 @@ keywords: [callout, tooltip, bubble, route time, map text]
 hide_title: true
 ---
 
-import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { MapLabel } from '../../../../packages/components/src/MapLabel';
-import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
-import { DirectionsWalkIcon } from '@superuikit/icons/DirectionsWalkIcon';
-import { PictureMap } from '../../../../packages/components/src/test-utils/PictureMap';
-import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div>{children}</div>
-);
-
-export const Labels = () => {
-  const [chosen, setChosen] = useState('river');
-  const choose = (id) => ({ isSelected: chosen === id, onClick: () => setChosen(id) });
-  return (
-    <PictureMap>
-      <MapLabel text="12 min" detail="By the river" icon={<DirectionsWalkIcon />} position={{ x: 92, y: 180 }} {...choose('river')} />
-      <MapLabel text="15 min" detail="Past the shops" icon={<DirectionsWalkIcon />} position={{ x: 236, y: 90 }} {...choose('shops')} />
-      <MapLabel text="Park" placement="center" position={{ x: 290, y: 280 }} />
-    </PictureMap>
-  );
-};
-
-export const Looks = () => (
-  <PictureMap>
-    <MapLabel text="Side door" size="small" spot="square" position={{ x: 70, y: 70 }} />
-    <MapLabel text="Ticket office" spot="circle" placement="right" position={{ x: 160, y: 60 }} />
-    <MapLabel text="25 min" detail="By bike" size="large" endEnhancer={<ChevronRightIcon />} position={{ x: 100, y: 190 }} />
-    <MapLabel text="Closed" detail="Till May" spot="circle" colors={{ background: '#7A1F1F', text: '#FFFFFF' }} position={{ x: 250, y: 190 }} />
-  </PictureMap>
-);
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { ChooseAWay, MoreInALabel, Spots, TwoWays } from '@site/src/samples/map-labels';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Labels /></Demo>
+<TwoWays />
 
-A label says a few words about one spot, like how long a walk takes. It moves to another side by itself when it would fall off the map.
+**Common alternative names**
 
-## Types
+Callout, map bubble, route label
+
+## Anatomy
+
+A small bubble with a few words, and room for an icon and a second line. A pointer shows the place.
+
+## Usage
+
+A label says a few words about one spot, like how long a walk takes.
+
+### Types
 
 <div className="docs-variants">
 
@@ -62,26 +45,81 @@ A label says a few words about one spot, like how long a walk takes. It moves to
 
 </div>
 
-If the words are the name of a place, use a [map marker](./map-markers). If there is more to say than two short lines, open a card next to the map.
+#### Spot
 
-### Spot, size and color
+A small circle or square marks the exact spot, if nothing else on the map does. A label on a marker or a route needs none.
 
-<Demo><Looks /></Demo>
+<Spots />
 
-- **A small circle or square** marks the spot, if nothing else on the map does.
-- **Three sizes.** Small for a busy map, large for the one thing people came for.
-- **Something after the words,** like an arrow that says there is more.
-- **Your own colors** for a rare message, like a closed road. Not for every label.
+#### More in a label
+
+Something can come after the words, like an arrow that says there is more. Your own colors are for a rare message, like a closed road. They are not for every label.
+
+<MoreInALabel />
+
+### When to use
+
+- A route or a spot needs a time, a price or a few words.
+- People compare two or three ways on the map.
+- An area needs its name.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Mark a place by its name | [Map marker](/components/map-markers) |
+| Say more than two short lines | A [card](/components/card) next to the map |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Words in the normal text color, on a plain label. |
+| **Hover** | The first line is underlined, if people can press the label. |
+| **Focus** | A ring around it, with a filled gap that shows on any map. |
+| **Selected** | The two colors change places, and the label lies on top. |
+
+### Wrapping and truncation
+
+Each line stays on one line. If it gets too long, the end is cut off. Screen readers still read all of it.
+
+### Touch targets
+
+A label that people can press is always tall enough for a finger. A small one doesn't look larger.
+
+### Placement
+
+A label sits above its spot. When it would fall off the map, it tries the opposite side first, and then every other side. If none has room, it stays.
+
+A label without a pointer moves just enough to stay on the map.
 
 ## Best practices
 
-- **Keep each line to three words or so.** Long words are cut off.
-- **Spread labels out.** They can cover each other, so show only what helps people choose.
+- **Pick the size for the map.** Small is for a busy map. Large is for the one thing people came for.
+- **Don't cover the place** that the label is about.
 
 ## Accessibility
 
 - **Say the same next to the map.** Time and distance belong in the list too.
 - **Don't use a label as the only sign.** If a road is closed, say so outside the map as well.
+
+## Examples
+
+People choose how to walk to the library. The list and the map show the same two ways.
+
+### Narrow
+
+<Sample isPhone>
+  <ChooseAWay isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <ChooseAWay />
+</Sample>
 
 ## Related components
 
@@ -92,69 +130,107 @@ If the words are the name of a place, use a [map marker](./map-markers). If ther
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A small bubble with a word, an optional icon and a second line, and a point that shows the place.
+### Sizes
 
-## Sizes
+{/* The row, the pictures and the table come from src/measurements/map-labels.tsx. */}
 
-<SpecTable
-  label="Size"
-  rows={{
-    Small: '.superui-map-label.superui-map-label--small',
-    Medium: '.superui-map-label',
-    Large: '.superui-map-label.superui-map-label--large',
-  }}
-  columns={{
-    Text: '.superui-map-label__text => font-size',
-    Detail: '.superui-map-label__detail => font-size',
-    Padding: '.superui-map-label__bubble => padding',
-    Icon: '.superui-map-label__icon svg => inline-size',
-  }}
-/>
+### Width and spot
 
 <SpecTable
   label="Part"
   rows={{
-    Label: '.superui-map-label',
+    'Every label': '.superui-map-label',
   }}
   columns={{
     Widest: 'max-inline-size',
-    Corners: '.superui-map-label__bubble => border-radius',
     Spot: '.superui-map-label__spot => inline-size',
+    'Edge of the spot': '.superui-map-label__spot => border-width',
   }}
 />
 
-## States
+## Type and color
 
-- **At the edge:** the label tries the opposite side first, then every other side. If none has room, it stays.
-- **Center at the edge:** it moves just enough to stay on the map.
-- **Before JavaScript loads:** it sits on the side you asked for.
+The first line is stronger. The second line is smaller and gray.
 
-## Tokens
+### Colors by state
 
-<TokenTable />
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-map-label',
+    Selected: '.superui-map-label.superui-map-label--selected',
+  }}
+  columns={{
+    Words: '.superui-map-label__bubble => color',
+    'Second line': '.superui-map-label__detail => color ?? The same as the words',
+    Background: '--superui-map-label-fill',
+    Edge: '--superui-map-label-edge',
+  }}
+/>
+
+On a light map, a shadow sets the label apart. A dark theme adds an edge.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **A label people only read** | Its words, as plain text |
+| **A label people can press** | Its words, as a button |
+| **State** | If the label is pressed |
+| **Words that are cut off** | All of them |
+| **Icon and spot** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Length
+
+Use one or two short lines.
+
+## First words
 
 Start with what differs.
 
-- Use one or two short lines. A longer line is cut off.
-- Use the same units on every label.
-
 | Instead of | Write |
 |------------|-------|
-| Route 1 | 12 min |
 | Duration: 12 minutes | 12 min |
 | Alternative | Past the shops |
+
+## Times
+
+Use the same units on every label.
+
+## Places
+
+Use the name people see when they get there.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `text` | `string` | Required | The main line, such as "12 min". |
+| `detail` | `string` |  | A quieter second line, such as "By the river". |
+| `icon` | `React.ReactNode` |  | Drawn before the text. |
+| `endEnhancer` | `React.ReactNode` |  | Drawn after the text. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How large the label is. |
+| `spot` | `'circle' \| 'square'` |  | Draws a small circle or square on the exact spot. A free label has none. |
+| `colors` | `{ background: string; text: string }` |  | Your own colors. A chosen label swaps the two. |
+| `placement` | `'top' \| 'top-left' \| 'top-right' \| 'bottom' \| 'bottom-left' \| 'bottom-right' \| 'left' \| 'right' \| 'center'` | `'top'` | Where the label sits, seen from its point. 'center' is free, without a pointer. Left is left in every language, as on the map. |
+| `position` | `MapPosition` |  | The point the label belongs to, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
+| `keepInView` | `boolean` | `true` | Moves the label to another side of its point when it would leave the map. Needs a position. |
+| `isSelected` | `boolean` | `false` | The label people chose. |
+| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Makes the label a button. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+## Basic usage
+
+A way on the map, with its time in the middle of the line.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -173,16 +249,15 @@ export function WalkByTheRiver() {
 }
 ```
 
-## Rules
+### Rules
 
 - Set `position` in pixels, or leave it out if your map places the element.
 - If your map places it, set `keepInView={false}` and get the point that touches the map from `getMapLabelAnchor`.
 - Draw labels after routes and markers, so they lie on top.
 - Pass `onClick` to make it a button. Never wrap it in one.
+- Before JavaScript loads, the label sits on the side you asked for.
 
-## Props
-
-### Types
+## Variants
 
 | Name | Code |
 |------|------|
@@ -191,28 +266,24 @@ export function WalkByTheRiver() {
 | With a spot | `<MapLabel spot="circle" text="Ticket office" />` |
 | Selected | `<MapLabel isSelected text="12 min" />` |
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `text` | `string` | required | The main line, such as "12 min". |
-| `detail` | `string` |  | A quieter second line, such as "By the river". |
-| `icon` | `React.ReactNode` |  | Drawn before the text. |
-| `endEnhancer` | `React.ReactNode` |  | Drawn after the text. |
-| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How large the label is. |
-| `spot` | `'circle' \| 'square'` |  | Draws a small circle or square on the exact spot. A free label has none. |
-| `colors` | `{ background: string; text: string }` |  | Your own colors. A chosen label swaps the two. |
-| `placement` | `'top' \| 'top-left' \| 'top-right' \| 'bottom' \| 'bottom-left' \| 'bottom-right' \| 'left' \| 'right' \| 'center'` | `'top'` | Where the label sits, seen from its point. 'center' is free, without a pointer. Left is left in every language, as on the map. |
-| `position` | `MapPosition` |  | The point the label belongs to, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
-| `keepInView` | `boolean` | `true` | Moves the label to another side of its point when it would leave the map. Needs a position. |
-| `isSelected` | `boolean` | `false` | The label people chose. |
-| `onClick` | `React.MouseEventHandler<HTMLButtonElement>` |  | Makes the label a button. |
-| `className` | `string` |  | Additional CSS class names on the root element. |
-| `ref` | `Ref` | | Points to the root element |
+## Keyboard interaction
 
-## Keyboard and screen readers
+A label is only in the tab order when it has `onClick`.
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next label that people can press |
+| `Enter`, `Space` | Presses the label |
+
+## Accessibility implementation
 
 - The words are plain text. With `onClick` they name the button.
 - `aria-pressed` follows `isSelected`.
 - The area to press is at least 44px tall.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

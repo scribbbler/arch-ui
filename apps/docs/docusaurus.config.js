@@ -6,6 +6,8 @@ import { codeColors } from './site/code-colors.js';
 import superUiSite from './site/plugin.js';
 import { pageLinks } from './site/page-links.js';
 import { pagePieces } from './site/page-pieces.js';
+import { docsSettings, isWholeSite, onBrokenLinks } from './site/some-pages.js';
+import { tables } from './site/tables.js';
 
 /* The usual minifier moves rules in and out of @media, so a pressed button could look hovered. This one keeps
    their order. scripts/check-minified-css.mjs checks the component styles with it. */
@@ -29,11 +31,11 @@ const config = {
   // Storybook needs its trailing slash, and GitHub Pages adds one anyway.
   trailingSlash: true,
   favicon: 'img/favicon.svg',
-  onBrokenLinks: 'throw',
-  onBrokenAnchors: 'throw',
+  onBrokenLinks,
+  onBrokenAnchors: onBrokenLinks,
 
   markdown: {
-    hooks: { onBrokenMarkdownLinks: 'throw', onBrokenMarkdownImages: 'throw' },
+    hooks: { onBrokenMarkdownLinks: onBrokenLinks, onBrokenMarkdownImages: 'throw' },
     parseFrontMatter: async (params) => addSiteData(params.filePath, await params.defaultParseFrontMatter(params)),
   },
 
@@ -48,12 +50,15 @@ const config = {
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
         docs: {
+          ...docsSettings,
           routeBasePath: '/',
           sidebarPath: './sidebars.js',
           breadcrumbs: false,
           beforeDefaultRemarkPlugins: [pagePieces, anatomy, measurements, pairs, pageLinks],
+          rehypePlugins: [tables],
         },
         blog: false,
+        ...(isWholeSite ? {} : { pages: false }),
         theme: {
           customCss: ['./src/css/inter.css', './src/css/custom.css'],
         },

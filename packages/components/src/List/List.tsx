@@ -12,7 +12,7 @@ export type ListVariant = 'bullet' | 'number' | 'none';
 export type ArtworkSize = 'small' | 'medium' | 'large';
 export type ListItemShape = 'default' | 'round';
 
-export interface ListProps {
+export interface ListProps extends Omit<React.HTMLAttributes<HTMLUListElement | HTMLOListElement>, 'children' | 'className'> {
   /** Visual style of list markers. Defaults to 'none'. */
   variant?: ListVariant;
   /** Override the rendered element. Auto-selects based on variant when omitted. */
@@ -95,7 +95,7 @@ export interface ListHeadingProps {
   className?: string;
 }
 
-export interface DescriptionListProps {
+export interface DescriptionListProps extends Omit<React.HTMLAttributes<HTMLDListElement>, 'children' | 'className'> {
   children?: React.ReactNode;
   className?: string;
 }
@@ -127,7 +127,7 @@ export interface DescriptionDetailProps {
  */
 const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
   function List(
-    { variant = 'none', as, isLoading = false, loadingRows = 3, labels, children, className },
+    { variant = 'none', as, isLoading = false, loadingRows = 3, labels, children, className, ...rest },
     ref
   ) {
     const words = useWords('list', DEFAULT_LABELS, labels);
@@ -137,7 +137,7 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
       .join(' ');
 
     return (
-      <Tag ref={ref as any} className={classes} aria-busy={isLoading || undefined}>
+      <Tag {...rest} ref={ref as any} className={classes} aria-busy={isLoading || rest['aria-busy']}>
         {isLoading
           ? Array.from({ length: loadingRows }, (_, i) => (
               <LoadingRow key={i} label={i === 0 ? words.loading : undefined} />
@@ -213,9 +213,10 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
 ) {
   const ownId = useId();
   const contentId = `${ownId}content`;
+  const { loading } = useWords('list', DEFAULT_LABELS, labels);
 
+  /* Below every hook, because a row changes between loading and loaded. */
   if (isLoading) {
-    const { loading } = useWords('list', DEFAULT_LABELS, labels);
     return <LoadingRow ref={ref} label={loading} hasArtwork={Boolean(artwork)} className={className} />;
   }
 
@@ -347,9 +348,9 @@ const ListHeading = forwardRef<HTMLLIElement, ListHeadingProps>(
 /* ─── DescriptionList ───────────────────────────────────────────────────────── */
 
 const DescriptionList = forwardRef<HTMLDListElement, DescriptionListProps>(
-  function DescriptionList({ children, className }, ref) {
+  function DescriptionList({ children, className, ...rest }, ref) {
     const classes = ['superui-description-list', className].filter(Boolean).join(' ');
-    return <dl ref={ref} className={classes}>{children}</dl>;
+    return <dl {...rest} ref={ref} className={classes}>{children}</dl>;
   }
 );
 

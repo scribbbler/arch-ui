@@ -48,7 +48,7 @@ export interface PinCodeProps {
   'aria-label'?: string;
   'aria-labelledby'?: string;
   'aria-describedby'?: string;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<PinCodeLabels>;
   /** Size variant controlling input dimensions. Defaults to 'medium'. */
   size?: PinCodeSize;

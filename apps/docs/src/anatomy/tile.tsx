@@ -15,8 +15,8 @@ export default [
     parts: [
       {
         name: 'Group label',
-        need: 'required',
-        use: 'Says what the tiles are about. It comes from the group.',
+        need: 'optional',
+        use: 'Asks the question that the tiles answer. It comes from the group.',
         find: 'legend',
         side: 'start',
       },
@@ -26,7 +26,13 @@ export default [
         use: 'The whole tile can be pressed.',
         find: '.superui-tile',
       },
-      { name: 'Media', need: 'optional', use: 'A picture or an icon.', find: '.superui-tile__media', side: 'start' },
+      {
+        name: 'Media',
+        need: 'optional',
+        use: 'A picture or an icon.',
+        find: '.superui-tile__media',
+        side: 'start',
+      },
       {
         name: 'Label',
         need: 'required',
@@ -50,8 +56,8 @@ export default [
       },
       {
         name: 'Selection mark',
-        need: 'required',
-        use: 'Shows if the tile is chosen.',
+        need: 'optional',
+        use: 'Shows if the tile is chosen, on tiles that people choose.',
         find: '.superui-tile__mark',
         side: 'end',
       },

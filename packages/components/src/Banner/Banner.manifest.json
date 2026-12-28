@@ -66,7 +66,7 @@
     "actionPlacement": {
       "type": "'beside' | 'below'",
       "default": "beside",
-      "description": "Where the actions go: next to the text, or under it. In a window narrower than 600px they are always under it."
+      "description": "Where the actions go: next to the text, or under it. Next to it, they go under the text when it gets too narrow."
     },
     "onClose": {
       "type": "() => void",
@@ -85,10 +85,10 @@
   },
   "usage": {
     "do": [
-      "Place at the very top of the page above main navigation.",
+      "Place at the top of the page it is about, under the navigation. For a message about the whole product, use SystemBanner.",
       "Keep banner content brief — one or two sentences at most.",
       "Use 'danger' for maintenance windows or breaking issues.",
-      "Use 'info' for announcements or promotions."
+      "Use 'info' for news about the page. For a promotion, use MessageCard."
     ],
     "dont": [
       "Do not use Banner for form-level errors — use Alert.",
@@ -125,6 +125,7 @@
     "color-icon-warning",
     "color-text-default",
     "radius-component-small",
+    "size-container-xsmall",
     "size-icon-large",
     "size-target-minimum",
     "spacing-component-medium",

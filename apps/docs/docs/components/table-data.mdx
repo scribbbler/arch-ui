@@ -9,40 +9,40 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { useTableData } from '../../../../packages/components/src/table-data';
-import { Input } from '../../../../packages/components/src/Input';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const products = [
-  { id: 1, name: 'Notebook', color: 'Brown', price: 10 },
-  { id: 2, name: 'Pencil case', color: 'Orange', price: 12 },
-  { id: 3, name: 'Folder', color: 'Green', price: 4 },
-  { id: 4, name: 'Water bottle', color: 'Green', price: 18 },
-  { id: 5, name: 'Pen', color: 'Blue', price: 3 },
-];
-export const columns = [{ key: 'name', type: 'text' }, { key: 'color', type: 'category' }, { key: 'price', type: 'number' }];
-
-export const Products = () => {
-  const { search, setSearch, visible, counts } = useTableData({ rows: products, columns, defaultSort: { key: 'name', direction: 'asc' } });
-  return (
-    <div style={{display: 'grid', gap: 'var(--spacing-component-medium)', maxWidth: '400px'}}>
-      <Input aria-label="Search products" placeholder="Try green" value={search} onChange={(event) => setSearch(event.target.value)} />
-      <span role="status">{counts.matching} of {counts.total} products</span>
-      <ul style={{margin: 0}}>{visible.map(({ id, row }) => <li key={id}>{row.name}, {row.color.toLowerCase()}, €{row.price}</li>)}</ul>
-    </div>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { ProductCards, Products } from '@site/src/samples/table-data';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Products />
+<Sample isNarrow>
+  <Products />
+</Sample>
+
+**Common alternative names**
+
+Headless table, table logic, table hook
+
+## Usage
 
 This is the logic behind a table, without the styles. A [data table](/components/data-table) already has it inside. Use it alone when you want cards, a map, or a table of your own.
 
-## Features
+### When to use
+
+- People sort, search or filter things that don't stand in a table, like cards or places on a map.
+- Your table needs a look that a data table doesn't have.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A table that is ready to use | [Data table](/components/data-table) |
+| A few rows that never change | [Table](/components/table) |
+
+### Use cases
 
 | Feature | What it does |
 |---------|--------------|
@@ -54,13 +54,27 @@ This is the logic behind a table, without the styles. A [data table](/components
 
 ## Best practices
 
-- **Say how many are left.** After a search, show something like "12 of 340 products".
 - **Say how many rows are selected** before people delete or move them. Some can be out of sight.
-- **Offer "Select all 340" as a separate step.** Selecting all means the rows on this page.
 
 ## Accessibility
 
 When a search or a filter changes the rows, say so in words that a screen reader picks up. Otherwise only people who see the table know.
+
+## Examples
+
+The same products as cards. Press a color to see fewer.
+
+### Narrow
+
+<Sample isPhone>
+  <ProductCards isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <ProductCards />
+</Sample>
 
 ## Related components
 
@@ -73,57 +87,27 @@ When a search or a filter changes the rows, say so in words that a screen reader
 
 The helpers sort, filter and split rows. They show nothing, so there are no sizes or colors here. What people see comes from [Table](/components/table) and [Data table](/components/data-table).
 
-## Tokens
-
-<TokenTable />
-
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
-
 Table data shows nothing on screen, so the words are yours to write.
 
+## Results
+
 - **After a search or a filter,** say how many are left: "12 of 340 products".
-- **Before people act on rows,** say how many: "Delete 3 products?"
+
+## Questions before an action
+
+## No results
+
 - **When nothing is left,** say what people searched for, and offer a way back.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { Input, useTableData, type TableDataColumn } from '@superuikit/components';
-
-interface Product { id: number; name: string; price: number }
-
-const columns: TableDataColumn<Product>[] = [
-  { key: 'name', type: 'text' },
-  { key: 'price', type: 'number' },
-];
-
-export function Products({ rows }: { rows: Product[] }) {
-  const { search, setSearch, visible, counts } = useTableData({ rows, columns });
-  return (
-    <>
-      <Input aria-label="Search products" value={search} onChange={(event) => setSearch(event.target.value)} />
-      <p role="status">{counts.matching} of {counts.total} products</p>
-      <ul>{visible.map(({ id, row }) => <li key={id}>{row.name}</li>)}</ul>
-    </>
-  );
-}
-```
-
-## Rules
-
-- Write `columns` outside the component, or in `useMemo`. A new array sorts the rows again.
-- Give each row an `id`, or pass `getRowId`.
-- Set a `type` on each column with numbers, dates, yes or no, or categories.
-- To hold a choice yourself, pass both `sort` and `onSortChange`. The others work the same way.
-- With `isServerDriven`, pass only the rows of this page, and `totalRows`.
-
 ## Props
+
+These are the options of `useTableData`.
 
 | Option | Type | Description |
 |------|------|-------------|
@@ -174,10 +158,79 @@ export function Products({ rows }: { rows: Product[] }) {
 - **Choices now:** `sort`, `filters`, `search`, `page`, `pageSize`, `pageCount`, `selectedIds`, `selectedRows`, and `isNarrowed`.
 - **Changes:** `setSort`, `toggleSort`, `setFilter`, `setSearch`, `clearNarrowing`, `setPage`, and `setPageSize`.
 - **Selection:** `isSelected`, `toggleRow`, `toggleVisible`, `selectMatching`, and `clearSelection`.
+- **For your own cells:** `visibleSelection` says if `'none'`, `'some'` or `'all'` rows of this page are selected. `getCellText` writes a value the way the search reads it.
 
-## Keyboard and screen readers
+## Basic usage
 
-It draws nothing. Put `counts` in an element with `role="status"`, so people hear what a search did.
+A list of products with a search.
+
+```tsx
+import { Input, useTableData, type TableDataColumn } from '@superuikit/components';
+
+interface Product { id: number; name: string; price: number }
+
+const columns: TableDataColumn<Product>[] = [
+  { key: 'name', type: 'text' },
+  { key: 'price', type: 'number' },
+];
+
+export function Products({ rows }: { rows: Product[] }) {
+  const { search, setSearch, visible, counts } = useTableData({ rows, columns });
+  return (
+    <>
+      <Input aria-label="Search products" value={search} onChange={(event) => setSearch(event.target.value)} />
+      <p role="status">{counts.matching} of {counts.total} products</p>
+      <ul>{visible.map(({ id, row }) => <li key={id}>{row.name}</li>)}</ul>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Write `columns` outside the component, or in `useMemo`. A new array sorts the rows again.
+- Give each row an `id`, or pass `getRowId`.
+- Set a `type` on each column with numbers, dates, yes or no, or categories.
+- To hold a choice yourself, pass both `sort` and `onSortChange`. The others work the same way.
+- With `isServerDriven`, pass only the rows of this page, and `totalRows`.
+
+## Variants
+
+### Select all in two steps
+
+`toggleVisible` takes the rows of this page. `selectMatching` takes the rows of all pages.
+
+```tsx
+const { counts, visibleSelection, toggleVisible, selectMatching } = useTableData({ rows, columns, defaultPageSize: 20 });
+
+<Checkbox checked={visibleSelection === 'all'} indeterminate={visibleSelection === 'some'} onChange={toggleVisible}>
+  {counts.selected} selected
+</Checkbox>
+{counts.selected < counts.matching && (
+  <Button kind="tertiary" onClick={selectMatching}>Select all {counts.matching}</Button>
+)}
+```
+
+### Filter by a category
+
+```tsx
+const { visible, setFilter } = useTableData({ rows, columns });
+
+<TagGroup
+  aria-label="Color"
+  selectionMode="multiple"
+  tags={colors}
+  onSelectedChange={(chosen) => setFilter('color', { type: 'category', in: chosen })}
+/>
+```
+
+## Accessibility implementation
+
+It draws nothing. Put `counts` in an element with `role="status"`, so people hear what a search did. `counts.selectedHidden` says how many selected rows are out of sight.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

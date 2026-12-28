@@ -33,7 +33,7 @@ Action, call to action, CTA, push button
 
 ## Anatomy
 
-A box with words, an icon, or both. An icon goes before or after the words. While it loads, a spinner takes the place of the icons.
+A box with a label, an icon, or both. An icon goes before or after the label.
 
 ### Iconography
 
@@ -81,7 +81,7 @@ Give people one clear next step. Let one button stand out, and keep the others q
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Primary** | <Button size="small">Send invoice</Button> | It's the one thing most people came to do. Use only one on a page. |
+| **Primary** | <Button size="small">Send invoice</Button> | It's the one thing most people came to do. Use only one on a page, or one in each panel with a task of its own. |
 | **Secondary** | <Button size="small" kind="secondary">Save draft</Button> | It's useful, but not the main thing. Not sure which to pick? Start here. |
 | **Tertiary** | <Button size="small" kind="tertiary">Skip</Button> | People need an easy way out, like "Skip" or "Cancel". |
 | **Minimal** | <Button size="small" kind="minimal">Show details</Button> | It sits in a line of text. It has no box around it, so it lines up with the words. |
@@ -163,7 +163,7 @@ Point at the first button, press it, or go to it with the Tab key. You see hover
 | State | What people see |
 |-------|-----------------|
 | **Enabled** | The normal colors of its type. |
-| **Hover** | A light layer over the button, when people use a mouse. On a Minimal button, only the words change color. |
+| **Hover** | A thin layer of color over the button, when people use a mouse. On a Minimal button, only the words change color. |
 | **Pressed** | A slightly stronger layer. A Minimal button looks the same as on hover. |
 | **Focus** | A blue ring outside the edge, with a thin gap inside it. It shows where the keyboard is. It stays during hover and press. |
 | **Disabled** | A gray background and gray words, the same for every type, selected or not. |
@@ -214,17 +214,39 @@ The color fades in quickly on hover and press. If someone has asked their device
 
 ### Breakpoints
 
-A button looks the same on every screen. It never changes its size or width by itself, so plan both.
+A button looks the same on every screen. Its width follows its words. While it loads, it shows a spinner, and other words if you like, so it can get wider or narrower. Leave room for that.
 
 | Screen | What to do |
 |--------|------------|
-| **Phone** | Put the buttons below each other, from edge to edge, with the main one first. |
+| **Phone** | Put the buttons below each other, from edge to edge. |
 | **Tablet and computer** | Put them side by side, each as wide as its words. |
+
+### Order of the buttons
+
+People look for the main button in the same place every time.
+
+| Place | Where the main button goes |
+|-------|----------------------------|
+| **A form on a page** | First, at the start of the row |
+| **A dialog, modal, sheet, drawer or button dock** | Last, at the end of the row |
+| **Below each other on a phone,** in a form, a dialog or a button dock | On top |
+
+A [dialog](/components/dialog) and a [button dock](/components/button-dock) do this by themselves. Everywhere else you set the order yourself. A [modal](/components/modal), a [sheet](/components/sheet) and a [drawer](/components/drawer) keep it, also on a phone.
 
 ## Best practices
 
 - **Use Tertiary or Secondary for on and off.** A Minimal button can't show that it's on.
 - **Check your own colors in both themes.** They stay the same in the dark one.
+
+### Purpose
+
+### Hierarchy
+
+### Icons and words
+
+### Color
+
+### Size
 
 ## Accessibility
 
@@ -428,8 +450,8 @@ The gap inside the edge is as wide as the ring. It is white, and black in dark m
 |------|-----------|
 | **Name** | The words on the button. A button with only an icon needs a name of its own. While it loads, the loading text is the name. |
 | **Role** | Button. When it goes to another page, link. |
-| **Pressed** | Whether it is on or off, for a button that turns something on and off. |
-| **Busy** | That it is busy, and that it can't be used, while it loads. |
+| **Pressed** | Whether it is on or off, for a button that turns something on and off |
+| **Busy** | That it is busy, and that it can't be used, while it loads |
 | **Disabled** | That it can't be used. People who press Tab skip it, but they still reach a disabled link. |
 | **Icon and spinner** | Nothing. They are hidden. |
 | **Result** | Nothing. Announce it yourself, or take people to it. |
@@ -439,11 +461,15 @@ The gap inside the edge is as wide as the ring. It is white, and black in dark m
 
 ## Labels
 
-Start with a verb and say what it affects. One to three words is plenty. Capitalize only the first word, and leave off the period.
+Start with a verb and say what it affects. Leave off the period.
 
 | Instead of | Write |
 |------------|-------|
 | Invoice creation | Create invoice |
+
+## Nearby text
+
+People read a button together with the words around it, like a title or a name in the same row.
 
 ## Loading text
 
@@ -455,12 +481,6 @@ Say what it is doing, and end with three dots. "Sending…" is better than "Plea
 
 ## Opposite actions
 
-Say what each button does, so people can choose without reading the question again.
-
-| Instead of | Write |
-|------------|-------|
-| Yes / No | Delete file / Keep file |
-
 When two buttons are opposites, make them look different too. "Delete file" can be Danger primary and "Keep file" can be Tertiary. Actions that go together, like "Print" and "Share", can match.
 
 ## Icons
@@ -469,7 +489,6 @@ An icon without words needs a name that people can hear. Name what it does, not 
 
 | Instead of | Write |
 |------------|-------|
-| Trash can | Delete photo |
 | Heart | Add to favorites |
 
 </TabItem>
@@ -484,7 +503,7 @@ An icon without words needs a name that people can hear. Name what it does, not 
 | `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Corner radius. `pill` and `round` look the same. `circle` and `square` have fixed equal width and height and suit icon-only buttons. |
 | `isSelected` | `boolean` |  | For a button that turns something on and off. Sets `aria-pressed` to `true` or `false`. Leave it out on every other button. Every kind except `minimal` has a selected style. Use `tertiary` or `secondary` for toggles. |
 | `disabled` | `boolean` | `false` | Prevents interaction and applies the disabled background and text colors. |
-| `isLoading` | `boolean` | `false` | Shows a spinner before the label, hides the enhancers, disables the button, and sets `aria-busy="true"`. The button keeps its colors. |
+| `isLoading` | `boolean` | `false` | Shows a spinner before the label, hides the enhancers, stops presses, and sets `aria-busy="true"` and `aria-disabled="true"`. The button keeps its colors. |
 | `loadingText` | `string` |  | Text that replaces the label while `isLoading` is `true`. Without it, the label stays. |
 | `startEnhancer` | `ReactNode` |  | Icon before the label. SVG icons are sized to match the button size. |
 | `endEnhancer` | `ReactNode` |  | Icon after the label. SVG icons are sized to match the button size. |
@@ -549,6 +568,7 @@ export function SendInvoice({ onSend }: { onSend: () => Promise<void> }) {
 - Use one `primary` button per page, form, or dialog. If unsure, use `secondary`.
 - Open a confirmation from `dangerSecondary` or `dangerTertiary`. Confirm with `dangerPrimary`.
 - Always set `aria-label` on a button with no text.
+- Set `aria-label` to the whole name when the label is only a verb, such as "Change address" for "Change".
 - Always set `type="submit"` on the button that sends a form. The default is `button`.
 - Never put a link, input, or button inside a button.
 - Never combine `fullWidth` with `pill` or `round`.
@@ -624,7 +644,7 @@ export function DeleteFile({ onDelete }: { onDelete: () => void }) {
 
 ### Full-width button
 
-The button never changes width by itself, and there is no phone-only option. Set `fullWidth` from your own layout code, for example under 600px.
+The button never fills the width by itself, and there is no phone-only option. Set `fullWidth` from your own layout code, for example under 600px.
 
 ```tsx
 <Button fullWidth>Continue to payment</Button>
@@ -697,14 +717,14 @@ const [isOn, setIsOn] = useState(true);
 
 | Key | Action |
 |-----|--------|
-| `Tab` | Moves focus to the button. Native disabled and loading buttons are skipped. |
+| `Tab` | Moves focus to the button. Native disabled buttons are skipped. A loading button isn't. |
 | `Enter` | Activates the button, or follows the link with `as="a"` |
 | `Space` | Activates the button. Doesn't activate a link. |
 
 ## Accessibility implementation
 
-- `isLoading` sets `aria-busy="true"` and disables the button. A focused button then loses focus. Move focus to the new content or first error, or announce the result.
-- `disabled` and `isLoading` set the `disabled` attribute, or `aria-disabled="true"` when `as` isn't a button.
+- `isLoading` sets `aria-busy="true"` and `aria-disabled="true"`. The button keeps focus, and presses do nothing. Afterwards, move focus to the new content or first error, or announce the result.
+- `disabled` sets the `disabled` attribute, or `aria-disabled="true"` when `as` isn't a button.
 - `isSelected` sets `aria-pressed` to `"true"`, and to `"false"` when it is off.
 - A link rendered with `as="a"` stays a link: Enter follows it and Space doesn't. With `disabled` it has no address, so nobody can follow it, but people can still reach it.
 - Icons in either slot are hidden from screen readers.

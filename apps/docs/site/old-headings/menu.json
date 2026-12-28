@@ -1,0 +1,14 @@
+{
+  "turn-things-on-or-choose-one": "checkbox-and-radio-items",
+  "put-related-actions-together": "groups",
+  "put-danger-last": "danger-items",
+  "let-people-go-somewhere": "links",
+  "add-a-search-to-a-long-menu": "search",
+  "let-people-choose-the-order": "reordering",
+  "use-submenus-with-care": "submenus",
+  "add-a-little-extra": "iconography",
+  "content-guidelines": "item-labels",
+  "icons-badges-and-shortcuts": "iconography",
+  "specs/states": "colors-by-state",
+  "code/types": "props"
+}

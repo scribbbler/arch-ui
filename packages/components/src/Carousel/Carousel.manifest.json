@@ -56,7 +56,7 @@
     "labels": {
       "type": "Partial<CarouselLabels>",
       "default": "{ carousel: 'carousel', item: 'slide', previous: 'Previous', next: 'Next', position: (item, total) => `${item} of ${total}`, showing: (first, last, total) => first === last ? `${first} of ${total}` : `${first}–${last} of ${total}` }",
-      "description": "Override default labels for internationalisation."
+      "description": "Your own words, for example in another language."
     },
     "className": {
       "type": "string",

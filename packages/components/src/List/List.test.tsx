@@ -351,3 +351,39 @@ describe('ListItem — interactive', () => {
     expect(await axe(container)).toHaveNoViolations();
   });
 });
+
+/* ─── Names and other attributes ─────────────────────────────────────────────── */
+
+describe('List — attributes', () => {
+  it('can have a name, an id and other attributes', () => {
+    render(
+      <>
+        <List aria-label="Files" id="files" data-list="1"><ListItem>Report</ListItem></List>
+        <DescriptionList aria-label="Size"><DescriptionTerm>Height</DescriptionTerm></DescriptionList>
+      </>
+    );
+    const list = screen.getByRole('list', { name: 'Files' });
+    expect(list).toHaveAttribute('id', 'files');
+    expect(list).toHaveAttribute('data-list', '1');
+    expect(screen.getByText('Height').parentElement).toHaveAttribute('aria-label', 'Size');
+  });
+
+  it('stays busy when the app says so', () => {
+    render(<List aria-busy><ListItem>Report</ListItem></List>);
+    expect(screen.getByRole('list')).toHaveAttribute('aria-busy', 'true');
+  });
+});
+
+/* ─── A row that arrives ─────────────────────────────────────────────────────── */
+
+describe('ListItem — isLoading', () => {
+  it('goes from loading to loaded and back, in the same place', () => {
+    const row = (isLoading: boolean) => <List><ListItem isLoading={isLoading}>Report</ListItem></List>;
+    const { rerender } = render(row(true));
+    expect(screen.getByText('Loading')).toBeInTheDocument();
+    rerender(row(false));
+    expect(screen.getByText('Report')).toBeInTheDocument();
+    rerender(row(true));
+    expect(screen.queryByText('Report')).not.toBeInTheDocument();
+  });
+});

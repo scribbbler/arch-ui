@@ -1,4 +1,5 @@
 import React from 'react';
+import { Box } from '../../../../packages/components/src/Box';
 import { DndList } from '../../../../packages/components/src/DndList';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
@@ -6,17 +7,19 @@ export default [
   {
     width: 'medium',
     show: () => (
-      <DndList
-        aria-label="Tasks"
-        onChange={nothing}
-        removable
-        hasMoveButtons
-        items={[
-          { id: 'a', label: 'Write the report' },
-          { id: 'b', label: 'Send the invoice' },
-          { id: 'c', label: 'Plan the meeting' },
-        ]}
-      />
+      <Box className="docs-anatomy__edged" padding="spacing-component-small">
+        <DndList
+          aria-label="Tasks"
+          onChange={nothing}
+          removable
+          hasMoveButtons
+          items={[
+            { id: 'a', label: 'Write' },
+            { id: 'b', label: 'Check' },
+            { id: 'c', label: 'Send' },
+          ]}
+        />
+      </Box>
     ),
     parts: [
       {

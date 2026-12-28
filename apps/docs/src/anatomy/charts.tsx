@@ -40,8 +40,8 @@ export default [
       },
       {
         name: 'Table button',
-        need: 'required',
-        use: 'Shows the same numbers as a table.',
+        need: 'optional',
+        use: 'Shows the same numbers as a table. A small chart can leave it out.',
         find: '.superui-chart__switch',
         side: 'end',
       },
@@ -54,7 +54,7 @@ export default [
       },
       {
         name: 'Legend',
-        need: 'required',
+        need: 'optional',
         use: 'Names the colors. It shows with two or more series.',
         find: '.superui-chart__legend',
         side: 'end',

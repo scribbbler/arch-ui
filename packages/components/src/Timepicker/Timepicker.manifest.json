@@ -163,7 +163,7 @@
     "do": [
       "Always provide an accessible label via aria-label or a linked FormLabel.",
       "Use step to control granularity — 15 for quarter-hour, 30 for half-hour, 60 for hourly.",
-      "Pair with Datepicker for full date-time selection."
+      "For a date and a time together, use Datepicker with showTime, not both next to each other."
     ],
     "dont": [
       "Do not use for duration input — this is for time-of-day selection.",

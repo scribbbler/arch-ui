@@ -10,12 +10,20 @@ import { register } from 'tsx/cjs/api';
 
 import { WITHOUT_DRAWING, listDrawings, listFiles } from './anatomy.js';
 import { GUIDE_PAGES, getPageComponents } from './component-groups.js';
-import { listTokens, lookUp } from './css-values.js';
+import { findTokens, listTokens, lookUp } from './css-values.js';
 import { DOCS } from './front-matter.js';
 import { readManifests } from './components.js';
-import { MEASUREMENTS, TABLE_TITLE, readSizes, readValues } from './measurements.js';
+import {
+  MEASUREMENTS,
+  TABLE_TITLE,
+  fillSize,
+  measurements,
+  readFolders,
+  readSizes,
+  readValues,
+} from './measurements.js';
 import { readSections } from './page-text.js';
-import { PAIRS } from './pairs.js';
+import { PAIRS, readPairs } from './pairs.js';
 
 /* The components run from their source, as on the site: with the React of the site, and no styles. */
 const require = createRequire(import.meta.url);
@@ -109,6 +117,7 @@ require.cache['@docusaurus/useBaseUrl'] = {
 /* tsx turns the code of this app into CommonJS. */
 const load = (file) => require(path.join(import.meta.dirname, '../src', file));
 const { default: Anatomy } = load('components/Anatomy/Anatomy.tsx');
+const { default: Measurements } = load('components/Anatomy/Measurements.tsx');
 const { findPart } = load('components/Anatomy/findPart.ts');
 const { partOutlines, placeLabels } = load('components/Anatomy/placeLabels.ts');
 const { listParts, listRows, numberParts } = load('components/Anatomy/listParts.ts');
@@ -277,6 +286,14 @@ for (const [file, name] of [
   });
 }
 
+test('the spaces in the picture on Spacing have the names and values of their tokens', () => {
+  const { spacingParts } = load('components/Figures/SpacingFigures.tsx');
+  for (const { name, detail } of spacingParts.flatMap(({ parts }) => parts)) {
+    const [, value, step] = detail.match(/^(\d+px), (\w+)$/) ?? [];
+    assert.equal(value, findTokens(`spacing-component-${step?.toLowerCase()}`)[0]?.[1], name);
+  }
+});
+
 test('a part that is neither required nor optional has a color too', () => {
   const look = readFileSync(path.join(import.meta.dirname, '../src/components/Anatomy/look.css'), 'utf8');
   assert.match(look.match(/^\.docs-anatomy \{[\s\S]*?^\}/m)[0], /--docs-anatomy-mark: var\(--docs-anatomy-size\)/);
@@ -369,12 +386,57 @@ const isSameElement = (find, other) =>
 const measuredPages = listFiles(MEASUREMENTS);
 const pagesWithSizes = measuredPages.filter((page) => readSizes(page).length);
 
+test('a page without a section "Sizes" gets one, at the end', () => {
+  const page = 'button-group';
+  const createTree = (...headings) => ({
+    type: 'root',
+    children: headings.map((value) => ({ type: 'heading', depth: 2, children: [{ type: 'text', value }] })),
+  });
+  const listHeadings = (tree) => {
+    measurements()(tree, { path: path.join(DOCS, `components/${page}.mdx`), data: {} });
+    return tree.children.flatMap(({ type, children }) => (type === 'heading' ? children[0].value : []));
+  };
+  const own = [...readSizes(page).map(({ name }) => name), TABLE_TITLE];
+  assert.deepEqual(listHeadings(createTree('Anatomy')), ['Anatomy', 'Sizes', ...own]);
+  assert.deepEqual(listHeadings(createTree('Sizes', 'States')), ['Sizes', ...own, 'States']);
+});
+
 for (const page of measuredPages.filter((each) => !pagesWithSizes.includes(each))) {
-  const { measures, show } = load(`measurements/${page}.tsx`).default;
+  const { default: drawing } = load(`measurements/${page}.tsx`);
+  const { measures, show } = drawing;
 
   test(`the sizes on the page ${page} are of parts that the component has`, async () => {
     assert.deepEqual(await findMissing(show, measures), [], 'these are not in the component');
-    assert.equal(readValues(page).length, measures.length);
+    const values = readValues(page);
+    assert.deepEqual(
+      values.map(({ name }) => name),
+      measures.map(({ name }) => name),
+    );
+    for (const { name, text, tokens } of values) {
+      assert.match(text, /^\d+px$/, name);
+      assert.ok(tokens.length, `${name} comes from a token`);
+      assert.ok(values.every((other) => other.name !== name || other.text === text), `two numbers are called ${name}`);
+    }
+  });
+
+  test(`every number in the picture on the page ${page} has its name and px`, async () => {
+    const values = readValues(page);
+    const box = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(box);
+    await act(async () => root.render(React.createElement(Measurements, { title: 'A component', drawing, values })));
+    const labels = [...box.querySelectorAll('.docs-anatomy__label')].map((label) =>
+      [...label.children].map(({ textContent }) => textContent).join(' '),
+    );
+    const list = [...box.querySelectorAll('.docs-anatomy__key > li')].map(({ textContent }) => textContent);
+    const rows = [...box.querySelectorAll('tbody tr')].map(({ cells }) => `${cells[0].textContent} ${cells[1].textContent}`);
+    const picture = box.querySelector('[role="img"]').getAttribute('aria-label');
+    await act(async () => root.unmount());
+    box.remove();
+    const wanted = values.map(({ name, text }) => `${name} ${text}`);
+    assert.deepEqual(labels, wanted);
+    assert.deepEqual(list, [...new Set(wanted)].map((words, index) => `${index + 1}${words}`));
+    assert.deepEqual(rows, [...new Set(wanted)]);
+    assert.ok(wanted.every((words) => picture.includes(words)), picture);
   });
 
   test(`the drawing on the page ${page} agrees with its table of sizes`, () => {
@@ -388,15 +450,23 @@ for (const page of measuredPages.filter((each) => !pagesWithSizes.includes(each)
 }
 
 for (const page of pagesWithSizes) {
-  const { sizes, measures, show, sample } = load(`measurements/${page}.tsx`).default;
-  const { title, content } = readPage(page);
+  const {
+    default: { sizes, measures, show, sample },
+    /** Sizes that look so different that the page has a table of their own for them, such as a marker that is only a dot. */
+    otherSizes = [],
+  } = load(`measurements/${page}.tsx`);
+  const { content } = readPage(page);
 
   test(`the page ${page} shows every size that the component has, from small to large`, () => {
     assert.deepEqual(readSizes(page), sizes, 'the build reads the same list as the drawing');
-    const known = readManifests().find(({ manifest }) => manifest.name === title).manifest.props.size.type;
+    /* The first component of the page is the one that the page is about. */
+    const known = getPageComponents(page)
+      .map((name) => readManifests().find(({ manifest }) => manifest.name === name)?.manifest.props)
+      .map((props) => (props?.size ?? props?.density)?.type)
+      .find(Boolean);
     assert.deepEqual(
       sizes.map(({ value }) => value),
-      [...known.matchAll(/'([^']+)'/g)].map(([, value]) => value),
+      [...known.matchAll(/'([^']+)'/g)].map(([, value]) => value).filter((value) => !otherSizes.includes(value)),
     );
     const names = [...sizes.map(({ name }) => name), TABLE_TITLE];
     const headings = readSections(content).map((section) => section.title);
@@ -408,16 +478,28 @@ for (const page of pagesWithSizes) {
     assert.ok(new Set(names).size === names.length);
   });
 
+  test(`the row of sizes on the page ${page} keeps the headings of the page in order`, async () => {
+    const box = document.body.appendChild(document.createElement('div'));
+    const root = createRoot(box);
+    await act(async () => root.render(sizes.map((size) => React.createElement('div', { key: size.name }, sample(size)))));
+    const read = [...document.querySelectorAll('h1, h2, h3, h5, h6, [role="heading"]')].filter((heading) => !heading.closest('[aria-hidden="true"]'));
+    /* The row is under an H3. A sample that people can use may have an H4, and any other one is hidden. */
+    const words = read.map(({ textContent }) => textContent);
+    await act(async () => root.unmount());
+    document.body.replaceChildren();
+    assert.deepEqual(words, []);
+  });
+
   test(`every size on the page ${page} has all its numbers, and the component has the parts`, async () => {
     for (const size of sizes) {
-      const parts = measures.map((measure) => ({ ...measure, find: measure.find.replaceAll('{size}', size.value) }));
+      const parts = measures.map((measure) => ({ ...measure, find: fillSize(measure.find, size) }));
       assert.deepEqual(
         await findMissing(() => show(size.value), parts),
         [],
         `${size.name}: these are not in the component`,
       );
       assert.deepEqual(await findMissing(() => sample(size), [{ name: 'the row', find: '*' }]), []);
-      const values = readValues(page, undefined, size.value);
+      const values = readValues(page, undefined, size);
       assert.deepEqual(
         values.map(({ name }) => name),
         measures.map(({ name }) => name),
@@ -427,8 +509,10 @@ for (const page of pagesWithSizes) {
         assert.ok(tokens.length, `${size.name}: ${name} comes from a token`);
       }
     }
-    const related = new Set(listTokens(getPageComponents(page)).map(({ name }) => name));
-    const shown = sizes.flatMap(({ value }) => readValues(page, undefined, value).flatMap(({ tokens }) => tokens));
+    const related = new Set(listTokens(readFolders(page) ?? getPageComponents(page)).map(({ name }) => name));
+    const shown = sizes.flatMap((size) =>
+      readValues(page, undefined, size).flatMap(({ tokens }, index) => (measures[index].tokens ? [] : tokens)),
+    );
     assert.deepEqual(
       shown.filter((name) => !related.has(name)),
       [],
@@ -442,11 +526,20 @@ for (const page of pagesWithSizes) {
 
 /* ─── Do and don't ───────────────────────────────────────────────────────────── */
 
+test('a sample of a color shows the light value that is next to it, also on a dark page', () => {
+  assert.equal(load('components/ColorSample.tsx').default({ token: 'color-text-default' }).props['data-theme'], 'light');
+});
+
+test('an example can use the shared samples', () => {
+  assert.equal(typeof load('components/Samples.tsx').Sample, 'function');
+});
+
 for (const page of listFiles(PAIRS)) {
   test(`the examples on the page ${page} work`, async () => {
-    const pairs = load(`pairs/${page}.tsx`).default;
-    assert.ok(pairs.length <= 2, 'two pairs are the most');
-    for (const pair of pairs) {
+    const { default: first, groups = {}, content = {} } = load(`pairs/${page}.tsx`);
+    const all = [...first, ...Object.values(groups).flat(), ...Object.values(content).flat()];
+    assert.equal(readPairs(page).reduce((sum, { count }) => sum + count, 0), all.length, 'site/pairs.js reads the file line by line, so write it like the others');
+    for (const pair of all) {
       for (const { show, reason } of [pair.do, pair.dont]) {
         assert.deepEqual(await findMissing(show, [{ name: 'anything', find: '*' }]), []);
         assert.ok(reason.split(' ').length <= 20 && /[.!?]$/.test(reason), reason);

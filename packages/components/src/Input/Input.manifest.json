@@ -1,7 +1,7 @@
 {
   "name": "Input",
   "version": "1.0.0",
-  "description": "A single-line text input component. Integrates with FormControl context to receive id, required, disabled, and invalid state automatically. Supports optional leading and trailing element slots (icon, button, adornment) and three sizes.",
+  "description": "A single-line text input component. Integrates with FormControl context to receive id, required, disabled, and invalid state automatically. Supports optional leading and trailing element slots (an icon, a unit) and four sizes.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",
@@ -114,12 +114,12 @@
     "do": [
       "Always pair with a FormLabel (via FormControl) to provide an accessible name.",
       "Use leftElement for leading icons that visually clarify the input purpose (e.g., search icon, currency symbol).",
-      "Use rightElement for trailing actions like show/hide password or clear buttons.",
+      "Use rightElement for an icon or a unit, such as EUR. For buttons, use clearable and revealable: screen readers can't reach rightElement.",
       "Use size='small' only in dense UI contexts like data tables where 44px targets are not achievable.",
       "Set autoComplete, so browsers and password managers can fill in the field."
     ],
     "dont": [
-      "Do not place interactive elements in leftElement or rightElement without making them keyboard-accessible separately.",
+      "Do not place buttons or links in leftElement or rightElement. They are hidden from screen readers.",
       "Do not use inline styles to adjust input appearance — add a token and use var(--token-name) in the CSS.",
       "Do not omit a label — if a visible label is not possible, provide aria-label directly on the Input."
     ]

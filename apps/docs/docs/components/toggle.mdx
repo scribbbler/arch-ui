@@ -9,68 +9,122 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Toggle } from '../../../../packages/components/src/Toggle';
-import { Stack } from '../../../../packages/components/src/Stack';
 import { CheckIcon } from '@superuikit/icons/CheckIcon';
 import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { Toggle } from '../../../../packages/components/src/Toggle';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const icons = { onIcon: <CheckIcon />, offIcon: <CloseIcon /> };
+import { Sample } from '@site/src/components/Samples';
+import { NarrowSettings, ToggleStates, WideSettings } from '@site/src/samples/toggle';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
+<Sample>
   <Toggle defaultChecked>Email me about replies</Toggle>
-</Demo>
+</Sample>
 
-## When to use
+**Common alternative names**
+
+Switch, on/off switch, light switch
+
+## Anatomy
+
+A track with a thumb that slides from one end to the other, and a label. The label sits before or after the track.
+
+### Iconography
+
+An icon can sit in the thumb, such as a check mark and a cross. It says "on" or "off" once more, for people who don't see the color. Leave it out at the smallest size, where there is no room for it.
+
+<Sample isRow>
+  <Toggle defaultChecked onIcon={<CheckIcon />} offIcon={<CloseIcon />}>Heating</Toggle>
+  <Toggle onIcon={<CheckIcon />} offIcon={<CloseIcon />}>Lights</Toggle>
+</Sample>
+
+## Usage
+
+It works like a light switch: one press, and something is on or off. There is nothing to save.
+
+### When to use
 
 - Something turns on or off right away, like a setting.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | A form with a "Save" or "Send" button | [Checkbox](/components/checkbox) |
 | Two options that aren't "on" and "off" | [Segmented control](/components/segmented-control) |
+| Something that happens once | [Button](/components/button) |
 
-## Behavior
+### Use cases
 
-### List of settings
+#### List of settings
 
-Put the label first and the switch at the end.
+Put the label first and the switch at the end. All switches are then in one line.
 
-<Demo>
+<Sample isNarrow>
   <Stack gap="spacing-component-medium">
     <Toggle labelPlacement="start" fullWidth defaultChecked>Reminders</Toggle>
     <Toggle labelPlacement="start" fullWidth>Product news</Toggle>
     <Toggle labelPlacement="start" fullWidth disabled>Text messages</Toggle>
   </Stack>
-</Demo>
+</Sample>
 
-### Icons
+## Behavior
 
-<Demo>
-  <Toggle defaultChecked {...icons}>Heating</Toggle>{' '}
-  <Toggle {...icons}>Lights</Toggle>
-</Demo>
+### States
+
+<ToggleStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Off** | An empty track with a gray outline. The thumb is small and at the start. |
+| **On** | A filled track. The thumb is larger and at the end. |
+| **Hover** | The color of the track changes a little. |
+| **Pressed** | The track changes a bit more. |
+| **Focus** | A blue ring around the track. It shows where the keyboard is. |
+| **Disabled** | A gray track and faded words. People still see if it's on. |
+
+### Wrapping and truncation
+
+A long label goes on in the next line, and isn't cut off. The switch stays at the first line.
+
+### Touch targets
+
+People can press the switch and its label. In a list of settings, that is the whole row.
+
+### Motion
+
+The thumb slides to the other end. If someone has asked their device to reduce motion, it is there at once.
 
 ## Best practices
 
-- **Make it work right away.** If saving fails, turn it back and say why.
-- **Don't change the label** when it turns on. The switch shows the state.
+- **Say why a disabled switch can't be turned on.** People can't find out by themselves.
 
 ## Accessibility
 
-- **The handle moves,** so the state never depends on color alone.
+- **The thumb moves,** so the state never depends on color alone.
 - **Space turns it on and off,** and the label can be pressed too.
+- **Keep the words in the switch.** Pressing loose words beside it does nothing, and nobody hears its name.
+
+## Examples
+
+The same settings on two screens. Each switch works right away.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSettings />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSettings />
+</Sample>
 
 ## Related components
 
@@ -81,30 +135,45 @@ Put the label first and the switch at the end.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A track with a thumb that slides from one end to the other. The label sits before or after it, and icons can sit in the thumb.
+### Sizes
 
-## Sizes
+The thumb grows a little when the toggle is on. With an icon in it, it keeps one size.
+
+### Spacing
 
 <SpecTable
-  label="Size"
+  label="Part"
   rows={{
-    XSmall: '.superui-toggle.superui-toggle--xsmall',
-    Small: '.superui-toggle.superui-toggle--small',
-    Medium: '.superui-toggle.superui-toggle--medium',
+    'Label after the switch': '.superui-toggle .superui-toggle__label',
+    'Label before the switch': '.superui-toggle.superui-toggle--label-start .superui-toggle__label',
   }}
   columns={{
-    'Track, width': '.superui-toggle__track => inline-size',
-    'Track, height': '.superui-toggle__track => block-size',
-    'Thumb when off': '.superui-toggle__thumb => inline-size',
-    Label: '.superui-toggle__label => font-size',
+    'Space at the start': 'padding-inline-start',
+    'Space at the end': 'padding-inline-end ?? None',
   }}
 />
 
-The thumb grows a little when the toggle is on.
+The area people press is at least 24px high, at every size.
 
-## Colors
+### Timing
+
+| What | How long |
+|------|----------|
+| **Thumb sliding, and the track from one color to another** | 100ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-toggle .superui-toggle__label',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
 
 <SpecTable
   label="Part"
@@ -120,16 +189,31 @@ The thumb grows a little when the toggle is on.
 
 When it's on, the track takes the control color of the accent, and the border goes away.
 
-## Tokens
+### Colors by state
 
-<TokenTable />
+| State | Off | On |
+|-------|-----|----|
+| **Enabled** | `toggle-bg-off`, with an outline of `toggle-border-off` | `toggle-bg-on`. The thumb is `toggle-thumb-on`. |
+| **Hover** | A layer of `color-background-active` over the track | `toggle-bg-on-hover` |
+| **Pressed** | The same layer, twice | `color-accent-control-active` |
+| **Focus** | A ring of `color-border-focus` outside the track | The same ring |
+| **Disabled** | `color-background-disabled`, with an outline of `color-border-default` | `color-background-disabled`. The thumb is `color-icon-disabled`. |
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A switch |
+| **State** | On or off. A disabled one says so. |
+| **Icons** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Name what turns on, without "Enable" or "Turn on".
+- Name what turns on.
 - Write it so that on means yes.
 
 | Instead of | Write |
@@ -140,7 +224,26 @@ When it's on, the track takes the control color of the accent, and the border go
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | | Label |
+| `checked`, `defaultChecked` | `boolean` | | |
+| `onChange` | `(event) => void` | | |
+| `size` | `'xsmall' \| 'small' \| 'medium'` | `'medium'` | |
+| `labelPlacement` | `'start' \| 'end'` | `'end'` | |
+| `fullWidth` | `boolean` | `false` | Label and switch at opposite ends |
+| `onIcon`, `offIcon` | `ReactNode` | | In the thumb. Not at size `xsmall`. |
+| `id`, `required`, `disabled` | | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<input>` |
+
+It also takes every other prop of a native checkbox.
+
+## Basic usage
+
+A setting that takes the whole row, with the switch at the end.
 
 ```tsx
 import { useState } from 'react';
@@ -158,36 +261,73 @@ export function ReminderSetting() {
 }
 ```
 
-## Rules
+### Rules
 
 - Give it a label, or an `aria-label`.
 - Use icons only for "on" and "off". They aren't read aloud.
+- Use `fullWidth` with `labelPlacement="start"` in a list of settings.
+- Always save in `onChange`. If that fails, set `checked` back and show a message.
 
-## Props
+## Variants
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `children` | `ReactNode` | | Label |
-| `checked`, `defaultChecked` | `boolean` | | |
-| `onChange` | `(event) => void` | | |
-| `size` | `'xsmall' \| 'small' \| 'medium'` | `'medium'` | |
-| `labelPlacement` | `'start' \| 'end'` | `'end'` | |
-| `fullWidth` | `boolean` | `false` | Label and switch at opposite ends |
-| `onIcon`, `offIcon` | `ReactNode` | | In the handle. Not at size `xsmall`. |
-| `id`, `required`, `disabled` | | From `FormControl` | |
-| `className` | `string` | | |
-| `ref` | `Ref` | | Points to the `<input>` |
+### Switch with icons
 
-It also takes every other prop of a native checkbox.
+```tsx
+<Toggle onIcon={<CheckIcon />} offIcon={<CloseIcon />}>Heating</Toggle>
+```
 
-## Keyboard and screen readers
+### Setting that can fail
+
+The switch moves at once. If the change can't be saved, it goes back, and a [snackbar](/components/snackbar) says why. Put one `SnackbarProvider` around your app.
+
+```tsx
+import { useState } from 'react';
+import { Toggle, useSnackbar } from '@superuikit/components';
+
+export function ShareCalendar({ save }: { save: (isShared: boolean) => Promise<void> }) {
+  const [isShared, setIsShared] = useState(false);
+  const { snackbar } = useSnackbar();
+
+  async function change(next: boolean) {
+    setIsShared(next);
+    try {
+      await save(next);
+    } catch {
+      setIsShared(!next);
+      snackbar({ variant: 'error', message: 'Couldn’t save. Try again.' });
+    }
+  }
+
+  return (
+    <Toggle checked={isShared} onChange={(event) => change(event.target.checked)}>
+      Share my calendar
+    </Toggle>
+  );
+}
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the toggle |
+| `Space` | Turns it on or off |
+
+## Accessibility implementation
 
 - It is a native checkbox with the role `switch`.
+- The label is a real `<label>`, so its words are the name, and pressing them works.
+- In a `FormControl`, it takes over `id`, `required` and `disabled`.
+- The icons are hidden from screen readers.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
 - There is no read-only or loading state.
-
+- **Error:** a toggle has no error look, also not in a `FormControl` with `invalid`. Say it in a message.
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

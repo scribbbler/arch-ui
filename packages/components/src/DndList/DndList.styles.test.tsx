@@ -32,6 +32,16 @@ describe('DndList styles', () => {
     expect(resolveStyle(container.querySelector('.superui-dnd-list__handle svg') as Element, 'inline-size')).toBe('100%');
   });
 
+  it('has areas to press that fill the space around the small buttons, and end where the next begins', () => {
+    render(<DndList items={[{ id: 'a', label: 'First' }]} onChange={() => undefined} removable hasMoveButtons />);
+    const area = (name: RegExp, side: string) => resolveStyle(screen.getByRole('button', { name }), side, [], '::before');
+    const names = [/up/i, /down/i, /remove/i];
+    names.forEach((name) => expect(area(name, 'inset-block')).toBe('calc((var(--size-icon-large) - var(--size-target-minimum)) / 2)'));
+    expect(area(/up/i, 'inset-inline-start')).toBe('calc(-1 * var(--spacing-component-large))');
+    expect(area(/down/i, 'inset-inline')).toBe('calc(-1 * var(--spacing-component-xsmall))');
+    expect(area(/remove/i, 'inset-inline-end')).toBe('calc(-1 * var(--spacing-component-large))');
+  });
+
   it('has a light fill on hover and no frame', () => {
     render(<DndList items={[{ id: 'a', label: 'First' }]} onChange={() => undefined} />);
     const row = screen.getByRole('listitem');

@@ -72,9 +72,11 @@ export default function Anatomy({
 }): React.ReactElement {
   const rows = listRows(drawings);
   const hasNeed = rows.some(({ part }) => part.need);
+  /* A picture of spaces looks like the pictures of the sizes. */
+  const hasSpaces = drawings.some(({ parts }) => parts.some((part) => 'area' in part));
   const hasDetail = rows.some(({ part }) => 'detail' in part);
   return (
-    <div className="docs-anatomy">
+    <div className={`docs-anatomy${hasSpaces ? ' docs-anatomy--sizes' : ''}`}>
       <div
         className="docs-anatomy__panel"
         role="img"

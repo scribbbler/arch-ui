@@ -138,7 +138,7 @@
     "dont": [
       "Do not use Sheet for desktop-only layouts — use Modal or Drawer instead.",
       "Do not nest a Sheet inside another Sheet or Modal.",
-      "Do not put critical form flows inside a Sheet — use a full page or Modal."
+      "Do not put a long form inside a Sheet. Two to five short questions are fine, one at a time. For more, use a full page."
     ]
   },
   "tokens": [

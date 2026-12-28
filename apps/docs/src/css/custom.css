@@ -208,6 +208,24 @@ button.clean-btn:focus-visible,
   margin-block-start: 0;
 }
 
+/* ─── Scrollbar ──────────────────────────────────────────────────────────────── */
+
+/* The scrollbar always has its room. Without it, the right side of the menu would move between a long
+   page and a short one, and each time a dialog opens. */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* An open dialog, drawer or menu stops the page from scrolling, and makes it darker. Its shade can't
+   reach the room of the scrollbar, so that gets the same color. The page keeps its own. */
+html:has(> body[style*='overflow: hidden']) {
+  background-color: var(--color-background-overlay);
+}
+
+html:has(> body[style*='overflow: hidden']) #__docusaurus {
+  background-color: var(--ifm-background-color);
+}
+
 /* ─── Top menu ───────────────────────────────────────────────────────────────── */
 
 .navbar {
@@ -293,6 +311,20 @@ button.clean-btn:focus-visible,
 
 .menu__list-item-collapsible .menu__link {
   color: var(--color-text-default);
+}
+
+/* "On this page" stays below the top menu. When it is taller than the window, it scrolls by itself. */
+.docs-toc {
+  position: sticky;
+  inset-block-start: calc(var(--ifm-navbar-height) + var(--spacing-component-large));
+  max-block-size: calc(100vh - var(--ifm-navbar-height) - 2 * var(--spacing-component-large));
+  overflow-y: auto;
+}
+
+@media (width < 997px) {
+  .docs-toc {
+    display: none;
+  }
 }
 
 .table-of-contents {
@@ -426,18 +458,125 @@ button.clean-btn:focus-visible,
   line-height: var(--ifm-line-height-base);
 }
 
+/* ─── Tables ─────────────────────────────────────────────────────────────────── */
+
+/* Every table is as wide as the text. If it needs more, it scrolls in its own box. */
 .docs-table {
   overflow-x: auto;
 }
 
 .docs-table > table {
   display: table;
+  inline-size: 100%;
   margin: 0;
+  border-collapse: collapse;
+}
+
+/* One look for every table in the text, the same as the parts of a picture in Anatomy.css: a gray
+   header, and lines only between the rows. Tables inside an example keep their own look. */
+.docs-table > table > * > tr {
+  border: 0;
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  background: none;
+}
+
+.docs-table > table > thead > tr {
+  background: var(--color-background-subtle);
+}
+
+.docs-table > table > * > tr > * {
+  padding: var(--spacing-component-medium);
+  border: 0;
+  vertical-align: top;
+}
+
+/* A long name in code goes on in the next line at a good place, which site/tables.js marks. */
+.docs-table :is(th, td):not([class]) code {
+  overflow-wrap: break-word;
 }
 
 /* Every size of a component and all its numbers. It has many columns, so they stand close. */
-.docs-value-table :is(th, td) {
+.docs-table > .docs-value-table > * > tr > * {
   padding-inline: var(--spacing-component-small);
+}
+
+/* Its words start where those of the other tables start. It gets no wider by that. */
+.docs-table > .docs-value-table > * > tr > :first-child {
+  padding-inline: var(--spacing-component-medium) var(--spacing-component-xsmall);
+}
+
+@media (width < 600px) {
+  /* There is so little room that a name may break anywhere. */
+  .docs-table :is(th, td):not([class]) code {
+    overflow-wrap: anywhere;
+  }
+
+  /* A table with many numbers scrolls. The names of its rows stay in view. */
+  .docs-table > :is(.docs-spec-table, .docs-value-table):not(.docs-stacked-table) > * > tr > :first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    background: var(--ifm-background-color);
+  }
+
+  .docs-table > :is(.docs-spec-table, .docs-value-table):not(.docs-stacked-table) > thead > tr > :first-child {
+    background: var(--color-background-subtle);
+  }
+
+  /* Any other table with three or more columns: each row is a block with the names of the columns in
+     it. site/tables.js says which tables these are. */
+  .docs-table > .docs-stacked-table,
+  .docs-stacked-table > tbody,
+  .docs-stacked-table > tbody > tr,
+  .docs-stacked-table > tbody > tr > td {
+    display: block;
+  }
+
+  .docs-stacked-table > thead {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .docs-stacked-table > tbody > tr {
+    padding-block-end: var(--spacing-component-large);
+  }
+
+  .docs-table > .docs-stacked-table > tbody > tr > td {
+    padding-block: 0;
+  }
+
+  /* The name of the row is the header of its block. */
+  .docs-table > .docs-stacked-table > tbody > tr > td:first-child {
+    padding-block: var(--spacing-component-medium);
+    background: var(--color-background-subtle);
+  }
+
+  .docs-stacked-table > tbody > tr > td:empty {
+    display: none;
+  }
+
+  .docs-stacked-table > tbody > tr > td + td {
+    margin-block-start: var(--spacing-component-medium);
+  }
+
+  /* A screen reader says the name of the column by itself, so the second value has no words for it. */
+  .docs-stacked-table > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    content: attr(data-label) / '';
+    display: block;
+    margin-block-end: var(--spacing-component-xsmall);
+    color: var(--color-text-subtle);
+    font-size: var(--typography-scale-label-small-font-size);
+    line-height: var(--typography-scale-label-small-line-height);
+  }
+
+  /* An example says what it is by itself. */
+  .docs-variants .docs-stacked-table > tbody > tr > td[data-label='Component variant']::before {
+    display: none;
+  }
 }
 
 /* Live examples stay below the top menu, the sidebar and open menus. Dialogs, menus and tooltips
@@ -448,11 +587,7 @@ main {
 
 /* A table with a live example of each type: Type, Component variant, When to use. The columns have
    the same widths in every such table. Cells with a class belong to an example. */
-.docs-variants table {
-  inline-size: 100%;
-}
-
-.docs-variants td:not([class]) {
+.docs-variants .docs-table > table > tbody > tr > td {
   vertical-align: middle;
 }
 
@@ -480,6 +615,7 @@ main {
 @media (width >= 600px) {
   .docs-variants th:not([class]) {
     inline-size: 25%;
+    white-space: nowrap;
   }
 
   .docs-variants th:not([class]):last-child {
@@ -501,28 +637,6 @@ main {
 
   .docs-variants td:not([class]):first-child {
     white-space: nowrap;
-  }
-}
-
-/* On a phone the first two columns are as narrow as what is in them. The last one stays easy to
-   read, and the table scrolls in its own box if it has to. */
-@media (width < 600px) {
-  .docs-variants :is(th, td):not([class]):not(:last-child) {
-    inline-size: 1%;
-    padding-inline-end: var(--spacing-component-small);
-  }
-
-  .docs-variants :is(th, td):not([class]) {
-    overflow-wrap: normal;
-    word-break: normal;
-  }
-
-  .docs-variants td:not([class]):last-child {
-    min-inline-size: 14rem;
-  }
-
-  .docs-variants--wide td:not([class]):nth-child(2) > * {
-    min-inline-size: 13.5rem;
   }
 }
 
@@ -698,7 +812,47 @@ table:not([class*='superui-']) th {
   padding: var(--spacing-component-xlarge);
   border: var(--border-width-default) solid var(--color-border-default);
   border-block-end: var(--border-width-thick) solid var(--color-border-success);
-  border-radius: var(--radius-component-large);
+  border-radius: var(--radius-component-medium);
+}
+
+.docs-guidance--full .docs-guidance__example {
+  grid-template-columns: minmax(0, 1fr);
+  place-content: center stretch;
+}
+
+/* A panel sits where it is drawn, not on top of the page. */
+.docs-guidance .docs-guidance__in-place {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  transform: none;
+  animation: none;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Something that opened over something else */
+.docs-guidance__over {
+  display: grid;
+}
+
+.docs-guidance__over > * {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.docs-guidance .docs-guidance__over > :last-child {
+  place-self: center;
+  inline-size: calc(100% - 2 * var(--spacing-component-large));
+}
+
+.docs-guidance .docs-guidance__over--bottom > :last-child {
+  align-self: end;
+  margin-block-end: var(--spacing-component-large);
 }
 
 .docs-guidance__side--dont .docs-guidance__example {

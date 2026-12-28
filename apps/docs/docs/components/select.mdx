@@ -28,7 +28,7 @@ Dropdown, picker, select box, drop-down list
 
 ## Anatomy
 
-A field with an arrow. The list is the one people know from their own device.
+A field with an arrow. A state icon beside the arrow and a supporting text under the field are optional.
 
 ## Usage
 
@@ -41,7 +41,7 @@ Use a select when an answer comes from a short list, and people know what to loo
 
 ### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | 2 to 4 answers | [Radio](/components/radio), so people see them all |
 | A long list, or pictures | [Combobox](/components/combobox) |
@@ -55,14 +55,14 @@ Use a select when an answer comes from a short list, and people know what to loo
 
 | State | What people see |
 |-------|-----------------|
-| **Enabled** | A white field with a thin outline. A hint is gray, and an answer is black. |
+| **Enabled** | A plain field with a thin outline. A hint is gray, and an answer has the normal text color. |
 | **Hover** | The field stays the same. Only the mouse pointer changes. |
 | **Focus** | A blue ring outside the field. It shows where the keyboard is. |
 | **Open** | A thick outline, and the arrow points up. |
 | **Error** | A red outline, with a message below that says what to do. |
 | **Success** | A green outline. Use it only when people wonder if their answer works. |
-| **Read-only** | A gray field with a thin outline and black words. The name says "(read only)". People can read the answer, but not change it. |
-| **Disabled** | A gray field with faint words and no outline. People can't reach it with a keyboard, so say why nearby. |
+| **Read-only** | A gray field with a thin outline and normal words. The name says "(read only)". People can read the answer, but not change it. |
+| **Disabled** | A gray field with faded words and no outline. People can't reach it with a keyboard, so say why nearby. |
 
 ### Loading
 
@@ -118,6 +118,13 @@ If most people pick the same thing, choose it for them. If not, start with a hin
 - **Use it only when the choices can stay hidden.** People don't see them until they open it.
 - **Expect the open list to look different** on each device. That's on purpose.
 - **Use a combobox for pictures or second lines.** Each choice here is plain text.
+- **Wait with an error** until people had a chance to answer. [Form field](/components/form-field) shows when.
+
+### Purpose
+
+### Names and answers
+
+### Feedback
 
 ## Accessibility
 
@@ -244,7 +251,7 @@ These are the same in every size. The space at the end keeps the words away from
   }}
 />
 
-The focus ring is outside the field, with a small gap. The thick outline of an open field covers the thin one, so nothing moves. In a disabled field, the arrow is as faint as the words.
+The focus ring is outside the field, with a small gap. The thick outline of an open field covers the thin one, so nothing moves. In a disabled field, the arrow is as faded as the words.
 
 ## Screen readers
 
@@ -254,9 +261,9 @@ The focus ring is outside the field, with a small gap. The thick outline of an o
 | **Role** | A field with a list to pick from. Its exact name depends on the screen reader. |
 | **Value** | The answer. Before people pick one, the hint. |
 | **Description** | The hint below the field. With an error, the message comes first. |
-| **Required, error, read-only, disabled** | The field says each one that is true. |
-| **Error message** | It is read aloud when it appears. |
-| **Loading** | "Loading", at the end of the description. |
+| **Required, error, read-only, disabled** | The field says each one that is true |
+| **Error message** | It is read aloud when it appears |
+| **Loading** | "Loading", at the end of the description |
 | **Check mark and cross** | Nothing. Say the result in words. |
 
 </TabItem>
@@ -273,11 +280,7 @@ Use one to three words that name the answer. Leave out "Select your", and leave 
 
 ## Hints
 
-Start the hint with a verb, like "Choose a team".
-
-| Instead of | Write |
-|------------|-------|
-| Please select... | Choose a team |
+Start the hint with a verb, and name what people choose.
 
 ## Options
 
@@ -507,7 +510,7 @@ The browser and the device decide what the keys do. These work in most of them.
 |-----|--------|
 | `Tab` | Moves focus to the field. A disabled one is skipped. |
 | `Space` | Opens the list |
-| `Arrow up`, `Arrow down` | Moves through the options. Some systems open the list first, others change the answer right away. |
+| `Up arrow`, `Down arrow` | Moves through the options. Some systems open the list first, others change the answer right away. |
 | Letters | Goes to the next option that starts with them |
 | `Enter` | Picks the option in the open list |
 | `Escape` | Closes the list and keeps the answer |

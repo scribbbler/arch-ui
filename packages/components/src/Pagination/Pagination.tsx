@@ -50,7 +50,7 @@ export interface PaginationProps {
   defaultPageSize?: number;
   /** Called when people pick another number of rows. Go to the right page yourself, mostly the first. */
   onPageSizeChange?: (pageSize: number) => void;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<PaginationLabels>;
   /** Names these pages, such as "Pages of orders", when a page has more than one. Wins over `labels`. */
   'aria-label'?: string;

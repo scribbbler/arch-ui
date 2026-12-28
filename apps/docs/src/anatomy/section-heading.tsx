@@ -1,4 +1,5 @@
 import React from 'react';
+import { Box } from '../../../../packages/components/src/Box';
 import { Button } from '../../../../packages/components/src/Button';
 import { SectionHeading } from '../../../../packages/components/src/SectionHeading';
 import type { AnatomyData } from '../components/Anatomy/types';
@@ -7,15 +8,17 @@ export default [
   {
     width: 'medium',
     show: () => (
-      <SectionHeading
-        title="Team"
-        description="Four people work on this."
-        endEnhancer={
-          <Button kind="secondary" size="small">
-            Invite
-          </Button>
-        }
-      />
+      <Box className="docs-anatomy__edged" padding="spacing-component-medium">
+        <SectionHeading
+          title="Team"
+          description="Four people work on this."
+          endEnhancer={
+            <Button kind="secondary" size="small">
+              Invite
+            </Button>
+          }
+        />
+      </Box>
     ),
     parts: [
       {

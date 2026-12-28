@@ -119,7 +119,7 @@ export const products: Record<string, Product> = {
             <ListItemLabel description="Yesterday">Groceries</ListItemLabel>
           </ListItem>
           <ListItem artwork={<HomeIcon />} endEnhancer={amount('−€720.00')}>
-            <ListItemLabel description="1 March">Rent</ListItemLabel>
+            <ListItemLabel description="March 1">Rent</ListItemLabel>
           </ListItem>
         </List>
       </>

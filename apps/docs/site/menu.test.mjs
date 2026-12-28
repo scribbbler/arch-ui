@@ -9,6 +9,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 
+import { findReading } from '../src/components/useReadingPosition.ts';
+
 const SRC = path.join(import.meta.dirname, '../src');
 const EVERY_PAGE = path.join('css', 'custom.css');
 const MOVES_IT =
@@ -42,4 +44,31 @@ test('the top menu is in the same place on every page', () => {
   assert.ok(files.includes(EVERY_PAGE));
   const found = files.flatMap((file) => findOwnMenu(readFileSync(path.join(SRC, file), 'utf8'), file === EVERY_PAGE).map((line) => `${file}: ${line}`));
   assert.deepEqual(found, [], 'src/css/custom.css sets the top menu for all pages. Take these out.');
+});
+
+test('the scrollbar has its room on every page, so the menu stays where it is', () => {
+  const css = readFileSync(path.join(SRC, EVERY_PAGE), 'utf8');
+  assert.match(css, /^html \{\s*scrollbar-gutter: stable;/m);
+});
+
+/* A box around the list is only as tall as the list, so the list scrolls away with it. */
+test('"On this page" has no box around it, so it stays in view', () => {
+  const css = readFileSync(path.join(SRC, EVERY_PAGE), 'utf8');
+  assert.match(css, /^\.docs-toc \{\s*position: sticky;/m);
+  const file = readFileSync(path.join(SRC, 'theme/DocItem/TOC/Desktop/index.tsx'), 'utf8');
+  assert.match(file, /return \(\s*<nav\s[^>]*className=\{`docs-toc /);
+});
+
+test('finds the section that people read', () => {
+  const find = (tops, left, asked) => findReading(tops, { menu: 60, left, scrolled: 1000, asked });
+  assert.equal(find([200, 500, 900], 5000), -1, 'nothing yet above the first heading');
+  assert.equal(find([-400, 76, 180], 5000), 1, 'a link puts its heading just below the menu');
+  assert.equal(find([-400, -20, 180], 5000), 1, 'the section goes on until the next heading');
+  assert.equal(find([-400, 300, 700], 0), 2, 'the last section, at the end of the page');
+  assert.equal(find([-400, 300, 700], 0, 1), 1, 'at the end, the section that people asked for');
+  assert.equal(find([-400, 76, 700], 0, 1), 1, 'also when it just gets to the top as the page ends');
+  assert.equal(find([-400, 76, 700], 0, 0), 2, 'but not one that is long gone');
+  assert.equal(find([-400, 76, 300, 700], 100), 1, 'near the end, a heading at the top still counts');
+  assert.equal(find([-400, -300, 300, 700], 100), 2, 'each heading that never gets to the top has a turn');
+  assert.equal(findReading([200, 500], { menu: 60, left: 0, scrolled: 0 }), 0, 'a page that fits in the window');
 });

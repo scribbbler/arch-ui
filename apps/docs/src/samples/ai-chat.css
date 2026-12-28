@@ -1,0 +1,4 @@
+/* A conversation needs a height, and then it scrolls on its own. */
+.docs-small-chat {
+  block-size: var(--size-overlay-message);
+}

@@ -12,7 +12,7 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
   size?: SpinnerSize;
   /** Accessible label announced by screen readers. Defaults to 'Loading'. */
   'aria-label'?: string;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<SpinnerLabels>;
   /** Additional CSS class names applied to the root element. */
   className?: string;

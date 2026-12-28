@@ -23,7 +23,7 @@ export default [
       {
         name: 'Container',
         need: 'required',
-        use: 'Stays at the top of every page.',
+        use: 'Sits above every page.',
         find: '.superui-app-nav-bar',
       },
       {

@@ -78,7 +78,7 @@
   },
   "usage": {
     "do": [
-      "Always provide visible label text as children, or an aria-label if no children.",
+      "Always provide visible label text as children. It is the name of the checkbox.",
       "Use indeterminate for parent checkboxes in a tree/group that are partially selected.",
       "Use isError alongside a visible error message to communicate validation failures.",
       "Group multiple checkboxes inside a CheckboxGroup with a legend."

@@ -1,0 +1,28 @@
+/* A small panel right under or above the thing it belongs to. */
+.docs-point {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: var(--spacing-component-small);
+}
+
+.docs-point > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.docs-point > .superui-popover.superui-popover,
+.docs-point > .superui-tooltip.superui-tooltip {
+  inline-size: max-content;
+  max-inline-size: 100%;
+}
+
+.docs-point > .superui-tour.superui-tour {
+  max-inline-size: var(--size-container-small);
+}
+
+/* An icon as large as a picture, in a drawing. */
+.docs-big-icon {
+  inline-size: var(--size-slot-xlarge);
+  block-size: var(--size-slot-xlarge);
+}

@@ -162,6 +162,7 @@
 /* ─── Remove ─────────────────────────────────────────────────────────────────── */
 
 .superui-dnd-list__remove {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,6 +175,24 @@
   cursor: pointer;
   color: var(--color-text-subtle);
   flex-shrink: 0;
+}
+
+/* Easier to hit with a finger, without changing the look. Each area ends before the next one. */
+.superui-dnd-list__remove::before {
+  content: '';
+  position: absolute;
+  inset-block: calc((var(--size-icon-large) - var(--size-target-minimum)) / 2);
+  inset-inline: calc(-1 * var(--spacing-component-xsmall));
+}
+
+.superui-dnd-list__up::before {
+  inset-inline-start: calc(-1 * var(--spacing-component-large));
+}
+
+/* The last one has the space at the end of the row, too. */
+.superui-dnd-list__item > .superui-dnd-list__remove:last-child::before,
+.superui-dnd-list__moves:last-child > .superui-dnd-list__down::before {
+  inset-inline-end: calc(-1 * var(--spacing-component-large));
 }
 
 .superui-dnd-list__remove:hover {

@@ -3,11 +3,13 @@
  * no Space key, no link between a tab and its panel, and does not open the tab a heading is in.
  *
  * An address can open a tab (`?tab=code`), or a heading in it (`#props`). Links from
- * before the tabs and headings had these names still work, see site/page-tabs.js.
+ * before the tabs and headings had these names still work, see site/page-tabs.js and the files of
+ * single pages in site/old-headings.
  */
 import React, { useEffect, useId, useRef, type ReactElement } from 'react';
 import { useHistory, useLocation } from '@docusaurus/router';
 import useIsBrowser from '@docusaurus/useIsBrowser';
+import { useDoc } from '@docusaurus/plugin-content-docs/client';
 import {
   sanitizeTabsChildren,
   useScrollPositionBlocker,
@@ -22,9 +24,16 @@ const isWithHeading = (panel: HTMLElement, hash: string) => {
   return Boolean(heading) && panel.contains(heading as HTMLElement);
 };
 
+/** Is this heading on the page, or in this tab of it? */
+const hasHeading = (id: string, tab?: string) => {
+  const heading = document.getElementById(id);
+  return Boolean(heading) && (!tab || heading?.closest<HTMLElement>('[data-tab]')?.dataset.tab === tab);
+};
+
 /** Turns an address from before into the one of now, such as `?tab=build#copy-this`. */
 function useOldAddress(values: string[]) {
   const { hash, pathname, search } = useLocation();
+  const { old_headings: oldHeadings } = useDoc().frontMatter as { old_headings?: Record<string, string> };
   const history = useHistory();
   const known = useRef(values);
   known.current = values;
@@ -34,10 +43,10 @@ function useOldAddress(values: string[]) {
     const tab = asked && getTab(asked);
     if (tab && tab !== asked && known.current.includes(tab)) query.set('tab', tab);
     const id = hash && decodeURIComponent(hash.slice(1));
-    const heading = id && getHeadingId(id, asked, (wanted: string) => Boolean(document.getElementById(wanted)), pathname);
+    const heading = id && getHeadingId(id, asked, hasHeading, oldHeadings);
     const next = { pathname, search: query.toString() && `?${query}`, hash: heading && `#${heading}` };
     if (query.get('tab') !== asked || heading !== id) history.replace(next);
-  }, [hash, history, pathname, search]);
+  }, [hash, history, oldHeadings, pathname, search]);
 }
 
 function TabSet(props: Props) {

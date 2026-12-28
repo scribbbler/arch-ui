@@ -150,3 +150,10 @@ describe('SegmentedControl label', () => {
     expect(screen.getByRole('radio', { name: 'Week' })).toContainElement(screen.getByTestId('line'));
   });
 });
+
+describe('SegmentedControl, the smallest size', () => {
+  it('stays as high as it says with an icon', () => {
+    const { container } = render(<SegmentedControl aria-label="View" size="xsmall" activeId="day" onChange={() => undefined} options={[{ id: 'day', label: 'Day', artwork: <svg /> }]} />);
+    expect(resolveStyle(container.querySelector('svg') as Element, 'max-block-size')).toBe('var(--size-icon-medium)');
+  });
+});

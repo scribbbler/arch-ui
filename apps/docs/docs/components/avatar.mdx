@@ -7,32 +7,35 @@ keywords: [profile picture, user, initials]
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Avatar } from '../../../../packages/components/src/Avatar';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
-);
-
-export const people = ['Ada Reed', 'Omar Haddad', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Hana Berg'];
+import { Sample } from '@site/src/components/Samples';
+import { AvatarLooks, ColoredAvatars, Comments } from '@site/src/samples/avatar';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Row><Avatar name="Ada Reed" src={useBaseUrl('/img/components/landscape.svg')} /><Avatar name="Omar Haddad" /><Avatar /></Row></Demo>
+<Sample isRow>
+  <AvatarLooks />
+</Sample>
+
+**Common alternative names**
+
+Profile picture, user picture, initials
+
+## Anatomy
+
+A circle or a square with a picture, one or two initials, or a person icon.
+
+## Usage
 
 If there is no picture, their initials show. If there is no name either, an icon does.
 
-## Types
+### Types
 
 <div className="docs-variants">
 
@@ -43,13 +46,20 @@ If there is no picture, their initials show. If there is no name either, an icon
 
 </div>
 
-### Colors
+#### Colors
 
 In a list with many initials, give each person a color. The same person always gets the same one.
 
-<Demo><Row>{people.map((name) => <Avatar key={name} name={name} isColored />)}</Row></Demo>
+<Sample isRow>
+  <ColoredAvatars />
+</Sample>
 
-## When to use something else
+### When to use
+
+- People need to see who wrote, did or owns something.
+- A list has many people, and a picture helps to find one.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -58,18 +68,43 @@ In a list with many initials, give each person a color. The same person always g
 
 ## Behavior
 
-### Name beside the picture
+### Loading
 
-Write the name next to the picture when there is room. Two people can have the same initials.
+The initials take the place of a picture that can't load.
 
 ## Best practices
 
 - **Give colors no meaning.** They are picked from the name, so don't use them for teams or roles.
-- **Use 36px or more for faces.** Below that, nobody recognizes one.
+- **Use the small size or larger for faces.** In the smallest one, nobody recognizes a face.
+- **Give the full name.** The avatar makes one or two letters from it.
+
+### Purpose
+
+### Placement
+
+### Icons
+
+### Color
 
 ## Accessibility
 
 A screen reader reads the name. If the name is also written next to it, people hear it twice, so hide the picture from them.
+
+## Examples
+
+People leave comments on a text. The name is written beside each picture.
+
+### Narrow
+
+<Sample isPhone>
+  <Comments />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Comments />
+</Sample>
 
 ## Related components
 
@@ -80,11 +115,11 @@ A screen reader reads the name. If the name is also written next to it, people h
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A circle or a square with a picture, two initials, or a person icon.
+### Sizes
 
-## Sizes
+The initials get bolder in larger sizes.
 
 <SpecTable
   label="Size"
@@ -97,13 +132,11 @@ A circle or a square with a picture, two initials, or a person icon.
     XXLarge: '.superui-avatar.superui-avatar--xxlarge',
   }}
   columns={{
-    'Width and height': 'inline-size',
-    Initials: 'font-size',
     Weight: 'font-weight',
   }}
 />
 
-## Shapes
+### Corners
 
 <SpecTable
   label="Shape"
@@ -116,7 +149,9 @@ A circle or a square with a picture, two initials, or a person icon.
   }}
 />
 
-## Colors
+## Type and color
+
+### Fallback colors
 
 <SpecTable
   label="Fallback"
@@ -135,14 +170,18 @@ A circle or a square with a picture, two initials, or a person icon.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **With a picture, or with initials** | An image with the name of the person |
+| **Without a name** | "Unknown person" |
+| **With the name written beside it** | Nothing, if the avatar is hidden from screen readers |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Names
 
 - **Use the full name.** The initials come from it, and screen readers say it.
 - **Describe a team or a shop by its name too,** not as "logo".
@@ -153,30 +192,12 @@ A circle or a square with a picture, two initials, or a person icon.
 | Profile picture | Mei Tanaka |
 | Logo | Finance team |
 
+## Names that strangers see
+
+A shop or a forum shows names to people who don't know each other.
+
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Avatar } from '@superuikit/components';
-
-export function Member({ name, photo }: { name: string; photo?: string }) {
-  return (
-    <div>
-      <Avatar name={name} src={photo} isColored aria-hidden="true" />
-      {name}
-    </div>
-  );
-}
-```
-
-## Rules
-
-- Always give the `name` when you know it.
-- Add `aria-hidden="true"` when the name is written next to it.
-- Never set the size with a style. Use `size`.
 
 ## Props
 
@@ -192,10 +213,48 @@ export function Member({ name, photo }: { name: string; photo?: string }) {
 
 Other HTML attributes go to the root element.
 
-## Keyboard and screen readers
+## Basic usage
+
+A picture beside the name, so screen readers say the name only once.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Avatar } from '@superuikit/components';
+
+export function Member({ name, photo }: { name: string; photo?: string }) {
+  return (
+    <div>
+      <Avatar name={name} src={photo} isColored aria-hidden="true" />
+      {name}
+    </div>
+  );
+}
+```
+
+### Rules
+
+- Always give the `name` when you know it.
+- Add `aria-hidden="true"` when the name is written next to it.
+- Never set the size with a style. Use `size`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Circle | `<Avatar name="Ada Reed" />` |
+| Square | `<Avatar name="Design team" shape="square" />` |
+| With a picture | `<Avatar name="Ada Reed" src={photo} />` |
+| With a color | `<Avatar name="Ada Reed" isColored />` |
+
+## Accessibility implementation
 
 - With a picture, the name is its `alt`. Without one, the root is an image named after the person.
 - White initials have at least 4.5:1 contrast on every color.
+- An avatar can't take focus. If people can press it, put it in a button or a link.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

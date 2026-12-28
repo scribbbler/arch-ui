@@ -20,9 +20,15 @@ export default [
       </Layout>
     ),
     parts: [
-      { name: 'Header', need: 'optional', use: 'Goes across the top.', find: '.superui-layout__header', side: 'top' },
       {
-        name: 'Side area',
+        name: 'Header',
+        need: 'optional',
+        use: 'Goes across the top.',
+        find: '.superui-layout__header',
+        side: 'top',
+      },
+      {
+        name: 'Sidebar',
         need: 'optional',
         use: 'Room for a menu or filters.',
         find: '.superui-layout__sidebar',

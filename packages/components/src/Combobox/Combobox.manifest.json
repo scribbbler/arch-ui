@@ -198,7 +198,7 @@
   },
   "usage": {
     "do": [
-      "Use for lists with more than ~10 options where search is helpful.",
+      "Use for lists with more than about 15 options where search is helpful.",
       "Use multi mode when users need to select multiple items.",
       "Use creatable when users should be able to add custom values.",
       "Provide a meaningful placeholder to guide users.",

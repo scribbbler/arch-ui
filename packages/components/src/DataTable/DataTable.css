@@ -28,15 +28,10 @@
 .superui-data-table__table {
   inline-size: 100%;
   border-collapse: collapse;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
 }
 
 /* ─── Header ────────────────────────────────────────────────────────────────── */
-
-.superui-data-table__thead {
-  background-color: var(--color-background-default);
-}
 
 .superui-data-table__th {
   text-align: start;

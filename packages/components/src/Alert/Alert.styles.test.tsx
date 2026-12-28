@@ -55,3 +55,14 @@ describe('Alert text', () => {
     expect(resolveStyle(screen.getByText('Message'), 'margin-block-start')).toBe('var(--spacing-component-xsmall)');
   });
 });
+
+describe('Alert with actions beside the text', () => {
+  it('lets them go under the text when that gets too narrow, and is only as wide as its content', () => {
+    const { container } = render(<Alert title="Room 2 is closed" actionText="See dates" onAction={() => undefined} actionPlacement="beside" />);
+    const row = screen.getByRole('button').parentElement?.parentElement as Element;
+    expect(resolveStyle(row, 'flex-wrap')).toBe('wrap');
+    expect(resolveStyle(row.firstElementChild as Element, 'flex')).toBe('1 1 var(--size-container-xsmall)');
+    expect(resolveStyle(row.firstElementChild as Element, 'max-inline-size')).toBe('max-content');
+    expect(resolveStyle(container.firstElementChild as Element, 'container')).toBe('');
+  });
+});

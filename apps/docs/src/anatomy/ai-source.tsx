@@ -1,16 +1,21 @@
 import React from 'react';
+import { Box } from '../../../../packages/components/src/Box';
 import { AiSource, AiSourceList } from '../../../../packages/components/src/AiSource';
 import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
     caption: 'In the text',
-    show: () => <AiSource number={1} title="Team calendar" href="#" />,
+    show: () => (
+      <Box className="docs-anatomy__edged" padding="spacing-component-medium">
+        <AiSource number={1} title="Team calendar" href="#" />
+      </Box>
+    ),
     parts: [
       {
         name: 'Number',
-        need: 'required',
-        use: 'Points to the source with the same number.',
+        need: 'optional',
+        use: 'Points to the source with the same number in the list.',
         find: '.superui-ai-source__number',
         side: 'bottom',
       },
@@ -28,7 +33,14 @@ export default [
     width: 'small',
     show: () => (
       <AiSourceList
-        items={[{ title: 'Team calendar', href: '#', detail: 'Updated today', excerpt: 'Friday, 14:00' }]}
+        items={[
+          {
+            title: 'Team calendar',
+            href: '#',
+            detail: 'Updated today',
+            excerpt: 'Friday, 2 PM',
+          },
+        ]}
       />
     ),
     parts: [

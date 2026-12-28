@@ -7,56 +7,80 @@ keywords: [message, announcement, notice]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Banner } from '../../../../packages/components/src/Banner';
 import PageHeader from '@site/src/components/PageHeader';
-import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Devices = () => (
-  <svg viewBox="0 0 64 64" role="img" aria-label="A laptop and a phone"><rect width="64" height="64" fill="#e8e8e8"/><path d="M12 18h34v24H12zM8 44h36v4H8z" fill="#276ef1"/><path d="M42 26h14v24H42z" fill="#0d2e66"/></svg>
-);
-
-export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div>;
-
-export const Hideable = () => {
-  const [isOpen, setIsOpen] = useState(true);
-  if (!isOpen) return <button type="button" onClick={() => setIsOpen(true)}>Show the banner again</button>;
-  return <Banner title="Our office is closed on Monday" actionText="See dates" onAction={() => {}} onClose={() => setIsOpen(false)}>You can still place orders. We send them on Tuesday.</Banner>;
-};
+import { Sample } from '@site/src/components/Samples';
+import {
+  ClosedOnMonday,
+  Danger,
+  Info,
+  Reports,
+  Strong,
+  Success,
+  TwoActions,
+  Warning,
+  WithPicture,
+} from '@site/src/samples/banner';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Wide><Hideable /></Wide></Demo>
+<Sample>
+  <ClosedOnMonday />
+</Sample>
 
-## Types
+**Common alternative names**
+
+Page message, announcement bar, notice, notification bar
+
+## Anatomy
+
+A message, with a title above it. An icon or a small picture at the start, an action and a Close button are optional.
+
+### Iconography
+
+Each type has its own icon shape, so color is never the only sign.
+
+For good news, a small picture says more than an icon. Use a simple drawing.
+
+<Sample>
+  <WithPicture />
+</Sample>
+
+## Usage
+
+A banner is news about the whole page. It stays until people close it, or until it's no longer true.
+
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Info** | <ExamplePicture label="An info banner"><Banner variant="info">Version 2 is here</Banner></ExamplePicture> | Something is good to know |
-| **Success** | <ExamplePicture label="A success banner"><Banner variant="success">Order placed</Banner></ExamplePicture> | Something worked |
-| **Warning** | <ExamplePicture label="A warning banner"><Banner variant="warning">Plan ends soon</Banner></ExamplePicture> | Something needs care soon |
-| **Danger** | <ExamplePicture label="A danger banner"><Banner variant="danger">Payment failed</Banner></ExamplePicture> | Something went wrong |
+| **Info** | <Info /> | Something is good to know |
+| **Success** | <Success /> | Something worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Danger** | <Danger /> | Something went wrong |
 
 </div>
 
-### Emphasis
+#### Emphasis
 
 Soft is the default. Strong fills the banner with color. Keep it for news that people must not miss.
 
-<Demo><Wide><Banner variant="warning" emphasis="strong">Your plan ends tomorrow.</Banner></Wide></Demo>
+<Sample>
+  <Strong />
+</Sample>
 
-## When to use something else
+### When to use
+
+- There is news about everything on the page, such as an office that is closed.
+- Something changes soon, and people have time to act.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -66,29 +90,73 @@ Soft is the default. Strong fills the banner with color. Keep it for news that p
 
 ## Behavior
 
+### Width
+
+A banner is as wide as the page it is on.
+
+### Wrapping and truncation
+
+A long message goes on in the next line. Don't shorten it: the end is often the date.
+
+### Touch targets
+
+The cross looks small, but the area that people can press is larger.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | The actions go under the text. They stay beside it only when the text is short. |
+| **Tablet and computer** | The actions are beside the text, or under it if you choose so. |
+
 ### Actions
 
-One or two actions, beside the text or under it. Under works better for long text. On a phone, they always go under it.
+One or two actions, beside the text or under it. Under works better for long text.
 
-<Demo><Wide><Banner variant="warning" title="Your plan ends on Friday" actionText="Renew" onAction={() => {}} secondaryActionText="Compare plans" onSecondaryAction={() => {}} actionPlacement="below">You keep all your files when you renew.</Banner></Wide></Demo>
+<Sample>
+  <TwoActions />
+</Sample>
 
-### Picture
+### Closing
 
-For good news, a small picture says more than an icon.
-
-<Demo><Wide><Banner picture={<Devices />} title="New: work on two screens" actionText="See how it works" onAction={() => {}} actionPlacement="below">Start on your laptop, and go on with your phone.</Banner></Wide></Demo>
+Leave out the cross only when the news blocks people's work.
 
 ## Best practices
 
-- **Show one banner at a time.** Two banners push the page down, and nobody reads both.
-- **Let people close it.** Leave out the cross only when the news blocks their work.
 - **Keep a closed banner closed.** Remember it, so the banner isn't back on the next page.
+
+Not sure how loud a message should be? See [Errors](/patterns/errors).
+
+### Purpose
+
+### Buttons
+
+### Placement
+
+### Icons
+
+### Color
 
 ## Accessibility
 
-- Each type has its own icon shape, so color is never the only sign.
 - A screen reader reads warnings and errors at once. It reads the others when it has a moment.
 - Describe the picture in words, or leave the description empty when it's only decoration.
+
+## Examples
+
+A page of reports. The banner is about all of them, so it stands above the title.
+
+### Narrow
+
+<Sample isPhone>
+  <Reports isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Reports />
+</Sample>
 
 ## Related components
 
@@ -99,24 +167,9 @@ For good news, a small picture says more than an icon.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-An icon or a small picture, a title and message, and at the end an action and a Close button.
-
-## Sizes
-
-<SpecTable
-  label="Part"
-  rows={{
-    Banner: '.superui-banner',
-    Picture: '.superui-banner .superui-banner__picture',
-  }}
-  columns={{
-    'Font size': 'font-size ?? None',
-    'Line height': 'line-height ?? None',
-    Corners: 'border-radius ?? None',
-  }}
-/>
+### Sizes
 
 <SpecTable
   label="Part"
@@ -130,10 +183,50 @@ An icon or a small picture, a title and message, and at the end an action and a 
   }}
 />
 
-## Colors
+Actions beside the text go under it when a longer text would get narrower than 240px.
+
+### Spacing
 
 <SpecTable
-  label="Variant"
+  label="Part"
+  rows={{
+    Message: '.superui-banner__message',
+  }}
+  columns={{
+    'Above and below': 'padding-block',
+    'Between the title and the message': 'gap',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-banner',
+    Picture: '.superui-banner .superui-banner__picture',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-banner',
+    'Words of an action': '.superui-banner .superui-banner__action',
+  }}
+  columns={{
+    'Font size': 'font-size ?? None',
+    'Line height': 'line-height ?? From the button',
+  }}
+/>
+
+<SpecTable
+  label="Type"
   rows={{
     Info: '.superui-banner.superui-banner--info',
     Success: '.superui-banner.superui-banner--success',
@@ -154,7 +247,7 @@ The words are black, and light in dark mode. The background and the icon show th
 The icon takes the color of the text.
 
 <SpecTable
-  label="Variant"
+  label="Type"
   rows={{
     Info: '.superui-banner.superui-banner--strong.superui-banner--info',
     Success: '.superui-banner.superui-banner--strong.superui-banner--success',
@@ -167,44 +260,40 @@ The icon takes the color of the text.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Role** | An alert for a warning or an error, and a status for the others |
+| **Name** | None. The title and the message are read as text. |
+| **Icon** | Nothing |
+| **Picture** | Its description, if it has one |
+| **Actions** | Buttons with their words |
+| **Close button** | "Dismiss banner" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Title and message
 
-- Put the news in the title. People may read nothing else.
-- Say when it ends, if it does.
+Put the news in the title. People may read nothing else. Say when it ends, if it does.
 
 | Instead of | Write |
 |------------|-------|
 | Important notice | Our office is closed on Monday |
+
+For the period at the end of a sentence, see [Writing](/foundations/writing).
+
+## Action labels
+
+Say where the action goes.
+
+| Instead of | Write |
+|------------|-------|
 | Click here | See dates |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Banner } from '@superuikit/components';
-
-export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; onClose: () => void }) => (
-  <Banner variant="warning" title="Our office is closed on Monday" actionText="See dates" onAction={onSeeDates} onClose={onClose}>
-    You can still place orders. We send them on Tuesday.
-  </Banner>
-);
-```
-
-## Rules
-
-- Add the space around it yourself, for example with a `Stack`. The banner has none, so it lines up with the page.
-- Always give an action both its words and its function. Without one of them, it doesn't show.
-- Never put more than one banner on a page.
 
 ## Props
 
@@ -218,19 +307,64 @@ export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; 
 | `picture` | `ReactNode` | | Shows instead of the icon |
 | `actionText`, `onAction` | | | First action |
 | `secondaryActionText`, `onSecondaryAction` | | | Second action |
-| `actionPlacement` | `'beside' \| 'below'` | `'beside'` | Under 600px wide it is always below |
+| `actionPlacement` | `'beside' \| 'below'` | `'beside'` | Beside the text, actions go below when it gets too narrow |
 | `onClose` | `() => void` | | Adds the close button |
 | `labels` | `Partial<BannerLabels>` | `{ dismiss: 'Dismiss banner' }` | |
 | `className`, `ref` | | | Go to the banner |
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Banner } from '@superuikit/components';
+
+export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; onClose: () => void }) => (
+  <Banner variant="warning" title="Our office is closed on Monday" actionText="See dates" onAction={onSeeDates} onClose={onClose}>
+    You can still place orders. We send them on Tuesday.
+  </Banner>
+);
+```
+
+### Rules
+
+- Always add the space around it yourself, for example with a `Stack`. The banner has none, so it lines up with the page.
+- Always give an action both its words and its function. Without one of them, it doesn't show.
+- Never put more than one banner on a page.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Info, Success, Warning, Danger | `variant` |
+| Soft, Strong | `emphasis` |
+
+### Actions under the text
+
+```tsx
+<Banner title="Your plan ends on Friday" actionText="Renew" onAction={renew} actionPlacement="below">
+  You keep all your files when you renew.
+</Banner>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the actions, then to the close button |
+| `Enter`, `Space` | Presses the one with focus |
+
+## Accessibility implementation
 
 - `warning` and `danger` have the role `alert`. The others have `status`.
 - The icon is hidden from screen readers. The picture isn't, so an `<img>` needs an `alt`.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
-- It doesn't hide itself. Your app does, in `onClose`.
+- **Closing:** it doesn't hide itself. Your app does, in `onClose`.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

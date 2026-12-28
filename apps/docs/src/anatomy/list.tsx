@@ -3,7 +3,6 @@ import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
 import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { List, ListHeading, ListItem, ListItemLabel } from '../../../../packages/components/src/List';
-import { Stack } from '../../../../packages/components/src/Stack';
 import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
@@ -11,7 +10,7 @@ export default [
     width: 'small',
     scale: 'medium',
     show: () => (
-      <Stack gap="spacing-component-small">
+      <List>
         <ListHeading
           heading="Recent files"
           subHeading="From this week"
@@ -19,15 +18,13 @@ export default [
             <Button size="xsmall" kind="tertiary" shape="square" startEnhancer={<MoreHorizIcon />} aria-label="More" />
           }
         />
-        <List>
-          <ListItem artwork={<DescriptionIcon />}>
-            <ListItemLabel>Report</ListItemLabel>
-          </ListItem>
-          <ListItem artwork={<DescriptionIcon />}>
-            <ListItemLabel>Invoice</ListItemLabel>
-          </ListItem>
-        </List>
-      </Stack>
+        <ListItem artwork={<DescriptionIcon />}>
+          <ListItemLabel>Report</ListItemLabel>
+        </ListItem>
+        <ListItem artwork={<DescriptionIcon />}>
+          <ListItemLabel>Invoice</ListItemLabel>
+        </ListItem>
+      </List>
     ),
     parts: [
       {
@@ -51,8 +48,21 @@ export default [
         find: '.superui-list-heading .superui-button',
         side: 'end',
       },
-      { name: 'List', need: 'required', use: 'Holds the rows.', find: '.superui-list', side: 'start', isGroup: true },
-      { name: 'Row', need: 'required', use: 'One thing in the list.', find: '.superui-list-item', side: 'end' },
+      {
+        name: 'List',
+        need: 'required',
+        use: 'Holds the heading and the rows.',
+        find: '.superui-list',
+        side: 'start',
+        isGroup: true,
+      },
+      {
+        name: 'Row',
+        need: 'required',
+        use: 'One thing in the list.',
+        find: '.superui-list-item',
+        side: 'end',
+      },
     ],
   },
 ] satisfies AnatomyData;

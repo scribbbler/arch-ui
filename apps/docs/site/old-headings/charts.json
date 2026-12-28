@@ -1,0 +1,13 @@
+{
+  "scatter-or-bubbles": "scatter-chart",
+  "waterfall": "waterfall-chart",
+  "treemap": "treemap-chart",
+  "flow-chart": "sankey-chart",
+  "ranking": "ranking-chart",
+  "which-chart-should-i-use": "when-to-use",
+  "bars": "bar-chart",
+  "lines": "line-chart",
+  "areas": "area-chart",
+  "donut-or-pie": "pie-chart",
+  "content-guidelines": "titles"
+}

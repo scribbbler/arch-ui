@@ -102,7 +102,8 @@
     ],
     "dont": [
       "Do not use Snackbar for persistent messages — use Alert or Notification.",
-      "Do not stack more than one snackbar at a time.",
+      "Do not send many snackbars in a row. One shows at a time. The others wait in order, errors first, and each gets its full time. Join them into one, such as '5 files deleted'.",
+      "Do not leave a snackbar open without an end. It holds up the ones that wait, except for an error, which then shows beside it. Update or close a loading snackbar when the work is done.",
       "Do not place interactive elements beyond the single action button."
     ]
   },

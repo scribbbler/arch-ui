@@ -76,7 +76,7 @@ export interface PhoneInputProps {
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<PhoneInputLabels>;
 }
 

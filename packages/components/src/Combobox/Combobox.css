@@ -36,6 +36,15 @@
   border-color: var(--color-field-border-danger);
 }
 
+/* One line, however narrow the field is. Only chosen options go on to a new line. */
+.superui-combobox__control:not(:has(> .superui-tag)) {
+  flex-wrap: nowrap;
+}
+
+.superui-combobox__control:not(:has(> .superui-tag)) > .superui-combobox__input {
+  min-inline-size: 0;
+}
+
 /* Room between the chosen options. */
 .superui-combobox__control:has(> .superui-tag) {
   gap: var(--spacing-control-gap);
@@ -337,6 +346,11 @@
 .superui-combobox--xsmall .superui-combobox__control {
   padding-block: var(--spacing-inline-xsmall);
   min-block-size: var(--size-control-xsmall);
+}
+
+/* The part to press doesn't make the field higher. */
+.superui-combobox--xsmall .superui-combobox__clear-btn {
+  margin-block: calc(-1 * var(--spacing-inline-xsmall));
 }
 
 .superui-combobox--xsmall .superui-combobox__input {

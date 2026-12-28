@@ -1,4 +1,5 @@
 import React from 'react';
+import { Box } from '../../../../packages/components/src/Box';
 import { Button } from '../../../../packages/components/src/Button';
 import { ButtonGroup } from '../../../../packages/components/src/ButtonGroup';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
@@ -8,11 +9,13 @@ export default [
     scale: 'medium',
     darkPart: '.superui-button-group__item',
     show: () => (
-      <ButtonGroup aria-label="View" selected={0} onChange={nothing}>
-        <Button>Day</Button>
-        <Button>Week</Button>
-        <Button>Month</Button>
-      </ButtonGroup>
+      <Box className="docs-anatomy__edged" padding="spacing-component-medium">
+        <ButtonGroup aria-label="View" selected={0} onChange={nothing}>
+          <Button>Day</Button>
+          <Button>Week</Button>
+          <Button>Month</Button>
+        </ButtonGroup>
+      </Box>
     ),
     parts: [
       {

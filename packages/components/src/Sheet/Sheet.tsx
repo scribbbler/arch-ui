@@ -271,7 +271,7 @@ const Sheet = forwardRef<HTMLDivElement, SheetProps>(function Sheet(
                   onKeyDown={handleKeyDown}
                 />
               ) : (
-                <div className="superui-sheet__handle" />
+                isDraggable && <div className="superui-sheet__handle" />
               )}
               <header className="superui-sheet__header">
                 {onBack && (

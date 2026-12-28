@@ -7,45 +7,40 @@ keywords: [sidebar, menu]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { SideNavigation } from '../../../../packages/components/src/SideNavigation';
-import { FolderIcon } from '@superuikit/icons/FolderIcon';
 import { HomeIcon } from '@superuikit/icons/HomeIcon';
 import { PersonIcon } from '@superuikit/icons/PersonIcon';
 import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Side = ({ items, ...props }) => {
-  const [id, setId] = useState('website');
-  return <div style={{width: props.collapsed ? 64 : 240, height: 300}}><SideNavigation
-    aria-label="Example"
-    activeItemId={id}
-    onChange={setId}
-    items={items ?? [
-      { itemId: 'home', title: 'Home', icon: <HomeIcon />, activeIcon: <HomeIcon filled /> },
-      { itemId: 'projects', title: 'Projects', icon: <FolderIcon />, activeIcon: <FolderIcon filled />, badge: 12, subNav: [{ itemId: 'website', title: 'Website' }, { itemId: 'report', title: 'Yearly report' }] },
-      { itemId: 'people', title: 'People', icon: <PersonIcon />, activeIcon: <PersonIcon filled /> },
-    ]}
-    {...props}
-  /></div>;
-};
-
-export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index === 20 ? 'website' : `project-${index}`, title: `Project ${index + 1}` }));
+import { Sample } from '@site/src/components/Samples';
+import { LongMenu, Side, TeamSpace } from '@site/src/samples/side-navigation';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Side /></Demo>
+<Sample><Side /></Sample>
 
-## Sizes
+**Common alternative names**
+
+Sidebar, side menu, nav rail, vertical navigation
+
+## Anatomy
+
+A list of items, each with an icon and a label. A badge can show a count. A header and a footer are optional.
+
+### Iconography
+
+Use a filled icon for the current item, and outlined icons for the others. When a group is closed and hides the current page, the group gets the filled one.
+
+## Usage
+
+The places of a bigger app, in a column beside the page. There is room for many places, for groups and for long names.
+
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
@@ -56,9 +51,13 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 
 </div>
 
-<Demo><Side collapsed aria-label="Collapsed example" /></Demo>
+### When to use
 
-## When to use something else
+- Your app has more places than fit in a bar at the top.
+- Places belong together in groups, like all projects.
+- People work on a wide screen, and switch places often.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -68,23 +67,59 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 
 ## Behavior
 
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The icon and the name, without a background. |
+| **Hover** | A soft gray background, when people use a mouse. |
+| **Focus** | A blue ring inside the edge. It shows where the keyboard is. |
+| **Current page** | A background, and a thick line at the start. |
+| **Disabled** | Faded gray words. Nothing happens when people press it. |
+
+### Width
+
+The menu is as wide and as high as the space you give it.
+
+### Wrapping and truncation
+
+A name stays on one line. If it gets too long, its end is cut off.
+
+### Touch targets
+
+Each row is high enough for a finger, and people can press it anywhere.
+
+### Motion
+
+The background and the line of the current page fade in quickly. If someone has asked their device to reduce motion, they are there at once.
+
+### Groups
+
 - Group places that belong together. The group with the current page opens by itself.
 - When the group is closed, or the menu shows only icons, the group itself is marked. People still see where they are.
-- A long menu scrolls to the current page. What you put above and below it stays in view.
 
-<Demo><Side aria-label="Long example" items={many} header="My app" footer="Settings" /></Demo>
+### Long menus
+
+A long menu scrolls to the current page. What you put above and below it stays in view.
+
+<Sample><LongMenu /></Sample>
 
 ## Best practices
 
-- **Use two levels at most.**
-- **Put the word that matters first.** Long names are cut off.
-- **Give an icon to all places, or to none.**
-- **Use a filled icon for the current item,** and outlined icons for the others.
+- **Give the menu a fixed place.** It is on every page, at the same side.
 
 ## Accessibility
 
 - Tab goes through the places. Enter opens a page or a group.
 - A screen reader says which page is the current one, and if a group is open.
+
+## Examples
+
+### Wide
+
+<Sample>
+  <TeamSpace />
+</Sample>
 
 ## Related components
 
@@ -95,11 +130,9 @@ export const many = Array.from({ length: 40 }, (_, index) => ({ itemId: index ==
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A list of places with icons. Groups open and close, a badge can show a count, and the whole bar can shrink to its icons.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Item"
@@ -109,15 +142,26 @@ A list of places with icons. Groups open and close, a badge can show a count, an
     'Collapsed bar': '.superui-side-navigation__item.superui-side-navigation__item--collapsed',
   }}
   columns={{
+    'Lowest height': 'min-block-size',
     'Font size': 'font-size',
     'Above and below': 'padding-block',
     Icon: '.superui-side-navigation__icon => inline-size',
   }}
 />
 
-Each level inside a group starts a little further in.
+The line of the current page is 4px wide.
 
-## Colors
+### Spacing
+
+Each level inside a group starts a little further in, by 32px.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **The background and the line change** | 100ms |
+
+## Type and color
 
 <SpecTable
   label="Item"
@@ -132,27 +176,81 @@ Each level inside a group starts a little further in.
   }}
 />
 
-## Tokens
+### Colors by state
 
-<TokenTable />
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-side-navigation__item',
+    Hover: '.superui-side-navigation__item:hover',
+    'Current page': '.superui-side-navigation__item.superui-side-navigation__item--active',
+    Disabled: '.superui-side-navigation__item.superui-side-navigation__item--disabled',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color ?? None',
+    Line: 'border-inline-start-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the menu** | "Side navigation", or the name you give it |
+| **Name of a place** | Its title, then its badge |
+| **Role** | A link or a button, in a list |
+| **Current page** | That it is the current page |
+| **Group** | If it is open or closed, and if the current page is in it |
+| **Icon** | Nothing. In a collapsed menu, the title is still the name. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 - Use the title of the page, in one or two words.
-- Name a group after what its pages share.
 
 | Instead of | Write |
 |------------|-------|
 | Project management | Projects |
 | Our team members | People |
 
+## Group names
+
+- Name a group after what its pages share.
+
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `items` | `SideNavItem[]` | `[]` | See below |
+| `activeItemId` | `string` |  | The current page |
+| `onChange` | `(itemId: string) => void` |  |  |
+| `collapsed` | `boolean` | `false` | Icons only |
+| `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
+| `header`, `footer` | `ReactNode` |  | Stay in view. The header looks like a title and the footer like small text, so they need no styles of your own. Put a name in the footer in `<strong>` |
+| `className`, `ref` |  |  | Go to the `<nav>` |
+
+`SideNavItem`:
+
+| Prop | Type | Description |
+|---|---|---|
+| `itemId`, `title` | `string` | Required |
+| `content` | `ReactNode` | Shown instead of the title |
+| `icon` | `ReactNode` | |
+| `badge` | `string \| number` | |
+| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one. A group uses it while it hides the current page. |
+| `href` | `string` | Makes the item a link |
+| `disabled` | `boolean` | |
+| `subNav` | `SideNavItem[]` | A group |
+
+## Basic usage
+
+A menu with a home page and one group.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -179,7 +277,7 @@ export function MainMenu({ page }: { page: string }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Put a name in the footer in `<strong>`. It stands out from the text around it.
 - Always give it a height, such as `100vh` on its parent, so a long menu can scroll.
@@ -187,35 +285,41 @@ export function MainMenu({ page }: { page: string }) {
 - Use `href` for pages. Set `linkComponent` to the link of your router.
 - Never put a link or a button in `content`. The whole item is already one.
 
-## Props
+## Variants
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `items` | `SideNavItem[]` | `[]` | See below |
-| `activeItemId` | `string` |  | The current page |
-| `onChange` | `(itemId: string) => void` |  |  |
-| `collapsed` | `boolean` | `false` | Icons only |
-| `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
-| `header`, `footer` | `ReactNode` |  | Stay in view. The header looks like a title and the footer like small text, so they need no styles of your own. Put a name in the footer in `<strong>` |
-| `className`, `ref` |  |  | Go to the `<nav>` |
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Collapsed | `collapsed` |
 
-`SideNavItem`:
+### Header and footer
 
-| Prop | Type | Description |
-|---|---|---|
-| `itemId`, `title` | `string` | Required |
-| `content` | `ReactNode` | Shown instead of the title |
-| `icon`, `badge` | `ReactNode` | |
-| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one. A group uses it while it hides the current page. |
-| `href` | `string` | Makes the item a link |
-| `disabled` | `boolean` | |
-| `subNav` | `SideNavItem[]` | A group |
+```tsx
+<SideNavigation
+  aria-label="Main"
+  items={items}
+  header="My app"
+  footer={<><strong>Ada Reed</strong><br />ada@example.com</>}
+/>
+```
 
-## Keyboard and screen readers
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next place |
+| `Enter` | Opens a page, or opens and closes a group |
+| `Space` | The same, for groups and for places without an address |
+
+## Accessibility implementation
 
 - A `<nav>` with lists. The current page has `aria-current="page"`, and a group has `aria-expanded`. A group that hides the current page has `aria-current="true"`.
 - A group opens when its page becomes the current one. It stays as people left it otherwise.
 - From 50 items, the browser skips the work for those out of view. The Find command still finds them.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

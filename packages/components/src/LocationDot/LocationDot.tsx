@@ -22,7 +22,7 @@ export interface LocationDotProps {
   accuracyRadius?: number;
   /** There is no signal, so this is the last known place. */
   isLost?: boolean;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<LocationDotLabels>;
   /** Additional CSS class names. */
   className?: string;

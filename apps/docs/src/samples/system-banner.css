@@ -1,0 +1,9 @@
+/* A banner that lies over the top of the page, for the pair about its place. */
+.docs-system-banner__covered {
+  display: grid;
+}
+
+.docs-system-banner__covered > * {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}

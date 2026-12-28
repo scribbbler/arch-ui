@@ -56,18 +56,38 @@ describe('ProgressSteps styles', () => {
   });
 });
 
-describe('ProgressSteps on a narrow screen', () => {
-  const resolve = createStyleResolver(['ProgressSteps/ProgressSteps.css'], { queries: { '(width < 480px)': true } });
-  const size = (count: number) => {
+describe('ProgressSteps with little room', () => {
+  const inPlace = (width: number) =>
+    createStyleResolver(['ProgressSteps/ProgressSteps.css'], {
+      queries: { '(width < 280px)': width < 280, '(width < 480px)': width < 480, '(width < 600px)': width < 600 },
+    });
+  const resolve = inPlace(260);
+  const size = (count: number, width: number) => {
     render(<ProgressSteps steps={Array.from({ length: count }, (_, index) => ({ label: `Step ${index + 1}` }))} currentStep={0} />);
-    return resolve(screen.getByText('Step 1'), 'font-size');
+    return inPlace(width)(screen.getByText('Step 1'), 'font-size').replace(/.*label-(\w+)-.*/, '$1');
   };
 
-  it('has smaller words with five steps, so they stay whole', () => {
-    expect(size(5)).toBe('var(--typography-scale-label-small-font-size)');
+  it.each([
+    [3, 500, 'medium'],
+    [3, 300, 'medium'],
+    [3, 260, 'small'],
+    [4, 500, 'medium'],
+    [4, 260, 'small'],
+    [5, 340, 'small'],
+  ])('writes %i steps at %ipx in the %s size, so the words stay whole', (count, width, expected) => {
+    expect(size(count, width)).toBe(expected);
   });
 
-  it('keeps its size with four', () => {
-    expect(size(4)).toBe('var(--typography-scale-label-medium-font-size)');
+  it('looks at its own width, and gives longer words more of it', () => {
+    render(<ProgressSteps steps={steps} currentStep={1} />);
+    expect(resolve(screen.getByRole('list'), 'container')).toContain('inline-size');
+    expect(resolve(screen.getAllByRole('listitem')[0], 'flex-basis')).toBe('min-content');
+  });
+
+  it('draws each line in two halves of one color', () => {
+    render(<ProgressSteps steps={steps} currentStep={1} />);
+    const color = (index: number, half: '::before' | '::after') => resolve(screen.getAllByRole('listitem')[index], 'background-color', [], half);
+    expect([color(0, '::before'), color(0, '::after'), color(1, '::before')]).toEqual(['', 'var(--progress-steps-line-complete)', 'var(--progress-steps-line-complete)']);
+    expect([color(1, '::after'), color(2, '::before'), color(2, '::after')]).toEqual(['var(--progress-steps-line)', 'var(--progress-steps-line)', '']);
   });
 });

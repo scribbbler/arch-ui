@@ -7,112 +7,78 @@ keywords: [guided tour, onboarding, coach mark, tip, walkthrough, product tour]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Tour } from '../../../../packages/components/src/Tour';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const WelcomeTour = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button onClick={() => setIsOpen(true)}>Show me around</Button>
-      <Button kind="secondary" id="demo-find">Find a file</Button>
-      <Button kind="secondary" id="demo-meetings">Your meetings</Button>
-      <Tour
-        isOpen={isOpen}
-        onClose={() => setIsOpen(false)}
-        steps={[
-          { title: 'Welcome to your workspace', content: 'A quick look around. You can leave at any time.' },
-          { title: 'Find a file', content: 'Search by name, person or date.', target: '#demo-find' },
-          { title: 'Your meetings', content: 'Move or cancel a meeting here, up to an hour before.', target: '#demo-meetings' },
-        ]}
-      />
-    </>
-  );
-};
-
-export const PhotoTip = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="secondary" id="demo-photo" onClick={() => setIsOpen(true)}>Show the tip</Button>
-      <Tour
-        isOpen={isOpen}
-        showDontShowAgain
-        onClose={() => setIsOpen(false)}
-        steps={[{ title: 'New: photo notes', content: 'Add a note to remember where you took a photo.', target: '#demo-photo' }]}
-      />
-    </>
-  );
-};
-
-export const BlockingTour = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>Set up your account</Button>
-      <Button kind="secondary" id="demo-language">Choose a language</Button>
-      <Tour
-        isOpen={isOpen}
-        isBlocking
-        onClose={() => setIsOpen(false)}
-        steps={[{ title: 'Choose your language first', content: 'The next steps use it.', target: '#demo-language' }]}
-      />
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { BlockingTour, HelpPage, PhotoTip, WelcomeTour } from '@site/src/samples/tour';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><WelcomeTour /></Demo>
+<Sample isRow>
+  <WelcomeTour />
+</Sample>
+
+**Common alternative names**
+
+Guided tour, onboarding, coach mark, walkthrough, product tour
+
+## Anatomy
+
+A panel with a title, a few words, a count and the buttons. A ring goes around the part it talks about.
+
+## Usage
 
 Each step points at a part of the page. People can try that part right away, because the tour doesn't lock the page.
 
-## When to use
+### When to use
 
 - Something new isn't obvious, and a few words help.
 - People ask the same question in their first days.
 
 If many people need a tour, the page may be too hard. Try to fix that first.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
-|-----------|-----|
+| Need | Use |
+|------|-----|
 | A small explanation that people look for themselves | [Tooltip](/components/tooltip) |
 | News that isn't about one thing on the page | [Message card](/components/message-card) |
 | Nothing is there yet | [Empty state](/components/empty-state) |
 | People must read it | [Dialog](/components/dialog), or words on the page |
 
-## Behavior
+### Use cases
 
-### Single tip
+#### Single tip
 
 For one new thing, use one step. There is no count then, and one button.
 
-<Demo><PhotoTip /></Demo>
+<Sample isRow>
+  <PhotoTip />
+</Sample>
+
+## Behavior
+
+### Motion
+
+Each step fades in, and the page scrolls to the part it is about. With less motion on their device, people go there at once.
 
 ### Blocking
 
 Some first steps can't wait, such as choosing a language before anything else. Then the tour can darken the page around the part it's about, and nothing else can be pressed. People can't try things out, so they learn less. Leave it off if you can.
 
-<Demo><BlockingTour /></Demo>
+<Sample isRow>
+  <BlockingTour />
+</Sample>
 
 ### Length
 
 Three steps are good. After five, most people stop reading.
 
-### Timing
+### Start of a tour
 
 Start when people arrive on a page, or let them start it. Never interrupt someone who is typing or paying.
 
@@ -132,6 +98,16 @@ Don't show a tour again after people finish or skip it. Keep a way to start it, 
 - **Tab** goes from the panel to the part it's about. **Shift and Tab** goes back.
 - **Say it in words.** "The button on the left" doesn't help someone who can't see it. "Your meetings" does.
 
+## Examples
+
+### A help page
+
+People start the tour when it suits them. They can leave early, and start again.
+
+<Sample isNarrow>
+  <HelpPage />
+</Sample>
+
 ## Related components
 
 - [Tooltip](/components/tooltip): a few words about an icon
@@ -141,11 +117,11 @@ Don't show a tour again after people finish or skip it. Keep a way to start it, 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A panel with a title, a few words, a count and the buttons, and a ring around the part it talks about.
+### Sizes
 
-## Sizes
+There is one size. On a screen that is too narrow for it, the panel gets smaller.
 
 <SpecTable
   label="Part"
@@ -160,6 +136,19 @@ A panel with a title, a few words, a count and the buttons, and a ring around th
   }}
 />
 
+### Steps and what they show
+
+| Step | What people see |
+|------|-----------------|
+| One step | No count. One button, "Got it". |
+| First step | No Back button |
+| Last step | "Got it" in place of "Next" |
+| Target off screen | The page scrolls until the target is in the middle |
+| `isBlocking` | The page is darker, except for the target |
+| Target missing or hidden | Panel in the middle of the window, no ring |
+
+## Type and color
+
 <SpecTable
   label="Part"
   rows={{
@@ -173,8 +162,6 @@ A panel with a title, a few words, a count and the buttons, and a ring around th
   }}
 />
 
-## Colors
-
 <SpecTable
   label="Part"
   rows={{
@@ -186,72 +173,37 @@ A panel with a title, a few words, a count and the buttons, and a ring around th
   }}
 />
 
-## States
+## Screen readers
 
-| State | Look |
-|-------|------|
-| One step | No count. One button, "Got it". |
-| First step | No Back button |
-| Last step | "Got it" in place of "Next" |
-| Target off screen | The page scrolls until the target is in the middle |
-| `isBlocking` | The page is darker, except for the target |
-| Target missing or hidden | Panel in the middle of the window, no ring |
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The title of the step |
+| **Role** | A dialog |
+| **Description** | The count and the text |
+| **Cross** | "Skip the tour", or "Close" for a single tip |
+| **Ring** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
-The title names the part. The text says what people can do there, in one or two sentences.
-
-- Start with what people can do, not with how good it is.
+The title names the part. Start with what people can do, not with how good it is.
 
 | Instead of | Write |
 |------------|-------|
 | Introducing our powerful new search! | Find a file |
+
+## Help text
+
+The text says what people can do there, in one or two sentences.
+
+| Instead of | Write |
+|------------|-------|
 | This is where your meetings are displayed | Move or cancel a meeting here |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Tour } from '@superuikit/components';
-
-const steps = [
-  { title: 'Find a file', content: 'Search by name, person or date.', target: '#search' },
-  { title: 'Your meetings', content: 'Move or cancel a meeting here.', target: '#meetings' },
-];
-
-export function WelcomeTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: () => void }) {
-  const [isOpen, setIsOpen] = useState(!hasSeenIt);
-  return (
-    <Tour
-      steps={steps}
-      isOpen={isOpen}
-      onClose={() => {
-        setIsOpen(false);
-        onSeen();
-      }}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always save in your app who has seen it. The component stores nothing.
-- Use a ref, a CSS selector or a function as `target`. It is looked up when the step shows, and when the page scrolls or changes size.
-- Never point at something in an open dialog. Screen readers may ignore the tour then.
-- Render one `Tour` at a time.
-- Use `isBlocking` only when people can't go on without the tour. They also can't press the part it is about.
 
 ## Props
 
@@ -281,13 +233,62 @@ Other HTML attributes go to the panel.
 | `target` | `RefObject \| string \| () => Element \| null` | | The part it is about |
 | `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'bottom'` | The side to use if there is room. `start` is always left. |
 
-## Keyboard and screen readers
+## Basic usage
+
+Two steps for people who haven't seen them. Your app remembers who has.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Tour } from '@superuikit/components';
+
+const steps = [
+  { title: 'Find a file', content: 'Search by name, person or date.', target: '#search' },
+  { title: 'Your meetings', content: 'Move or cancel a meeting here.', target: '#meetings' },
+];
+
+export function WelcomeTour({ hasSeenIt, onSeen }: { hasSeenIt: boolean; onSeen: () => void }) {
+  const [isOpen, setIsOpen] = useState(!hasSeenIt);
+  return (
+    <Tour
+      steps={steps}
+      isOpen={isOpen}
+      onClose={() => {
+        setIsOpen(false);
+        onSeen();
+      }}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always save in your app who has seen it. The component stores nothing.
+- Use a ref, a CSS selector or a function as `target`. It is looked up when the step shows, and when the page scrolls or changes size.
+- Never point at something in an open dialog. Screen readers may ignore the tour then.
+- Render one `Tour` at a time.
+- Use `isBlocking` only when people can't go on without the tour. They also can't press the part it is about.
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | From the panel to the part it's about. With `isBlocking`, it stays in the panel. |
+| `Shift` + `Tab` | Back to the panel |
+| `Escape` | Ends the tour, from anywhere on the page. If something is open above it, that closes first. |
+
+## Accessibility implementation
 
 - Each step is a `dialog` without `aria-modal`. The title is its name. The count and the text describe it.
 - Focus goes to the panel at each step, and back at the end. If people have moved on, focus stays there.
 - Escape works from anywhere on the page. If something is open above the tour, that closes first.
 - The ring is hidden from screen readers, and presses go through it.
 - With `isBlocking`, it has `aria-modal`, and Tab stays in the panel. In high contrast mode the page doesn't get darker, but the ring is there.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

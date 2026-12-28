@@ -2,6 +2,7 @@ import React from 'react';
 import { Button } from '../../../../packages/components/src/Button';
 import { Input } from '../../../../packages/components/src/Input';
 import { Modal, ModalBody, ModalFooter, ModalHeader } from '../../../../packages/components/src/Modal';
+import { OverlayCloseButton } from '../../../../packages/components/src/OverlayCloseButton';
 import { nothing, type AnatomyData } from '../components/Anatomy/types';
 
 export default [
@@ -14,7 +15,7 @@ export default [
           <Input aria-label="Name" defaultValue="Website" />
         </ModalBody>
         <ModalFooter>
-          <Button kind="secondary">Cancel</Button>
+          <OverlayCloseButton />
           <Button>Create</Button>
         </ModalFooter>
       </div>
@@ -26,7 +27,7 @@ export default [
           <Input aria-label="Name" defaultValue="Website" />
         </ModalBody>
         <ModalFooter>
-          <Button kind="secondary">Cancel</Button>
+          <OverlayCloseButton />
           <Button>Create</Button>
         </ModalFooter>
       </Modal>

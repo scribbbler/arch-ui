@@ -8,7 +8,21 @@ export default [
     scale: 'large',
     show: () => <ProgressCircle label="Uploading files" size="large" value={40} showValue />,
     parts: [
-      { name: 'Track', need: 'required', use: 'The whole way.', find: '.superui-progress-circle__circle', side: 'top' },
+      {
+        name: 'Track',
+        need: 'required',
+        use: 'The whole way.',
+        find: '.superui-progress-circle__circle',
+        side: 'top',
+      },
+      {
+        name: 'Fill',
+        need: 'required',
+        use: 'Shows how much is done.',
+        find: '.superui-progress-circle__fill',
+        side: 'end',
+        isJoined: true,
+      },
       {
         name: 'Value',
         need: 'optional',

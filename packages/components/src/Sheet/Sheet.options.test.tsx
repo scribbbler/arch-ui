@@ -286,3 +286,16 @@ describe('Sheet — next to the page', () => {
     expect(sheet()).toHaveClass(`superui-sheet--wide-${wideLayout}`);
   });
 });
+
+describe('Sheet handle', () => {
+  const handle = () => document.querySelector('.superui-sheet__handle');
+
+  it('shows only when there is something to drag', () => {
+    const { rerender } = render(<Sheet isOpen title="Orders" onClose={() => {}} />);
+    expect(handle()).toBeNull();
+    rerender(<Sheet isOpen title="Orders" onClose={() => {}} closeOnSwipe />);
+    expect(handle()).not.toBeNull();
+    rerender(<Sheet isOpen title="Orders" onClose={() => {}} heights={ALL} />);
+    expect(handle()?.tagName).toBe('BUTTON');
+  });
+});

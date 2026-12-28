@@ -44,7 +44,7 @@ describe('LocaleProvider — partial overrides', () => {
     const { result } = renderHook(() => useLocale(), { wrapper });
     expect(result.current.alert.dismiss).toBe('Dismiss');
     // Unrelated sections are untouched
-    expect(result.current.pagination.nextPage).toBe('Next');
+    expect(result.current.pagination.nextPage).toBe('Go to next page');
   });
 });
 

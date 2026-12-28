@@ -39,15 +39,22 @@ export default [
       </div>
     ),
     real: () => (
-      <Sheet isOpen onClose={nothing} onBack={nothing} title="Payment" footer={<Button fullWidth>Continue</Button>}>
+      <Sheet
+        isOpen
+        closeOnSwipe
+        onClose={nothing}
+        onBack={nothing}
+        title="Payment"
+        footer={<Button fullWidth>Continue</Button>}
+      >
         Pay by card or on delivery.
       </Sheet>
     ),
     parts: [
       {
         name: 'Handle',
-        need: 'required',
-        use: 'People drag it to change the height or close the sheet.',
+        need: 'optional',
+        use: 'People drag it to change the height.',
         find: '.superui-sheet__handle',
         side: 'top',
       },
@@ -65,7 +72,13 @@ export default [
         find: '.superui-sheet__title',
         side: 'top',
       },
-      { name: 'Close button', need: 'required', use: 'Closes the sheet.', find: '.superui-sheet__close', side: 'end' },
+      {
+        name: 'Close button',
+        need: 'required',
+        use: 'Closes the sheet.',
+        find: '.superui-sheet__close',
+        side: 'end',
+      },
       {
         name: 'Body',
         need: 'required',

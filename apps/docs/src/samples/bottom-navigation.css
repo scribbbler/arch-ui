@@ -1,0 +1,6 @@
+/* A small phone screen, in the live example and the do and don't pairs of Bottom navigation. */
+
+/* The bar follows the round corners of the screen. */
+.docs-phone-screen {
+  overflow: hidden;
+}

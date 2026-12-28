@@ -9,98 +9,147 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Combobox } from '../../../../packages/components/src/Combobox';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const Dot = ({token}) => <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill={`var(--color-${token}-300, currentColor)`} /></svg>;
-
-export const labels = [
-  { id: 'idea', label: 'Idea', group: 'Plans', description: 'Something we could add', media: <Dot token="green" /> },
-  { id: 'design', label: 'Design', group: 'Plans', description: 'How it should look', media: <Dot token="orange" /> },
-  { id: 'question', label: 'Question', group: 'Problems', description: 'Someone needs an answer', media: <Dot token="amber" /> },
-  { id: 'bug', label: 'Bug', group: 'Problems', description: 'Something doesn’t work', media: <Dot token="gray" /> },
-];
-
-export const cities = ['Athens', 'Berlin', 'Buenos Aires', 'Lisbon', 'Nairobi', 'Osaka', 'Toronto', 'Warsaw'].map((label) => ({ id: label, label }));
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  CityField,
+  comboboxLoading,
+  comboboxStates,
+  LabelField,
+  LabelsField,
+  LongChoice,
+  NarrowTrip,
+  SkillsField,
+  WideTrip,
+} from '@site/src/samples/combobox';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <FormControl><FormLabel>City</FormLabel><Combobox options={cities} placeholder="Search for a city" /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <CityField />
+</Sample>
 
-## When to use
+**Common alternative names**
+
+Autocomplete, typeahead, searchable select, multi-select
+
+## Anatomy
+
+A field to type in, with an arrow at the end and a Clear button once something is chosen.
+
+## Usage
+
+A combobox is a field with a search in it. People type a few letters, and the list gets shorter.
+
+### When to use
 
 - The list is longer than about 15, and people know what they want.
 - People pick several things from a list.
 - A picture or a second line helps people choose.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | 2 to 4 answers | [Radio](/components/radio) or [checkboxes](/components/checkbox) |
 | 5 to 15 short answers | [Select](/components/select) |
+
+### Use cases
+
+#### Groups, pictures and second lines
+
+Add a group, a picture or a second line.
+
+<Sample isNarrow>
+  <LabelField />
+</Sample>
+
+#### Multiple selection
+
+What people pick goes into the field. Each choice has a cross that takes it out again.
+
+<Sample isNarrow>
+  <LabelsField />
+</Sample>
+
+#### Custom options
+
+Type a skill that isn't in the list, then press Enter.
+
+<Sample isNarrow>
+  <SkillsField />
+</Sample>
 
 ## Behavior
 
 A check marks what people chose. A gray background shows where the pointer or the keyboard is.
 
-### Groups, pictures and second lines
+### States
 
-Add a group, a picture or a second line.
+<NamedSamples columns={2} items={comboboxStates} />
 
-<Demo>
-  <FormControl><FormLabel>Label</FormLabel><Combobox options={labels} defaultValue="design" /></FormControl>
-</Demo>
-
-### Multiple selection
-
-<Demo>
-  <FormControl><FormLabel>Labels</FormLabel><Combobox options={labels} multi defaultValue={['idea', 'bug']} /></FormControl>
-</Demo>
-
-### Custom options
-
-Type a skill that isn't in the list, then press Enter.
-
-<Demo>
-  <FormControl><FormLabel>Your skills</FormLabel><Combobox multi creatable defaultValue={['Writing']} options={['Writing', 'Design', 'Translation'].map((label) => ({ id: label, label }))} /></FormControl>
-</Demo>
+The states look the same as those of an [input](/components/input). While the list is open, the field has a thick outline.
 
 ### Loading
 
-<Demo>
-  <FormControl><FormLabel>Reviewer</FormLabel><Combobox options={[]} loading /></FormControl>
-</Demo>
+A spinner shows that the list is on its way. After people choose, a check mark says that it worked, and a cross that it didn't.
 
-### Small screens
+<NamedSamples columns={2} items={comboboxLoading} />
+
+### Width
+
+A combobox is as wide as the space it is in. The list is as wide as the field.
+
+### Wrapping and truncation
+
+With several choices, the field gets taller. A long answer stays on one line, and its end is cut off.
+
+<Sample isPhone>
+  <LongChoice />
+</Sample>
+
+### Motion
+
+The arrow turns around when the list opens. If someone has asked their device to reduce motion, it changes at once.
+
+### Breakpoints
 
 A long list is easier to use when it fills the screen. It opens in a sheet or a dialog, and the choice counts when people press Done. If they close it, nothing changes. Try this one in a narrow window.
 
-<Demo>
-  <FormControl><FormLabel>City</FormLabel><Combobox options={cities} phoneLayout="sheet" placeholder="Search for a city" /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <CityField opensInSheet />
+</Sample>
 
 ## Best practices
 
 - **Use groups when people may not know the word.** They can then look around.
 - **Show more than about 10 choices in a list below the field.** Otherwise the field gets tall.
-- **Give a way on when nothing fits.** Say what people can do, like "No city with that name. Try the country."
+- **Give a way on when nothing fits.** [Empty state](/components/empty-state) has more about that.
 
 ## Accessibility
 
 - **Give it a name people can see.**
 - **Don't rely on the picture.** Say the same thing in words.
 - **Everything works with a keyboard.** Arrow keys move, Enter picks, Escape closes, Backspace removes.
+
+## Examples
+
+The same search on two screens. On a phone, the lists open in a sheet.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowTrip />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideTrip />
+</Sample>
 
 ## Related components
 
@@ -112,27 +161,11 @@ A long list is easier to use when it fills the screen. It opens in a sheet or a 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A field with an arrow, and a list that opens under it. Each option can have an icon and a second line. A check marks the chosen one.
+### Sizes
 
-## Sizes
-
-<SpecTable
-  label="Size"
-  rows={{
-    XSmall: '.superui-combobox.superui-combobox--xsmall',
-    Small: '.superui-combobox.superui-combobox--small',
-    Medium: '.superui-combobox.superui-combobox--medium',
-    Large: '.superui-combobox.superui-combobox--large',
-  }}
-  columns={{
-    'Lowest height': '.superui-combobox__control => min-block-size',
-    'Font size': '.superui-combobox__input => font-size',
-    'Line height': '.superui-combobox__input => line-height',
-    'Side padding': '.superui-combobox__control => padding-inline',
-  }}
-/>
+With several choices, the field gets taller than this. The options in the open list follow the size of the field:
 
 <SpecTable
   label="Options, by size"
@@ -148,7 +181,14 @@ A field with an arrow, and a list that opens under it. Each option can have an i
   }}
 />
 
-## List
+### Timing
+
+| What | How long |
+|------|----------|
+| **Arrow turning around** | 200ms |
+| **Outline from one color to another** | 100ms |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -167,100 +207,43 @@ A field with an arrow, and a list that opens under it. Each option can have an i
   }}
 />
 
-## States
+## Screen readers
 
-The same as [Input](/components/input).
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The label. In a sheet or a dialog, the search has the same name. |
+| **Role** | A field with a list, and whether the list is open |
+| **Value** | The answer, or what people typed |
+| **Description** | The error, then the hint |
+| **Option** | Its name, its second line, and whether it is chosen. The picture is not read. |
+| **Number of options** | Shortly after typing |
+| **Several choices** | All that is chosen, when people add or remove one |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Hints
 
-- Say in the empty field what people can search for.
-- When nothing fits, say so and offer a way on.
+Say in the empty field what people can search for.
+
+## Nothing found
+
+When nothing fits, say so and offer a way on.
 
 | Instead of | Write |
 |------------|-------|
-| Select... | Search for a city |
 | No options | No city with that name |
+
+## Error messages
+
+Say what went wrong, and what people can do.
+
+| Instead of | Write |
+|------------|-------|
 | An error occurred | We couldn't load the cities. Type again to retry. |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Combobox, FormControl, FormLabel } from '@superuikit/components';
-
-const cities = [
-  { id: 'berlin', label: 'Berlin', group: 'Europe' },
-  { id: 'lisbon', label: 'Lisbon', group: 'Europe' },
-  { id: 'osaka', label: 'Osaka', group: 'Asia' },
-];
-
-export function CityField() {
-  const [city, setCity] = useState<string | string[]>('');
-
-  return (
-    <FormControl>
-      <FormLabel>City</FormLabel>
-      <Combobox options={cities} value={city} onChange={setCity} />
-    </FormControl>
-  );
-}
-```
-
-## Rules
-
-- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
-- The value is an `id`, or a list of them with `multi`. An empty value is `''` or `[]`.
-- With a `name`, a form receives the `id` of each choice, not its label.
-- Set `filterOptions={false}` when the server searches. Pause a little before each request.
-- Never leave out the option of a value you start with. Its label comes from `options`.
-- Keep `media` decorative. It is hidden from screen readers.
-
-## Examples
-
-### Server search
-
-```tsx
-<Combobox
-  filterOptions={false}
-  options={results}
-  loading={isSearching}
-  loadError={hasFailed ? "We couldn't load the people. Type again to retry." : undefined}
-  onInputChange={searchSoon}
-/>
-```
-
-### Multiple and custom options
-
-```tsx
-<Combobox multi creatable options={skills} value={chosen} onChange={setChosen} />
-```
-
-Without `onCreate`, the text itself is the value. With it, add the option and choose it yourself:
-
-```tsx
-<Combobox
-  creatable
-  options={skills}
-  value={skill}
-  onChange={setSkill}
-  onCreate={async (label) => {
-    const added = await saveSkill(label);
-    setSkills((all) => [...all, added]);
-    setSkill(added.id);
-  }}
-/>
-```
 
 ## Props
 
@@ -302,21 +285,99 @@ Without `onCreate`, the text itself is the value. With it, add the option and ch
 | `group` | `string` | Options with the same name go together |
 | `disabled` | `boolean` | |
 
-## Keyboard and screen readers
+## Basic usage
 
-| Key | What it does |
-|-----|--------------|
-| Down or Up arrow | Opens the list, then moves |
-| Page Down, Page Up | Moves 10 options |
-| Home, End | First or last option, without a search field |
-| Enter | Picks the option, or adds the new one |
-| Escape | Closes the list, then empties the search |
-| Backspace | In an empty search, removes the last choice |
+A field for one city. The options come in groups.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Combobox, FormControl, FormLabel } from '@superuikit/components';
+
+const cities = [
+  { id: 'berlin', label: 'Berlin', group: 'Europe' },
+  { id: 'lisbon', label: 'Lisbon', group: 'Europe' },
+  { id: 'osaka', label: 'Osaka', group: 'Asia' },
+];
+
+export function CityField() {
+  const [city, setCity] = useState<string | string[]>('');
+
+  return (
+    <FormControl>
+      <FormLabel>City</FormLabel>
+      <Combobox options={cities} value={city} onChange={setCity} />
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- The value is an `id`, or a list of them with `multi`. An empty value is `''` or `[]`.
+- With a `name`, a form receives the `id` of each choice, not its label.
+- Set `filterOptions={false}` when the server searches. Pause a little before each request.
+- Never leave out the option of a value you start with. Its label comes from `options`.
+- Keep `media` decorative. It is hidden from screen readers.
+
+## Variants
+
+### Server search
+
+```tsx
+<Combobox
+  filterOptions={false}
+  options={results}
+  loading={isSearching}
+  loadError={hasFailed ? "We couldn't load the people. Type again to retry." : undefined}
+  onInputChange={searchSoon}
+/>
+```
+
+### Multiple and custom options
+
+```tsx
+<Combobox multi creatable options={skills} value={chosen} onChange={setChosen} />
+```
+
+Without `onCreate`, the text itself is the value. With it, add the option and choose it yourself:
+
+```tsx
+<Combobox
+  creatable
+  options={skills}
+  value={skill}
+  onChange={setSkill}
+  onCreate={async (label) => {
+    const added = await saveSkill(label);
+    setSkills((all) => [...all, added]);
+    setSkill(added.id);
+  }}
+/>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Down arrow`, `Up arrow` | Opens the list, then moves |
+| `Page Up`, `Page Down` | Moves 10 options |
+| `Home`, `End` | First or last option, without a search field |
+| `Enter` | Picks the option, or adds the new one |
+| `Escape` | Closes the list, then empties the search |
+| `Backspace` | In an empty search, removes the last choice |
+
+## Accessibility implementation
 
 - The field is a `combobox` with a `listbox`. Focus stays in the field.
 - In a sheet or dialog, the field on the page opens it and has `aria-haspopup="dialog"`. The search inside has the same name. Without a label, the title is `labels.list`.
 - On a touch screen, focus starts on the sheet and not in the search, so the keyboard doesn't cover the list.
 - The number of options is announced shortly after typing. Accents don't matter in a search.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

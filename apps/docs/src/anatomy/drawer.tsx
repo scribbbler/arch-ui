@@ -39,10 +39,17 @@ export default [
       </Drawer>
     ),
     parts: [
+      /* Only in the table, as the picture shows the drawer alone. */
+      {
+        name: 'Overlay',
+        need: 'optional',
+        use: 'The shade over the page, when people must finish first.',
+        find: '.superui-overlay',
+      },
       {
         name: 'Container',
         need: 'required',
-        use: 'Slides in from an edge of the screen.',
+        use: 'The panel at an edge of the screen.',
         find: '.superui-drawer',
       },
       {
@@ -54,8 +61,8 @@ export default [
       },
       {
         name: 'Close button',
-        need: 'required',
-        use: 'Closes the drawer.',
+        need: 'optional',
+        use: 'Closes the drawer. It comes with the title.',
         find: '.superui-drawer__close',
         side: 'end',
       },

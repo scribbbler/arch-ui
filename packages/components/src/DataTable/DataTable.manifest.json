@@ -223,7 +223,7 @@
     ],
     "dont": [
       "Do not use DataTable for a few facts to compare. Use Table.",
-      "Do not hide row actions until people point at the row. Touch and keyboard users would miss them.",
+      "Do not hide row actions on your own until people point at the row. Use showRowActions: with 'hover' they still show for touch and keyboard.",
       "Do not put more than two buttons in renderRowActions. Use a menu.",
       "Do not pin more than two columns. On a small screen they scroll along with the rest."
     ]

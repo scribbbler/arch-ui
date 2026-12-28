@@ -8,10 +8,10 @@ export interface Rect {
 }
 
 /**
- * A line from the part, a bar along it, or only the name, such as the number of a space. `measure`
- * is a bar with an end on both sides, exactly as long as the part.
+ * A line from the part, or a bar along it. `measure` is a bar with an end on both sides, exactly as
+ * long as the part.
  */
-export type Pointer = 'line' | 'bar' | 'measure' | 'none';
+export type Pointer = 'line' | 'bar' | 'measure';
 
 interface Item {
   rect: Rect;
@@ -125,12 +125,10 @@ export function placeLabels(items: Item[], component: Rect, { reach, air, rowGap
       const [first, last] = isAcross ? [rect.left, rect.right] : [rect.top, rect.bottom];
       const end = edge + out * reach;
       const from = { top: rect.top, bottom: rect.bottom, start: rect.left, end: rect.right }[side];
-      let line = '';
+      let line: string;
       let near = end + out * air;
       let isBent = false;
-      if (pointer === 'none') {
-        near = edge + out * air;
-      } else if (pointer === 'bar') {
+      if (pointer === 'bar') {
         const bar = edge + (out * reach) / 2;
         line = `M${point(bar, first + BAR_INSET)}L${point(bar, last - BAR_INSET)}`;
         near = bar + out * (air ? air * 1.5 : BAR_AIR);

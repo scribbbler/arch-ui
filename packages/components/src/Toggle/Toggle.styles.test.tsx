@@ -117,6 +117,12 @@ describe('Toggle styles', () => {
     expect(resolveStyle(container.querySelector('.superui-toggle__track') as Element, 'margin-block')).toBe(
       'calc((var(--size-control-xxsmall) - var(--size-selection-track-y-xsmall)) / 2)'
     );
-    expect(resolveStyle(getByText('Reminders'), 'padding-block-start')).toMatch(/^0(px)?$/);
+    /* A line of 20px, in the middle of 24px. */
+    expect(resolveStyle(getByText('Reminders'), 'padding-block-start')).toBe('var(--spacing-inline-xsmall)');
+  });
+
+  it('never has a larger label on a smaller switch', () => {
+    const { getByText } = render(<Toggle size="xsmall" checked onChange={() => undefined}>Reminders</Toggle>);
+    expect(resolveStyle(getByText('Reminders'), 'font-size')).toBe('var(--typography-scale-paragraph-small-font-size)');
   });
 });

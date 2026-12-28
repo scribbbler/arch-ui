@@ -62,27 +62,28 @@
   margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
-/* Beside the text. A narrow window has no room for that, so there they go under it. */
-.superui-alert__body + .superui-alert__actions {
-  flex-shrink: 0;
+/* Beside the text, until that gets too narrow. Then they wrap and go under it. The buttons have
+   some space before their words. The margin takes it away under the text, and the gap gives it
+   back beside the text. */
+.superui-alert__row {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: calc(var(--alert-gap) + var(--spacing-component-small));
+  row-gap: var(--spacing-component-xsmall);
+  min-inline-size: 0;
 }
 
-@media (width < 600px) {
-  .superui-alert:has(> .superui-alert__actions) {
-    flex-wrap: wrap;
-  }
+.superui-alert__row > .superui-alert__body {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+}
 
-  .superui-alert__body + .superui-alert__actions {
-    order: 1;
-    flex-shrink: 1;
-    inline-size: 100%;
-    margin-block: calc(-1 * var(--spacing-component-xsmall));
-    margin-inline-start: calc(-1 * var(--spacing-component-small));
-  }
-
-  .superui-alert__icon + .superui-alert__body + .superui-alert__actions {
-    margin-inline-start: calc(var(--alert-icon-size) + var(--alert-gap) - var(--spacing-component-small));
-  }
+.superui-alert__row > .superui-alert__actions {
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
 .superui-alert .superui-alert__action {

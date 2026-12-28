@@ -7,40 +7,40 @@ keywords: [switch view, toggle group, button group]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { SegmentedControl } from '../../../../packages/components/src/SegmentedControl';
-import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
-import { ListIcon } from '@superuikit/icons/ListIcon';
-import { MapIcon } from '@superuikit/icons/MapIcon';
 import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Pick = ({options, ...props}) => {
-  const [id, setId] = useState(options[0].id);
-  return <SegmentedControl options={options} activeId={id} onChange={setId} {...props} />;
-};
-
-export const PERIODS = [{ id: 'day', label: 'Day' }, { id: 'week', label: 'Week' }, { id: 'month', label: 'Month' }];
-export const VIEWS = [
-  { id: 'list', label: 'List', artwork: <ListIcon size={20} />, activeArtwork: <ListIcon size={20} filled /> },
-  { id: 'map', label: 'Map', artwork: <MapIcon size={20} />, activeArtwork: <MapIcon size={20} filled /> },
-  { id: 'dates', label: 'Dates', artwork: <CalendarMonthIcon size={20} />, activeArtwork: <CalendarMonthIcon size={20} filled /> },
-];
+import { Sample } from '@site/src/components/Samples';
+import { ALIGNMENTS, NarrowMeetings, PERIODS, SegmentStates, VIEWS, WideMeetings } from '@site/src/samples/segmented-control';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Pick aria-label="Period" options={PERIODS} /></Demo>
+<Sample isRow>
+  <SegmentedControl aria-label="Period" defaultActiveId="day" options={PERIODS} />
+</Sample>
 
-## Types
+**Common alternative names**
+
+View switcher, segmented button, segmented picker, toggle group
+
+## Anatomy
+
+A track with two or more segments. A box marks the selected one. Each segment can also have an icon, a badge and a description.
+
+### Iconography
+
+An icon goes before the words. The chosen segment has a filled icon, and the others have an outlined one.
+
+## Usage
+
+It changes how people see something, not what it is. One option is always on.
+
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
@@ -48,32 +48,93 @@ export const VIEWS = [
 |------|-------------------|-------------|
 | **Text** | <ExamplePicture label="Two options with text"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={[{ id: 'list', label: 'List' }, { id: 'map', label: 'Map' }]} /></ExamplePicture> | Most of the time |
 | **Text and icons** | <ExamplePicture label="Two options with text and icons"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={VIEWS.slice(0, 2)} /></ExamplePicture> | The icons are well known |
-| **Icons only** | <ExamplePicture label="Two options with icons"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={VIEWS.slice(0, 2).map((view) => ({ ...view, isLabelHidden: true }))} /></ExamplePicture> | There's little room, and everyone knows the icons |
+| **Icons only** | <ExamplePicture label="Three options with icons"><SegmentedControl aria-label="Align text" activeId="left" onChange={() => {}} options={ALIGNMENTS} /></ExamplePicture> | There's little room, and everyone knows the icons |
 | **Description** | <ExamplePicture label="Two options with a line below the text"><SegmentedControl aria-label="Show as" activeId="list" onChange={() => {}} options={[{ id: 'list', label: 'Day', description: '4 meetings' }, { id: 'map', label: 'Week', description: '9 meetings' }]} /></ExamplePicture> | A number helps people choose |
 
 </div>
 
-<Demo><Pick aria-label="Show as" options={VIEWS} /><Pick aria-label="Show as, with icons only" options={VIEWS.map((view) => ({ ...view, isLabelHidden: true }))} /><Pick aria-label="Period" options={[{ id: 'day', label: 'Day', description: '4 meetings' }, { id: 'week', label: 'Week', description: '12 meetings' }]} /></Demo>
+Press the options in these three.
 
-## When to use something else
+<Sample isRow>
+  <SegmentedControl aria-label="Show as" defaultActiveId="list" options={VIEWS} />
+  <SegmentedControl aria-label="Align text" defaultActiveId="left" options={ALIGNMENTS} />
+  <SegmentedControl aria-label="Period, with meetings" defaultActiveId="day" options={[{ id: 'day', label: 'Day', description: '4 meetings' }, { id: 'week', label: 'Week', description: '12 meetings' }]} />
+</Sample>
+
+### When to use
+
+- People look at the same thing in two to five ways, such as a list and a map.
+- Each option has a name of one or two words.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | Parts of a page with different things in them | [Tabs](/components/tabs) |
 | A choice in a form | [Radio](/components/radio) |
+| On or off | [Toggle](/components/toggle) |
 | More than five options | [Select](/components/select) |
+
+## Behavior
+
+### States
+
+<SegmentStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Gray words on the track. |
+| **Selected** | A box with stronger words. A shadow or a thin line sets it apart from the track. |
+| **Hover** | A thin layer of color over the segment, and stronger words, when people use a mouse. The chosen one stays the same. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A blue ring inside the segment. It shows where the keyboard is. |
+| **Disabled** | Faint words. One option can be off, or the whole control. |
+
+### Width
+
+It is as wide as its words. It can also fill the space it is in, and then the options share the width.
+
+<Sample isNarrow>
+  <SegmentedControl aria-label="Period, full width" defaultActiveId="week" fullWidth options={PERIODS} />
+</Sample>
+
+### Wrapping and truncation
+
+The words stay on one line. With little room, the space beside them shrinks first. After that, the row scrolls, and the chosen option scrolls into view by itself.
+
+### Touch targets
+
+Use Medium or Large on phones. The two smaller sizes are for busy screens used with a mouse.
+
+### Motion
+
+The box fades from one segment to the other. If someone has asked their device to reduce motion, it is there at once.
 
 ## Best practices
 
-- **Keep each option to one or two words.**
 - **Leave room for every option.** The row scrolls when it doesn't fit, but then people miss some.
-- **Show the new view at once.**
 
 ## Accessibility
 
 - With the keyboard, the arrow keys go from one option to the next.
 - Give the whole control a name, such as "Period".
 - Icons without words still need a name. People hear it, and see it when they point at the icon.
+
+## Examples
+
+The same meetings on two screens. The list changes as soon as people press.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowMeetings />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideMeetings />
+</Sample>
 
 ## Related components
 
@@ -84,14 +145,16 @@ export const VIEWS = [
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A track with two or more segments. A lighter box marks the one that's chosen.
+### Sizes
 
-## Sizes
+With little room, the sides shrink to 8px first. After that, the control scrolls. With a second line or larger text, it gets higher.
+
+### Spacing
 
 <SpecTable
-  label="Size"
+  label="Sides of a segment"
   rows={{
     XSmall: '.superui-segmented-control.superui-segmented-control--xsmall',
     Small: '.superui-segmented-control.superui-segmented-control--small',
@@ -99,15 +162,29 @@ A track with two or more segments. A lighter box marks the one that's chosen.
     Large: '.superui-segmented-control.superui-segmented-control--large',
   }}
   columns={{
-    'Lowest height': 'min-block-size',
-    'Font size': '.superui-segmented-control__segment => font-size',
-    'Sides of a segment': '.superui-segmented-control__segment => --superui-segment-padding',
+    Space: '.superui-segmented-control__segment => --superui-segment-padding',
   }}
 />
 
-With little room, the sides shrink to 8px first. After that, the control scrolls.
+### Corners
 
-## Colors
+<SpecTable
+  label="Part"
+  rows={{
+    Segment: '.superui-segmented-control__segment',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Segment from one color to another** | 100ms |
+
+## Type and color
 
 <SpecTable
   label="Segment"
@@ -122,16 +199,40 @@ With little room, the sides shrink to 8px first. After that, the control scrolls
   }}
 />
 
-In dark mode, the chosen segment has a light edge, because a shadow doesn't show there.
+The track is `segmented-control-bg`. In dark mode, the chosen segment has a light edge, because a shadow doesn't show there.
 
-## Tokens
+### Colors by state
 
-<TokenTable />
+<SpecTable
+  label="Segment, not chosen"
+  rows={{
+    Enabled: '.superui-segmented-control__segment',
+    Hover: '.superui-segmented-control__segment:hover',
+    Pressed: '.superui-segmented-control__segment:active',
+    Focus: '.superui-segmented-control__segment:focus-visible',
+    Disabled: '.superui-segmented-control__segment:disabled',
+  }}
+  columns={{
+    Text: 'color',
+    'Layer on top': 'background-image ?? None',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the control** | What you call it, such as "Period", before the first option |
+| **Role** | A group of radio buttons, and each option is one of them |
+| **State** | Which option is chosen |
+| **Icon** | Nothing. An option with only an icon says its name. |
+| **Second line and badge** | After the name of the option |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 - Use the same kind of word for every option.
 - Leave out what they share: "Week", not "Weekly view".
@@ -143,37 +244,6 @@ In dark mode, the chosen segment has a light edge, because a shadow doesn't show
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { SegmentedControl } from '@superuikit/components';
-
-export function PeriodControl() {
-  const [period, setPeriod] = useState('week');
-  return (
-    <SegmentedControl
-      aria-label="Period"
-      activeId={period}
-      onChange={setPeriod}
-      options={[
-        { id: 'day', label: 'Day' },
-        { id: 'week', label: 'Week' },
-      ]}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always give it an `aria-label` or an `aria-labelledby`.
-- Always keep one option chosen.
-- A form receives nothing from it, because it only switches what people see. For an answer in a form, use a [Radio](/components/radio).
-- With icons, pass the outlined one as `artwork` and the filled one as `activeArtwork`.
-- Use `isLabelHidden` instead of an empty `label`. The label is the name.
 
 ## Props
 
@@ -201,12 +271,96 @@ export function PeriodControl() {
 | `badge` | `ReactNode` | After the label |
 | `disabled` | `boolean` | Turns off this option |
 
-## Keyboard and screen readers
+## Basic usage
+
+A control for two periods. Your app keeps the one that is on.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { SegmentedControl } from '@superuikit/components';
+
+export function PeriodControl() {
+  const [period, setPeriod] = useState('week');
+  return (
+    <SegmentedControl
+      aria-label="Period"
+      activeId={period}
+      onChange={setPeriod}
+      options={[
+        { id: 'day', label: 'Day' },
+        { id: 'week', label: 'Week' },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always give it an `aria-label` or an `aria-labelledby`.
+- Always keep one option chosen.
+- A form receives nothing from it, because it only switches what people see. For an answer in a form, use a [Radio](/components/radio).
+- With icons, pass the outlined one as `artwork` and the filled one as `activeArtwork`.
+- Use `isLabelHidden` instead of an empty `label`. The label is the name.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Text | `label` |
+| Text and icons | `label`, `artwork` and `activeArtwork` |
+| Icons only | The same, with `isLabelHidden` |
+| Description | `description` |
+
+### Options with icons
+
+```tsx
+<SegmentedControl
+  aria-label="Show as"
+  defaultActiveId="list"
+  options={[
+    { id: 'list', label: 'List', artwork: <ListIcon size={20} />, activeArtwork: <ListIcon size={20} filled /> },
+    { id: 'map', label: 'Map', artwork: <MapIcon size={20} />, activeArtwork: <MapIcon size={20} filled /> },
+  ]}
+/>
+```
+
+### Options with a second line
+
+```tsx
+<SegmentedControl
+  aria-label="Period"
+  defaultActiveId="day"
+  options={[
+    { id: 'day', label: 'Day', description: '4 meetings' },
+    { id: 'week', label: 'Week', description: '12 meetings' },
+  ]}
+/>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the chosen option. Again, and it leaves the control. |
+| Arrow keys | Choose the next or previous option at once. They skip what is disabled, and go around. In a right-to-left page, left and right swap. |
+| `Home`, `End` | Choose the first or the last option |
+
+## Accessibility implementation
 
 - It has the roles `radiogroup` and `radio`.
-- The arrow keys choose at once, skip what is disabled, and go around. In a right-to-left page, left and right swap.
+- `aria-checked` is on the chosen option, and only that one is a tab stop. When nothing is chosen, it is the first one.
+- With `isLabelHidden`, the label becomes the `aria-label` and the `title`.
 - A crowded control scrolls to the chosen option by itself.
 
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Crowded rows:** there is no scrollbar and no fade. Only an option that is cut off shows that there is more.
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

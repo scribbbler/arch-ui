@@ -1,0 +1,14 @@
+/* A card with a fixed height, for the pair that says not to. */
+.docs-card-scroll {
+  max-block-size: var(--size-column-small);
+  overflow-y: auto;
+}
+
+/* A row that goes on past its end. The next card is cut off, on purpose. */
+.docs-card-row {
+  display: grid;
+  grid-auto-columns: 62%;
+  grid-auto-flow: column;
+  gap: var(--spacing-component-medium);
+  overflow: hidden;
+}

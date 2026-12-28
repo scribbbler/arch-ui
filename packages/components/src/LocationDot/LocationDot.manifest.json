@@ -51,7 +51,7 @@
     "labels": {
       "type": "Partial<LocationDotLabels>",
       "default": "{ here: 'You are here', near: 'You are near here', lost: 'Your last known place', facing: (degrees) => 'facing north' }",
-      "description": "Override default labels for internationalisation."
+      "description": "Your own words, for example in another language."
     },
     "className": {
       "type": "string",

@@ -144,6 +144,15 @@ describe('ButtonDock — layout', () => {
     expect(getStyle(primary, 'inline-size')).toBe('auto');
   });
 
+  it('makes more actions with full width as wide as their words in a wide dock', () => {
+    render(<ButtonDock moreActions={<button className="superui-button superui-button--full-width">Print</button>} />);
+    const sheets = ['ButtonDock/ButtonDock.css', 'Button/Button.css'];
+    const wide = createStyleResolver(sheets, { queries: { '(width >= 600px)': true } });
+    const narrow = createStyleResolver(sheets, { queries: { '(width >= 600px)': false } });
+    expect(wide(screen.getByText('Print'), 'inline-size')).toBe('auto');
+    expect(narrow(screen.getByText('Print'), 'inline-size')).not.toBe('auto');
+  });
+
   it('keeps the primary action first in tab order', async () => {
     const user = userEvent.setup();
     getActions();

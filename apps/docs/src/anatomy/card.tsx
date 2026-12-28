@@ -10,7 +10,7 @@ export default [
       <Card>
         <CardMedia src={picture} alt="" />
         <CardHeader>Meeting</CardHeader>
-        <CardBody>Friday, 14:00</CardBody>
+        <CardBody>Friday, 2 PM</CardBody>
         <CardFooter>
           <Button size="small">Join</Button>
         </CardFooter>

@@ -4,7 +4,8 @@ import { List, ListItem, ListItemLabel } from '../../../../packages/components/s
 import type { MeasureDrawing } from '../components/Anatomy/types';
 
 export default {
-  width: 'medium',
+  width: 'xsmall',
+  scale: 'large',
   show: () => (
     <List>
       <ListItem artwork={<DescriptionIcon />}>

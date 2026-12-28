@@ -7,16 +7,21 @@ export default [
     width: 'medium',
     show: () => (
       <Alert
-        variant="danger"
-        title="Payment failed"
-        description="Use another card, or try again."
-        actionText="Change card"
+        variant="info"
+        title="New prices in May"
+        description="Your plan stays the same until then."
+        actionText="See prices"
         onAction={nothing}
         onClose={nothing}
       />
     ),
     parts: [
-      { name: 'Container', need: 'required', use: 'Its color fits the message.', find: '.superui-alert' },
+      {
+        name: 'Container',
+        need: 'required',
+        use: 'Its color fits the message.',
+        find: '.superui-alert',
+      },
       {
         name: 'Icon',
         need: 'optional',
@@ -24,7 +29,13 @@ export default [
         find: '.superui-alert__icon',
         side: 'start',
       },
-      { name: 'Title', need: 'optional', use: 'Says what happened.', find: '.superui-alert__title', side: 'top' },
+      {
+        name: 'Title',
+        need: 'optional',
+        use: 'Says what happened.',
+        find: '.superui-alert__title',
+        side: 'top',
+      },
       {
         name: 'Description',
         need: 'optional',

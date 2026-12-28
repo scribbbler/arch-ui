@@ -1,7 +1,7 @@
 {
   "name": "Textarea",
   "version": "1.0.0",
-  "description": "A multi-line text input component. Mirrors the ARIA integration of Input: when placed inside a FormControl it inherits id, required, disabled, and invalid state. Supports rows, resize behaviour, an autoResize mode that grows with content, and three size variants.",
+  "description": "A multi-line text input component. Mirrors the ARIA integration of Input: when placed inside a FormControl it inherits id, required, disabled, and invalid state. Supports rows, resize behaviour, an autoResize mode that grows with content, and four sizes.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",

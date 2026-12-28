@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
+import { isIncluded } from './site/some-pages.js';
 import { ALL_GROUPS, COMPONENT_GROUPS, GUIDE_PAGES } from './site/component-groups.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -9,7 +10,7 @@ const DOCS = path.join(HERE, 'docs');
 const findFile = (id) => ['.mdx', '.md'].map((type) => path.join(DOCS, id + type)).find((file) => fs.existsSync(file));
 
 /** Only pages that are written get a place in the menu. */
-const written = (ids) => ids.filter((id) => findFile(id));
+const written = (ids) => ids.filter((id) => findFile(id) && isIncluded(id));
 
 const group = (label, ids, inside = []) => {
   const items = [...written(ids), ...inside];
@@ -72,8 +73,7 @@ export default {
   ],
 
   components: [
-    'components/index',
-    'components/which-one-do-i-need',
+    ...written(['components/index', 'components/which-one-do-i-need']),
     ...COMPONENT_GROUPS.flatMap(componentGroup),
     ...group('More', toIds(unlisted.filter((page) => !isKnown(page)).map(([page]) => page))),
   ],

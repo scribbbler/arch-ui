@@ -51,12 +51,12 @@ describe('checking files', () => {
   });
 
   it.each([
-    [1, '1 byte'],
-    [900, '900 bytes'],
-    [1024, '1 KB'],
-    [1.5 * 1024 ** 2, '1.5 MB'],
-    [1024 ** 2 - 1, '1 MB'],
-    [3 * 1024 ** 3, '3 GB'],
+    [1, '1\u00a0byte'],
+    [900, '900\u00a0bytes'],
+    [1024, '1\u00a0KB'],
+    [1.5 * 1024 ** 2, '1.5\u00a0MB'],
+    [1024 ** 2 - 1, '1\u00a0MB'],
+    [3 * 1024 ** 3, '3\u00a0GB'],
   ])('writes %s as %s', (size, text) => {
     expect(formatSize(size)).toBe(text);
   });
@@ -155,9 +155,9 @@ describe('list of files', () => {
     render(show());
     expect(screen.getByRole('list', { name: 'Files' })).toBeInTheDocument();
     expect(rows()).toEqual([
-      'team.pngUploading 40% · 1.5 KB',
+      'team.pngUploading 40% · 1.5\u00a0KB',
       'lake.pngYou went offline.Try again',
-      'plate.pdfUploaded · 2 KB',
+      'plate.pdfUploaded · 2\u00a0KB',
       'logo.pngWaiting',
     ]);
     expect(screen.getByRole('progressbar', { name: 'Uploading team.png' })).toHaveAttribute('aria-valuenow', '40');
@@ -214,6 +214,16 @@ describe('list of files', () => {
     expect(container.querySelector('input')).not.toBeInTheDocument();
     expect(screen.queryByRole('button')).not.toBeInTheDocument();
     expect(rows()).toHaveLength(4);
+  });
+
+  it('is wrong with its FormControl, and when it refuses a file', () => {
+    const { rerender } = render(<FormControl id="photos" invalid><FormLabel>Photos</FormLabel><FileUpload /></FormControl>);
+    const input = () => document.querySelector('input[type="file"]') as HTMLInputElement;
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
+    rerender(<FileUpload accept="image/*" />);
+    expect(input()).not.toHaveAttribute('aria-invalid');
+    fireEvent.change(input(), { target: { files: [new File(['a'], 'bill.pdf', { type: 'application/pdf' })] } });
+    expect(input()).toHaveAttribute('aria-invalid', 'true');
   });
 
   it('takes its name, message and state from FormControl, and passes axe', async () => {

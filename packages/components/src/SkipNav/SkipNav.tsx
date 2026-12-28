@@ -9,7 +9,7 @@ export interface SkipNavProps {
   targetId?: string;
   /** Link text. Default: 'Skip to main content'. */
   children?: ReactNode;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<SkipNavLabels>;
   /** Additional class name. */
   className?: string;

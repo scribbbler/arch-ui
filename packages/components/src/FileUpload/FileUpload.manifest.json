@@ -19,7 +19,7 @@
     "notes": [
       "The hidden <input type='file'> receives focus — screen readers announce it as a file upload button.",
       "The label's for/id association means clicking or activating the visible zone opens the file dialog.",
-      "Disabled state hides the input from keyboard navigation and reduces visual opacity.",
+      "Disabled state hides the input from keyboard navigation and shows the disabled colors.",
       "The error message (file too large) has role='alert'. It starts with a warning triangle, which screen readers skip.",
       "Focus indicator is applied to the hidden input via :focus-visible, with a visible outline on the drop zone.",
       "Refused files are announced with role=\"alert\". Added, uploaded, failed and removed files are announced politely.",
@@ -141,7 +141,7 @@
     "hover": "Dashed border using color-border-strong, muted background.",
     "dragover": "Solid border using color-border-focus, muted background highlight.",
     "error": "Solid border using color-border-danger, danger background tint.",
-    "disabled": "Reduced opacity, cursor: not-allowed, drag events blocked."
+    "disabled": "Disabled colors, cursor: not-allowed, drag events blocked."
   },
   "usage": {
     "do": [

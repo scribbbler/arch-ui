@@ -158,13 +158,13 @@
   inset-inline-end: var(--spacing-field-padding-x);
 }
 
-/* Room for the icon, so text never runs under it. */
+/* Room for the icon or the word, so text never runs under it. useSlotWidth measures it. */
 .superui-input-wrapper--has-left .superui-input {
-  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+  padding-inline-start: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-start-width, var(--size-icon-medium))) + var(--spacing-field-icon-gap));
 }
 
 .superui-input-wrapper--has-right .superui-input {
-  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+  padding-inline-end: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--spacing-field-icon-gap));
 }
 
 .superui-input-wrapper--complete .superui-input__element--right {
@@ -187,7 +187,7 @@
 }
 
 .superui-input-wrapper--has-right .superui-input__buttons {
-  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-control-gap-small));
+  inset-inline-end: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--spacing-control-gap-small));
 }
 
 .superui-input-wrapper .superui-input__buttons .superui-button {
@@ -214,14 +214,14 @@
 
 .superui-input-wrapper--has-right.superui-input-wrapper--has-button .superui-input {
   padding-inline-end: calc(
-    var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--size-control-xsmall) +
+    var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--size-control-xsmall) +
       2 * var(--spacing-control-gap-small)
   );
 }
 
 .superui-input-wrapper--has-right.superui-input-wrapper--has-buttons .superui-input {
   padding-inline-end: calc(
-    var(--spacing-field-padding-x) + var(--size-icon-medium) + 2 * var(--size-control-xsmall) +
+    var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + 2 * var(--size-control-xsmall) +
       2 * var(--spacing-control-gap-small)
   );
 }

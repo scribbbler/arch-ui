@@ -7,76 +7,117 @@ keywords: [promo, announcement, news]
 hide_title: true
 ---
 
-import useBaseUrl from '@docusaurus/useBaseUrl';
-import React, { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { MessageCard } from '../../../../packages/components/src/MessageCard';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Closable = () => {
-  const [isOpen, setIsOpen] = useState(true);
-  const picture = useBaseUrl('/img/components/landscape.svg');
-  return isOpen
-    ? <MessageCard image={picture} imagePlacement="end" heading="Invite a friend" paragraph="Your friend gets the first month for free." buttonLabel="Send an invite" onClose={() => setIsOpen(false)} />
-    : <button type="button" onClick={() => setIsOpen(true)}>Show it again</button>;
-};
+import { Sample } from '@site/src/components/Samples';
+import { AlbumsWithNews, Article, AutumnSale, InviteAFriend, PhotoBook } from '@site/src/samples/message-card';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><MessageCard image={useBaseUrl('/img/components/landscape.svg')} level={2} imagePlacement="end" heading="Your photo book is ready" paragraph="We printed it this morning. Pick it up before Friday." buttonLabel="Plan a pickup" /></Demo>
+<Sample>
+  <PhotoBook level={2} />
+</Sample>
+
+**Common alternative names**
+
+Promo card, announcement card, news card
+
+## Anatomy
+
+A picture on top or beside, a heading, a short text, and one button.
+
+## Usage
 
 It sits in the page, between other things.
 
-## Types
+### Types
 
 | Type | When to use |
 |------|-------------|
 | **Button** | People should do one clear thing. |
 | **Clickable** | It only leads somewhere, like an article. |
 
-## When to use something else
+#### Clickable
+
+<Sample>
+  <Article />
+</Sample>
+
+#### Custom colors
+
+Use your own colors only for a big moment, like a sale.
+
+<Sample>
+  <AutumnSale />
+</Sample>
+
+### When to use
+
+- There is good news, an offer or a tip.
+- It can wait until people have time to read it.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | Say that something went wrong | [Alert](/components/alert) |
 | Confirm what people just did | [Snackbar](/components/snackbar) |
-| Show many things to choose from | [Cards](/components/card) |
+| Show many things to choose from | [Card](/components/card) |
 
 ## Behavior
 
-### Heading and text
+### States
 
-The heading is the news. One sentence below it says what it means for people.
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The normal colors. |
+| **Hover** | A thin layer of color over a clickable card. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A ring around a clickable card, or around the button. |
 
-### Clickable
+### Wrapping and truncation
 
-<Demo><MessageCard clickable href="#lakes" image={useBaseUrl('/img/components/landscape.svg')} imagePlacement="start" heading="Five quiet lakes" paragraph="A short read for the weekend." /></Demo>
+Long words go on in the next line. The card grows, and nothing is cut off.
+
+### Breakpoints
+
+A picture without a set place shares the width with the text. It moves to the top when there is no room.
 
 ### Close button
 
-An offer or a tip needs a close button. Remember that people pressed it, and don't bring the same message back.
+An offer or a tip needs a close button.
 
-<Demo><Closable /></Demo>
-
-### Custom colors
-
-<Demo><MessageCard colors={{background: '#7a2e1d', text: '#fff4ec'}} heading="Autumn sale" paragraph="All desk lamps at half the price until Sunday." buttonLabel="See the lamps" /></Demo>
+<Sample>
+  <InviteAFriend />
+</Sample>
 
 ## Best practices
 
-- **Show one message at a time.** With two in a row, people stop reading.
+- **Use one or two sentences.** If the text gets longer, link to a page.
 
 ## Accessibility
 
 A card you can press anywhere is still one link or button for a keyboard and a screen reader. Its name is the heading, or the words on the button.
+
+## Examples
+
+News about a photo book, above the albums.
+
+### Narrow
+
+<Sample isPhone>
+  <AlbumsWithNews />
+</Sample>
+
+### Wide
+
+<Sample>
+  <AlbumsWithNews />
+</Sample>
 
 ## Related components
 
@@ -87,26 +128,9 @@ A card you can press anywhere is still one link or button for a keyboard and a s
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A picture on top or beside, a heading, a short text, and one button.
-
-## Sizes
-
-<SpecTable
-  label="Part"
-  rows={{
-    Body: '.superui-message-card__body',
-    Heading: '.superui-message-card .superui-message-card__heading',
-    Text: '.superui-message-card .superui-message-card__paragraph',
-    Button: '.superui-message-card .superui-message-card__button',
-  }}
-  columns={{
-    'Above and below': 'padding-block ?? None',
-    'Font size': 'font-size ?? From its parts',
-    'Line height': 'line-height ?? None',
-  }}
-/>
+### Sizes
 
 <SpecTable
   label="Picture"
@@ -118,92 +142,82 @@ A picture on top or beside, a heading, a short text, and one button.
   }}
 />
 
-## Colors
+### Spacing
 
 <SpecTable
   label="Part"
   rows={{
-    Card: '.superui-message-card',
+    'Around the text': '.superui-message-card__body',
+    Button: '.superui-message-card .superui-message-card__button',
+  }}
+  columns={{
+    'Above and below': 'padding-block',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Heading: '.superui-message-card .superui-message-card__heading',
+    Text: '.superui-message-card .superui-message-card__paragraph',
+    Button: '.superui-message-card .superui-message-card__button',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height ?? From the page',
+  }}
+/>
+
+### Card and button
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-message-card:not(.superui-message-card--own-colors)',
     Button: '.superui-message-card .superui-message-card__button',
   }}
   columns={{
     Background: 'background-color',
-    Text: 'color ?? None',
+    Text: 'color',
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **The card** | An article |
+| **Heading** | A heading |
+| **Picture** | Nothing, unless you describe it |
+| **A clickable card** | One link or button, named by its button or its heading |
+| **Close button** | "Close message", and the heading |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Heading and text
 
-- **Make the heading the news,** in a few words.
-- **Use one sentence below it** for what it means or what to do.
-- **Say what the button does.** Start with a verb.
+The heading is the news, in a few words. One or two sentences below it say what it means for people, or what to do.
 
 | Instead of | Write |
 |------------|-------|
 | Notification | Your photo book is ready |
+
+## Buttons
+
+Say what the button does. See [button](/components/button?tab=content) for more.
+
+| Instead of | Write |
+|------------|-------|
 | OK | Plan a pickup |
 | More | Read the article |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { MessageCard } from '@superuikit/components';
-
-export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => void }) {
-  return (
-    <MessageCard
-      image={photo}
-      imagePlacement="end"
-      heading="Your photo book is ready"
-      paragraph="Pick it up before Friday."
-      buttonLabel="Plan a pickup"
-      onClick={onPlan}
-    />
-  );
-}
-```
-
-## Rules
-
-- Always give it a `heading`.
-- Use `href` when it opens a page, `onClick` when it does something here.
-- Set `level` so the heading fits the page. It doesn't change the size.
-- Remove the card in `onClose`, and move the focus to what comes next. The card doesn't do it for you.
-- Set `imageAlt` only if the picture says something the words don't.
-
-## Examples
-
-### Clickable card
-
-```tsx
-<MessageCard clickable href="/articles/lakes" heading="Five quiet lakes" paragraph="A short read." />
-```
-
-### Dismissible
-
-```tsx
-{!isSeen && <MessageCard heading="Invite a friend" onClose={markAsSeen} />}
-```
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Button | `buttonLabel` |
-| Clickable | `clickable` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -224,18 +238,67 @@ export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => 
 | `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. The button uses them the other way around. In development, a warning tells you when they are hard to read together. |
 | `className` | `string` |  | Additional CSS class names on the root element. |
 
-## Keyboard and screen readers
+## Basic usage
+
+News with a picture and one button.
+
+```tsx
+import '@superuikit/tokens/css';
+import { MessageCard } from '@superuikit/components';
+
+export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => void }) {
+  return (
+    <MessageCard
+      image={photo}
+      imagePlacement="end"
+      heading="Your photo book is ready"
+      paragraph="Pick it up before Friday."
+      buttonLabel="Plan a pickup"
+      onClick={onPlan}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always give it a `heading`.
+- Use `href` when it opens a page, `onClick` when it does something here.
+- Set `level` so the heading fits the page. It doesn't change the size.
+- Remove the card in `onClose`, and move the focus to what comes next. The card doesn't do it for you.
+- Remember that people closed it, and don't show the same message again.
+- Set `imageAlt` only if the picture says something the words don't.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Button | `<MessageCard heading="Your photo book is ready" buttonLabel="Plan a pickup" />` |
+| Clickable | `<MessageCard clickable href="/articles/mountains" heading="How to photograph mountains" />` |
+
+### Dismissible
+
+```tsx
+{!isSeen && <MessageCard heading="Invite a friend" onClose={markAsSeen} />}
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the button or link, then to the close button |
+| `Enter` | Presses it |
+| `Space` | Presses it, if it isn't a link |
+
+## Accessibility implementation
 
 - The root is an `article`. The heading is an `h3` unless you set `level`.
 - With `clickable`, the button or link is stretched over the card, and the focus ring goes around the card.
-
 - The close button comes last. Its name is "Close message", and the heading is its description.
 
-| Key | Result |
-|-----|--------|
-| `Tab` | Moves to the button or link |
-| `Enter` | Presses it |
-| `Space` | Presses it, if it isn't a link |
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

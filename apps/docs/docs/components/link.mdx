@@ -13,9 +13,9 @@ import { Box } from '../../../../packages/components/src/Box';
 import { Link } from '../../../../packages/components/src/Link';
 import { Paragraph } from '../../../../packages/components/src/Paragraph';
 import { ThemeProvider } from '../../../../packages/components/src/Theme';
-import Guidance from '@site/src/components/Guidance';
 import PageHeader from '@site/src/components/PageHeader';
 import { Sample } from '@site/src/components/Samples';
+import { StorageHelp } from '@site/src/samples/link';
 
 <PageHeader />
 
@@ -24,9 +24,19 @@ import { Sample } from '@site/src/components/Samples';
 
 <Sample><Paragraph>New here? Read <Link href="#first">how to invite your team</Link> before you start.</Paragraph></Sample>
 
+**Common alternative names**
+
+Hyperlink, text link, anchor
+
+## Anatomy
+
+A few words with a line under them. An icon after them is optional, and says that the link leaves this site.
+
+## Usage
+
 A line under the words shows that people can press them. It is there from the start, not only under the mouse.
 
-## Types
+### Types
 
 <div className="docs-variants">
 
@@ -38,22 +48,46 @@ A line under the words shows that people can press them. It is there from the st
 
 </div>
 
-## When to use something else
+### When to use
 
-| Situation | Use |
+- People go to another page, or to another part of this one.
+- A word in a text needs more explanation, and another page has it.
+- A list of articles or files leads to each of them.
+
+### When to use something else
+
+| Need | Use |
 |-----------|-----|
+| Something happens, like saving or deleting | A [button](/components/button) |
 | It is the main thing to do on the page | A [button](/components/button) that opens a page |
 | People move around your product | [Top navigation](/components/top-navigation) |
 | The whole card goes somewhere | A [card](/components/card) people can press |
 
 ## Behavior
 
-### Link text
+### States
 
-<Guidance.Grid>
-  <Guidance.Do description="It makes sense, even if you only read the link."><Link href="#hours">See when we are open</Link></Guidance.Do>
-  <Guidance.Dont description="Many people jump from link to link. This says nothing."><Link href="#here">Click here</Link></Guidance.Dont>
-</Guidance.Grid>
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The words, with a line under them. |
+| **Hover** | The words change color a little, when people use a mouse. |
+| **Pressed** | The words get another color for a moment. |
+| **Focus** | A blue ring around the words, in place of the line. It shows where the keyboard is. |
+| **Visited** | The words are gray, because people opened this page before. An inverse link keeps its color. |
+
+### Wrapping and truncation
+
+A long link goes on in the next line, and so does its line. Its end is never cut off.
+
+### Touch targets
+
+A link is only as high as its words, so it is easy to miss with a finger.
+
+### Motion
+
+In a menu, the line can grow in under the mouse. Nothing shows a link before that, so never use it in a sentence. On a touch screen, the line is always there. If someone has asked their device to reduce motion, it appears at once.
+
+<Sample isRow><Link href="#pricing" animateUnderline>Pricing</Link><Link href="#help" animateUnderline>Help</Link></Sample>
 
 ### New tab
 
@@ -63,13 +97,27 @@ Open a new tab only if people would lose their work otherwise. The Back button d
 
 ## Best practices
 
-- **Use visited links in lists.** Links people opened before turn gray, which helps in a list of articles.
-- **Use one or two links in a sentence.**
+- **Use a link to go somewhere, and a button to do something.** [Button](/components/button) shows the difference.
+- **Links people opened before turn gray by themselves.** That helps in a list of articles.
 
 ## Accessibility
 
 - Never take the line away. Color alone doesn't show it to everyone.
 - Links in a sentence are small to tap. Give important ones a line of their own.
+
+## Examples
+
+### Narrow
+
+<Sample isPhone>
+  <StorageHelp />
+</Sample>
+
+### Wide
+
+<Sample>
+  <StorageHelp />
+</Sample>
 
 ## Related components
 
@@ -80,11 +128,39 @@ Open a new tab only if people would lose their work otherwise. The Back button d
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
+
+### Sizes
 
 A link takes the text size and line height of the words around it. The icon after an external link is as tall as those words.
 
-## Colors
+<SpecTable
+  label="Part"
+  rows={{
+    Link: '.superui-link',
+  }}
+  columns={{
+    'Line under the words': 'text-decoration-thickness',
+    'Focus ring': ':focus-visible => outline-width',
+  }}
+/>
+
+### Spacing
+
+The icon sits 4px after the words. The focus ring sits 2px outside them.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Changing color** | 100ms |
+| **The line that grows in** | 500ms |
+
+## Type and color
+
+A link has the font and the weight of the text around it.
+
+### Colors by state
 
 <SpecTable
   label="Variant"
@@ -101,19 +177,22 @@ A link takes the text size and line height of the words around it. The icon afte
   }}
 />
 
-## Tokens
+## Screen readers
 
-The thickness of the line under the words is `link-underline-width`.
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The words of the link |
+| **Role** | A link |
+| **New tab** | "(opens in new tab)", after the words |
+| **Icon** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Link text
 
 - Say where the link goes. People often jump from link to link and hear only those words.
-- Leave the full stop outside the link.
+- Leave the period outside the link.
 
 | Instead of | Write |
 |------------|-------|
@@ -124,7 +203,23 @@ The thickness of the line under the words is `link-underline-width`.
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `href` | `string` | Required | |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router |
+| `variant` | `'default' \| 'subtle' \| 'inverse'` | `'default'` | |
+| `external` | `boolean` | `false` | Adds the icon. With `target="_blank"` it also adds "(opens in new tab)" for screen readers. |
+| `animateUnderline` | `boolean` | `false` | The line grows in under the mouse. Touch screens always show it. |
+| `labels` | `{ opensInNewTab?: string }` | `'(opens in new tab)'` | Your own words, for example in another language |
+| `className` | `string` | | |
+
+Other `<a>` attributes and `ref` go to the `<a>`.
+
+## Basic usage
+
+A link in a sentence.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -139,7 +234,7 @@ export function FirstSteps() {
 }
 ```
 
-## Rules
+### Rules
 
 - Always set `href`. Use a `Button` for an action.
 - Set `linkComponent` to the link of your router, so the page doesn't load again.
@@ -147,9 +242,15 @@ export function FirstSteps() {
 - Don't use `animateUnderline` in a sentence. There is no line until people point at it.
 - Use `<Button as="a" href="…">` for a link that looks like a button.
 
-## Examples
+## Variants
 
-### New tab
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Subtle | `variant="subtle"` |
+| Inverse | `variant="inverse"` |
+
+### External link
 
 ```tsx
 <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">
@@ -167,30 +268,28 @@ import NextLink from 'next/link';
 
 It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
 
-## Props
+## Keyboard interaction
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `href` | `string` | Required | |
-| `linkComponent` | `ElementType` | `'a'` | The link of your router |
-| `variant` | `'default' \| 'subtle' \| 'inverse'` | `'default'` | |
-| `external` | `boolean` | `false` | Adds the icon. With `target="_blank"` it also adds "(opens in new tab)" for screen readers. |
-| `animateUnderline` | `boolean` | `false` | The line grows in under the mouse. Touch screens always show it. |
-| `labels` | `{ opensInNewTab?: string }` | `'(opens in new tab)'` | Your own words, for example in another language |
-| `className` | `string` | | |
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the link |
+| `Enter` | Opens it |
 
-Other `<a>` attributes and `ref` go to the `<a>`.
-
-## Keyboard and screen readers
+## Accessibility implementation
 
 - With `external` and `target="_blank"`, "(opens in new tab)" is part of the name. If the content is more than text, it becomes the description.
 - The icon is hidden from screen readers.
 - With reduced motion, the line of `animateUnderline` appears at once.
 - Its contrast with the page is 21:1 in light and 13.4:1 in dark. A visited link has 4.8:1 and 7.8:1.
 
+## Related tokens
+
+The thickness of the line under the words is `link-underline-width`.
+
+<TokenTable />
+
 ## Known limits
 
-- It is always an `<a>`. You can't use the link of a router.
 - It is as high as its text, so it can be lower than 44px.
 
 </TabItem>

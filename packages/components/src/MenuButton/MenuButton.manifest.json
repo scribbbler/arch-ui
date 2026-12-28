@@ -2,7 +2,7 @@
   "name": "MenuButton",
   "version": "1.0.0",
   "description": "A button that opens a menu of actions. It takes the props of Button.",
-  "status": "draft",
+  "status": "stable",
   "accessibility": {
     "role": "button",
     "keyboardInteraction": [

@@ -21,10 +21,16 @@ export default [
         find: '.superui-pagination__item:nth-child(2) .superui-button',
         side: 'top',
       },
-      { name: 'Current page', need: 'required', use: 'The page people see.', find: '[aria-current]', side: 'top' },
+      {
+        name: 'Current page',
+        need: 'required',
+        use: 'The page people see.',
+        find: '[aria-current]',
+        side: 'top',
+      },
       {
         name: 'More pages',
-        need: 'required',
+        need: 'optional',
         use: 'Stands for pages that don’t fit.',
         find: '.superui-pagination__ellipsis',
         side: 'bottom',

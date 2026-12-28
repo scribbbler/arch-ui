@@ -89,15 +89,6 @@ function addToSection(parent, title, node, place = 'end') {
 const isSpecs = ({ name, attributes = [] }) =>
   name === 'TabItem' && attributes.some((each) => each.name === 'value' && each.value === 'specs');
 
-function addSection(parent, node) {
-  const specs = (parent.children ?? []).find(isSpecs);
-  if (!specs) return (parent.children ?? []).some((child) => addSection(child, node));
-  const first = specs.children.findIndex((child) => isHeading(child));
-  const heading = { type: 'heading', depth: 2, children: [{ type: 'text', value: 'Anatomy' }] };
-  specs.children.splice(first < 0 ? specs.children.length : first, 0, heading, node);
-  return true;
-}
-
 /** The remark plugin. */
 function anatomy() {
   const drawn = new Set(listDrawings());
@@ -108,12 +99,11 @@ function anatomy() {
       title: file.data.frontMatter?.title ?? page,
       drawings: expression('anatomyOfThisPage'),
     });
-    if (!addToSection(tree, /^Anatomy\b/, node, 'text') && !addSection(tree, node))
-      throw new Error(`${page}.mdx has no place for its anatomy: no such section, and no specs.`);
+    if (!addToSection(tree, /^Anatomy\b/, node, 'text')) throw new Error(`${page}.mdx has no heading "Anatomy" for the drawing in src/anatomy/${page}.tsx.`);
     tree.children.unshift(
       importNode({ PageAnatomy: '@site/src/components/Anatomy', anatomyOfThisPage: `@site/src/anatomy/${page}` }),
     );
   };
 }
 
-export { ANATOMY, WITHOUT_DRAWING, addToSection, anatomy, element, expression, importNode, listDrawings, listFiles };
+export { ANATOMY, isSpecs, WITHOUT_DRAWING, addToSection, anatomy, element, expression, importNode, listDrawings, listFiles };

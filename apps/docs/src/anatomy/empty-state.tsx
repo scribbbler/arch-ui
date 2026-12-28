@@ -9,6 +9,7 @@ export default [
     width: 'medium',
     show: () => (
       <EmptyState
+        className="docs-anatomy__edged"
         icon={<FolderIcon />}
         title="No files yet"
         description="Files that you upload show up here."
@@ -19,7 +20,7 @@ export default [
       {
         name: 'Icon',
         need: 'optional',
-        use: 'A small picture of what belongs here.',
+        use: 'A small picture of what belongs here, in a circle.',
         find: '.superui-empty-state__icon',
         side: 'end',
       },

@@ -7,67 +7,52 @@ keywords: [side panel, side sheet, tray]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { Drawer } from '../../../../packages/components/src/Drawer';
-import { OverlayCloseButton } from '../../../../packages/components/src/OverlayCloseButton';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Show = ({label, children}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
-      {children(isOpen, () => setIsOpen(false))}
-    </>
-  );
-};
-
-export const Days = () => {
-  const [off, setOff] = useState([]);
-  return (
-    <div style={{display: 'grid', gap: 'var(--spacing-component-medium)'}}>
-      {['Monday', 'Tuesday', 'Friday'].map((day) => (
-        <Checkbox key={day} checked={!off.includes(day)} onChange={() => setOff(off.includes(day) ? off.filter((item) => item !== day) : [...off, day])}>{day}</Checkbox>
-      ))}
-    </div>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { EventsWithFilter, FilterEvents, Invoices, NextToPage } from '@site/src/samples/drawer';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <Show label="Filter events">{(isOpen, close) => (
-    <Drawer isOpen={isOpen} onClose={close} title="Filter events" footer={<><OverlayCloseButton kind="secondary">Clear</OverlayCloseButton><Button onClick={close}>Show 12 events</Button></>}><Days /></Drawer>
-  )}</Show>
-</Demo>
+<Sample isRow>
+  <FilterEvents />
+</Sample>
+
+**Common alternative names**
+
+Side panel, side sheet, tray
+
+## Anatomy
+
+A panel at one edge of the window, with a header, a body and a footer. When people must finish first, an overlay makes the page behind it darker.
+
+## Usage
 
 Use a drawer when people need more room than a popover gives, and should still know where they are.
 
-## Types
+### Types
 
-| Type | When to use |
-|------|-------------|
-| **Blocking** | People finish something first. The page behind it is dark. |
-| **Non-blocking** | People read details while they go through a list |
+Press a button to see the drawer.
 
-<Demo>
-  <Show label="Open next to the page">{(isOpen, close) => (
-    <Drawer isOpen={isOpen} onClose={close} isBlocking={false} title="Team meeting">Friday at ten, in the large room.</Drawer>
-  )}</Show>
-</Demo>
+<div className="docs-variants">
 
-## When to use something else
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Blocking** | <FilterEvents size="small" label="Filter" /> | People finish something first. The page behind it is dark. |
+| **Non-blocking** | <NextToPage size="small" label="Team meeting" /> | People read details while they go through a list. |
+
+</div>
+
+### When to use
+
+- People filter or change something, and then see it on the page.
+- They read about one thing from a list, and go on to the next.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -77,19 +62,49 @@ Use a drawer when people need more room than a popover gives, and should still k
 
 ## Behavior
 
-- **Give it a title.** You get a cross with it, and both stay in view.
-- **Put the main button at the bottom.** It stays there while the rest scrolls.
-- **Keep what people typed.** A drawer can hold on to a half-filled form while it's closed, or ask before it closes.
+### Width
+
+Keep the usual width for most things. Make it wider for a longer form or a table.
+
+### Wrapping and truncation
+
+A long title goes on in the next line. The title and the buttons stay in view while the rest scrolls.
+
+### Breakpoints
+
+A drawer covers most of the page on a phone, also a non-blocking one. Check it there.
+
+### Unsaved changes
+
+A drawer can hold on to a half-filled form while it's closed, or ask before it closes.
 
 ## Best practices
 
-- **Check it on a phone.** A drawer covers most of the page there, also a non-blocking one.
+- **Put the main button last.** You set the order yourself, and a phone keeps it. [Button](/components/button#order-of-the-buttons) has the order for other places.
 - **Add your own way out if there is no title.** Without one, there is no cross.
 
 ## Accessibility
 
 - Escape closes it, and people are back where they were.
 - On pages that read from right to left, the drawer is on the other side by itself.
+
+## Examples
+
+### Invoices
+
+Press an invoice, then the next one. The list stays free, so nobody has to close the drawer in between.
+
+<Sample isNarrow>
+  <Invoices />
+</Sample>
+
+### A list with a filter
+
+The button says how many events are left, before people press it.
+
+<Sample isNarrow>
+  <EventsWithFilter />
+</Sample>
 
 ## Related components
 
@@ -100,28 +115,13 @@ Use a drawer when people need more room than a popover gives, and should still k
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A panel at one edge of the window, with a page behind it that goes darker. Inside are a header, a body and a footer.
+### Sizes
 
-## Sizes
+It is 320px wide. You can set your own width, or height at the top and the bottom.
 
-<SpecTable
-  label="Placement"
-  rows={{
-    Start: '.superui-drawer.superui-drawer--start',
-    End: '.superui-drawer.superui-drawer--end',
-    Top: '.superui-drawer.superui-drawer--top',
-    Bottom: '.superui-drawer.superui-drawer--bottom',
-  }}
-  columns={{
-    Width: 'inline-size ?? You set it',
-    Height: 'block-size ?? You set it',
-    Widest: 'max-inline-size ?? The window',
-  }}
-/>
-
-Only the corners inside the window are round. The others touch its edge.
+### Spacing
 
 <SpecTable
   label="Part"
@@ -138,7 +138,28 @@ Only the corners inside the window are round. The others touch its edge.
   }}
 />
 
-## Colors
+### Corners
+
+Only the corners inside the window are round. The others touch its edge.
+
+### Each side of the window
+
+<SpecTable
+  label="Placement"
+  rows={{
+    Start: '.superui-drawer.superui-drawer--start',
+    End: '.superui-drawer.superui-drawer--end',
+    Top: '.superui-drawer.superui-drawer--top',
+    Bottom: '.superui-drawer.superui-drawer--bottom',
+  }}
+  columns={{
+    Width: 'inline-size ?? You set it',
+    Height: 'block-size ?? You set it',
+    Widest: 'max-inline-size ?? The window',
+  }}
+/>
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -152,28 +173,57 @@ Only the corners inside the window are round. The others touch its edge.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The title, or the name you give it |
+| **Role** | A dialog |
+| **Cross** | "Close" |
+| **Question about changes** | An alert dialog, "Discard your changes?" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 - **Title it after the task or the thing:** "Filter events", or the name of the event.
-- **Start the main button with a verb** that matches the title.
 - **Keep the title to a few words.** It stays in view while the rest scrolls.
 
 | Instead of | Write |
 |------------|-------|
 | Options | Filter events |
-| Apply | Show 12 events |
+
+## Button labels
+
+Start the main button with a verb that matches the title.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
+| `title` | `ReactNode` | | Adds the header and the cross |
+| `footer` | `ReactNode` | | Buttons that stay in view |
+| `position` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | Follows the reading direction |
+| `size` | `string` | `var(--drawer-width)`, 320px | Width, or height for `top` and `bottom` |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
+| `keepMounted` | `boolean` | `false` | Keeps the content in the page while closed, hidden |
+| `hasUnsavedChanges` | `boolean` | `false` | Asks before closing |
+| `unsavedChangesLabels` | `Partial<UnsavedChangesLabels>` | | `title`, `text`, `keepEditing`, `discard` |
+| `labels` | `Partial<DrawerLabels>` | | `close` |
+| `animate` | `boolean` | `true` | |
+| `aria-label` | `string` | | Names it without a `title` |
+| `ref` | `Ref` | | Points to the panel |
+
+## Basic usage
+
+Filters for a list. The button says how many events people get.
 
 ```tsx
 import { useState } from 'react';
@@ -199,44 +249,37 @@ export function EventFilters({ count }: { count: number }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Always give it a `title`, or an `aria-label` and your own close button.
 - Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 - With a `title` or `footer`, the content gets padding. Without them, add your own.
+- Never open one from a [Modal](/components/modal). Put the content in the modal instead.
 
-## Props
-
-### Types
+## Variants
 
 | Name | Code |
 |------|------|
 | Blocking | Nothing extra |
 | Non-blocking | `isBlocking={false}` |
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `isOpen` | `boolean` | Required | Open or not |
-| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
-| `title` | `ReactNode` | | Adds the header and the cross |
-| `footer` | `ReactNode` | | Buttons that stay in view |
-| `position` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | Follows the reading direction |
-| `size` | `string` | `var(--drawer-width)`, 320px | Width, or height for `top` and `bottom` |
-| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
-| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
-| `keepMounted` | `boolean` | `false` | Keeps the content in the page while closed, hidden |
-| `hasUnsavedChanges` | `boolean` | `false` | Asks before closing |
-| `unsavedChangesLabels` | `Partial<UnsavedChangesLabels>` | | `title`, `text`, `keepEditing`, `discard` |
-| `labels` | `Partial<DrawerLabels>` | | `close` |
-| `animate` | `boolean` | `true` | |
-| `aria-label` | `string` | | Names it without a `title` |
-| `ref` | `Ref` | | Points to the panel |
+## Keyboard interaction
 
-## Keyboard and screen readers
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | Moves through the drawer. With `isBlocking={false}` it can leave. |
+| `Escape` | Closes it, or asks first with `hasUnsavedChanges` |
+| Arrow keys | Scroll a long text, once it has focus |
+
+## Accessibility implementation
 
 - It is a `dialog`, with `aria-modal` only while it blocks the page.
 - Focus stays inside, and goes back when it closes. With `isBlocking={false}`, Tab can leave.
 - Long text without anything to press can be scrolled with the keyboard.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

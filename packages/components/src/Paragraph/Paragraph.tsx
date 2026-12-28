@@ -1,10 +1,10 @@
-import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { forwardRef, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 import "./Paragraph.css";
 import '../page-styles/pageStyles.css';
 
 type ParagraphSize = "large" | "medium" | "small" | "xsmall";
 
-export interface ParagraphProps {
+export interface ParagraphProps extends Omit<HTMLAttributes<HTMLElement>, "color" | "style"> {
   /** Paragraph size. Default: 'medium'. */
   size?: ParagraphSize;
   /** Makes every letter and digit equally wide, so amounts line up under each other. */

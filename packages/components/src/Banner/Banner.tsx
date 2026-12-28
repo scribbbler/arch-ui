@@ -37,7 +37,7 @@ export interface BannerProps {
   secondaryActionText?: string;
   /** Callback fired when the second action button is clicked. */
   onSecondaryAction?: () => void;
-  /** Where the actions go: next to the text, or under it. A narrow screen has them under it. Defaults to 'beside'. */
+  /** Where the actions go: next to the text, or under it. A narrow banner has them under it. Defaults to 'beside'. */
   actionPlacement?: 'beside' | 'below';
   /** When provided, a dismiss button is rendered. */
   onClose?: () => void;
@@ -106,6 +106,14 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
   const hasActionsBeside = actions.length > 0 && actionPlacement === 'beside';
   const hasActionsBelow = actions.length > 0 && actionPlacement === 'below';
 
+  const message = (
+    <div className="superui-banner__message">
+      {title && <strong className="superui-banner__title">{title}</strong>}
+      <span className="superui-banner__content">{children}</span>
+      {hasActionsBelow && <div className="superui-banner__actions">{actionButtons}</div>}
+    </div>
+  );
+
   const classes = [
     'superui-banner',
     `superui-banner--${variant}`,
@@ -123,26 +131,26 @@ const Banner = forwardRef<HTMLDivElement, BannerProps>(function Banner(
           {resolvedIcon}
         </span>
       )}
-      <div className="superui-banner__message">
-        {title && <strong className="superui-banner__title">{title}</strong>}
-        <span className="superui-banner__content">{children}</span>
-        {hasActionsBelow && <div className="superui-banner__actions">{actionButtons}</div>}
-      </div>
-      {(hasActionsBeside || onClose) && (
+      {hasActionsBeside ? (
+        <div className="superui-banner__row">
+          {message}
+          <div className="superui-banner__beside">{actionButtons}</div>
+        </div>
+      ) : (
+        message
+      )}
+      {onClose && (
         <div className="superui-banner__trailing">
           <div className="superui-banner__trailing-button">
-            {hasActionsBeside && <div className="superui-banner__beside">{actionButtons}</div>}
-            {onClose && (
-              <Button
-                kind="tertiary"
-                size="small"
-                shape="square"
-                className="superui-banner__close"
-                aria-label={words.dismiss}
-                onClick={onClose}
-                startEnhancer={<CloseIcon />}
-              />
-            )}
+            <Button
+              kind="tertiary"
+              size="small"
+              shape="square"
+              className="superui-banner__close"
+              aria-label={words.dismiss}
+              onClick={onClose}
+              startEnhancer={<CloseIcon />}
+            />
           </div>
         </div>
       )}

@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Radio } from './Radio';
 import { RadioGroup } from '../RadioGroup/RadioGroup';
+import { createStyleResolver } from '../test-utils/cascade';
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
 
@@ -185,5 +186,28 @@ describe('Radio — tab order', () => {
     renderGroup('large');
     await user.tab();
     expect(screen.getByRole('radio', { name: 'Large' })).toHaveFocus();
+  });
+});
+
+describe('Radio — error', () => {
+  it('says that it is wrong, and leaves it to its group in one', () => {
+    render(<Radio name="size" value="a" error>Small</Radio>);
+    expect(screen.getByRole('radio')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('has the circle on the first line of a long label', () => {
+    const resolve = createStyleResolver(['Radio/Radio.css']);
+    render(
+      <>
+        <Radio name="size" value="a">Beside</Radio>
+        <Radio name="size" value="b" labelPlacement="top">Above</Radio>
+      </>
+    );
+    const wrapper = (name: string) => screen.getByText(name).closest('label') as Element;
+    expect(resolve(wrapper('Beside'), 'align-items')).toBe('flex-start');
+    expect(resolve(wrapper('Above'), 'align-items')).toBe('center');
+    const space = (name: string) => resolve(wrapper(name).querySelector('.superui-radio__circle') as Element, 'margin-block-start');
+    expect(space('Beside')).toContain('line-height');
+    expect(space('Above')).toBe('0px');
   });
 });

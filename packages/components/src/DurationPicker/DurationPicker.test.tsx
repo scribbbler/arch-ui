@@ -18,6 +18,15 @@ const setup = (props: Partial<DurationPickerProps> = {}) => {
 };
 beforeEach(clearAnnouncer);
 
+describe('Disabled', () => {
+  it('says so for the whole field, with the units in it', () => {
+    const { rerender } = setup({ disabled: true });
+    expect(screen.getByRole('group')).toHaveAttribute('aria-disabled', 'true');
+    rerender(<DurationPicker aria-label="Class length" />);
+    expect(screen.getByRole('group')).not.toHaveAttribute('aria-disabled');
+  });
+});
+
 describe('formatDuration', () => {
   it.each([
     [90, {}, '1 hr 30 min'],

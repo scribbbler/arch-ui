@@ -121,6 +121,8 @@ const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         required={group?.required}
         onChange={handleChange}
         aria-checked={isSelected}
+        /* A group says it for all of its choices. */
+        aria-invalid={error || undefined}
       />
       <span className="superui-radio__circle" aria-hidden="true" />
       {children != null && (

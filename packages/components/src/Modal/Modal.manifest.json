@@ -105,7 +105,7 @@
         "labels": {
           "type": "Partial<ModalLabels>",
           "default": "{ close: 'Close' }",
-          "description": "Override default labels for internationalisation. ModalLabels: { close: string }."
+          "description": "Your own words, for example in another language. ModalLabels: { close: string }."
         }
       }
     },

@@ -1,7 +1,7 @@
 {
   "name": "MobileHeader",
   "version": "1.0.0",
-  "description": "Mobile-optimised header with a back button, centred title, and an optional trailing action area. Designed for mobile navigation patterns where screen-level context and a return path are essential.",
+  "description": "Mobile-optimised header with a back button, a title, and an optional trailing action area. Designed for mobile navigation patterns where screen-level context and a return path are essential.",
   "status": "stable",
   "accessibility": {
     "role": "banner",
@@ -20,7 +20,7 @@
     "title": {
       "type": "string",
       "default": "undefined",
-      "description": "Title text displayed in the centre of the header."
+      "description": "Title text. It stands after the back button. In a floating header it is in the middle."
     },
     "onBack": {
       "type": "() => void",
@@ -49,7 +49,7 @@
     "actions": {
       "type": "MobileHeaderAction[]",
       "default": "[]",
-      "description": "Up to two actions at the end: { label, icon?, onClick, disabled? }. Without an icon, the label is shown as a word."
+      "description": "Actions at the end, two at most, because all of them are drawn: { label, icon?, onClick, disabled? }. Without an icon, the label is shown as a word."
     },
     "titleSize": {
       "type": "'small' | 'large'",

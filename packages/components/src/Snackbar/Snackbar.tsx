@@ -173,6 +173,13 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
   );
 });
 
+/** One at a time. See decisions/0065-messages-wait-for-a-place.md. */
+const LINE = {
+  most: 1,
+  isError: ({ variant }: SnackbarOptions) => variant === 'error',
+  staysOpen: ({ isLoading, autoHideDuration }: SnackbarOptions) => autoHideDuration === 0 || (isLoading === true && autoHideDuration === undefined),
+};
+
 /* ─── SnackbarProvider ──────────────────────────────────────────────────────── */
 
 /**
@@ -180,6 +187,8 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
  *
  * Place once at the root of your application. Provides the useSnackbar hook
  * and renders a portal-mounted snackbar region, at the bottom of the screen by default.
+ * It shows one snackbar at a time. The next one waits, and then gets its full time. An error goes
+ * before the others that wait.
  *
  * @example
  * <SnackbarProvider>
@@ -188,7 +197,7 @@ const Snackbar = forwardRef<HTMLDivElement, SnackbarProps>(function Snackbar(
  */
 function SnackbarProvider({ children, position = 'bottom-center', labels }: SnackbarProviderProps) {
   const { items: snackbars, add: addSnackbar, remove: removeSnackbar } =
-    useMessageStack<SnackbarOptions>('snackbar');
+    useMessageStack<SnackbarOptions>('snackbar', LINE);
   const { notifications } = useWords('snackbar', DEFAULT_SNACKBAR_PROVIDER_LABELS, labels);
   /* The two in the middle have the short names in the stylesheet. */
   const place = position.replace('-center', '');

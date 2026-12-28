@@ -73,3 +73,11 @@ describe('DataTable styles', () => {
     expect(getSpace()).not.toBe('0px');
   });
 });
+
+describe('DataTable on a panel of another color', () => {
+  it('has no color of its own', () => {
+    renderTable();
+    expect(resolveStyle(screen.getByRole('table'), 'background-color')).toBe('');
+    expect(resolveStyle(screen.getAllByRole('rowgroup')[0], 'background-color')).toBe('');
+  });
+});

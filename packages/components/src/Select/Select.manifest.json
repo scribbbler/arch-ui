@@ -15,6 +15,7 @@
     ],
     "ariaAttributes": [
       "aria-required",
+      "aria-readonly",
       "aria-disabled",
       "aria-invalid",
       "aria-describedby"
@@ -114,7 +115,7 @@
       "Use isError or FormControl invalid prop to signal validation failures."
     ],
     "dont": [
-      "Do not use for more than ~10 options without considering a searchable combobox instead.",
+      "Do not use for more than about 15 options without considering a searchable combobox instead.",
       "Do not use multiple unless the interface clearly communicates that multi-selection is available.",
       "Do not omit a label — if a visible label is not possible, provide aria-label directly on the Select."
     ]

@@ -127,38 +127,42 @@ a:hover:not(html):where(.superui-system-banner__press) {
   outline-offset: var(--spacing-focus-offset);
 }
 
-/* Two actions, or one and a close button. A narrow window has no room for them, so there the
-   actions go under the text, and the close button stays next to the first line. */
-.superui-system-banner__actions {
+/* Actions stand beside the text, until that gets too narrow. Then they wrap and go under it. */
+.superui-system-banner__row {
   display: flex;
-  flex-shrink: 0;
-  gap: var(--spacing-control-gap);
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: calc(var(--spacing-component-medium) + var(--spacing-component-small));
+  min-inline-size: 0;
+  padding-inline-start: var(--system-banner-padding-x);
 }
 
-@media (width < 600px) {
-  .superui-system-banner:has(> .superui-system-banner__actions) {
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
+.superui-system-banner__icon + .superui-system-banner__row {
+  padding-inline-start: 0;
+}
 
-  .superui-system-banner__actions ~ .superui-system-banner__close {
+.superui-system-banner .superui-system-banner__row > .superui-system-banner__content {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+  padding-inline-start: 0;
+}
+
+/* The space at the start lines the first word up with the text above. */
+.superui-system-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
+
+/* On a phone the actions often go under the text, and the close button stays next to the first line. */
+@media (width < 480px) {
+  .superui-system-banner__row + .superui-system-banner__close {
     align-self: flex-start;
     margin-block-start: var(--system-banner-padding-y);
-  }
-
-  .superui-system-banner__actions {
-    order: 1;
-    flex-wrap: wrap;
-    box-sizing: border-box;
-    inline-size: 100%;
-    padding-block-end: var(--spacing-component-xsmall);
-    padding-inline: calc(var(--system-banner-padding-x) - var(--spacing-component-small));
-  }
-
-  .superui-system-banner__icon ~ .superui-system-banner__actions {
-    padding-inline-start: calc(
-      var(--system-banner-padding-x) + var(--size-icon-medium) + var(--spacing-component-medium) - var(--spacing-component-small)
-    );
   }
 }
 
@@ -198,8 +202,7 @@ a:hover:not(html):where(.superui-system-banner__press) {
 /* Button draws the focus ring here. */
 
 /* Keeps the last button off the edge. */
-.superui-system-banner > .superui-system-banner__action:last-child,
-.superui-system-banner__actions:last-child > .superui-system-banner__action:last-child,
+.superui-system-banner__row:last-child .superui-system-banner__action:last-child,
 .superui-system-banner .superui-system-banner__close {
   margin-inline-end: var(--system-banner-padding-x);
 }

@@ -1,0 +1,8 @@
+{
+  "let-people-press-the-whole-row": "controls",
+  "add-up-to-two-buttons": "actions",
+  "say-why-a-row-is-off": "states",
+  "parts-of-a-row": "anatomy",
+  "disabled": "states",
+  "content-guidelines": "names"
+}

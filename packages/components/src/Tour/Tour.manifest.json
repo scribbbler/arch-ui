@@ -29,7 +29,7 @@
       },
       {
         "name": "count",
-        "description": "Such as '2 of 4'. Only with several steps.",
+        "description": "Such as '2 of 4'. Always there with several steps, and never with one.",
         "required": false
       },
       {
@@ -132,7 +132,7 @@
   },
   "usage": {
     "do": [
-      "Keep it to 3 to 5 steps.",
+      "Three steps are good, and five the most. For one new thing, use one step.",
       "Let people start it again, such as from a help page.",
       "Remember who has seen it, in your app."
     ],

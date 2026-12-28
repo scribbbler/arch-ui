@@ -160,11 +160,12 @@ describe('Snackbar — timers', () => {
       </SnackbarProvider>
     );
 
-  it('closes each snackbar on its own schedule when another is added', () => {
+  it('keeps the time of a snackbar when another is added, and gives that one its full time', () => {
     renderSnackbars();
     click('Add first');
     advance(700);
     click('Add second');
+    expect(getSnackbar('Second')).toBeNull();
     advance(299);
     expect(getSnackbar('First')).not.toHaveClass('superui-snackbar--exiting');
     advance(1);
@@ -172,7 +173,9 @@ describe('Snackbar — timers', () => {
     advance(200);
     expect(getSnackbar('First')).toBeNull();
     expect(getSnackbar('Second')).not.toHaveClass('superui-snackbar--exiting');
-    advance(500);
+    advance(999);
+    expect(getSnackbar('Second')).not.toHaveClass('superui-snackbar--exiting');
+    advance(1);
     expect(getSnackbar('Second')).toHaveClass('superui-snackbar--exiting');
     advance(200);
     expect(getSnackbar('Second')).toBeNull();

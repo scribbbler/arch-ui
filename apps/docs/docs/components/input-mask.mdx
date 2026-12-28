@@ -9,60 +9,96 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Input } from '../../../../packages/components/src/Input';
-import { useInputMask } from '../../../../packages/components/src/input-mask';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const Masked = ({label, mask, help, start}) => {
-  const { field } = useInputMask({ mask, defaultValue: start });
-  return (
-    <FormControl>
-      <FormLabel>{label}</FormLabel>
-      <Input {...field} />
-      <FormHelperText>{help}</FormHelperText>
-    </FormControl>
-  );
-};
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  maskStates,
+  NarrowLibrary,
+  OrderNumber,
+  TripDate,
+  WideLibrary,
+} from '@site/src/samples/input-mask';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Masked label="First day of your trip" mask="00/00/0000" help="Day, month and year, like 24/09/2027." /></Demo>
+<Sample isNarrow>
+  <TripDate />
+</Sample>
+
+**Common alternative names**
+
+Masked input, formatted input, input format
+
+## Anatomy
+
+It has the parts of an [input](/components/input#anatomy). The mask changes what people type, not how the field looks.
+
+## Usage
 
 Type eight digits and the slashes appear by themselves. People can also type the slashes, paste a date, or fix a digit in the middle.
 
-## When to use
+### When to use
 
 - Every answer has the same number of letters or digits.
 - People copy it from somewhere, like a card, a letter or a receipt.
 
-<Demo><Masked label="Order number" mask="aa-0000" help="Two letters and four digits, like AB-2041. It's on your receipt." start="ab20" /></Demo>
+<Sample isNarrow>
+  <OrderNumber />
+</Sample>
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | A date they need to look up | [Date picker](/components/date-picker) |
 | A phone number | [Phone input](/components/phone-input) |
 | A card number | [Payment card](/components/payment-card) |
 | Names, addresses, prices | A plain [input](/components/input). These come in every shape. |
 
+## Behavior
+
+### States
+
+<NamedSamples columns={2} items={maskStates} />
+
+The states are the same as those of an [input](/components/input).
+
+### Full field
+
+When every place is filled, one more letter is ignored. A longer text that people paste is cut.
+
+### Signs in between
+
+Slashes, spaces and dashes come by themselves. The Backspace key first steps over a sign, then deletes the digit before it.
+
 ## Best practices
 
-- **Check the answer yourself,** and say what's wrong. 39/19/2027 has the right shape, but it isn't a date.
+- **Check the answer yourself,** and say what's wrong. The right shape can still be a wrong answer.
 - **Don't rely on undo.** Browsers lose track of earlier edits when a field formats itself.
 - **Always show an example.** Shapes differ by country, and some people write the month first.
 
 ## Accessibility
 
 A screen reader doesn't read the shape aloud. Write it below the field, with an example.
+
+## Examples
+
+The same sign-in on two screens. Both answers are short, so they share a row on the wide one.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowLibrary />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideLibrary />
+</Sample>
 
 ## Related components
 
@@ -73,76 +109,33 @@ A screen reader doesn't read the shape aloud. Write it below the field, with an 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A mask changes what people type, not how the field looks. For sizes and colors, see [Input](/components/input).
+A mask has no look of its own. For sizes and colors, see [Input](/components/input?tab=specs).
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A normal text field |
+| **Value** | The text with its slashes, spaces or dashes |
+| **Description** | The error, then the hint. Write the shape there. |
+| **Shape** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Hints
 
-- Show one real example of the answer, not a row of letters.
-- In an error, say how many digits are needed.
+Show one real example of the answer, not a row of letters.
 
-| Instead of | Write |
-|------------|-------|
-| DD/MM/YYYY | Day, month and year, like 24/09/2027 |
-| Invalid format | Enter all 8 digits of the date |
+## Error messages
+
+In an error, say how many digits are needed.
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { FormControl, FormHelperText, FormLabel, Input, useInputMask } from '@superuikit/components';
-
-export function TripDate() {
-  const [date, setDate] = useState(''); // '24092027'
-  const { field } = useInputMask({ mask: '00/00/0000', value: date, onChange: setDate });
-
-  return (
-    <FormControl>
-      <FormLabel>First day of your trip</FormLabel>
-      <Input {...field} />
-      <FormHelperText>Day, month and year, like 24/09/2027.</FormHelperText>
-    </FormControl>
-  );
-}
-```
-
-## Rules
-
-- Use `useInputMask` on a text field. Spread `field` last.
-- Always write the format in `FormHelperText`.
-- Always check the value yourself. `isComplete` only says that every place is filled.
-- Save the plain value, and format it with `applyMask` when you show it.
-- Never use it with `type="email"` or `type="number"`. Browsers don't say where the cursor is there.
-
-## Examples
-
-### Dynamic format
-
-```tsx
-useInputMask({ mask: (plain) => (plain.startsWith('3') ? '0000 000000' : '0000 0000 0000') });
-```
-
-### Without a field
-
-```tsx
-import { applyMask, isMaskComplete, removeMask } from '@superuikit/components';
-
-applyMask('24092027', '00/00/0000'); // '24/09/2027'
-removeMask('24/09/2027', '00/00/0000'); // '24092027'
-isMaskComplete('2409', '00/00/0000'); // false
-```
 
 ## Props
 
@@ -173,10 +166,70 @@ What it gives back:
 | `value` | `string` | Plain text |
 | `isComplete` | `boolean` | Every place is filled |
 
-## Keyboard and screen readers
+## Basic usage
+
+The app gets the plain digits, and the field shows them with slashes.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { FormControl, FormHelperText, FormLabel, Input, useInputMask } from '@superuikit/components';
+
+export function TripDate() {
+  const [date, setDate] = useState(''); // '24092027'
+  const { field } = useInputMask({ mask: '00/00/0000', value: date, onChange: setDate });
+
+  return (
+    <FormControl>
+      <FormLabel>First day of your trip</FormLabel>
+      <Input {...field} />
+      <FormHelperText>Day, month and year, like 24/09/2027.</FormHelperText>
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Use `useInputMask` on a text field. Spread `field` last.
+- Always write the format in `FormHelperText`.
+- Always check the value yourself. `isComplete` only says that every place is filled.
+- Save the plain value, and format it with `applyMask` when you show it.
+- Never use it with `type="email"` or `type="number"`. Browsers don't say where the cursor is there.
+
+## Variants
+
+### Dynamic format
+
+```tsx
+useInputMask({ mask: (plain) => (plain.startsWith('3') ? '0000 000000' : '0000 0000 0000') });
+```
+
+### Without a field
+
+```tsx
+import { applyMask, isMaskComplete, removeMask } from '@superuikit/components';
+
+applyMask('24092027', '00/00/0000'); // '24/09/2027'
+removeMask('24/09/2027', '00/00/0000'); // '24092027'
+isMaskComplete('2409', '00/00/0000'); // false
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| Letters or digits | Fill the next place. One that doesn't fit is ignored. |
+| `Backspace` | Steps over a character that the mask added, then deletes |
+
+## Accessibility implementation
 
 - It stays a normal text field. Its value is the formatted text.
 - Arabic, Persian, Hindi and full-width digits become 0 to 9.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

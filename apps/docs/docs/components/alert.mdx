@@ -9,41 +9,62 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Alert } from '../../../../packages/components/src/Alert';
 import PageHeader from '@site/src/components/PageHeader';
-import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
+import { Closing, Danger, Declined, Info, PayOrder, SoftAndStrong, Success, Warning } from '@site/src/samples/alert';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Alert variant="danger" title="Your card was declined" description="Use another card to finish your order." actionText="Use another card" onAction={() => {}} secondaryActionText="Get help" onSecondaryAction={() => {}} /></Demo>
+<Sample>
+  <Declined />
+</Sample>
 
-## Types
+**Common alternative names**
+
+Inline message, notice, callout, message bar
+
+## Anatomy
+
+A title says what happened, and a message says what to do. A status icon comes first. Up to two actions and a Close button are optional.
+
+### Iconography
+
+Each type has its own icon shape, so color is never the only sign. You can use another icon, or none.
+
+## Usage
+
+An alert stays on the page, right where it matters.
+
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
-| **Info** | <ExamplePicture label="An info alert"><Alert variant="info" title="Version 2 is here" /></ExamplePicture> | Something is good to know |
-| **Success** | <ExamplePicture label="A success alert"><Alert variant="success" title="Order placed" /></ExamplePicture> | Something worked |
-| **Warning** | <ExamplePicture label="A warning alert"><Alert variant="warning" title="Plan ends soon" /></ExamplePicture> | Something needs care soon |
-| **Danger** | <ExamplePicture label="A danger alert"><Alert variant="danger" title="Payment failed" /></ExamplePicture> | Something went wrong |
+| **Info** | <Info /> | Something is good to know |
+| **Success** | <Success /> | Something worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Danger** | <Danger /> | Something went wrong |
 
 </div>
 
-### Emphasis
+#### Emphasis
 
 Soft is the default. Use strong for one alert on a page at most.
 
-<Demo><Alert variant="success" title="Your order is placed" description="It arrives on Friday." /><Alert variant="success" emphasis="strong" title="Your order is placed" description="It arrives on Friday." /></Demo>
+<Sample>
+  <SoftAndStrong />
+</Sample>
 
-## When to use something else
+### When to use
+
+- Something went wrong, and people can solve it right here.
+- People need to know something about one part of the page.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -53,24 +74,73 @@ Soft is the default. Use strong for one alert on a page at most.
 
 ## Behavior
 
+### Width
+
+An alert is as wide as the space it is in.
+
+### Wrapping and truncation
+
+Long words go on in the next line. Nothing is cut off.
+
+### Touch targets
+
+The cross looks small, but the area that people can press is larger.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | The actions are under the text. If you choose beside, they stay there only when the text is short. |
+| **Tablet and computer** | The actions are under the text, or beside it if you choose so. |
+
 ### Actions
 
 A problem without a way out is only bad news. Add one action, or two when there's a real choice.
 
-### Placement
+### Close button
 
-Put the alert above the form or list it is about. For one wrong field, show the message at the field.
+Let people close news that they only have to read once. A problem has no cross: it goes away when it is solved.
+
+<Sample>
+  <Closing />
+</Sample>
 
 ## Best practices
 
-- **Join alerts.** If one page shows three, make them one.
-- **Take it away when it's solved.** People stop seeing an alert that is always there. Plain text is better.
+Not sure how loud a message should be? See [Errors](/patterns/errors).
+
+### Purpose
+
+Is it always true? Then it needs no alert. Plain text is better.
+
+### Buttons
+
+### Placement
+
+Put the alert above the form or list it is about.
+
+### Color
 
 ## Accessibility
 
-- Each type has its own icon shape, so color is never the only sign.
 - A screen reader reads warnings and errors at once. It reads the others when it has a moment.
 - Only an alert that appears later is read out by itself. One that was there from the start is read like the rest of the page.
+
+## Examples
+
+Someone wants to pay, and the card doesn't work. Choose another card, and the alert goes away.
+
+### Narrow
+
+<Sample isPhone>
+  <PayOrder isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <PayOrder />
+</Sample>
 
 ## Related components
 
@@ -81,11 +151,11 @@ Put the alert above the form or list it is about. For one wrong field, show the 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A status icon, an optional title, the message, and at the end an action or a Close button.
+### Sizes
 
-## Sizes
+The words have the same size in the title and in the message.
 
 <SpecTable
   label="Part"
@@ -93,18 +163,29 @@ A status icon, an optional title, the message, and at the end an action or a Clo
     Alert: '.superui-alert',
   }}
   columns={{
-    Padding: 'padding ?? None',
-    Gap: 'gap ?? None',
-    Corners: 'border-radius ?? None',
     'Font size': 'font-size ?? None',
-    Icon: '.superui-alert__status-icon => inline-size ?? None',
+    'Line height': 'line-height ?? None',
   }}
 />
 
-## Colors
+### Spacing
 
 <SpecTable
-  label="Variant"
+  label="Part"
+  rows={{
+    'Between two actions': '.superui-alert__actions',
+  }}
+  columns={{
+    Space: 'gap',
+  }}
+/>
+
+Actions beside the text go under it when a longer text would get narrower than 240px.
+
+## Type and color
+
+<SpecTable
+  label="Type"
   rows={{
     Info: '.superui-alert.superui-alert--info',
     Success: '.superui-alert.superui-alert--success',
@@ -126,7 +207,7 @@ The words are black, and light in dark mode. The background and the icon show th
 The icon takes the color of the text, and there is no border.
 
 <SpecTable
-  label="Variant"
+  label="Type"
   rows={{
     Info: '.superui-alert.superui-alert--strong.superui-alert--info',
     Success: '.superui-alert.superui-alert--strong.superui-alert--success',
@@ -139,27 +220,57 @@ The icon takes the color of the text, and there is no border.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Role** | An alert for a warning or an error, and a status for the others |
+| **Name** | None. The title and the message are read as text. |
+| **Icon** | Nothing |
+| **Actions** | Buttons with their words |
+| **Close button** | "Close" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Title and message
 
-- Put what happened in the title, and what to do in the message.
-- Start the action with a verb, like "Use another card".
+Put what happened in the title, and what to do in the message.
 
 | Instead of | Write |
 |------------|-------|
 | Error 402 | Your card was declined |
 | Please try again later | Try again in a minute, or use another card |
 
+## Action labels
+
+Start the action with a verb, like "Use another card".
+
+| Instead of | Write |
+|------------|-------|
+| OK | Use another card |
+
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | |
+| `title` | `string` | | Bold line |
+| `description` | `ReactNode` | | The text |
+| `icon` | `ReactNode \| null` | The variant's icon | `null` hides it |
+| `actionText`, `onAction` | | | First action |
+| `secondaryActionText`, `onSecondaryAction` | | | Second action |
+| `actionPlacement` | `'below' \| 'beside'` | `'below'` | Beside the text, actions go below when it gets too narrow |
+| `onClose` | `() => void` | | Adds the close button |
+| `closeable` | `boolean` | `true` with `onClose` | `false` hides the button |
+| `labels` | `Partial<AlertLabels>` | `{ dismiss: 'Close' }` | |
+| `className`, `ref` | | | Go to the alert |
+
+## Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -176,33 +287,45 @@ export const DeclinedAlert = ({ onChangeCard }: { onChangeCard: () => void }) =>
 );
 ```
 
-## Rules
+### Rules
 
 - Always set a `title` or a `description`.
 - Always give an action both its words and its function. Without one of them, it doesn't show.
-- Translate the close button with `alert.dismiss` in the `locale` of `AppProvider`, or with `labels` for one alert.
+- Use `alert.dismiss` in the `locale` of `AppProvider` to translate the close button, or `labels` for one alert.
 
-## Props
+## Variants
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | |
-| `emphasis` | `'soft' \| 'strong'` | `'soft'` | |
-| `title` | `string` | | Bold line |
-| `description` | `ReactNode` | | The text |
-| `icon` | `ReactNode \| null` | The variant's icon | `null` hides it |
-| `actionText`, `onAction` | | | First action |
-| `secondaryActionText`, `onSecondaryAction` | | | Second action |
-| `actionPlacement` | `'below' \| 'beside'` | `'below'` | Under 600px wide it is always below |
-| `onClose` | `() => void` | | Adds the close button |
-| `closeable` | `boolean` | `true` with `onClose` | `false` hides the button |
-| `labels` | `Partial<AlertLabels>` | `{ dismiss: 'Close' }` | |
-| `className`, `ref` | | | Go to the alert |
+| Name | Code |
+|------|------|
+| Info, Success, Warning, Danger | `variant` |
+| Soft, Strong | `emphasis` |
 
-## Keyboard and screen readers
+### Actions beside the text
+
+```tsx
+<Alert title="Your plan ends on Friday" actionText="Renew" onAction={renew} actionPlacement="beside" />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the actions, then to the close button |
+| `Enter`, `Space` | Presses the one with focus |
+
+## Accessibility implementation
 
 - `warning` and `danger` have the role `alert`. The others have `status`.
 - The icon is hidden from screen readers, so say in words what is wrong.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Closing:** it doesn't hide itself. Your app does, in `onClose`.
+- **Focus:** when an alert goes away, move focus yourself if it was inside.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

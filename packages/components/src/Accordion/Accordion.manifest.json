@@ -21,7 +21,7 @@
     ],
     "notes": [
       "Each section header is a <button> element with aria-expanded and aria-controls. Its accessible name is the section's title.",
-      "Each panel has role='region' and aria-labelledby pointing to its trigger button.",
+      "An open panel has role='region' and aria-labelledby pointing to its trigger button. A closed one has no role.",
       "Arrow keys move focus between header buttons.",
       "Home/End move focus to first/last header.",
       "Animation respects prefers-reduced-motion.",

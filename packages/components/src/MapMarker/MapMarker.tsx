@@ -77,7 +77,7 @@ export interface MapMarkerProps {
 
   /** Makes the marker a button. */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<MapMarkerLabels>;
 }
 
@@ -137,7 +137,7 @@ function Edge({ kind, ...stem }: { kind: 'inner' | 'outer'; stem: MapMarkerStem;
  * A map pin/marker component for location indicators.
  *
  * @example
- * <MapMarker label="HQ" size="large" variant="active" />
+ * <MapMarker label="HQ" size="large" isSelected />
  *
  * @example
  * <MapMarker label="Branch" variant="muted" />

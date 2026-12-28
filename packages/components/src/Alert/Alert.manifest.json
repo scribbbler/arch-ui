@@ -58,7 +58,7 @@
     "actionPlacement": {
       "type": "'beside' | 'below'",
       "default": "below",
-      "description": "Where the actions go: under the text, or next to it. In a narrow window they are always under it."
+      "description": "Where the actions go: under the text, or next to it. Next to it, they go under the text when it gets too narrow."
     },
     "onClose": {
       "type": "() => void",
@@ -78,7 +78,7 @@
     "labels": {
       "type": "Partial<AlertLabels>",
       "default": "{ dismiss: 'Close' }",
-      "description": "Override default labels for internationalisation. AlertLabels: { dismiss: string }."
+      "description": "Your own words, for example in another language. AlertLabels: { dismiss: string }."
     },
     "className": {
       "type": "string",
@@ -133,6 +133,7 @@
     "color-icon-success",
     "color-icon-warning",
     "color-text-default",
+    "size-container-xsmall",
     "size-icon-large",
     "size-target-minimum",
     "spacing-component-medium",

@@ -312,15 +312,28 @@ function lookUp(folders, element, property) {
   return { text: texts.join(' '), tokens: [...new Set(answers.flatMap((answer) => answer?.tokens ?? []))] };
 }
 
+/** Every `[property, value]` in the CSS of `folders`. */
+const listDeclarations = (folders) =>
+  folders.flatMap((folder) => {
+    const css = getRules(folder).css.replace(/\/\*[\s\S]*?\*\//g, '');
+    return [...css.matchAll(/(?<=[{;]\s*)([\w-]+)\s*:\s*([^;{}]+)/g)].map(([, property, value]) => [property, value]);
+  });
+
+/** What a property is for. A variable such as `--superui-floating-bg` stands for the properties that use it. */
+function followProperty(property, declarations, seen = []) {
+  if (!property.startsWith('--')) return [property];
+  if (seen.includes(property)) return [];
+  const users = declarations.filter(([, value]) => new RegExp(`var\\(${property}(?![\\w-])`).test(value));
+  return users.flatMap(([user]) => followProperty(user, declarations, [...seen, property]));
+}
+
 /** Every token in the CSS of `folders`, with the properties it is used for. */
 function listTokens(folders) {
   const found = new Map();
-  for (const folder of folders) {
-    const css = getRules(folder).css.replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const [, property, value] of css.matchAll(/(?<=[{;]\s*)([\w-]+)\s*:\s*([^;{}]+)/g)) {
-      for (const [, name] of value.matchAll(/var\(--([\w-]+)/g)) {
-        if (TOKENS[name]) found.set(name, new Set([...(found.get(name) ?? []), property]));
-      }
+  const declarations = listDeclarations(folders);
+  for (const [property, value] of declarations) {
+    for (const [, name] of value.matchAll(/var\(--([\w-]+)/g)) {
+      if (TOKENS[name]) found.set(name, new Set([...(found.get(name) ?? []), ...followProperty(property, declarations)]));
     }
   }
   return [...found]

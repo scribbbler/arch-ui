@@ -260,6 +260,22 @@
   border-radius: inherit;
 }
 
+/* ─── Area to press ───────────────────────────────────────────────────────────── */
+
+/* A large tag is a little lower than a finger needs. This adds what is missing, above and below. */
+.superui-tag--large.superui-tag--clickable[role]::after,
+.superui-tag--large .superui-tag__action::before,
+.superui-tag--large .superui-tag__remove.superui-tag__remove::before {
+  inset-block: calc((var(--tag-height-large) - var(--size-target-minimum)) / 2 - var(--border-width-default));
+}
+
+.superui-tag--large.superui-tag--clickable[role]::after,
+.superui-tag--large .superui-tag__action::before {
+  content: '';
+  position: absolute;
+  inset-inline: calc(-1 * var(--border-width-default));
+}
+
 .superui-tag__action:focus-visible {
   outline: none;
 }
@@ -321,10 +337,28 @@
 }
 
 .superui-tag .superui-tag__remove {
+  position: static; /* So the area below takes its place from the tag. */
   flex-shrink: 0;
   min-block-size: 0;
   border-radius: inherit;
   color: inherit;
+}
+
+/* The end of the tag, up to the label, belongs to the button. */
+.superui-tag .superui-tag__remove::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(-1 * var(--border-width-default));
+  inset-inline-end: calc(-1 * var(--border-width-default));
+  inline-size: calc(var(--tag-gap) + var(--size-icon-medium) + var(--tag-padding-x-small) + var(--border-width-default));
+}
+
+.superui-tag--xsmall .superui-tag__remove::before {
+  inline-size: calc(var(--tag-gap) + var(--size-icon-medium) + var(--tag-padding-x-xsmall) + var(--border-width-default));
+}
+
+.superui-tag:is(.superui-tag--medium, .superui-tag--large) .superui-tag__remove::before {
+  inline-size: calc(var(--tag-gap-large) + var(--size-icon-medium) + var(--tag-padding-x-large) + var(--border-width-default));
 }
 
 /* A little stronger than Button's own hover, which adds to it. */

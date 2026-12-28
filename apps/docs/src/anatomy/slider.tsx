@@ -9,30 +9,56 @@ export default [
     width: 'small',
     scale: 'medium',
     show: () => (
-      <Slider
-        aria-label="Volume"
-        value={80}
-        onChange={nothing}
-        showValue="always"
-        startContent={<VolumeDownIcon />}
-        endContent={<VolumeUpIcon />}
-        marks={[
-          { value: 0, label: '0' },
-          { value: 50, label: '50' },
-          { value: 100, label: '100' },
-        ]}
-      />
+      <div className="docs-anatomy__spot docs-anatomy__slider">
+        <Slider
+          aria-label="Volume"
+          value={80}
+          onChange={nothing}
+          showValue="always"
+          startContent={<VolumeDownIcon />}
+          endContent={<VolumeUpIcon />}
+          marks={[
+            { value: 0, label: '0' },
+            { value: 50, label: '50' },
+            { value: 100, label: '100' },
+          ]}
+        />
+        {/* The browser draws these two inside the range input, where a selector can't reach them. */}
+        <span className="docs-anatomy__slider-fill" />
+        <span className="docs-anatomy__slider-handle" />
+      </div>
     ),
     parts: [
       {
         name: 'Track',
         need: 'required',
-        use: 'The line from the lowest to the highest value.',
+        use: 'Goes from the lowest to the highest value.',
         find: '.superui-slider',
         side: 'top',
         isJoined: true,
       },
-      { name: 'Value', need: 'optional', use: 'The number at the thumb.', find: '.superui-slider__value', side: 'top' },
+      {
+        name: 'Fill',
+        need: 'required',
+        use: 'Shows how much is chosen.',
+        find: '.docs-anatomy__slider-fill',
+        side: 'bottom',
+        isJoined: true,
+      },
+      {
+        name: 'Handle',
+        need: 'required',
+        use: 'People drag it, or move it with the arrow keys.',
+        find: '.docs-anatomy__slider-handle',
+        side: 'bottom',
+      },
+      {
+        name: 'Value',
+        need: 'optional',
+        use: 'The number above the handle.',
+        find: '.superui-slider__value',
+        side: 'top',
+      },
       {
         name: 'Start content',
         need: 'optional',

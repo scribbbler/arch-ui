@@ -284,6 +284,7 @@ const DurationPicker = forwardRef<HTMLDivElement, DurationPickerProps>(function 
   return (
     <div
       role="group"
+      aria-disabled={disabled || undefined}
       {...rest}
       ref={rootRef}
       aria-label={field.labelledBy ? undefined : ariaLabel}

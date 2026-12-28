@@ -9,38 +9,72 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { SystemBanner } from '../../../../packages/components/src/SystemBanner';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Wide = ({children}) => <div style={{width: '100%'}}>{children}</div>;
+import { Sample } from '@site/src/components/Samples';
+import {
+  BadDay,
+  Failure,
+  Info,
+  Slow,
+  Strong,
+  Success,
+  TwoActions,
+  Warning,
+  WorksAgain,
+} from '@site/src/samples/system-banner';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Wide><SystemBanner variant="warning" icon href="#types" onClose={() => {}}>Uploads are slow right now. See the status.</SystemBanner></Wide></Demo>
+<Sample>
+  <Slow />
+</Sample>
 
-## Types
+**Common alternative names**
 
-| Type | When to use |
-|------|-------------|
-| **Info** | Something is good to know |
-| **Success** | Something worked |
-| **Warning** | Something needs care soon |
-| **Error** | Something went wrong |
+Status banner, site message, outage notice, global message
 
-### Emphasis
+## Anatomy
+
+One or two short lines. An icon, up to two actions and a Close button are optional.
+
+### Iconography
+
+Each type has its own icon shape, so color is never the only sign.
+
+## Usage
+
+It is for news about the whole product. It stands at the very top, above the navigation, on every page.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Info** | <Info /> | Something is good to know |
+| **Success** | <Success /> | Something worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Error** | <Failure /> | Something went wrong |
+
+</div>
+
+#### Emphasis
 
 Use strong when people can't do their work.
 
-<Demo><Wide><SystemBanner variant="error" emphasis="strong" icon actionLabel="See status" onAction={() => {}}>Uploads don't work right now.</SystemBanner></Wide></Demo>
+<Sample>
+  <Strong />
+</Sample>
 
-## When to use something else
+### When to use
+
+- Something doesn't work, and everyone notices it.
+- Something works again, and people wait for that news.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -49,26 +83,61 @@ Use strong when people can't do their work.
 
 ## Behavior
 
+### Width
+
+It goes across the whole page.
+
+### Wrapping and truncation
+
+Long words go on in the next line. Nothing is cut off.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | The actions go under the text. They stay beside it only when the text is short. |
+| **Tablet and computer** | The actions are beside the text. |
+
 ### Link and actions
 
 When there is one page with more news, make the whole banner a link. When people can do two things, use two actions.
+
+<Sample>
+  <TwoActions />
+</Sample>
 
 ### After the problem
 
 People who saw the problem want to know that it works again. Show a success banner for a while.
 
-<Demo><Wide><SystemBanner variant="success" icon onClose={() => {}}>Uploads work again.</SystemBanner></Wide></Demo>
+<Sample>
+  <WorksAgain />
+</Sample>
 
 ## Best practices
 
-- **Don't sell in it.** Use a [Banner](/components/banner) on one page for that.
-- **Use one short sentence.** The rest goes on the status page.
+Keep this banner for the state of the whole app, like being offline. For something new, use a [banner](/components/banner) on one page.
 
 ## Accessibility
 
-- Each type has its own icon shape, so color is never the only sign.
 - A screen reader reads warnings and errors at once. It reads the others when it has a moment.
 - Words such as "See the status" tell people that the banner is a link.
+
+## Examples
+
+An app on a bad day. Press the button to see what comes after.
+
+### Narrow
+
+<Sample isPhone>
+  <BadDay isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <BadDay />
+</Sample>
 
 ## Related components
 
@@ -79,13 +148,49 @@ People who saw the problem want to know that it works again. Show a success bann
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-An icon, one or two short lines, and at the end an action and a Close button.
+### Sizes
 
-## Sizes
+The actions go under the text when a longer text would get narrower than 240px.
 
-Under 600px wide, two actions go under the text. One action stays beside it.
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-system-banner',
+  }}
+  columns={{
+    Icon: '.superui-system-banner__status-icon => inline-size ?? None',
+  }}
+/>
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-system-banner',
+  }}
+  columns={{
+    'Space around the banner': 'margin ?? None',
+    'Space around the words': '.superui-system-banner__content => padding ?? None',
+    'Between the parts': 'gap ?? None',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-system-banner',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -94,13 +199,9 @@ Under 600px wide, two actions go under the text. One action stays beside it.
   }}
   columns={{
     'Font size': 'font-size ?? None',
-    Corners: 'border-radius ?? None',
-    'Space around the words': '.superui-system-banner__content => padding ?? None',
-    Icon: '.superui-system-banner__status-icon => inline-size ?? None',
+    Weight: 'font-weight ?? Regular',
   }}
 />
-
-## Colors
 
 <SpecTable
   label="Variant"
@@ -137,17 +238,22 @@ The icon takes the color of the text.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Role** | An alert for a warning or an error, and a status for the others |
+| **Icon** | Nothing |
+| **Whole banner as a link** | One link, named by the text |
+| **Actions** | Buttons with their words, after the text |
+| **Close button** | "Dismiss system banner" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Messages
 
-- Say what works and what doesn't, in one short sentence.
-- Leave out codes and names that only your team knows.
+Say what works and what doesn't, in one short sentence. The rest goes on the status page. Leave out codes and names that only your team knows.
 
 | Instead of | Write |
 |------------|-------|
@@ -156,25 +262,6 @@ The icon takes the color of the text.
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { SystemBanner } from '@superuikit/components';
-
-export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
-  <SystemBanner variant="warning" icon href="/status" onClose={onClose}>
-    Uploads are slow right now. See the status.
-  </SystemBanner>
-);
-```
-
-## Rules
-
-- Always put it above the navigation, once.
-- Use `href` for a page and `onClick` for something that opens here.
-- Never put a link or a button in the text together with `href` or `onClick`. The text is one already.
 
 ## Props
 
@@ -191,10 +278,67 @@ export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
 | `labels` | `Partial<SystemBannerLabels>` | `{ dismiss: 'Dismiss system banner' }` | |
 | `className`, `ref` | | | Go to the banner |
 
-## Keyboard and screen readers
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { SystemBanner } from '@superuikit/components';
+
+export const SlowBanner = ({ onClose }: { onClose: () => void }) => (
+  <SystemBanner variant="warning" icon href="/status" onClose={onClose}>
+    Uploads are slow right now. See the status.
+  </SystemBanner>
+);
+```
+
+### Rules
+
+- Always put it above the navigation, once.
+- Use `href` for a page and `onClick` for something that opens here.
+- Never put a link or a button in the text together with `href` or `onClick`. The text is one already.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Info, Success, Warning, Error | `variant` |
+| Soft, Strong | `emphasis` |
+
+### Two actions
+
+```tsx
+<SystemBanner
+  icon
+  actionLabel="Update now"
+  onAction={update}
+  secondaryActionLabel="Later"
+  onSecondaryAction={hide}
+>
+  A new version is ready.
+</SystemBanner>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the banner if it is a link, then to the actions and the close button |
+| `Enter` | Follows the link, or presses the button with focus |
+| `Space` | Presses the button with focus |
+
+## Accessibility implementation
 
 - `warning` and `error` have the role `alert`. The others have `status`.
 - A pressable banner holds one real link or button, named by the text. The other buttons are separate and come after it.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Closing:** it doesn't hide itself. Your app does, in `onClose`.
+- **Space around it:** it brings its own, on all sides.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

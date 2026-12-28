@@ -110,6 +110,13 @@
   align-self: center;
 }
 
+/* A button with full width fills the line on a phone. In the row, it is as wide as its words. */
+@container superui-button-dock (width >= 600px) {
+  .superui-button-dock .superui-button-dock__more > * {
+    inline-size: auto;
+  }
+}
+
 /* ─── Dismiss action slot ───────────────────────────────────────────────────── */
 
 .superui-button-dock__dismiss {

@@ -111,7 +111,8 @@ function createSpecTable({ rows, columns, label = 'Size' }, folders) {
       throw new Error(`no rule sets ${property} on ${target}. Write "${question} ?? your words" if that is right`);
     }),
   ]);
-  return [table([[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines])];
+  const rowsOfTable = [[label, ...Object.keys(columns)].map((name) => [text(name)]), ...lines];
+  return [{ data: { hProperties: { className: ['docs-spec-table'] } }, ...table(rowsOfTable) }];
 }
 
 /** A table of sizes: a name and then the values in each row. <TokenTable> has the names of the tokens. */
@@ -128,7 +129,8 @@ const createValueTable = (head, rows) => ({
 
 /** What a token is for, from the properties it is used in. */
 const PURPOSES = [
-  ['Text and icons', /^(color|fill|stroke|caret-color)$/],
+  ['Text and icons', /^(color|fill|caret-color)$/],
+  ['Lines', /^stroke/],
   ['Background', /^background/],
   ['Border', /^border(?!.*radius)/],
   ['Corners', /radius/],
@@ -139,12 +141,13 @@ const PURPOSES = [
   ['Text style', /^(font|line-height|letter-spacing|text)/],
   ['Movement', /^(transition|animation|transform|translate)/],
   ['Opacity', /^opacity$/],
+  ['What is on top', /^z-index$/],
+  ['Blur behind it', /^backdrop-filter$/],
 ];
 
 function toPurpose(properties) {
   const found = PURPOSES.filter(([, pattern]) => properties.some((name) => pattern.test(name))).map(([words]) => words);
-  if (found.length) return found.join(', ');
-  return properties.every((name) => name.startsWith('--')) ? 'Set in one place, used in several' : 'Other';
+  return found.join(', ') || 'Other';
 }
 
 function createTokenTable(_, folders) {

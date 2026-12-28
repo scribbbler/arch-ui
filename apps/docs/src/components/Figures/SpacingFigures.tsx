@@ -40,7 +40,7 @@ export const spacingParts: FigureData = [
     parts: [
       {
         name: 'Inside a card',
-        detail: 'XLarge',
+        detail: '24px, XLarge',
         use: 'Keeps the content away from the edge.',
         find: '.superui-card__body',
         area: 'start',
@@ -48,7 +48,7 @@ export const spacingParts: FigureData = [
       },
       {
         name: 'Title and text',
-        detail: 'Small',
+        detail: '8px, Small',
         use: 'They belong together, so they sit close.',
         find: '.docs-space__words',
         area: 'gap',
@@ -56,7 +56,7 @@ export const spacingParts: FigureData = [
       },
       {
         name: 'Two groups',
-        detail: 'Large',
+        detail: '16px, Large',
         use: 'The buttons are a group of their own.',
         find: '.docs-space__groups',
         area: 'gap',
@@ -64,7 +64,7 @@ export const spacingParts: FigureData = [
       },
       {
         name: 'Two buttons',
-        detail: 'Small',
+        detail: '8px, Small',
         use: 'Far enough apart to press the right one.',
         find: '.superui-card:last-child .docs-space__buttons',
         area: 'gap',
@@ -72,7 +72,7 @@ export const spacingParts: FigureData = [
       },
       {
         name: 'Two cards',
-        detail: 'Medium',
+        detail: '12px, Medium',
         use: 'Items in a list.',
         find: '.docs-anatomy__stage > .superui-stack',
         area: 'gap',

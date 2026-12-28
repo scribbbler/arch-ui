@@ -169,6 +169,10 @@
 }
 
 /* A ratio, so there is no token for it. */
+.docs-anatomy__stage--scale-half {
+  zoom: 0.5;
+}
+
 .docs-anatomy__stage--scale-small {
   zoom: 1.25;
 }
@@ -209,6 +213,34 @@
   transform: none;
   opacity: 1;
   visibility: visible;
+}
+
+/* The same, but as wide as on a real page. */
+.docs-anatomy__real-width.docs-anatomy__real-width {
+  position: relative;
+  inset: auto;
+  z-index: auto;
+  margin: 0 auto;
+  transform: none;
+}
+
+/* In the row of all sizes, for a component that is wider than the page. */
+.docs-anatomy__quarter {
+  zoom: 0.25;
+}
+
+.docs-anatomy__quarter > .docs-anatomy__real-width.docs-anatomy__real-width {
+  margin-inline: 0;
+}
+
+.docs-anatomy__quarter > .superui-modal {
+  inline-size: var(--size-container-page);
+}
+
+@container (width < 600px) {
+  .docs-anatomy__quarter {
+    zoom: 0.125;
+  }
 }
 
 /* A component beside or under the thing it belongs to. */
@@ -258,6 +290,44 @@
   block-size: var(--size-container-small);
 }
 
+/* The ring of a tour, around what it stands in. The component sets its place on a real page. */
+.docs-anatomy .docs-anatomy__ring {
+  inset: 0;
+  z-index: auto;
+}
+
+/* The filled part and the handle of a slider at 80%. The browser draws them, and gives them no element. */
+.docs-anatomy__slider {
+  --docs-slider-start: calc(var(--size-icon-medium) + var(--spacing-component-medium));
+  --docs-slider-way: calc(100% - 2 * var(--docs-slider-start) - var(--slider-thumb-size));
+  --docs-slider-below: calc(
+    var(--size-mark-medium) + var(--spacing-component-xsmall) + var(--typography-scale-paragraph-small-line-height) +
+      var(--size-control-medium) / 2
+  );
+
+  display: block;
+}
+
+.docs-anatomy__slider-fill,
+.docs-anatomy__slider-handle {
+  position: absolute;
+  pointer-events: none;
+}
+
+.docs-anatomy__slider-fill {
+  inset-inline-start: var(--docs-slider-start);
+  inset-block-end: calc(var(--docs-slider-below) - var(--slider-track-size) / 2);
+  inline-size: calc(0.8 * var(--docs-slider-way));
+  block-size: var(--slider-track-size);
+}
+
+.docs-anatomy__slider-handle {
+  inset-inline-start: calc(var(--docs-slider-start) + 0.8 * var(--docs-slider-way));
+  inset-block-end: calc(var(--docs-slider-below) - var(--slider-thumb-size) / 2);
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+}
+
 /* White with an edge, for a quiet component that would vanish on the gray panel. The edge is on top
    of a border that the component has itself, so there is never a second one. */
 .docs-anatomy .docs-anatomy__edged {
@@ -293,6 +363,11 @@
 
 .docs-anatomy__area {
   fill: var(--docs-anatomy-mark);
+  fill-opacity: var(--docs-anatomy-tint);
+}
+
+.docs-anatomy__area--on-dark {
+  fill: var(--docs-anatomy-mark-on-dark);
   fill-opacity: var(--docs-anatomy-tint);
 }
 
@@ -456,6 +531,13 @@
   }
 }
 
+/* The largest drawings with a number on both sides would not fit on the smallest phones. */
+@container (width < 320px) {
+  .docs-anatomy__stage--scale-xlarge {
+    zoom: 1.5;
+  }
+}
+
 /* ─── No room for the names: numbers, which the table explains ───────────────── */
 
 .docs-anatomy__drawing.docs-anatomy__drawing--numbers {
@@ -476,12 +558,13 @@
   container-type: inline-size;
 }
 
-.docs-sizes__narrow {
+.docs-sizes__narrow,
+.docs-sizes__narrowest {
   display: none;
 }
 
 /* Room for the number of the corner, which begins outside of the component. */
-@container (320px <= width < 600px) {
+@container (width < 600px) {
   .docs-anatomy__figure--size > .docs-anatomy__drawing--numbers.docs-anatomy__drawing--end {
     padding-inline-end: var(--spacing-56);
   }
@@ -534,6 +617,11 @@
   font-weight: var(--docs-anatomy-name-weight);
 }
 
+/* In a list of sizes the value follows its name. */
+.docs-anatomy--sizes .docs-anatomy__key strong {
+  display: inline;
+}
+
 .docs-anatomy__key-number {
   flex: none;
   display: grid;
@@ -560,6 +648,28 @@
   .docs-anatomy__figure--size .docs-anatomy__stage {
     zoom: 1.5;
   }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage--scale-half {
+    zoom: 0.25;
+  }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage--scale-real {
+    zoom: 1;
+  }
+}
+
+@container (width < 320px) {
+  .docs-sizes__narrow {
+    display: none;
+  }
+
+  .docs-sizes__narrowest {
+    display: inline;
+  }
+
+  .docs-anatomy__figure--size .docs-anatomy__stage:not(.docs-anatomy__stage--scale-half) {
+    zoom: 1;
+  }
 }
 
 /* Still there to be measured, but not shown. */
@@ -571,6 +681,7 @@
   display: inline;
 }
 
-.docs-anatomy__section:has(.docs-anatomy__drawing--numbers) .docs-anatomy__number {
-  display: inline;
+/* The name of a data table is inside its frame, but has no color of its own. The panel would show there. */
+.docs-anatomy .superui-data-table__wrapper {
+  background: var(--color-background-default);
 }

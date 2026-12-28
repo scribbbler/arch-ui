@@ -11,7 +11,7 @@ export default [
     parts: [
       {
         name: 'Initials',
-        need: 'required',
+        need: 'optional',
         use: 'Show when there is a name but no picture.',
         find: '.superui-avatar__initials',
         side: 'bottom',
@@ -23,7 +23,13 @@ export default [
     scale: 'large',
     show: (picture) => <Avatar name="Mei Tanaka" src={picture} />,
     parts: [
-      { name: 'Picture', need: 'optional', use: 'Shows the person.', find: '.superui-avatar__image', side: 'bottom' },
+      {
+        name: 'Picture',
+        need: 'optional',
+        use: 'Shows the person, when there is one.',
+        find: '.superui-avatar__image',
+        side: 'bottom',
+      },
     ],
   },
   {

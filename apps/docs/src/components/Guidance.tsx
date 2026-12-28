@@ -4,7 +4,7 @@ import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
 /**
  * One good example next to one mistake, each with its reason. Use it only where seeing the
- * mistake teaches faster than a sentence, and at most twice on a page.
+ * mistake teaches faster than a sentence. A component page has its pairs in src/pairs instead.
  *
  *   import Guidance from '@site/src/components/Guidance';
  *
@@ -28,14 +28,23 @@ interface SideProps {
   description: React.ReactNode;
 }
 
-function Grid({ children }: { children: React.ReactNode }): React.ReactElement {
-  return <div className="docs-guidance">{children}</div>;
+interface GridProps {
+  children: React.ReactNode;
+  /** The examples are as wide as their side. */
+  isFull?: boolean;
 }
 
-function Do({ children, description }: SideProps): React.ReactElement {
+function Grid({ children, isFull = false }: GridProps): React.ReactElement {
+  return <div className={isFull ? 'docs-guidance docs-guidance--full' : 'docs-guidance'}>{children}</div>;
+}
+
+/** With `isStill` it is a drawing, so nobody can press what is in it. */
+function Do({ children, description, isStill = false }: SideProps & { isStill?: boolean }): React.ReactElement {
   return (
     <div className="docs-guidance__side docs-guidance__side--do">
-      <div className="docs-guidance__example">{children}</div>
+      <div className="docs-guidance__example" {...(isStill ? LOCKED : {})}>
+        {children}
+      </div>
       <p className="docs-guidance__label">
         <CheckIcon size={20} />
         Do

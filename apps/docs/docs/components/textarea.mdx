@@ -9,42 +9,94 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Textarea } from '../../../../packages/components/src/Textarea';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  DriverNote,
+  NarrowFeedback,
+  PackingList,
+  TableNote,
+  textareaLoading,
+  textareaStates,
+  WideFeedback,
+} from '@site/src/samples/textarea';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <FormControl><FormLabel>Anything we should know?</FormLabel><Textarea /><FormHelperText>Allergies, or if you'd like to sit near the door.</FormHelperText></FormControl>
-</Demo>
+<Sample isNarrow>
+  <TableNote />
+</Sample>
 
-## When to use
+**Common alternative names**
 
-People may write more than one line. For a name or an email, use an [input](/components/input).
+Text area, multi-line field, comment box, message box
+
+## Anatomy
+
+A box with room for several lines. Only a Clear button and a state icon can sit inside, at the end of the first line.
+
+## Usage
+
+A textarea gives people room to write in their own words.
+
+### When to use
+
+- People may write more than one line.
+- You ask an open question, like what happened.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| One line, like a name or an email | [Input](/components/input) |
+| A question for an AI | [AI prompt](/components/ai-prompt) |
+
+### Use cases
+
+#### Clear button
+
+Let people start over with one press.
+
+<Sample isNarrow>
+  <DriverNote />
+</Sample>
 
 ## Behavior
+
+### States
+
+<NamedSamples columns={2} items={textareaStates} />
+
+The states are the same as those of an [input](/components/input).
+
+### Loading
+
+A spinner, a check mark or a cross sits at the end of the first line. People can keep typing while it loads.
+
+<NamedSamples columns={2} items={textareaLoading} />
+
+### Width
+
+A textarea is as wide as the space it is in. People can only make it higher.
+
+### Wrapping and truncation
+
+Long lines go on in the next one, and nothing is cut off. When the text is higher than the field, people scroll inside it.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
 
 ### Height
 
 The height hints at how much to write. Three lines suit a short note. This one grows as people type:
 
-<Demo>
-  <FormControl><FormLabel>Packing list</FormLabel><Textarea autoResize defaultValue={'Passport\nTickets\nPhone charger\nRain jacket'} /></FormControl>
-</Demo>
-
-### Clear button
-
-<Demo>
-  <FormControl><FormLabel>Note for the driver</FormLabel><Textarea clearable defaultValue="Please ring twice." /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <PackingList />
+</Sample>
 
 ### Character limit
 
@@ -54,11 +106,28 @@ Show how much room is left with a [counter](/components/form-field).
 
 - **Keep the send button easy to find.** A field that grows pushes the page down.
 - **Don't ask for formatting.** People can type lines, but not bold text or lists.
+- **Give it a name that stays.** [Form field](/components/form-field) shows how.
 
 ## Accessibility
 
 - **Give it a name people can see.**
 - **Let people stretch it.** They can drag the corner, unless it grows by itself.
+
+## Examples
+
+The same question on two screens. The field gets wider, and the button stays right below it.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowFeedback />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideFeedback />
+</Sample>
 
 ## Related components
 
@@ -69,88 +138,69 @@ Show how much room is left with a [counter](/components/form-field).
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A box with room for several lines. It has no icons inside, except the mark that shows it's complete.
+### Sizes
 
-## Sizes
+The height comes from the number of lines you set with `rows`. The cross of the Clear button is 20px, and as far from the edge as the text. In compact density, that is 12px.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+| **Focus ring and thick outline** | At once |
+
+## Type and color
+
+### Colors by state
 
 <SpecTable
-  label="Size"
+  label="State"
   rows={{
-    XSmall: '.superui-textarea.superui-textarea--xsmall',
-    Small: '.superui-textarea.superui-textarea--small',
-    Medium: '.superui-textarea.superui-textarea--medium',
-    Large: '.superui-textarea.superui-textarea--large',
+    Enabled: '.superui-textarea',
+    Success: '.superui-textarea.superui-textarea--positive',
+    Error: '.superui-textarea[aria-invalid="true"]',
+    'Read-only': '.superui-textarea:read-only',
+    Disabled: '.superui-textarea:disabled',
   }}
   columns={{
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-    'Side padding': 'padding-inline',
-    Corners: 'border-radius',
+    Text: 'color',
+    Background: 'background-color',
+    Outline: 'border-color',
   }}
 />
 
-The height comes from the number of lines you set with `rows`.
+## Screen readers
 
-<SpecTable
-  label="Part"
-  rows={{
-    'Clear icon': '.superui-textarea-wrapper .superui-textarea__clear.superui-button svg',
-  }}
-  columns={{
-    Size: 'inline-size',
-  }}
-/>
-
-The cross sits 16px from the edge, or 12px in compact density.
-
-## States
-
-The same as [Input](/components/input).
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The label. It adds "(optional)" or "(read only)" when that is true. |
+| **Role** | A text field with several lines |
+| **Value** | What people wrote |
+| **Description** | The error, then the hint |
+| **Clear button** | "Clear textarea" |
+| **Loading** | "Loading", at the end of the description |
+| **Check mark and cross** | Nothing. Say the result in words. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 Ask one clear question.
-
-- Say how much you expect, like "Two or three sentences are enough".
 
 | Instead of | Write |
 |------------|-------|
 | Comments | Anything we should know? |
 | Description | What happened? |
 
+## Hints
+
+Say how much you expect, like "Two or three sentences are enough".
+
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { FormControl, FormLabel, Textarea } from '@superuikit/components';
-
-export function BookingNote() {
-  return (
-    <FormControl optional>
-      <FormLabel>Anything we should know?</FormLabel>
-      <Textarea name="note" autoResize />
-    </FormControl>
-  );
-}
-```
-
-## Rules
-
-- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
-- Set `rows` to the length you expect.
-- Use `autoResize` or `resize`, not both. `autoResize` wins.
 
 ## Props
 
@@ -171,10 +221,48 @@ export function BookingNote() {
 
 Other `<textarea>` attributes work too.
 
-## Keyboard and screen readers
+## Basic usage
 
-- The clear button comes after the field in the tab order. Clearing keeps the focus in the field.
+A note that people can skip. It grows as they type.
+
+```tsx
+import '@superuikit/tokens/css';
+import { FormControl, FormLabel, Textarea } from '@superuikit/components';
+
+export function BookingNote() {
+  return (
+    <FormControl optional>
+      <FormLabel>Anything we should know?</FormLabel>
+      <Textarea name="note" autoResize />
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Set `rows` to the length you expect.
+- Use `autoResize` or `resize`, not both. `autoResize` wins.
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves focus to the field, then to the clear button |
+| `Enter` | Starts a new line in the field. On the clear button, presses it. |
+| `Space` | Presses the clear button |
+
+Clearing keeps the focus in the field.
+
+## Accessibility implementation
+
+- The clear button comes after the field in the tab order.
 - While loading, the description ends with "Loading".
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

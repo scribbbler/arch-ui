@@ -3,113 +3,84 @@ sidebar_label: Menu
 title: "Menu"
 description: "A menu keeps extra actions behind one button, so a page stays calm."
 instead: "Do people choose an answer in a form? Use a [select](/components/select)."
-keywords: [menu button, dropdown menu, context menu, action menu, overflow menu, submenu]
+keywords: [menu button, dropdown menu, action menu, overflow menu, submenu]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Avatar } from '../../../../packages/components/src/Avatar';
-import { Badge } from '../../../../packages/components/src/Badge';
-import { MenuButton } from '../../../../packages/components/src/MenuButton';
 import PageHeader from '@site/src/components/PageHeader';
-import { ContentCopyIcon } from '@superuikit/icons/ContentCopyIcon';
-import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
-import { EditIcon } from '@superuikit/icons/EditIcon';
-import { MoreHorizIcon } from '@superuikit/icons/MoreHorizIcon';
-import { ShareIcon } from '@superuikit/icons/ShareIcon';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const eventItems = [
-  { label: 'Edit event', icon: <EditIcon /> },
-  { label: 'Copy event', icon: <ContentCopyIcon />, description: 'Same day, next week' },
-  { label: 'Share', icon: <ShareIcon />, items: [{ label: 'Copy link' }, { label: 'Send by email' }] },
-  { label: '', divider: true },
-  { label: 'Cancel event', icon: <DeleteIcon />, danger: true },
-];
-
-export const accountItems = [
-  { label: 'Mia Okafor', description: 'mia@example.com', picture: <Avatar name="Mia Okafor" size="medium" />, href: '#mia' },
-  { label: '', divider: true },
-  { label: 'Your orders', href: '#orders' },
-  { label: 'Help', href: '#help', target: '_blank' },
-  { label: '', divider: true },
-  { label: 'Sign out' },
-];
-
-export const projectList = [
-  { type: 'group', label: 'Design', items: ['Website', 'Logo', 'Packaging'].map((label) => ({ label })) },
-  { type: 'group', label: 'Research', items: ['Interviews', 'Survey', 'Price study', 'Test results'].map((label) => ({ label })) },
-  { type: 'group', label: 'Sales', items: ['Spring offer', 'New customers', 'Trade fair'].map((label) => ({ label })) },
-];
-
-export const ViewMenu = () => {
-  const [photos, setPhotos] = useState(true);
-  const [sort, setSort] = useState('Date');
-  return (
-    <MenuButton
-      items={[
-        { type: 'checkbox', label: 'Show photos', checked: photos, onSelect: () => setPhotos(!photos) },
-        { label: '', divider: true },
-        { type: 'group', label: 'Sort by', items: ['Date', 'Name', 'Size'].map((label) => ({ type: 'radio', label, checked: label === sort, onSelect: () => setSort(label) })) },
-      ]}
-    >
-      View
-    </MenuButton>
-  );
-};
-
-export const SortedMenu = () => {
-  const [pages, setPages] = useState(['Projects', 'Calendar', 'Files', 'Reports'].map((label) => ({ label })));
-  const [isOn, setIsOn] = useState(true);
-  return (
-    <>
-      <MenuButton density="compact" items={pages} onReorder={setPages}>Your pages</MenuButton>
-      <MenuButton items={[{ type: 'checkbox', mark: 'switch', label: 'Event reminders', checked: isOn, onSelect: () => setIsOn(!isOn) }, { label: 'All settings', href: '#settings' }]}>Settings</MenuButton>
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { AccountMenu, EventMenus, FileList, ProjectMenu, SettingsMenu, SortedMenu, ViewMenu, WithExtras } from '@site/src/samples/menu';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <MenuButton items={eventItems}>Actions</MenuButton>
-  <MenuButton aria-label="More for Team meeting" showArrow={false} shape="circle" items={eventItems}><MoreHorizIcon /></MenuButton>
-</Demo>
+<Sample isRow>
+  <EventMenus />
+</Sample>
+
+**Common alternative names**
+
+Menu button, dropdown menu, action menu, overflow menu
+
+## Anatomy
+
+A list on a floating panel. An item can have an icon and a description. Dividers and headings split long lists.
+
+### Iconography
+
+An item can have an icon, a second line, a shortcut or a badge. Pick one or two. If you use icons, give every item one.
+
+<Sample isRow>
+  <WithExtras />
+</Sample>
+
+## Usage
 
 A menu is a short list of things people can do. It opens from a button and closes after a choice.
 
-## When to use
+### When to use
 
 - There are more actions than the page has room for.
 - The actions are about one thing, such as one event in a list.
 
-Keep the action people use most outside the menu, as a button.
+### When to use something else
 
-## When to use something else
-
-| Situation | Use |
-|-----------|-----|
+| Need | Use |
+|------|-----|
 | There is only one action | [Button](/components/button) |
 | People choose a value in a form | [Select](/components/select) |
 | People search in a long list | [Combobox](/components/combobox) |
 | People move around your app | [Side navigation](/components/side-navigation) |
 | The panel holds text or fields | [Popover](/components/popover) |
 
+### Use cases
+
+#### Checkbox and radio items
+
+A check mark shows what is on. For a setting, a small switch can do that too. The menu stays open for things people turn on or off, and closes when they choose one of several.
+
+<Sample isRow>
+  <ViewMenu />
+  <SettingsMenu />
+</Sample>
+
 ## Behavior
 
-### Checkbox and radio items
+### States
 
-A tick shows what is on. For a setting, a small switch can do that too. The menu stays open for things people turn on or off, and closes when they choose one of several.
+The item under the pointer turns gray. Something that is on has a check mark. An item that can't be used now is faded, and the arrow keys skip it.
 
-<Demo><ViewMenu /></Demo>
+### Wrapping and truncation
+
+A long name goes on in the next line. A long menu scrolls.
+
+### Breakpoints
+
+On a phone, a submenu takes the place of the menu, with a way back.
 
 ### Groups
 
@@ -117,49 +88,65 @@ Use a line between groups. Add a heading if the group needs a name.
 
 ### Danger items
 
-Give an action that removes something the danger style, at the end, after a line. If it can't be undone, ask first with a [dialog](/components/dialog).
+Give an action that removes something the danger style, at the end, after a line. If it can't be undone, ask first. [Confirm and undo](/patterns/confirm-and-undo) says how.
 
 ### Links
 
 An item can be a link. It opens in a new tab the usual way, and people can copy its address. In an account menu, start with the person.
 
-<Demo><MenuButton items={accountItems}>Account</MenuButton></Demo>
+<Sample isRow>
+  <AccountMenu />
+</Sample>
 
 ### Search
 
 People can start typing as soon as it opens. Groups keep their headings.
 
-<Demo><MenuButton searchable items={projectList}>Go to a project</MenuButton></Demo>
+<Sample isRow>
+  <ProjectMenu />
+</Sample>
 
 ### Reordering
 
 Useful for favorites or pages. People drag the handles, or press a handle and then the new place.
 
-<Demo><SortedMenu /></Demo>
+<Sample isRow>
+  <SortedMenu />
+</Sample>
 
 ### Submenus
 
-One level is fine. Deeper menus are hard to follow. On a phone, a submenu takes the place of the menu, with a way back.
-
-### Icons, badges and shortcuts
-
-An item can have an icon, a second line, a shortcut or a badge. Pick one or two. If you use icons, give every item one.
-
-<Demo>
-  <MenuButton items={[{ label: 'Waiting list', badge: <Badge size="small">3</Badge> }, { label: 'Print', detail: 'Ctrl P' }, { label: 'Move to June', disabled: true, description: 'June opens in May' }]}>Team meeting</MenuButton>
-</Demo>
+One level is fine. Deeper menus are hard to follow.
 
 ## Best practices
 
-- **Name icon buttons.** "More" isn't enough in a list. "More for Team meeting" is.
-- **Give disabled items a reason.** Say why on the second line, or leave the item out.
+- **Leave an item out** if people can never use it. Show it in gray only when they can use it later.
 - **Keep menus short.** Long ones scroll. With more than about ten items, add a search or pick something else.
+
+### Purpose
+
+### Hierarchy
+
+### Icons
+
+### Feedback
 
 ## Accessibility
 
+- **Name icon buttons.** "More" isn't enough in a list. "More for Team meeting" is.
 - **The arrow keys** move through the menu. **Typing** a letter jumps to an item.
 - **Escape** closes the menu and goes back to the button. In a search it first clears the words. **Tab** closes it and moves on.
-- **Ticks, not color,** show what is on.
+- **Check marks, not color,** show what is on.
+
+## Examples
+
+### Files
+
+Each file has the same menu. Copy a link, move a file to the top, or delete one, and the list shows it.
+
+<Sample isNarrow>
+  <FileList />
+</Sample>
 
 ## Related components
 
@@ -171,11 +158,11 @@ An item can have an icon, a second line, a shortcut or a badge. Pick one or two.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A list on a floating panel. An item can have an icon, a description, a shortcut and a tick. Lines and headings split long lists.
+### Sizes
 
-## Sizes
+A menu is 240 to 320px wide and at most 480px tall. An item with a second line is higher than the lowest height.
 
 <SpecTable
   label="Density"
@@ -184,12 +171,46 @@ A list on a floating panel. An item can have an icon, a description, a shortcut 
     Compact: '.superui-menu.superui-menu--compact',
   }}
   columns={{
-    'Item, lowest height': '.superui-menu__item => min-block-size',
     'Item, above and below': '.superui-menu__item => padding-block',
-    'Item, sides': '.superui-menu__item => padding-inline',
-    Corners: 'border-radius',
   }}
 />
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Submenu, for the mouse** | Opens and closes after 200ms |
+
+## Type and color
+
+### Colors by state
+
+<SpecTable
+  label="Item"
+  rows={{
+    Enabled: '.superui-menu__item',
+    'Hover or keys': '.superui-menu__item:hover',
+    Danger: '.superui-menu__item.superui-menu__item--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+| State | Look |
+|-------|------|
+| Open | The arrow points up |
+| Hover, or submenu open | Gray background |
+| Focus with keys | Blue ring inside the item |
+| On or chosen | Check mark. Other items keep room for one. |
+| Danger | Red text and icon |
+| Disabled | Gray text. Keys skip it. |
+| Long | Scrolls |
+| Empty | "Nothing here" |
+| Nothing fits the search | "Nothing found" |
+
+### Headings and extras
 
 <SpecTable
   label="Part"
@@ -205,92 +226,44 @@ A list on a floating panel. An item can have an icon, a description, a shortcut 
   }}
 />
 
-## Colors
+## Screen readers
 
-<SpecTable
-  label="Item"
-  rows={{
-    'At rest': '.superui-menu__item',
-    'Hover or keys': '.superui-menu__item:hover',
-    Danger: '.superui-menu__item.superui-menu__item--danger',
-  }}
-  columns={{
-    Text: 'color',
-    Background: 'background-color',
-  }}
-/>
-
-## States
-
-| State | Look |
-|-------|------|
-| Open | The arrow points up |
-| Hover, or submenu open | Gray background |
-| Focus with keys | Blue ring inside the item |
-| On or chosen | Tick. Other items keep room for one. |
-| Danger | Red text and icon |
-| Disabled | Gray text. Keys skip it. |
-| Long | Scrolls |
-| Empty | "Nothing here" |
-| Nothing fits the search | "Nothing found" |
-
-## Tokens
-
-<TokenTable components="Menu, MenuButton" />
+| What | Announced |
+|------|-----------|
+| **Button** | Its name, and that it opens a menu |
+| **Menu** | The name of the button |
+| **Second line, shortcut and badge** | After the name of the item, as its description |
+| **Link that opens a new tab** | That it does |
+| **Search** | How many results there are |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Item labels
 
-Start with a verb. Keep it to one, two or three words.
+Keep it to one, two or three words. Use the same word as the page the action leads to.
 
-- Name the button after what is in the menu, unless a well-known icon says it.
-- Use the same word as the page the action leads to.
+| Instead of | Write |
+|------------|-------|
+| Event cancellation | Cancel event |
+| Are you sure you want to copy? | Copy event |
+
+## Verbs
+
+Start with a verb.
+
+## Button labels
+
+Name the button after what is in the menu, unless a well-known icon says it.
 
 | Instead of | Write |
 |------------|-------|
 | Options | Actions, or Sort by |
-| Event cancellation | Cancel event |
-| Are you sure you want to copy? | Copy event |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { MenuButton } from '@superuikit/components';
-
-export function EventActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => void; onCopyLink: () => void; onCancel: () => void }) {
-  return (
-    <MenuButton
-      items={[
-        { label: 'Edit event', onSelect: onEdit },
-        { label: 'Share', items: [{ label: 'Copy link', onSelect: onCopyLink }] },
-        { label: '', divider: true },
-        { label: 'Cancel event', danger: true, onSelect: onCancel },
-      ]}
-    >
-      Actions
-    </MenuButton>
-  );
-}
-```
-
-## Rules
-
-- Always give a button with only an icon an `aria-label` and `showArrow={false}`.
-- Keep `checked` in your app, and change it in `onSelect`. The menu doesn't remember it.
-- Give items an `id` if two of them can have the same label.
-- With `onReorder`, save the new order in your app. Use compact rows only where people have a mouse.
-- Always make a link with `href`. Never open a page in `onSelect`, because people then can't open it in a new tab.
-- Set `searchable` for a search. Never put a field in an item. Screen readers expect only menu items there.
-
 ## Props
-
-### Types
 
 - `MenuButton` is the button with its menu. Use this one.
 - `Menu` is only the list, for when your app opens it in another way. Give it an `aria-label`.
@@ -353,21 +326,69 @@ It also takes the props of [Button](/components/button). `kind` is `'secondary'`
 | `onSelect` | `() => void` | Called when people choose it |
 | `keepOpen` | `boolean` | `true` for a `checkbox` unless you set it |
 
-## Keyboard and screen readers
+## Basic usage
+
+Three actions, and a submenu for sharing.
+
+```tsx
+import '@superuikit/tokens/css';
+import { MenuButton } from '@superuikit/components';
+
+export function EventActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => void; onCopyLink: () => void; onCancel: () => void }) {
+  return (
+    <MenuButton
+      items={[
+        { label: 'Edit event', onSelect: onEdit },
+        { label: 'Share', items: [{ label: 'Copy link', onSelect: onCopyLink }] },
+        { label: '', divider: true },
+        { label: 'Cancel event', danger: true, onSelect: onCancel },
+      ]}
+    >
+      Actions
+    </MenuButton>
+  );
+}
+```
+
+### Rules
+
+- Always give a button with only an icon an `aria-label` and `showArrow={false}`.
+- Keep `checked` in your app, and change it in `onSelect`. The menu doesn't remember it.
+- Give items an `id` if two of them can have the same label.
+- With `onReorder`, save the new order in your app. Use compact rows only where people have a mouse.
+- Always make a link with `href`. Never open a page in `onSelect`, because people then can't open it in a new tab.
+- Set `searchable` for a search. Never put a field in an item. Screen readers expect only menu items there.
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter`, `Space`, `Down arrow` on the button | Opens the menu on the first item |
+| `Up arrow` on the button | Opens it on the last item |
+| `Up arrow`, `Down arrow` | The item before, or the next one |
+| `Home`, `End` | The first and the last item |
+| A letter | Jumps to an item that starts with it |
+| `Right arrow`, `Left arrow` | Opens a submenu, and closes it. They swap in right-to-left pages. |
+| `Alt` + `Up arrow` or `Down arrow` | With `onReorder`, moves an item |
+| `Escape` | Closes it, and goes back to the button. In a search it first clears the words. |
+| `Tab` | Closes it and moves on |
+
+## Accessibility implementation
 
 - The button has `aria-haspopup="menu"` and `aria-expanded`. It names the menu.
-- Enter, Space and Down open the menu on the first item. Up opens it on the last.
-- Right opens a submenu and Left closes it. They swap in right-to-left pages.
 - The second line, the shortcut and the badge describe the item. They aren't part of its name.
 - A link is an `a` with `role="menuitem"`. Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open without `onSelect`.
-- With `onReorder`, Alt with Up or Down moves an item. The new place is announced.
+- With `onReorder`, the new place of an item is announced.
 - With `searchable`, the button has `aria-haspopup="dialog"`, and focus starts in the search. Down or Enter goes to the items. Up on the first item goes back.
 - The number of results is said after a short pause.
 - A menu in a dialog closes first. The dialog stays open.
 
+## Related tokens
+
+<TokenTable components="Menu, MenuButton" />
+
 ## Known limits
 
-- A menu is 240 to 320px wide and at most 480px tall.
 - Submenus have no triangle for the mouse. A short wait lets people cut the corner.
 - There is no right-click menu.
 - `onReorder` works for the items at the top level. Dividers and groups stay where they are. During a search there are no handles.

@@ -24,6 +24,10 @@
   display: flex;
   inline-size: 100%;
   box-sizing: border-box;
+  container: superui-progress-steps / inline-size;
+  /* A container has no width of its own, so this is its width in a row that fits its content. */
+  contain-intrinsic-inline-size: var(--size-container-small);
+  min-inline-size: 0;
 }
 
 .superui-progress-steps--horizontal .superui-progress-steps__step {
@@ -99,6 +103,36 @@
 
 .superui-progress-steps .superui-progress-steps__step--completed:not(:last-child)::after {
   background-color: var(--progress-steps-line-complete);
+}
+
+/* ─── Little room ────────────────────────────────────────────────────────────── */
+/* Steps with longer words are wider here, so no word breaks. A line then crosses two widths, so
+   each step draws the half on its own side. */
+
+@container superui-progress-steps (width < 600px) {
+  .superui-progress-steps--horizontal .superui-progress-steps__step {
+    flex-basis: min-content;
+    /* The circles never lie on each other. */
+    min-inline-size: var(--progress-steps-marker-size);
+  }
+
+  .superui-progress-steps--horizontal .superui-progress-steps__step:not(:last-child)::after,
+  .superui-progress-steps--horizontal .superui-progress-steps__step:not(:first-child)::before {
+    inline-size: calc(50% - var(--progress-steps-marker-size) / 2 - var(--spacing-component-small));
+  }
+
+  .superui-progress-steps--horizontal .superui-progress-steps__step:not(:first-child)::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc((var(--progress-steps-marker-size) - var(--progress-steps-line-width)) / 2);
+    inset-inline-start: 0;
+    block-size: var(--progress-steps-line-width);
+    background-color: var(--progress-steps-line);
+  }
+
+  .superui-progress-steps--horizontal .superui-progress-steps__step--completed + .superui-progress-steps__step.superui-progress-steps__step::before {
+    background-color: var(--progress-steps-line-complete);
+  }
 }
 
 /* ─── Circle ─────────────────────────────────────────────────────────────────── */
@@ -227,20 +261,36 @@
   color: var(--color-text-danger);
 }
 
-/* ─── Narrow screens ─────────────────────────────────────────────────────────── */
-/* Five steps or more leave little room for each, so smaller text keeps the words whole. */
+/* ─── Smaller text in little room ────────────────────────────────────────────── */
+/* Keeps the words whole. Four steps or more need it sooner than three. */
 
-@media (width < 480px) {
-  .superui-progress-steps--horizontal:has(> :nth-child(5)) .superui-progress-steps__text {
+@container superui-progress-steps (width < 480px) {
+  .superui-progress-steps--horizontal:has(> :nth-child(4)) .superui-progress-steps__text {
     padding-inline: 0;
   }
 
-  .superui-progress-steps--horizontal:has(> :nth-child(5)) .superui-progress-steps__label {
+  .superui-progress-steps--horizontal:has(> :nth-child(4)) .superui-progress-steps__label {
     font-size: var(--typography-scale-label-small-font-size);
     line-height: var(--typography-scale-label-small-line-height);
   }
 
-  .superui-progress-steps--horizontal:has(> :nth-child(5)) :is(.superui-progress-steps__description, .superui-progress-steps__optional) {
+  .superui-progress-steps--horizontal:has(> :nth-child(4)) :is(.superui-progress-steps__description, .superui-progress-steps__optional) {
+    font-size: var(--typography-scale-paragraph-xsmall-font-size);
+    line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  }
+}
+
+@container superui-progress-steps (width < 280px) {
+  .superui-progress-steps--horizontal .superui-progress-steps__text {
+    padding-inline: 0;
+  }
+
+  .superui-progress-steps--horizontal .superui-progress-steps__label {
+    font-size: var(--typography-scale-label-small-font-size);
+    line-height: var(--typography-scale-label-small-line-height);
+  }
+
+  .superui-progress-steps--horizontal :is(.superui-progress-steps__description, .superui-progress-steps__optional) {
     font-size: var(--typography-scale-paragraph-xsmall-font-size);
     line-height: var(--typography-scale-paragraph-xsmall-line-height);
   }
@@ -258,6 +308,14 @@
 
   .superui-progress-steps .superui-progress-steps__step:not(:last-child)::after {
     background-color: GrayText;
+  }
+
+  .superui-progress-steps .superui-progress-steps__step:not(:first-child)::before {
+    background-color: GrayText;
+  }
+
+  .superui-progress-steps .superui-progress-steps__step--completed + .superui-progress-steps__step.superui-progress-steps__step::before {
+    background-color: CanvasText;
   }
 
   .superui-progress-steps .superui-progress-steps__step--completed:not(:last-child)::after {

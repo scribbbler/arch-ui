@@ -115,3 +115,13 @@ describe('Table styles for lines and rows', () => {
     expect(resolveStyle(cell('Top'), 'border-inline-end')).toBe('');
   });
 });
+
+describe('Table on a panel of another color', () => {
+  it('has no color of its own until it scrolls', () => {
+    renderTable();
+    const frame = screen.getByRole('table').parentElement as Element;
+    expect(resolveStyle(frame, 'background')).toBe('');
+    frame.setAttribute('tabindex', '0');
+    expect(resolveStyle(frame, 'background')).toContain('--table-scroll-shadow');
+  });
+});

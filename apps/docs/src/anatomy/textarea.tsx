@@ -21,7 +21,12 @@ export default [
         find: '.superui-form-label',
         side: 'start',
       },
-      { name: 'Container', need: 'required', use: 'The box people type in.', find: 'textarea' },
+      {
+        name: 'Container',
+        need: 'required',
+        use: 'The box people type in.',
+        find: 'textarea',
+      },
       {
         name: 'Clear button',
         need: 'optional',
@@ -30,7 +35,7 @@ export default [
         side: 'top',
       },
       {
-        name: 'Trailing icon',
+        name: 'State icon',
         need: 'optional',
         use: 'Shows a state, such as complete.',
         find: '.superui-textarea__trailing-icon',

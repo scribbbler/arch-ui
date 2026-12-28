@@ -178,8 +178,8 @@ export const PatternsPicture = () => (
     </Heading>
     <Paragraph>You can’t get it back.</Paragraph>
     <div className="home__line home__line--start">
-      <Button kind="dangerPrimary">Delete</Button>
       <Button kind="secondary">Keep it</Button>
+      <Button kind="dangerPrimary">Delete</Button>
     </div>
   </div>
 );

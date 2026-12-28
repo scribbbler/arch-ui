@@ -1,17 +1,26 @@
 import React from 'react';
-import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
-import type { MeasureDrawing } from '../components/Anatomy/types';
+import { ProgressBar, type ProgressBarSize } from '../../../../packages/components/src/ProgressBar';
+import type { SizeDrawing } from '../components/Anatomy/types';
 
 export default {
-  width: 'medium',
-  show: () => <ProgressBar label="Uploading files" value={65} />,
+  sizes: [
+    { name: 'Small', value: 'small' },
+    { name: 'Medium', value: 'medium' },
+    { name: 'Large', value: 'large' },
+  ],
+  hasNames: true,
+  isWide: true,
+  sample: ({ name, value }) => <ProgressBar size={value as ProgressBarSize} label={name} value={65} />,
+  show: (size) => <ProgressBar size={size as ProgressBarSize} label="Uploading files" value={65} />,
+  width: 'xsmall',
+  scale: 'large',
   measures: [
     {
       name: 'Height',
-      find: '.superui-progressbar.superui-progressbar--medium',
+      find: '.superui-progressbar.superui-progressbar--{size}',
       property: 'block-size',
       area: 'height',
       side: 'start',
     },
   ],
-} satisfies MeasureDrawing;
+} satisfies SizeDrawing;

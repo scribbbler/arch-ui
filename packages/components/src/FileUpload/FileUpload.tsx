@@ -64,7 +64,7 @@ export interface FileUploadProps {
   'aria-describedby'?: string;
   /** Additional CSS class names applied to the root wrapper div. */
   className?: string;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<FileUploadLabels>;
   /** Text to display for upload progress (e.g. "Uploading 3 of 5 files…"). */
   progressMessage?: string;
@@ -252,6 +252,7 @@ const FileUpload = forwardRef<HTMLInputElement, FileUploadProps>(function FileUp
             required={required && !items?.length}
             aria-disabled={disabled ? true : undefined}
             aria-label={ariaLabel}
+            aria-invalid={hasError || undefined}
             aria-describedby={
               [errors.length > 0 && errorId, describedBy].filter(Boolean).join(' ') || undefined
             }

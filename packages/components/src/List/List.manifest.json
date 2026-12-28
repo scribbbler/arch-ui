@@ -35,7 +35,11 @@
     "variant": {
       "type": "'bullet' | 'number' | 'none'",
       "default": "none",
-      "description": "List marker style. 'bullet' uses disc markers, 'number' uses decimal markers, 'none' hides markers."
+      "description": "List marker style. 'bullet' uses disc markers, 'number' uses decimal markers, 'none' hides markers. Works with ListItem and with plain <li> elements. Don't mix the two in one numbered list, because they count apart."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "The name of the list for screen readers. Other HTML attributes, such as id and aria-labelledby, go to the list too."
     },
     "as": {
       "type": "'ul' | 'ol'",
@@ -97,7 +101,6 @@
     "border-width-default",
     "border-width-focus",
     "color-background-active",
-    "color-background-default",
     "color-background-hover",
     "color-border-focus",
     "color-icon-subtle",
@@ -113,9 +116,9 @@
     "list-text-width-min",
     "list-text-width-min-actions",
     "radius-component-full",
-    "radius-component-large",
     "size-icon-large",
     "size-icon-small",
+    "size-icon-xlarge",
     "size-media-small",
     "spacing-component-large",
     "spacing-component-medium",

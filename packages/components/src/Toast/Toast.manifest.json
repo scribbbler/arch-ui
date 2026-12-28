@@ -79,7 +79,7 @@
     "labels": {
       "type": "Partial<ToastLabels>",
       "default": "{ dismiss: 'Dismiss notification' }",
-      "description": "Override default labels for internationalisation. ToastLabels: { dismiss: string }."
+      "description": "Your own words, for example in another language. ToastLabels: { dismiss: string }."
     },
     "className": {
       "type": "string",
@@ -100,7 +100,7 @@
     "labels": {
       "type": "Partial<ToastProviderLabels>",
       "default": "{ notifications: 'Notifications' }",
-      "description": "Override default labels for internationalisation. ToastProviderLabels: { notifications: string }."
+      "description": "Your own words, for example in another language. ToastProviderLabels: { notifications: string }."
     },
     "children": {
       "type": "ReactNode",
@@ -117,7 +117,8 @@
     ],
     "dont": [
       "Do not use Toast for inline validation errors — use FormControl instead.",
-      "Do not stack more than 3 toasts simultaneously.",
+      "Do not send many toasts in a row. Three show at a time. The others wait in order, errors first, and each gets its full time. Join them into one, such as '5 files deleted'.",
+      "Do not leave a toast open without an end. It holds up the ones that wait, except for an error, which then shows beside it. Update or close a loading toast when the work is done.",
       "Do not place interactive elements inside a toast."
     ]
   },

@@ -100,3 +100,21 @@ describe('Combobox styles', () => {
     expect(resolveStyle(ca, 'background-color')).not.toContain('selected');
   });
 });
+
+describe('Combobox with little room', () => {
+  it('keeps the icons on the line of the text, and lets chosen tags go on to a new one', () => {
+    const { box, input } = renderCombobox({ clearable: true, defaultValue: 'us' });
+    expect(resolveStyle(box, 'flex-wrap')).toBe('nowrap');
+    expect(resolveStyle(input, 'min-inline-size')).toMatch(/^0(px)?$/);
+  });
+
+  it('wraps with tags', () => {
+    const { box } = renderCombobox({ multi: true, defaultValue: ['us', 'ca'] });
+    expect(resolveStyle(box, 'flex-wrap')).toBe('wrap');
+  });
+
+  it('stays as high as it says with a Clear button in the smallest size', () => {
+    renderCombobox({ size: 'xsmall', clearable: true, defaultValue: 'us' });
+    expect(resolveStyle(document.querySelector('.superui-combobox__clear-btn') as Element, 'margin-block')).toContain('-1');
+  });
+});

@@ -9,26 +9,40 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { EmptyState } from '../../../../packages/components/src/EmptyState';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
+import {
+  AllDone,
+  LoadError,
+  LoadingContacts,
+  NoContacts,
+  NoPhotos,
+  NotFound,
+  ProductSearch,
+} from '@site/src/samples/empty-state';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <EmptyState title="No contacts yet" description="Add the people you write to most." action={<Button>Add contact</Button>} />
-</Demo>
+<Sample>
+  <NoContacts />
+</Sample>
+
+**Common alternative names**
+
+Blank state, zero state, no results
+
+## Anatomy
+
+An icon in a circle, a title, a sentence, and one or two buttons under them.
+
+## Usage
 
 An empty page looks broken. A few words and one button turn it into a next step.
 
-## Types
+### Types
 
 | Type | When to use |
 |------|-------------|
@@ -37,61 +51,80 @@ An empty page looks broken. A few words and one button turn it into a next step.
 | **Not found** | A search or filter has no results. Offer a way back. |
 | **Error** | The content couldn't load. Say what to try. |
 
-## When to use something else
+#### All done
 
-| Situation | Use |
-|-----------|-----|
-| It's still loading | The loading state below, or a [skeleton](/components/skeleton) |
-| One field has a mistake | An error beside that field |
-| Something needs attention, but there is content | [Alert](/components/alert) |
+<Sample>
+  <AllDone />
+</Sample>
 
-## Behavior
+#### Not found
 
-### All done
+<Sample>
+  <NotFound />
+</Sample>
 
-<Demo>
-  <EmptyState kind="allDone" title="All tasks are done" description="Your next deadline is on Friday." />
-</Demo>
+#### Error
 
-### Not found
+<Sample>
+  <LoadError />
+</Sample>
 
-Repeat what people searched for. They may spot a typing mistake.
-
-<Demo>
-  <EmptyState kind="notFound" isAnnounced={false} title="No products match “lamb”" description="Check the spelling, or try another word." action={<Button kind="secondary">Clear search</Button>} />
-</Demo>
-
-### Error
-
-<Demo>
-  <EmptyState kind="error" isAnnounced={false} title="We can’t load your messages" description="Check your connection, then try again." action={<Button>Try again</Button>} />
-</Demo>
-
-### Small size
+#### Small size
 
 Use the small size inside a card or panel.
 
-<Demo>
-  <EmptyState size="small" title="No photos" description="Add one, so people recognize this place." action={<Button kind="secondary" size="small">Add a photo</Button>} />
-</Demo>
+<Sample>
+  <NoPhotos />
+</Sample>
+
+### When to use
+
+- A page, a list or a panel has nothing to show.
+- A search or a filter finds nothing.
+- The content can't load.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show that something is still loading | The loading state below, or a [skeleton](/components/skeleton) |
+| Point out a mistake in one field | An error beside that field, in a [form field](/components/form-field) |
+| Say that something needs attention, when there is content | [Alert](/components/alert) |
+
+## Behavior
 
 ### Loading
 
-Show the loading state until you know. Otherwise people see "No contacts" for a moment and worry.
+Show gray shapes until you know if there is something.
 
-<Demo>
-  <EmptyState isLoading title="Contacts" />
-</Demo>
+<Sample>
+  <LoadingContacts />
+</Sample>
 
 ## Best practices
 
 - **Use one button.** Two is the most.
-- **Don't blame people.** "You haven't added anything" sounds like a telling-off.
 - **Say everything in words.** Some people can't see the picture.
 
 ## Accessibility
 
-Not found and Error are read aloud when they appear, so people who can't see the screen know that a search ended. First use and All done are not.
+Not found and Error are read aloud when they appear. So people who can't see the screen know that a search ended. First use and All done are not.
+
+## Examples
+
+People search for a lamp, and make a typing mistake. They clear the search or type again.
+
+### Narrow
+
+<Sample isPhone>
+  <ProductSearch size="small" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <ProductSearch />
+</Sample>
 
 ## Related components
 
@@ -102,34 +135,13 @@ Not found and Error are read aloud when they appear, so people who can't see the
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-An icon in a circle, a title, a sentence, and one or two buttons under them.
-
-## Sizes
-
-<SpecTable
-  label="Size"
-  rows={{
-    Small: '.superui-empty-state.superui-empty-state--small',
-    Large: '.superui-empty-state',
-  }}
-  columns={{
-    Icon: '.superui-empty-state__icon > svg => inline-size',
-    Circle: '.superui-empty-state__icon => inline-size',
-    Padding: 'padding',
-    'Space between': 'gap',
-  }}
-/>
-
-| Size | Icon and circle | Title | Text |
-|------|-----------------|-------|------|
-| `small` | 24px in 48px | 20px / 28px | 14px / 20px |
-| `large` | 32px in 64px | 24px / 32px | 16px / 24px |
+### Sizes
 
 Text is at most 384px wide.
 
-## Colors
+## Type and color
 
 <SpecTable
   label="Type"
@@ -144,53 +156,48 @@ Text is at most 384px wide.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Title** | A heading |
+| **Icon** | Nothing |
+| **Not found and Error** | The title and the text, as soon as they appear |
+| **While it loads** | "Loading" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
-The title says what is missing. The text says why or what to do. The button starts with a verb.
-
-- Keep the title to a few words and the text to one or two sentences.
+Say what is missing, in a few words.
 
 | Instead of | Write |
 |------------|-------|
 | No data | No contacts yet |
+
+## Text
+
+Say why it is empty, or what people can do.
+
+## Buttons
+
+Say what the button does. See [button](/components/button?tab=content) for more.
+
+| Instead of | Write |
+|------------|-------|
+| OK | Clear search |
+
+## Errors
+
+Say what went wrong in plain words, without a number. See [error messages](/patterns/errors).
+
+| Instead of | Write |
+|------------|-------|
 | Error 503 | We can't load your messages |
-| OK | Try again |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Button, EmptyState } from '@superuikit/components';
-
-export function NoProducts({ search, onClear }: { search: string; onClear: () => void }) {
-  return (
-    <EmptyState
-      kind="notFound"
-      title={`No products match “${search}”`}
-      description="Check the spelling, or try another word."
-      action={<Button kind="secondary" onClick={onClear}>Clear search</Button>}
-    />
-  );
-}
-```
-
-## Rules
-
-- Set `kind` to the reason it is empty.
-- Set `level` from the outline of the page.
-- Use `isLoading` until you know that there is nothing to show.
-- Never offer more than two buttons in `action`.
-- Always move focus yourself when the button people pressed disappears.
 
 ## Props
 
@@ -211,11 +218,55 @@ export function NoProducts({ search, onClear }: { search: string; onClear: () =>
 
 Other HTML attributes go to the root element.
 
-## Keyboard and screen readers
+## Basic usage
+
+A search that finds nothing, with a way back.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, EmptyState } from '@superuikit/components';
+
+export function NoProducts({ search, onClear }: { search: string; onClear: () => void }) {
+  return (
+    <EmptyState
+      kind="notFound"
+      title={`No products match “${search}”`}
+      description="Check the spelling, or try another word."
+      action={<Button kind="secondary" onClick={onClear}>Clear search</Button>}
+    />
+  );
+}
+```
+
+### Rules
+
+- Set `kind` to the reason it is empty.
+- Set `level` from the outline of the page.
+- Use `isLoading` until you know that there is nothing to show.
+- Never offer more than two buttons in `action`.
+- Always move focus yourself when the button people pressed disappears.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| First use | `<EmptyState title="No contacts yet" />` |
+| All done | `<EmptyState kind="allDone" title="All tasks are done" />` |
+| Not found | `<EmptyState kind="notFound" title="No products match “lanp”" />` |
+| Error | `<EmptyState kind="error" title="We can’t load your messages" />` |
+| Small | `<EmptyState size="small" title="No photos" />` |
+| Loading | `<EmptyState isLoading title="Contacts" />` |
+
+## Accessibility implementation
 
 - The title is a real heading. The icon is hidden from screen readers.
 - Announcements are polite and go through the [announcer](/components/announcer). The same words are spoken once.
 - While loading, the root has `aria-busy="true"` and there is no heading.
+- Only the buttons in `action` take focus.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

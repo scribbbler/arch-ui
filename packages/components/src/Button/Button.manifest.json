@@ -32,7 +32,7 @@
   "accessibility": {
     "role": "button",
     "keyboardInteraction": [
-      "Tab — moves focus to the button; native disabled and loading buttons are skipped",
+      "Tab — moves focus to the button; native disabled buttons are skipped. A loading button keeps the focus",
       "Enter — activates the button, or follows the link when as=\"a\"",
       "Space — activates the button; does not activate a link when as=\"a\""
     ],
@@ -45,9 +45,9 @@
     "notes": [
       "Icon-only buttons need an aria-label that describes the action, not the picture.",
       "startEnhancer and endEnhancer are wrapped in aria-hidden, so they must not carry meaning on their own.",
-      "isLoading sets aria-busy=\"true\" and disables the button.",
-      "A focused button loses keyboard focus when loading disables it. Move focus somewhere sensible when the action finishes, or announce the result in a live region.",
-      "A native button uses the disabled attribute. aria-disabled=\"true\" is set only when `as` renders something else.",
+      "isLoading sets aria-busy=\"true\" and aria-disabled=\"true\". The button keeps the keyboard focus, and presses do nothing, also in a form.",
+      "Announce the result in a live region when the action finishes, or move the focus to the new content or the first error.",
+      "A native button uses the disabled attribute. aria-disabled=\"true\" is set while it loads, and when `as` renders something else.",
       "With as=\"a\" the role is link. While disabled or loading, the link has no href, so nothing can follow it. It keeps the link role and its tab stop, and sets aria-disabled=\"true\".",
       "A component passed to `as`, such as a router link, keeps its address, and the click is prevented instead. The component must leave the click alone when event.defaultPrevented is true, as router links do.",
       "Keyboard focus shows a 2px ring around the button in var(--color-border-focus), with a 2px gap inside the button. The ring stays while the button is hovered or pressed, and replaces the ring of a selected button. A click does not show it.",
@@ -260,10 +260,13 @@
     "button-height-large",
     "button-height-medium",
     "button-height-small",
+    "button-height-xlarge",
     "button-height-xsmall",
+    "button-height-xxsmall",
     "button-padding-x-large",
     "button-padding-x-medium",
     "button-padding-x-small",
+    "button-padding-x-xlarge",
     "button-padding-x-xsmall",
     "button-radius",
     "button-radius-small",

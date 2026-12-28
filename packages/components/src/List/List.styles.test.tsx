@@ -19,7 +19,20 @@ describe('List styles', () => {
     const [open, plain] = screen.getAllByRole('listitem');
     expect(resolveStyle(open, 'background-color', ['hover'])).toBe('var(--color-background-hover)');
     expect(resolveStyle(open, 'background-color', ['hover', 'active'])).toBe('var(--color-background-active)');
-    expect(resolveStyle(plain, 'background-color', ['hover'])).toBe('var(--color-background-default)');
+    expect(resolveStyle(plain, 'background-color', ['hover'])).toBe('');
+  });
+
+  it('has no background of its own, so it fits on a sheet, a card and the page', () => {
+    const { container } = render(
+      <List>
+        <ListHeading heading="Today" />
+        <ListItem onClick={() => undefined}>Open</ListItem>
+        <ListItem>Plain</ListItem>
+      </List>
+    );
+    for (const element of container.querySelectorAll('ul, li')) {
+      expect(resolveStyle(element, 'background-color')).toBe('');
+    }
   });
 
   it('has a real outline as its focus ring, so high contrast mode shows it', () => {
@@ -150,5 +163,22 @@ describe('List styles', () => {
     /* A cut end would also cut the focus ring of a button in it. */
     expect(resolveStyle(container.querySelector('.superui-list-heading__end') as HTMLElement, 'overflow')).toBe('');
     expect(resolveStyle(start, 'width')).toBe('');
+  });
+});
+
+describe('ListItem with a number or a bullet', () => {
+  const mark = (variant: 'number' | 'bullet' | 'none', isLoading = false) => {
+    const { container } = render(<List variant={variant}><ListItem isLoading={isLoading}>Report</ListItem></List>);
+    return resolveStyle(container.querySelector('li') as Element, 'content', [], '::before');
+  };
+
+  it('shows it', () => {
+    expect(mark('number')).toContain('counter(list-item)');
+    expect(mark('bullet')).toContain('•');
+  });
+
+  it('shows none in a plain list, and none while it loads', () => {
+    expect(mark('none')).toBe('');
+    expect(mark('number', true)).toBe('');
   });
 });

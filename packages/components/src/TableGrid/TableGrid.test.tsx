@@ -189,6 +189,8 @@ describe('TableGrid — rows, roles and spans', () => {
     const resolveStyle = createStyleResolver(['Table/Table.css', 'TableGrid/TableGrid.css']);
     renderTeams();
     expect(resolveStyle(screen.getByRole('grid'), 'overflow-x')).toBe('auto');
+    /* It fits on a panel of any color. */
+    expect(resolveStyle(screen.getByRole('grid'), 'background-color')).toBe('');
     expect(resolveStyle(screen.getByText('10'), 'padding-block')).toBe('var(--table-padding-y-small)');
   });
 });

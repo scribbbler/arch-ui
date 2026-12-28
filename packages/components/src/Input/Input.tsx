@@ -14,6 +14,7 @@ import { useOwnText } from '../field/useOwnText';
 import { useFieldFocus } from '../field-focus/fieldFocus';
 import { useWords } from '../Locale/useWords';
 import { DEFAULT_INPUT_LABELS, type InputLabels } from './Input.labels';
+import { useSlotWidth } from './useSlotWidth';
 import './Input.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -60,7 +61,7 @@ export interface InputProps
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the input. */
   preloading?: boolean;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<InputLabels>;
   /** Additional CSS class names applied to the outer wrapper div. */
   className?: string;
@@ -137,6 +138,8 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     },
     [ref]
   );
+  const startRef = useSlotWidth('--superui-input-start-width');
+  const endRef = useSlotWidth('--superui-input-end-width');
   const labels = useWords('input', DEFAULT_INPUT_LABELS, labelsProp);
   const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
     id: idProp,
@@ -214,6 +217,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     <div className={wrapperClasses}>
       {leftElement && (
         <span
+          ref={startRef}
           className="superui-input__element superui-input__element--left"
           aria-hidden="true"
         >
@@ -270,6 +274,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 
       {resolvedRightElement && (
         <span
+          ref={endRef}
           className="superui-input__element superui-input__element--right"
           aria-hidden="true"
         >

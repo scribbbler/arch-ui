@@ -63,7 +63,7 @@ export interface ModalHeaderProps {
   children: React.ReactNode;
   /** Handler for the close button. */
   onClose?: () => void;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<ModalLabels>;
 }
 

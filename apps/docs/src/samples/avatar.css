@@ -1,0 +1,7 @@
+/* The live examples on the page of Avatar. */
+
+/* A drawing of what not to do: a thin ring as the only sign that someone is chosen. */
+.docs-avatar-ring {
+  outline: var(--border-width-default) solid var(--color-border-focus);
+  outline-offset: var(--border-width-default);
+}

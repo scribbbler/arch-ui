@@ -108,41 +108,54 @@
   padding-inline-end: var(--banner-padding);
 }
 
-.superui-banner__beside {
+/* Actions stand beside the text, until that gets too narrow. Then they wrap and go under it. */
+.superui-banner__row {
+  grid-column: 2 / 3;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--banner-gap);
+  justify-content: space-between;
+  column-gap: calc(var(--banner-padding) + var(--spacing-component-small));
+  row-gap: var(--spacing-component-medium);
   min-inline-size: 0;
+  padding-block: var(--banner-padding);
+  padding-inline: var(--banner-gap);
 }
 
-/* A narrow window has no room for actions beside the text, so there they go under it. */
-@media (width < 600px) {
-  .superui-banner:has(.superui-banner__beside) {
-    grid-template-columns: min-content minmax(0, 1fr) min-content;
-  }
+/* Without an icon, the text has the same space at the start as at the top. */
+.superui-banner__row:first-child {
+  padding-inline-start: var(--banner-padding);
+}
 
-  .superui-banner__trailing:has(.superui-banner__beside),
-  .superui-banner__trailing-button:has(.superui-banner__beside) {
-    display: contents;
-  }
+/* Without a close button, the actions have the same space at the end. */
+.superui-banner__row:last-child {
+  grid-column-end: 4;
+  padding-inline-end: var(--banner-padding);
+}
 
-  .superui-banner__beside {
-    grid-area: 2 / 2 / auto / -1;
-    flex-wrap: wrap;
-    gap: var(--spacing-component-xsmall);
-    /* Lines the first word up with the text above. */
-    padding-inline: calc(var(--banner-gap) - var(--spacing-component-small)) var(--banner-padding);
-    margin-block: calc(var(--spacing-component-xsmall) - var(--banner-padding)) calc(var(--banner-padding) - var(--spacing-component-xsmall));
-  }
+.superui-banner .superui-banner__row > .superui-banner__message {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+  padding: 0;
+}
 
-  .superui-banner__message:first-child + .superui-banner__trailing .superui-banner__beside {
-    padding-inline-start: calc(var(--banner-padding) - var(--spacing-component-small));
-  }
+/* The margins at the top and the bottom keep a banner with one line of text as high as without
+   actions. The one at the start lines the first word up with the text above. */
+.superui-banner__beside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xsmall) var(--banner-gap);
+  min-inline-size: 0;
+  margin-block: calc(-1 * var(--spacing-component-small));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
 
-  .superui-banner .superui-banner__beside + .superui-banner__close {
-    grid-area: 1 / 3;
-    margin-block-start: var(--banner-padding);
-    margin-inline-end: var(--banner-padding);
+/* On a phone they often go under it, and the close button stays next to the first line. */
+@media (width < 480px) {
+  .superui-banner__row + .superui-banner__trailing .superui-banner__trailing-button {
+    align-items: flex-start;
+    padding-block-start: var(--banner-padding);
   }
 }
 

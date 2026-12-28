@@ -9,27 +9,34 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
 import { SectionHeading } from '../../../../packages/components/src/SectionHeading';
-import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Club, Hours, LoadingHeading, Members, Recent } from '@site/src/samples/section-heading';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <SectionHeading title="Recent projects" description="Opened in the last seven days." endEnhancer={<Button kind="secondary" size="small">See all projects</Button>} />
-</Demo>
+<Sample>
+  <Recent />
+</Sample>
+
+**Common alternative names**
+
+Section header, section title, block heading
+
+## Anatomy
+
+A title with a description under it, and at the end a link, a button or a short text.
+
+## Usage
 
 Use one above each section of a longer page. If a page has only one, its page title is enough.
 
-## Sizes
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
@@ -43,40 +50,74 @@ Use one above each section of a longer page. If a page has only one, its page ti
 
 Use the same size for sections that matter equally.
 
+### When to use
+
+- A page has several sections, and people look for one of them.
+- A section needs a name, and maybe one thing to do.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| Two sections run together, but need no name | [Divider](/components/divider) |
+| Only a title, without a second line or a button | [Heading](/foundations/typography) |
+| The name of a group in a list | [List](/components/list) |
+
 ## Behavior
-
-### Description
-
-Use it for something people need before they read on, like a deadline.
-
-<Demo>
-  <SectionHeading title="Opening hours" description="We are open from Monday to Friday, 9 to 5." />
-</Demo>
-
-### Action
-
-Put one small button, icon or link at the end of the row. If there isn't room, it moves below the words.
-
-<Demo>
-  <SectionHeading title="Team members" endEnhancer={<Button kind="secondary" size="small">Invite</Button>} />
-</Demo>
 
 ### Loading
 
 Gray shapes hold the space, so the page doesn't jump when the words arrive.
 
-<Demo>
-  <SectionHeading isLoading title="Projects" description="Loading" />
-</Demo>
+<Sample>
+  <LoadingHeading />
+</Sample>
+
+### Wrapping and truncation
+
+Long titles are never cut off. They take a second line.
+
+### Description
+
+Use it for something people need before they read on, like a deadline.
+
+<Sample>
+  <Hours />
+</Sample>
+
+### Action
+
+Put one small button, icon or link at the end of the row. If there isn't room, it moves below the words.
+
+<Sample>
+  <Members />
+</Sample>
 
 ## Best practices
 
-- **Keep titles short.** Long ones are never cut off, but they push the page down.
+- **Keep titles short.** Long ones push the page down.
 - **Use one button.** Put the rest in the section itself.
+- **Want it smaller? Change the size, not the level.** The level says which section belongs to which.
 
 ## Accessibility
 
 Many people who use a screen reader jump from heading to heading. Tell the person building the page which sections belong inside others, so the levels match. Never skip a level to get smaller text.
+
+## Examples
+
+A page of a sports club. Both headings have the same size, as both sections matter equally.
+
+### Narrow
+
+<Sample isPhone>
+  <Club isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Club />
+</Sample>
 
 ## Related components
 
@@ -87,17 +128,28 @@ Many people who use a screen reader jump from heading to heading. Tell the perso
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A title with a description under it, and at the end a link, a button or a short text.
+### Sizes
 
-## Sizes
+{/* The row, the pictures and the table come from src/measurements/section-heading.tsx. */}
 
-| Size | Title | Description |
-|------|-------|-------------|
-| `small` | 20px / 28px | 14px / 20px |
-| `medium` | 24px / 32px | 16px / 24px |
-| `large` | 28px / 36px | 16px / 24px |
+The heading and what is at the end stand apart from each other:
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Heading and end': '.superui-section-heading',
+  }}
+  columns={{
+    'Next to each other': 'column-gap',
+    'Under each other': 'row-gap',
+  }}
+/>
+
+The end moves to its own line when the text would be narrower than 200px.
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -112,37 +164,58 @@ A title with a description under it, and at the end a link, a button or a short 
   }}
 />
 
-<SpecTable
-  label="Part"
-  rows={{
-    'Heading and end': '.superui-section-heading',
-    'Title and description': '.superui-section-heading__text',
-  }}
-  columns={{
-    'Space between': 'gap',
-  }}
-/>
+## Screen readers
 
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Role** | A heading, with its level |
+| **Name** | The title |
+| **Description** | As text, after the title |
+| **End** | On its own, not as part of the title |
+| **Loading** | "Loading" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 Name what is in the section. Two to four words are plenty. Capitalize only the first word, and leave off the period.
 
 | Instead of | Write |
 |------------|-------|
 | Information | Opening hours |
+
+## Descriptions
+
+Say something people need, like a deadline. If there is nothing, leave the line out.
+
+## Actions
+
+| Instead of | Write |
+|------------|-------|
 | Click here for more | See all projects |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `title` | `ReactNode` | Required | The name of the section |
+| `description` | `ReactNode` | | Text under the title |
+| `endEnhancer` | `ReactNode` | | One thing at the end of the row. Hidden while loading. |
+| `level` | `1` to `6` | `2` | Heading level in the page outline |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How big the text looks |
+| `isLoading` | `boolean` | `false` | Shows placeholders. With a `description`, there are two. |
+| `titleId` | `string` | | `id` of the heading element |
+| `labels` | `Partial<SectionHeadingLabels>` | | `loading`: read by screen readers while loading |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref` | | Points to the root `<div>` |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -166,38 +239,39 @@ export function RecentProjects({ onSeeAll }: { onSeeAll: () => void }) {
 }
 ```
 
-## Rules
+### Rules
 
 - Set `level` from the outline of the page. Set `size` for how big it is. They are independent.
 - Use `endEnhancer` for one thing. Never put a button or link in `title`.
 - Use `ListHeading` inside a `List`.
 - Use [Heading](/foundations/typography) when you need only a title.
 
-## Props
+## Variants
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `title` | `ReactNode` | Required | The name of the section |
-| `description` | `ReactNode` | | Text under the title |
-| `endEnhancer` | `ReactNode` | | One thing at the end of the row. Hidden while loading. |
-| `level` | `1` to `6` | `2` | Heading level in the page outline |
-| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How big the text looks |
-| `isLoading` | `boolean` | `false` | Shows placeholders. With a `description`, there are two. |
-| `titleId` | `string` | | `id` of the heading element |
-| `labels` | `Partial<SectionHeadingLabels>` | | `loading`: read by screen readers while loading |
-| `className` | `string` | | Extra class names for the root element |
-| `ref` | `Ref` | | Points to the root `<div>` |
+### Smaller look on the same level
 
-Other HTML attributes go to the root element.
+```tsx
+<SectionHeading level={2} size="small" title="Garden tools" />
+```
 
-## Keyboard and screen readers
+### Placeholder
+
+```tsx
+<SectionHeading isLoading title="Projects" description="Loading" />
+```
+
+## Accessibility implementation
 
 - The title is a real `h1` to `h6`. The end is beside it, not inside, so it isn't read as part of the title.
 - While loading, the root has `aria-busy="true"` and holds the hidden text from `labels.loading`.
+- The title can't take focus. A button or a link at the end works as it does everywhere.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
-- The end moves to its own line when the text would be narrower than 200px.
 - While loading there is no heading element, so `aria-labelledby` finds nothing.
 
 </TabItem>

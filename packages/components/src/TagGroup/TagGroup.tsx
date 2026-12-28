@@ -187,7 +187,7 @@ const TagGroup = forwardRef<HTMLDivElement, TagGroupProps>(function TagGroup(
         <Button
           kind="tertiary"
           size="small"
-          className="superui-tag-group__add"
+          className={`superui-tag-group__add superui-tag-group__add--${size ?? 'small'}`}
           onClick={onAdd}
           disabled={disabled}
           startEnhancer={<AddIcon />}

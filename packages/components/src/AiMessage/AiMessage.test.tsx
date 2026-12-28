@@ -37,7 +37,7 @@ describe('AiMessage', () => {
     ['thinking', 'ai', 'Working on it'],
     ['streaming', 'ai', 'Writing'],
     ['stopped', 'ai', 'Stopped'],
-    ['failed', 'ai', 'Something went wrong, so there is no full answer.'],
+    ['failed', 'ai', 'The answer broke off.'],
     ['failed', 'person', 'Not sent'],
     ['unsure', 'ai', 'This may be wrong. Check it before you use it.'],
     ['cannotHelp', 'ai', "I can't help with that."],
@@ -225,7 +225,7 @@ describe('AiMessage announcements', () => {
     clearAnnouncer();
     expect(play({ status: 'thinking' }, { status: 'failed' }, { status: 'thinking' })).toEqual([
       'Working on it',
-      'Something went wrong, so there is no full answer.',
+      'The answer broke off.',
       'Working on it',
     ]);
   });

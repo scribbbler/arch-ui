@@ -1,19 +1,20 @@
 import React from 'react';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { OpenWithIcon } from '@superuikit/icons/OpenWithIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    width: 'medium',
+    width: 'small',
     show: () => (
       <div className="superui-checker docs-anatomy__in-place">
-        <div className="superui-checker__panel superui-checker__panel--showing docs-anatomy__in-place">
+        <div className="superui-checker__panel docs-anatomy__in-place">
           <div className="superui-checker__header">
             <h2 className="superui-checker__heading">1 accessibility problem</h2>
             <span className="superui-checker__tools">
-              <Button kind="tertiary" size="small">
-                Check again
-              </Button>
+              <Button kind="tertiary" size="small" shape="circle" aria-label="Move" startEnhancer={<OpenWithIcon />} />
+              <Button kind="tertiary" size="small" shape="circle" aria-label="Close" startEnhancer={<CloseIcon />} />
             </span>
           </div>
           <div className="superui-checker__body">
@@ -33,6 +34,11 @@ export default [
               </li>
             </ul>
           </div>
+          <div className="superui-checker__footer">
+            <Button kind="secondary" size="small">
+              Check again
+            </Button>
+          </div>
         </div>
       </div>
     ),
@@ -45,10 +51,17 @@ export default [
         side: 'start',
       },
       {
-        name: 'Tools',
+        name: 'Move button',
         need: 'required',
-        use: 'Check the page again, or close the results.',
-        find: '.superui-checker__tools',
+        use: 'Takes the panel to another corner.',
+        find: '.superui-checker__tools .superui-button',
+        side: 'top',
+      },
+      {
+        name: 'Close button',
+        need: 'required',
+        use: 'Closes the results.',
+        find: '.superui-checker__tools .superui-button:last-child',
         side: 'end',
       },
       {
@@ -65,6 +78,13 @@ export default [
         find: '.superui-checker__part',
         side: 'start',
         isGroup: true,
+      },
+      {
+        name: 'Check again button',
+        need: 'required',
+        use: 'Checks the page once more.',
+        find: '.superui-checker__footer .superui-button',
+        side: 'end',
       },
     ],
   },

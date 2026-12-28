@@ -11,26 +11,33 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { AiSource, AiSourceList } from '../../../../packages/components/src/AiSource';
 import { Link } from '../../../../packages/components/src/Link';
-import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { CheckedAnswer, GoneSource, LinkInAnswer, SourcesOfAnAnswer, WithPassage } from '@site/src/samples/ai-source';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <p>You have 30 days to send in your travel costs. <AiSource number={1} title="Travel costs" href="#travel-costs" /></p>
-  <AiSourceList items={[{title: 'Travel costs', href: '#travel-costs', detail: 'Staff handbook, page 12', excerpt: 'Send in travel costs within 30 days, with a photo of each receipt.'}, {title: 'Payment dates', href: '#payment-dates', detail: 'Updated today'}]} />
-</Demo>
+<Sample>
+  <SourcesOfAnAnswer />
+</Sample>
+
+**Common alternative names**
+
+Citation, reference, footnote, source chip
+
+## Anatomy
+
+In the text, a source is a small tag with a number and a title. In the list under the answer it's a row, and a passage can open below it.
+
+## Usage
 
 AI can sound sure and still be wrong. A source lets people see for themselves.
 
-## Types
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
@@ -44,41 +51,80 @@ AI can sound sure and still be wrong. A source lets people see for themselves.
 
 Use the first two together. The numbers match.
 
+### When to use
+
+- An answer from AI rests on a page, a file or a rule that people can open.
+- People decide something with the answer, such as what to pay.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Send people somewhere, such as to a payment page | [Link](/components/link) |
+| Warn people that an answer isn't sure | [AI message](/components/ai-message) |
+
 ## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | In the text, a gray tag. In the list, a link. |
+| **Hover** | The title is underlined, and the tag is a little stronger. |
+| **Focus** | A ring around the tag or the link. |
+| **Missing** | No link. A crossed-out sign, and in the list "No longer available". |
+
+#### Missing source
+
+Keep it in the list, and say so.
+
+<Sample>
+  <GoneSource />
+</Sample>
+
+### Wrapping and truncation
+
+In the text, a long title is cut off, and shows in full when people point at it. The list shows all of it.
 
 ### Passages
 
 Add the passage that the answer used. People can check it without leaving.
 
-<Demo>
-  <AiSourceList items={[{title: 'Charger test results', href: '#charger-tests', detail: 'Tested in March', excerpt: 'Charger A works with Model 4. Model 7 has not been tested.'}]} />
-</Demo>
-
-### Missing source
-
-Keep it in the list, and say so.
-
-<Demo>
-  <AiSourceList items={[{title: 'Travel costs, last year', detail: 'Staff handbook', isUnavailable: true}]} />
-</Demo>
+<Sample>
+  <WithPassage />
+</Sample>
 
 ### Links in an answer
 
-<Demo>
-  <p>You can change the address in <Link href="#your-orders">your orders</Link>.</p>
-</Demo>
+<Sample>
+  <LinkInAnswer />
+</Sample>
 
 Use words that say where the link goes.
 
 ## Best practices
 
 - **Show only pages your app really looked at.** AI can make up a source.
-- **Keep titles short.** In the text, long ones are cut off. The list shows all of it.
-- **Use one source for each fact that matters.** One after every sentence is too much.
 
 ## Accessibility
 
 Each source has a name, not only a number. "Travel costs" makes sense when read aloud. "1" doesn't.
+
+## Examples
+
+People ask about a return, and can check the rule behind the answer.
+
+### Narrow
+
+<Sample isPhone>
+  <CheckedAnswer />
+</Sample>
+
+### Wide
+
+<Sample>
+  <CheckedAnswer />
+</Sample>
 
 ## Related components
 
@@ -89,34 +135,50 @@ Each source has a name, not only a number. "Travel costs" makes sense when read 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-In the text, a source is a small tag with a number and a title. In the list under the answer it's a row, and an excerpt can open below it.
-
-## Sizes
+### Sizes
 
 <SpecTable
   label="Part"
   rows={{
     'In the text': '.superui-ai-source',
-    'Toggle of the list': '.superui-ai-source-list .superui-ai-source-list__toggle',
+    'Passage button': '.superui-ai-source-list .superui-ai-source-list__toggle',
     'Row of the list': '.superui-ai-source-list .superui-ai-source-list__item',
   }}
   columns={{
     'Lowest height': 'min-block-size ?? Fits the words',
-    'Font size': 'font-size',
   }}
 />
 
 A source in the text is 24px high and at most 200px wide.
 
-## Colors
+### Corners
+
+A source in the text has corners of 4px. The list has none.
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    'In the text': '.superui-ai-source',
+    'Passage button': '.superui-ai-source-list .superui-ai-source-list__toggle',
+    'Row of the list': '.superui-ai-source-list',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+### Colors by state
 
 <SpecTable
   label="State"
   rows={{
-    Available: '.superui-ai-source',
-    Unavailable: '.superui-ai-source.superui-ai-source--unavailable',
+    Enabled: '.superui-ai-source',
+    Missing: '.superui-ai-source.superui-ai-source--unavailable',
   }}
   columns={{
     Text: 'color',
@@ -125,69 +187,41 @@ A source in the text is 24px high and at most 200px wide.
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **A source in the text** | "Source 1 Travel costs", as a link |
+| **The list** | A list named "Sources" |
+| **"Show the passage"** | A button that says if it is open, with the title in its name |
+| **A link that opens a new tab** | "opens in a new tab" |
+| **A source that is gone** | "No longer available". It is no link. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 - Use the title of the page, and add the place in it when it is long, like "page 12".
 - Leave out file names and addresses.
+- Keep titles short. In the text, long ones are cut off.
 
 | Instead of | Write |
 |------------|-------|
-| [1] | Travel costs |
 | handbook_v3.pdf | Staff handbook, page 12 |
+
+## Link text
+
+Say where a link goes.
+
+| Instead of | Write |
+|------------|-------|
 | Click here | your orders |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { AiMessage, AiSource, AiSourceList, type AiSourceItem } from '@superuikit/components';
-
-const sources: AiSourceItem[] = [
-  {
-    title: 'Travel costs',
-    href: '/guides/travel-costs',
-    detail: 'Staff handbook, page 12',
-    excerpt: 'Send in travel costs within 30 days.',
-  },
-];
-
-export function CostAnswer() {
-  return (
-    <AiMessage name="Help assistant" sources={<AiSourceList items={sources} />}>
-      <p>
-        You have 30 days to send in your travel costs. <AiSource number={1} title={sources[0].title} href={sources[0].href} />
-      </p>
-    </AiMessage>
-  );
-}
-```
-
-## Rules
-
-- Set `number` to the place of the source in the list, starting at 1.
-- Set `opensNewTab` if leaving the page would end the conversation.
-- Use `isSafeAiLink(href)` for links that you build yourself from a model's words.
-- Never show an address from a model as a source without checking that your app used it.
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Source | `<AiSource>` |
-| Source list | `<AiSourceList>` |
-| Link | `<Link>` |
 
 ### AiSource
 
@@ -215,12 +249,67 @@ Both take `className`, `ref` and other HTML attributes. They go to the root elem
 
 `isSafeAiLink(href)` is `true` for `http`, `https`, `mailto`, `tel` and addresses on the same site. Both components use it. For anything else, such as `javascript:`, they show the title without a link.
 
-## Keyboard and screen readers
+## Basic usage
+
+An answer with one source, in the text and in the list below it. Both have the number 1.
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiMessage, AiSource, AiSourceList, type AiSourceItem } from '@superuikit/components';
+
+const sources: AiSourceItem[] = [
+  {
+    title: 'Travel costs',
+    href: '/guides/travel-costs',
+    detail: 'Staff handbook, page 12',
+    excerpt: 'Send in travel costs within 30 days.',
+  },
+];
+
+export function CostAnswer() {
+  return (
+    <AiMessage name="Help assistant" sources={<AiSourceList items={sources} />}>
+      <p>
+        You have 30 days to send in your travel costs. <AiSource number={1} title={sources[0].title} href={sources[0].href} />
+      </p>
+    </AiMessage>
+  );
+}
+```
+
+### Rules
+
+- Set `number` to the place of the source in the list, starting at 1.
+- Set `opensNewTab` if leaving the page would end the conversation.
+- Use `isSafeAiLink(href)` for links that you build yourself from a model's words.
+- Never show an address from a model as a source without checking that your app used it.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Source | `<AiSource>` |
+| Source list | `<AiSourceList>` |
+| Link | `<Link>` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next source, and to "Show the passage" |
+| `Enter` | Opens the source, or shows and hides the passage |
+| `Space` | Shows and hides the passage |
+
+## Accessibility implementation
 
 - A source in the text is read as "Source 1 Travel costs".
 - "Show the passage" is a button with `aria-expanded`, and its name includes the title.
 - Links that open a new tab say so.
 - A list with an `aria-label` is a landmark, so people can jump to it. Give each one on a page its own name. In a conversation, every answer has a list, and that would be too many.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

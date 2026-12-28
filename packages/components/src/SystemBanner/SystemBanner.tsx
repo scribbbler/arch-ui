@@ -108,6 +108,23 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
     </Button>
   ));
 
+  const content = (
+    <span className="superui-system-banner__content">
+      {/* The message is the link or the button. The stylesheet lets it cover the banner. */}
+      {href ? (
+        <a className="superui-system-banner__press" href={href} onClick={onClick}>
+          {children}
+        </a>
+      ) : onClick ? (
+        <button type="button" className="superui-system-banner__press" onClick={onClick}>
+          {children}
+        </button>
+      ) : (
+        children
+      )}
+    </span>
+  );
+
   const classes = [
     'superui-system-banner',
     `superui-system-banner--${variant}`,
@@ -125,25 +142,13 @@ const SystemBanner = forwardRef<HTMLDivElement, SystemBannerProps>(function Syst
           {resolvedIcon}
         </span>
       )}
-      <span className="superui-system-banner__content">
-        {/* The message is the link or the button. The stylesheet lets it cover the banner. */}
-        {href ? (
-          <a className="superui-system-banner__press" href={href} onClick={onClick}>
-            {children}
-          </a>
-        ) : onClick ? (
-          <button type="button" className="superui-system-banner__press" onClick={onClick}>
-            {children}
-          </button>
-        ) : (
-          children
-        )}
-      </span>
-      {/* With these buttons the text has little room on a phone, so there they go under it. */}
-      {actions.length > 1 || (actions.length > 0 && onClose) ? (
-        <span className="superui-system-banner__actions">{actionButtons}</span>
+      {actions.length > 0 ? (
+        <span className="superui-system-banner__row">
+          {content}
+          <span className="superui-system-banner__actions">{actionButtons}</span>
+        </span>
       ) : (
-        actionButtons
+        content
       )}
       {onClose && (
         <Button

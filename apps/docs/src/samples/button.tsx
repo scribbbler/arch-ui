@@ -144,19 +144,17 @@ export function NarrowInvoice(): React.ReactElement {
   );
 }
 
-/** The same invoice on a wide screen: the buttons keep their own width, at the end of the title. */
+/** The same invoice on a wide screen: the buttons keep their own width, the main one first. */
 export function WideInvoice(): React.ReactElement {
   return (
     <Stack gap="spacing-component-xlarge">
-      <Inline justify="space-between" gap="spacing-component-large">
-        <InvoiceTitle />
-        <Inline gap="spacing-component-small">
-          <Button kind="tertiary">Cancel</Button>
-          <Button kind="secondary">Save draft</Button>
-          <Button endEnhancer={<ArrowForwardIcon />}>Review and send</Button>
-        </Inline>
-      </Inline>
+      <InvoiceTitle />
       <InvoiceLines />
+      <Inline gap="spacing-component-small">
+        <Button endEnhancer={<ArrowForwardIcon />}>Review and send</Button>
+        <Button kind="secondary">Save draft</Button>
+        <Button kind="tertiary">Cancel</Button>
+      </Inline>
     </Stack>
   );
 }

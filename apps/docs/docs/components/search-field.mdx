@@ -7,45 +7,47 @@ keywords: [search box, search bar, find, filter]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { SearchField } from '../../../../packages/components/src/SearchField';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxInlineSize: 'var(--size-container-medium)'}}>{children}</div></div>
-);
-
-export const FileSearch = () => {
-  const [text, setText] = useState('');
-  const files = ['Budget', 'Meeting notes', 'Travel costs', 'Team photo', 'Yearly report'];
-  const found = files.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
-  return (
-    <>
-      <SearchField aria-label="Search files" value={text} onChange={(event) => setText(event.target.value)} />
-      <p role="status">{found.length === 1 ? '1 file' : `${found.length} files`}</p>
-      <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
-    </>
-  );
-};
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  FileSearch,
+  NarrowSearch,
+  searchStates,
+  SlowSearch,
+  WideSearch,
+} from '@site/src/samples/search-field';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><FileSearch /></Demo>
+<Sample isNarrow>
+  <FileSearch />
+</Sample>
 
-The magnifying glass says what it is for, and one press empties it.
+**Common alternative names**
 
-## When to use
+Search box, search bar, search input, filter field
 
-People look through many things, such as products, people or help pages.
+## Anatomy
 
-## When to use something else
+An [input](/components/input) with a magnifying glass at the start and a Clear button at the end.
 
-| Situation | Use |
+## Usage
+
+People type what they look for, and see what fits. The magnifying glass says what it is for, and one press empties it.
+
+### When to use
+
+- People look through many things, such as products, people or help pages.
+- They know a word that is in the name of what they want.
+
+### When to use something else
+
+| Need | Use |
 |-----------|-----|
 | People pick one answer in a form | [Combobox](/components/combobox) |
 | People search in a menu | [Menu](/components/menu), which has its own search |
@@ -53,15 +55,39 @@ People look through many things, such as products, people or help pages.
 
 ## Behavior
 
-### Results while typing
+### States
 
-It feels quick when the list is already on the page. Say how many there are.
+<NamedSamples columns={2} items={searchStates} />
 
-### Slow searches
+The states are the same as those of an [input](/components/input). The Clear button only shows when there is text.
+
+### Loading
 
 Show that it is working, and keep the old results until the new ones are there.
 
-<Demo><SearchField aria-label="Search help pages" defaultValue="Password" loading /></Demo>
+<Sample isNarrow>
+  <SlowSearch />
+</Sample>
+
+### Width
+
+A search field is as wide as the space it is in. On a wide screen, give it a limit, so it doesn't look like a bar.
+
+### Wrapping and truncation
+
+What people type stays on one line. When it is too long, its end is cut off.
+
+### Touch targets
+
+Use the medium size or larger on phones. The Clear button is small, so leave some space around the field.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
+
+### Results while typing
+
+It feels quick when the list is already on the page. Say how many there are.
 
 ### Saved search
 
@@ -69,13 +95,29 @@ When people open a result and come back, their search should still be there.
 
 ## Best practices
 
-- **Never show an empty page.** If nothing fits, say so, and offer a way on: "No file called Holidays. See all files."
 - **Say what each one searches** when there are two on a page.
+- **Read more about [empty pages](/components/empty-state)**, such as a search that finds nothing.
 
 ## Accessibility
 
 - **Give it a name of its own,** like "Search files". People who use a screen reader can jump straight to it.
-- **Say how many results there are** in words that a screen reader picks up, not only in the list.
+- **Say how many results there are** in words that a screen reader picks up, not only in the list. [Announcer](/components/announcer) helps with that.
+
+## Examples
+
+The same files on two screens. On the wide one, the title and the search share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSearch />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSearch />
+</Sample>
 
 ## Related components
 
@@ -86,95 +128,57 @@ When people open a result and come back, their search should still be there.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-An [Input](/components/input) with a magnifying glass at the start and a Clear button at the end.
+### Sizes
 
-## Sizes
+It has the sizes of [Input](/components/input). In compact density, both icons sit 12px from the edge.
 
-It has the sizes of [Input](/components/input).
+### Timing
 
-<SpecTable
-  components="Input"
-  label="Size"
-  rows={{
-    XSmall: '.superui-input.superui-input--xsmall',
-    Small: '.superui-input.superui-input--small',
-    Medium: '.superui-input.superui-input--medium',
-    Large: '.superui-input.superui-input--large',
-  }}
-  columns={{
-    Height: 'block-size',
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-  }}
-/>
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
 
-<SpecTable
-  components="Input"
-  label="Part"
-  rows={{
-    'Magnifying glass': '.superui-input__element svg',
-    'Clear icon': '.superui-input-wrapper .superui-input__buttons .superui-button svg',
-  }}
-  columns={{
-    Size: 'inline-size',
-  }}
-/>
+## Type and color
 
-Both icons sit 16px from the edge, or 12px in compact density.
+The colors are those of [Input](/components/input?tab=specs), in every state.
 
-## States
+## Screen readers
 
-The same as [Input](/components/input).
-
-## Tokens
-
-It uses the tokens of [Input](/components/input?tab=specs#tokens).
+| What | Announced |
+|------|-----------|
+| **Search area** | A place on the page that people can jump to, with the name of the field |
+| **Name** | What it searches, such as "Search files" |
+| **Role** | A search field |
+| **Value** | What people typed |
+| **Clear button** | "Clear the search" |
+| **Loading** | "Searching", at the end of the description |
+| **Number of results** | Nothing. Add a line of text that says it. |
+| **Magnifying glass** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Name what people can search, such as products or people.
-- When nothing fits, repeat what they typed. They may spot a mistake.
+Name what people can search, such as products or people.
 
 | Instead of | Write |
 |------------|-------|
 | Search... | Search files |
 | Enter keyword | Search by name or date |
+
+## Nothing found
+
+When nothing fits, repeat what they typed. They may spot a mistake. Then offer a way on: "No file called Holidays. See all files."
+
+| Instead of | Write |
+|------------|-------|
 | 0 results found | No file called Holidays |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { SearchField } from '@superuikit/components';
-
-export function FileSearch({ files }: { files: string[] }) {
-  const [text, setText] = useState('');
-  const found = files.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
-  return (
-    <>
-      <SearchField aria-label="Search files" value={text} onChange={(event) => setText(event.target.value)} />
-      <p role="status">{found.length} files</p>
-      <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
-    </>
-  );
-}
-```
-
-## Rules
-
-- Always say what it searches, with `aria-label` or a `FormLabel`.
-- Use `onChange` for results while people type, and `onSearch` for results after Enter.
-- Set `isLandmark={false}` for a search inside something else, like a list in a panel.
-- Use a `role="status"` for the number of results. The field doesn't know it.
 
 ## Props
 
@@ -197,15 +201,50 @@ export function FileSearch({ files }: { files: string[] }) {
 
 It also takes the other props of [Input](/components/input) and of an HTML input.
 
-## Keyboard and screen readers
+## Basic usage
 
-| Key | What it does |
-|-----|--------------|
-| Enter | Searches |
-| Escape | Empties the field. A dialog around it stays open. |
+A list that gets shorter while people type. The line above it says how many are left.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { SearchField } from '@superuikit/components';
+
+export function FileSearch({ files }: { files: string[] }) {
+  const [text, setText] = useState('');
+  const found = files.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
+  return (
+    <>
+      <SearchField aria-label="Search files" value={text} onChange={(event) => setText(event.target.value)} />
+      <p role="status">{found.length} files</p>
+      <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always say what it searches, with `aria-label` or a `FormLabel`.
+- Use `onChange` for results while people type, and `onSearch` for results after Enter.
+- Set `isLandmark={false}` for a search inside something else, like a list in a panel.
+- Use a `role="status"` for the number of results. The field doesn't know it.
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter` | Searches |
+| `Escape` | Empties the field. A dialog around it stays open. |
+
+## Accessibility implementation
 
 - The field is a `searchbox` in an element with `role="search"`. Both have the same name.
 - On a phone, the Enter key says that it searches.
+
+## Related tokens
+
+It uses the tokens of [Input](/components/input?tab=code#related-tokens).
 
 ## Known limits
 

@@ -3,7 +3,7 @@ import { Checkbox } from '../../../../packages/components/src/Checkbox';
 import { nothing, type MeasureDrawing } from '../components/Anatomy/types';
 
 export default {
-  scale: 'large',
+  scale: 'xlarge',
   show: () => (
     <Checkbox checked onChange={nothing}>
       Email me

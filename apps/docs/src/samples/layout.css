@@ -1,0 +1,30 @@
+/* A layout is as high as the screen. In a picture of one, it is only as high as this. */
+.docs-layout-page.superui-layout {
+  min-block-size: var(--size-container-xsmall);
+}
+
+/* The layout follows the screen, and a picture of a phone is narrower than that. */
+.docs-layout-phone.superui-layout {
+  grid-template-areas:
+    'header'
+    'sidebar'
+    'content';
+  grid-template-rows: auto auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The screen of a phone, and a wide one drawn small. */
+.docs-layout-screen {
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+}
+
+.docs-layout-screen--wide > * {
+  zoom: 0.45;
+}
+
+.docs-layout-text {
+  max-inline-size: calc(2 * var(--size-column-medium));
+  margin-inline: auto;
+}

@@ -7,64 +7,47 @@ keywords: [one-time code, otp, verification code, two-factor]
 hide_title: true
 ---
 
-import { useEffect, useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage, FieldGroup } from '../../../../packages/components/src/FormControl';
-import { PinCode } from '../../../../packages/components/src/PinCode';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const Code = () => {
-  const [value, setValue] = useState('');
-  const [state, setState] = useState('typing');
-  useEffect(() => {
-    if (state !== 'checking') return;
-    const timer = setTimeout(() => {
-      setState(value === '246810' ? 'right' : 'wrong');
-      if (value !== '246810') setValue('');
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, [state, value]);
-  return (
-    <FormControl id="pin-demo" invalid={state === 'wrong'}>
-      <FormLabel>Code from your message</FormLabel>
-      <PinCode
-        length={6}
-        value={value}
-        onChange={(next) => { setValue(next); setState('typing'); }}
-        onComplete={() => setState('checking')}
-        loading={state === 'checking'}
-        readOnly={state === 'checking'}
-        positive={state === 'right'}
-      />
-      <FormErrorMessage>That code doesn't match. Try again.</FormErrorMessage>
-    </FormControl>
-  );
-};
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  CheckingCode,
+  MessageCode,
+  NarrowSignIn,
+  pinStates,
+  WideSignIn,
+} from '@site/src/samples/pin-code';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <Code />
-</Demo>
+<Sample isNarrow>
+  <MessageCode />
+</Sample>
 
-The right code here is 246810.
+**Common alternative names**
 
-## When to use
+One-time code, verification code, OTP field, security code
+
+## Anatomy
+
+One box for each digit.
+
+## Usage
+
+People type one digit after the other, and the next box is ready by itself. The right code in the example is 246810.
+
+### When to use
 
 - People copy a short code from a message or an app.
 - The code always has the same number of digits.
 
-## When to use something else
+### When to use something else
 
-| Situation | Use |
+| Need | Use |
 |-----------|-----|
 | Letters in the code, or a changing length | [Input](/components/input) |
 | A password | [Input](/components/input), which can show the password |
@@ -72,15 +55,40 @@ The right code here is 246810.
 
 ## Behavior
 
+### States
+
+<NamedSamples columns={2} items={pinStates} />
+
+| State | What people see |
+|-------|-----------------|
+| **Empty** | Plain boxes with a thin outline, and a small circle in each. |
+| **Filled** | A digit in each box. |
+| **Typing** | A thick outline around the box where the next digit goes. |
+| **Reached with a keyboard** | A blue ring outside one box. |
+| **Error** | All boxes have a red outline, with one message below. |
+| **Success** | All boxes have a green outline. |
+| **Read-only** | Gray boxes with a thin outline and normal digits. |
+| **Disabled** | Gray boxes with faded digits and no outline. |
+
+### Loading
+
+A spinner after the last box says that you are checking the code. People can't change it in the meantime.
+
+<Sample isNarrow>
+  <CheckingCode />
+</Sample>
+
+### Width
+
+Each box is as wide as it is high. When there isn't enough room, all boxes get narrower.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
+
 ### Automatic check
 
 People don't have to look for a button. Show that you're checking, then say how it went.
-
-<Demo>
-  <PinCode defaultValue="1234" loading readOnly />
-  <PinCode defaultValue="1234" positive />
-  <PinCode defaultValue="1234" error />
-</Demo>
 
 ### New code
 
@@ -88,7 +96,7 @@ Say where you sent it, and offer to send another one.
 
 ## Best practices
 
-- **Don't hide a code from a message.** Dots are for a secret that people know by heart.
+- **Hide only a secret that people know by heart.** Leave a code from a message in sight.
 - **Don't empty the boxes without saying why.** Show a message too.
 
 ## Accessibility
@@ -96,6 +104,22 @@ Say where you sent it, and offer to send another one.
 - **Phones can fill in the code** from a message, and pasting works from any box.
 - **People can go back with the arrow keys** and fix one digit.
 - **Give people enough time,** and an easy way to get a new code.
+
+## Examples
+
+The same sign-in on two screens. On the narrow one, six boxes still fit in one row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSignIn />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSignIn />
+</Sample>
 
 ## Related components
 
@@ -106,66 +130,105 @@ Say where you sent it, and offer to send another one.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-One box for each digit.
+### Sizes
 
-## Sizes
+Many boxes get narrower on a narrow screen. Their height stays.
 
-<SpecTable
-  label="Size"
-  rows={{
-    XSmall: '.superui-pincode.superui-pincode--xsmall',
-    Small: '.superui-pincode.superui-pincode--small',
-    Medium: '.superui-pincode.superui-pincode--medium',
-    Large: '.superui-pincode.superui-pincode--large',
-  }}
-  columns={{
-    Width: '.superui-pincode__input => inline-size',
-    Height: '.superui-pincode__input => block-size',
-    'Font size': '.superui-pincode__input => font-size',
-    Corners: '.superui-pincode__input => border-radius',
-  }}
-/>
+### Timing
 
-## Colors
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+### Colors by state
 
 <SpecTable
   label="State"
   rows={{
-    'Empty or filled': '.superui-pincode',
+    Enabled: '.superui-pincode',
     Success: '.superui-pincode.superui-pincode--positive',
     Error: '.superui-pincode.superui-pincode--error',
   }}
   columns={{
-    Border: '.superui-pincode__input => border-color',
+    Outline: '.superui-pincode__input => border-color',
     Text: '.superui-pincode__input => color',
     Background: '.superui-pincode__input => background-color',
   }}
 />
 
-## Tokens
+A read-only or disabled code has the colors of an [input](/components/input?tab=specs).
 
-<TokenTable />
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, for all boxes together |
+| **Box** | Its place, such as "Digit 1 of 6" |
+| **Description** | The error, then the hint |
+| **Checking** | "Checking the code", when it starts |
+| **Wrong or right** | The message below. Without one, "The code is wrong" or "The code is right". |
+| **Spinner and circles** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- Say where the code is, and where you sent it.
-- When a code is wrong, say so and offer a new one.
+Say where the code is, and where you sent it.
 
 | Instead of | Write |
 |------------|-------|
 | Enter OTP | Code from your message |
-| Invalid code | That code doesn't match. Try again. |
+
+## Buttons
+
+Say what people get.
+
+| Instead of | Write |
+|------------|-------|
 | Resend | Send a new code |
+
+## Error messages
+
+When a code is wrong, say so and offer a new one.
+
+| Instead of | Write |
+|------------|-------|
+| Invalid code | That code doesn't match. Try again. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `length` | `number` | `4` | |
+| `value`, `defaultValue` | `string` | | Digits only |
+| `onChange` | `(value: string) => void` | | |
+| `onComplete` | `(value: string) => void` | | The last empty box was filled |
+| `autoAdvance` | `boolean` | `true` | Goes to the next box after a digit |
+| `autoFocus` | `boolean` | `false` | |
+| `name` | `string` | | Sends the code with a form |
+| `mask` | `boolean` | `false` | Dots in place of digits |
+| `placeholder` | `string` | `'○'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `error`, `positive` | `boolean` | From `FormControl` | Red or green outlines |
+| `loading` | `boolean` | `false` | Spinner after the last box |
+| `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
+| `preloading` | `boolean` | `false` | Gray shape while the page loads |
+| `labels` | `Partial<PinCodeLabels>` | | `code`, `digit`, `checking`, `wrong`, `right` |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the wrapper |
+
+## Basic usage
+
+The code is checked when the last digit is in. A wrong one empties the boxes, and the message says why.
 
 ```tsx
 import { useState } from 'react';
@@ -204,40 +267,31 @@ export function CodeField({ check }: { check: (code: string) => Promise<boolean>
 }
 ```
 
-## Rules
+### Rules
 
 - Use `readOnly` with `loading` while you check. `disabled` would take the focus away.
 - Empty the value after a wrong code. The cursor goes back to the first box.
 - Use `autoFocus` only on a page that is about the code.
 - Never write the code to a log or into an address.
 
-## Props
+## Keyboard interaction
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `length` | `number` | `4` | |
-| `value`, `defaultValue` | `string` | | Digits only |
-| `onChange` | `(value: string) => void` | | |
-| `onComplete` | `(value: string) => void` | | The last empty box was filled |
-| `autoAdvance` | `boolean` | `true` | Goes to the next box after a digit |
-| `autoFocus` | `boolean` | `false` | |
-| `name` | `string` | | Sends the code with a form |
-| `mask` | `boolean` | `false` | Dots in place of digits |
-| `placeholder` | `string` | `'○'` | |
-| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
-| `error`, `positive` | `boolean` | From `FormControl` | Red or green outlines |
-| `loading` | `boolean` | `false` | Spinner after the last box |
-| `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
-| `preloading` | `boolean` | `false` | Grey shape while the page loads |
-| `labels` | `Partial<PinCodeLabels>` | | `code`, `digit`, `checking`, `wrong`, `right` |
-| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
-| `className` | `string` | | |
-| `ref` | `Ref` | | Points to the wrapper |
+| Key | Action |
+|-----|--------|
+| A digit | Fills the box and goes to the next one |
+| `Left arrow`, `Right arrow` | Goes to the box before or after |
+| `Backspace` | Empties the box. In an empty one, goes back and empties that. |
+| `Command V` or `Ctrl V` | Pastes the whole code, from any box |
 
-## Keyboard and screen readers
+## Accessibility implementation
 
 - The boxes are a group with the name of the `FormLabel`. Each one is called "Digit 1 of 6", and so on.
 - Checking is announced. Wrong and right are announced too, unless a `FormControl` around it has a message for that.
+- The first box has `autocomplete="one-time-code"`, so phones can fill in the code.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

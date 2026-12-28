@@ -7,37 +7,49 @@ keywords: [text field, text box, search, password]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { FormControl, FormLabel, FormHelperText, FormErrorMessage } from '../../../../packages/components/src/FormControl';
-import { Input } from '../../../../packages/components/src/Input';
-import { SearchIcon } from '@superuikit/icons/SearchIcon';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexDirection: 'column', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}><div style={{maxWidth: 'var(--size-container-medium)', width: '100%'}}>{children}</div></div>
-);
-
-export const Search = (props) => {
-  const [text, setText] = useState('Budget');
-  return <Input aria-label="Find a file" clearable leftElement={<SearchIcon />} value={text} onChange={(e) => setText(e.target.value)} {...props} />;
-};
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  FileSearch,
+  inputLoading,
+  inputStates,
+  LongTitle,
+  NameField,
+  NarrowSignUp,
+  PasswordField,
+  PriceField,
+  WideSignUp,
+} from '@site/src/samples/input';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo>
-  <FormControl><FormLabel>Full name</FormLabel><Input autoComplete="name" /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <NameField />
+</Sample>
 
-## When to use
+**Common alternative names**
 
-The answer fits on one line, and people know it by heart.
+Text field, text box, text input, single-line field
 
-## When to use something else
+## Anatomy
+
+A box people type in. An icon can sit at either end, and a Clear or Show button at the far end. The label and the hint come from the [form field](/components/form-field) around it.
+
+## Usage
+
+An input takes a short answer that people type themselves.
+
+### When to use
+
+- The answer fits on one line.
+- People know it by heart, like their name or email.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -46,44 +58,113 @@ The answer fits on one line, and people know it by heart.
 | Type a date or a code with a fixed shape | [Input mask](/components/input-mask) |
 | Enter a phone number | [Phone input](/components/phone-input) |
 
-## Behavior
+### Use cases
 
-### Clear button
+#### Clear button
 
 A clear button shows up as soon as there is text.
 
-<Demo><Search /></Demo>
+<Sample isNarrow>
+  <FileSearch />
+</Sample>
 
-### Password
+#### Password
 
-<Demo>
-  <FormControl><FormLabel>Password</FormLabel><Input type="password" autoComplete="current-password" revealable defaultValue="blue-lake-9" /></FormControl>
-</Demo>
+A password shows as dots. A button lets people check what they typed.
 
-### Loading
+<Sample isNarrow>
+  <PasswordField />
+</Sample>
 
-People can keep typing while it loads.
-
-<Demo><Search loading /></Demo>
-
-### Leading and trailing content
+#### Leading and trailing content
 
 A sign before or after the text saves a question.
 
-<Demo>
-  <FormControl><FormLabel>Price</FormLabel><Input leftElement="€" inputMode="decimal" defaultValue="24" /></FormControl>
-</Demo>
+<Sample isNarrow>
+  <PriceField />
+</Sample>
+
+## Behavior
+
+### States
+
+<NamedSamples columns={2} items={inputStates} />
+
+| State | What people see |
+|-------|-----------------|
+| **Empty** | A plain field with a thin outline. |
+| **Filled** | The same field, with normal text. |
+| **Hover** | The field stays the same. Only the mouse pointer changes. |
+| **Typing** | A thick outline on the edge of the field. |
+| **Reached with a keyboard** | A blue ring outside the field. |
+| **Error** | A red outline, with a message below that says what to do. |
+| **Success** | A green outline. Use it only when people wonder if their answer works. |
+| **Read-only** | A gray field with a thin outline and normal text. People can read and copy it. |
+| **Disabled** | A gray field with faded text and no outline. People can't reach it with a keyboard. |
+
+### Loading
+
+A spinner at the end shows that the field is busy. After that, a check mark says that it worked, and a cross that it didn't.
+
+<NamedSamples columns={2} items={inputLoading} />
+
+People can keep typing while it loads. A cross alone doesn't say what is wrong, so add an error message.
+
+### Width
+
+An input is as wide as the space it is in. Put it in a narrower space when the answer is short.
+
+### Wrapping and truncation
+
+Text never goes to a second line. The end is cut off, and people have to scroll inside the field.
+
+<Sample isPhone>
+  <LongTitle />
+</Sample>
+
+### Touch targets
+
+Use the medium size or larger on phones. Small fields are hard to tap.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
 
 ## Best practices
 
-- **Put anything people need below the field.** Gray example text disappears when they start typing.
-- **Use the medium size or larger on phones.** Small fields are hard to tap.
-- **Use a textarea for long text.** An input cuts it off at the end, and people have to scroll inside it.
+- **Give every field a name that stays**, and mark what people can skip. [Form field](/components/form-field) shows how.
+- **Show one message at a time**, with all that is wrong in it. That is on the same page.
+- **Put two fields side by side at most** on a phone. More only fit when their words are short.
+
+### Purpose
+
+### Placement
+
+### Signs and buttons
+
+### Feedback
 
 ## Accessibility
 
 - **Always give it a name people can see.** Use a [form field](/components/form-field).
 - **Let the browser help.** Say what kind of answer it is, and phones show the right keys and fill it in.
+- **Keep rules out of the gray example text.** It is pale, and gone once people type.
+
+## Examples
+
+The same sign-up on two screens. On the wide one, two short fields share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSignUp />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSignUp />
+</Sample>
 
 ## Related components
 
@@ -95,48 +176,27 @@ A sign before or after the text saves a question.
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A box people type in. An icon can sit at either end, and a Clear or Show button at the far end. The label and the hint come from the [form field](/components/form-field) around it.
+### Sizes
 
-## Sizes
+The cross of the Clear button is as large as the other icons. In compact density, both sit 12px from the edge.
 
-<SpecTable
-  label="Size"
-  rows={{
-    XSmall: '.superui-input.superui-input--xsmall',
-    Small: '.superui-input.superui-input--small',
-    Medium: '.superui-input.superui-input--medium',
-    Large: '.superui-input.superui-input--large',
-  }}
-  columns={{
-    Height: 'block-size',
-    'Side padding': 'padding-inline',
-    'Font size': 'font-size',
-    'Line height': 'line-height',
-    Corners: 'border-radius',
-  }}
-/>
+### Timing
 
-The cross of the Clear button is as large as the other icons. Both sit 16px from the edge, or 12px in compact density.
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+| **Focus ring and thick outline** | At once |
 
-<SpecTable
-  label="Part"
-  rows={{
-    Icon: '.superui-input__element svg',
-    'Clear icon': '.superui-input-wrapper .superui-input__buttons .superui-button svg',
-  }}
-  columns={{
-    Size: 'inline-size',
-  }}
-/>
+## Type and color
 
-## Colors
+### Colors by state
 
 <SpecTable
   label="State"
   rows={{
-    'Empty or filled': '.superui-input',
+    Enabled: '.superui-input',
     Hover: '.superui-input:hover',
     Success: '.superui-input.superui-input--positive',
     Error: '.superui-input[aria-invalid="true"]',
@@ -146,87 +206,45 @@ The cross of the Clear button is as large as the other icons. Both sit 16px from
   columns={{
     Text: 'color',
     Background: 'background-color',
-    Border: 'border-color',
+    Outline: 'border-color',
   }}
 />
 
-## States
+The thick outline while typing is 2px, and covers the thin one, so nothing moves. In a field with an error or a success it stays red or green. The focus ring is outside the field.
 
-| State | Look |
-|-------|------|
-| Clicked or typing | 2px outline in the accent color |
-| Reached with Tab | Focus ring outside the field |
-| Error, success | Red or green outline |
-| Read-only | Gray, thin outline, normal text |
-| Disabled | Gray, no outline, faint text |
+## Screen readers
 
-`loading` replaces `complete`, which replaces `incomplete`, which replaces `rightElement`.
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Name** | The label. It adds "(optional)" or "(read only)" when that is true. |
+| **Role** | A text field. A password says that it is one. |
+| **Value** | What people typed |
+| **Description** | The error, then the hint |
+| **Clear button** | "Clear input" |
+| **Show button** | "Show password", and whether it is pressed |
+| **Loading** | "Loading", at the end of the description |
+| **Icon, sign, check mark and cross** | Nothing. Say it in the label or a message. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 Use one to three words for the name. Leave out "Enter your".
 
-- Capitalize only the first word, and leave off the colon.
-- Put an example in the hint, like "mia@example.com".
+Capitalize only the first word, and leave off the colon.
 
 | Instead of | Write |
 |------------|-------|
 | Please enter your full name | Full name |
 | E-mail address: | Email |
 
+## Hints
+
+Put an example in the hint, like {'"mia@example.com"'}.
+
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { FormControl, FormHelperText, FormLabel, Input } from '@superuikit/components';
-
-export function EmailField() {
-  return (
-    <FormControl id="email" required>
-      <FormLabel>Email</FormLabel>
-      <Input type="email" name="email" autoComplete="email" />
-      <FormHelperText>We'll send your receipt here.</FormHelperText>
-    </FormControl>
-  );
-}
-```
-
-## Rules
-
-- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
-- Set `type`, `autoComplete` and `inputMode`, so phones show the right keys.
-- Never put a button in `leftElement` or `rightElement`. They are hidden from screen readers. Join a button with `FieldGroup`.
-
-## Examples
-
-### Search
-
-```tsx
-<Input
-  aria-label="Find a file"
-  leftElement={<SearchIcon />}
-  clearable
-  loading={isSearching}
-  value={query}
-  onChange={(e) => setQuery(e.target.value)}
-/>
-```
-
-### Password
-
-```tsx
-<Input type="password" autoComplete="current-password" revealable />
-```
 
 ## Props
 
@@ -248,11 +266,76 @@ export function EmailField() {
 
 Other `<input>` attributes go to the input.
 
-## Keyboard and screen readers
+## Basic usage
 
-- The clear and show password buttons come after the field in the tab order. Clearing keeps the focus in the field.
+A required email field. Phones show the right keys, and the browser can fill it in.
+
+```tsx
+import '@superuikit/tokens/css';
+import { FormControl, FormHelperText, FormLabel, Input } from '@superuikit/components';
+
+export function EmailField() {
+  return (
+    <FormControl id="email" required>
+      <FormLabel>Email</FormLabel>
+      <Input type="email" name="email" autoComplete="email" />
+      <FormHelperText>We'll send your receipt here.</FormHelperText>
+    </FormControl>
+  );
+}
+```
+
+### How it works
+
+`loading` replaces `complete`, which replaces `incomplete`, which replaces `rightElement`.
+
+### Rules
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Set `type`, `autoComplete` and `inputMode`, so phones show the right keys.
+- Never put a button in `leftElement` or `rightElement`. They are hidden from screen readers. Join a button with `FieldGroup`.
+
+## Variants
+
+### Search with a clear button
+
+```tsx
+<Input
+  aria-label="Find a file"
+  leftElement={<SearchIcon />}
+  clearable
+  loading={isSearching}
+  value={query}
+  onChange={(e) => setQuery(e.target.value)}
+/>
+```
+
+### Password that people can show
+
+```tsx
+<Input type="password" autoComplete="current-password" revealable />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves focus to the field, then to the clear or show password button |
+| `Enter` | In the field, sends the form. On a button, presses it. |
+| `Space` | Presses the clear or show password button |
+
+Clearing keeps the focus in the field.
+
+## Accessibility implementation
+
+- The clear and show password buttons come after the field in the tab order.
 - The show password button keeps its name, and says whether it is pressed.
 - While loading, the description ends with "Loading".
+- `leftElement` and `rightElement` have `aria-hidden`.
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

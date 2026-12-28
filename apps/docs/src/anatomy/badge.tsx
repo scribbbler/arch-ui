@@ -10,11 +10,16 @@ export default [
     scale: 'large',
     show: () => <Badge variant="success">Active</Badge>,
     parts: [
-      { name: 'Container', need: 'required', use: 'Its color fits the message.', find: '.superui-badge' },
+      {
+        name: 'Container',
+        need: 'required',
+        use: 'Its color fits the message.',
+        find: '.superui-badge',
+      },
       {
         name: 'Label',
-        need: 'required',
-        use: 'A short word or a count.',
+        need: 'optional',
+        use: 'A short word or a count. A dot has none.',
         find: '.superui-badge',
         side: 'bottom',
         outline: 'words',
@@ -41,7 +46,13 @@ export default [
         side: 'bottom',
         isGroup: true,
       },
-      { name: 'Count', need: 'optional', use: 'Says how many things are new.', find: '.superui-badge', side: 'end' },
+      {
+        name: 'Count',
+        need: 'optional',
+        use: 'Says how many things are new.',
+        find: '.superui-badge',
+        side: 'end',
+      },
     ],
   },
 ] satisfies AnatomyData;

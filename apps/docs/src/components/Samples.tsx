@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import { Box } from '../../../../packages/components/src/Box';
+import { Button, type ButtonProps } from '../../../../packages/components/src/Button';
 import { Grid } from '../../../../packages/components/src/Grid';
 import { Label } from '../../../../packages/components/src/Label';
 import { Stack } from '../../../../packages/components/src/Stack';
@@ -48,6 +49,31 @@ export function NamedSamples({
         ))}
       </Grid>
     </Box>
+  );
+}
+
+/** A button that opens something over the page, such as a dialog, a sheet or a tour. */
+export function OpenSample({
+  label,
+  kind = 'secondary',
+  size,
+  children,
+}: {
+  label: string;
+  kind?: ButtonProps['kind'];
+  /** Small in a table of types. */
+  size?: ButtonProps['size'];
+  /** `(isOpen, close) => <Dialog isOpen={isOpen} onClose={close}>…</Dialog>` */
+  children: (isOpen: boolean, close: () => void) => React.ReactNode;
+}): React.ReactElement {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind={kind} size={size} onClick={() => setIsOpen(true)}>
+        {label}
+      </Button>
+      {children(isOpen, () => setIsOpen(false))}
+    </>
   );
 }
 

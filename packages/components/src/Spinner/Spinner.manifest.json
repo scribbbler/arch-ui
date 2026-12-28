@@ -27,7 +27,7 @@
     "labels": {
       "type": "Partial<SpinnerLabels>",
       "default": "{ loading: 'Loading' }",
-      "description": "Override default labels for internationalisation. SpinnerLabels: { loading: string }. The labels.loading value is used as the aria-label default; an explicit aria-label prop takes precedence."
+      "description": "Your own words, for example in another language. SpinnerLabels: { loading: string }. The labels.loading value is used as the aria-label default; an explicit aria-label prop takes precedence."
     },
     "className": {
       "type": "string",
@@ -44,8 +44,8 @@
   "usage": {
     "do": [
       "Always provide a meaningful aria-label when the default 'Loading' is not descriptive enough.",
-      "Use the large size for full-page loading and xsmall or small inside buttons or tight containers.",
-      "Pair with VisuallyHidden text if you need visible copy alongside the spinner."
+      "Use the large size for full-page loading, and xsmall or small in tight places. A Button shows its own spinner with isLoading.",
+      "Put visible words next to the spinner when the wait is long, and give the spinner the same words as its aria-label."
     ],
     "dont": [
       "Do not use a Spinner for progress that can be quantified — use ProgressBar instead.",

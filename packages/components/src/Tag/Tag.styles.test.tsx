@@ -20,6 +20,24 @@ const themes: Theme[] = ['light', 'dark'];
 const variants: TagVariant[] = ['neutral', 'primary', 'info', 'success', 'warning', 'danger'];
 
 describe('Tag styles', () => {
+  it('has an area to press around its cross that reaches the edges of the tag', () => {
+    render(<Tag size="medium" onRemove={() => undefined}>Design</Tag>);
+    const cross = screen.getByRole('button');
+    expect(resolveStyle(cross, 'position')).toBe('static');
+    expect(resolveStyle(cross, 'inset-block', [], '::before')).toBe('calc(-1 * var(--border-width-default))');
+    expect(resolveStyle(cross, 'inline-size', [], '::before')).toContain('var(--tag-padding-x-large)');
+  });
+
+  it('is as high as a finger needs in the large size, with and without a cross', () => {
+    const more = 'calc((var(--tag-height-large) - var(--size-target-minimum)) / 2 - var(--border-width-default))';
+    render(<><Tag clickable size="large" onClick={() => undefined}>One</Tag><Tag clickable size="large" onClick={() => undefined} onRemove={() => undefined}>Two</Tag><Tag clickable onClick={() => undefined}>Three</Tag></>);
+    const [one, two, cross, three] = screen.getAllByRole('button');
+    expect(resolveStyle(one, 'inset-block', [], '::after')).toBe(more);
+    expect(resolveStyle(two, 'inset-block', [], '::before')).toBe(more);
+    expect(resolveStyle(cross, 'inset-block', [], '::before')).toBe(more);
+    expect(resolveStyle(three, 'inset-block', [], '::after')).toBe('');
+  });
+
   it('has a height, side padding, and rounded corners', () => {
     render(<Tag data-testid="tag">Design</Tag>);
     const tag = screen.getByTestId('tag');

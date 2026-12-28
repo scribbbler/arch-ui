@@ -1,0 +1,5 @@
+/* Things below each other, each with a tip under it. */
+.docs-tips {
+  display: grid;
+  gap: var(--spacing-component-medium);
+}

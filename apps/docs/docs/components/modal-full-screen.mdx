@@ -7,71 +7,78 @@ keywords: [takeover, full-screen dialog]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
-import { Input } from '../../../../packages/components/src/Input';
-import { Modal, ModalBody, ModalFooter, ModalHeader } from '../../../../packages/components/src/Modal';
-import { OverlayCloseButton } from '../../../../packages/components/src/OverlayCloseButton';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const EditArticle = ({size = 'medium', label}) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [name, setName] = useState('Five quiet lakes');
-  const close = () => { setIsOpen(false); setName('Five quiet lakes'); };
-  return (
-    <>
-      <Button kind="secondary" onClick={() => setIsOpen(true)}>{label}</Button>
-      <Modal isOpen={isOpen} onClose={close} size={size} hasUnsavedChanges={name !== 'Five quiet lakes'}>
-        <ModalHeader onClose={close}>Edit article</ModalHeader>
-        <ModalBody>
-          <FormControl><FormLabel>Title</FormLabel><Input value={name} onChange={(event) => setName(event.target.value)} /></FormControl>
-        </ModalBody>
-        <ModalFooter>
-          <OverlayCloseButton />
-          <Button onClick={close}>Save article</Button>
-        </ModalFooter>
-      </Modal>
-    </>
-  );
-};
+import { Sample } from '@site/src/components/Samples';
+import { EditArticle, YearlyReport } from '@site/src/samples/modal-full-screen';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><EditArticle size="full" label="Edit on a full screen" /></Demo>
+<Sample isRow>
+  <EditArticle />
+</Sample>
+
+**Common alternative names**
+
+Full-screen dialog, takeover, focus mode
+
+## Anatomy
+
+The same parts as a [modal](/components/modal): a title with a Close button, a body that scrolls, and a footer. The footer holds the main button.
+
+## Usage
 
 Use it for work that needs all the space, or on a phone, where a small panel would be cramped.
 
-## When to use
+### When to use
 
 - The task takes several minutes, such as writing an article.
 - There is something large to look at, such as a photo or a map.
 
-For less, use the usual [Modal](/components/modal). To keep the page in sight, use a [Drawer](/components/drawer).
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A shorter task | [Modal](/components/modal) |
+| Keep the page in sight | [Drawer](/components/drawer) |
 
 ## Behavior
 
-- **Always give it a title and a cross.** Nothing of the page is left to click on, so people need to see the way back.
-- **Keep the main button in reach.** It stays at the bottom while the rest scrolls.
-- **Ask before work is lost.** Change the name in the example, then press the cross.
+### Wrapping and truncation
+
+A long title goes on in the next line. The title and the main button stay in view while the rest scrolls.
+
+### Motion
+
+It fades in and moves up a little, like a [modal](/components/modal). With less motion on their device, people see it at once.
+
+### Unsaved changes
+
+Change the name in the example, then press the cross. It asks before work is lost.
 
 ## Best practices
 
+- **Put the main button last.** You set the order yourself, and a phone keeps it. [Button](/components/button#order-of-the-buttons) has the order for other places.
 - **Expect people to press the back button of the browser.** They can think they are on a new page. That leaves the page behind it.
 
 ## Accessibility
 
 - Escape works here too, and also asks first.
 - With large text, less fits between the title and the buttons. Keep the title short.
+
+## Examples
+
+### Yearly report
+
+A long text gets the whole screen. After saving, the page shows what is new.
+
+<Sample>
+  <YearlyReport />
+</Sample>
 
 ## Related components
 
@@ -84,7 +91,11 @@ For less, use the usual [Modal](/components/modal). To keep the page in sight, u
 
 It is a [Modal](/components/modal) that fills the window, so its text and colors are the same.
 
-## Sizes
+## Metrics
+
+### Sizes
+
+It covers the whole window.
 
 <SpecTable
   label="Part"
@@ -102,31 +113,51 @@ It is a [Modal](/components/modal) that fills the window, so its text and colors
   }}
 />
 
-## Tokens
+### Timing
 
-It uses the tokens of [Modal](/components/modal?tab=specs#tokens).
+| What | How long |
+|------|----------|
+| **Opening** | 200ms |
+| **Closing** | At once |
 
-<TokenTable />
+## Screen readers
+
+The same as [Modal](/components/modal?tab=specs#screen-readers): the title names it, and it is a dialog.
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Titles
 
 - **Title it after the task:** "New article", "Photo of the house".
 - **Keep the title short.** With large text, less fits between it and the buttons.
-- **Repeat the task in the main button,** and say what is lost when you ask before closing.
 
 | Instead of | Write |
 |------------|-------|
 | Editor | New article |
-| Done | Save article |
-| Are you sure? | Leave without saving? |
+
+## Button labels
+
+Repeat the task in the main button.
+
+## Question before closing
+
+Say what is lost when you ask before closing. The built-in question does that already.
+
+| Instead of | Write |
+|------------|-------|
+| Are you sure? | Discard your changes? |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+It is [Modal](/components/modal) with `size="full"`. All its props work, except that `placement` changes nothing.
+
+## Basic usage
+
+An article that asks before it closes.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -153,18 +184,28 @@ export function WriteArticle({ isOpen, isChanged, onClose, onSave }: WriteArticl
 }
 ```
 
-## Rules
+### Rules
 
 - Always use `ModalHeader` with `onClose`, and `ModalFooter` for the main action.
 - A `<form>` can go around `ModalBody` and `ModalFooter`. The buttons still stay in view.
 
-## Props
+## Keyboard interaction
 
-It is [Modal](/components/modal) with `size="full"`. All its props work, except that `placement` changes nothing.
+The keys are the same as in [Modal](/components/modal?tab=code#keyboard-interaction).
 
-## Keyboard and screen readers
+| Key | Action |
+|-----|--------|
+| `Escape` | Closes it, or asks first with `hasUnsavedChanges` |
 
-The same as [Modal](/components/modal).
+## Accessibility implementation
+
+The same as [Modal](/components/modal?tab=code#accessibility-implementation).
+
+## Related tokens
+
+It uses the tokens of [Modal](/components/modal?tab=code#related-tokens).
+
+<TokenTable />
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">

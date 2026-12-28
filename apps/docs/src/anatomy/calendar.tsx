@@ -4,7 +4,9 @@ import type { AnatomyData } from '../components/Anatomy/types';
 
 export default [
   {
-    show: () => (
+    show: () => <Calendar aria-label="Meeting date" defaultValue={new Date(2026, 2, 14)} />,
+    /* Above the month, the choices would be in the way of a line. */
+    real: () => (
       <Calendar
         aria-label="Meeting date"
         defaultValue={new Date(2026, 2, 14)}
@@ -50,9 +52,8 @@ export default [
       {
         name: 'Quick choices',
         need: 'optional',
-        use: 'Shortcuts to common days.',
+        use: 'Shortcuts to common days, above the month.',
         find: '.superui-datepicker__choices',
-        side: 'start',
       },
     ],
   },

@@ -442,3 +442,44 @@ describe('Tooltip — lines up with an end', () => {
     expect(tip.querySelector('.superui-tooltip__arrow')).not.toBeNull();
   });
 });
+
+describe('Tooltip — when its trigger is hidden', () => {
+  /* What watches the size of the trigger. */
+  let watchers: { target: Element; callback: (entries: { target: Element }[]) => void }[] = [];
+  const setRects = (count: number) => {
+    const trigger = screen.getByRole('button', { hidden: true });
+    trigger.getClientRects = () => ({ length: count }) as DOMRectList;
+    act(() => watchers.filter(({ target }) => target === trigger).forEach(({ callback }) => callback([{ target: trigger }])));
+  };
+  beforeEach(() => {
+    watchers = [];
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(private callback: () => void) {}
+      observe(target: Element) { watchers.push({ target, callback: this.callback }); }
+      disconnect() { watchers = watchers.filter(({ callback }) => callback !== this.callback); }
+    });
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('closes when people opened it', () => {
+    const onOpenChange = vi.fn();
+    render(<Tooltip content="Tip" onOpenChange={onOpenChange}><button>Share</button></Tooltip>);
+    fireEvent.mouseEnter(screen.getByRole('button'));
+    act(() => { vi.advanceTimersByTime(1000); });
+    setRects(1);
+    expect(screen.getByRole('tooltip')).toHaveClass('superui-tooltip--visible');
+    setRects(0);
+    expect(screen.getByRole('tooltip')).toHaveClass('superui-tooltip--hidden');
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+  });
+
+  it('hides when the app opened it, and comes back with the trigger', () => {
+    const onOpenChange = vi.fn();
+    render(<Tooltip content="Tip" isOpen onOpenChange={onOpenChange}><button>Share</button></Tooltip>);
+    setRects(0);
+    expect(screen.getByRole('tooltip')).toHaveClass('superui-tooltip--hidden');
+    expect(onOpenChange).not.toHaveBeenCalled();
+    setRects(1);
+    expect(screen.getByRole('tooltip')).toHaveClass('superui-tooltip--visible');
+  });
+});

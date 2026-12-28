@@ -159,7 +159,7 @@
       "Do not use it for an action people rarely need, or one that is hard to undo.",
       "Do not show two in one corner.",
       "Do not use it when a Button at the top of the list does the same.",
-      "Do not put it in a page that has a ButtonDock."
+      "Do not put it over a ButtonDock. Use within='parent' in the content above the bar."
     ]
   },
   "examples": [

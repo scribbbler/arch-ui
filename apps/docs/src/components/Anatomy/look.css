@@ -30,9 +30,11 @@
   /* Sizes and spaces. Neither red nor blue, as these say what is required and what is optional. */
   --docs-anatomy-size: var(--color-purple-700);
   --docs-anatomy-on-size: var(--color-purple-50);
+  --docs-anatomy-size-on-dark: var(--color-purple-300);
   /* What everything has that is neither required nor optional. */
   --docs-anatomy-mark: var(--docs-anatomy-size);
   --docs-anatomy-on-mark: var(--docs-anatomy-on-size);
+  --docs-anatomy-mark-on-dark: var(--docs-anatomy-size-on-dark);
 
   --docs-anatomy-line-width: var(--border-width-default);
   /* Between a part and its outline. */
@@ -58,6 +60,7 @@
   --docs-anatomy-optional-on-dark: var(--color-blue-700);
   --docs-anatomy-size: var(--color-purple-300);
   --docs-anatomy-on-size: var(--color-purple-900);
+  --docs-anatomy-size-on-dark: var(--color-purple-700);
 }
 
 /* A picture of sizes has quiet names. */

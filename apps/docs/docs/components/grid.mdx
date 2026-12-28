@@ -9,37 +9,44 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Box } from '../../../../packages/components/src/Box';
-import { FlexGrid } from '../../../../packages/components/src/FlexGrid';
-import { Grid, GridItem } from '../../../../packages/components/src/Grid';
-import { Stack } from '../../../../packages/components/src/Stack';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Tile = ({children}) => <Box padding="spacing-component-medium" background="color-background-muted" radius="radius-component-medium">{children}</Box>;
-
-export const things = ['Photos', 'Videos', 'Music', 'Reports', 'Invoices', 'Notes'];
+import { Sample } from '@site/src/components/Samples';
+import { Aligned, Courses, EvenGrid, Folders, LastRows, PlainGrid, Spans } from '@site/src/samples/grid';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Box isContainer><Grid columns={{base: 1, small: 2, medium: 3}} gap="spacing-component-medium">{things.map((name) => <Tile key={name}>{name}</Tile>)}</Grid></Box></Demo>
+<Sample>
+  <Folders />
+</Sample>
 
-Columns that line up. There are fewer on a phone and more on a wide screen.
+**Common alternative names**
 
-## Types
+Column layout, columns, responsive grid
 
-| Type | When to use |
-|------|-------------|
-| **Grid** | Sections of a page have different widths, or you want full control. |
-| **Flex grid** | All things are the same size, like cards. The last row stays tidy. |
+## Usage
 
-## When to use something else
+A grid shows nothing by itself. It only decides how many columns there are and how much space is between them.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Grid** | <PlainGrid /> | Sections of a page have different widths, or you want full control. |
+| **Flex grid** | <EvenGrid /> | All things are the same size, like cards. The last row stays tidy. |
+
+</div>
+
+### When to use
+
+- Things of the same kind stand beside each other, like cards.
+- Parts of a page have to line up with what is above and below them.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -48,17 +55,25 @@ Columns that line up. There are fewer on a phone and more on a wide screen.
 
 ## Behavior
 
+### Breakpoints
+
+There are fewer columns on a phone and more on a wide screen. Read how a page fits every screen in [Layout grids](/foundations/layout-grids).
+
 ### Column span
 
 An item can take several columns, and leave some empty.
 
-<Demo><Box isContainer><Grid columns={{base: 1, small: 6}} gap="spacing-component-medium"><GridItem span={{small: 4}}><Tile>Desk lamp, green</Tile></GridItem><GridItem span={{small: 2}}><Tile>$45</Tile></GridItem><GridItem span={{small: 3}} skip={{small: 3}}><Tile>Two left in stock</Tile></GridItem><GridItem span="full"><Tile>Delivery is included.</Tile></GridItem></Grid></Box></Demo>
+<Sample>
+  <Spans />
+</Sample>
 
 ### Alignment
 
 When one thing is higher than the others, put them at the top, in the middle or at the bottom.
 
-<Demo><Box isContainer><Grid columns={3} gap="spacing-component-medium" align="center"><Tile>Free</Tile><Tile>Team<br/>Five seats<br/>10 GB</Tile><GridItem align="end"><Tile>Pro</Tile></GridItem></Grid></Box></Demo>
+<Sample>
+  <Aligned />
+</Sample>
 
 ### Wide content
 
@@ -68,16 +83,32 @@ Columns never get wider than the grid. Long words go on in the next line, and pi
 
 By default, the last things keep their size. You can also stretch them.
 
-<Demo><Box isContainer><Stack gap="spacing-layout-content-gap"><FlexGrid columns={{base: 1, small: 3}}>{things.slice(0, 5).map((name) => <Tile key={name}>{name}</Tile>)}</FlexGrid><FlexGrid columns={{base: 1, small: 3}} isLastRowFilled>{things.slice(0, 5).map((name) => <Tile key={name}>{name}</Tile>)}</FlexGrid></Stack></Box></Demo>
+<LastRows />
 
 ## Best practices
 
-- **Use fewer columns for text.** It needs at least about 200px.
 - **Hide only what people don't need** on a phone.
+- **Give each thing a number of columns.** Then it starts and ends where the others do, and never in the space between them.
 
 ## Accessibility
 
 Moving an item changes only what people see. Screen readers and the Tab key still follow the code, so don't use it when the order matters.
+
+## Examples
+
+Four courses, each as a card.
+
+### Narrow
+
+<Sample isPhone>
+  <Courses isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Courses />
+</Sample>
 
 ## Related components
 
@@ -88,90 +119,27 @@ Moving an item changes only what people see. Screen readers and the Tab key stil
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A grid shows nothing by itself. It only decides how many columns there are and how much space is between them.
+### Spacing
 
-## Screen sizes
+A grid has no space of its own. You choose how much there is between the columns. A flex grid with a number of columns starts with 16px.
 
-Every prop with `Responsive` takes one value, or a value from each screen size up.
+### Column width
 
-| Name | From | Usually |
-|------|------|---------|
-| `base` | 0 | A phone |
-| `small` | 480px | A big phone, or a phone on its side |
-| `medium` | 600px | A small tablet |
-| `large` | 768px | A tablet |
-| `xlarge` | 1024px | A laptop |
-| `xxlarge` | 1280px | A wide screen |
-
-They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
-
-## Tokens
-
-<TokenTable components="Grid, FlexGrid" />
+A grid has up to 12 columns, and they are all equally wide. Text needs a column of at least about 200px.
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Text in columns
 
-A grid has no words of its own. It decides how much room yours get. Text needs a column of at least about 200px, and items in one row look best with texts of about the same length.
+A grid has no words of its own. It decides how much room yours get. Items in one row look best with texts of about the same length.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { Grid, GridItem } from '@superuikit/components';
-
-export function ProductPage() {
-  return (
-    <Grid columns={{ base: 1, large: 12 }} gap="spacing-layout-content-gap">
-      <GridItem span={8}>About this product</GridItem>
-      <GridItem span={3} skip={1}>Price</GridItem>
-    </Grid>
-  );
-}
-```
-
-On a phone there is one column, so each item takes one.
-
-## Rules
-
-- Start with `base`, and add more columns from a size up.
-- `gap` takes the name of a spacing token.
-- Things that take one column don't need a `GridItem`.
-- Put a wide table in a [Table](/components/table) and code in `<Code block>`. They scroll inside their column.
-
-## Examples
-
-### Equal cards
-
-```tsx
-<FlexGrid columns={{ base: 1, medium: 2, xlarge: 4 }}>
-  {products.map((item) => <ProductCard key={item.id} {...item} />)}
-</FlexGrid>
-```
-
-### Narrow space
-
-```tsx
-<Box isContainer>
-  <Grid columns={{ base: 1, small: 2 }}>…</Grid>
-</Box>
-```
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Grid | `<Grid>` |
-| Flex grid | `<FlexGrid>` |
 
 ### Grid
 
@@ -210,9 +178,82 @@ On a phone there is one column, so each item takes one.
 
 Other HTML attributes go to the root element.
 
-## Keyboard and screen readers
+### Screen sizes
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+They measure the screen. Inside a [Box](/components/box) with `isContainer`, they measure the box.
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Grid, GridItem } from '@superuikit/components';
+
+export function ProductPage() {
+  return (
+    <Grid columns={{ base: 1, large: 12 }} gap="spacing-layout-content-gap">
+      <GridItem span={8}>About this product</GridItem>
+      <GridItem span={3} skip={1}>Price</GridItem>
+    </Grid>
+  );
+}
+```
+
+On a phone there is one column, so each item takes one.
+
+### Rules
+
+- Start with `base`, and add more columns from a size up.
+- `gap` takes the name of a spacing token.
+- Things that take one column don't need a `GridItem`.
+- Put a wide table in a [Table](/components/table) and code in a [`Code`](/foundations/typography) with the prop `block`. They scroll inside their column.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Grid | `<Grid>` |
+| Flex grid | `<FlexGrid>` |
+
+### Equal cards
+
+```tsx
+<FlexGrid columns={{ base: 1, medium: 2, xlarge: 4 }}>
+  {products.map((item) => <ProductCard key={item.id} {...item} />)}
+</FlexGrid>
+```
+
+### Narrow space
+
+```tsx
+<Box isContainer>
+  <Grid columns={{ base: 1, small: 2 }}>…</Grid>
+</Box>
+```
+
+### Stretched last row
+
+```tsx
+<FlexGrid columns={3} isLastRowFilled>
+```
+
+## Accessibility implementation
 
 - They have no role. For a list, set `as="ul"` on `Grid`, and `as="li"` on each `GridItem`.
+
+## Related tokens
+
+<TokenTable components="Grid, FlexGrid" />
 
 ## Known limits
 

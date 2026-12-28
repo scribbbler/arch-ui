@@ -9,87 +9,114 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Tooltip } from '../../../../packages/components/src/Tooltip';
-import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
-import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import PageHeader from '@site/src/components/PageHeader';
-
-{/* Keeps an open tooltip off the text around the sample, above or below the button. */}
-export const Room = ({children}) => <div style={{paddingBlock: 'var(--spacing-component-xlarge)'}}>{children}</div>;
-
-export const Demo = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)', padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const IconTips = () => (
-  <>
-    <Tooltip content="Share this file"><Button kind="secondary" aria-label="Share" startEnhancer={<ShareIcon />} /></Tooltip>
-    <Tooltip content="Delete this file"><Button kind="secondary" aria-label="Delete" startEnhancer={<DeleteIcon />} /></Tooltip>
-  </>
-);
+import { Sample } from '@site/src/components/Samples';
+import { DeliveryTips, IconTips, NewCalendar, NoteToolbar } from '@site/src/samples/tooltip';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><IconTips /></Demo>
+<Sample isRow>
+  <IconTips />
+</Sample>
+
+**Common alternative names**
+
+Hint, hover text, info tip
+
+## Anatomy
+
+A small dark box with a few words, beside its anchor. An arrow and a Close button are optional.
+
+## Usage
 
 Use a tooltip to explain a button that has only an icon, or to add a small detail.
 
-## When to use
+### When to use
 
 - An icon alone might not be clear.
 - A short extra helps some people, and nobody needs it.
 
-## When to use something else
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | Something people must know | Words on the page |
 | A link or a button inside | [Popover](/components/popover) |
 | Help with a field | The hint of the [field](/components/input) |
-| To show something new | [Tour](/components/tour) |
+| To show several new things | [Tour](/components/tour) |
+| To say that something worked | [Toast](/components/toast) |
+
+### Use cases
+
+#### New features
+
+Your app can open a tooltip before anybody asks. Give it a close button, and show it once. Press "Show the tip" to see one.
+
+<Sample isRow>
+  <NewCalendar />
+</Sample>
+
+For more than one step, use a [tour](/components/tour).
 
 ## Behavior
 
-### Useful text
+### Wrapping and truncation
 
-If the button says "Share", the tooltip can say with whom. Repeating the same word helps nobody.
+Long words go on in the next line. Nothing is cut off.
+
+### Motion
+
+It waits a moment before it opens, so it doesn't flash when people pass by. Then it fades in.
+
+### Breakpoints
+
+On a phone, people hold the button to read the words. A tap presses the button right away, and shows the words too.
+
+### Position
+
+It stays close to its button. You choose a side, and it takes another one when there is no room.
 
 ### Arrow
 
 When buttons are close together, a small arrow shows which one the words belong to.
 
-<Demo>
-  <Tooltip showArrow position="bottom" content="Free until the day before"><Button kind="secondary">Move delivery</Button></Tooltip>
-  <Tooltip showArrow position="bottom" content="Costs $5 within a day"><Button kind="secondary">Cancel delivery</Button></Tooltip>
-</Demo>
-
-### New features
-
-Your app can open a tooltip before anybody asks. Give it a close button, and show it once.
-
-<Demo>
-  <Room><Tooltip defaultIsOpen hasCloseButton showArrow position="bottom" align="start" content="New: share your calendar here"><Button kind="secondary">Calendar</Button></Tooltip></Room>
-</Demo>
-
-For more than one step, use a [tour](/components/tour).
+<Sample isRow>
+  <DeliveryTips />
+</Sample>
 
 ## Best practices
 
-- **Don't put a price, a rule or a warning only in a tooltip.** Many people never see it.
-- **Check it on a phone.** People hold the button to read it. A tap presses the button right away, and shows the words too.
+- **Show news once.** The same tip every morning teaches people to skip all tips.
 - **Let a tip close by itself only when missing it does no harm.** It is gone for slow readers.
 - **Explain a disabled button on the page.** It can't be reached with the keyboard, so its tooltip can't either.
+
+### Purpose
+
+### Hierarchy
+
+### Buttons
+
+### Feedback
 
 ## Accessibility
 
 - It opens with the keyboard as well as the pointer.
-- It stays while people move the pointer onto it, so they can read it at their own pace or with the screen enlarged.
+- It stays while people move the pointer onto it. So they can read it at their own pace, or with the screen enlarged.
 - Escape closes it. A dialog around it stays open.
-- A button with only an icon still needs its own name.
+- A button with only an icon still needs its own name. The [button](/components/button) page says more.
+
+## Examples
+
+### A note with a toolbar
+
+Point at an icon, or reach it with the keyboard. Press the pin, and its words change with it.
+
+<Sample isNarrow>
+  <NoteToolbar />
+</Sample>
 
 ## Related components
 
@@ -100,11 +127,46 @@ For more than one step, use a [tour](/components/tour).
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A small dark box with a pointer. A Close button is optional.
+### Sizes
 
-## Sizes
+There is one size. It is 320px wide at most, and then the words wrap.
+
+### Arrow size
+
+<SpecTable
+  label="Part"
+  rows={{
+    Arrow: '.superui-tooltip__arrow',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Waiting before it opens** | 300ms, or your own `delay` |
+| **Holding with a finger** | Half a second |
+| **Fading in** | 200ms |
+
+### Opening and closing
+
+| State | What happens |
+|---|---|
+| Pointer over the trigger or the tooltip | Open. Closes at once when the pointer leaves both, unless the trigger has keyboard focus. |
+| Focus on the trigger | Open until focus leaves |
+| Finger held for half a second | Open, and the trigger isn't pressed. Stays after the finger lifts. |
+| Tap | Presses the trigger, then opens |
+| Opened by your app | Stays when the pointer passes by. Closes with Escape, a press anywhere else, or after `hideAfter`. |
+| With a close button | Stays until people press the button or Escape |
+| Press anywhere else, or Escape | Closed |
+
+## Type and color
 
 <SpecTable
   label="Part"
@@ -114,24 +176,8 @@ A small dark box with a pointer. A Close button is optional.
   columns={{
     'Font size': 'font-size',
     'Line height': 'line-height',
-    'Above and below': 'padding-block',
-    Sides: 'padding-inline',
-    Corners: 'border-radius',
   }}
 />
-
-<SpecTable
-  label="Part"
-  rows={{
-    Pointer: '.superui-tooltip__arrow',
-  }}
-  columns={{
-    Width: 'inline-size',
-    Height: 'block-size',
-  }}
-/>
-
-## Colors
 
 <SpecTable
   label="Part"
@@ -145,40 +191,55 @@ A small dark box with a pointer. A Close button is optional.
   }}
 />
 
-## States
+## Screen readers
 
-| State | What happens |
-|---|---|
-| Pointer over the trigger or the tooltip | Open. Closes at once when the pointer leaves both, unless the trigger has keyboard focus. |
-| Focus on the trigger | Open until focus leaves |
-| Finger held for half a second | Open, and the trigger isn't pressed. Stays after the finger lifts. |
-| Tap | Presses the trigger, then opens |
-| Opened by your app | Stays when the pointer passes by. Closes with Escape, a press anywhere else, or after `hideAfter`. |
-| With a close button | Stays until people press the button or Escape |
-| Press anywhere else, or Escape | Closed |
-
-## Tokens
-
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Words** | After the name of the button, as its description |
+| **Close button** | "Close tip" |
+| **Tip that your app opened** | Nothing, until people reach the button |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Useful text
 
-One short sentence, without a full stop if it's only a few words.
-
-- Add something new, or leave the tooltip out.
+If the button says "Share", the tooltip can say with whom. Repeating the same word helps nobody. Add something new, or leave the tooltip out.
 
 | Instead of | Write |
 |------------|-------|
 | Click here to share | Share this file |
 | Information | Files that other people can see |
 
+## Length
+
+One short sentence, two lines at most. Leave out the period if it's only a few words. [Writing](/foundations/writing) says more.
+
+## What it does
+
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `content` | `ReactNode` | Required | Words only |
+| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | The side to use if there is room. `start` is always left and `end` always right. |
+| `align` | `'start' \| 'center' \| 'end'` | `'center'` | The end of the trigger it lines up with. Above and below, start is where reading starts. Beside the trigger, start is the top and end the bottom. |
+| `delay` | `number` | `300` | Wait in milliseconds, on hover and focus |
+| `showArrow` | `boolean` | `false` | Hidden when the tooltip had to move along the trigger |
+| `isOpen` | `boolean` |  | Shows or hides it from your app. Listen to onOpenChange too, or people can't close it. |
+| `defaultIsOpen` | `boolean` | `false` | Shows it at once, before anybody asks. It still closes by itself. |
+| `onOpenChange` | `(isOpen: boolean) => void` |  | Runs when people open or close it, or when its time is up. |
+| `hideAfter` | `number` |  | Milliseconds after which a tooltip that your app opened closes. The time stops while people point at it or have the focus in it. One that people opened themselves stays. |
+| `hasCloseButton` | `boolean` | `false` | Adds a close button. The tooltip then stays until people close it. |
+| `labels` | `Partial<TooltipLabels>` |  | Replaces the built-in words: close. |
+| `children` | `ReactElement` | Required | The trigger |
+
+## Basic usage
+
+A button with only an icon. It has a name of its own.
 
 ```tsx
 import '@superuikit/tokens/css';
@@ -194,16 +255,17 @@ export function ShareFile() {
 }
 ```
 
-## Rules
+### Rules
 
 - Always give one trigger that can take focus, and that passes on `ref`, events and ARIA attributes.
 - Always name a button with only an icon with `aria-label`. The tooltip is a description, not a name.
 - Never put links, buttons or fields in `content`.
-
 - Use `isOpen` together with `onOpenChange`.
 - Set `hideAfter` to 5000 or more.
 
-## Examples
+## Variants
+
+### Tip that your app opens
 
 ```tsx
 {/* Shown once, until people close it */}
@@ -223,35 +285,30 @@ export function ShareFile() {
 <Tooltip content="Drag to change the order" defaultIsOpen hideAfter={8000}>…</Tooltip>
 ```
 
-## Props
+## Keyboard interaction
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `content` | `ReactNode` | Required | Words only |
-| `position` | `'top' \| 'bottom' \| 'start' \| 'end'` | `'top'` | The side to use if there is room. `start` is always left and `end` always right. |
-| `align` | `'start' \| 'center' \| 'end'` | `'center'` | The end of the trigger it lines up with. Above and below, start is where reading starts. Beside the trigger, start is the top and end the bottom. |
-| `delay` | `number` | `300` | Wait in milliseconds, on hover and focus |
-| `showArrow` | `boolean` | `false` | Hidden when the tooltip had to move along the trigger |
-| `isOpen` | `boolean` |  | Shows or hides it from your app. Listen to onOpenChange too, or people can't close it. |
-| `defaultIsOpen` | `boolean` | `false` | Shows it at once, before anybody asks. It still closes by itself. |
-| `onOpenChange` | `(isOpen: boolean) => void` |  | Runs when people open or close it, or when its time is up. |
-| `hideAfter` | `number` |  | Milliseconds after which a tooltip that your app opened closes. The time stops while people point at it or have the focus in it. One that people opened themselves stays. |
-| `hasCloseButton` | `boolean` | `false` | Adds a close button. The tooltip then stays until people close it. |
-| `labels` | `Partial<TooltipLabels>` |  | Replaces the built-in words: close. |
-| `children` | `ReactElement` | Required | The trigger |
+| Key | Action |
+|-----|--------|
+| `Tab` | Opens it when people reach the trigger, and closes it when they leave. A close button comes right after the trigger. |
+| `Escape` | Closes it, and nothing else |
 
-## Keyboard and screen readers
+## Accessibility implementation
 
 - The tooltip has `role="tooltip"`. The trigger gets its id in `aria-describedby`, next to any it already has.
 - The close button sits right after the trigger for the Tab key, and gives the focus back to the trigger.
 - Escape is kept from everything else while a tooltip is open. So in a dialog, the first Escape closes the tooltip and the second the dialog.
 - People can dismiss it, point at it, and it stays, as WCAG 1.4.13 asks.
 
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
 - It is 320px wide at most, and wraps.
 - While it is open, it covers what is under it, also for the pointer.
 - When your app opens it, screen readers don't read it out. They read it when people reach the trigger.
+- While it is open, a check for the rule `region` can name it, because it lies outside the parts of the page. That is fine: screen readers read it with its trigger.
 - Holding a link on a phone can also open the phone's own menu.
 
 </TabItem>

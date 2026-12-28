@@ -98,13 +98,9 @@
   "tokens": [
     "border-width-default",
     "button-group-gap",
-    "button-group-radius",
     "color-border-control",
-    "color-border-subtle",
-    "radius-component-full",
     "spacing-component-large",
     "spacing-component-medium",
-    "spacing-component-xsmall",
     "spacing-container-gap-medium",
     "z-semantic-raised"
   ]

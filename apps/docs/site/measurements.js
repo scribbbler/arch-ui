@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { addToSection, element, expression, importNode, listFiles } from './anatomy.js';
+import { addToSection, isSpecs, element, expression, importNode, listFiles } from './anatomy.js';
 import { getPageComponents } from './component-groups.js';
 import { findTokens, lookUp } from './css-values.js';
 import { DOCS } from './front-matter.js';
@@ -21,19 +21,41 @@ const read = (page) => fs.readFileSync(path.join(MEASUREMENTS, `${page}.tsx`), '
 /** `[{ name, value }]`, from small to large, or an empty list when the component has one size. */
 function readSizes(page) {
   const list = read(page).match(/\bsizes:\s*\[([^\]]*)\]/)?.[1] ?? '';
-  return [...list.matchAll(/name:\s*'([^']+)',\s*value:\s*'([^']+)'/g)].map(([, name, value]) => ({ name, value }));
+  return [...list.matchAll(/name:\s*'([^']+)',\s*value:\s*'([^']+)'(,\s*isPlain:\s*true)?/g)].map(([, name, value, isPlain]) => ({
+    name,
+    value,
+    ...(isPlain && { isPlain: true }),
+  }));
 }
 
+/** The part in one size. The same as in src/components/Anatomy/findPart.ts, which the build can't read. */
+const fillSize = (find, { value = '', isPlain }) =>
+  find.replaceAll(isPlain ? /\.[\w-]+--\{size\}/g : '{size}', isPlain ? '' : value);
+
+/** `Input, Button`, when the numbers come from the CSS of other components than those of the page. */
+const readFolders = (page) => read(page).match(/^ {2}from: '([^']+)'/m)?.[1].split(/,\s*/);
+
+const MEASURE = new RegExp(
+  [
+    /name:\s*'(?<name>[^']+)',\s*find:\s*'(?<part>[^']+)',\s*property:\s*'(?<property>[^']+)'/,
+    /(?:,\s*token:\s*'(?<token>[^']+)')?(?:,\s*tokens:\s*\{(?<tokens>[^}]+)\})?/,
+  ]
+    .map(({ source }) => source)
+    .join(''),
+  'g',
+);
+
 /** The name, the value and the tokens of each measure. It throws when the CSS doesn't set one. */
-function readValues(page, folders = getPageComponents(page), size = '') {
-  const measures = [
-    ...read(page).matchAll(
-      /name:\s*'([^']+)',\s*find:\s*'([^']+)',\s*property:\s*'([^']+)'(?:,\s*token:\s*'([^']+)')?/g,
-    ),
-  ];
-  return measures.map(([, name, part, property, token]) => {
-    const find = part.replaceAll('{size}', size);
-    const found = lookUp(folders, find, property);
+function readValues(page, folders = getPageComponents(page), size = {}) {
+  const own = readFolders(page) ?? folders;
+  return [...read(page).matchAll(MEASURE)].map(({ groups: { name, part, property, token, tokens } }) => {
+    if (tokens) {
+      const ofSize = tokens.match(new RegExp(`\\b${size.value}:\\s*'([^']+)'`))?.[1];
+      if (!ofSize) throw new Error(`src/measurements/${page}.tsx: ${name} has no token for ${size.value}`);
+      return { name, text: findTokens(ofSize)[0][1], tokens: [ofSize] };
+    }
+    const find = fillSize(part, size);
+    const found = lookUp(own, find, property);
     if (!found) throw new Error(`src/measurements/${page}.tsx: no rule sets ${property} on ${find}`);
     if (!token) return { name, ...found };
     if (!found.tokens.includes(token))
@@ -59,7 +81,24 @@ function createSizeTable(page, sizes, values) {
 
 /** Above the table, or it would belong to the last size. */
 const TABLE_TITLE = 'All sizes';
-const heading = (words) => ({ type: 'heading', depth: 4, children: [{ type: 'text', value: words }] });
+const createHeading = (words, depth) => ({ type: 'heading', depth, children: [{ type: 'text', value: words }] });
+
+const SIZES = /^Sizes?\b/;
+const getWords = (node) => node.value ?? node.children?.map(getWords).join('') ?? '';
+const findNode = (node, isIt) => (isIt(node) ? node : node.children?.reduce((found, child) => found ?? findNode(child, isIt), undefined));
+
+/** The heading "Sizes" on the tab Specs, or else anywhere. A page without one gets it, at the end. */
+function findSizesHeading(tree) {
+  const isHeading = (node) => node.type === 'heading' && SIZES.test(getWords(node));
+  const specs = findNode(tree, isSpecs);
+  const found = specs && findNode(specs, isHeading);
+  if (found) return { heading: found, place: specs };
+  const elsewhere = findNode(tree, isHeading);
+  if (elsewhere) return { heading: elsewhere, place: tree };
+  const heading = createHeading('Sizes', 2);
+  (specs ?? tree).children.push(heading);
+  return { heading, place: specs ?? tree };
+}
 
 /** The remark plugin. */
 function measurements() {
@@ -68,24 +107,24 @@ function measurements() {
     const page = path.relative(path.join(DOCS, 'components'), file.path).replace(/\.mdx?$/, '');
     if (!measured.has(page)) return;
     const { title = page, components } = file.data.frontMatter ?? {};
+    const { heading, place } = findSizesHeading(tree);
     const drawing = expression('sizesOfThisPage');
     const sizes = readSizes(page);
-    const values = (sizes.length ? sizes : [{}]).map(({ value }) => readValues(page, components, value));
+    const values = (sizes.length ? sizes : [{}]).map((size) => readValues(page, components, size));
     const nodes = sizes.length
       ? [
           element('PageSizes.SizeOverview', { drawing }),
           ...sizes.flatMap(({ name }, size) => [
-            heading(name),
+            createHeading(name, heading.depth + 1),
             element('PageSizes.SizePicture', { title, drawing, size: plain(size), values: plain(values[size]) }),
           ]),
-          heading(TABLE_TITLE),
+          createHeading(TABLE_TITLE, heading.depth + 1),
           createSizeTable(page, sizes, values),
         ]
       : [element('PageMeasurements', { title, drawing, values: plain(values[0]) })];
     /* Each one goes right under the heading, so the last one is first. */
     for (const node of nodes.reverse()) {
-      if (!addToSection(tree, /^Sizes?\b/, node, 'start'))
-        throw new Error(`${page}.mdx has no section "Sizes" for its measurements.`);
+      addToSection(place, SIZES, node, 'start');
     }
     tree.children.unshift(
       importNode({ sizesOfThisPage: `@site/src/measurements/${page}` }),
@@ -127,4 +166,4 @@ function toExpression(value) {
   };
 }
 
-export { MEASUREMENTS, TABLE_TITLE, measurements, readSizes, readValues };
+export { MEASUREMENTS, TABLE_TITLE, fillSize, measurements, readFolders, readSizes, readValues };

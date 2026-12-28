@@ -7,7 +7,6 @@
   display: grid;
   grid-template-columns: var(--superui-table-grid-columns);
   inline-size: 100%;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
   border: var(--border-width-default) solid var(--table-border);
   border-radius: var(--table-radius);

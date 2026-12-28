@@ -1,5 +1,5 @@
 import React from 'react';
-import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
 import { Button } from '../../../../packages/components/src/Button';
 import { Dialog } from '../../../../packages/components/src/Dialog';
 import { nothing, type AnatomyData, type AnatomyPart } from '../components/Anatomy/types';
@@ -10,9 +10,9 @@ const footer = (
       Cancel
     </Button>
     <Button kind="secondary" className="superui-dialog__alternative">
-      Archive
+      Copy link
     </Button>
-    <Button className="superui-dialog__confirm">Delete</Button>
+    <Button className="superui-dialog__confirm">Share</Button>
   </div>
 );
 
@@ -88,8 +88,8 @@ export default [
         <div className="superui-dialog__picture">
           <img src={picture} alt="" />
         </div>
-        <div className="superui-dialog__title">Delete this album?</div>
-        <div className="superui-dialog__body">You can’t undo this.</div>
+        <div className="superui-dialog__title">Share this album?</div>
+        <div className="superui-dialog__body">Your whole team can see it.</div>
         {footer}
       </div>
     ),
@@ -98,12 +98,12 @@ export default [
         isOpen
         onClose={nothing}
         onConfirm={nothing}
-        title="Delete this album?"
+        title="Share this album?"
         picture={<img src="" alt="" />}
-        alternativeLabel="Archive"
+        alternativeLabel="Copy link"
         onAlternative={nothing}
       >
-        You can’t undo this.
+        Your whole team can see it.
       </Dialog>
     ),
     parts: [
@@ -125,10 +125,10 @@ export default [
     show: () => (
       <div className="superui-dialog docs-anatomy__in-place">
         <span className="superui-dialog__icon">
-          <DeleteIcon />
+          <ShareIcon />
         </span>
-        <div className="superui-dialog__title">Delete this file?</div>
-        <div className="superui-dialog__body">You can’t undo this.</div>
+        <div className="superui-dialog__title">Share this file?</div>
+        <div className="superui-dialog__body">Your whole team can see it.</div>
         {footer}
       </div>
     ),
@@ -137,12 +137,12 @@ export default [
         isOpen
         onClose={nothing}
         onConfirm={nothing}
-        title="Delete this file?"
-        icon={<DeleteIcon />}
-        alternativeLabel="Archive"
+        title="Share this file?"
+        icon={<ShareIcon />}
+        alternativeLabel="Copy link"
         onAlternative={nothing}
       >
-        You can’t undo this.
+        Your whole team can see it.
       </Dialog>
     ),
     parts: [

@@ -25,13 +25,13 @@ export default [
       {
         name: 'Number',
         need: 'required',
-        use: 'Adds the spaces while people type.',
+        use: 'The number, without the country code.',
         find: '.superui-phone-input__input',
         side: 'bottom',
         outline: 'words',
       },
       {
-        name: 'Trailing icon',
+        name: 'State icon',
         need: 'optional',
         use: 'Shows a state, such as complete.',
         side: 'end',

@@ -43,9 +43,9 @@ export function fitsAccept(file: File, accept?: string): boolean {
   });
 }
 
-/** Such as "850 KB" or "1.5 MB". */
+/** Such as "850 KB" or "1.5 MB". The space never breaks, so the unit stays with its number. */
 export function formatSize(bytes: number): string {
-  if (bytes < 1024) return bytes === 1 ? '1 byte' : `${bytes} bytes`;
+  if (bytes < 1024) return bytes === 1 ? '1\u00a0byte' : `${bytes}\u00a0bytes`;
   const units = ['KB', 'MB', 'GB', 'TB'];
   let size = bytes;
   let unit = -1;
@@ -53,7 +53,7 @@ export function formatSize(bytes: number): string {
     size /= 1024;
     unit += 1;
   } while (size >= 1023.95 && unit < units.length - 1);
-  return `${Number(size.toFixed(1))} ${units[unit]}`;
+  return `${Number(size.toFixed(1))}\u00a0${units[unit]}`;
 }
 
 export interface FileLimits {

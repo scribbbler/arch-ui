@@ -29,12 +29,7 @@
   flex-wrap: wrap;
 }
 
-/* ─── Padding variants — PADDING.default uses scale600 (16px) ─────────────── */
-
-.superui-button-group--padded {
-  padding-inline: var(--spacing-component-large);
-}
-
+/* ─── Minimal ──────────────────────────────────────────────────────────────── */
 /* Buttons without padding of their own, so the words need more space between them. */
 .superui-button-group--no-padding {
   column-gap: var(--spacing-component-large);
@@ -55,80 +50,6 @@
 
 .superui-button-group__item {
   position: relative;
-}
-
-/* ─── Joined mode — flush buttons with no gap (original behaviour) ─────────── */
-
-.superui-button-group--joined {
-  column-gap: 0;
-  row-gap: 0;
-}
-
-.superui-button-group--joined .superui-button-group__item {
-  border-radius: 0;
-}
-
-.superui-button-group--joined .superui-button-group__item + .superui-button-group__item {
-  margin-inline-start: calc(-1 * var(--border-width-default));
-}
-
-/* First child — rounded on inline-start side */
-.superui-button-group--joined .superui-button-group__item:first-child {
-  border-start-start-radius: var(--button-group-radius);
-  border-end-start-radius: var(--button-group-radius);
-}
-
-/* Last child — rounded on inline-end side */
-.superui-button-group--joined .superui-button-group__item:last-child {
-  border-start-end-radius: var(--button-group-radius);
-  border-end-end-radius: var(--button-group-radius);
-}
-
-/* Middle children — no border-radius */
-.superui-button-group--joined .superui-button-group__item:not(:first-child):not(:last-child) {
-  border-radius: 0;
-}
-
-/* Single child — full border-radius */
-.superui-button-group--joined .superui-button-group__item:only-child {
-  border-start-start-radius: var(--button-group-radius);
-  border-end-start-radius: var(--button-group-radius);
-  border-start-end-radius: var(--button-group-radius);
-  border-end-end-radius: var(--button-group-radius);
-}
-
-/* ─── Pill shape override (joined mode) ─────────────────────────────────────── */
-
-.superui-button-group--pill.superui-button-group--joined .superui-button-group__item:first-child {
-  border-start-start-radius: var(--radius-component-full);
-  border-end-start-radius: var(--radius-component-full);
-}
-
-.superui-button-group--pill.superui-button-group--joined .superui-button-group__item:last-child {
-  border-start-end-radius: var(--radius-component-full);
-  border-end-end-radius: var(--radius-component-full);
-}
-
-.superui-button-group--pill.superui-button-group--joined .superui-button-group__item:only-child {
-  border-radius: var(--radius-component-full);
-}
-
-/* ─── Separator between items (joined mode) ─────────────────────────────────── */
-
-.superui-button-group--joined .superui-button-group__item + .superui-button-group__item::before {
-  content: "";
-  position: absolute;
-  inset-block: var(--spacing-component-xsmall);
-  inset-inline: 0 auto;
-  inline-size: var(--border-width-default);
-  background-color: var(--color-border-subtle);
-  pointer-events: none;
-}
-
-/* Hide separator when the previous button is selected or the current one is */
-.superui-button-group--joined .superui-button-group__item.superui-button--selected + .superui-button-group__item::before,
-.superui-button-group--joined .superui-button-group__item.superui-button--selected::before {
-  display: none;
 }
 
 /* ─── Focus — raise selected item above neighbours ──────────────────────────── */

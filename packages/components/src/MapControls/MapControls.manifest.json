@@ -80,7 +80,7 @@
     "labels": {
       "type": "Partial<MapControlsLabels>",
       "default": "{ controls: 'Map controls', zoomIn: 'Zoom in', zoomOut: 'Zoom out', locate: 'Find me', locating: 'Finding you', located: 'The map shows where you are', denied: '…', close: 'Close', layers: 'Map layers' }",
-      "description": "Override default labels for internationalisation."
+      "description": "Your own words, for example in another language."
     },
     "className": {
       "type": "string",

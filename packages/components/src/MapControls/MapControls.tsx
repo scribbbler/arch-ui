@@ -39,7 +39,7 @@ export interface MapControlsProps
   corner?: MapControlsCorner;
   /** More buttons, shown below the others. */
   children?: React.ReactNode;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<MapControlsLabels>;
 }
 

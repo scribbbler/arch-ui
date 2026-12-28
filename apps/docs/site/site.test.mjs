@@ -7,12 +7,12 @@ import { test } from 'node:test';
 import matter from 'gray-matter';
 
 import { findLocalPaths } from './check-build.js';
+import { findBritishWords, findCode, findDescriptionProblems, findMissingImports, readInstead } from './check-text.js';
 import { ALL_GROUPS, GUIDE_PAGES, NOTHING_ELSE, getGroupLabel, getPageComponents } from './component-groups.js';
 import { SOURCE, describePage, readManifests } from './components.js';
 import everydayWords from './everyday-words.js';
 import { FOLDER as EXAMPLES, createExampleEntries, createExampleText, findPage, readExamples } from './examples.js';
 import { createFinder } from '../src/components/createFinder.ts';
-import { readExports } from './changes.js';
 import { createHomeData, getContrast } from './home-data.js';
 import { createLlmsFiles } from './llms-text.js';
 import { getPageHeadings, readSections } from './page-text.js';
@@ -209,23 +209,6 @@ const allPages = readdirSync(DOCS, { recursive: true })
   .map((file) => ({ file, ...matter(readFileSync(path.join(DOCS, file), 'utf8')) }));
 const componentPages = allPages.filter(({ file }) => pages.some((page) => file === `components/${page}.mdx`));
 
-/* Names that look like code, but are words people know. */
-const NAMES = /\b(iPhone|iPhones|iPad|TalkBack|VoiceOver|GitHub|TypeScript|JavaScript)\b/g;
-
-/** What on the Usage and Content tabs looks like code: `quoted`, a block, isLoading, FormLabel, or --a-token. */
-function findCode(content) {
-  const found = [...content.matchAll(/<TabItem[^>]*\bvalue="(?:usage|content)"[^>]*>([\s\S]*?)<\/TabItem>/g)];
-  const tab = found.map(([, text]) => text).join('\n');
-  const words = readSections(tab)
-    .map(({ title = '', text }) => `${title} ${text}`)
-    .join(' ')
-    .replace(NAMES, '');
-  return [
-    ...(tab.match(/^\s*(```|~~~).*|(?<=^[^{]*)`[^`]+`|<(code|pre)\b/gm) ?? []),
-    ...(words.match(/\b[a-z]+[A-Z]\w*|\b(?:[A-Z][a-z]+){2,}\b|--[a-z][\w-]+/g) ?? []),
-  ];
-}
-
 test('finds code in Usage and Content, and leaves Code alone', () => {
   const page = (text) => `<TabItem value="usage">\n\n${text}\n\n</TabItem>\n<TabItem value="code">\n\nSet \`kind\`.\n\n</TabItem>`;
   assert.deepEqual(findCode(page('Pick **Primary** on an iPhone.')), []);
@@ -240,16 +223,30 @@ test('Usage and Content have no code: they are for everyone', () => {
   assert.deepEqual(found, []);
 });
 
+test('finds British words, except in code and in what people search for', () => {
+  const find = (text) => findBritishWords(text).map(({ found }) => found);
+  assert.deepEqual(find('Tick the grey box in the centre. Its colours? See the full stop.'), ['colours', 'grey', 'centre', 'Tick', 'full stop']);
+  assert.deepEqual(find('Buy a ticket. Check the `tick`, with mark: \'tick\'.'), []);
+  assert.deepEqual(find('keywords: [tick box, colour]\n\n**Common alternative names**\n\nTick box\n'), []);
+});
+
+test('pages, examples and changes have American spelling', () => {
+  const list = (folder, pattern) =>
+    readdirSync(folder, { recursive: true }).map(String).filter((file) => !/(^|\/)\./.test(file) && pattern.test(file)).map((file) => path.join(folder, file));
+  const source = path.join(DOCS, '../src');
+  const files = [
+    ...list(DOCS, /\.mdx?$/),
+    ...['pairs', 'samples', 'anatomy', 'measurements'].flatMap((folder) => list(path.join(source, folder), /\.tsx$/)),
+    ...list(path.join(DOCS, '../../../.changeset'), /\.md$/),
+  ];
+  const found = files.flatMap((file) => findBritishWords(readFileSync(file, 'utf8')).map((word) => `${path.basename(file)}: ${word.found}`));
+  assert.deepEqual(found, []);
+});
+
 test('a component page says in one sentence what it is, starting with its name', () => {
   assert.equal(componentPages.length, pages.length);
   for (const { file, data } of componentPages) {
-    const { title, description } = data;
-    assert.ok(description.split(/\s+/).length <= 20, `${file}: more than 20 words`);
-    assert.match(description, /^[^.!?]+\.$/, `${file}: not one sentence`);
-    /* "Charts" may start with "A chart". */
-    const name = title.toLowerCase().split(' ')[0].replace(/s$/, '');
-    const start = description.toLowerCase().split(' ').slice(0, 4).join(' ');
-    assert.ok(start.includes(name), `${file}: "${description}" doesn't start with its name`);
+    assert.deepEqual(findDescriptionProblems(data), [], file);
   }
 });
 
@@ -260,39 +257,16 @@ test('a component page says when to use something else, and agrees with its own 
       assert.equal(data.instead, undefined, `${page} is in NOTHING_ELSE, but has a line`);
       continue;
     }
-    const links = [...(data.instead ?? '').matchAll(/\]\((\/[^)#?]+)/g)].map(([, url]) => url);
+    const { links, missing } = readInstead(data, content);
     assert.ok(links.length, `${page} has no \`instead\` with a link`);
-    const table = content.match(/^#{2,3} When to use something else\n([\s\S]*?)(?=\n#|<\/TabItem>)/m)?.[1];
-    for (const link of links) {
-      assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
-      if (table) assert.ok(table.includes(`(${link})`), `${page}: ${link} is not in its table`);
-    }
+    assert.deepEqual(missing, [], `${page}: these are not in its table`);
+    for (const link of links) assert.ok(hasPage(link.slice(1)), `${page} points to ${link}, which isn't there`);
   }
 });
 
 /* ─── Code people copy ───────────────────────────────────────────────────────── */
 
 const ROOT = path.join(SOURCE, '../../..');
-const tokenExports = JSON.parse(readFileSync(path.join(ROOT, 'packages/tokens/package.json'), 'utf8')).exports;
-
-const componentExports = new Set(readExports(path.join(SOURCE, 'index.ts')));
-
-/** Which imports from our packages in this text aren't there. */
-function findMissingImports(text) {
-  const found = [...text.matchAll(/import\s+(?:type\s+)?(?:([\w*{][^'";]*?)\s+from\s+)?['"]@superuikit\/([^'"]+)['"]/g)];
-  return found.flatMap(([, names = '', from]) => {
-    const wanted = names.replace(/[{}]/g, '').split(',').map((name) => name.trim().replace(/^type\s+/, '').split(/\s+as\s+/)[0]).filter(Boolean);
-    const [name, ...rest] = from.split('/');
-    if (name === 'components') return rest.length ? [from] : wanted.filter((item) => !componentExports.has(item));
-    if (name === 'tokens') return tokenExports[`./${rest.join('/')}`] ? [] : [from];
-    if (name === 'icons' && rest.length === 1) {
-      const isThere = existsSync(path.join(ROOT, 'packages/icons/dist/icons', `${rest[0]}.js`)) || rest[0].endsWith('.json');
-      return isThere ? wanted.filter((item) => item !== rest[0] && !rest[0].endsWith('.json')) : [from];
-    }
-    return name === 'icons' ? [] : [from];
-  });
-}
-
 test('finds an import that is not there', () => {
   assert.deepEqual(findMissingImports("import { Button, type ButtonProps } from '@superuikit/components';\nimport '@superuikit/tokens/css';"), []);
   assert.deepEqual(findMissingImports("import {\n  Button,\n  Nothing,\n} from '@superuikit/components';"), ['Nothing']);

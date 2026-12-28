@@ -31,7 +31,7 @@ export interface PlaceMarkerProps {
   position?: MapPosition;
   /** Makes the marker a button. */
   onClick?: React.MouseEventHandler<HTMLButtonElement>;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<PlaceMarkerLabels>;
   /** Additional CSS class names. */
   className?: string;

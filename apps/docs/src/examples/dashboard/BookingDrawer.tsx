@@ -42,18 +42,18 @@ export function BookingDrawer({ booking, onClose, onAnswer }: BookingDrawerProps
       footer={
         booking.status === 'New' ? (
           <Inline gap="spacing-component-small">
-            <Button onClick={() => answer('Confirmed')}>Accept</Button>
             <Button kind="secondary" onClick={() => answer('Canceled')}>
               Decline
             </Button>
+            <Button onClick={() => answer('Confirmed')}>Accept</Button>
           </Inline>
         ) : booking.status === 'Confirmed' ? (
           <Inline gap="spacing-component-small">
-            <Button as="a" href="#/messages" startEnhancer={<ChatIcon />} onClick={onClose}>
-              Messages
-            </Button>
             <Button kind="dangerSecondary" onClick={() => answer('Canceled')}>
               Cancel booking
+            </Button>
+            <Button as="a" href="#/messages" startEnhancer={<ChatIcon />} onClick={onClose}>
+              Messages
             </Button>
           </Inline>
         ) : undefined

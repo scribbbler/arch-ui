@@ -7,43 +7,37 @@ keywords: [toggle group, choice buttons]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Button } from '../../../../packages/components/src/Button';
 import { ButtonGroup } from '../../../../packages/components/src/ButtonGroup';
 import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Times = () => {
-  const [selected, setSelected] = useState(0);
-  return <ButtonGroup aria-label="Time of day" overflow="wrap" selected={selected} onChange={(_, i) => setSelected(i)}><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>;
-};
-
-export const Days = () => {
-  const [days, setDays] = useState([1, 3]);
-  return <ButtonGroup mode="checkbox" aria-label="Days" overflow="wrap" selected={days} onChange={(_, i) => setDays(days.includes(i) ? days.filter((d) => d !== i) : [...days, i])}>{['Mon', 'Tue', 'Wed', 'Thu', 'Fri'].map((day) => <Button key={day}>{day}</Button>)}</ButtonGroup>;
-};
-
-export const Topics = ({overflow}) => {
-  const [selected, setSelected] = useState(0);
-  return <ButtonGroup aria-label="Topic" overflow={overflow} selected={selected} onChange={(_, i) => setSelected(i)}>{['News', 'Politics', 'Business', 'Science', 'Technology', 'Culture', 'Sports', 'Weather'].map((topic) => <Button key={topic}>{topic}</Button>)}</ButtonGroup>;
-};
+import { Sample } from '@site/src/components/Samples';
+import { Days, GroupStates, NarrowDelivery, Times, Topics, WideDelivery } from '@site/src/samples/button-group';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Times /></Demo>
+<Sample>
+  <Times />
+</Sample>
+
+**Common alternative names**
+
+Toggle group, choice buttons, button bar, button row
+
+## Anatomy
+
+The buttons are ordinary buttons. The group adds the space between them, and gives them all the same type, size and shape. A chosen button is filled.
+
+## Usage
 
 Put buttons in a group when they answer the same question, or act on the same thing.
 
-## Types
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
@@ -55,52 +49,96 @@ Put buttons in a group when they answer the same question, or act on the same th
 
 </div>
 
-## When to use something else
+### When to use
+
+- A few choices or actions belong together.
+- People should see all of them at once.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
 | Switch between views | [Segmented control](/components/segmented-control) or [Tabs](/components/tabs) |
-| Pick from more than seven | [Select](/components/select) |
+| Pick from more than five | [Select](/components/select) |
 | Filter a list | [Tags](/components/tag) |
 
-## Behavior
+### Use cases
 
-### Checkbox
+#### Several choices
 
-<Demo><Days /></Demo>
+People press a day to add it, and press it again to take it away.
 
-### Disabled option
+<Sample>
+  <Days />
+</Sample>
 
-<Demo>
-  <ButtonGroup overflow="wrap" selected={0} aria-label="Time of day"><Button>Morning</Button><Button disabled>Afternoon</Button><Button>Evening</Button></ButtonGroup>
-</Demo>
-
-### Outlined and minimal
+#### Outlined and minimal
 
 Lines work well on a gray or busy page. Without padding, the words line up with your text.
 
-<Demo>
-  <ButtonGroup isOutlined overflow="wrap" defaultSelected={0} aria-label="Time of day"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
-  <br />
-  <ButtonGroup kind="minimal" aria-label="This page"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
-</Demo>
+<Sample>
+  <ButtonGroup isOutlined overflow="wrap" defaultSelected={0} aria-label="Time of day, outlined"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
+  <ButtonGroup kind="minimal" overflow="wrap" aria-label="This page"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
+</Sample>
 
-### Small screens
+## Behavior
 
-Let a long group go on a new line, so people see every choice. Where there is only room for one line, let it scroll. The edge fades to show that there is more.
+### States
 
-<Demo><Topics overflow="wrap" /></Demo>
+<GroupStates />
 
-<Demo><Topics overflow="scroll" /></Demo>
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A gray button. |
+| **Selected** | A filled button. |
+| **Disabled** | A faded button. One can be off, or the whole group. |
+| **Hover, pressed and focus** | The same as for any [button](/components/button). |
+
+### Width
+
+The group is as wide as its buttons.
+
+### Wrapping and truncation
+
+The words of a button stay on one line. When the buttons don't fit, the whole group goes on in a new line, or it scrolls.
+
+### Breakpoints
+
+On a small screen, let a long group go on a new line, so people see every choice.
+
+<Sample>
+  <Topics name="Topic" overflow="wrap" />
+</Sample>
+
+Where there is only room for one line, let it scroll. The edge fades to show that there is more.
+
+<Sample>
+  <Topics name="Topic, on one line" overflow="scroll" />
+</Sample>
 
 ## Best practices
 
 - **Put the most important choices first.** Ones that scroll are easy to miss.
-- **Use short words.** Each button stays on one line.
 
 ## Accessibility
 
 Give the group a name, like "Time of day". It is read aloud before the first button. Every button then says if it's on or off.
+
+## Examples
+
+Choosing a delivery on two screens: one time, and any extras.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowDelivery />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideDelivery />
+</Sample>
 
 ## Related components
 
@@ -111,11 +149,13 @@ Give the group a name, like "Time of day". It is read aloud before the first but
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-The buttons are ordinary buttons. The group adds the space between them, and gives them all the same type, size and shape.
+### Sizes
 
-## Spacing
+The group has the sizes of [Button](/components/button), and sets one for all its buttons.
+
+### Spacing
 
 <SpecTable
   label="Type"
@@ -129,83 +169,39 @@ The buttons are ordinary buttons. The group adds the space between them, and giv
   }}
 />
 
-## Tokens
+## Type and color
 
-Colors, sizes and corners come from the tokens of [Button](/components/button?tab=code#related-tokens).
+Colors, sizes and corners come from the tokens of [Button](/components/button). With lines, a button has no fill, and its outline is `color-border-control`.
 
-<TokenTable />
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the group** | What you call it, such as "Time of day", before the first button |
+| **Role** | A group of buttons |
+| **State** | For choices, if a button is pressed or not. Actions have no state. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
 - **Use one or two words on each button.** They stay on one line.
 - **Use the same kind of word in the whole group:** all times of day, or all verbs.
-- **Name the group** for people who hear the page, like "Time of day".
 
 | Instead of | Write |
 |------------|-------|
 | In the morning | Morning |
 | Print, Sharing, To copy | Print, Share, Copy |
 
+## Group names
+
+- **Name the group** for people who hear the page, like "Time of day".
+
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
-
-```tsx
-import { useState } from 'react';
-import '@superuikit/tokens/css';
-import { Button, ButtonGroup } from '@superuikit/components';
-
-export function TimeOfDay() {
-  const [selected, setSelected] = useState<number | number[]>([]);
-  return (
-    <ButtonGroup aria-label="Time of day" overflow="wrap" selected={selected} onChange={(_, index) => setSelected(index)}>
-      <Button>Morning</Button>
-      <Button>Afternoon</Button>
-      <Button>Evening</Button>
-    </ButtonGroup>
-  );
-}
-```
-
-## Rules
-
-- Use `defaultSelected` to let the group keep the choice, or `selected` to keep it yourself. `onChange` gives the index of the pressed button.
-- Use `[]` while nothing is chosen. Leave both out only for plain actions.
-- Set `kind`, `size` and `shape` on the group. It replaces those of its buttons.
-- Set `disabled` on one button, or on the group for all of them.
-- Never add anything but `Button`.
-
-## Examples
-
-### Multiple selection
-
-```tsx
-const [days, setDays] = useState<number[]>([]);
-
-<ButtonGroup
-  mode="checkbox"
-  aria-label="Days"
-  selected={days}
-  onChange={(_, day) => setDays(days.includes(day) ? days.filter((d) => d !== day) : [...days, day])}
->
-  <Button>Mon</Button>
-  <Button>Tue</Button>
-</ButtonGroup>
-```
-
 ## Props
-
-### Types
-
-| Name | Code |
-|------|------|
-| Radio | `mode="radio"` |
-| Checkbox | `mode="checkbox"` |
-| Actions | Leave out `selected` |
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
@@ -225,21 +221,88 @@ const [days, setDays] = useState<number[]>([]);
 
 Other HTML attributes go to the root element. The gap between buttons is 8px.
 
-## Keyboard and screen readers
+## Basic usage
+
+A group where people choose one. Your app keeps the choice.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, ButtonGroup } from '@superuikit/components';
+
+export function TimeOfDay() {
+  const [selected, setSelected] = useState<number | number[]>([]);
+  return (
+    <ButtonGroup aria-label="Time of day" overflow="wrap" selected={selected} onChange={(_, index) => setSelected(index)}>
+      <Button>Morning</Button>
+      <Button>Afternoon</Button>
+      <Button>Evening</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+### Rules
+
+- Use `defaultSelected` to let the group keep the choice, or `selected` to keep it yourself. `onChange` gives the index of the pressed button.
+- Use `[]` while nothing is chosen. Leave both out only for plain actions.
+- Set `kind`, `size` and `shape` on the group. It replaces those of its buttons.
+- Set `disabled` on one button, or on the group for all of them.
+- Never add anything but `Button`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Radio | `mode="radio"` |
+| Checkbox | `mode="checkbox"` |
+| Actions | Leave out `selected` |
+
+### Multiple selection
+
+```tsx
+const [days, setDays] = useState<number[]>([]);
+
+<ButtonGroup
+  mode="checkbox"
+  aria-label="Days"
+  selected={days}
+  onChange={(_, day) => setDays(days.includes(day) ? days.filter((d) => d !== day) : [...days, day])}
+>
+  <Button>Mon</Button>
+  <Button>Tue</Button>
+</ButtonGroup>
+```
+
+### Plain actions
+
+```tsx
+<ButtonGroup aria-label="This page">
+  <Button onClick={printPage}>Print</Button>
+  <Button onClick={sharePage}>Share</Button>
+</ButtonGroup>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next button |
+| `Enter`, `Space` | Presses it |
+
+## Accessibility implementation
 
 - The root has `role="group"`. With `selected`, each button has `aria-pressed` true or false.
 - A row that scrolls follows the focused button. With a mouse, it has a thin scrollbar.
 
-| Key | Result |
-|-----|--------|
-| `Tab` | Moves to the next button |
-| `Enter`, `Space` | Presses it |
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 
 - The group doesn't scroll to the chosen button by itself.
 - Edges fade only in browsers with scroll-driven animations. In others the row scrolls without the fade.
-
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

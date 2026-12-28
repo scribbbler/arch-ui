@@ -19,7 +19,7 @@
       "Enter and Space toggle the selected state.",
       "Disabled tiles have aria-disabled='true' and are not focusable.",
       "Focus indicator uses var(--color-border-focus) with a 2px solid outline.",
-      "Selected state is communicated via both a visual border change and aria-pressed.",
+      "The border shows the selected state. In a TileGroup the tile holds a real radio or checkbox that says it. On its own it has aria-pressed.",
       "With a value in a TileGroup, it is a label around a real radio or checkbox.",
       "With href it is a link, and with onClick a button. Otherwise it is a div with role='button' and aria-pressed."
     ]

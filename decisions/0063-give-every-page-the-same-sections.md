@@ -42,7 +42,22 @@ Which sections does a page have, in which order, so that people and agents find 
 - No page says "coming soon". A section without content is not there.
 - Links to an old heading open its new place.
 
-Pages move one by one. `apps/docs/site/moved-pages.js` has the list of pages that have moved, and the sections. `pnpm test` in `apps/docs` asks for the new sections on those pages, and for the ones of record 0060 on all others. When every page has moved, the list goes away.
+- No heading on a page has the name of a size, or "All sizes". The build makes those headings.
+
+Pages move one by one, and several people can do that at the same time. For that, a page has only files of its own:
+
+| File in `apps/docs` | What it has |
+|---|---|
+| `docs/components/<page>.mdx` | The text |
+| `src/samples/<page>.tsx` | Longer live examples |
+| `src/measurements/<page>.tsx`, `src/pairs/<page>.tsx`, `src/anatomy/<page>.tsx` | Pictures |
+| `site/old-headings/<page>.json` | Headings that had another name, and where they are now |
+
+There is no list of pages that have moved. A page has moved when it has one of the new sections, and then all rules count. `site/page-sections.js` has the sections. `pnpm check:page <page>` checks one page in a few seconds, and lists what the page from before said that the new one doesn't.
+
+Advice that people see faster than they read is a do and don't pair, with our real components. Pairs about choosing, placing and behavior are in Best practices, and pairs about words are in Content. Many pairs in one place get headings, such as Placement. Nobody can use the Don't side, with a keyboard or a screen reader, so its reason says what is wrong.
+
+Tables are as wide as the page. On a phone, a row of a table with three or more columns becomes a small block, with the name of the column above each value. Tables with many numbers scroll in a box of their own instead, because people compare them side by side.
 
 ### Positive Consequences
 - People learn one page, and know them all
@@ -53,7 +68,7 @@ Pages move one by one. `apps/docs/site/moved-pages.js` has the list of pages tha
 - Until all pages have moved, the site has two structures side by side
 - Usage is a long tab
 - Two headings about one topic need two names, such as Accent and Accent color
-- A renamed heading needs a line in `apps/docs/site/old-headings.js` or `old-component-headings.js`
+- A renamed heading needs a line in `apps/docs/site/old-headings/<page>.json`
 
 ---
 

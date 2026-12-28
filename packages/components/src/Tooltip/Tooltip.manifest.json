@@ -13,6 +13,7 @@
       "Escape (close the tooltip, and nothing else)"
     ],
     "notes": [
+      "An open tooltip lies outside the landmarks of the page, so a check for the rule 'region' names it. That is fine. It is drawn at the end of the page so that nothing cuts it off, and screen readers read it with its trigger.",
       "The trigger gets aria-describedby with the id of the tooltip, next to any it already has.",
       "Tooltip must NOT contain buttons, links, or any interactive content.",
       "It stays open while the pointer is over the trigger or the tooltip, and while the trigger has keyboard focus.",

@@ -21,7 +21,7 @@ const LEVELS = [
     show: (
       <Card>
         <CardHeader>Team meeting</CardHeader>
-        <CardBody>Friday, 14:00 to 15:00</CardBody>
+        <CardBody>Friday, 2 PM to 3 PM</CardBody>
       </Card>
     ),
   },

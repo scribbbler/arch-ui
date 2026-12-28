@@ -50,7 +50,7 @@ const PARAGRAPHS: TextStyle[] = [
   { size: 'large', name: 'Large', words: 'All the work of your team.', use: 'The first lines of a page.' },
   { size: 'medium', name: 'Medium', words: 'Ada shares the plan on Friday.', use: 'Almost everything.' },
   { size: 'small', name: 'Small', words: 'Only your team can see this.', use: 'Notes and help.' },
-  { size: 'xsmall', name: 'XSmall', words: 'Last changed on 3 May.', use: 'The fine print.' },
+  { size: 'xsmall', name: 'XSmall', words: 'Last changed on May 3.', use: 'The fine print.' },
 ];
 
 const DISPLAYS: TextStyle[] = [

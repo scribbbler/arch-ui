@@ -1,0 +1,21 @@
+/* The live examples on the page of Badge. */
+
+/* What a badge sits on. The badge finds its corner from here. */
+.docs-badge-anchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.docs-badge-box {
+  inline-size: var(--size-media-large);
+  block-size: var(--size-media-large);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-background-muted);
+}
+
+.docs-badge-photo {
+  inline-size: var(--size-container-xsmall);
+  block-size: var(--size-media-xxlarge);
+  border-radius: var(--radius-component-medium);
+  object-fit: cover;
+}

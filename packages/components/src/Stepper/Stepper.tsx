@@ -112,19 +112,8 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
   useImperativeHandle(ref, () => rootRef.current as HTMLDivElement, []);
   useFormReset(rootRef, resetValue);
 
-  const handleDecrement = () => {
-    const next = value - step;
-    if (next >= min) {
-      onChange(next);
-    }
-  };
-
-  const handleIncrement = () => {
-    const next = value + step;
-    if (next <= max) {
-      onChange(next);
-    }
-  };
+  /* The last step is shorter when it doesn't land on the limit, as with the arrow keys. */
+  const goTo = (next: number) => onChange(Math.min(max, Math.max(min, next)));
 
   const text = useWords('stepper', DEFAULT_LABELS, labels);
   const announce = useAnnouncer();
@@ -217,7 +206,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         size={size}
         shape="square"
         disabled={isLocked || atMin}
-        onClick={handleDecrement}
+        onClick={() => goTo(value - step)}
         aria-label={text.decrease}
         startEnhancer={<RemoveIcon />}
         className="superui-stepper__button superui-stepper__button--minus"
@@ -262,7 +251,7 @@ const Stepper = forwardRef<HTMLDivElement, StepperProps>(function Stepper(
         size={size}
         shape="square"
         disabled={isLocked || atMax}
-        onClick={handleIncrement}
+        onClick={() => goTo(value + step)}
         aria-label={text.increase}
         startEnhancer={<AddIcon />}
         className="superui-stepper__button superui-stepper__button--plus"

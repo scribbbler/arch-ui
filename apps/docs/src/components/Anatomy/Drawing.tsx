@@ -138,64 +138,43 @@ export type DrawnPart = Omit<AnatomyPart, 'use' | 'need'> & {
 type MarkedPart = DrawnPart & { side: Side };
 
 const isMarked = (part: DrawnPart): part is MarkedPart => Boolean(part.side);
-/** Empty space has a tint and only its number beside it. */
+/** Empty space has a tint. */
 const isSpace = ({ area }: DrawnPart) =>
   area !== undefined && !['height', 'width', 'corner', 'whole', 'text'].includes(area);
-/** The lines of its label: the name with a word or a size under it, or only the number of a space. */
+/** The lines of its label: the name with a word or a size under it. */
 const getWords = (part: DrawnPart): string[] => {
   if (part.lines) return part.lines;
   if (part.need) return [part.name, NEED_WORDS[part.need]];
-  if (isSpace(part)) return [part.detail ?? part.name];
   return part.detail ? [part.name, part.detail] : [part.name];
 };
 const getPointer = (part: DrawnPart): Pointer => {
-  if (part.isGroup || part.area === 'height' || part.area === 'width') return part.lines ? 'measure' : 'bar';
-  return isSpace(part) && !part.lines ? 'none' : 'line';
+  if (part.area === 'height' || part.area === 'width') return 'measure';
+  return part.isGroup ? 'bar' : 'line';
 };
 
-/** Where a size is: the strip of space on one side, the space up to the next part, or a corner. */
-function getArea(element: Element, area: Area): Rect {
-  const { left, top, right, bottom } = element.getBoundingClientRect();
-  const style = getComputedStyle(element);
-  const zoom = getZoom(element);
-  const inside = (side: 'Left' | 'Top' | 'Right' | 'Bottom') =>
-    (parseFloat(style[`border${side}Width`]) + parseFloat(style[`padding${side}`])) * zoom;
-  const isRightToLeft = style.direction === 'rtl';
-  if (area === 'gap') {
-    const [first, next] = Array.from(element.childNodes)
-      .filter((child) =>
-        child instanceof Element ? getComputedStyle(child).position !== 'absolute' : child.textContent?.trim(),
-      )
-      .map((child) => {
-        const range = document.createRange();
-        range.selectNode(child);
-        return range.getBoundingClientRect();
-      });
-    /* Buttons can turn around when they stack. */
-    if (first.top >= next.bottom) return { left: next.left, top: next.bottom, right: next.right, bottom: first.top };
-    if (next.top >= first.bottom) return { left: first.left, top: first.bottom, right: first.right, bottom: next.top };
-    const height = { top: first.top, bottom: first.bottom };
-    return isRightToLeft
-      ? { left: next.right, right: first.left, ...height }
-      : { left: first.right, right: next.left, ...height };
-  }
-  if (area === 'corner') {
-    const radius = Math.min(parseFloat(style.borderTopLeftRadius) * zoom, (bottom - top) / 2);
-    return { left, top, right: left + 2 * radius, bottom: top + 2 * radius };
-  }
-  if (area === 'top') return { left, top, right, bottom: top + inside('Top') };
-  if (area === 'bottom') return { left, top: bottom - inside('Bottom'), right, bottom };
-  if (area === 'start' || area === 'end') {
-    const isLeft = (area === 'start') !== isRightToLeft;
-    return isLeft
-      ? { left, top, right: left + inside('Left'), bottom }
-      : { left: right - inside('Right'), top, right, bottom };
-  }
-  return { left, top, right, bottom };
+/** The space between the first two children, or the last two. */
+function getGap(element: Element, area: 'gap' | 'lastGap'): Rect {
+  const rects = Array.from(element.childNodes)
+    .filter((child) =>
+      child instanceof Element ? getComputedStyle(child).position !== 'absolute' : child.textContent?.trim(),
+    )
+    .map((child) => {
+      const range = document.createRange();
+      range.selectNode(child);
+      return range.getBoundingClientRect();
+    });
+  const [first, next] = area === 'gap' ? rects : rects.slice(-2);
+  /* Buttons can turn around when they stack. */
+  if (first.top >= next.bottom) return { left: next.left, top: next.bottom, right: next.right, bottom: first.top };
+  if (next.top >= first.bottom) return { left: first.left, top: first.bottom, right: first.right, bottom: next.top };
+  const height = { top: first.top, bottom: first.bottom };
+  return getComputedStyle(element).direction === 'rtl'
+    ? { left: next.right, right: first.left, ...height }
+    : { left: first.right, right: next.left, ...height };
 }
 
-/** The same for a picture of one size: only the padding, without the border, and a few more places. */
-function getExactArea(element: Element, area: Area): Rect {
+/** Where a size is: a strip of padding without the border, the space up to the next part, or a corner. */
+function getArea(element: Element, area: Area): Rect {
   const box = element.getBoundingClientRect();
   const style = getComputedStyle(element);
   const zoom = getZoom(element);
@@ -206,6 +185,9 @@ function getExactArea(element: Element, area: Area): Rect {
     right: box.right - read('border-right-width'),
     bottom: box.bottom - read('border-bottom-width'),
   };
+  if (area === 'gap' || area === 'lastGap') return getGap(element, area);
+  if (area === 'top') return { left: box.left, top, right: box.right, bottom: top + read('padding-top') };
+  if (area === 'bottom') return { left: box.left, top: bottom - read('padding-bottom'), right: box.right, bottom };
   if (area === 'start') return { left, top: box.top, right: left + read('padding-left'), bottom: box.bottom };
   if (area === 'end') return { left: right - read('padding-right'), top: box.top, right, bottom: box.bottom };
   if (area === 'text') {
@@ -217,6 +199,10 @@ function getExactArea(element: Element, area: Area): Rect {
       right: right - read('padding-right'),
       bottom: middle + half,
     };
+  }
+  if (area === 'before') {
+    const around = (element.parentElement ?? element).getBoundingClientRect();
+    return { left: around.left, top: around.top, right: box.left, bottom: around.bottom };
   }
   if (area === 'after') {
     const around = (element.parentElement ?? element).getBoundingClientRect();
@@ -231,7 +217,7 @@ function getExactArea(element: Element, area: Area): Rect {
     const radius = Math.min(read('border-top-right-radius'), box.height / 2);
     return { left: box.right - radius, top: box.top, right: box.right, bottom: box.top + radius };
   }
-  return getArea(element, area);
+  return { left: box.left, top: box.top, right: box.right, bottom: box.bottom };
 }
 
 /** From the corner to the bracket around it, and how long the two ends of the bracket are. */
@@ -255,12 +241,6 @@ function getBracketMiddle({ left, right, bottom }: Rect): Rect {
   return { left: left + away, right: left + away, top: bottom - away - 1, bottom: bottom - away + 1 };
 }
 
-/** The circle that the corner is a piece of. */
-function drawCorner({ left, top, right }: Rect): string {
-  const size = right - left;
-  return `M${left} ${top + size / 2}a${size / 2} ${size / 2} 0 1 0 ${size} 0a${size / 2} ${size / 2} 0 1 0 ${-size} 0Z`;
-}
-
 function measure(box: HTMLElement, parts: MarkedPart[], isAtEdge: boolean, darkPart?: string): Layout | undefined {
   const stage = box.querySelector('.docs-anatomy__stage');
   const origin = box.getBoundingClientRect();
@@ -281,11 +261,10 @@ function measure(box: HTMLElement, parts: MarkedPart[], isAtEdge: boolean, darkP
   const found = parts.map((part) => {
     const elements = findPart(stage, part);
     if (!elements.length) return undefined;
-    if (part.lines && part.area) {
-      const area = toRect(getExactArea(elements[0], part.area));
+    if (part.area) {
+      const area = toRect(getArea(elements[0], part.area));
       return part.area === 'whole' || part.area === 'text' ? sharpen(area) : area;
     }
-    if (part.area) return toRect(getArea(elements[0], part.area));
     const box = toRect(join(elements.map((element) => clip(element, stage, part.outline))));
     if (part.isGroup || part.isJoined || isAtEdge) return box;
     return sharpen(grow(box, room));
@@ -305,19 +284,14 @@ function measure(box: HTMLElement, parts: MarkedPart[], isAtEdge: boolean, darkP
   const outlines = rects.map((rect, index) => {
     const part = parts[index];
     if (!rect || isAtEdge || part.isJoined || getPointer(part) !== 'line' || isSpace(part)) return '';
-    if (part.area === 'corner' && part.lines) return drawBracket(rect);
-    return part.area === 'corner' ? drawCorner(rect) : drawBox(rect);
+    return part.area === 'corner' ? drawBracket(rect) : drawBox(rect);
   });
-  const areas = rects.map((rect, index) => {
-    if (!rect || !parts[index].area) return '';
-    if (isSpace(parts[index])) return drawBox(rect);
-    return parts[index].area === 'corner' && !parts[index].lines ? drawCorner(rect) : '';
-  });
+  const areas = rects.map((rect, index) => (rect && isSpace(parts[index]) ? drawBox(rect) : ''));
 
   const items = parts.map((part, index) => {
     const side = (isNarrow(box) && part.narrowSide) || part.side;
     const outline = rects[index] ?? component;
-    const rect = part.lines && part.area === 'corner' ? getBracketMiddle(outline) : outline;
+    const rect = part.area === 'corner' ? getBracketMiddle(outline) : outline;
     const isAcross = side === 'top' || side === 'bottom';
     /* Into the middle of a part that has no outline, and from the edge when the parts have no outlines. */
     const middle = isAcross ? (rect.top + rect.bottom) / 2 : (rect.left + rect.right) / 2;
@@ -356,11 +330,11 @@ const NARROW = 600;
 const isNarrow = (box: HTMLElement) => (box.closest('.docs-anatomy') ?? box).clientWidth < NARROW;
 const NUMBERS = 'docs-anatomy__drawing--numbers';
 
-/** On a phone every picture of a size has numbers, also a small one, so all of them look the same. */
+/** On a phone every picture of sizes has numbers, also a small one, so all of them look the same. */
 const needsNumbers = (box: HTMLElement, parts: MarkedPart[], isWanted: boolean) =>
-  isNarrow(box) && (isWanted || parts.some(({ lines }) => lines));
+  isNarrow(box) && (isWanted || parts.some(({ area }) => area));
 
-/** The names are inside the panel, and there is enough room left for the component. */
+/** The names are inside the panel, their lines are straight, and there is enough room left for the component. */
 function hasRoom(box: HTMLElement, parts: MarkedPart[], layout: Layout, isFluid: boolean): boolean {
   const stage = box.querySelector<HTMLElement>('.docs-anatomy__stage');
   if (!stage) return true;
@@ -372,7 +346,7 @@ function hasRoom(box: HTMLElement, parts: MarkedPart[], layout: Layout, isFluid:
   );
   if (!isInside) return false;
   const names = Array.from(box.querySelectorAll<SVGGElement>('.docs-anatomy__label'));
-  if (parts.some(({ lines }, index) => lines && layout.labels[index].isBent)) return false;
+  if (layout.labels.some(({ isBent }) => isBent)) return false;
   return parts.every((part, index) => {
     const side = (isNarrow(box) && part.narrowSide) || part.side;
     const { x } = layout.labels[index];
@@ -502,10 +476,13 @@ export default function Drawing({
               />
             </clipPath>
             <g clipPath={`url(#${darkId})`}>
+              {layout.areas.map(
+                (area, index) => area && <path key={index} className="docs-anatomy__area--on-dark" d={area} />,
+              )}
               {parts.map(({ need }, index) => (
                 <path
                   key={index}
-                  className={`docs-anatomy__line docs-anatomy__line--on-dark docs-anatomy__need--${need}`}
+                  className={`docs-anatomy__line docs-anatomy__line--on-dark${need ? ` docs-anatomy__need--${need}` : ''}`}
                   d={`${layout.outlines[index]}${layout.labels[index].line}`}
                 />
               ))}

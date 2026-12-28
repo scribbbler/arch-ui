@@ -158,8 +158,9 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
             </Heading>
             <div
               id={panelId}
-              role="region"
-              aria-labelledby={triggerId}
+              /* A closed one is empty, so it is no part of the page to go to. */
+              role={isOpen ? 'region' : undefined}
+              aria-labelledby={isOpen ? triggerId : undefined}
               className="superui-accordion__panel"
               data-open={isOpen ? 'true' : 'false'}
             >

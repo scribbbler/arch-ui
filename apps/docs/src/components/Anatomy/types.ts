@@ -38,57 +38,92 @@ export interface AnatomyPart {
 }
 
 /**
- * What a size is of: how high or wide the part is, the space inside it on one side, the space
- * between its first two children, how round its first corner is, or all of it, such as an icon.
- * Three more are for a picture of each size: a line of `text`, the space `after` the part, up to the
- * edge of the box it is in, and `rest`, the padding at the end that the part behind it leaves free.
+ * What a size is of: how high or wide the part is, the space inside it on one side, the space between
+ * its first two children, or its last two, how round its corner is, or all of it, such as an icon. Four
+ * more: a line of `text`, the space `before` or `after` the part, up to the edge of the box it is in,
+ * and `rest`, the padding at the end that the part behind it leaves free.
  */
-export type Area = 'height' | 'width' | Side | 'gap' | 'corner' | 'whole' | 'text' | 'after' | 'rest';
+export type Area =
+  | 'height'
+  | 'width'
+  | Side
+  | 'gap'
+  | 'lastGap'
+  | 'corner'
+  | 'whole'
+  | 'text'
+  | 'before'
+  | 'after'
+  | 'rest';
 
 /** One size of a component. The number comes from its CSS, and is never written here. */
-export interface Measure {
+/** What the CSS says about one size: `48px`, from `button-height-medium`. */
+export interface MeasuredValue {
+  text: string;
+  tokens: string[];
+}
+
+/** A number of a component. In the picture it has its name and its value, such as "Height 48px". */
+export type Measure = {
   /** Such as "Height" or "Side padding", like in the table of sizes. */
   name: string;
   /** The part, with all the classes that decide its size. Both the page and the build look it up. */
   find: string;
   /** The CSS property that sets the size, such as `min-block-size`. */
   property: string;
-  area: Area;
-  side: Side;
-  narrowSide?: Side;
+  /** When the property is a sum: the token in it that this is about. */
+  token?: string;
+} & (
+  | { area: Area; side: Side }
+  /** Its name goes under the name of another one, such as the height of a line under the size of its text. */
+  | { under: string }
+);
+
+/** How a component with its numbers is drawn. */
+interface MeasuredDrawing {
+  width?: AnatomyDrawing['width'];
+  /** The same for all sizes, so people see which one is larger. */
+  scale: 'half' | 'real' | 'medium' | 'large' | 'xlarge';
+  /** A selector for a dark surface. The lines and the spaces on it are light. */
+  darkPart?: string;
 }
 
-/** The component of one page with its sizes, when it has only one. */
-export interface MeasureDrawing extends Pick<AnatomyDrawing, 'show' | 'width' | 'scale'> {
+/** The component of one page with its numbers, when it has only one size. */
+export interface MeasureDrawing extends MeasuredDrawing {
+  show: () => ReactElement;
   measures: Measure[];
 }
 
 /** A number of a component that comes in several sizes. */
-export type SizeMeasure = Omit<Measure, 'area' | 'side' | 'narrowSide'> & {
-  /** When the property is a sum: the token in it that this is about. */
-  token?: string;
-} & (
-    | { area: Area; side: Side }
-    /** Its name goes under the name of another one, such as the height of a line under the size of its text. */
-    | { under: string }
-  );
+export type SizeMeasure = Measure & {
+  /** The token for each size, when the component doesn't choose it in its CSS, such as that of its title. */
+  tokens?: Record<string, string>;
+};
+
+export interface Size {
+  name: string;
+  value: string;
+  /** The component has no class for this size, as it is the usual one. A class with `{size}` is left out then. */
+  isPlain?: boolean;
+}
 
 /**
  * A component in several sizes. The page gets all of them in a row, a picture of each, and a table.
  * In `find`, `{size}` stands for the value of the size, so everything is written once.
  */
-export interface SizeDrawing {
+export interface SizeDrawing extends MeasuredDrawing {
   /** From small to large. The page, the pictures and the table all take the names from here. */
-  sizes: { name: string; value: string }[];
+  sizes: Size[];
+  /** The components whose CSS has the numbers, such as `Input, Button`, when they aren't those of the page. */
+  from?: string;
   /** The component in one size, in the row of all sizes. */
-  sample: (size: { name: string; value: string }) => ReactElement;
+  sample: (size: Size) => ReactElement;
   /** Writes the name above each one in that row, for a component that can't show it by itself. */
   hasNames?: boolean;
+  /** Puts two beside each other in that row, and one on a phone, for a component that needs the room. */
+  isWide?: boolean;
   /** The component in one size, in its picture. */
   show: (size: string) => ReactElement;
-  width?: AnatomyDrawing['width'];
-  /** The same for all sizes, so people see which one is larger. */
-  scale: 'medium' | 'large' | 'xlarge';
   measures: SizeMeasure[];
 }
 
@@ -122,7 +157,7 @@ export interface AnatomyDrawing {
   /** How much room the component gets. Without it, it is as wide as it wants to be. */
   width?: 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large' | 'full';
   /** How much larger it is drawn, so small parts can be told apart. The same for all drawings of a page. */
-  scale?: 'small' | 'medium' | 'large' | 'xlarge';
+  scale?: 'half' | 'real' | 'small' | 'medium' | 'large' | 'xlarge';
   parts: AnatomyPart[];
 }
 

@@ -1,0 +1,45 @@
+/* A part of a phone screen. The page inside it can scroll. */
+.docs-phone {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--size-container-small);
+  block-size: var(--size-container-xsmall);
+  overflow: auto;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-background-default);
+}
+
+/* Only as high as what is in it. */
+.docs-phone--low {
+  block-size: auto;
+}
+
+.docs-phone__page {
+  padding: var(--spacing-component-large);
+}
+
+/* A photo with little contrast to our icons, in light and in dark. A hint of them stays. */
+.docs-phone__photo {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-semantic-behind);
+  inline-size: 100%;
+  block-size: 100%;
+  background-color: var(--color-border-control);
+}
+
+.docs-phone__hill {
+  fill: var(--color-background-inverse-hover);
+}
+
+.docs-phone__hill--near {
+  fill: var(--color-background-inverse-active);
+}
+
+/* The mistake in a pair: a header over a photo without a background of its own. */
+.docs-phone .docs-phone__bare {
+  background-color: transparent;
+}

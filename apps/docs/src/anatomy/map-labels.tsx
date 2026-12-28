@@ -24,7 +24,7 @@ export default [
       {
         name: 'Text',
         need: 'required',
-        use: 'One or two words.',
+        use: 'Three words or so.',
         find: '.superui-map-label__text',
         side: 'top',
         outline: 'words',

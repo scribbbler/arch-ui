@@ -46,7 +46,7 @@ export interface PaymentCardProps {
   'aria-describedby'?: string;
   /** Called when people leave the field. A good time to check the number. */
   onBlur?: React.FocusEventHandler<HTMLInputElement>;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<PaymentCardLabels>;
   /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: PaymentCardSize;

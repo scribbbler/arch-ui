@@ -18,7 +18,7 @@ export default [
       {
         name: 'Container',
         need: 'required',
-        use: 'Stays at the top of a phone screen.',
+        use: 'The bar at the top of a phone screen.',
         find: '.superui-mobile-header',
       },
       {

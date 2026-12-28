@@ -71,20 +71,6 @@
   line-height: var(--typography-scale-label-large-line-height);
 }
 
-/* ─── Segment list ──────────────────────────────────────────────────────────── */
-
-.superui-segmented-control__list {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-  min-block-size: var(--size-slot-xsmall);
-  z-index: var(--z-semantic-behind);
-}
-
 /* ─── Segment button ─────────────────────────────────────────────────────────── */
 
 .superui-segmented-control__segment {
@@ -150,31 +136,6 @@
     inset 0 0 0 var(--border-width-strong) var(--segmented-control-border-selected);
 }
 
-/* ─── Active indicator — positioned behind active segment ───────────────────── */
-
-.superui-segmented-control__active-indicator {
-  position: absolute;
-  border-radius: var(--segmented-control-segment-radius);
-  box-sizing: border-box;
-  block-size: 100%;
-  border: var(--border-width-strong) solid var(--color-action-primary);
-  background-color: var(--segmented-control-bg-selected);
-  z-index: var(--z-semantic-behind);
-  inset-block-end: 0;
-  inset-inline-start: 0;
-}
-
-.superui-segmented-control__active-indicator--animated {
-  transition:
-    all var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .superui-segmented-control__active-indicator--animated {
-    transition: none;
-  }
-}
-
 /* ─── Label ─────────────────────────────────────────────────────────────────── */
 
 .superui-segmented-control__segment > * {
@@ -216,6 +177,12 @@
   flex-shrink: 0;
 }
 
+/* A larger icon makes the control higher than its size. */
+.superui-segmented-control--xsmall .superui-segmented-control__artwork svg {
+  max-inline-size: var(--size-icon-medium);
+  max-block-size: var(--size-icon-medium);
+}
+
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */
 
 .superui-segmented-control__segment:focus-visible {
@@ -237,17 +204,6 @@
 /* No bright edge around something that can't be used. */
 .superui-segmented-control__segment--active:disabled {
   box-shadow: var(--shadow-component-small);
-}
-
-/* ─── Segment panel ─────────────────────────────────────────────────────────── */
-
-.superui-segmented-control__panel {
-  flex-grow: 1;
-  outline: none;
-}
-
-.superui-segmented-control__panel--padded {
-  padding: var(--spacing-component-large);
 }
 
 /* ─── High contrast mode ─────────────────────────────────────────────────────── */

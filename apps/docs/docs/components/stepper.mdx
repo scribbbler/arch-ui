@@ -7,37 +7,39 @@ keywords: [number input, quantity, counter]
 hide_title: true
 ---
 
-import { useState } from 'react';
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Stepper } from '../../../../packages/components/src/Stepper';
 import PageHeader from '@site/src/components/PageHeader';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const inHours = (minutes) => [minutes >= 60 && `${Math.floor(minutes / 60)} h`, (minutes % 60 || minutes < 60) && `${minutes % 60} min`].filter(Boolean).join(' ');
-
-export const Count = ({label, start, ...rest}) => {
-  const [value, setValue] = useState(start);
-  return <Stepper aria-label={label} {...rest} value={value} onChange={setValue} />;
-};
+import { Sample } from '@site/src/components/Samples';
+import { MeetingLength, NarrowTickets, SeatsField, StepperStates, WideTickets } from '@site/src/samples/stepper';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><Count label="Guests" start={2} min={1} max={12} /></Demo>
+<Sample>
+  <Stepper aria-label="Guests" defaultValue={2} min={1} max={12} />
+</Sample>
+
+**Common alternative names**
+
+Number input, quantity picker, counter, plus and minus buttons
+
+## Anatomy
+
+A minus button, the number, and a plus button in one box. The number can be a field to type in.
+
+## Usage
 
 It is good for small changes, like two guests instead of one.
 
-## When to use
+### When to use
 
 Use it when most people need a small number, close to where it starts.
 
-## When to use something else
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -47,34 +49,84 @@ Use it when most people need a small number, close to where it starts.
 
 ## Behavior
 
-### Typing
+### States
 
-Pressing plus 30 times is no fun. When a number can be large, let people type it.
+<StepperStates />
 
-<Demo><Count label="Copies" start={24} min={1} max={500} isEditable /></Demo>
-
-### Value format
-
-<Demo><Count label="Meeting length" start={90} step={15} max={600} isEditable formatValue={inHours} /></Demo>
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A thin outline around both buttons and the number. |
+| **Hover** | A thin layer of color over the button, when people use a mouse. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A ring inside the button or the number. It shows where the keyboard is. |
+| **Lowest or highest** | The minus or the plus button turns gray, because it can't go further. |
+| **Error** | A red outline. It also shows while people type a number that isn't allowed. |
+| **Read-only** | Both buttons are gray. The number stays easy to read. |
+| **Disabled** | Both buttons and the number are gray. |
 
 ### Width
 
 A stepper is as wide as its content. In a form, it can be as wide as the fields around it.
 
-<Demo><div style={{maxInlineSize: 320}}><Count label="Seats" start={2} min={1} max={12} fullWidth /></div></Demo>
+<Sample isPhone>
+  <SeatsField />
+</Sample>
+
+### Wrapping and truncation
+
+The number stays on one line, and the box grows with it.
+
+### Touch targets
+
+Use Medium or Large on phones. The two smaller sizes are for busy screens used with a mouse.
+
+### Typing
+
+Pressing plus 30 times is no fun. When a number can be large, let people type it.
+
+<Sample>
+  <Stepper aria-label="Copies" defaultValue={24} min={1} max={500} isEditable />
+</Sample>
+
+### Value format
+
+The number can have a unit. While people type, they see only the number.
+
+<Sample>
+  <MeetingLength />
+</Sample>
 
 ### Default number
 
-Most people then don't have to do anything.
+Start with the number that most people need. Then they don't have to do anything.
 
 ## Best practices
 
-- **Show the limits.** Write them next to it, like "Up to 12".
 - **Put a label above it.** The number alone says nothing.
+- **Use steps that reach the limits.** With steps of 15, end at 60 and not at 50.
 
 ## Accessibility
 
+- **Give it a name,** also when there is no room for a label.
+- **Say why a button is gray.** The limit next to the number explains it.
+
 When someone types too much, the number becomes the highest one allowed, and a screen reader says so.
+
+## Examples
+
+Tickets for a museum on two screens. The total changes with every press.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowTickets />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideTickets />
+</Sample>
 
 ## Related components
 
@@ -85,65 +137,122 @@ When someone types too much, the number becomes the highest one allowed, and a s
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-A minus button, the number, and a plus button in one box. The number can be a field to type in.
+### Sizes
 
-## Sizes
+The buttons are squares. A longer number makes the box wider, never higher.
+
+## Type and color
 
 <SpecTable
-  label="Size"
+  label="Part"
   rows={{
-    XSmall: '.superui-stepper.superui-stepper--xsmall',
-    Small: '.superui-stepper.superui-stepper--small',
-    Medium: '.superui-stepper.superui-stepper--medium',
-    Large: '.superui-stepper.superui-stepper--large',
+    Number: '.superui-stepper .superui-stepper__value',
+    'Number, disabled': '.superui-stepper.superui-stepper--disabled .superui-stepper__value',
   }}
   columns={{
-    Height: 'block-size',
-    'Font size': '.superui-stepper__value => font-size',
-    'Line height': '.superui-stepper__value => line-height',
-    'Narrowest number': '.superui-stepper__value => min-inline-size',
+    Color: 'color',
+    Weight: 'font-weight',
   }}
 />
 
-## Colors
+All digits are equally wide, so the number doesn't jump.
+
+### Colors by state
 
 <SpecTable
   label="State"
   rows={{
-    Default: '.superui-stepper',
+    Enabled: '.superui-stepper',
     Error: '.superui-stepper.superui-stepper--invalid',
   }}
   columns={{
     Border: 'border-color',
-    Corners: 'border-radius',
   }}
 />
 
-## Tokens
+<SpecTable
+  label="Focus"
+  rows={{
+    Button: '.superui-stepper .superui-stepper__button:focus-visible',
+    'Number, reached with a key': '.superui-stepper__value.superui-stepper__input:focus',
+    'Number, while people type': '.superui-stepper__value.superui-stepper__input[data-typing]:focus',
+  }}
+  columns={{
+    Ring: 'outline-color',
+    Width: 'outline-width',
+  }}
+/>
 
-<TokenTable />
+The buttons are secondary [buttons](/components/button?tab=specs) without a background.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label. Without one it says "Stepper". |
+| **Role** | A group. With typing, the number is a field for numbers in it. |
+| **Buttons** | "Decrease value" and "Increase value" |
+| **Number** | The new one after each press, such as "Current value: 3" |
+| **Limits** | With typing, the lowest and the highest number. "The highest is 12" when people type more. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Labels
 
-- **Label it with what people count,** like "Guests".
-- **Write the limits next to it,** like "Up to 12".
-- **Write the value the way people say it,** with its unit.
+**Label it with what people count,** like "Guests".
 
 | Instead of | Write |
 |------------|-------|
 | Quantity | Guests |
+
+## Limits
+
+**Write the limits next to it,** like "Up to 12".
+
+| Instead of | Write |
+|------------|-------|
 | Max. 12 | Up to 12 |
+
+## Units
+
+**Write the value the way people say it,** with its unit.
+
+| Instead of | Write |
+|------------|-------|
 | 90 | 1 h 30 min |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-## Quick start
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `number` | | The number, kept by your app |
+| `defaultValue` | `number` | `min` | The number at the start, for a stepper that keeps its own |
+| `onChange` | `(value: number) => void` | | Called when the value changes. |
+| `min` | `number` | `0` | Minimum allowed value. |
+| `max` | `number` | `Infinity` | Maximum allowed value. |
+| `step` | `number` | `1` | Step increment/decrement amount. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | Size variant controlling height and font size. |
+| `fullWidth` | `boolean` | `false` | As wide as the space around it, with the number in the middle. |
+| `disabled` | `boolean` | From `FormControl` | Disables both increment and decrement buttons. |
+| `readOnly` | `boolean` | From `FormControl` | Shows the number, but nobody can change it. |
+| `isEditable` | `boolean` | `false` | Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed. |
+| `formatValue` | `(value: number) => string` |  | How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. |
+| `name` | `string` |  | Sends the number with a form. |
+| `labels` | `Partial<StepperLabels>` |  | Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh. |
+| `aria-label` | `string` |  | What the number is for, such as "Guests". |
+| `className` | `string` |  | Additional CSS class names applied to the outer wrapper. |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+A number that people can also type.
 
 ```tsx
 import { useState } from 'react';
@@ -156,14 +265,16 @@ export function Guests() {
 }
 ```
 
-## Rules
+### Rules
 
 - Keep the `value` in your app, or let the stepper keep it. Give it an `aria-label` or `aria-labelledby`.
 - Set `min` and `max` when there are limits. `min` is 0 unless you change it.
 - With `isEditable`, people can type numbers between the steps. Round them in `onChange` if you can't use them.
 - With a `name`, a form receives the number, also with `formatValue`.
+- Put it in a `FormControl` when it has a label that people see. The label names it.
+- Always choose a `step` that reaches `min` and `max` from the first number.
 
-## Examples
+## Variants
 
 ### Minutes
 
@@ -180,46 +291,46 @@ export function Guests() {
 
 People see "1 h 30 min", and type 90.
 
-## Props
+### Stepper in a form
 
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `value` | `number` | | The number, kept by your app |
-| `defaultValue` | `number` | `min` | The number at the start, for a stepper that keeps its own |
-| `onChange` | `(value: number) => void` | | Called when the value changes. |
-| `min` | `number` | `0` | Minimum allowed value. |
-| `max` | `number` | `Infinity` | Maximum allowed value. |
-| `step` | `number` | `1` | Step increment/decrement amount. |
-| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | Size variant controlling height and font size. |
-| `fullWidth` | `boolean` | `false` | As wide as the space around it, with the number in the middle. |
-| `disabled` | `boolean` | `false` | Disables both increment and decrement buttons. |
-| `readOnly` | `boolean` | `false` | Shows the number, but nobody can change it. |
-| `isEditable` | `boolean` | `false` | Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed. |
-| `formatValue` | `(value: number) => string` |  | How the value is written, such as "1 h 30 min" for 90. While people type, they see the number. |
-| `name` | `string` |  | Sends the number with a form. |
-| `labels` | `Partial<StepperLabels>` |  | Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh. |
-| `aria-label` | `string` |  | What the number is for, such as "Guests". |
-| `className` | `string` |  | Additional CSS class names applied to the outer wrapper. |
+```tsx
+<FormControl>
+  <FormLabel>Seats</FormLabel>
+  <Stepper name="seats" min={1} max={6} defaultValue={2} fullWidth />
+  <FormHelperText>Up to 6</FormHelperText>
+</FormControl>
+```
 
-Other HTML attributes go to the root element.
+## Keyboard interaction
 
-## Keyboard and screen readers
-
-- It is a group with two buttons. Name it with `aria-label`, or put it in a `FormControl`. Without a name it says "Stepper". With `isEditable`, the value is a spin button.
-
-| Key, in the field | Result |
+| Key | Action |
 |-----|--------|
-| Up and down arrows | One step up or down |
+| `Tab` | Moves to the minus button, the field if there is one, and the plus button. It skips a gray button. |
+| `Enter`, `Space` | On a button: one step |
+
+| Key, in the field | Action |
+|-----|--------|
+| `Up arrow`, `Down arrow` | One step up or down |
 | `Page Up`, `Page Down` | Ten steps |
 | `Home`, `End` | Lowest or highest, if there is one |
 | `Enter` | Takes what was typed |
 | `Escape` | Goes back to the last value |
 
+## Accessibility implementation
+
+- It is a group with two buttons. Name it with `aria-label`, or put it in a `FormControl`. Without a name it says "Stepper". With `isEditable`, the value is a spin button.
+- Without `isEditable`, the number is a live region, so each new one is announced.
+- With `isEditable`, the label and the messages of a `FormControl` belong to the field.
+
+## Related tokens
+
+<TokenTable />
+
 ## Known limits
 
 - The value can't be empty.
 - `onChange` runs when people press Enter or leave the field, not for every digit.
-
+- **Steps that don't fit:** with `max={10}` and `step={4}`, plus goes from 8 to 10, and minus then goes to 6. Use steps that end at the limits.
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 

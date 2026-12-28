@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import everydayWords from './everyday-words.js';
@@ -8,6 +9,14 @@ import { getPageHeadings } from './page-text.js';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
 const DOCS = path.join(HERE, '../docs');
+
+const OLD_HEADINGS = path.join(HERE, 'old-headings');
+
+/** The old headings of one component page, and where they are now. See getHeadingId in page-tabs.js. */
+function readOldHeadings(page) {
+  const file = path.join(OLD_HEADINGS, `${page}.json`);
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+}
 
 /** `components/button` for docs/components/button.mdx, or undefined for a file outside docs. */
 function getDocId(filePath) {
@@ -20,6 +29,7 @@ function getDocId(filePath) {
  *
  * - `keywords` also gets our list of everyday words
  * - `page_headings` has the tabs, and the headings in each, for "On this page"
+ * - on a component page, `old_headings` says where a link from before leads to now
  * - on a component page, `eyebrow` is the name of its group, and `status`, `accessibility_test`
  *   and `story` come from the code. What the page itself says about them is not used.
  */
@@ -34,6 +44,7 @@ function addSiteData(filePath, { frontMatter, content }) {
   const page = id.match(/^components\/([^/]+)$/)?.[1];
   if (page && !GUIDE_PAGES.includes(page)) {
     const { names, status, accessibilityTest, story } = describePage(page, frontMatter.components);
+    next.old_headings = readOldHeadings(page);
     next.eyebrow = getGroupLabel(page, frontMatter.eyebrow);
     next.component_names = names;
     next.status = status ?? 'Draft';
@@ -43,4 +54,4 @@ function addSiteData(filePath, { frontMatter, content }) {
   return { frontMatter: next, content };
 }
 
-export { DOCS, addSiteData, getDocId };
+export { DOCS, OLD_HEADINGS, addSiteData, getDocId, readOldHeadings };

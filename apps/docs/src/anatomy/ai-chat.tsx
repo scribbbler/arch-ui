@@ -10,7 +10,7 @@ export default [
     show: () => (
       <AiChat className="docs-anatomy__screen" label="Chat" prompt={<AiPrompt label="Your message" onSend={nothing} />}>
         <AiMessage from="person">When is the meeting?</AiMessage>
-        <AiMessage name="Assistant">On Friday at 14:00.</AiMessage>
+        <AiMessage name="Assistant">On Friday at 2 PM.</AiMessage>
       </AiChat>
     ),
     parts: [

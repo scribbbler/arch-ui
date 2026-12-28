@@ -9,50 +9,60 @@ hide_title: true
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { List, ListItem, ListItemLabel, ListHeading, DescriptionList, DescriptionTerm, DescriptionDetail } from '../../../../packages/components/src/List';
-import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
+import { List, ListItem, DescriptionList, DescriptionTerm, DescriptionDetail } from '../../../../packages/components/src/List';
+import { Box } from '../../../../packages/components/src/Box';
 import PageHeader from '@site/src/components/PageHeader';
 import ExamplePicture from '@site/src/components/ExamplePicture';
-
-export const Demo = ({children}) => (
-  <div style={{padding: 'var(--spacing-component-xlarge)', border: 'var(--border-width-default) solid var(--color-border-default)', borderRadius: 'var(--radius-component-large)'}}>{children}</div>
-);
-
-export const Row = ({children}) => (
-  <div style={{display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)'}}>{children}</div>
-);
+import { Sample } from '@site/src/components/Samples';
+import { LoadingList, Meetings, Order, Recipe } from '@site/src/samples/list';
 
 <PageHeader />
 
 <Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<Demo><List><ListHeading heading="This week" subHeading="Three meetings" /><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Tuesday, 14:00">Project review</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Thursday, 9:30">Customer call</ListItemLabel></ListItem><ListItem artwork={<ScheduleIcon />}><ListItemLabel description="Friday, 10:00">Team meeting</ListItemLabel></ListItem></List></Demo>
+<Sample><Meetings /></Sample>
+
+**Common alternative names**
+
+Rows, bulleted list, numbered list, description list
+
+## Anatomy
+
+Rows, one under the other. A heading above them is optional.
+
+### Iconography
+
+Icons are optional, and each row has its own. Give one to all rows or to none.
+
+### Shape
+
+A list has no edge and no corners of its own. Thin lines separate the rows.
+
+## Usage
 
 Rows of the same kind of thing, one under the other. Easy to run your eyes down.
 
-## Types
+### Types
 
 <div className="docs-variants docs-variants--wide">
 
 | Type | Component variant | When to use |
 |------|-------------------|-------------|
 | **Rows** | <ExamplePicture label="A list with two rows"><List><ListItem>Project review</ListItem><ListItem>Customer call</ListItem></List></ExamplePicture> | Each thing has a name and maybe a picture, a detail or a button. See [List item](/components/list-item). |
-| **Bullets** | <ExamplePicture label="A list with bullets"><List variant="bullet"><li>Passport</li><li>Tickets</li></List></ExamplePicture> | Short points in a text, in any order. |
-| **Numbers** | <ExamplePicture label="A list with numbers"><List variant="number"><li>Choose a file</li><li>Press Upload</li></List></ExamplePicture> | The order matters, like steps to follow. |
+| **Bullets** | <ExamplePicture label="A list with bullets"><Box paddingX="spacing-component-xsmall"><List variant="bullet"><li>Passport</li><li>Tickets</li></List></Box></ExamplePicture> | Short points in a text, in any order. |
+| **Numbers** | <ExamplePicture label="A list with numbers"><Box paddingX="spacing-component-xsmall"><List variant="number"><li>Choose a file</li><li>Press Upload</li></List></Box></ExamplePicture> | The order matters, like steps to follow. |
 | **Names and values** | <ExamplePicture label="A list with names and values"><DescriptionList><DescriptionTerm>Height</DescriptionTerm><DescriptionDetail>12 cm</DescriptionDetail></DescriptionList></ExamplePicture> | Facts about one thing, like size and price. |
 
 </div>
 
-<Demo>
-  <Row>
-    <List variant="bullet"><li>Passport</li><li>Tickets</li></List>
-    <List variant="number"><li>Choose a file</li><li>Press Upload</li></List>
-    <DescriptionList><DescriptionTerm>Height</DescriptionTerm><DescriptionDetail>12 cm</DescriptionDetail><DescriptionTerm>Color</DescriptionTerm><DescriptionDetail>Green</DescriptionDetail></DescriptionList>
-  </Row>
-</Demo>
+### When to use
 
-## When to use something else
+- You have several things of the same kind, like meetings, files or people.
+- People look for one of them by its name.
+- There is little room, like on a phone.
+
+### When to use something else
 
 | Need | Use |
 |------|-----|
@@ -62,11 +72,23 @@ Rows of the same kind of thing, one under the other. Easy to run your eyes down.
 
 ## Behavior
 
+### States
+
+The states of a row, such as hover and disabled, are on the page of [List item](/components/list-item).
+
 ### Loading
 
 Show as many gray rows as you expect. The page then doesn't jump when the real ones arrive.
 
-<Demo><List isLoading>{null}</List></Demo>
+<Sample><LoadingList /></Sample>
+
+### Width
+
+A list is as wide as the room it gets. Its rows fill it.
+
+### Wrapping and truncation
+
+The heading stays on one line, and is cut off when it is too long. It can also take two lines. Rows grow with their words.
 
 ### Empty state
 
@@ -74,12 +96,25 @@ Say why, and what to do next. Use an [Empty state](/components/empty-state) inst
 
 ## Best practices
 
-- **Make rows look alike.** Keep the picture, the name and the detail in the same place.
-- **Add a search or a filter** after about 20 rows.
+- **Keep the picture, the name and the detail in the same place** in every row.
 
 ## Accessibility
 
 Screen readers say how many rows there are, so use a real list and not a stack of boxes. A loading list says "Loading" once.
+
+## Examples
+
+### Narrow
+
+An order on a phone. The rows have what people bought, and the facts stand below.
+
+<Sample isPhone><Order /></Sample>
+
+### Wide
+
+Bullets for what people need, and numbers for what they do.
+
+<Sample><Recipe /></Sample>
 
 ## Related components
 
@@ -90,98 +125,80 @@ Screen readers say how many rows there are, so use a real list and not a stack o
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-## Anatomy
+## Metrics
 
-Rows, one under the other. A heading above them is optional.
+### Sizes
 
-## Sizes
+The height of a row is on the page of [List item](/components/list-item). A heading is at least 64px high.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Rows: '.superui-list',
+    Bullets: '.superui-list.superui-list--bullet',
+    Numbers: '.superui-list.superui-list--number',
+  }}
+  columns={{
+    'Before the text': 'padding-inline-start ?? None',
+  }}
+/>
+
+## Type and color
 
 <SpecTable
   label="Part"
   rows={{
     'Plain list': '.superui-list',
-    Bullets: '.superui-list.superui-list--bullet',
-    Numbers: '.superui-list.superui-list--number',
-    'Names and details': '.superui-description-list',
-  }}
-  columns={{
-    'Font size': 'font-size',
-    'Line height': 'line-height ?? From the list',
-    'Start padding': 'padding-inline-start ?? None',
-  }}
-/>
-
-<SpecTable
-  label="Part"
-  rows={{
+    'Names and values': '.superui-description-list',
     Heading: '.superui-list-heading .superui-list-heading__heading',
     'Line under it': '.superui-list-heading .superui-list-heading__subheading',
     'Words at the end': '.superui-list-heading .superui-list-heading__end',
   }}
   columns={{
     'Font size': 'font-size',
+    'Line height': 'line-height ?? From the page',
     Weight: 'font-weight ?? Regular',
-    Color: 'color ?? None',
+    Color: 'color ?? From the page',
   }}
 />
 
-## Tokens
+## Screen readers
 
-<TokenTable />
+| What | Announced |
+|------|-----------|
+| **Role** | A list, and how many rows it has |
+| **Row** | Its words, and its place in the list |
+| **Heading** | The first row of the list |
+| **Names and values** | The name, then the value |
+| **Loading** | "Loading", once |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-## Content guidelines
+## Headings
 
 - **Give the list a heading** that says what is in it, like "Your orders".
-- **Write all rows the same way:** the name first, then the detail.
-- **Say why a list is empty,** and what to do next.
 
 | Instead of | Write |
 |------------|-------|
 | Items | Your orders |
+
+## Row text
+
+- **Write all rows the same way:** the name first, then the detail.
+
+## Empty lists
+
+- **Say why a list is empty,** and what to do next.
+
+| Instead of | Write |
+|------------|-------|
 | Nothing to display | No orders yet |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
-## Quick start
-
-```tsx
-import '@superuikit/tokens/css';
-import { List, ListHeading, ListItem, ListItemLabel } from '@superuikit/components';
-
-export function Meetings({ meetings, isLoading }: { meetings: { id: string; name: string; time: string }[]; isLoading: boolean }) {
-  return (
-    <List isLoading={isLoading} loadingRows={4}>
-      <ListHeading heading="This week" />
-      {meetings.map((item) => (
-        <ListItem key={item.id} href={`/meetings/${item.id}`}>
-          <ListItemLabel description={item.time}>{item.name}</ListItemLabel>
-        </ListItem>
-      ))}
-    </List>
-  );
-}
-```
-
-## Rules
-
-- Put `ListItem` and `ListHeading` in a `List`. For bullets and numbers, use plain `<li>`: a `ListItem` has no marker.
-- Use `variant="number"` only when the order matters.
-- Use `DescriptionList` for names and values.
-
-## Examples
-
-### Names and values
-
-```tsx
-<DescriptionList>
-  <DescriptionTerm>Height</DescriptionTerm>
-  <DescriptionDetail>12 cm</DescriptionDetail>
-</DescriptionList>
-```
 
 ## Props
 
@@ -210,10 +227,61 @@ export function Meetings({ meetings, isLoading }: { meetings: { id: string; name
 
 `DescriptionList`, `DescriptionTerm` and `DescriptionDetail` take `children` and `className`. The props of a row are on [List item](/components/list-item).
 
-## Keyboard and screen readers
+## Basic usage
+
+A list of meetings with a heading. Each row opens one.
+
+```tsx
+import '@superuikit/tokens/css';
+import { List, ListHeading, ListItem, ListItemLabel } from '@superuikit/components';
+
+export function Meetings({ meetings, isLoading }: { meetings: { id: string; name: string; time: string }[]; isLoading: boolean }) {
+  return (
+    <List isLoading={isLoading} loadingRows={4}>
+      <ListHeading heading="This week" />
+      {meetings.map((item) => (
+        <ListItem key={item.id} href={`/meetings/${item.id}`}>
+          <ListItemLabel description={item.time}>{item.name}</ListItemLabel>
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+```
+
+### Rules
+
+- Put `ListItem` and `ListHeading` in a `List`. Bullets and numbers work with `ListItem` and with plain `<li>`. Don't mix the two in one numbered list.
+- Use `variant="number"` only when the order matters.
+- Use `DescriptionList` for names and values.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Rows | Nothing extra, with `ListItem` in it |
+| Bullets | `variant="bullet"`, with `<li>` in it |
+| Numbers | `variant="number"`, with `<li>` in it |
+| Names and values | `DescriptionList` |
+
+### Description list
+
+```tsx
+<DescriptionList>
+  <DescriptionTerm>Height</DescriptionTerm>
+  <DescriptionDetail>12 cm</DescriptionDetail>
+</DescriptionList>
+```
+
+## Accessibility implementation
 
 - A `ul` by default, an `ol` with `variant="number"`, a `dl` for `DescriptionList`.
 - While loading, the list has `aria-busy`. Only the first row is read.
+- The list can't take focus. The keys of a row with something to press are on the page of [List item](/components/list-item).
+
+## Related tokens
+
+<TokenTable />
 
 ## Known limits
 

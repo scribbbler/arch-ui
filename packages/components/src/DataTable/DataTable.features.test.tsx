@@ -305,7 +305,7 @@ describe('DataTable — pages', () => {
     show({ isServerDriven: true, totalRows: 340, page: 2, pageSize: 4, onPageChange, sort: { key: 'name', direction: 'desc' } });
     expect(getNames()[0]).toBe('Billing');
     expect(screen.getByText('5–8 of 340')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Next' }));
+    await user.click(screen.getByRole('button', { name: 'Go to next page' }));
     expect(onPageChange).toHaveBeenCalledWith(3);
   });
 

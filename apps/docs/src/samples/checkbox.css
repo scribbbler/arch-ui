@@ -1,0 +1,10 @@
+/* The part of an example that people can press. Radio has it too. */
+.docs-press-area {
+  display: inline-block;
+  border-radius: var(--radius-component-small);
+  background-color: var(--color-accent-subtle);
+}
+
+.docs-press-area--row {
+  display: block;
+}

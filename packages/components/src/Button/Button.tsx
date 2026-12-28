@@ -201,7 +201,9 @@ const Button = forwardRef(function Button(
 
   const label = isLoading && loadingText ? loadingText : children;
 
-  const isDisabledElement = Tag !== 'button' && isDisabled;
+  /* The attribute would take the focus away from the button that people just pressed, so while
+     it loads, only assistive technology hears that it is disabled, and its click is stopped. */
+  const isDisabledElement = isDisabled && (Tag !== 'button' || !disabled);
   const elementProps: Record<string, unknown> = { ...rest };
 
   /* Without an address, no key, menu or assistive technology can follow the link. The role
@@ -213,7 +215,7 @@ const Button = forwardRef(function Button(
     elementProps.tabIndex ??= 0;
   }
 
-  /* Pressing Enter on a link is a click too, and so is a press by assistive technology. */
+  /* Pressing Enter on a link or in a form is a click too, and so is a press by assistive technology. */
   const stopClick = (event: React.MouseEvent) => event.preventDefault();
 
   return (
@@ -223,7 +225,7 @@ const Button = forwardRef(function Button(
       type={typeAttr}
       className={classes}
       style={getOwnColorStyle(colors, elementProps.style as React.CSSProperties)}
-      disabled={Tag === 'button' ? isDisabled : undefined}
+      disabled={Tag === 'button' ? disabled : undefined}
       aria-disabled={isDisabledElement ? true : undefined}
       aria-busy={isLoading ? true : undefined}
       data-own-accent={typeof accent === 'string' ? accent : undefined}

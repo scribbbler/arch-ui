@@ -8,12 +8,14 @@ export default [
   {
     width: 'medium',
     show: () => (
-      <Inline gap="spacing-component-medium" wrap={false}>
-        <Skeleton variant="circular" width="48px" height="48px" />
-        <Box className="docs-anatomy__grow">
-          <Skeleton rows={2} />
-        </Box>
-      </Inline>
+      <Box className="docs-anatomy__edged" padding="spacing-component-medium">
+        <Inline gap="spacing-component-medium" wrap={false}>
+          <Skeleton variant="circular" width="48px" height="48px" />
+          <Box className="docs-anatomy__grow">
+            <Skeleton rows={2} />
+          </Box>
+        </Inline>
+      </Box>
     ),
     parts: [
       {
@@ -23,7 +25,13 @@ export default [
         find: '.superui-skeleton--circular',
         side: 'start',
       },
-      { name: 'Rows', need: 'optional', use: 'Take the place of text.', find: '.superui-skeleton--rows', side: 'end' },
+      {
+        name: 'Rows',
+        need: 'optional',
+        use: 'Take the place of text.',
+        find: '.superui-skeleton--rows',
+        side: 'end',
+      },
     ],
   },
 ] satisfies AnatomyData;

@@ -50,6 +50,25 @@ export default tseslint.config(
       "superui/no-direct-component-import": "error",
     },
   },
+  // Docs site: its build turns [...x] into code that only works when x is an array
+  {
+    files: ["apps/docs/src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...[
+          "Literal",
+          "TemplateLiteral",
+          "NewExpression",
+          "CallExpression[callee.property.name=/^(querySelectorAll|matchAll|getClientRects)$/]",
+          "CallExpression[callee.property.name=/^(keys|values|entries)$/][callee.object.name!='Object']",
+        ].map((item) => ({
+          selector: `ArrayExpression > SpreadElement > ${item}`,
+          message: "This breaks in the built site. Use Array.from().",
+        })),
+      ],
+    },
+  },
   // Super UI Design System — manifest required
   {
     files: ["packages/components/src/*/index.ts"],

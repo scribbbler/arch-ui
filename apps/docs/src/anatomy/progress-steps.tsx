@@ -1,4 +1,5 @@
 import React from 'react';
+import { Box } from '../../../../packages/components/src/Box';
 import { ProgressSteps } from '../../../../packages/components/src/ProgressSteps';
 import type { AnatomyData } from '../components/Anatomy/types';
 
@@ -7,11 +8,17 @@ export default [
     width: 'large',
     scale: 'medium',
     show: () => (
-      <ProgressSteps
-        aria-label="Order"
-        currentStep={1}
-        steps={[{ label: 'Address', description: 'Done' }, { label: 'Payment', isOptional: true }, { label: 'Review' }]}
-      />
+      <Box className="docs-anatomy__edged" padding="spacing-component-medium">
+        <ProgressSteps
+          aria-label="Order"
+          currentStep={1}
+          steps={[
+            { label: 'Address', description: 'Done' },
+            { label: 'Payment', isOptional: true },
+            { label: 'Review' },
+          ]}
+        />
+      </Box>
     ),
     parts: [
       {

@@ -1,0 +1,10 @@
+{
+  "on-a-wide-screen": "wide-screens",
+  "go-through-a-few-steps": "steps",
+  "take-the-whole-screen": "full-height",
+  "leave-the-page-free": "non-blocking",
+  "dont-let-work-get-lost": "unsaved-changes",
+  "sizes": "heights",
+  "states": "keyboard-interaction",
+  "content-guidelines": "titles"
+}

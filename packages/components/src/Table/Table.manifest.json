@@ -120,6 +120,7 @@
     "color-background-default",
     "color-background-hover",
     "color-border-focus",
+    "color-surface-overlay",
     "color-text-default",
     "color-text-subtle",
     "size-column-medium",

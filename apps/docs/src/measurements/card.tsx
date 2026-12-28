@@ -4,25 +4,26 @@ import { Card, CardBody, CardFooter, CardHeader } from '../../../../packages/com
 import type { MeasureDrawing } from '../components/Anatomy/types';
 
 export default {
-  width: 'small',
+  width: 'xsmall',
+  scale: 'medium',
   show: () => (
     <Card>
       <CardHeader>Team meeting</CardHeader>
-      <CardBody>Friday, 14:00 to 15:00</CardBody>
+      <CardBody>Friday, 2 PM to 3 PM</CardBody>
       <CardFooter>
         <Button size="small">Join</Button>
       </CardFooter>
     </Card>
   ),
   measures: [
-    { name: 'Corners', find: '.superui-card', property: 'border-radius', area: 'corner', side: 'top' },
+    { name: 'Corners', find: '.superui-card', property: 'border-radius', area: 'corner', side: 'end' },
     { name: 'Padding', find: '.superui-card__header', property: 'padding-inline-start', area: 'start', side: 'start' },
     {
       name: 'Space above the title',
       find: '.superui-card__header',
       property: 'padding-block-start',
       area: 'top',
-      side: 'end',
+      side: 'top',
     },
     {
       name: 'Footer padding',
