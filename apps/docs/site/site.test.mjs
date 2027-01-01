@@ -1,6 +1,7 @@
 /* Checks what the site works out by itself. Run: pnpm test */
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -464,4 +465,16 @@ test('pages are made again when a size they show has changed', () => {
     rmSync(folder, { recursive: true });
   }
   assert.match(getSourcesVersion(), /^[0-9a-f]{16}$/);
+});
+
+test('the website compiles a spread of something that is not an array', () => {
+  const docs = path.join(DOCS, '..');
+  const babel = createRequire(realpathSync(path.join(docs, 'node_modules/@docusaurus/core/package.json')))('@babel/core');
+  /* The same choice as Docusaurus makes: our file when there is one, and else its own preset. */
+  const own = path.join(docs, 'babel.config.js');
+  const options = existsSync(own) ? { configFile: own } : { configFile: false, presets: [createRequire(own).resolve('@docusaurus/core/lib/babel/preset')] };
+  const compile = (file) => babel.transformSync('exports.list = [...names];', { filename: path.join(docs, file), babelrc: false, caller: { name: 'client' }, ...options }).code;
+  for (const file of ['src/example.ts', '../../packages/components/src/Accordion/Accordion.tsx']) assert.match(compile(file), /toConsumableArray\(names\)/, file);
+  /* An import in an old CommonJS package breaks every page. */
+  assert.doesNotMatch(compile('node_modules/old/index.js'), /\bimport\b/);
 });
