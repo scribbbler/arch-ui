@@ -1,349 +1,290 @@
 ---
 sidebar_label: Color
-title: Color
-description: A two-tier system of primitive palettes and semantic tokens that keeps every surface, text, and border themeable without touching component code.
-eyebrow: Styles
-status: Draft
+title: "Color"
+description: "Color shows people what they can press, what went wrong and what matters most."
+instead: "Want your own brand color? Go to [Theming](/get-started/make-it-yours)."
+keywords: [palette, colour, contrast, brand color, hex, swatch]
+eyebrow: "Styles"
+status: "Draft"
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import Guidance from '@site/src/components/Guidance';
-import { AllColorRamps, SemanticTokenTable } from '../../src/components/ColorPalette';
+import { ColorScales } from '@site/src/components/Figures/ColorFigures';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { BothThemes, DarkNotice, InvoiceNote, RoleColor, StorageNotice } from '@site/src/samples/color';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div className="color-hero">
-  <div className="color-hero__swatch" style={{background: '#266EF1'}} />
-  <div className="color-hero__swatch" style={{background: '#DE1135'}} />
-  <div className="color-hero__swatch" style={{background: '#06C167'}} />
-  <div className="color-hero__swatch" style={{background: '#F6BC2F'}} />
-  <div className="color-hero__swatch" style={{background: '#A964F7'}} />
-  <div className="color-hero__swatch" style={{background: '#01B8CA'}} />
-  <div className="color-hero__swatch" style={{background: '#E65300'}} />
-  <div className="color-hero__swatch" style={{background: '#E142BC'}} />
-  <div className="color-hero__swatch" style={{background: '#77B71C'}} />
-  <div className="color-hero__swatch" style={{background: '#C46E00'}} />
-</div>
+<BothThemes />
 
 **Common alternative names**
 
-Color palette, colour, theme colors, color tokens
+Palette, color palette, color scheme, color system
 
----
+## Usage
 
-## Principles
+Black, white and gray do most of the work. That leaves color free to mean something.
 
-### Semantic over literal
+### Emphasis
 
-Every color in the system has a role, not just a value. Instead of reaching for "blue-600", you use `--color-action-primary` — and the system handles what that means in light mode, dark mode, or any future theme. This keeps intent readable and theme switching painless.
+One warning and one strong button. People see where to look first.
 
----
+<Sample><StorageNotice /></Sample>
 
-### Accessible by default
+### Dark mode
 
-Our palette was designed so that semantic pairings meet WCAG 2.1 contrast requirements out of the box. Text tokens paired with their corresponding background tokens achieve at least 4.5:1 contrast for normal text. Feedback colors — danger, success, warning, info — are tested in both themes to ensure legibility without relying on color alone.
+Every color has a partner for [dark mode](/get-started/dark-mode). You choose the job, and we switch the color.
 
----
+<DarkNotice />
 
-### Two-tier architecture
+## Types
 
-Primitive tokens define the raw color ramps (e.g. `--color-blue-600`). Semantic tokens reference primitives and assign them to interface roles (e.g. `--color-action-primary` maps to `--color-blue-600` in light mode). Components only use semantic tokens — this indirection is what makes theming, dark mode, and brand customisation possible without touching component code.
+Each color has a role. Choose it by what it has to do, not by how it looks.
 
----
+<div className="docs-variants">
 
-## Anatomy
+| Role | Color | When to use |
+|------|-------|-------------|
+| **Default text** | <RoleColor token="color-text-default" /> | Everything people need to read |
+| **Subtle text** | <RoleColor token="color-text-subtle" /> | Extra details, like a date under a title |
+| **Default background** | <RoleColor token="color-background-default" /> | The background of the page |
+| **Subtle background** | <RoleColor token="color-background-subtle" /> | A section that sits apart from the page |
+| **Primary action** | <RoleColor token="color-action-primary" /> | The one thing people came to do. It is black on a light page and light gray on a dark one, until you choose a brand color. |
 
-The color system has two layers. Primitives are the full palette of available values. Semantic tokens map those values to roles within the interface.
-
-<div className="color-anatomy">
-  <div className="color-anatomy__diagram">
-    <div className="color-anatomy__layer">
-      <div className="color-anatomy__layer-label">Primitive</div>
-      <div className="color-anatomy__layer-tokens">
-        <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#266EF1'}} />
-          <code>--color-blue-600</code>
-        </div>
-        <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#DE1135'}} />
-          <code>--color-red-600</code>
-        </div>
-        <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#282828'}} />
-          <code>--color-gray-900</code>
-        </div>
-      </div>
-    </div>
-    <div className="color-anatomy__layer">
-      <div className="color-anatomy__layer-label">Semantic</div>
-      <div className="color-anatomy__layer-tokens">
-        <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#266EF1'}} />
-          <code>--color-action-primary</code>
-        </div>
-        <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#DE1135'}} />
-          <code>--color-action-destructive</code>
-        </div>
-        <div className="color-anatomy__token">
-          <div className="color-anatomy__token-swatch" style={{background: '#282828'}} />
-          <code>--color-text-default</code>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
 
-### Semantic roles
+### Feedback colors
 
-Semantic tokens are grouped into seven categories. Each category addresses a different part of the interface.
+Use them only for what they say. A red price looks like a mistake.
 
-| Category | Purpose | Example token |
-|---|---|---|
-| **Background** | Page and container fills | `--color-background-default` |
-| **Text** | Body copy, labels, links | `--color-text-default` |
-| **Action** | Buttons and interactive controls | `--color-action-primary` |
-| **Border** | Dividers, outlines, focus rings | `--color-border-default` |
-| **Feedback** | Alerts, banners, validation | `--color-feedback-danger-bg` |
-| **Surface** | Layered containers (base, raised, overlay) | `--color-surface-raised` |
-| **Icon** | Iconography in all states | `--color-icon-default` |
+<div className="docs-variants">
 
----
+| Color | Sample | Choose it for |
+|-------|--------|---------|
+| **Danger**, red | <RoleColor token="color-text-danger" /> | Something went wrong, or will be removed |
+| **Warning**, amber | <RoleColor token="color-text-warning" /> | Take care |
+| **Success**, green | <RoleColor token="color-text-success" /> | It worked |
+| **Info**, blue | <RoleColor token="color-text-info" /> | Good to know |
 
-## Usage guidelines
-
-### Use semantic tokens, never primitives
-
-Components must always reference semantic tokens. Primitives exist to feed the semantic layer — they should not appear in component CSS. This rule ensures that every component automatically adapts to theme changes.
-
-<Guidance.Grid>
-  <Guidance.Do description="Reference semantic tokens so components adapt to theme changes automatically.">
-    <p style={{margin: 0}}><code>color: var(--color-text-default);</code></p>
-    <p style={{margin: 0}}><code>background: var(--color-background-subtle);</code></p>
-  </Guidance.Do>
-  <Guidance.Dont description="Hardcoded hex values or primitive tokens break theming.">
-    <p style={{margin: 0}}><code>color: #282828;</code></p>
-    <p style={{margin: 0}}><code>background: var(--color-gray-50);</code></p>
-  </Guidance.Dont>
-</Guidance.Grid>
-
----
-
-### Match token role to element purpose
-
-Choose tokens that match the semantic role of the element. A background should use a `background` token, not a `surface` token repurposed.
-
-| Element | Correct token | Wrong token |
-|---|---|---|
-| Page fill | `--color-background-default` | `--color-surface-base` |
-| Error message text | `--color-feedback-danger-text` | `--color-text-danger` on a plain background |
-| Disabled input border | `--color-border-disabled` | `--color-gray-200` |
-| Primary button fill | `--color-action-primary` | `--color-blue-600` |
-
----
-
-### Action token patterns
-
-Interactive elements follow a consistent three-state pattern: rest, hover, and active. Each variant (primary, secondary, ghost, destructive) provides all three plus a text color. See the **Code** tab for implementation examples.
-
----
-
-### Feedback tokens come in sets
-
-Each feedback category (danger, success, warning, info) provides a background, text, and border token designed to work together. Always use the complete set. See the **Code** tab for implementation examples.
-
----
-
-## Dark mode
-
-Arch UI supports light and dark themes through the same semantic token names. When `[data-theme="dark"]` is applied, the token values are remapped to dark-appropriate primitives. No component code changes are needed.
-
-<div className="color-mode-comparison">
-  <div className="color-mode-comparison__panel color-mode-comparison__panel--light">
-    <div className="color-mode-comparison__label">Light</div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#FFFFFF'}} />
-      <span>background-default &rarr; white</span>
-    </div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#282828'}} />
-      <span>text-default &rarr; gray-900</span>
-    </div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#266EF1'}} />
-      <span>action-primary &rarr; blue-600</span>
-    </div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#DDDDDD'}} />
-      <span>border-default &rarr; gray-200</span>
-    </div>
-  </div>
-  <div className="color-mode-comparison__panel color-mode-comparison__panel--dark">
-    <div className="color-mode-comparison__label">Dark</div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#282828'}} />
-      <span>background-default &rarr; gray-900</span>
-    </div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#F3F3F3'}} />
-      <span>text-default &rarr; gray-50</span>
-    </div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#068BEE'}} />
-      <span>action-primary &rarr; blue-500</span>
-    </div>
-    <div className="color-mode-comparison__row">
-      <div className="color-mode-comparison__swatch" style={{background: '#5E5E5E'}} />
-      <span>border-default &rarr; gray-700</span>
-    </div>
-  </div>
 </div>
 
-The general pattern: light mode uses darker primitives for foreground and lighter ones for background, while dark mode inverts this relationship. Accent colors shift toward lighter shades in dark mode to maintain contrast against dark surfaces.
+## Best practices
 
----
+- **Keep colored text on the plain page.** On gray it is a little too pale to read well. Or use a message with its own background.
+- **Use lines only to set things apart.** They are faint, so don't let a line carry a meaning.
+- **Put a name above every field.** The line around an empty field is faint too, and the name helps people find it.
+- **Keep news out of disabled text.** That text is hard to read on purpose.
+
+### Meaning
+
+### Hierarchy
+
+One strong button for each place. [Button](/components/button) explains how to choose the others.
+
+### Selection
+
+### Your own colors
 
 ## Accessibility
 
-### Contrast requirements
-
-All semantic text-on-background pairings meet WCAG 2.1 AA requirements:
-
-- **Normal text** (below 18px or below 14px bold): 4.5:1 minimum
-- **Large text** (18px+ or 14px+ bold): 3:1 minimum
-- **UI components and graphical objects**: 3:1 minimum against adjacent colors
-
----
-
-### Do not rely on color alone
-
-Color should reinforce meaning, not be the sole indicator. Combine color with text labels, icons, or patterns to ensure information is perceivable by users with color vision deficiencies.
-
-<Guidance.Grid>
-  <Guidance.Do description="Combine color with icons and descriptive text for validation errors.">
-    <p style={{margin: 0}}>Red border <em>and</em> an error icon <em>and</em> descriptive text.</p>
-  </Guidance.Do>
-  <Guidance.Dont description="Don't rely on color alone to signal state.">
-    <p style={{margin: 0}}>A red border as the only indicator that a field is invalid.</p>
-  </Guidance.Dont>
-</Guidance.Grid>
-
----
-
-### Focus visibility
-
-All interactive elements must show a visible focus indicator using `--color-border-focus`. This token maps to `--color-blue-500` (#068BEE) in light mode and `--color-blue-400` (#6DAAFB) in dark mode, both providing strong contrast against their respective background colors. See the **Code** tab for the recommended focus style.
+- Never let color be the only sign. Add a word, an icon or a shape.
+- If you bring your own colors, check that people can read the text.
+- Look at your page in black and white. Can you still tell what is wrong?
 
 </TabItem>
 <TabItem value="tokens" label="Tokens">
 
-<h2>Semantic color tokens</h2>
+## Primitive tokens
 
-All semantic tokens used by Arch UI components. These tokens change values between light and dark themes while keeping their names constant. Always use these in component CSS — never reference primitives directly.
+These are the raw colors that the others are made of. Don't use them in your own styles, because they stay the same in dark mode.
 
-<h3>Background</h3>
+<TokenFigure name="ColorScales" tokens="color-gray-50 color-gray-100 color-gray-200 color-gray-300 color-gray-400 color-gray-500 color-gray-600 color-gray-700 color-gray-800 color-gray-900 color-gray-dark-* color-red-* color-orange-* color-amber-* color-yellow-* color-lime-* color-green-* color-teal-* color-blue-* color-purple-* color-magenta-*" />
 
-<SemanticTokenTable category="background" />
+There are also `color-white` and `color-black`. `color-white-alpha-*` and `color-black-alpha-*` are the same two, but see-through.
 
----
+## Semantic tokens
 
-<h3>Text</h3>
+Use these. Each has one job, and a value for light and for dark.
 
-<SemanticTokenTable category="text" />
+### Text
 
----
+<TokenTable
+  tokens={{
+    'color-text-default': 'Default text',
+    'color-text-subtle': 'Subtle text',
+    'color-text-placeholder': 'Hints inside a field',
+    'color-text-disabled': 'Things people can’t use now',
+    'color-text-inverse': 'Text on a dark area',
+    'color-text-link': 'Links',
+    'color-text-link-visited': 'Links people have opened',
+    'color-text-danger': 'Danger',
+    'color-text-warning': 'Warning',
+    'color-text-success': 'Success',
+    'color-text-info': 'Info',
+  }}
+/>
 
-<h3>Action</h3>
+### Backgrounds
 
-<SemanticTokenTable category="action" />
+<TokenTable
+  tokens={{
+    'color-background-default': 'Page',
+    'color-background-subtle': 'Subtle area',
+    'color-background-muted': 'A step darker than the subtle area',
+    'color-background-inverse': 'The opposite of the page',
+    'color-surface-raised': 'Cards and menus',
+    'color-surface-overlay': 'Dialogs, drawers and sheets',
+  }}
+/>
 
----
+### Borders
 
-<h3>Border</h3>
+<TokenTable
+  tokens={{
+    'color-border-default': 'Lines around things',
+    'color-border-subtle': 'A softer line',
+    'color-border-control': 'Lines that people need to see',
+    'color-border-raised': 'The edge of a chosen part on gray, such as a segment. In light mode, its shadow is enough.',
+    'color-border-focus': 'The ring when people move with the keyboard',
+    'color-field-border': 'The line around a field',
+  }}
+/>
 
-<SemanticTokenTable category="border" />
+### Icons
 
----
+<TokenTable
+  tokens={{
+    'color-icon-default': 'Icons that go with the default text',
+    'color-icon-subtle': 'Quiet icons',
+    'color-icon-disabled': 'Icons people can’t use now',
+    'color-icon-inverse': 'Icons on a dark area',
+    'color-icon-danger': 'Danger',
+    'color-icon-warning': 'Warning',
+    'color-icon-success': 'Success',
+    'color-icon-info': 'Info',
+  }}
+/>
 
-<h3>Feedback</h3>
+### Actions
 
-<SemanticTokenTable category="feedback" />
+<TokenTable
+  tokens={{
+    'color-action-primary': 'Primary button',
+    'color-action-primary-text': 'Text on it',
+    'color-action-secondary': 'Secondary button',
+    'color-action-secondary-text': 'Text on it',
+    'color-action-destructive': 'Button that removes something',
+    'color-action-destructive-text': 'Text on it',
+  }}
+/>
 
----
+### Feedback
 
-<h3>Surface</h3>
+<TokenTable
+  tokens={{
+    'color-feedback-info-bg': 'Behind an info message',
+    'color-feedback-info-text': 'Text on it',
+    'color-feedback-success-bg': 'Behind a success message',
+    'color-feedback-success-text': 'Text on it',
+    'color-feedback-warning-bg': 'Behind a warning',
+    'color-feedback-warning-text': 'Text on it',
+    'color-feedback-danger-bg': 'Behind a danger message',
+    'color-feedback-danger-text': 'Text on it',
+  }}
+/>
 
-<SemanticTokenTable category="surface" />
+### Contrast
 
----
+This is the contrast with the page, `color-background-default`.
 
-<h3>Icon</h3>
+<ContrastTable
+  on="color-background-default"
+  tokens={{
+    'color-text-default': 4.5,
+    'color-text-subtle': 4.5,
+    'color-text-danger': 4.5,
+    'color-text-warning': 4.5,
+    'color-text-success': 4.5,
+    'color-text-info': 4.5,
+    'color-border-control': 3,
+    'color-border-focus': 3,
+  }}
+/>
 
-<SemanticTokenTable category="icon" />
+- Text in messages has at least 5.5:1 in light and 8.5:1 in dark.
+- A script checks the color pairs that components use, in light, dark and each accent.
 
----
+## Component tokens
 
-<h2>Primitive color palette</h2>
+Many components have names of their own for their colors, such as `tag-bg-info-strong`. Most of them point to a name from above. Each component page lists them in the tab Code, under Related tokens.
 
-The primitive palette defines every available color value in the system. These tokens are the raw material that semantic tokens reference. Primitives should not be used directly in component CSS — they exist to feed the semantic layer.
-
-Each hue provides a ramp from 50 (lightest) through 900 (darkest). The neutral gray ramp is used most heavily in both themes.
-
-<AllColorRamps />
+Charts have colors of their own. See [Charts](/components/charts).
 
 </TabItem>
 <TabItem value="code" label="Code">
 
-<h2>Action token patterns</h2>
-
-Interactive elements follow a consistent three-state pattern: rest, hover, and active. Each variant (primary, secondary, ghost, destructive) provides all three plus a text color.
+## Basic usage
 
 ```css
-.button--primary {
-  background: var(--color-action-primary);
-  color: var(--color-action-primary-text);
+.event-note {
+  color: var(--color-text-default);
+  background: var(--color-background-subtle);
 }
-.button--primary:hover {
-  background: var(--color-action-primary-hover);
-}
-.button--primary:active {
-  background: var(--color-action-primary-active);
+
+.event-note time {
+  color: var(--color-text-subtle);
 }
 ```
 
-<h2>Feedback token sets</h2>
+### Rules
 
-Each feedback category (danger, success, warning, info) provides a background, text, and border token designed to work together. Always use the complete set.
+- Use a color by its job. Never write a hex value in your styles.
+- Use names that start with `color-text`, `color-background`, `color-border`, `color-icon`, `color-action` or `color-feedback`.
+- Never use a primitive color such as `color-blue-600`. It doesn't change in dark mode.
+- Always pair a `color-feedback-*-text` with the `color-feedback-*-bg` of the same name.
+- Set your brand color with `createTheme`, not color by color. See [Theming](/get-started/make-it-yours).
+
+## Variants
+
+### Message colors
+
+The background and the text of a message come as a pair. They stay easy to read in both themes.
+
+<Sample><InvoiceNote /></Sample>
 
 ```css
-.alert--danger {
-  background: var(--color-feedback-danger-bg);
+.invoice-note {
   color: var(--color-feedback-danger-text);
-  border-color: var(--color-feedback-danger-border);
+  background: var(--color-feedback-danger-bg);
 }
 ```
 
-<h2>Focus visibility</h2>
+## Known limits
 
-All interactive elements must show a visible focus indicator using `--color-border-focus`.
-
-```css
-:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
-}
-```
+- **Colored text on gray:** in the light theme, `color-text-danger`, `-warning`, `-success` and `-info` are between 4.1:1 and 4.5:1 on `color-background-subtle`. On gray, use `color-feedback-*-text`.
+- **Links on gray:** in the light theme, `color-text-link` in a colored accent is between 3.7:1 and 4.4:1 on `color-background-subtle` and `color-background-muted`. On gray, use `color-accent-subtle-text`. Visited links are 4.3:1 and 3.9:1 there.
+- **Field line:** `color-field-border` is 1.7:1 on a white page and 2.8:1 on a dark one. That is below the 3:1 that WCAG asks for. To make it stronger, set `color-field-border` to `var(--color-border-control)`.
+- **Faint lines:** `color-border-default` is 1.4:1 in light and 2:1 in dark.
+- **Disabled text:** `color-text-disabled` is 2.4:1 in light and 2.7:1 in dark.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 
-Status & changelog coming soon.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="color-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

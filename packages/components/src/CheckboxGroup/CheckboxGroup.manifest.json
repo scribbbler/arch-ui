@@ -5,17 +5,25 @@
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Space"],
-    "ariaAttributes": ["aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-disabled"
+    ],
     "notes": [
       "Uses a native <fieldset> and <legend> to provide an accessible group label to screen readers.",
       "The disabled prop is propagated to all Checkbox children via React context.",
-      "Vertical and horizontal layout are controlled via a CSS flex direction on the group container."
+      "Vertical and horizontal layout are controlled via a CSS flex direction on the group container.",
+      "The select all checkbox has the state mixed when only some are checked.",
+      "errorMessage describes the group and is announced."
     ]
   },
   "props": {
     "legend": {
       "type": "string",
+      "required": true,
       "description": "The accessible label for the group. Rendered as a <legend> inside the <fieldset>. Required."
     },
     "direction": {
@@ -36,13 +44,47 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the fieldset element."
+    },
+    "errorMessage": {
+      "type": "ReactNode",
+      "description": "Says what is wrong, and shows every option in the error look."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a star to the legend. Also inherited from FormControl."
+    },
+    "value": {
+      "type": "string[]",
+      "default": "undefined",
+      "description": "The value of each checked checkbox. Then the group decides what is checked."
+    },
+    "defaultValue": {
+      "type": "string[]",
+      "default": "undefined",
+      "description": "The checked ones to start with, when you don't pass value."
+    },
+    "onChange": {
+      "type": "(value: string[]) => void",
+      "default": "undefined",
+      "description": "Called with the value of every checked checkbox."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name for every checkbox in a form."
+    },
+    "selectAllLabel": {
+      "type": "ReactNode",
+      "description": "Adds a checkbox on top that checks all the others. It skips disabled ones."
     }
   },
   "usage": {
     "do": [
       "Always provide a legend prop — it is the accessible name for the group.",
       "Use CheckboxGroup whenever two or more related checkboxes appear together.",
-      "Use direction='horizontal' for short-label choices that fit on one line."
+      "Use direction='horizontal' for short-label choices that fit on one line.",
+      "Give each checkbox a value when the group has value, defaultValue, onChange or selectAllLabel."
     ],
     "dont": [
       "Do not nest CheckboxGroups — keep the structure flat.",
@@ -51,13 +93,15 @@
     ]
   },
   "tokens": [
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
+    "checkbox-gap",
+    "checkbox-size",
+    "color-text-danger",
     "color-text-default",
-    "typography-scale-text-md",
-    "typography-weight-medium",
-    "border-width-default",
-    "color-border-default"
+    "spacing-cell-padding-x",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-font-size",
+    "z-semantic-behind"
   ]
 }

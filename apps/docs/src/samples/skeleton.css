@@ -1,0 +1,6 @@
+/* The photo in the examples of Skeleton. It fills the box that the gray shape was in. */
+.docs-skeleton-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

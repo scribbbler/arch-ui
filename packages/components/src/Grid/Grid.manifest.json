@@ -1,30 +1,34 @@
 {
   "name": "Grid",
-  "description": "CSS Grid wrapper with token-based gap and responsive columns via container queries. Columns accept a number (1–12), 'auto', or a responsive object { base, sm, md, lg, xl }.",
+  "description": "CSS Grid wrapper with token-based gap and responsive columns via container queries. Columns accept a number (1–12), 'auto', or a responsive object { base, small, medium, large, xlarge, xxlarge }.",
   "category": "layout",
   "status": "stable",
   "version": "0.1.0",
   "props": {
     "columns": {
-      "type": "number | 'auto' | { base?: number, sm?: number, md?: number, lg?: number, xl?: number }",
-      "description": "Number of columns (1–12), 'auto' for auto-fill, or responsive object using container queries",
-      "required": false,
-      "default": 1
+      "type": "Responsive<number | 'auto'>",
+      "default": "1",
+      "description": "How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size: base, small (480px), medium (600px), large (768px), xlarge (1024px), xxlarge (1280px)."
     },
     "gap": {
-      "type": "string",
-      "description": "Spacing token for both row and column gap",
+      "type": "Responsive<string>",
+      "description": "Spacing token for both row and column gap.",
       "required": false
     },
     "rowGap": {
-      "type": "string",
-      "description": "Spacing token for row gap (overrides gap for rows)",
+      "type": "Responsive<string>",
+      "description": "Spacing token for row gap (overrides gap for rows).",
       "required": false
     },
     "colGap": {
-      "type": "string",
-      "description": "Spacing token for column gap (overrides gap for columns)",
+      "type": "Responsive<string>",
+      "description": "Spacing token for column gap (overrides gap for columns).",
       "required": false
+    },
+    "align": {
+      "type": "Responsive<'start' | 'center' | 'end' | 'stretch' | 'baseline'>",
+      "default": "stretch",
+      "description": "Where things sit in a row when one of them is higher: at the top, in the middle, at the bottom, or as high as the row."
     },
     "as": {
       "type": "React.ElementType",
@@ -34,21 +38,31 @@
     },
     "children": {
       "type": "React.ReactNode",
-      "required": false
+      "required": false,
+      "description": "Content."
     }
   },
   "usage": {
     "do": [
       "Use Grid for multi-column layouts",
       "Use responsive columns object for container-query-based responsive layouts",
-      "Prefer container queries over viewport breakpoints for component portability"
+      "Put a wide table in Table and code in <Code block>. They scroll inside their column, and columns never get wider than the grid.",
+      "Start with one column, and add more from a screen size up: columns={{ base: 1, medium: 2, xlarge: 4 }}"
     ],
     "doNot": [
       "Do not use Grid for simple vertical or horizontal layouts — use Stack or Inline",
-      "Do not use more than 12 columns"
+      "Do not use more than 12 columns",
+      "Do not use order when the order matters. Screen readers and Tab follow the code."
     ]
   },
   "accessibility": {
-    "notes": "Grid is a layout utility with no inherent semantics."
+    "notes": [
+      "Grid is a layout utility with no inherent semantics."
+    ],
+    "keyboardInteraction": [],
+    "ariaAttributes": []
+  },
+  "subcomponents": {
+    "GridItem": "Something in a Grid that takes more than one column, or moves with the screen size. Props: span (a number or 'full'), skip, hide, order, align, as. All but as take a value for each screen size."
   }
 }

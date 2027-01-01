@@ -6,10 +6,13 @@
   "accessibility": {
     "role": "alert (danger/warning) or status (success/info)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["role"],
+    "ariaAttributes": [
+      "role"
+    ],
     "notes": [
       "Danger and warning banners use role='alert' (assertive).",
       "Success and info banners use role='status' (polite).",
+      "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "When onClose is provided, a dismiss button is rendered with an accessible label.",
       "Banner should be placed near the top of the page to communicate site-wide context."
     ]
@@ -18,11 +21,33 @@
     "variant": {
       "type": "'info' | 'success' | 'warning' | 'danger'",
       "default": "info",
-      "description": "Semantic variant controlling color."
+      "description": "Semantic variant controlling color and default icon."
+    },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'strong' fills the message with its color, for one that people must not miss."
+    },
+    "title": {
+      "type": "string",
+      "description": "Bold line above the text."
     },
     "children": {
       "type": "ReactNode",
       "description": "Banner content. May include text, links, or inline elements."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "default": "variant default icon",
+      "description": "Override the default variant icon. Pass null to hide the icon."
+    },
+    "illustration": {
+      "type": "ReactNode",
+      "description": "A badge illustration instead of the icon, such as one for the status: any SVG or image, 40px, in the middle beside the text. On the strong look it keeps its own colors, and gets a thin edge in the color of the text."
+    },
+    "picture": {
+      "type": "ReactNode",
+      "description": "A small picture at the start, instead of the icon. An <img> needs an alt."
     },
     "actionText": {
       "type": "string",
@@ -34,10 +59,27 @@
       "default": "undefined",
       "description": "Callback fired when the action button is clicked."
     },
+    "secondaryActionText": {
+      "type": "string",
+      "description": "Text for a second action button."
+    },
+    "onSecondaryAction": {
+      "type": "() => void",
+      "description": "Callback fired when the second action button is clicked."
+    },
+    "actionPlacement": {
+      "type": "'beside' | 'below'",
+      "default": "beside",
+      "description": "Where the actions go: next to the text, or under it. Next to it, they go under the text when it gets too narrow."
+    },
     "onClose": {
       "type": "() => void",
       "default": "undefined",
       "description": "When provided, a dismiss button is rendered at the inline-end."
+    },
+    "labels": {
+      "type": "Partial<BannerLabels>",
+      "description": "Words to translate or change: dismiss."
     },
     "className": {
       "type": "string",
@@ -47,41 +89,56 @@
   },
   "usage": {
     "do": [
-      "Place at the very top of the page above main navigation.",
+      "Use the icon by default. Use a badge illustration when the banner stands alone and people should notice it.",
+      "Place at the top of the page it is about, under the navigation. For a message about the whole product, use SystemBanner.",
       "Keep banner content brief — one or two sentences at most.",
       "Use 'danger' for maintenance windows or breaking issues.",
-      "Use 'info' for announcements or promotions."
+      "Use 'info' for news about the page. For a promotion, use MessageCard."
     ],
     "dont": [
+      "Do not mix icons and badge illustrations in one place.",
       "Do not use Banner for form-level errors — use Alert.",
       "Do not show multiple banners simultaneously.",
-      "Do not place heavy content or images inside a Banner."
+      "Do not place more than one small picture inside a Banner."
     ]
   },
   "tokens": [
-    "color-feedback-danger-bg",
-    "color-feedback-danger-text",
-    "color-feedback-danger-border",
-    "color-feedback-success-bg",
-    "color-feedback-success-text",
-    "color-feedback-success-border",
-    "color-feedback-warning-bg",
-    "color-feedback-warning-text",
-    "color-feedback-warning-border",
-    "color-feedback-info-bg",
-    "color-feedback-info-text",
-    "color-feedback-info-border",
-    "color-border-focus",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-sm",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
+    "banner-gap",
+    "banner-padding",
+    "banner-picture-size",
+    "banner-radius",
     "border-width-default",
-    "color-background-subtle",
+    "border-width-focus",
+    "color-background-active",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-focus",
-    "radius-component-sm",
-    "spacing-component-xs",
-    "typography-weight-semibold"
+    "color-feedback-danger-bg",
+    "color-feedback-danger-strong",
+    "color-feedback-danger-strong-text",
+    "color-feedback-info-bg",
+    "color-feedback-info-strong",
+    "color-feedback-info-strong-text",
+    "color-feedback-success-bg",
+    "color-feedback-success-strong",
+    "color-feedback-success-strong-text",
+    "color-feedback-warning-bg",
+    "color-feedback-warning-strong",
+    "color-feedback-warning-strong-text",
+    "color-icon-default",
+    "color-text-default",
+    "radius-component-small",
+    "size-container-xsmall",
+    "size-icon-large",
+    "size-target-minimum",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "typography-emphasis-medium",
+    "typography-emphasis-strong",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size"
   ]
 }

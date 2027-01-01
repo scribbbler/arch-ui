@@ -1,240 +1,232 @@
-/* Input — arch-ui component styles
-   Matches Uber Base Web text field states exactly.
-   All values must be var(--token-name). No hex, pixel literals, or named colours. */
+/* Input — Super UI component styles
+   Every field uses the same color-field tokens. */
 
-/* ─── Wrapper ────────────────────────────────────────────────────────────────── */
+/* ─── Wrapper ───────────────────────────────────────────────────────────────────── */
 
-.arch-input-wrapper {
+.superui-input-wrapper {
   position: relative;
   display: inline-flex;
   align-items: center;
   width: 100%;
 }
 
-/* ─── Base input (Enabled state) ─────────────────────────────────────────────
-   backgroundTertiary fill, contentPrimary text, contentTertiary placeholder.
-   ──────────────────────────────────────────────────────────────────────────── */
+/* On a line of text, a skeleton would leave a gap below it, and be taller than the field. */
+.superui-input-wrapper.superui-input-wrapper--preloading {
+  display: flex;
+}
 
-.arch-input {
+/* ─── Base ──────────────────────────────────────────────────────────────────────── */
+
+.superui-input {
   display: block;
-  width: 100%;
   box-sizing: border-box;
+  width: 100%;
   min-width: 0;
   max-width: 100%;
-
-  appearance: none;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
-  color: var(--color-text-default);
-  caret-color: var(--color-text-default);
-  font-family: inherit;
-
+  padding-block: 0;
+  padding-inline: var(--spacing-field-padding-x);
+  text-overflow: ellipsis;
   margin: 0;
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  caret-color: var(--color-field-text);
+  font-family: inherit;
   outline: none;
-
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-/* ─── Placeholder — contentTertiary ──────────────────────────────────────────── */
-
-.arch-input::placeholder {
-  color: var(--color-text-placeholder);
+.superui-input::placeholder {
+  color: var(--color-field-placeholder);
+  opacity: 1;
 }
 
-/* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
-
-.arch-input:hover:not(:disabled):not(:focus):not(:read-only) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
+@media (prefers-reduced-motion: reduce) {
+  .superui-input {
+    transition: none;
+  }
 }
 
-/* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
+/* ─── Sizes ─────────────────────────────────────────────────────────────────────── */
 
-.arch-input:active:not(:disabled):not(:focus):not(:read-only) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
-
-.arch-input:focus {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
-  outline: none;
-}
-
-.arch-input:focus-visible {
-  outline: none;
-}
-
-/* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
-
-.arch-input[aria-invalid="true"],
-.arch-input--error {
-  border-color: var(--color-border-danger);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-}
-
-.arch-input[aria-invalid="true"]:focus,
-.arch-input--error:focus {
-  border-color: var(--color-border-danger);
-}
-
-.arch-input[aria-invalid="true"]::placeholder,
-.arch-input--error::placeholder {
-  color: var(--color-text-placeholder);
-}
-
-/* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
-
-.arch-input--positive {
-  border-color: var(--color-border-success);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-}
-
-.arch-input--positive:focus {
-  border-color: var(--color-border-success);
-}
-
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
-
-.arch-input:disabled,
-.arch-input[aria-disabled="true"] {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  -webkit-text-fill-color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.arch-input:disabled::placeholder,
-.arch-input[aria-disabled="true"]::placeholder {
-  color: var(--color-text-disabled);
-}
-
-/* ─── Read-only — 3px borderOpaque outline ───────────────────────────────────── */
-
-.arch-input:read-only:not(:disabled) {
-  background-color: transparent;
-  border-color: var(--color-border-default);
-  border-width: var(--border-width-strong);
-  color: var(--color-text-default);
-  cursor: default;
-}
-
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
-   small:   paddingBlock=8   paddingInline=16  font=ParagraphSmall
-   medium:  paddingBlock=12  paddingInline=16  font=ParagraphMedium
-   large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
-   Content spacing between enhancers: 16px (handled by gap on wrapper)
-   ──────────────────────────────────────────────────────────────────────────── */
-
-.arch-input--xs {
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-16);
+.superui-input--xsmall {
+  block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-input--sm {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
+.superui-input--small {
+  block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-input--md {
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
+.superui-input--medium {
+  block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-input--lg {
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
+.superui-input--large {
+  block-size: var(--size-control-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-/* ─── Element slots (icon overlays) ──────────────────────────────────────────── */
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+/* Above success and error, so those keep their thin outline on the gray fill. */
 
-.arch-input__element {
+.superui-input:read-only {
+  background-color: var(--color-field-bg-readonly);
+  border-color: var(--color-field-border-readonly);
+}
+
+/* ─── Success and error ──────────────────────────────────────────────────────── */
+
+.superui-input.superui-input--positive {
+  border-color: var(--color-field-border-success);
+}
+
+.superui-input[aria-invalid="true"] {
+  border-color: var(--color-field-border-danger);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+/* useFieldFocus sets data-typing. Reached with Tab, the field keeps its own outline
+   and gets the same ring as a button. People also see this if the script has not run. */
+
+.superui-input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
+.superui-input[data-typing]:focus:not(:read-only) {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-input--positive[data-typing]:focus:not(:read-only) {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-input[aria-invalid="true"][data-typing]:focus:not(:read-only) {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-input:disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.superui-input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
+}
+
+/* ─── Element slots (icons) ─────────────────────────────────────────────────────── */
+
+.superui-input__element {
   position: absolute;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  block-size: 100%;
-  color: var(--color-text-subtle);
+  color: var(--color-field-icon);
   pointer-events: none;
 }
 
-.arch-input__element--left {
-  inset-inline-start: var(--spacing-16);
+.superui-input__element svg,
+.superui-input__element .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
-.arch-input__element--right {
-  inset-inline-end: var(--spacing-16);
+.superui-input__element--left {
+  inset-inline-start: var(--spacing-field-padding-x);
 }
 
-/* Shift input padding to accommodate element slots (16px + icon + 8px gap) */
-.arch-input-wrapper--has-left .arch-input {
-  padding-inline-start: calc(var(--spacing-16) + 1.25em + var(--spacing-8));
+.superui-input__element--right {
+  inset-inline-end: var(--spacing-field-padding-x);
 }
 
-.arch-input-wrapper--has-right .arch-input {
-  padding-inline-end: calc(var(--spacing-16) + 1.25em + var(--spacing-8));
+/* Room for the icon or the word, so text never runs under it. useSlotWidth measures it. */
+.superui-input-wrapper--has-left .superui-input {
+  padding-inline-start: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-start-width, var(--size-icon-medium))) + var(--spacing-field-icon-gap));
 }
 
-/* ─── Complete state — trailing positive icon ────────────────────────────────── */
-
-.arch-input-wrapper--complete .arch-input__element--right {
-  color: var(--color-feedback-success-text);
+.superui-input-wrapper--has-right .superui-input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--spacing-field-icon-gap));
 }
 
-/* ─── Incomplete state — trailing negative icon ──────────────────────────────── */
-
-.arch-input-wrapper--incomplete .arch-input__element--right {
-  color: var(--color-feedback-danger-text);
+.superui-input-wrapper--complete .superui-input__element--right {
+  color: var(--color-icon-success);
 }
 
-/* ─── Loading state — trailing spinner ───────────────────────────────────────── */
-
-.arch-input-wrapper--loading .arch-input__element--right {
-  pointer-events: none;
+.superui-input-wrapper--incomplete .superui-input__element--right {
+  color: var(--color-icon-danger);
 }
 
-/* Loading state — disable input interaction */
-.arch-input-wrapper--loading .arch-input {
-  color: var(--color-text-subtle);
-}
+/* ─── Clear and show password ───────────────────────────────────────────────────── */
 
-/* ─── Clear button ───────────────────────────────────────────────────────────── */
-
-.arch-input__clear {
+/* Buttons, made small enough for every size of field. A status icon stays at the end. */
+/* The cross is as far from the edge as any other icon. */
+.superui-input__buttons {
+  position: absolute;
+  inset-inline-end: calc(var(--spacing-field-padding-x) - (var(--size-control-xsmall) - var(--size-icon-medium)) / 2);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding-inline: var(--spacing-4);
-  border: none;
-  background: none;
-  cursor: pointer;
-  color: var(--color-text-default);
-  font-size: 1.125em;
-  line-height: 1;
 }
 
-.arch-input__clear:hover {
-  color: var(--color-text-default);
+.superui-input-wrapper--has-right .superui-input__buttons {
+  inset-inline-end: calc(var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--spacing-control-gap-small));
 }
 
-.arch-input__clear:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-0);
+.superui-input-wrapper .superui-input__buttons .superui-button {
+  inline-size: var(--size-control-xsmall);
+  min-inline-size: 0;
+  block-size: var(--size-control-xsmall);
+  min-block-size: 0;
+}
+
+/* Two classes more than Button's own size for icons. */
+.superui-input-wrapper .superui-input__buttons .superui-button svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+/* Room for one button, or two, so text never runs under them. */
+.superui-input-wrapper--has-button .superui-input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+}
+
+.superui-input-wrapper--has-buttons .superui-input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + 2 * var(--size-control-xsmall));
+}
+
+.superui-input-wrapper--has-right.superui-input-wrapper--has-button .superui-input {
+  padding-inline-end: calc(
+    var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + var(--size-control-xsmall) +
+      2 * var(--spacing-control-gap-small)
+  );
+}
+
+.superui-input-wrapper--has-right.superui-input-wrapper--has-buttons .superui-input {
+  padding-inline-end: calc(
+    var(--spacing-field-padding-x) + max(var(--size-icon-medium), var(--superui-input-end-width, var(--size-icon-medium))) + 2 * var(--size-control-xsmall) +
+      2 * var(--spacing-control-gap-small)
+  );
+}
+
+/* A search field in Chrome and Safari has a clear button of its own. */
+.superui-input-wrapper--clearable .superui-input::-webkit-search-cancel-button {
+  display: none;
 }

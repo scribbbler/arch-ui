@@ -10,9 +10,15 @@
       "description": "The URL the link points to.",
       "required": true
     },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "'a'",
+      "description": "The link of your router. It gets the href.",
+      "required": false
+    },
     "external": {
       "type": "boolean",
-      "description": "When true, appends ' (opens in new tab)' to aria-label for screen reader users. Does NOT automatically set target='_blank' — callers must do that explicitly.",
+      "description": "Adds an icon for a link to another place. Together with target='_blank' it also adds '(opens in new tab)' for screen readers. It does not set target itself.",
       "required": false,
       "default": false
     },
@@ -24,9 +30,15 @@
     },
     "animateUnderline": {
       "type": "boolean",
-      "description": "When true, the underline animates in from the left on hover instead of showing a static underline.",
+      "description": "The line grows in under the mouse. There is no line before that, so use it only where people know that it is a link, such as in a menu. Touch screens always show the line, and reduced motion shows it without the animation.",
       "required": false,
       "default": false
+    },
+    "labels": {
+      "type": "Partial<LinkLabels>",
+      "description": "Your own words, for example in another language. LinkLabels: { opensInNewTab: string }.",
+      "required": false,
+      "default": "{ opensInNewTab: '(opens in new tab)' }"
     },
     "children": {
       "type": "React.ReactNode",
@@ -49,24 +61,29 @@
     "doNot": [
       "Do not rely on external prop alone to open a new tab — set target='_blank' separately",
       "Do not use Link for actions — use a Button instead",
-      "Do not suppress the visited state for navigation links"
+      "Do not suppress the visited state for navigation links",
+      "Do not use animateUnderline inside a sentence, where the line is what shows that it is a link"
     ]
   },
   "accessibility": {
-    "notes": "The external prop appends ' (opens in new tab)' to the aria-label so screen reader users are informed before activating the link. :focus-visible outline uses var(--color-border-focus) to meet WCAG 2.4.11 focus appearance criteria. Visited state is preserved via color-text-link-visited token."
+    "notes": "With external and target='_blank', '(opens in new tab)' is part of the name, or the description if the content is more than text. labels.opensInNewTab changes the words. :focus-visible outline uses var(--color-border-focus) to meet WCAG 2.4.11 focus appearance criteria. Visited state is preserved via color-text-link-visited token."
   },
-  "tokens": {
-    "used": [
-      "color-text-link",
-      "color-text-link-hover",
-      "color-text-link-visited",
-      "color-text-subtle",
-      "color-text-inverse",
-      "color-border-focus",
-      "radius-xs",
-      "border-width-default",
-      "motion-semantic-duration-fast",
-      "motion-semantic-easing-default"
-    ]
-  }
+  "tokens": [
+    "border-width-focus",
+    "color-accent-text-active",
+    "color-border-focus",
+    "color-text-inverse",
+    "color-text-link",
+    "color-text-link-hover",
+    "color-text-link-visited",
+    "color-text-subtle",
+    "link-underline-width",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-slower",
+    "motion-semantic-easing-default",
+    "radius-component-small",
+    "size-text-height",
+    "spacing-component-xsmall",
+    "spacing-focus-offset"
+  ]
 }

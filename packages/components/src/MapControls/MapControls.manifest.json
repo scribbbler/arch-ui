@@ -1,0 +1,128 @@
+{
+  "name": "MapControls",
+  "version": "1.0.0",
+  "description": "Buttons on a map: zoom, find me, and layers. Each shows only when you pass its handler.",
+  "status": "stable",
+  "accessibility": {
+    "role": "group",
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-disabled",
+      "aria-busy",
+      "aria-expanded"
+    ],
+    "notes": [
+      "Each button has a name, because it only shows an icon.",
+      "At the last zoom level the button gets aria-disabled, so it keeps focus.",
+      "While it looks for someone, the button is busy and a screen reader says so.",
+      "If location is refused, a message says how to allow it. It shows after someone presses the button, and closes with its button or Escape.",
+      "The buttons come in one order: layers, find me, zoom in, zoom out, then your own.",
+      "On a light map the shadow sets the buttons apart. A dark theme and high contrast mode add an edge."
+    ]
+  },
+  "props": {
+    "onZoomIn": {
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Shows a zoom in button."
+    },
+    "onZoomOut": {
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Shows a zoom out button."
+    },
+    "canZoomIn": {
+      "type": "boolean",
+      "default": true,
+      "description": "Set to false when the map can't zoom in further."
+    },
+    "canZoomOut": {
+      "type": "boolean",
+      "default": true,
+      "description": "Set to false when the map can't zoom out further."
+    },
+    "onLocate": {
+      "type": "() => void",
+      "default": "undefined",
+      "description": "Shows a button that finds the person."
+    },
+    "locateStatus": {
+      "type": "'ready' | 'busy' | 'found' | 'denied'",
+      "default": "ready",
+      "description": "How finding the person is going."
+    },
+    "onLayersClick": {
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "default": "undefined",
+      "description": "Shows a button for map layers. Open your own menu or panel from it."
+    },
+    "isLayersOpen": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether that menu or panel is open."
+    },
+    "corner": {
+      "type": "'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'",
+      "default": "undefined",
+      "description": "Puts the buttons in a corner of the box around the map. It follows the reading direction."
+    },
+    "children": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "More buttons, shown below the others."
+    },
+    "labels": {
+      "type": "Partial<MapControlsLabels>",
+      "default": "{ controls: 'Map controls', zoomIn: 'Zoom in', zoomOut: 'Zoom out', locate: 'Find me', locating: 'Finding you', located: 'The map shows where you are', denied: '…', close: 'Close', layers: 'Map layers' }",
+      "description": "Your own words, for example in another language."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Offer zoom buttons even if people can pinch. Not everyone can.",
+      "Ask for location only after someone presses the button.",
+      "Turn off the buttons that come with the map, so people see each one once."
+    ],
+    "dont": [
+      "Do not fill the map with buttons. Three or four are enough on a phone.",
+      "Do not cover what the map company must show, such as its name."
+    ]
+  },
+  "tokens": [
+    "border-width-default",
+    "border-width-divider",
+    "color-accent-text",
+    "color-border-divider",
+    "color-text-default",
+    "map-controls-bg",
+    "map-controls-border",
+    "map-controls-message-width",
+    "map-controls-radius",
+    "map-controls-shadow",
+    "size-icon-large",
+    "size-icon-medium",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "typography-family-body",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised"
+  ],
+  "relatedComponents": [
+    "LocationDot",
+    "Button"
+  ]
+}

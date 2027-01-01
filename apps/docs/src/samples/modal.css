@@ -1,0 +1,61 @@
+/* A small window with a page in it. It shows how much of the page a panel covers. */
+.docs-window {
+  display: grid;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-background-default);
+}
+
+.docs-window > * {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+  /* What comes later is on top, also over a panel with layers of its own. */
+  isolation: isolate;
+}
+
+/* Always as high, so that what doesn't fit is out of sight. */
+.docs-window--low {
+  block-size: var(--size-container-small);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.docs-window__page {
+  padding: var(--spacing-component-large);
+}
+
+.docs-window__shade {
+  background-color: var(--color-background-overlay);
+}
+
+.docs-window__middle {
+  display: grid;
+  align-content: center;
+  grid-template-rows: minmax(0, max-content);
+  padding: var(--spacing-component-medium);
+}
+
+.docs-window__middle > .superui-modal.superui-modal {
+  max-block-size: 100%;
+}
+
+/* A panel at the bottom, or at the side, of that window. */
+.docs-window__bottom,
+.docs-window__side {
+  display: grid;
+  grid-template-rows: minmax(0, max-content);
+  align-content: end;
+}
+
+.docs-window__side {
+  inline-size: 68%;
+  grid-template-rows: minmax(0, 1fr);
+  align-content: stretch;
+  justify-self: end;
+}
+
+.docs-window__bottom > .superui-sheet.superui-sheet,
+.docs-window__side > .superui-drawer.superui-drawer {
+  max-block-size: 100%;
+}

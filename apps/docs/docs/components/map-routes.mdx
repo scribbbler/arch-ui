@@ -1,0 +1,241 @@
+---
+sidebar_label: Map routes
+title: "Map routes"
+description: "A map route shows the way from one place to another."
+keywords: [polyline, path, directions, route line, walking route]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Way, WayToTheLibrary, WayWithSteps } from '@site/src/samples/map-routes';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<WayToTheLibrary />
+
+**Common alternative names**
+
+Path, directions, route line, polyline
+
+## Usage
+
+The chosen way is thick. Press the other line, or its label, to switch.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Chosen** | <ExamplePicture label="The chosen way"><Way variant="chosen" /></ExamplePicture> | This is the way people will go. Show one. |
+| **Other** | <ExamplePicture label="Another way"><Way variant="other" /></ExamplePicture> | People could also go this way. Show one or two. |
+| **Done** | <ExamplePicture label="A way that is done"><Way variant="done" /></ExamplePicture> | This part is behind them. |
+
+</div>
+
+### When to use
+
+- People want to know how to get somewhere.
+- People compare two or three ways.
+- People follow a way, and want to see how far they are.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Only show where places are | [Map markers](/components/map-markers) |
+| Show where someone is right now | [Location dot](/components/location-dot) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Chosen** | A thick line that stands out. |
+| **Other** | A thinner, gray line. |
+| **Done** | A line of gray dots. |
+
+A line has no look of its own for hover or focus. The [label](/components/map-labels) on it has both.
+
+### Touch targets
+
+A wider area that nobody sees makes the line easy to press.
+
+## Best practices
+
+- **Draw the chosen line last,** and put labels where the lines part. Lines on top of each other look like one.
+
+## Accessibility
+
+- **Write the steps next to the map.** A line means nothing to someone who can't see it.
+- **Give every line a [label](/components/map-labels).** It works with a keyboard, and the line doesn't.
+
+## Examples
+
+People choose a way to the library, and read the steps next to the map.
+
+### Narrow
+
+<Sample isPhone>
+  <WayWithSteps isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WayWithSteps />
+</Sample>
+
+## Related components
+
+- [Map markers](/components/map-markers): pins on a map
+- [Map labels](/components/map-labels): a word on a map
+- [Location dot](/components/location-dot): shows where someone is
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Type"
+  rows={{
+    Chosen: '.superui-map-route',
+    Other: '.superui-map-route.superui-map-route--other',
+    Done: '.superui-map-route.superui-map-route--done',
+  }}
+  columns={{
+    Line: '.superui-map-route__line => stroke-width',
+    'Line with its edge': '.superui-map-route__casing => stroke-width',
+    'Area to press': '.superui-map-route__target => stroke-width',
+  }}
+/>
+
+## Type and color
+
+The line has a thin edge around it, so it shows on any map.
+
+<SpecTable
+  label="Type"
+  rows={{
+    Chosen: '.superui-map-route',
+    Other: '.superui-map-route.superui-map-route--other',
+    Done: '.superui-map-route.superui-map-route--done',
+  }}
+  columns={{
+    Line: '.superui-map-route__line => stroke',
+    Edge: '.superui-map-route__casing => stroke',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **A line with a name** | An image with that name, like "Walk by the river, 12 minutes" |
+| **A line without a name** | Nothing |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Names of ways
+
+- Name each way after what makes it different.
+- Write the time first. It is what most people choose by.
+
+| Instead of | Write |
+|------------|-------|
+| Route A | By the river |
+| Fastest route | 12 min |
+| Polyline | Walk to the library |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `points` | `MapPosition[]` | Required | The line, in pixels from the top left corner of the box that holds the parts. |
+| `variant` | `'chosen' \| 'other' \| 'done'` | `'chosen'` | 'chosen' stands out, 'other' is a choice people didn't make, and 'done' is behind them. |
+| `label` | `string` |  | What the line shows, such as "Walk by the river, 12 minutes". |
+| `onClick` | `React.MouseEventHandler<SVGPathElement>` |  | Lets people choose the line with a pointer. The area is 44 pixels wide. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+`getMapRoutePoint(points, share)` gives the point at a share of the line, from 0 at the start to 1 at the end. The default is 0.5.
+
+## Basic usage
+
+One way with its time in the middle.
+
+```tsx
+import '@superuikit/tokens/css';
+import { getMapRoutePoint, MapLabel, MapRoute } from '@superuikit/components';
+
+const river = [{ x: 40, y: 96 }, { x: 92, y: 96 }, { x: 92, y: 236 }, { x: 300, y: 236 }];
+
+export function WalkByTheRiver() {
+  // Put these in the box over your map. It needs position: relative.
+  return (
+    <>
+      <MapRoute points={river} label="Walk by the river, 12 minutes" />
+      <MapLabel text="12 min" detail="By the river" position={getMapRoutePoint(river)} />
+    </>
+  );
+}
+```
+
+### Rules
+
+- Pass `points` in pixels, all from the same corner as the other parts. Update them when the map moves.
+- Draw in this order: done, other, chosen, markers, labels.
+- With `onClick`, always offer the same choice with a `MapLabel` or a list. The line itself can't take focus.
+- Set `label` only if nothing else on the page says the same.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Chosen | `<MapRoute points={points} />` |
+| Other | `<MapRoute variant="other" points={points} />` |
+| Done | `<MapRoute variant="done" points={points} />` |
+
+## Accessibility implementation
+
+- With `label` the line is an image with that name. Without it, screen readers skip it.
+- The chosen line is thicker and the done line is dotted, so color is never the only sign.
+- The line can't take focus. Use a `MapLabel` with `onClick` or a list for the same choice.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- Lines with thousands of points get slow. Leave out points that are less than a pixel apart, or let the map draw the line.
+- If the map draws it, use the colors and widths of the tokens above, with the casing as a wider line underneath.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

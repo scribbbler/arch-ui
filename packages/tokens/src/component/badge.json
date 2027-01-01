@@ -1,0 +1,80 @@
+{
+  "badge": {
+    "radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "height": {
+      "$value": "{size.icon.medium}",
+      "$type": "dimension"
+    },
+    "dot-size": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{spacing.inline.medium}",
+      "$type": "dimension"
+    },
+    "weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "bg-primary": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "text-primary": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    },
+    "bg-neutral-strong": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text-neutral-strong": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "bg-info-strong": {
+      "$value": "{color.feedback.info-text}",
+      "$type": "color"
+    },
+    "text-info-strong": {
+      "$value": "{color.feedback.info-bg}",
+      "$type": "color"
+    },
+    "bg-success-strong": {
+      "$value": "{color.feedback.success-text}",
+      "$type": "color"
+    },
+    "text-success-strong": {
+      "$value": "{color.feedback.success-bg}",
+      "$type": "color"
+    },
+    "bg-warning-strong": {
+      "$value": "{color.feedback.warning-text}",
+      "$type": "color"
+    },
+    "text-warning-strong": {
+      "$value": "{color.feedback.warning-bg}",
+      "$type": "color"
+    },
+    "bg-danger-strong": {
+      "$value": "{color.feedback.danger-text}",
+      "$type": "color"
+    },
+    "text-danger-strong": {
+      "$value": "{color.feedback.danger-bg}",
+      "$type": "color"
+    },
+    "height-small": {
+      "$value": "{size.tag.xxsmall}",
+      "$type": "dimension"
+    },
+    "radius-rectangle": {
+      "$value": "{radius.component.small}",
+      "$type": "dimension"
+    }
+  }
+}

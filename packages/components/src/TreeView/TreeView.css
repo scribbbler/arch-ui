@@ -1,9 +1,9 @@
-/* TreeView — arch-ui component styles
+/* TreeView — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-tree-view {
+.superui-tree-view {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -14,32 +14,32 @@
 
 /* ─── Group (nested list) ───────────────────────────────────────────────────── */
 
-.arch-tree-view__group {
+.superui-tree-view__group {
   list-style: none;
   margin-block: 0;
-  margin-inline-start: var(--spacing-14);
+  margin-inline-start: var(--spacing-component-medium);
   margin-inline-end: 0;
   padding-block: 0;
-  padding-inline-start: var(--spacing-6);
+  padding-inline-start: var(--spacing-component-small);
   padding-inline-end: 0;
   overflow: auto;
   position: relative;
   outline: none;
 }
 
-.arch-tree-view__group--collapsed {
+.superui-tree-view__group--collapsed {
   display: none;
 }
 
 /* ─── Indent guides ────────────────────────────────────────────────────────── */
 
-.arch-tree-view__group--indent-guides {
-  border-inline-start: var(--border-width-default) solid var(--color-border-default);
+.superui-tree-view__group--indent-guides {
+  border-inline-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
 /* ─── Node ──────────────────────────────────────────────────────────────────── */
 
-.arch-tree-view__node {
+.superui-tree-view__node {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -48,69 +48,118 @@
   outline: none;
 }
 
-.arch-tree-view__node--leaf {
+.superui-tree-view__node--leaf {
   cursor: auto;
 }
 
-.arch-tree-view__node--branch {
+.superui-tree-view__node--branch {
   cursor: pointer;
 }
 
 /* ─── Node Content ──────────────────────────────────────────────────────────── */
 
-.arch-tree-view__node-content {
+.superui-tree-view__node-content {
   display: flex;
   align-items: center;
   box-sizing: border-box;
+  min-block-size: var(--size-control-small);
+  border-radius: var(--radius-component-small);
   color: var(--color-text-default);
   margin: 0;
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-6);
+  padding-block: var(--spacing-component-xsmall);
+  padding-inline: var(--spacing-component-small);
+  cursor: pointer;
 }
 
-.arch-tree-view__node-content:hover {
-  background-color: var(--color-background-muted);
+.superui-tree-view__node-content:hover {
+  background-color: var(--color-background-hover);
 }
 
 /* ─── Selected + focus visible ──────────────────────────────────────────────── */
 
-.arch-tree-view__node--selected > .arch-tree-view__node-content {
-  background-color: var(--color-background-muted);
-  color: var(--color-text-default);
+.superui-tree-view__node--selected > .superui-tree-view__node-content {
+  background-color: var(--tree-view-bg-selected);
+  color: var(--tree-view-text-selected);
 }
 
-.arch-tree-view__node-content:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+.superui-tree-view__node:focus-visible > .superui-tree-view__node-content {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Icon container ────────────────────────────────────────────────────────── */
 
-.arch-tree-view__toggle {
+/* Own icons are as wide as a mark, so rows with and without one line up. */
+.superui-tree-view__toggle svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-tree-view__toggle {
   flex-shrink: 0;
+  min-inline-size: var(--size-icon-small);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-block: 0;
-  margin-inline-end: var(--spacing-6);
+  margin-inline-end: var(--spacing-component-small);
   margin-inline-start: 0;
 }
 
-.arch-tree-view__toggle-spacer {
+.superui-tree-view__toggle-spacer {
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-block: 0;
-  margin-inline-end: var(--spacing-6);
+  margin-inline-end: var(--spacing-component-small);
   margin-inline-start: 0;
-  inline-size: 0;
-  block-size: 1em;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+/* Points to the start of the words in a right-to-left page. */
+.superui-tree-view__arrow:dir(rtl) {
+  transform: scaleX(-1);
 }
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */
 
-.arch-tree-view__label {
+.superui-tree-view__label {
   flex: 1;
   inline-size: 100%;
+}
+
+/* ─── End of the row ─────────────────────────────────────────────────────────── */
+
+.superui-tree-view__end {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap-small);
+  margin-inline-start: var(--spacing-component-small);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the selected item takes the system's color for that. */
+
+@media (forced-colors: active) {
+  .superui-tree-view__node--selected > .superui-tree-view__node-content {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  /* Buttons and counts keep the system's own colors, on a background of their own. */
+  .superui-tree-view__node--selected > .superui-tree-view__node-content > .superui-tree-view__end {
+    forced-color-adjust: auto;
+    background-color: Canvas;
+    color: CanvasText;
+    border-radius: var(--radius-component-small);
+  }
+
+  .superui-tree-view__node--selected:focus-visible > .superui-tree-view__node-content {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
 }

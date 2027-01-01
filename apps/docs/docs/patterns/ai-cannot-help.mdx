@@ -1,0 +1,58 @@
+---
+sidebar_label: Refusals
+title: "Refusals"
+description: 'A good "no" is short, kind, and shows another way.'
+instead: "Is there an answer, but not a sure one? Go to [Uncertain answers](/patterns/ai-unsure-answers)."
+keywords: [AI, when AI can't help, refuse, no answer, cannot help, dead end, contact a person]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import { AiMessage } from '../../../../packages/components/src/AiMessage';
+import { AiSuggestions } from '../../../../packages/components/src/AiPrompt';
+import { Link } from '../../../../packages/components/src/Link';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+<Sample>
+  <AiMessage name="Help assistant" status="cannotHelp" isAnnounced={false} actions={<AiSuggestions layout="inline" items={['Where is my order?', 'How long does a refund take?']} onSelect={() => {}} />}><p>I can’t change an order. You can do that in <Link href="#your-orders">your orders</Link>, or call us.</p></AiMessage>
+</Sample>
+
+People will ask for things it can't do. That is not an error, so don't show it as one.
+
+## Anatomy
+
+1. **Say what it can't do**, in the words people used.
+2. **Say who or what can**, with a link or a phone number.
+3. **Offer a question** that does work.
+4. **Stop there.** One or two sentences are enough.
+
+## Types
+
+| What happened | What to do |
+|---------------|------------|
+| **It isn't allowed to**, such as changing an order | Link to the page where people can. |
+| **It doesn't know**, such as a product that isn't in the list | Say that you found nothing. Never let it guess. |
+| **It shouldn't**, such as advice about an injury | Name the right help. For an emergency, put the number first. |
+| **The question isn't clear** | Ask one short question back. This is a normal answer. |
+| **Something broke** | Show the error with Try again. This is a failure, not a "no". |
+
+## Content guidelines
+
+| Instead of | Write |
+|------------|-------|
+| I'm sorry, but as an AI I am unable to assist | I can't change an order |
+| Please rephrase your question | Do you mean the order from Tuesday or from Friday? |
+
+Say sorry when you broke something. Not here.
+
+## Monitoring
+
+Write down which questions end in a "no". The most common ones show you what to add next, or which page is hard to find.
+
+## Best practices
+
+- **Prevent surprises.** Tell people what it can't do before they ask, in the [introduction](/components/ai-chat).

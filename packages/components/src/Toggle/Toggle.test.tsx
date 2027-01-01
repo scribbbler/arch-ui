@@ -31,19 +31,19 @@ describe('Toggle — rendering', () => {
     expect(screen.getByText('Enable notifications')).toBeInTheDocument();
   });
 
-  it('applies the arch-toggle class to the wrapper label', () => {
+  it('applies the superui-toggle class to the wrapper label', () => {
     const { container } = render(<Toggle aria-label="toggle" />);
-    expect(container.firstChild).toHaveClass('arch-toggle');
+    expect(container.firstChild).toHaveClass('superui-toggle');
   });
 
-  it('applies the default md size class', () => {
+  it('applies the default medium size class', () => {
     const { container } = render(<Toggle aria-label="toggle" />);
-    expect(container.firstChild).toHaveClass('arch-toggle--md');
+    expect(container.firstChild).toHaveClass('superui-toggle--medium');
   });
 
-  it('applies the sm size class when size="sm"', () => {
-    const { container } = render(<Toggle aria-label="toggle" size="sm" />);
-    expect(container.firstChild).toHaveClass('arch-toggle--sm');
+  it('applies the small size class when size="small"', () => {
+    const { container } = render(<Toggle aria-label="toggle" size="small" />);
+    expect(container.firstChild).toHaveClass('superui-toggle--small');
   });
 
   it('applies a custom className to the wrapper', () => {
@@ -98,9 +98,9 @@ describe('Toggle — disabled state', () => {
     expect(screen.getByRole('switch')).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it('applies arch-toggle--disabled class when disabled', () => {
+  it('applies superui-toggle--disabled class when disabled', () => {
     const { container } = render(<Toggle aria-label="toggle" disabled />);
-    expect(container.firstChild).toHaveClass('arch-toggle--disabled');
+    expect(container.firstChild).toHaveClass('superui-toggle--disabled');
   });
 
   it('does not fire onChange when disabled', async () => {

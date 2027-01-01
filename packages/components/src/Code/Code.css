@@ -1,5 +1,5 @@
-.arch-code {
-  font-family: var(--typography-family-mono);
+.superui-code {
+  font-family: var(--code-family);
   font-size: var(--code-font-size);
   line-height: var(--code-line-height);
   letter-spacing: var(--code-letter-spacing);
@@ -7,25 +7,25 @@
 }
 
 /* Inline mode */
-.arch-code--inline {
-  background-color: var(--color-background-subtle);
-  padding-block: var(--spacing-inline-xs);
-  padding-inline: var(--spacing-inline-xs);
-  border-radius: var(--radius-component-sm);
+.superui-code--inline {
+  background-color: var(--code-bg);
+  padding-block: var(--spacing-inline-xsmall);
+  padding-inline: var(--spacing-inline-xsmall);
+  border-radius: var(--code-radius);
 }
 
 /* Block mode wrapper */
-.arch-code-block {
-  background-color: var(--color-background-subtle);
-  border-radius: var(--radius-component-sm);
-  padding-block: var(--spacing-inline-sm);
-  padding-inline: var(--spacing-inline-sm);
+.superui-code-block {
+  background-color: var(--code-bg);
+  border-radius: var(--code-radius);
+  padding-block: var(--spacing-inline-small);
+  padding-inline: var(--spacing-inline-small);
   overflow-x: auto;
   margin: 0;
 }
 
 /* Code element inside block wrapper */
-.arch-code-block .arch-code {
+.superui-code-block .superui-code {
   background-color: transparent;
   padding-block: 0;
   padding-inline: 0;

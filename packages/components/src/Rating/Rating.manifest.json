@@ -5,21 +5,32 @@
   "status": "stable",
   "accessibility": {
     "role": "radiogroup (wrapper), radio (each star)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowLeft", "ArrowRight", "Enter", "Space"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowLeft",
+      "ArrowRight",
+      "Enter",
+      "Space"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-checked",
       "aria-readonly",
-      "aria-valuenow",
-      "aria-valuemin",
-      "aria-valuemax"
+      "aria-describedby",
+      "aria-disabled",
+      "aria-required",
+      "aria-invalid"
     ],
     "notes": [
       "Uses role='radiogroup' on the wrapper with individual stars as radio options.",
-      "Arrow keys navigate between stars; Enter/Space selects the focused star.",
+      "Arrow keys change the rating and move focus to the new star; Enter/Space selects the focused star.",
       "In readOnly mode, the component uses aria-readonly and is not focusable.",
-      "aria-valuenow reflects the current numeric rating value.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "The chosen star carries the value. In readOnly mode its name is the exact one, such as \"3.5 stars\".",
+      "Selected stars are filled and the rest are outlined. aria-checked carries the same state for assistive technology.",
+      "Focus indicator uses a solid outline with var(--color-border-focus).",
+      "With isCompact, it is one image named \"4.7 out of 5, 128 reviews\".",
+      "In a FormControl, it takes the label, the messages and every state. Its own props win."
     ]
   },
   "props": {
@@ -43,22 +54,59 @@
       "default": false,
       "description": "When true, displays the rating without interaction. Supports half-star display."
     },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the rating, but nobody can change it now."
+    },
     "size": {
-      "type": "'sm' | 'md' | 'lg'",
-      "default": "\"md\"",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "Controls the size of each star icon."
+    },
+    "icon": {
+      "type": "'star' | 'heart' | 'face' | { empty: ReactNode; filled: ReactNode }",
+      "default": "star",
+      "description": "What to choose from. 'face' shows five faces from very bad to very good, and only the chosen one lights up. Or give your own empty and filled icon."
+    },
+    "isCompact": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows one icon and the number, such as \"4.7\", for a list or a card. It is read-only."
+    },
+    "reviewCount": {
+      "type": "number",
+      "description": "How many people rated it. Shown with isCompact."
+    },
+    "labels": {
+      "type": "Partial<RatingLabels>",
+      "description": "Replaces the built-in words, and how numbers are written: icon, faces, score, reviews, summary, none."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What people rate, such as \"Rate this delivery\"."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root wrapper element."
+    },
+    "defaultValue": {
+      "type": "number",
+      "default": "undefined",
+      "description": "The rating at the start, for one that keeps its own."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the number, or an empty text without a rating. Not with isCompact."
     }
   },
   "usage": {
     "do": [
       "Always provide an accessible label via aria-label on the Rating component.",
       "Use readOnly mode for displaying aggregate ratings or user-submitted ratings.",
-      "Use the count prop to customise the scale (e.g. count=10 for a 1-10 scale)."
+      "Keep to five stars. More are hard to tell apart, so count is for a shorter scale."
     ],
     "dont": [
       "Do not use for binary like/dislike — use Toggle or a button pair instead.",
@@ -66,16 +114,29 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-muted",
-    "color-background-primary",
-    "color-border-default",
+    "border-width-focus",
     "color-border-focus",
+    "color-icon-disabled",
     "color-text-default",
     "color-text-subtle",
-    "spacing-4",
-    "spacing-8",
-    "radius-component-md",
-    "typography-scale-text-sm"
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "rating-icon",
+    "rating-icon-selected",
+    "rating-icon-size",
+    "size-icon-small",
+    "size-icon-xlarge",
+    "size-text-height",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "typography-emphasis-medium",
+    "typography-line-height-single",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height"
   ]
 }

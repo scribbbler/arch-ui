@@ -1,0 +1,32 @@
+{
+  "slider": {
+    "track-size": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "thumb-size": {
+      "$value": "{size.icon.large}",
+      "$type": "dimension"
+    },
+    "track-bg": {
+      "$value": "{color.background.track}",
+      "$type": "color"
+    },
+    "fill-bg": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "thumb-bg": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "thumb-radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "value-offset": {
+      "$value": "{spacing.container.gap-xlarge}",
+      "$type": "dimension"
+    }
+  }
+}

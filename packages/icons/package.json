@@ -1,14 +1,33 @@
 {
-  "name": "@arch-ui/icons",
+  "name": "@superuikit/icons",
   "version": "0.0.0",
-  "description": "SVG icon set and React wrappers for the Arch Design System",
+  "description": "Google Material Symbols as React components for the Super UI Design System",
   "type": "module",
-  "main": "src/index.ts",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./catalogue.json": "./dist/catalogue.json",
+    "./package.json": "./package.json",
+    "./*": {
+      "types": "./dist/icons/*.d.ts",
+      "default": "./dist/icons/*.js"
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "LICENSE-APACHE-2.0",
+    "THIRD_PARTY_NOTICES.md"
+  ],
   "scripts": {
-    "generate": "npx tsx scripts/generate.ts",
-    "build": "npx tsx scripts/generate.ts",
-    "dev": "npx tsx scripts/generate.ts",
-    "test": "echo 'No tests yet'",
+    "build": "tsc -p tsconfig.build.json && tsx scripts/generate.ts",
+    "prepare": "pnpm run build",
+    "update-icons": "pnpm add --save-dev --save-exact @iconify-json/material-symbols@latest && pnpm run build",
+    "test": "vitest run",
     "lint": "echo 'No lint yet'"
   },
   "peerDependencies": {
@@ -17,8 +36,8 @@
   "sideEffects": [
     "*.css"
   ],
-  "license": "ISC",
-  "dependencies": {
-    "@mdi/svg": "^7.4.47"
+  "license": "MIT AND Apache-2.0",
+  "devDependencies": {
+    "@iconify-json/material-symbols": "1.2.103"
   }
 }

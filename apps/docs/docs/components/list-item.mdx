@@ -1,156 +1,404 @@
 ---
 sidebar_label: List item
 title: "List item"
-description: "A structured row within a List, supporting artwork, content, and end enhancer slots."
-eyebrow: "CONTENT DISPLAY"
-status: "Draft"
+description: "A list item is one row in a list, to read, to open, or to turn on."
+keywords: [row, cell, list row]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { Button } from '../../../../packages/components/src/Button';
+import { Toggle } from '../../../../packages/components/src/Toggle';
 import { List, ListItem, ListItemLabel } from '../../../../packages/components/src/List';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
+import { ScheduleIcon } from '@superuikit/icons/ScheduleIcon';
+import BadgeCredit from '@site/src/components/BadgeCredit';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import { Choices, ItemStates, Mixed, PictureSizes, PlanWithBadges, Rooms, SettingsPage, SoldOut, TeamWithBadges } from '@site/src/samples/list-item';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', background: '#fff', borderRadius: '8px', overflow: 'hidden'}}>
-    <List>
-      <ListItem endEnhancer={<span style={{fontSize: '12px', color: '#727272'}}>3m ago</span>}>
-        <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
-      </ListItem>
-      <ListItem endEnhancer={<span style={{fontSize: '12px', color: '#727272'}}>1h ago</span>}>
-        <ListItemLabel description="Product Designer">Alex Kim</ListItemLabel>
-      </ListItem>
-      <ListItem endEnhancer={<span style={{fontSize: '12px', color: '#727272'}}>2d ago</span>}>
-        <ListItemLabel description="Engineering Manager">Sam Lee</ListItemLabel>
-      </ListItem>
-    </List>
-  </div>
-</div>
+<Sample><Mixed /></Sample>
 
 **Common alternative names**
 
-Row, List row, Cell
+Row, cell, list row, list cell
 
-Usage guidelines coming soon.
+## Anatomy
+
+A picture or icon at the start, and a label with a description under it. At the end, there can be a price or an arrow.
+
+### Iconography
+
+An icon or a small picture at the start helps people find a row again. At the end, a small arrow says that a page opens.
+
+Use an icon for menus and settings. Use a [badge illustration](/foundations/illustrations) when each row deserves a picture, such as a benefit, a feature or a step.
+
+<NamedSamples columns={2} items={PictureSizes} />
+
+<BadgeCredit isCaption />
+
+### Shape
+
+A row has square corners, and a thin line below it. The last row has no line. A picture of a person can be round.
+
+## Usage
+
+One row in a [List](/components/list). It can show something, open a page, or hold a choice.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <ExamplePicture label="A row with nothing to press"><List><ListItem>Team meeting</ListItem></List></ExamplePicture> | There is nothing to press. |
+| **Link** | <ExamplePicture label="A row that is a link"><List><ListItem href="#types" endEnhancer={<ChevronRightIcon />}>Agenda</ListItem></List></ExamplePicture> | The row opens a page. |
+| **Button** | <ExamplePicture label="A row that is a button"><List><ListItem onClick={() => {}}>Add a note</ListItem></List></ExamplePicture> | The row does something here, like opening a dialog. |
+| **Control** | <ExamplePicture label="A row with a switch"><List><ListItem control={<Toggle checked onChange={() => {}} />}>Reminders</ListItem></List></ExamplePicture> | People turn something on, or pick one. |
+
+</div>
+
+### When to use
+
+- A thing in a list has more than a name, such as a picture, a detail or a price.
+- People open something, or turn it on, from a list.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Pick from a few options with pictures | [Tile](/components/tile) |
+| Choose an action from a short list | [Menu](/components/menu) |
+
+## Behavior
+
+### States
+
+<NamedSamples columns={3} items={ItemStates} />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The row. The color behind it shows through. |
+| **Hover** | A soft gray background, when people use a mouse. Only on rows that do something. |
+| **Focus** | A blue ring inside the edge. It shows where the keyboard is. |
+| **Pressed** | A stronger gray background. |
+| **Disabled** | Faded gray words. Say why in the second line. |
+| **Loading** | Gray shapes, where the picture and the words will be. |
+
+<Sample><SoldOut /></Sample>
+
+### Width
+
+A row is as wide as its list. What is at its end always lines up with the other rows.
+
+### Wrapping and truncation
+
+Long words go on in the next line, and the row gets higher. The picture stays beside the first lines.
+
+### Touch targets
+
+People can press the row anywhere, not only on its name.
+
+### Controls
+
+A checkbox is small. In a row with a control, people can press the name, the picture or the box.
+
+<Sample><Choices /></Sample>
+
+### Actions
+
+They work on their own, so pressing "Reserve" doesn't open the row. With little room, like on a phone, something that takes more than half of the row moves below the text. So do two buttons with words. Something short, like a price or an icon, stays beside it.
+
+<Sample><List><ListItem href="#large-room" artwork={<ScheduleIcon />} endEnhancer={<><Button size="small" kind="secondary">Reserve</Button><Button size="small" kind="tertiary">Hide</Button></>}><ListItemLabel description="Free on Friday">Large room</ListItemLabel></ListItem></List></Sample>
+
+## Best practices
+
+- **Leave the lines to the list.** It draws one between two rows, and none after the last one.
+- **Say it in words too** when a picture has a meaning. Screen readers skip pictures.
+
+### Purpose
+
+### Hierarchy
+
+### Buttons
+
+### Icons
+
+### Size
+
+## Accessibility
+
+The name of the row is the name of the link, button or choice. Make sure it makes sense by itself: "Large room", not "More".
+
+## Examples
+
+### Narrow
+
+On a phone, the text of all rows starts at the same place.
+
+<Sample isPhone><SettingsPage /></Sample>
+
+### Wide
+
+Each row opens a room. The button at its end works by itself.
+
+<Sample><Rooms /></Sample>
+
+### Badge
+
+Every row starts with a badge illustration. At the end, there can be a price, an arrow, a dot for something new, or buttons.
+
+<Sample isNarrow><PlanWithBadges /></Sample>
+
+<Sample isNarrow><TeamWithBadges /></Sample>
+
+## Related components
+
+- [List](/components/list): a simple list of things
+- [Card](/components/card): things that belong together, in one box
+- [Tile](/components/tile): a big choice with a picture
+- [Avatar](/components/avatar): a small picture of a person
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+A row grows with its words. A lower row, for a long list or for rows under another one, starts at 48px.
+
+<SpecTable
+  label="Icon at the start"
+  rows={{
+    Small: '.superui-list-item__artwork.superui-list-item__artwork--small',
+    Medium: '.superui-list-item__artwork.superui-list-item__artwork--medium',
+    Large: '.superui-list-item__artwork.superui-list-item__artwork--large',
+  }}
+  columns={{
+    Icon: 'svg => inline-size',
+  }}
+/>
+
+### Spacing
+
+Icons, small pictures and a checkbox at the start take the same room. So the text of all rows lines up. In a taller row, they stay beside the first lines.
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Picture or icon': '.superui-list-item .superui-list-item__artwork',
+  }}
+  columns={{
+    'Lowest width': 'min-inline-size',
+    'Side padding': 'padding-inline',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-list-item-label .superui-list-item-label__content',
+    Description: '.superui-list-item-label .superui-list-item-label__description',
+    End: '.superui-list-item .superui-list-item__end-enhancer',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-list-item',
+    Hover: '.superui-list-item--interactive:hover',
+    Pressed: '.superui-list-item--interactive:active',
+    Disabled: '.superui-list-item--disabled',
+  }}
+  columns={{
+    Background: 'background-color ?? No change',
+    Text: 'color ?? No change',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The name and the line under it. Words at the end are read after it. |
+| **Role** | An item of the list. In it, a link, a button, a checkbox, a radio button or a switch. |
+| **Buttons at the end** | One by one, after the row |
+| **Picture or icon** | Nothing. Say it in the words of the row. |
+| **Disabled** | That the row can't be used |
+| **Loading** | "Loading", once for the whole list |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Names
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Name the row after the thing or the page,** so it makes sense by itself.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| More | Large room |
+
+## Descriptions
+
+- **Use the second line for the detail people compare,** like a time or a size.
+
+| Instead of | Write |
+|------------|-------|
+| Unavailable | Full until May |
+
+## Buttons in a row
+
+- **Start them with a verb,** and say what they act on for screen readers.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-```jsx
-import { List, ListItem, ListItemLabel } from '@arch-ui/components';
-
-<List>
-  <ListItem
-    artwork={<UserIcon />}
-    endEnhancer={<ChevronRightIcon />}
-  >
-    <ListItemLabel description="Software Engineer">
-      Jane Doe
-    </ListItemLabel>
-  </ListItem>
-</List>
-```
-
-### With artwork sizes
-
-Control the artwork container size with the `artworkSize` prop.
-
-```jsx
-<ListItem artwork={<Avatar name="J" size="small" />} artworkSize="small">
-  <ListItemLabel>Small artwork</ListItemLabel>
-</ListItem>
-
-<ListItem artwork={<Avatar name="J" size="medium" />} artworkSize="large">
-  <ListItemLabel>Large artwork</ListItemLabel>
-</ListItem>
-```
-
----
-
-### Interactive items
-
-Pass an `onClick` handler to make the item behave as a button.
-
-```jsx
-<ListItem onClick={() => navigate('/settings')}>
-  <ListItemLabel description="Manage your preferences">
-    Settings
-  </ListItemLabel>
-</ListItem>
-```
-
----
-
-### Sublist items
-
-Set `sublist` to indent the item, useful for nested or hierarchical lists.
-
-```jsx
-<ListItem sublist>
-  <ListItemLabel sublist>Nested child item</ListItemLabel>
-</ListItem>
-```
-
----
-
 ## Props
 
-### ListItemProps
+### ListItem
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `artwork` | `ReactNode` | -- | Icon or image rendered on the left. |
-| `artworkSize` | `'small' \| 'medium' \| 'large'` | `'medium'` | Size of the artwork container (24px, 36px, 48px). |
-| `shape` | `'default' \| 'round'` | `'default'` | Shape of the artwork container. `'round'` adds full border-radius. |
-| `endEnhancer` | `ReactNode` | -- | Action or info rendered on the right. |
-| `sublist` | `boolean` | `false` | Whether this is a sublist item (indented). |
-| `onClick` | `(e: SyntheticEvent) => void` | -- | Click handler. Makes the item interactive with hover and focus styles. |
-| `children` | `ReactNode` | -- | Item content. Use ListItemLabel for structured content. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `children` | `ReactNode` |  | The content. Use `ListItemLabel` for a name with a detail. |
+| `artwork` | `ReactNode` |  | Icon or picture at the start. An SVG with a `width` keeps its size. |
+| `artworkSize` | `'small' \| 'medium' \| 'large'` |  | The size of an icon: 16, 24 or 36px. Without it, an icon keeps its own size, which is 24px for ours. |
+| `shape` | `'default' \| 'round'` | `'default'` | Makes the picture round. |
+| `endEnhancer` | `ReactNode` |  | Something at the end, such as an icon, a time or buttons. Use a `ListItemLabel` for two lines, such as a price and how it was paid. |
+| `href` | `string` |  | Makes the row a link. |
+| `target` | `string` |  | Where the link opens, such as `'_blank'`. |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a row with an `href`. |
+| `linkAs` | `ElementType` |  | Deprecated. Use `linkComponent`. |
+| `onClick` | `(event: SyntheticEvent) => void` |  | Makes the row a button. |
+| `control` | `ReactElement` |  | A `Checkbox`, `Radio` or `Toggle` that the whole row turns on and off. |
+| `controlPlacement` | `'start' \| 'end'` | `'end'` | Side of the control. |
+| `disabled` | `boolean` | `false` | Shows that the row can't be used now. |
+| `isLoading` | `boolean` | `false` | Shows a placeholder for a row that is on its way. |
+| `labels` | `Partial<ListLabels>` |  | Replaces the built-in word: `loading`. |
+| `sublist` | `boolean` | `false` | A lower row of 48px, for a row under another one or a long list. |
+| `className` | `string` |  | Extra class names. |
 
----
-
-### ListItemLabelProps
+### ListItemLabel
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | **required** | Primary label text. |
-| `description` | `ReactNode` | -- | Secondary description below the label. |
-| `sublist` | `boolean` | `false` | Renders at a smaller type scale for nested items. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | Required | The name. |
+| `description` | `ReactNode` |  | A detail under it. |
+| `sublist` | `boolean` | `false` | The label of a lower row. In a row with `sublist` it follows by itself. |
+| `className` | `string` |  | Extra class names. |
 
----
+## Basic usage
 
-## Accessibility
+A row that opens a page, and a row with a checkbox.
 
-- Interactive items receive `role="button"` and `tabIndex={0}` automatically when `onClick` is provided.
-- Interactive items show a focus ring on `:focus-visible`.
-- Artwork is marked `aria-hidden="true"` since it is decorative; the meaningful content lives in ListItemLabel.
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Checkbox, List, ListItem, ListItemLabel } from '@superuikit/components';
+
+export function Extras() {
+  const [isGift, setIsGift] = useState(false);
+  return (
+    <List>
+      <ListItem href="/rooms/large">
+        <ListItemLabel description="Free on Friday">Large room</ListItemLabel>
+      </ListItem>
+      <ListItem control={<Checkbox checked={isGift} onChange={(e) => setIsGift(e.target.checked)} />}>
+        <ListItemLabel description="With a card">Gift wrap</ListItemLabel>
+      </ListItem>
+    </List>
+  );
+}
+```
+
+### Rules
+
+- Use one of `href`, `onClick` and `control` in a row.
+- Use at most two buttons at the end.
+- Use a `Checkbox`, `Radio` or `Toggle` without words in `control`. The content of the row is its label.
+- Put `Radio` rows in a `RadioGroup`, around the `List`.
+- With `onClick`, a click on a button at the end also runs the row's `onClick`. Call `stopPropagation` in the button. With `href` and `control` this isn't needed.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Link | `href` |
+| Button | `onClick` |
+| Control | `control` |
+
+### Router links
+
+```tsx
+<ListItem href="/rooms/large" linkComponent={RouterLink}>Large room</ListItem>
+```
+
+`linkComponent` gets `href`, `target`, `className` and `aria-labelledby`, and must pass them to the link.
+
+### Single selection
+
+```tsx
+<RadioGroup legend="Day" name="day" value={day} onChange={setDay}>
+  <List>
+    <ListItem control={<Radio value="friday" />}>Friday</ListItem>
+    <ListItem control={<Radio value="sunday" />}>Sunday</ListItem>
+  </List>
+</RadioGroup>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the row, then to the buttons at its end |
+| `Enter` | Opens a link row, or presses a button row |
+| `Space` | Presses a button row, or turns a choice on and off |
+| Arrow keys | Pick another radio row |
+
+## Accessibility implementation
+
+- The row stays a list item. The link or button lies over it and is named by the content.
+- With `control`, the content is the `label` of a real checkbox, radio or switch.
+- A disabled link has no address and has `aria-disabled`. People can still reach it with Tab and hear that it's off.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- `control` gets `id` and `disabled` from the row. A component of your own must accept both.
+- Text in a row with something to press can't be selected with a mouse.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

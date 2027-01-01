@@ -5,7 +5,9 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": [
+      "aria-label"
+    ],
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Use HeaderNavigationLeft and HeaderNavigationRight to semantically group items.",
@@ -36,10 +38,20 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-border-subtle",
-    "spacing-8",
-    "spacing-16",
-    "shadow-sm"
+    "border-width-default",
+    "border-width-focus",
+    "color-border-focus",
+    "color-surface-base",
+    "color-text-default",
+    "header-navigation-divider",
+    "header-navigation-padding-x",
+    "header-navigation-padding-y",
+    "size-control-large",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-focus-offset",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height"
   ]
 }

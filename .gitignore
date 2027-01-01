@@ -2,13 +2,23 @@ node_modules/
 dist/
 storybook-static/
 .docusaurus/
+# Badge illustrations of someone else, see decision 0070
+.badges/
 test-results/
+playwright-report/
+# Only Linux baselines, generated in CI, are committed
+apps/storybook/visual-tests/__snapshots__/darwin/
+apps/storybook/visual-tests/__snapshots__/win32/
 build/
 !packages/tokens/build/
 *.tsbuildinfo
 .turbo/
 .DS_Store
+._*
 *.log
 .env
 .env.*
 !.env.example
+# Steps of the token build. Only the finished files are committed
+packages/tokens/build/_internal/accent-*.css
+packages/tokens/build/_internal/density-*.css

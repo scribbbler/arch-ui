@@ -1,0 +1,6 @@
+{
+  "guidelines": "usage",
+  "usage/sizes": "scale",
+  "nested-corners": "best-practices",
+  "tokens": "semantic-tokens"
+}

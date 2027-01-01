@@ -23,7 +23,7 @@ describe('Tile — rendering', () => {
 
   it('applies a custom className', () => {
     render(<Tile className="my-tile">A</Tile>);
-    expect(screen.getByRole('button')).toHaveClass('arch-tile', 'my-tile');
+    expect(screen.getByRole('button')).toHaveClass('superui-tile', 'my-tile');
   });
 });
 
@@ -32,7 +32,7 @@ describe('Tile — rendering', () => {
 describe('Tile — selected', () => {
   it('applies the selected class when selected=true', () => {
     render(<Tile selected>A</Tile>);
-    expect(screen.getByRole('button')).toHaveClass('arch-tile--selected');
+    expect(screen.getByRole('button')).toHaveClass('superui-tile--selected');
   });
 
   it('sets aria-pressed to true when selected', () => {
@@ -51,7 +51,7 @@ describe('Tile — selected', () => {
 describe('Tile — disabled', () => {
   it('applies the disabled class when disabled=true', () => {
     render(<Tile disabled>A</Tile>);
-    expect(screen.getByRole('button')).toHaveClass('arch-tile--disabled');
+    expect(screen.getByRole('button')).toHaveClass('superui-tile--disabled');
   });
 
   it('sets aria-disabled when disabled', () => {

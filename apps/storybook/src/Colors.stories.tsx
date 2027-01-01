@@ -12,37 +12,35 @@ const colorScales: Record<string, string[]> = {
   teal: ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'],
   magenta: ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'],
   lime: ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  'gray-dark': ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'],
   amber: ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900'],
 };
 
-const DARK_SEMANTIC = new Set([
-  'background-inverse', 'background-overlay',
-  'text-default', 'text-subtle', 'text-placeholder', 'text-disabled',
-  'text-link', 'text-danger', 'text-success', 'text-warning', 'text-info',
-  'action-primary', 'action-primary-hover', 'action-primary-active',
-  'action-destructive', 'action-destructive-hover', 'action-destructive-active',
-  'border-strong', 'border-focus', 'border-danger', 'border-success', 'border-warning',
-  'feedback-danger-text', 'feedback-success-text', 'feedback-warning-text', 'feedback-info-text',
-]);
-
 function Swatch({ color, name }: { color: string; name: string }) {
-  const shade = parseInt(name.split('-').pop() || '0');
-  const isDark = name === 'black' || shade >= 500 || DARK_SEMANTIC.has(name);
   return (
     <div
       style={{
-        backgroundColor: `var(--${color})`,
-        color: isDark ? '#fff' : '#000',
-        padding: '12px 16px',
-        fontFamily: 'var(--typography-family-mono)',
+        padding: '8px 12px',
+        fontFamily: 'var(--typography-family-code)',
         fontSize: '12px',
         display: 'flex',
-        justifyContent: 'space-between',
+        gap: '12px',
         alignItems: 'center',
       }}
     >
-      <span>{name}</span>
-      <span style={{ opacity: 0.7 }}>var(--{color})</span>
+      <span
+        aria-hidden="true"
+        style={{
+          width: '48px',
+          height: '32px',
+          flexShrink: 0,
+          borderRadius: '4px',
+          border: '1px solid var(--color-border-default)',
+          backgroundColor: `var(--${color})`,
+        }}
+      />
+      <span style={{ flex: 1 }}>{name}</span>
+      <span style={{ color: 'var(--color-text-subtle)' }}>var(--{color})</span>
     </div>
   );
 }
@@ -51,7 +49,7 @@ function ColorScale({ name, shades }: { name: string; shades: string[] }) {
   return (
     <div style={{ marginBottom: '32px' }}>
       <h3 style={{
-        fontFamily: 'var(--typography-family-sans)',
+        fontFamily: 'var(--typography-family-heading)',
         fontSize: '16px',
         fontWeight: 600,
         marginBottom: '8px',
@@ -59,7 +57,7 @@ function ColorScale({ name, shades }: { name: string; shades: string[] }) {
       }}>
         {name}
       </h3>
-      <div style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--color-gray-200)' }}>
+      <div style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--color-border-default)' }}>
         {name === 'black-white' ? (
           <>
             <Swatch color="color-black" name="black" />
@@ -83,7 +81,7 @@ function SemanticColors() {
   const semanticGroups = [
     {
       title: 'Background',
-      tokens: ['color-background-default', 'color-background-subtle', 'color-background-muted', 'color-background-inverse', 'color-background-disabled', 'color-background-overlay'],
+      tokens: ['color-background-default', 'color-background-subtle', 'color-background-muted', 'color-background-inverse', 'color-background-disabled', 'color-background-hover', 'color-background-active', 'color-background-selected', 'color-background-overlay'],
     },
     {
       title: 'Text',
@@ -91,7 +89,15 @@ function SemanticColors() {
     },
     {
       title: 'Action',
-      tokens: ['color-action-primary', 'color-action-primary-hover', 'color-action-primary-active', 'color-action-primary-text', 'color-action-secondary', 'color-action-secondary-hover', 'color-action-destructive', 'color-action-destructive-hover'],
+      tokens: ['color-action-primary', 'color-action-primary-text', 'color-action-secondary', 'color-action-secondary-text', 'color-action-destructive', 'color-action-destructive-text', 'color-action-destructive-quiet-text'],
+    },
+    {
+      title: 'Accent',
+      tokens: ['color-accent-fill', 'color-accent-fill-text', 'color-accent-control', 'color-accent-subtle', 'color-accent-subtle-text', 'color-accent-text', 'color-accent-border', 'color-accent-focus'],
+    },
+    {
+      title: 'Field',
+      tokens: ['color-field-bg', 'color-field-border', 'color-field-border-typing', 'color-field-text', 'color-field-placeholder', 'color-field-bg-disabled'],
     },
     {
       title: 'Border',
@@ -105,15 +111,15 @@ function SemanticColors() {
 
   return (
     <div>
-      <h2 style={{ fontFamily: 'var(--typography-family-sans)', fontSize: '24px', fontWeight: 700, marginBottom: '24px' }}>
+      <h2 style={{ fontFamily: 'var(--typography-family-heading)', fontSize: '24px', fontWeight: 700, marginBottom: '24px' }}>
         Semantic Colors
       </h2>
       {semanticGroups.map((group) => (
         <div key={group.title} style={{ marginBottom: '32px' }}>
-          <h3 style={{ fontFamily: 'var(--typography-family-sans)', fontSize: '16px', fontWeight: 600, marginBottom: '8px' }}>
+          <h3 style={{ fontFamily: 'var(--typography-family-heading)', fontSize: '16px', fontWeight: 600, marginBottom: '8px' }}>
             {group.title}
           </h3>
-          <div style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--color-gray-200)' }}>
+          <div style={{ borderRadius: '8px', overflow: 'hidden', border: '1px solid var(--color-border-default)' }}>
             {group.tokens.map((token) => (
               <Swatch key={token} color={token} name={token.replace('color-', '')} />
             ))}
@@ -127,7 +133,7 @@ function SemanticColors() {
 function AllColors() {
   return (
     <div style={{ maxWidth: '640px' }}>
-      <h2 style={{ fontFamily: 'var(--typography-family-sans)', fontSize: '24px', fontWeight: 700, marginBottom: '24px' }}>
+      <h2 style={{ fontFamily: 'var(--typography-family-heading)', fontSize: '24px', fontWeight: 700, marginBottom: '24px' }}>
         Primitive Color Palette
       </h2>
       <ColorScale name="black-white" shades={[]} />

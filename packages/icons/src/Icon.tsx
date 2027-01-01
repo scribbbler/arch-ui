@@ -1,4 +1,10 @@
-import { forwardRef, type SVGProps } from "react";
+import {
+  forwardRef,
+  type ForwardRefExoticComponent,
+  type ReactNode,
+  type RefAttributes,
+  type SVGProps,
+} from "react";
 import "./icons.css";
 
 export type IconSize = 16 | 20 | 24;
@@ -12,13 +18,22 @@ export interface IconProps extends SVGProps<SVGSVGElement> {
   "aria-label"?: string;
   /** Whether this icon should flip horizontally in RTL layouts. */
   rtl?: boolean;
+  /**
+   * Show the filled drawing instead of the outlined one. Default false.
+   * Some icons, such as SearchIcon, look the same either way.
+   */
+  filled?: boolean;
 }
 
+export type BaseIconProps = Omit<IconProps, "filled"> & { children: ReactNode };
+
 /**
- * Base Icon wrapper. Individual icon components compose this.
- * Uses Material Design Icons (MDI) with viewBox 0 0 24 24 and fill.
+ * Base SVG wrapper. Every icon component renders through this.
+ * The drawing uses `fill`, on a 24-unit grid unless `viewBox` is set.
  */
-const Icon = forwardRef<SVGSVGElement, IconProps & { children: React.ReactNode }>(
+const Icon: ForwardRefExoticComponent<
+  BaseIconProps & RefAttributes<SVGSVGElement>
+> = forwardRef<SVGSVGElement, BaseIconProps>(
   (
     {
       size = 24,
@@ -43,7 +58,7 @@ const Icon = forwardRef<SVGSVGElement, IconProps & { children: React.ReactNode }
         aria-hidden={ariaLabel ? undefined : true}
         aria-label={ariaLabel}
         role={ariaLabel ? "img" : undefined}
-        className={`arch-icon${rtl ? " arch-icon--rtl" : ""}${className ? ` ${className}` : ""}`}
+        className={`superui-icon${rtl ? " superui-icon--rtl" : ""}${className ? ` ${className}` : ""}`}
         style={style}
         {...rest}
       >

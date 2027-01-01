@@ -1,335 +1,326 @@
 ---
 sidebar_label: Button dock
 title: "Button dock"
-description: "A fixed-position bottom action bar for primary and secondary actions."
-eyebrow: "BUTTONS"
-status: "Draft"
+description: "A button dock keeps the main button in sight at the bottom of the screen."
+keywords: [action bar, sticky actions, bottom bar]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { ButtonDock } from '../../../../packages/components/src/ButtonDock';
 import { Button } from '../../../../packages/components/src/Button';
+import { ButtonDock } from '../../../../packages/components/src/ButtonDock';
 import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { Link } from '../../../../packages/components/src/Link';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { FixedDock, NarrowGroceries, StickyDock, WideGroceries } from '@site/src/samples/button-dock';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <ButtonDock
-      position="sticky"
-      primaryAction={<Button kind="primary" fullWidth>Save changes</Button>}
-      secondaryAction={<Button kind="secondary" fullWidth>Save draft</Button>}
-    />
-  </div>
-</div>
+<Sample>
+  <ButtonDock position="sticky" note="Total: €48.00" primaryAction={<Button>Place order</Button>} secondaryAction={<Button kind="secondary" fullWidth>Save for later</Button>} />
+</Sample>
 
 **Common alternative names**
 
-Action bar, sticky actions, bottom bar
-
----
+Action bar, bottom bar, sticky footer, sticky buttons
 
 ## Anatomy
 
-A button dock is a vertically stacked container with an optional accessory view at the top and a button container holding up to four action buttons.
+A bar along the bottom with the main button. It can have up to three more buttons, and a note above them.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-<div style={{display: 'flex', gap: '0', alignItems: 'stretch', justifyContent: 'center'}}>
+## Usage
 
-{/* Left labels + vertical red lines */}
-<div style={{display: 'flex', flexDirection: 'column', alignItems: 'flex-end', width: '150px', flexShrink: 0}}>
-  {/* Accessory view label + line */}
-  <div style={{display: 'flex', alignItems: 'stretch', flex: '0 0 auto'}}>
-    <div style={{display: 'flex', alignItems: 'center', paddingRight: '12px'}}>
-      <div><div className="anatomy-label" style={{textAlign: 'right'}}>Accessory view</div><div className="anatomy-label-req" style={{textAlign: 'right'}}>(Optional)</div></div>
-    </div>
-    <div style={{width: '2px', background: '#DE1135', minHeight: '60px'}}></div>
-  </div>
-  {/* Gap */}
-  <div style={{height: '8px'}}></div>
-  {/* Button container label + line */}
-  <div style={{display: 'flex', alignItems: 'stretch', flex: 1}}>
-    <div style={{display: 'flex', alignItems: 'center', paddingRight: '12px'}}>
-      <div><div className="anatomy-label" style={{textAlign: 'right'}}>Button container</div><div className="anatomy-label-req" style={{textAlign: 'right'}}>(required)</div></div>
-    </div>
-    <div style={{width: '2px', background: '#DE1135'}}></div>
-  </div>
-</div>
+People can scroll through a long page, and the button never goes away.
 
-{/* Center: single continuous white card */}
-<div style={{background: '#fff', borderRadius: '16px', padding: '16px', width: '320px', flexShrink: 0}}>
-  <div style={{marginBottom: '12px'}}>
-    <Checkbox checked onChange={() => {}}>I agree to the <Link href="#">terms and conditions.</Link></Checkbox>
-  </div>
-  <div style={{borderTop: '1px solid #F0F0F0', marginBottom: '12px'}}></div>
-  <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-    <Button kind="secondary" fullWidth>Edit</Button>
-    <Button kind="secondary" fullWidth>Edit</Button>
-    <Button kind="primary" fullWidth>Save</Button>
-    <Button kind="tertiary" fullWidth>Cancel</Button>
-  </div>
-  <div style={{display: 'flex', justifyContent: 'center', marginTop: '12px'}}>
-    <div style={{width: '120px', height: '4px', background: '#333', borderRadius: '2px'}}></div>
-  </div>
-</div>
+### Types
 
-{/* Right labels with connector lines — each label is a flex row that stretches to match the button beside it */}
-<div style={{display: 'flex', flexDirection: 'column', width: '180px', flexShrink: 0}}>
-  {/* Spacer for accessory view + divider area */}
-  <div style={{height: '86px'}}></div>
-  {/* Button labels — each 56px = 48px button + 8px gap */}
-  <div style={{display: 'flex', alignItems: 'center', height: '56px'}}>
-    <div style={{width: '32px', borderTop: '2px solid #DE1135', flexShrink: 0}}></div>
-    <div style={{paddingLeft: '6px'}}><div className="anatomy-label">Secondary button</div><div className="anatomy-label-req">(Optional)</div></div>
-  </div>
-  <div style={{display: 'flex', alignItems: 'center', height: '56px'}}>
-    <div style={{width: '32px', borderTop: '2px solid #DE1135', flexShrink: 0}}></div>
-    <div style={{paddingLeft: '6px'}}><div className="anatomy-label">Secondary button</div><div className="anatomy-label-req">(Optional)</div></div>
-  </div>
-  <div style={{display: 'flex', alignItems: 'center', height: '56px'}}>
-    <div style={{width: '32px', borderTop: '2px solid #DE1135', flexShrink: 0}}></div>
-    <div style={{paddingLeft: '6px'}}><div className="anatomy-label">Confirm button</div><div className="anatomy-label-req">(Recommended)</div></div>
-  </div>
-  <div style={{display: 'flex', alignItems: 'center', height: '56px'}}>
-    <div style={{width: '32px', borderTop: '2px solid #DE1135', flexShrink: 0}}></div>
-    <div style={{paddingLeft: '6px'}}><div className="anatomy-label">Dismiss button</div><div className="anatomy-label-req">(Recommended)</div></div>
-  </div>
-</div>
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Fixed** | <ExamplePicture label="A dock below the whole page"><FixedDock /></ExamplePicture> | The button belongs to the whole page. It stays at the bottom of the screen. |
+| **Sticky** | <ExamplePicture label="A dock below one part of the page"><StickyDock /></ExamplePicture> | The button belongs to one part, like a panel. It stays until that part ends. |
 
 </div>
-</div>
 
----
+### When to use
+
+- The page is long, and the button at its end would be out of sight.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Finish a short form that fits the screen | A [button](/components/button) at the end |
+| Answer a question | [Dialog](/components/dialog) |
 
 ## Behavior
 
+### Width
+
+The dock is as wide as the page, or as the part it belongs to.
+
+### Wrapping and truncation
+
+On a phone, the buttons go below each other, so longer words have room. Words in other languages often take [more room](/foundations/writing).
+
 ### Breakpoints
 
-Components are optimised for multiple screen widths. There are 2 variants of the button dock component: **Narrow** and **Wide**.
+On a phone the buttons are stacked. On a wide screen they share one row.
 
----
+### Order of the buttons
+
+The main button is on top on a phone. On a wide screen it stands at the end of the row, and the others at its start.
+
+<Sample>
+  <ButtonDock position="sticky" primaryAction={<Button>Publish</Button>} secondaryAction={<Button kind="secondary" fullWidth>Save a draft</Button>} dismissAction={<Button kind="tertiary" fullWidth>Discard</Button>} />
+</Sample>
+
+The dock does this by itself. [Button](/components/button#order-of-the-buttons) has the order for other places.
+
+### Several buttons
+
+There is room for four buttons. Fewer is easier, so ask yourself if each one is needed here.
+
+<Sample>
+  <ButtonDock position="sticky" primaryAction={<Button>Pay invoice</Button>} secondaryAction={<Button kind="secondary" fullWidth>Save</Button>} moreActions={<><Button kind="secondary" fullWidth>Print</Button><Button kind="secondary" fullWidth>Share</Button></>} />
+</Sample>
+
+### Note
+
+Say what helps people decide, such as a price or a deadline. A checkbox works too.
+
+<Sample>
+  <ButtonDock position="sticky" note={<Checkbox>I have read the rental terms</Checkbox>} primaryAction={<Button>Rent this car</Button>} />
+</Sample>
+
+## Best practices
+
+- **Use one dock on a page.** Two of them stack up and hide what people read.
+
+## Accessibility
+
+- The main button comes first with a keyboard, also when it sits at the end of the row.
+- The note is read before it.
+
+## Examples
+
+Groceries on two screens. Scroll the list, and the button stays.
 
 ### Narrow
 
-Use the **Narrow** variant of the component for screens up to 600 wide.
-
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px', margin: '24px 0'}}>
-<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-
-<div>
-  <div style={{textAlign: 'center', marginBottom: '8px'}}>
-    <span style={{fontFamily: 'monospace', fontSize: '13px', color: '#DE1135'}}>375</span>
-  </div>
-  <div style={{display: 'flex', justifyContent: 'center', marginBottom: '4px'}}>
-    <div style={{width: '100%', position: 'relative', height: '8px'}}>
-      <div style={{position: 'absolute', left: '0', right: '0', top: '50%', borderTop: '1px solid #DE1135'}}></div>
-      <div style={{position: 'absolute', left: '0', top: '25%', bottom: '25%', borderLeft: '1px solid #DE1135'}}></div>
-      <div style={{position: 'absolute', right: '0', top: '25%', bottom: '25%', borderRight: '1px solid #DE1135'}}></div>
-    </div>
-  </div>
-  <div style={{background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #E2E2E2'}}>
-    <div style={{padding: '16px', minHeight: '280px'}}>
-      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px'}}>← Add new order</div>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Form content</div>
-      <div style={{fontSize: '11px', color: '#999', lineHeight: 1.5}}>Content area where the user fills in their form data before submitting via the button dock below.</div>
-    </div>
-    <div style={{borderTop: '1px solid #E2E2E2', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-      <Button kind="secondary" fullWidth>Save draft</Button>
-      <Button kind="primary" fullWidth>Create order</Button>
-      <Button kind="tertiary" fullWidth>Cancel</Button>
-    </div>
-  </div>
-</div>
-
-<div>
-  <div style={{textAlign: 'center', marginBottom: '8px'}}>
-    <span style={{fontFamily: 'monospace', fontSize: '13px', color: '#DE1135'}}>up to 600</span>
-  </div>
-  <div style={{display: 'flex', justifyContent: 'center', marginBottom: '4px'}}>
-    <div style={{width: '100%', position: 'relative', height: '8px'}}>
-      <div style={{position: 'absolute', left: '0', right: '0', top: '50%', borderTop: '1px solid #DE1135'}}></div>
-      <div style={{position: 'absolute', left: '0', top: '25%', bottom: '25%', borderLeft: '1px solid #DE1135'}}></div>
-      <div style={{position: 'absolute', right: '0', top: '25%', bottom: '25%', borderRight: '1px solid #DE1135'}}></div>
-    </div>
-  </div>
-  <div style={{background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #E2E2E2'}}>
-    <div style={{padding: '16px', minHeight: '280px'}}>
-      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px'}}>← Add new order</div>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Form content</div>
-      <div style={{fontSize: '11px', color: '#999', lineHeight: 1.5}}>Content area with more room. The button dock still stacks vertically at this width, keeping touch targets full-width for easy tapping.</div>
-    </div>
-    <div style={{borderTop: '1px solid #E2E2E2', padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-      <Button kind="secondary" fullWidth>Save draft</Button>
-      <Button kind="primary" fullWidth>Create order</Button>
-      <Button kind="tertiary" fullWidth>Cancel</Button>
-    </div>
-  </div>
-</div>
-
-</div>
-</div>
-
----
+<Sample isPhone>
+  <NarrowGroceries />
+</Sample>
 
 ### Wide
 
-Use the **Wide** variant of the component for screens wider than 600.
+<Sample>
+  <WideGroceries />
+</Sample>
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '24px', margin: '24px 0'}}>
-  <div style={{textAlign: 'center', marginBottom: '8px'}}>
-    <span style={{fontFamily: 'monospace', fontSize: '13px', color: '#DE1135'}}>600 and wider</span>
-  </div>
-  <div style={{display: 'flex', justifyContent: 'center', marginBottom: '4px'}}>
-    <div style={{width: '100%', position: 'relative', height: '8px'}}>
-      <div style={{position: 'absolute', left: '0', right: '0', top: '50%', borderTop: '1px solid #DE1135'}}></div>
-      <div style={{position: 'absolute', left: '0', top: '25%', bottom: '25%', borderLeft: '1px solid #DE1135'}}></div>
-      <div style={{position: 'absolute', right: '0', top: '25%', bottom: '25%', borderRight: '1px solid #DE1135'}}></div>
-    </div>
-  </div>
-  <div style={{background: '#fff', borderRadius: '8px', overflow: 'hidden', border: '1px solid #E2E2E2'}}>
-    <div style={{padding: '24px', minHeight: '240px'}}>
-      <div style={{fontSize: '10px', color: '#727272', marginBottom: '8px'}}>← Add new order</div>
-      <div style={{fontSize: '18px', fontWeight: 700, marginBottom: '12px'}}>Form content</div>
-      <div style={{fontSize: '13px', color: '#999', lineHeight: 1.6}}>On wider screens the button dock switches to a horizontal layout. Secondary actions align to the left and the primary action aligns to the right, matching the natural reading direction for form submission flows.</div>
-    </div>
-    <div style={{borderTop: '1px solid #E2E2E2', padding: '12px 24px', display: 'flex', alignItems: 'center', gap: '8px'}}>
-      <Button kind="secondary">Save draft</Button>
-      <div style={{flex: 1}}></div>
-      <Button kind="tertiary">Cancel</Button>
-      <Button kind="primary">Create order</Button>
-    </div>
-  </div>
-</div>
+## Related components
 
-Usage guidelines coming soon.
+- [Button](/components/button): does something when people press it
+- [Button group](/components/button-group): a few buttons side by side
+- [Sheet](/components/sheet): a panel that comes up from the bottom
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The dock has no size of its own. It is as high as its note and its buttons.
+
+- The buttons share one row when there is 600px or more inside the padding.
+
+### Spacing
+
+- Padding: 16px. Space between the note and the buttons: 8px.
+- At the bottom of a phone, the padding grows to make room for the home bar.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Dock: '.superui-button-dock',
+    'Row of buttons': '.superui-button-dock__actions',
+    'Other buttons': '.superui-button-dock__action-group',
+  }}
+  columns={{
+    'Padding at the top': 'padding-block-start ?? None',
+    Gap: 'gap',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Note"
+  rows={{
+    Text: '.superui-button-dock__note',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Dock"
+  rows={{
+    Bar: '.superui-button-dock',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+It has no line and no shadow above it.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Dock** | Nothing. It is no area of its own. |
+| **Note** | Its words, before the buttons |
+| **Buttons** | The main one first, then the others, and the way out last |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Button labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Start the main button with a verb,** and say what it does: "Place order".
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Continue | Place order |
+
+## Notes
+
+- **Use the note for one fact** that helps people decide, such as a price or a deadline.
+- **Keep the note to one line.** Two is the most.
+
+| Instead of | Write |
+|------------|-------|
+| Please note that you can cancel at no cost until Friday | Free to cancel until Friday |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-ButtonDock accepts up to three action slots arranged in a vertical stack: a primary action, a secondary action, and a dismiss action. Each slot accepts any `ReactNode`, giving consumers full control over button semantics and styling.
-
-```jsx
-import { ButtonDock } from '@arch-ui/components';
-import { Button } from '@arch-ui/components';
-
-<ButtonDock
-  primaryAction={<Button kind="primary" fullWidth>Save changes</Button>}
-  secondaryAction={<Button kind="secondary">Save draft</Button>}
-  dismissAction={<a href="/cancel">Cancel</a>}
-/>
-```
-
-### Primary action only
-
-The simplest use case is a single primary action at the bottom of a form.
-
-```jsx
-<ButtonDock
-  primaryAction={<Button kind="primary" fullWidth>Continue</Button>}
-/>
-```
-
----
-
-### Two actions
-
-A common pattern for forms with a submit and a secondary option.
-
-```jsx
-<ButtonDock
-  primaryAction={<Button kind="primary" fullWidth>Submit</Button>}
-  secondaryAction={<Button kind="secondary">Back</Button>}
-/>
-```
-
----
-
-## Position
-
-The `position` prop controls how the dock attaches to the viewport or scroll container.
-
-| Value | Behaviour |
-|---|---|
-| `fixed` (default) | Pinned to the bottom of the viewport. Use for full-page forms. |
-| `sticky` | Sticks within its scroll container. Use when the dock lives inside a scrollable region like a modal or drawer. |
-
-```jsx
-<ButtonDock
-  position="sticky"
-  primaryAction={<Button kind="primary" fullWidth>Confirm</Button>}
-/>
-```
-
----
-
 ## Props
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `primaryAction` | `ReactNode` | `undefined` | The primary action button, typically a full-width Button. |
-| `secondaryAction` | `ReactNode` | `undefined` | A secondary action button rendered below the primary action. |
-| `dismissAction` | `ReactNode` | `undefined` | A dismiss or cancel link rendered below the secondary action. |
-| `position` | `'fixed' \| 'sticky'` | `'fixed'` | Controls whether the dock is fixed to the viewport or sticky within its scroll container. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root element. |
+|------|------|---------|-------------|
+| `primaryAction` | `ReactNode` |  | The primary action button (typically a full-width Button). |
+| `secondaryAction` | `ReactNode` |  | A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding. |
+| `moreActions` | `ReactNode` |  | More secondary buttons, after secondaryAction. Together with the others, four at most. |
+| `dismissAction` | `ReactNode` |  | A dismiss/cancel link rendered below the secondary action, or after it when the dock has 600px or more inside its padding. |
+| `position` | `'fixed' \| 'sticky'` | `'fixed'` | `'sticky'` stays in sight and keeps its own room, if the dock is last on the page. `'fixed'` lies over the page, so the page must leave room. |
+| `note` | `ReactNode` |  | A short note or other content above the buttons, such as a price or a checkbox. |
+| `className` | `string` |  | Additional CSS class names applied to the root element. |
 
----
+## Basic usage
 
-## Accessibility
+A dock with a note and two buttons, last on the page.
 
-- The root element uses `role="contentinfo"` to provide a semantic landmark.
-- The primary action button should be first in tab order.
-- Action slots accept any `ReactNode`, so consumers are responsible for using proper button or link semantics in each slot.
+```tsx
+import '@superuikit/tokens/css';
+import { Button, ButtonDock } from '@superuikit/components';
 
----
+export function BookingBar({ onOrder, onSave }: { onOrder: () => void; onSave: () => void }) {
+  return (
+    <ButtonDock
+      note="Free to cancel until Friday"
+      primaryAction={<Button fullWidth onClick={onOrder}>Place order</Button>}
+      secondaryAction={<Button kind="secondary" fullWidth onClick={onSave}>Save for later</Button>}
+      position="sticky"
+    />
+  );
+}
+```
 
-## Best practices
+### Rules
 
-**Do:**
-- Use for forms with a submit and cancel action at the bottom.
-- Use `sticky` when the dock should scroll with a container (modals, drawers).
-- Always provide a primary action.
+- Use one `primary` button, and four buttons at most.
+- Use `position="sticky"`, and put the dock last on the page. It then takes up its own room, and nothing ends up behind it.
+- A `fixed` dock lies over the page. Leave as much room at the end of the page as the dock is high.
+- Set `viewport-fit=cover` in the page's viewport tag if it draws behind the phone's home bar. The dock then makes room for it.
+- Never put two docks on one page.
 
-**Don't:**
-- Do not nest multiple ButtonDocks on the same page.
-- Do not use for navigation -- use a toolbar or navigation bar instead.
+## Variants
 
----
+| Name | Code |
+|------|------|
+| Fixed | `position="fixed"` |
+| Sticky | `position="sticky"` |
 
-## Design tokens
+### Four buttons
 
-| Token | Role |
-|---|---|
-| `color-surface-base` | Dock background |
-| `shadow-shallow-above` | Top shadow to separate from content |
-| `spacing-16` | Padding |
-| `spacing-12` | Gap between action slots |
-| `z-semantic-sticky` | Z-index for fixed/sticky positioning |
+```tsx
+<ButtonDock
+  position="sticky"
+  primaryAction={<Button fullWidth>Pay invoice</Button>}
+  secondaryAction={<Button kind="secondary" fullWidth>Save</Button>}
+  moreActions={<Button kind="secondary" fullWidth>Print</Button>}
+  dismissAction={<Button kind="tertiary" fullWidth>Cancel</Button>}
+/>
+```
+
+### Page that can be shorter than the screen
+
+A sticky dock sits right below the content. Let the content grow, and the dock is still at the bottom.
+
+```css
+.page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100dvh;
+}
+
+.page > main {
+  flex: 1;
+}
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves through the note, the main button, and then the others |
+
+## Accessibility implementation
+
+- The main button is first in tab order in both layouts. In a row, it is drawn at the end.
+- The note comes before the buttons.
+- It has no role. If it is the footer of your page, put it in a `<footer>`.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- A `fixed` dock doesn't measure itself, so it can't add the space below your content. A `sticky` one doesn't need it.
+- Give the smaller buttons `fullWidth` when you set `moreActions`. Without it, they are only as wide as their words on a phone.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

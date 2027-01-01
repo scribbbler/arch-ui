@@ -44,7 +44,7 @@ describe('DndList — rendering', () => {
 
   it('applies a custom className', () => {
     render(<DndList items={items} className="custom" />);
-    expect(screen.getByRole('list')).toHaveClass('arch-dnd-list', 'custom');
+    expect(screen.getByRole('list')).toHaveClass('superui-dnd-list', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -101,11 +101,11 @@ describe('DndList — removable', () => {
 /* ─── Draggable attribute ────────────────────────────────────────────────────── */
 
 describe('DndList — draggable', () => {
-  it('each item is draggable', () => {
+  it('does not use the drag feature of the browser, which has no touch', () => {
     render(<DndList items={items} />);
     const listItems = screen.getAllByRole('listitem');
     listItems.forEach((item) => {
-      expect(item).toHaveAttribute('draggable', 'true');
+      expect(item).not.toHaveAttribute('draggable');
     });
   });
 });

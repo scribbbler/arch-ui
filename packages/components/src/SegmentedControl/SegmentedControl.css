@@ -1,57 +1,92 @@
-/* SegmentedControl — arch-ui component styles
+/* SegmentedControl — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web SegmentedControl layout and styling. */
+   SegmentedControl layout and styling. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-segmented-control {
+.superui-segmented-control {
   display: inline-flex;
   position: relative;
-  background-color: var(--color-background-muted);
-  border-radius: var(--spacing-12);
+  background-color: var(--segmented-control-bg);
+  border-radius: var(--segmented-control-radius);
   box-sizing: border-box;
-  padding: var(--spacing-4);
-  overflow: hidden;
+  padding: var(--segmented-control-gap);
+  /* A crowded control scrolls. The next segment, cut off, shows that there is more. */
+  overflow: auto hidden;
+  scrollbar-width: none;
+  max-inline-size: 100%;
   isolation: isolate;
 }
 
 /* ─── Full width ─────────────────────────────────────────────────────────────── */
 
-.arch-segmented-control--full-width {
+.superui-segmented-control--full-width {
   width: 100%;
 }
 
-.arch-segmented-control--full-width .arch-segmented-control__segment {
+.superui-segmented-control--full-width .superui-segmented-control__segment {
   flex: 1 1 0%;
 }
 
-/* ─── Segment list ──────────────────────────────────────────────────────────── */
+/* ─── Sizes — same heights as Button ─────────────────────────────────────────── */
+/* The segments stretch to fill the control, so they need no block padding. */
 
-.arch-segmented-control__list {
-  display: flex;
-  flex-direction: row;
-  justify-content: space-evenly;
-  position: relative;
-  width: 100%;
-  box-sizing: border-box;
-  overflow: hidden;
-  min-block-size: var(--spacing-40);
-  z-index: -2;
+.superui-segmented-control--xsmall {
+  min-block-size: var(--size-control-xsmall);
+}
+
+.superui-segmented-control--xsmall .superui-segmented-control__segment {
+  --superui-segment-padding: var(--spacing-control-padding-x-xsmall);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+.superui-segmented-control--small {
+  min-block-size: var(--size-control-small);
+}
+
+.superui-segmented-control--small .superui-segmented-control__segment {
+  --superui-segment-padding: var(--spacing-control-padding-x-small);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-segmented-control--medium {
+  min-block-size: var(--size-control-medium);
+}
+
+.superui-segmented-control--medium .superui-segmented-control__segment {
+  --superui-segment-padding: var(--spacing-control-padding-x-medium);
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
+}
+
+.superui-segmented-control--large {
+  min-block-size: var(--size-control-large);
+}
+
+.superui-segmented-control--large .superui-segmented-control__segment {
+  --superui-segment-padding: var(--spacing-control-padding-x-large);
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
 }
 
 /* ─── Segment button ─────────────────────────────────────────────────────────── */
 
-.arch-segmented-control__segment {
+.superui-segmented-control__segment {
   appearance: none;
   border: none;
   background: transparent;
+  padding: 0;
   cursor: pointer;
   font-family: inherit;
   font-weight: var(--typography-scale-label-small-font-weight);
-  color: var(--color-text-subtle);
-  border-radius: var(--spacing-8);
+  color: var(--segmented-control-text);
+  border-radius: var(--segmented-control-segment-radius);
   box-sizing: border-box;
   display: grid;
+  /* The space beside the words. It gets smaller first, before a crowded control scrolls. */
+  grid-template-columns: minmax(var(--spacing-component-small), var(--superui-segment-padding)) auto minmax(var(--spacing-component-small), var(--superui-segment-padding));
   align-items: center;
   justify-content: center;
   overflow: hidden;
@@ -59,137 +94,136 @@
   text-overflow: ellipsis;
   position: relative;
   margin: 0;
-  padding-inline: var(--spacing-12);
-  padding-block: var(--spacing-8);
-  flex-grow: 1;
+  flex: 1 1 auto;
+  min-inline-size: min-content;
   outline: none;
-  outline-offset: -3px;
-  font-size: var(--typography-scale-label-small-font-size);
-  line-height: var(--typography-scale-label-small-line-height);
 
   transition:
-    box-shadow var(--motion-duration-fast) var(--motion-easing-linear),
-    color var(--motion-duration-fast) var(--motion-easing-linear);
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-segmented-control__segment {
+  .superui-segmented-control__segment {
     transition: none;
   }
 }
 
-/* ─── Hover ──────────────────────────────────────────────────────────────────── */
+/* ─── Hover and pressed ──────────────────────────────────────────────────────── */
+/* The selected segment is already chosen, so it stays the same. */
 
 @media (hover: hover) {
-  .arch-segmented-control__segment:hover:not(:disabled):not(.arch-segmented-control__segment--active) {
-    box-shadow: var(--shadow-xs);
+  .superui-segmented-control__segment:hover:not(:disabled):not(.superui-segmented-control__segment--active) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
     color: var(--color-text-default);
   }
 }
 
-/* ─── Active segment ─────────────────────────────────────────────────────────── */
-
-.arch-segmented-control__segment--active {
+.superui-segmented-control__segment:active:not(:disabled):not(.superui-segmented-control__segment--active) {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
   color: var(--color-text-default);
 }
 
-/* ─── Active indicator — positioned behind active segment ───────────────────── */
+/* ─── Active segment ─────────────────────────────────────────────────────────── */
 
-.arch-segmented-control__active-indicator {
-  position: absolute;
-  border-radius: var(--spacing-8);
-  box-sizing: border-box;
-  block-size: 100%;
-  border: var(--spacing-2) solid var(--color-action-primary);
-  background-color: var(--color-background-default);
-  z-index: -1;
-  inset-block-end: 0;
-  inset-inline-start: 0;
-}
-
-.arch-segmented-control__active-indicator--animated {
-  transition:
-    all var(--motion-duration-normal) var(--motion-semantic-easing-default);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .arch-segmented-control__active-indicator--animated {
-    transition: none;
-  }
+.superui-segmented-control__segment--active {
+  background-color: var(--segmented-control-bg-selected);
+  color: var(--segmented-control-text-selected);
+  font-weight: var(--typography-emphasis-medium);
+  /* The shadow doesn't show on a dark control, so dark mode adds an edge. */
+  box-shadow:
+    var(--shadow-component-small),
+    inset 0 0 0 var(--border-width-strong) var(--segmented-control-border-selected);
 }
 
 /* ─── Label ─────────────────────────────────────────────────────────────────── */
 
-.arch-segmented-control__label {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  position: relative;
+.superui-segmented-control__segment > * {
+  grid-column: 2;
 }
 
 /* ─── Label block (label + badge container) ─────────────────────────────────── */
 
-.arch-segmented-control__label-block {
+.superui-segmented-control__label-block {
   display: flex;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap);
   align-items: center;
-  position: relative;
   justify-content: center;
-  overflow: hidden;
+}
+
+/* A gray badge has the same gray as the control. */
+.superui-segmented-control__segment:not(.superui-segmented-control__segment--active)
+  .superui-badge--secondary.superui-badge--neutral {
+  background-color: var(--segmented-control-badge-bg);
+}
+
+.superui-segmented-control .superui-segmented-control__segment--with-description {
+  align-content: center;
+  padding-block: var(--spacing-component-xsmall);
 }
 
 /* ─── Description ───────────────────────────────────────────────────────────── */
 
-.arch-segmented-control__description {
+.superui-segmented-control__description {
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  font-weight: var(--typography-emphasis-regular);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  position: relative;
 }
 
 /* ─── Artwork container ─────────────────────────────────────────────────────── */
 
-.arch-segmented-control__artwork {
-  display: flex;
-  block-size: var(--spacing-14);
-  inline-size: var(--spacing-14);
-  align-items: center;
+.superui-segmented-control__artwork {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+/* A larger icon makes the control higher than its size. */
+.superui-segmented-control--xsmall .superui-segmented-control__artwork svg {
+  max-inline-size: var(--size-icon-medium);
+  max-block-size: var(--size-icon-medium);
 }
 
 /* ─── Focus ──────────────────────────────────────────────────────────────────── */
 
-.arch-segmented-control__segment:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+.superui-segmented-control__segment:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
 
-.arch-segmented-control--disabled {
+.superui-segmented-control--disabled {
   pointer-events: none;
 }
 
-.arch-segmented-control__segment:disabled {
+.superui-segmented-control__segment:disabled {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
-.arch-segmented-control__segment:disabled:hover {
-  box-shadow: none;
-  background: none;
+/* No bright edge around something that can't be used. */
+.superui-segmented-control__segment--active:disabled {
+  box-shadow: var(--shadow-component-small);
 }
 
-/* ─── Segment panel ─────────────────────────────────────────────────────────── */
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the chosen segment takes the system's color for that. */
 
-.arch-segmented-control__panel {
-  flex-grow: 1;
-  outline: none;
-}
+@media (forced-colors: active) {
+  .superui-segmented-control .superui-segmented-control__segment--active {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    box-shadow: none;
+  }
 
-.arch-segmented-control__panel--padded {
-  padding: var(--spacing-16);
+  .superui-segmented-control .superui-segmented-control__segment--active:disabled {
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .superui-segmented-control .superui-segmented-control__segment--active:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
 }

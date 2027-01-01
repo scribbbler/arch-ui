@@ -1,0 +1,98 @@
+{
+  "name": "AiFeedback",
+  "version": "1.0.0",
+  "description": "Asks if an answer helped, with thumbs up and down and an optional comment.",
+  "category": "ai",
+  "status": "stable",
+  "anatomy": {
+    "description": "Two small buttons. A comment box opens under them.",
+    "parts": [
+      { "name": "question", "description": "A few words, such as \"Did this help?\".", "required": true },
+      { "name": "up", "description": "Thumbs up.", "required": true },
+      { "name": "down", "description": "Thumbs down.", "required": true },
+      { "name": "comment", "description": "An optional comment box, after a rating.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "group",
+    "ariaAttributes": [
+      "aria-pressed",
+      "aria-labelledby"
+    ],
+    "keyboardInteraction": [
+      "Enter or Space: rates the answer. Again: takes the rating back",
+      "Escape: closes the comment box"
+    ],
+    "notes": [
+      "The thumbs are two on/off buttons named in words. A chosen thumb is filled and has a darker background, so color is not the only sign.",
+      "The comment box is the next thing after the thumbs. Focus stays on the thumb, and screen readers hear that a comment is possible.",
+      "After sending or closing, focus goes back to the thumb, and \"Thank you\" is shown and said."
+    ]
+  },
+  "props": {
+    "value": { "type": "'up' | 'down' | null", "default": "undefined", "description": "The rating, if your app keeps it." },
+    "defaultValue": { "type": "'up' | 'down' | null", "default": "null", "description": "The rating at the start, if the component keeps it itself." },
+    "onChange": { "type": "(value: 'up' | 'down' | null) => void", "default": "undefined", "description": "Called with the new rating. null when people take it back." },
+    "onComment": { "type": "(comment: string, value: 'up' | 'down') => void", "default": "undefined", "description": "Called with the comment and the rating. Without it there is no comment box." },
+    "disabled": { "type": "boolean", "default": "false", "description": "Turns off both thumbs." },
+    "labels": { "type": "Partial<AiFeedbackLabels>", "default": "undefined", "description": "Replaces the built-in words: question, up, down, commentUp, commentDown, commentPossible, send, cancel, thanks." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLDivElement>", "default": "undefined", "description": "Points to the root element." }
+  },
+  "states": {
+    "none": "No rating yet.",
+    "up": "Thumbs up is filled.",
+    "down": "Thumbs down is filled.",
+    "commenting": "The comment box is open.",
+    "sent": "\"Thank you\" shows in place of the box."
+  },
+  "usage": {
+    "do": [
+      "Put it under finished answers, in the actions of AiMessage.",
+      "Send the rating at once. The comment is extra.",
+      "Tell people who reads their comments."
+    ],
+    "doNot": [
+      "Do not ask after every answer if people give many short questions.",
+      "Do not make the comment required.",
+      "Do not use it to rate an order or a product. Use Rating."
+    ]
+  },
+  "examples": [
+    { "title": "With a comment", "code": "<AiFeedback onChange={saveRating} onComment={saveComment} />" }
+  ],
+  "relatedComponents": [
+    "AiMessage",
+    "Rating",
+    "Textarea"
+  ],
+  "tokens": [
+    "ai-feedback-form-width",
+    "border-width-focus",
+    "color-accent-subtle",
+    "color-accent-subtle-text",
+    "color-background-active",
+    "color-background-hover",
+    "color-border-focus",
+    "color-field-label",
+    "color-icon-default",
+    "color-icon-disabled",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-medium",
+    "size-control-small",
+    "size-icon-medium",
+    "size-icon-small",
+    "spacing-component-medium",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-field-label-gap",
+    "spacing-focus-offset",
+    "typography-emphasis-medium",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}

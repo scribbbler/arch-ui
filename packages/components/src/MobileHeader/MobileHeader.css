@@ -1,64 +1,88 @@
-/* MobileHeader — arch-ui component styles
+/* MobileHeader — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-mobile-header {
+.superui-mobile-header {
   inline-size: 100%;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  grid-template-rows: var(--spacing-48);
-  background-color: var(--color-background-default);
+  grid-template-rows: var(--mobile-header-height);
+  background-color: var(--mobile-header-bg);
 }
 
-/* ─── Floating type ────────────────────────────────────────────────────────── */
+/* ─── Large title ──────────────────────────────────────────────────────────── */
 
-.arch-mobile-header--floating {
-  background-color: transparent;
-  pointer-events: none;
+/* The header stops when only the height of the bar is left, and the bar moves down inside it,
+   over the title. So the title goes away as people scroll, without a jump. */
+.superui-mobile-header--large {
+  display: block;
+  position: sticky;
+  inset-block-start: calc(-1 * var(--mobile-header-title-height));
+  z-index: var(--z-semantic-sticky);
+}
+
+.superui-mobile-header__bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-semantic-raised);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: var(--mobile-header-height);
+  background-color: var(--mobile-header-bg);
 }
 
 /* ─── Nav container (start) ────────────────────────────────────────────────── */
 
-.arch-mobile-header__start {
+.superui-mobile-header__start {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   pointer-events: auto;
-  min-inline-size: var(--spacing-48);
+  min-inline-size: var(--size-control-medium);
 }
 
-.arch-mobile-header--floating .arch-mobile-header__start {
-  padding-inline-start: var(--spacing-8);
+/* Without a back button, the title starts where the page and the large title do. */
+.superui-mobile-header .superui-mobile-header__start--empty {
+  justify-content: flex-start;
+  min-inline-size: 0;
+  padding-inline-start: var(--spacing-component-large);
 }
 
-.arch-mobile-header__back {
+/* The buttons themselves are large enough for a thumb, so they need no unseen area. */
+.superui-mobile-header__back {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-4);
+  min-inline-size: var(--size-target-minimum);
+  min-block-size: var(--size-target-minimum);
+  padding: var(--spacing-component-xsmall);
   font-family: inherit;
   color: var(--color-text-default);
   background: none;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   cursor: pointer;
 }
 
-.arch-mobile-header__back:hover {
-  background-color: var(--color-background-muted);
+.superui-mobile-header__back:hover {
+  background-color: var(--color-background-hover);
 }
 
-.arch-mobile-header__back:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-mobile-header__back:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Title ─────────────────────────────────────────────────────────────────── */
 
-.arch-mobile-header__title {
+.superui-mobile-header__title {
   align-self: center;
   justify-content: flex-start;
   font-size: var(--typography-scale-label-large-font-size);
   line-height: var(--typography-scale-label-large-line-height);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -66,44 +90,139 @@
   margin: 0;
 }
 
-/* ─── Expanded title ────────────────────────────────────────────────────────── */
+/* The large one, under the bar. */
+.superui-mobile-header .superui-mobile-header__title--expanded {
+  box-sizing: border-box;
+  block-size: var(--mobile-header-title-height);
+  padding-inline: var(--spacing-component-large);
+  font-size: var(--typography-scale-heading-medium-font-size);
+  font-weight: var(--typography-scale-heading-medium-font-weight);
+  line-height: var(--mobile-header-title-height);
+}
 
-.arch-mobile-header__title--expanded {
-  grid-column: 1 / 4;
-  grid-row: 2;
-  padding-inline-start: var(--spacing-16);
-  padding-block-end: var(--spacing-4);
-  font-size: var(--typography-scale-label-large-font-size);
-  font-weight: var(--typography-weight-bold);
+.superui-mobile-header .superui-mobile-header__title--copy {
+  opacity: 0;
+  transition: opacity var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-mobile-header .superui-mobile-header__title--copy.superui-mobile-header__title--shown {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-mobile-header .superui-mobile-header__title--copy {
+    transition: none;
+  }
 }
 
 /* ─── Action buttons container (end) ────────────────────────────────────────── */
 
-.arch-mobile-header__end {
+/* As far from the edge as the back button. */
+.superui-mobile-header__end {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
+  padding-inline-end: calc((var(--size-control-medium) - var(--size-target-minimum)) / 2);
   grid-column: 3 / 4;
   pointer-events: auto;
 }
 
-.arch-mobile-header__action {
+.superui-mobile-header__action {
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: var(--spacing-4);
+  min-inline-size: var(--size-target-minimum);
+  min-block-size: var(--size-target-minimum);
+  padding: var(--spacing-component-xsmall);
   font-family: inherit;
   color: var(--color-text-default);
   background: none;
   border: none;
-  border-radius: var(--radius-component-md);
+  border-radius: var(--radius-component-medium);
   cursor: pointer;
 }
 
-.arch-mobile-header__action:hover {
-  background-color: var(--color-background-muted);
+.superui-mobile-header__action:hover {
+  background-color: var(--color-background-hover);
 }
 
-.arch-mobile-header__action:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-mobile-header__action:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-mobile-header__action:disabled {
+  background: none;
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.superui-mobile-header__action--word {
+  padding-inline: var(--spacing-component-medium);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  white-space: nowrap;
+}
+
+/* ─── Over a map or a photo ────────────────────────────────────────────────── */
+
+/* Presses between the buttons go to the map. */
+.superui-mobile-header--floating {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  z-index: var(--z-semantic-sticky);
+  box-sizing: border-box;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  padding: var(--spacing-component-small);
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.superui-mobile-header.superui-mobile-header--floating .superui-mobile-header__start {
+  min-inline-size: 0;
+  padding-inline-start: 0;
+}
+
+.superui-mobile-header--floating .superui-mobile-header__end {
+  gap: var(--spacing-component-small);
+  padding-inline-end: 0;
+}
+
+/* Each part has a fill of its own, so it can be read on any picture. */
+.superui-mobile-header--floating .superui-mobile-header__back,
+.superui-mobile-header--floating .superui-mobile-header__action,
+.superui-mobile-header--floating .superui-mobile-header__title {
+  background-color: var(--mobile-header-floating-bg);
+  box-shadow: var(--mobile-header-floating-shadow);
+}
+
+.superui-mobile-header--floating .superui-mobile-header__back:hover,
+.superui-mobile-header--floating .superui-mobile-header__action:hover:not(:disabled) {
+  background-image: linear-gradient(var(--color-background-hover) 0 0);
+}
+
+.superui-mobile-header--floating .superui-mobile-header__title {
+  justify-self: center;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  padding: var(--spacing-component-xsmall) var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the parts over a picture need a line. */
+
+@media (forced-colors: active) {
+  .superui-mobile-header--floating .superui-mobile-header__back:not(:focus-visible),
+  .superui-mobile-header--floating .superui-mobile-header__action:not(:focus-visible),
+  .superui-mobile-header--floating .superui-mobile-header__title {
+    outline: var(--border-width-default) solid CanvasText;
+  }
+
+  .superui-mobile-header__action:disabled {
+    color: GrayText;
+  }
 }

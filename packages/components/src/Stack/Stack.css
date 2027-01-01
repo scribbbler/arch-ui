@@ -1,4 +1,13 @@
-.arch-stack {
+/* Custom properties reach everything inside. These start again here, so what is inside
+   another one doesn't take over its values. */
+:where(.superui-stack) {
+  --stack-gap: initial;
+  --stack-align: initial;
+  --stack-justify: initial;
+  --stack-direction: initial;
+}
+
+.superui-stack {
   display: flex;
   flex-direction: var(--stack-direction, column);
   gap: var(--stack-gap);

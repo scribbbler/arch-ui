@@ -1,238 +1,317 @@
 ---
 sidebar_label: Button group
 title: "Button group"
-description: "A group of buttons that function as a single control for toggling between options."
-eyebrow: "BUTTONS"
-status: "Draft"
+description: "A button group holds a few buttons that belong together, to pick one, pick several, or just press."
+keywords: [toggle group, choice buttons]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { ButtonGroup } from '../../../../packages/components/src/ButtonGroup';
 import { Button } from '../../../../packages/components/src/Button';
+import { ButtonGroup } from '../../../../packages/components/src/ButtonGroup';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { Days, GroupStates, NarrowDelivery, Times, Topics, WideDelivery } from '@site/src/samples/button-group';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <ButtonGroup selected={0} onChange={() => {}}>
-    <Button>One</Button>
-    <Button>Two</Button>
-    <Button>Three</Button>
-  </ButtonGroup>
-</div>
+<Sample>
+  <Times />
+</Sample>
 
 **Common alternative names**
 
-Toggle group, toggle buttons, button bar
-
----
+Toggle group, choice buttons, button bar, button row
 
 ## Anatomy
 
-A button group wraps multiple button segments inside a single container. Both the container and at least two buttons are required.
+The buttons are ordinary buttons. The group adds the space between them, and gives them all the same type, size and shape. A chosen button is filled.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <ButtonGroup selected={0} onChange={() => {}}>
-      <Button>Option A</Button>
-      <Button>Option B</Button>
-      <Button>Option C</Button>
-    </ButtonGroup>
-    <div style={{position: 'absolute', top: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Container<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-28px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Buttons<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', top: '50%', right: '-40px', transform: 'translateY(-50%)', fontSize: '11px', color: '#DE1135', fontWeight: 600}}>4px</div>
-  </div>
+## Usage
+
+Put buttons in a group when they answer the same question, or act on the same thing.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Radio** | <ExamplePicture label="A group where one button is chosen"><ButtonGroup size="small" selected={0} aria-label="Time"><Button>Morning</Button><Button>Evening</Button></ButtonGroup></ExamplePicture> | Only one answer makes sense, like a time of day. |
+| **Checkbox** | <ExamplePicture label="A group where two buttons are chosen"><ButtonGroup size="small" mode="checkbox" selected={[0, 2]} aria-label="Days"><Button>Mon</Button><Button>Tue</Button><Button>Wed</Button></ButtonGroup></ExamplePicture> | People can mix, like the days they are free. |
+| **Actions** | <ExamplePicture label="A group of actions"><ButtonGroup size="small" aria-label="This page"><Button>Print</Button><Button>Share</Button></ButtonGroup></ExamplePicture> | Each button does something right away, like "Print" and "Share". |
+
 </div>
 
-Usage guidelines coming soon.
+### When to use
+
+- A few choices or actions belong together.
+- People should see all of them at once.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Switch between views | [Segmented control](/components/segmented-control) or [Tabs](/components/tabs) |
+| Pick from more than five | [Select](/components/select) |
+| Filter a list | [Tags](/components/tag) |
+
+### Use cases
+
+#### Several choices
+
+People press a day to add it, and press it again to take it away.
+
+<Sample>
+  <Days />
+</Sample>
+
+#### Outlined and minimal
+
+Lines work well on a gray or busy page. Without padding, the words line up with your text.
+
+<Sample>
+  <ButtonGroup isOutlined overflow="wrap" defaultSelected={0} aria-label="Time of day, outlined"><Button>Morning</Button><Button>Afternoon</Button><Button>Evening</Button></ButtonGroup>
+  <ButtonGroup kind="minimal" overflow="wrap" aria-label="This page"><Button>Print</Button><Button>Share</Button><Button>Copy</Button></ButtonGroup>
+</Sample>
+
+## Behavior
+
+### States
+
+<GroupStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A gray button. |
+| **Selected** | A filled button. |
+| **Disabled** | A faded button. One can be off, or the whole group. |
+| **Hover, pressed and focus** | The same as for any [button](/components/button). |
+
+### Width
+
+The group is as wide as its buttons.
+
+### Wrapping and truncation
+
+The words of a button stay on one line. When the buttons don't fit, the whole group goes on in a new line, or it scrolls.
+
+### Breakpoints
+
+On a small screen, let a long group go on a new line, so people see every choice.
+
+<Sample>
+  <Topics name="Topic" overflow="wrap" />
+</Sample>
+
+Where there is only room for one line, let it scroll. The edge fades to show that there is more.
+
+<Sample>
+  <Topics name="Topic, on one line" overflow="scroll" />
+</Sample>
+
+## Best practices
+
+- **Put the most important choices first.** Ones that scroll are easy to miss.
+
+## Accessibility
+
+Give the group a name, like "Time of day". It is read aloud before the first button. Every button then says if it's on or off.
+
+## Examples
+
+Choosing a delivery on two screens: one time, and any extras.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowDelivery />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideDelivery />
+</Sample>
+
+## Related components
+
+- [Button](/components/button): does something when people press it
+- [Segmented control](/components/segmented-control): switches between a few views
+- [Toggle](/components/toggle): turns one setting on or off
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The group has the sizes of [Button](/components/button), and sets one for all its buttons.
+
+### Spacing
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-button-group',
+    Minimal: '.superui-button-group.superui-button-group--no-padding',
+  }}
+  columns={{
+    'Space between': 'column-gap',
+    'Between lines': 'row-gap',
+  }}
+/>
+
+## Type and color
+
+Colors, sizes and corners come from the tokens of [Button](/components/button). With lines, a button has no fill, and its outline is `color-border-control`.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the group** | What you call it, such as "Time of day", before the first button |
+| **Role** | A group of buttons |
+| **State** | For choices, if a button is pressed or not. Actions have no state. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Use one or two words on each button.** They stay on one line.
+- **Use the same kind of word in the whole group:** all times of day, or all verbs.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| In the morning | Morning |
+| Print, Sharing, To copy | Print, Share, Copy |
+
+## Group names
+
+- **Name the group** for people who hear the page, like "Time of day".
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-Wrap `Button` components inside a `ButtonGroup`. The group manages selection state, visual styling, and border-radius so individual buttons merge into a single cohesive row.
-
-```jsx
-import { ButtonGroup, Button } from '@arch-ui/components';
-
-function Example() {
-  const [selected, setSelected] = React.useState(0);
-
-  return (
-    <ButtonGroup selected={selected} onChange={(e, index) => setSelected(index)}>
-      <Button>Day</Button>
-      <Button>Week</Button>
-      <Button>Month</Button>
-    </ButtonGroup>
-  );
-}
-```
-
----
-
-## Selection modes
-
-### Radio (default)
-
-Only one button can be selected at a time. Pass a single `number` as the `selected` prop.
-
-```jsx
-<ButtonGroup mode="radio" selected={1} onChange={(e, i) => setSelected(i)}>
-  <Button>Small</Button>
-  <Button>Medium</Button>
-  <Button>Large</Button>
-</ButtonGroup>
-```
-
----
-
-### Checkbox
-
-Multiple buttons can be selected simultaneously. Pass an array of indices as the `selected` prop.
-
-```jsx
-function MultiSelect() {
-  const [selected, setSelected] = React.useState([0, 2]);
-
-  const handleChange = (e, index) => {
-    setSelected(prev =>
-      prev.includes(index)
-        ? prev.filter(i => i !== index)
-        : [...prev, index]
-    );
-  };
-
-  return (
-    <ButtonGroup mode="checkbox" selected={selected} onChange={handleChange}>
-      <Button>Bold</Button>
-      <Button>Italic</Button>
-      <Button>Underline</Button>
-    </ButtonGroup>
-  );
-}
-```
-
----
-
-## Sizes
-
-The `size` prop is applied to all child buttons.
-
-```jsx
-<ButtonGroup size="compact" selected={0}>
-  <Button>A</Button>
-  <Button>B</Button>
-  <Button>C</Button>
-</ButtonGroup>
-```
-
-Available sizes: `mini`, `compact`, `default`, `large`.
-
----
-
-## Shapes
-
-The `shape` prop controls the border-radius of the group. The first and last children receive appropriate rounding while middle children are squared off.
-
-| Shape | Appearance |
-|---|---|
-| `default` | Standard rounded corners (`radius-md`) |
-| `pill` | Fully rounded ends (`radius-full`) |
-
-```jsx
-<ButtonGroup shape="pill" selected={0}>
-  <Button>One</Button>
-  <Button>Two</Button>
-  <Button>Three</Button>
-</ButtonGroup>
-```
-
----
-
-## Disabled state
-
-Setting `disabled` on the group disables all child buttons and reduces opacity.
-
-```jsx
-<ButtonGroup disabled selected={0}>
-  <Button>A</Button>
-  <Button>B</Button>
-</ButtonGroup>
-```
-
----
-
 ## Props
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `mode` | `'radio' \| 'checkbox'` | `'radio'` | Selection mode. Radio for single, checkbox for multi-selection. |
-| `selected` | `number \| number[]` | -- | Currently selected index (radio) or indices (checkbox). |
-| `onChange` | `(event, index) => void` | -- | Called when the user clicks a button. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size applied to all child buttons. |
-| `shape` | `'default' \| 'pill' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. |
-| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. |
-| `disabled` | `boolean` | `false` | Disables all buttons in the group. |
-| `children` | `ReactNode` | -- | Button elements to render inside the group. |
-| `className` | `string` | `undefined` | Additional CSS class names on the root element. |
+|------|------|---------|-------------|
+| `mode` | `'radio' \| 'checkbox'` | `'radio'` | Selection mode. 'radio' for single selection, 'checkbox' for multi-selection. |
+| `selected` | `number \| number[]` |  | The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state. |
+| `defaultSelected` | `number \| number[]` |  | What is chosen at the start, if the group keeps the choice itself. Use [] for nothing. |
+| `onChange` | `(event: React.MouseEvent, index: number) => void` |  | Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault. |
+| `size` | `'xxsmall' \| 'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'medium'` | Size applied to all child buttons. |
+| `shape` | `'default' \| 'pill' \| 'round' \| 'circle' \| 'square'` | `'default'` | Shape applied to all child buttons. First and last children get appropriate border-radius. |
+| `kind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` | `'secondary'` | Visual kind applied to all child buttons. 'minimal' has no padding, so the words line up with the text around them. |
+| `isOutlined` | `boolean` | `false` | Draws a line round each button, in place of the gray fill. |
+| `disabled` | `boolean` | `false` | Disables all buttons in the group. To disable one button, set disabled on that button. |
+| `children` | `ReactNode` |  | Button elements to render inside the group. |
+| `overflow` | `'wrap' \| 'scroll'` |  | What happens when the buttons don't fit: go on a new line, or scroll sideways. Without it they stay on one line and can stick out. |
+| `aria-label` | `string` |  | What the group is for. Screen readers say it before the first button. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
----
+Other HTML attributes go to the root element. The gap between buttons is 8px.
 
-## Accessibility
+## Basic usage
 
-- The root element uses `role="group"` to associate the buttons semantically.
-- Each child Button receives `isSelected`, which sets `aria-pressed` to communicate toggle state.
-- When `disabled` is `true`, all child buttons become disabled.
-- Keyboard: **Tab** moves focus between buttons; **Enter** or **Space** activates the focused button.
+A group where people choose one. Your app keeps the choice.
 
----
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, ButtonGroup } from '@superuikit/components';
 
-## Best practices
+export function TimeOfDay() {
+  const [selected, setSelected] = useState<number | number[]>([]);
+  return (
+    <ButtonGroup aria-label="Time of day" overflow="wrap" selected={selected} onChange={(_, index) => setSelected(index)}>
+      <Button>Morning</Button>
+      <Button>Afternoon</Button>
+      <Button>Evening</Button>
+    </ButtonGroup>
+  );
+}
+```
 
-**Do:**
-- Use for toggle-style selection between a small set of options (2 to 5).
-- Use radio mode for mutually exclusive choices, checkbox mode for multi-select.
-- Pass only `Button` components as children.
+### Rules
 
-**Don't:**
-- Do not mix different component types as children -- only use Button.
-- Do not use for navigation -- use Tabs or SegmentedControl instead.
-- Do not use more than 5 options -- consider a Select for larger sets.
+- Use `defaultSelected` to let the group keep the choice, or `selected` to keep it yourself. `onChange` gives the index of the pressed button.
+- Use `[]` while nothing is chosen. Leave both out only for plain actions.
+- Set `kind`, `size` and `shape` on the group. It replaces those of its buttons.
+- Set `disabled` on one button, or on the group for all of them.
+- Never add anything but `Button`.
 
----
+## Variants
 
-## Design tokens
+| Name | Code |
+|------|------|
+| Radio | `mode="radio"` |
+| Checkbox | `mode="checkbox"` |
+| Actions | Leave out `selected` |
 
-| Token | Role |
-|---|---|
-| `color-border-subtle` | Separator between items |
-| `radius-md` | Default corner radius |
-| `radius-full` | Pill shape corner radius |
-| `border-width-default` | Separator width and negative margin |
-| `spacing-4` | Separator inset from top/bottom |
+### Multiple selection
+
+```tsx
+const [days, setDays] = useState<number[]>([]);
+
+<ButtonGroup
+  mode="checkbox"
+  aria-label="Days"
+  selected={days}
+  onChange={(_, day) => setDays(days.includes(day) ? days.filter((d) => d !== day) : [...days, day])}
+>
+  <Button>Mon</Button>
+  <Button>Tue</Button>
+</ButtonGroup>
+```
+
+### Plain actions
+
+```tsx
+<ButtonGroup aria-label="This page">
+  <Button onClick={printPage}>Print</Button>
+  <Button onClick={sharePage}>Share</Button>
+</ButtonGroup>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next button |
+| `Enter`, `Space` | Presses it |
+
+## Accessibility implementation
+
+- The root has `role="group"`. With `selected`, each button has `aria-pressed` true or false.
+- A row that scrolls follows the focused button. With a mouse, it has a thin scrollbar.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- The group doesn't scroll to the chosen button by itself.
+- Edges fade only in browsers with scroll-driven animations. In others the row scrolls without the fade.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

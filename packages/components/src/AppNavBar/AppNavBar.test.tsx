@@ -38,7 +38,7 @@ describe('AppNavBar — rendering', () => {
 
   it('applies a custom className', () => {
     render(<AppNavBar className="custom" />);
-    expect(screen.getByRole('navigation')).toHaveClass('arch-app-nav-bar', 'custom');
+    expect(screen.getByRole('navigation')).toHaveClass('superui-app-nav-bar', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -72,12 +72,12 @@ describe('AppNavBar — items', () => {
 
   it('applies active class to the active item', () => {
     render(<AppNavBar items={items} />);
-    expect(screen.getByText('Home').closest('a')).toHaveClass('arch-app-nav-bar__item--active');
+    expect(screen.getByText('Home').closest('a')).toHaveClass('superui-app-nav-bar__item--active');
   });
 
   it('does not apply active class to inactive items', () => {
     render(<AppNavBar items={items} />);
-    expect(screen.getByText('About').closest('a')).not.toHaveClass('arch-app-nav-bar__item--active');
+    expect(screen.getByText('About').closest('a')).not.toHaveClass('superui-app-nav-bar__item--active');
   });
 
   it('sets aria-current="page" on the active item', () => {

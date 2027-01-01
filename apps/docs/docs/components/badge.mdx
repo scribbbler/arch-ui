@@ -1,9 +1,8 @@
 ---
 sidebar_label: Badge
 title: "Badge"
-description: "An inline label for communicating status, count, or category with multiple colour variants and dot indicator support."
-eyebrow: "INDICATORS AND STATUS"
-status: "Draft"
+description: "A badge is a tiny label with a number or a word."
+keywords: [count, notification dot, dot, status]
 hide_title: true
 ---
 
@@ -11,185 +10,345 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Badge } from '../../../../packages/components/src/Badge';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import {
+  BadgeColors,
+  BadgeInside,
+  BadgeLooks,
+  BadgePlaces,
+  Bills,
+  ManyMessages,
+  OpenMessages,
+} from '@site/src/samples/badge';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap'}}>
-    <Badge variant="neutral">Default</Badge>
-    <Badge variant="info">Info</Badge>
-    <Badge variant="success">Active</Badge>
-    <Badge variant="warning">Warning</Badge>
-    <Badge variant="danger">Error</Badge>
-  </div>
-</div>
+<Sample isRow>
+  <BadgeLooks />
+</Sample>
 
 **Common alternative names**
 
-Label, Chip, Count
-
----
+Counter, notification dot, status label
 
 ## Anatomy
 
-Badges come in two types: notification badges that display a count or icon, and dot badges that serve as a minimal presence indicator.
+A small box with a number or a word. A dot has no words at all.
 
-### Notification badges
+## Usage
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'center'}}>
+A badge says how many, or how things are.
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Number<br/><span style={{fontWeight: 400}}>Required</span></div>
-  <Badge variant="danger" size="sm">2</Badge>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Container<br/><span style={{fontWeight: 400}}>Required</span></div>
-</div>
+### Types
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Number<br/><span style={{fontWeight: 400}}>Required</span></div>
-  <Badge variant="danger" size="sm">22</Badge>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Container<br/><span style={{fontWeight: 400}}>Required</span></div>
-</div>
+<div className="docs-variants">
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Icon<br/><span style={{fontWeight: 400}}>Required</span></div>
-  <Badge variant="danger" size="sm">!</Badge>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Container<br/><span style={{fontWeight: 400}}>Required</span></div>
-</div>
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Number** | <Badge label="12 tasks">12</Badge> | People want to know how many. |
+| **Word** | <Badge variant="success">Open</Badge> | One word says it, like "Open". |
+| **Dot** | <Badge dot variant="info" aria-label="New" /> | It's enough to know that something is new. |
 
 </div>
-</div>
 
----
+#### Colors and emphasis
 
-### Dot badges
+Soft is right in text and tables.
 
-Dot badges provide a minimal indicator without a count. The outline must match the background colour it sits on.
+<Sample isRow>
+  <BadgeColors />
+</Sample>
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Dot<br/><span style={{fontWeight: 400}}>Required</span></div>
-  <Badge variant="danger" dot aria-label="Status indicator" />
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Outline<br/><span style={{fontWeight: 400}}>Recommended, must match background color</span></div>
-</div>
-</div>
+Strong is for a picture or an icon, where the badge must stand out.
 
-Usage guidelines coming soon.
+<Sample isRow>
+  <BadgeColors emphasis="strong" />
+</Sample>
+
+### When to use
+
+- Something is new, and people want to know how much.
+- One word says how things are, like "Paid".
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Let people press or remove it | [Tag](/components/tag) |
+| Say that something happened | [Snackbar](/components/snackbar) |
+
+### Use cases
+
+#### Badge in a menu
+
+Press "Messages", and the badge goes away.
+
+<Sample isNarrow>
+  <OpenMessages />
+</Sample>
+
+## Behavior
+
+### Wrapping and truncation
+
+A badge stays on one line. Large numbers are cut, because nobody needs to know that it's 1,204.
+
+<Sample isRow>
+  <ManyMessages />
+</Sample>
+
+### Placement
+
+A badge can hang over any corner or the middle of any edge.
+
+<Sample isRow>
+  <BadgePlaces />
+</Sample>
+
+On a photo, keep it inside, so nothing cuts it off.
+
+<Sample>
+  <BadgeInside />
+</Sample>
+
+### Removal
+
+Remove the badge when the number is zero, or once people have looked.
+
+## Best practices
+
+- **Let people press the whole thing, not the badge.** It's far too small to press.
+- **Don't rely on [color](/foundations/color) alone.** Use a word too.
+
+### Purpose
+
+### Icons
+
+### Color
+
+### Feedback
+
+## Accessibility
+
+A number alone means little when it's read aloud. Give it words, like "3 unread messages".
+
+## Examples
+
+A list of bills. The word says how each one is going.
+
+### Narrow
+
+<Sample isPhone>
+  <Bills />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Bills />
+</Sample>
+
+## Related components
+
+- [Tag](/components/tag): a short word that says what something is
+- [Tooltip](/components/tooltip): a few words about an icon
+- [Avatar](/components/avatar): a small picture of a person
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+One figure sits in a circle. With more figures or a word, the badge gets wider.
+
+### Corners
+
+<SpecTable
+  label="Shape"
+  rows={{
+    'Every badge': '.superui-badge.superui-badge--pill',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Dot
+
+<SpecTable
+  label="Size"
+  rows={{
+    Small: '.superui-badge.superui-badge--small.superui-badge--dot',
+    Medium: '.superui-badge.superui-badge--medium.superui-badge--dot',
+  }}
+  columns={{
+    Badge: 'block-size',
+    'Dot inside': '.superui-badge__dot => inline-size',
+  }}
+/>
+
+## Type and color
+
+### Soft
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-badge.superui-badge--secondary.superui-badge--neutral',
+    Info: '.superui-badge.superui-badge--secondary.superui-badge--info',
+    Success: '.superui-badge.superui-badge--secondary.superui-badge--success',
+    Warning: '.superui-badge.superui-badge--secondary.superui-badge--warning',
+    Danger: '.superui-badge.superui-badge--secondary.superui-badge--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+### Strong
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-badge.superui-badge--strong.superui-badge--neutral',
+    Info: '.superui-badge.superui-badge--strong.superui-badge--info',
+    Success: '.superui-badge.superui-badge--strong.superui-badge--success',
+    Warning: '.superui-badge.superui-badge--strong.superui-badge--warning',
+    Danger: '.superui-badge.superui-badge--strong.superui-badge--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **A word** | The word |
+| **A number** | The words you give it, like "3 unread messages" |
+| **A dot** | An image with the name you give it, like "New" |
+| **A new number** | Nothing. Use the [announcer](/components/announcer) if people must know at once. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Words
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Use one word.** It stays on one line.
+- **Capitalize the first letter only,** and leave off the period.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Currently open | Open |
+| New!!! | New |
+
+## Numbers
+
+**Give a number words for screen readers.** Say the whole number, also when it's cut.
+
+| Instead of | People hear |
+|------------|-------------|
+| 3 | 3 unread messages |
+| 99+ | 1,204 unread messages |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Badge } from '@arch-ui/components';
-
-function Example() {
-  return (
-    <Badge variant="success">Active</Badge>
-  );
-}
-```
-
----
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Colour palette variant. |
-| `size` | `'sm' \| 'md'` | `'md'` | Size of the badge. |
-| `dot` | `boolean` | `false` | Renders a small circular dot indicator instead of text. Requires `aria-label` when no children are provided. |
-| `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft'` | `undefined` | Positions the badge as an absolute overlay at the specified corner. The parent element must have `position: relative`. |
-| `content` | `ReactNode` | `undefined` | Content to display inside the badge. Alternative to `children`. |
-| `children` | `ReactNode` | `undefined` | Label content displayed inside the badge. |
-| `className` | `string` | `undefined` | Additional CSS class names. |
+| `variant` | `'neutral' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Controls the color palette of the badge. Maps to feedback color tokens, except neutral which uses muted background. |
+| `size` | `'small' \| 'medium'` | `'medium'` | The height and the font size of the badge. The padding stays the same. |
+| `dot` | `boolean` | `false` | When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent. |
+| `placement` | `'topRight' \| 'topLeft' \| 'bottomRight' \| 'bottomLeft' \| 'top' \| 'bottom' \| 'left' \| 'right'` |  | Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left. |
+| `isInside` | `boolean` | `false` | With placement, keeps the whole badge inside, such as on a photo. |
+| `content` | `ReactNode` |  | Content to display inside the badge. Alternative to children. When both content and children are provided, content takes precedence. |
+| `children` | `ReactNode` |  | Label content displayed inside the badge. |
+| `aria-label` | `string` |  | Required when dot=true and no children are provided, to give screen readers a textual description. |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | 'soft' is a pale fill, 'strong' a full one that stands out. |
+| `max` | `number` |  | The highest number to show. With 99, 120 becomes "99+". |
+| `label` | `string` |  | What screen readers hear instead of the number, such as "3 unread messages". It should say the whole number, also when max cuts it. |
+| `anchorShape` | `'square' \| 'circle'` | `'square'` | What the badge sits on, with placement. On a 'circle', such as an Avatar, a corner badge moves in to touch its edge. |
+| `offset` | `[number, number]` |  | Moves a placed badge by this many pixels: outward, then down. Negative numbers move it the other way. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
-All standard `span` HTML attributes are also supported via rest props.
+Other HTML attributes go to the root element.
 
----
+## Basic usage
+
+A picture of a person with the number of unread messages. At zero, there is no badge.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Avatar, Badge } from '@superuikit/components';
+
+export function Inbox({ unread }: { unread: number }) {
+  return (
+    <span style={{ position: 'relative', display: 'inline-flex' }}>
+      <Avatar name="Ada Reed" />
+      {unread > 0 && (
+        <Badge placement="topRight" anchorShape="circle" variant="danger" emphasis="strong" max={99} label={`${unread} unread messages`}>
+          {unread}
+        </Badge>
+      )}
+    </span>
+  );
+}
+```
+
+### Rules
+
+- Always set `label` for a number, with the whole number in it.
+- Set `aria-label` on a dot without text.
+- With `placement`, give the element around it `position: relative`.
+- Use `anchorShape="circle"` on something round. Use `offset` only when an icon has empty space around it.
 
 ## Variants
 
-Each variant applies a distinct background and text colour from the feedback token palette.
+| Name | Code |
+|------|------|
+| Number | `<Badge label="12 tasks">12</Badge>` |
+| Word | `<Badge variant="success">Open</Badge>` |
+| Dot | `<Badge dot variant="info" aria-label="New" />` |
+| Strong | `<Badge emphasis="strong" variant="danger">Overdue</Badge>` |
+| Cut number | `<Badge max={99} label="1,204 unread messages">1204</Badge>` |
+| On a photo | `<Badge placement="topLeft" isInside>New photo</Badge>` |
 
-```jsx
-<Badge variant="neutral">Default</Badge>
-<Badge variant="info">Info</Badge>
-<Badge variant="success">Active</Badge>
-<Badge variant="warning">Pending</Badge>
-<Badge variant="danger">Error</Badge>
-```
+## Accessibility implementation
 
----
+- With `label`, the number is hidden from screen readers and the words are read.
+- In high contrast mode, a strong badge has an outline.
+- A dot with `aria-label` has `role="img"`.
+- A badge can't take focus. Put it in the button or link that people press.
 
-## Sizes
+## Related tokens
 
-```jsx
-<Badge size="sm">Small</Badge>
-<Badge size="md">Medium</Badge>
-```
+<TokenTable />
 
-Both sizes use the same padding tokens but differ in font size: `sm` uses `paragraph-xsmall`, `md` uses `paragraph-small`.
+## Known limits
 
----
+- `max` works on numbers and texts with only digits.
+- A badge doesn't announce a change. If people must know at once, use the [announcer](/components/announcer).
 
-## Dot mode
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Use `dot` for a compact status indicator without text. When there is no visible label, provide `aria-label` so screen readers can announce the status.
+## Status
 
-```jsx
-{/* Dot with visible label */}
-<Badge variant="success" dot>Online</Badge>
+<ComponentStatus />
 
-{/* Dot without visible label — aria-label required */}
-<Badge variant="danger" dot aria-label="Error status" />
-```
+## Changelog
 
-When `dot` is true and no children are provided, the component sets `role="img"` so the `aria-label` is announced correctly.
-
----
-
-## Positioned overlay
-
-Use `placement` to anchor the badge on a parent element. The parent must set `position: relative`.
-
-```jsx
-<div style={{ position: 'relative', display: 'inline-block' }}>
-  <Avatar name="Jane" />
-  <Badge variant="success" dot placement="topRight" aria-label="Online" />
-</div>
-```
-
-Available placements: `topRight`, `topLeft`, `bottomRight`, `bottomLeft`. The badge is absolutely positioned and translated to sit on the corner of the anchor.
-
----
-
-## Accessibility
-
-- When using `dot` mode without visible text, always provide `aria-label`.
-- The component automatically adds `role="img"` to dot-only badges that have an `aria-label`, ensuring assistive technology announces the label.
-- `content` and `children` are interchangeable; `content` takes precedence when both are provided.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

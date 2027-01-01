@@ -1,142 +1,152 @@
-/* Rating — arch-ui component styles
-   Aligned with Uber Base Web rating visual design.
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
+/* Rating — Super UI component styles
+   Visual design for rating.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-rating {
+.superui-rating {
   display: inline-block;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.arch-rating:focus {
+.superui-rating:focus {
   outline: none;
 }
 
-/* ─── Star item — Base Web: inline-block, margin-right=scale300 (8px) ────────── */
+/* ─── Star item ──────────────────────────────────────────────────────────────── */
 
-.arch-rating__star {
+.superui-rating__star {
   display: inline-block;
   background: none;
   border: none;
   padding: 0;
   margin-block: 0;
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-8);
+  margin-inline-end: var(--spacing-component-small);
   cursor: pointer;
-  transition: transform var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
   position: relative;
-  line-height: 1;
+  line-height: var(--typography-line-height-single);
 }
 
-.arch-rating__star:last-of-type {
+.superui-rating__star:last-of-type {
   margin-inline-end: 0;
 }
 
-/* Focus — Base Web: 3px solid borderAccent, offset 2px */
-.arch-rating__star:focus-visible {
-  outline: var(--spacing-4) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+/* Small stars stay together. */
+.superui-rating--small .superui-rating__star:not(:last-of-type) {
+  margin-inline-end: var(--spacing-component-xsmall);
+}
+
+/* Focus */
+.superui-rating__star:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* Hover state */
-.arch-rating__star:hover:not(.arch-rating__star--readonly) {
-  color: var(--color-border-strong);
+.superui-rating__star:hover:not(.superui-rating__star--readonly) {
+  color: var(--rating-icon-selected);
 }
 
-/* Filled star — Base Web: borderSelected */
-.arch-rating__star--filled {
-  color: var(--color-border-strong);
+/* Filled star. Follows the accent. */
+.superui-rating__star--filled {
+  color: var(--rating-icon-selected);
 }
 
-/* Inactive star — Base Web: ratingInactiveFill */
-.arch-rating__star:not(.arch-rating__star--filled) {
-  color: var(--color-text-subtle);
+/* Empty star. Lighter than a filled star in both themes. */
+.superui-rating__star:not(.superui-rating__star--filled) {
+  color: var(--rating-icon);
 }
 
-/* Selected state — Base Web: scale(1.35) */
-.arch-rating__star--selected {
-  transform: scale(1.35);
-}
-
-.arch-rating__star--readonly {
+.superui-rating__star--readonly {
   cursor: default;
+}
+
+/* A filled icon still looks filled. */
+.superui-rating--disabled .superui-rating__star,
+.superui-rating--disabled .superui-rating__star-half-overlay {
+  color: var(--color-icon-disabled);
+  cursor: not-allowed;
 }
 
 /* ─── Half star (readOnly mode) ──────────────────────────────────────────────── */
 
-.arch-rating__star--half {
+.superui-rating__star--half {
   position: relative;
 }
 
-.arch-rating__star-half-overlay {
+.superui-rating__star-half-overlay {
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
   overflow: hidden;
   width: 50%;
-  color: var(--color-border-strong);
+  color: var(--rating-icon-selected);
 }
 
-/* ─── Emoticon variant — Base Web: margin-right=scale300, scale(1.1) on select ─ */
+/* ─── Compact ────────────────────────────────────────────────────────────────── */
 
-.arch-rating__emoticon {
-  display: inline-block;
-  background: none;
-  border: none;
-  padding: 0;
-  margin-block: 0;
-  margin-inline-start: 0;
-  margin-inline-end: var(--spacing-8);
-  cursor: pointer;
-  transition: transform var(--motion-duration-fast) var(--motion-semantic-easing-default);
-  line-height: 1;
+.superui-rating--compact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-component-xsmall);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
 }
 
-.arch-rating__emoticon:focus-visible {
-  outline: var(--spacing-4) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-rating--compact.superui-rating--small {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
-.arch-rating__emoticon--selected {
-  transform: scale(1.1);
+.superui-rating--compact.superui-rating--large {
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
 }
 
-.arch-rating__emoticon--readonly {
-  cursor: default;
+.superui-rating--compact .superui-rating__star {
+  display: inline-flex;
+  margin: 0;
+  font-size: inherit;
+}
+
+.superui-rating__score {
+  font-weight: var(--typography-emphasis-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-rating__reviews {
+  color: var(--color-text-subtle);
 }
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
-.arch-rating--sm .arch-rating__star,
-.arch-rating--sm .arch-rating__emoticon {
-  font-size: var(--spacing-16);
+.superui-rating--small .superui-rating__star {
+  font-size: var(--size-icon-small);
 }
 
-.arch-rating--md .arch-rating__star,
-.arch-rating--md .arch-rating__emoticon {
-  font-size: var(--spacing-24);
+.superui-rating--medium .superui-rating__star {
+  font-size: var(--rating-icon-size);
 }
 
-.arch-rating--lg .arch-rating__star,
-.arch-rating--lg .arch-rating__emoticon {
-  font-size: var(--spacing-32);
+.superui-rating--large .superui-rating__star {
+  font-size: var(--size-icon-xlarge);
 }
 
 /* ─── SVG icon sizing ────────────────────────────────────────────────────────── */
 
-.arch-rating__star svg,
-.arch-rating__emoticon svg {
-  width: 1em;
-  height: 1em;
+.superui-rating__star svg {
+  width: var(--size-text-height);
+  height: var(--size-text-height);
   fill: currentColor;
 }
 
-.arch-rating__star-half-overlay svg {
-  width: 1em;
-  height: 1em;
+.superui-rating__star-half-overlay svg {
+  width: var(--size-text-height);
+  height: var(--size-text-height);
   fill: currentColor;
 }

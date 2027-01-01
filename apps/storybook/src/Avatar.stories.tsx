@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Avatar } from '@arch-ui/components';
+import { portrait } from './photo';
+import { Avatar } from '@superuikit/components';
 
 const meta = {
   title: 'Content Display/Avatar',
@@ -20,6 +21,7 @@ type Story = StoryObj<typeof meta>;
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 export const XSmall: Story = {
+  name: 'XSmall',
   args: { size: 'xsmall', name: 'Alice Brown' },
 };
 
@@ -57,7 +59,7 @@ export const Square: Story = {
 
 export const WithImage: Story = {
   args: {
-    src: 'https://i.pravatar.cc/150?u=jane',
+    src: portrait,
     name: 'Jane Doe',
     size: 'large',
   },
@@ -73,4 +75,26 @@ export const BrokenImage: Story = {
     name: 'Bob Jones',
     size: 'large',
   },
+};
+
+const row = { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--spacing-component-large)' } as const;
+
+export const NoName: Story = {
+  render: () => (
+    <div style={row}>
+      {(['xsmall', 'small', 'medium', 'large'] as const).map((size) => <Avatar key={size} size={size} />)}
+      <Avatar shape="square" />
+    </div>
+  ),
+};
+
+export const OneColorPerPerson: Story = {
+  render: () => (
+    <div style={row}>
+      {['Ada Park', 'Bo Lindqvist', 'Chen Wei', 'Dina Osei', 'Eli Romero', 'Fay Novak', 'Gus Ito', 'Hana Berg'].map((name) => (
+        <Avatar key={name} name={name} isColored />
+      ))}
+      <Avatar isColored />
+    </div>
+  ),
 };

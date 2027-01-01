@@ -1,10 +1,9 @@
 /**
- * Visual regression tests for Arch UI components.
+ * Visual regression tests for Super UI components.
  *
- * These tests load each component story from the built Storybook static output
- * and take screenshots for comparison. Run after `storybook build`.
- *
- * Usage: npx playwright test --config=playwright.config.ts
+ * Takes a screenshot of every story in the built Storybook, in light and dark
+ * themes. Run `pnpm --filter @superuikit/storybook build` first, then
+ * `pnpm test:visual`. See docs/testing-strategy.md for updating baselines.
  */
 
 import { test, expect } from '@playwright/test';
@@ -18,42 +17,56 @@ interface StoryEntry {
   type: string;
 }
 
-// Load the story index from the built Storybook
-const indexPath = resolve(__dirname, '../storybook-static/index.json');
-let stories: StoryEntry[] = [];
+const FIXED_TIME = new Date('2025-06-15T10:00:00Z');
 
-try {
-  const index = JSON.parse(readFileSync(indexPath, 'utf-8'));
-  const entries = index.entries ?? index.stories ?? {};
-  stories = Object.values(entries).filter(
-    (entry: unknown) => (entry as StoryEntry).type === 'story',
-  ) as StoryEntry[];
-} catch {
-  // Storybook not built — tests will be skipped
-}
+// Throws when Storybook has not been built, so the run cannot pass with no tests.
+const index = JSON.parse(
+  readFileSync(resolve(import.meta.dirname, '../storybook-static/index.json'), 'utf-8'),
+) as { entries: Record<string, StoryEntry> };
+const stories = Object.values(index.entries).filter((entry) => entry.type === 'story');
 
-// Take a screenshot of each story
+// Some stories load images from placeholder sites. A local one keeps the network out of the screenshots.
+const placeholderImage =
+  '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="#999"/></svg>';
+
+test.beforeEach(async ({ page, baseURL }) => {
+  await page.route(
+    (url) => url.protocol.startsWith('http') && url.origin !== baseURL,
+    async (route) => {
+      const { hostname } = new URL(route.request().url());
+      if (route.request().resourceType() === 'image' && !hostname.endsWith('.invalid')) {
+        await route.fulfill({
+          contentType: 'image/svg+xml',
+          body: placeholderImage,
+        });
+      } else {
+        await route.abort();
+      }
+    },
+  );
+
+  // Stop the clock, so "today", countdowns and auto-dismiss timers hold still.
+  await page.clock.install({ time: FIXED_TIME });
+  await page.clock.pauseAt(FIXED_TIME);
+});
+
 for (const story of stories) {
-  test(`visual: ${story.title} — ${story.name}`, async ({ page }) => {
-    const iframePath = resolve(
-      __dirname,
-      `../storybook-static/iframe.html?id=${story.id}&viewMode=story`,
-    );
-    await page.goto(`file://${iframePath}`);
+  test(`${story.title}: ${story.name} (${story.id})`, async ({ page }, testInfo) => {
+    const theme = testInfo.project.name;
+    await page.goto(`/iframe.html?id=${story.id}&viewMode=story&globals=theme:${theme}`);
 
-    // Wait for the story to render
-    await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(500);
+    // Storybook sets one of these classes when a story has rendered or failed.
+    await expect(page.locator('body')).toHaveClass(/sb-show-(main|errordisplay|nopreview)/);
+    await expect(page.locator('body')).toHaveClass(/sb-show-main/);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', theme);
 
-    await expect(page).toHaveScreenshot(`${story.id}.png`, {
-      fullPage: true,
+    // Let timers that position overlays run, by the same amount every time.
+    await page.clock.runFor(100);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all([...document.images].map((image) => image.decode().catch(() => undefined)));
     });
-  });
-}
 
-// Fallback test if no stories are found
-if (stories.length === 0) {
-  test('storybook must be built before visual regression tests', () => {
-    test.skip(true, 'Storybook static output not found. Run `storybook build` first.');
+    await expect(page).toHaveScreenshot(`${story.id}.png`, { fullPage: true });
   });
 }

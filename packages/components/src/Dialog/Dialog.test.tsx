@@ -72,12 +72,12 @@ describe('Dialog — rendering', () => {
 describe('Dialog — variants', () => {
   it('does not add variant class for default variant', () => {
     render(<Dialog {...defaultProps} />);
-    expect(screen.getByRole('alertdialog')).not.toHaveClass('arch-dialog--danger');
+    expect(screen.getByRole('alertdialog')).not.toHaveClass('superui-dialog--danger');
   });
 
   it('applies danger variant class', () => {
     render(<Dialog {...defaultProps} variant="danger" />);
-    expect(screen.getByRole('alertdialog')).toHaveClass('arch-dialog--danger');
+    expect(screen.getByRole('alertdialog')).toHaveClass('superui-dialog--danger');
   });
 });
 
@@ -131,5 +131,14 @@ describe('Dialog — interaction', () => {
 
     await user.keyboard('{Escape}');
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('Dialog — middle of an edge, and xsmall', () => {
+  it.each(['top', 'bottom'] as const)('goes to the middle of the %s', (placement) => {
+    render(<Dialog isOpen onClose={() => {}} onConfirm={() => {}} title="Keep it?" placement={placement} size="xsmall" />);
+    const panel = screen.getByRole('alertdialog');
+    expect(panel).toHaveClass('superui-dialog--edge', `superui-dialog--${placement}`, 'superui-dialog--xsmall');
+    expect(panel).not.toHaveClass('superui-dialog--corner');
   });
 });

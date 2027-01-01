@@ -1,0 +1,123 @@
+---
+sidebar_label: Error handling
+title: "Error handling"
+description: "How to say what happened and help people go on. Also how to choose a message."
+instead: "Is a field filled in wrong? [Forms](/patterns/forms) shows a whole form with its errors."
+keywords: [when something goes wrong, errors, error, failure, warning, alert, message, notification, 404, offline, try again, success]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Orders } from '@site/src/samples/errors';
+
+<PageHeader />
+
+<Sample><Orders /></Sample>
+
+It says what is wrong, that nothing is lost, and what to do now.
+
+## Steps
+
+1. **Try to prevent it.** A date picker can't give a date that doesn't exist.
+2. **Say it where it happened.** Next to the field, or in the place of the list.
+3. **Say what happened,** in words people use themselves.
+4. **Say what they can do.** Try again, change something, or call you.
+5. **Keep their work.** Nobody should have to type it twice.
+
+## Message types
+
+This works for good news too.
+
+| Need | Use |
+|------|-----|
+| Say that a field isn't right | The error text of a [form field](/components/form-field) |
+| Say something about one section of the page | [Alert](/components/alert) |
+| Say something about the whole page | [Banner](/components/banner) |
+| Say something about the whole product, like a day without service | [System banner](/components/system-banner) |
+| Say that it worked | [Toast](/components/toast) |
+| Say that it worked, and let people undo it | [Snackbar](/components/snackbar) |
+| Stop, and get an answer first | [Dialog](/components/dialog) |
+| Say that there is nothing to show here | [Empty state](/components/empty-state) |
+
+**Don't put bad news only in a message that goes away.** People may be looking at something else.
+
+## Content guidelines
+
+| Instead of | Write |
+|------------|-------|
+| Oops! | We couldn't save your message |
+| Wrong password | That password doesn't fit this email |
+| Session expired | You were away for an hour. Sign in again to go on. |
+| Payment failed | Your bank said no. Try another card. |
+
+Only promise what is true. Don't write "saved" if it isn't.
+
+## Best practices
+
+- **Offer another way after two tries.** "Try again" doesn't always work.
+- **Keep the rest of the page.** One small section that failed shouldn't take over everything.
+- **Keep red for things that really stopped people.** If everything is red, nothing stands out.
+
+## Accessibility
+
+- Give people time. Let bad news stay until they close it.
+- Tell listeners too. Our messages are spoken when they appear.
+
+## Code
+
+### Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, EmptyState, List, ListItem } from '@superuikit/components';
+
+interface OrdersProps {
+  orders: string[];
+  hasFailed: boolean;
+  isTrying: boolean;
+  onTryAgain: () => void;
+}
+
+export function Orders({ orders, hasFailed, isTrying, onTryAgain }: OrdersProps) {
+  if (hasFailed) {
+    return (
+      <EmptyState
+        kind="error"
+        title="We couldn't load your orders"
+        description="Our side has a problem. Nothing is lost."
+        action={<Button isLoading={isTrying} loadingText="Trying again…" onClick={onTryAgain}>Try again</Button>}
+      />
+    );
+  }
+  return (
+    <List>
+      {orders.map((name) => <ListItem key={name}>{name}</ListItem>)}
+    </List>
+  );
+}
+```
+
+### Rules
+
+- Set `invalid` on `FormControl` for a mistake in a field. Don't use an `Alert` for it.
+- Use `duration: 0` for a toast with bad news, so it stays.
+- Never show the text of an exception to people. Write it to your log.
+- Keep the rest of the page working when one section fails.
+
+### Variants
+
+| Component | For bad news |
+|---------|-------------------|
+| Alert, Banner, Toast | `variant="danger"` |
+| Snackbar, System banner | `variant="error"` |
+| Empty state | `kind="error"` |
+
+### Accessibility implementation
+
+- Bad news has the role `alert`, so it is spoken right away. Other messages have `status` and wait.
+- Warnings in an `Alert`, `Banner` or `SystemBanner` have the role `alert` too.
+- A message has to appear after the page is there. One that was there from the start may not be spoken.
+- Don't move focus to a toast or snackbar. Do move it to the first field with a mistake.

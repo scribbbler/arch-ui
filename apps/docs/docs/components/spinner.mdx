@@ -1,133 +1,228 @@
 ---
 sidebar_label: Spinner
 title: "Spinner"
-description: "A circular loading indicator for indeterminate async operations, rendered as a rotating partial ring."
-eyebrow: "INDICATORS AND STATUS"
-status: "Draft"
+description: "A spinner is a small turning circle that says something is on its way."
+keywords: [loader, loading, waiting, busy, circle, please wait]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Spinner } from '../../../../packages/components/src/Spinner';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { InSize, Messages, OlderMessages } from '@site/src/samples/spinner';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center', gap: '24px', alignItems: 'center'}}>
-  <Spinner size="sm" aria-label="Loading small" />
-  <Spinner size="md" aria-label="Loading medium" />
-  <Spinner size="lg" aria-label="Loading large" />
-</div>
+<Sample isRow>
+  <Messages />
+</Sample>
 
 **Common alternative names**
 
-Loader, Loading indicator, Activity indicator
+Loader, loading circle, activity indicator, throbber
 
-Usage guidelines coming soon.
+## Anatomy
+
+A ring with one stronger part that turns. The words beside it are your own text.
+
+## Usage
+
+It tells people that you are working on it. It can't say how long it takes.
+
+### Types
+
+There is one spinner, in four sizes.
+
+#### Choosing a size
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **XSmall** | <InSize size="xsmall" name="An XSmall spinner" /> | Next to small text |
+| **Small** | <InSize size="small" name="A small spinner" /> | Next to normal text |
+| **Medium** | <InSize size="medium" name="A medium spinner" /> | A small area of a page. Not sure which to pick? Start here. |
+| **Large** | <InSize size="large" name="A large spinner" /> | A bigger area, on its own |
+
+</div>
+
+### When to use
+
+- Something takes more than a second, and nobody knows how long.
+- You don't know yet what will come.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| It takes less than a second | Nothing |
+| You know what it will look like, such as a list or a card | [Skeleton](/components/skeleton) |
+| You know how far it is | [Progress bar](/components/progress-bar) |
+| Someone pressed a button | The [button](/components/button) shows it by itself |
+
+## Behavior
+
+### Motion
+
+It turns at the same speed all the time. If someone has asked their device to reduce motion, it stands still. Then only the words help, so always add them.
+
+### Label
+
+After a few seconds people start to wonder. "Loading messages" tells them they are in the right place.
+
+## Best practices
+
+Not sure which sign fits a wait? See [Waiting](/patterns/waiting).
+
+## Accessibility
+
+People who listen to the page hear "Loading". Say what is loading, if that isn't clear.
+
+## Examples
+
+The newest messages are there. Older ones load at the end of the list.
+
+### Narrow
+
+<Sample isPhone>
+  <OlderMessages isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <OlderMessages />
+</Sample>
+
+## Related components
+
+- [Skeleton](/components/skeleton): gray shapes while a page loads
+- [Progress circle](/components/progress-circle): how far along something is, as a ring
+- [Progress bar](/components/progress-bar): how far along something is, as a line
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The line of the ring is as thick in every size.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Ring: '.superui-spinner',
+  }}
+  columns={{
+    Line: 'border-width',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **One turn** | 800ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Ring: '.superui-spinner',
+  }}
+  columns={{
+    'Part that turns': 'border-block-start-color',
+    'Rest of the ring': 'border-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | What is loading, such as "Loading messages". Without your words, "Loading". |
+| **Role** | A status |
+| **When it appears** | The name is read aloud, without stopping what is being read |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Say what is loading, in two or three words. Name the thing, not the work of the computer.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Please wait | Loading messages |
+| Processing | Saving your changes |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Spinner } from '@arch-ui/components';
-
-function Example() {
-  return <Spinner />;
-}
-```
-
----
 
 ## Props
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Diameter of the spinner. `xs` = 16px, `sm` = 20px, `md` = 32px, `lg` = 48px. |
-| `aria-label` | `string` | `'Loading'` | Accessible label announced by screen readers. |
-| `labels` | `Partial<SpinnerLabels>` | `undefined` | Override default labels for internationalisation. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root element. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | How large it is |
+| `aria-label` | `string` | `'Loading'` | What screen readers say. Wins over `labels`. |
+| `labels` | `Partial<SpinnerLabels>` | | Replaces the built-in word: `loading` |
+| `className` | `string` | | |
 
-All standard `span` HTML attributes are also supported via rest props.
+Other `<span>` attributes and `ref` go to the root element.
 
----
+## Basic usage
 
-## Sizes
+```tsx
+import '@superuikit/tokens/css';
+import { Inline, Spinner } from '@superuikit/components';
 
-Choose a size that fits the context. Use `xs` or `sm` inline with text or inside buttons, and `md` or `lg` for standalone loading states.
-
-```jsx
-<Spinner size="xs" />
-<Spinner size="sm" />
-<Spinner size="md" />
-<Spinner size="lg" />
+export function LoadingMessages() {
+  return (
+    <Inline gap="spacing-component-medium" align="center">
+      <Spinner size="small" aria-label="Loading messages" />
+      <span aria-hidden="true">Loading messages</span>
+    </Inline>
+  );
+}
 ```
 
----
+### Rules
 
-## Custom label
+- Set `aria-label` to what is loading. "Loading" is the default.
+- Always add words for people to see. A circle that stands still says nothing.
+- Never put it in a `Button`. Use `isLoading` and `loadingText` there.
 
-Override the default "Loading" label to describe the specific operation. This is announced by screen readers.
+## Accessibility implementation
 
-```jsx
-<Spinner aria-label="Saving changes" />
-<Spinner aria-label="Fetching results" size="lg" />
-```
+- It has the role `status`, so its name is spoken when it appears.
+- Hide words next to it from screen readers when they say the same, or people hear them twice.
+- It can't take focus.
 
----
+## Related tokens
 
-## Internationalisation
+<TokenTable />
 
-Use the `labels` prop to override the default loading text for non-English locales. The `labels` object accepts a `loading` key.
+## Known limits
 
-```jsx
-<Spinner labels={{ loading: 'Cargando' }} />
-```
+- **Quick things:** it shows at once. For something that is often quick, wait a moment before you show it.
+- **Reduced motion:** it stands still.
 
-When both `aria-label` and `labels.loading` are provided, `aria-label` takes precedence.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
----
+## Status
 
-## Inline usage
+<ComponentStatus />
 
-Spinner works well inside buttons or alongside text to indicate an in-progress action.
+## Changelog
 
-```jsx
-<Button disabled>
-  <Spinner size="xs" aria-label="Submitting" />
-  Submitting...
-</Button>
-```
-
----
-
-## Accessibility
-
-- Spinner uses `role="status"` which creates a live region. Screen readers will announce the `aria-label` when the Spinner appears in the DOM.
-- Always provide a meaningful `aria-label` that describes the operation in progress.
-- When `prefers-reduced-motion: reduce` is active, the rotation animation stops. The partial ring remains visible as a static indicator.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

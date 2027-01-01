@@ -1,0 +1,40 @@
+{
+  "progress-bar": {
+    "height": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    },
+    "track": {
+      "$value": "{color.background.track}",
+      "$type": "color"
+    },
+    "fill": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "fill-warning": {
+      "$value": "{color.icon.warning}",
+      "$type": "color"
+    },
+    "fill-paused": {
+      "$value": "{color.icon.subtle}",
+      "$type": "color"
+    },
+    "fill-done": {
+      "$value": "{color.icon.success}",
+      "$type": "color"
+    },
+    "fill-failed": {
+      "$value": "{color.icon.danger}",
+      "$type": "color"
+    },
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    }
+  }
+}

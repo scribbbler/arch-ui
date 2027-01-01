@@ -1,239 +1,416 @@
-/* Tag — arch-ui component styles
+/* Tag — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web tag. */
+   Visual design for tag. */
 
-/* ─── Base ──────────────────────────────────────────────────────────────────── */
+/* ─── Base ────────────────────────────────────────────────────────────────────── */
 
-.arch-tag {
+.superui-tag {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--tag-gap);
   box-sizing: border-box;
-  position: relative;
-
+  max-inline-size: min(var(--superui-tag-max-width, 100%), 100%);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--tag-radius);
   font-family: inherit;
+  font-weight: var(--tag-weight);
   white-space: nowrap;
   vertical-align: middle;
-  outline: none;
-
-  border-style: solid;
-  border-width: var(--border-width-default);
-  border-color: transparent;
-
-  margin: var(--spacing-4);
 }
 
-/* ─── Sizes ─────────────────────────────────────────────────────────────────── */
+/* ─── Sizes ───────────────────────────────────────────────────────────────────── */
 
-.arch-tag--xs {
-  height: var(--spacing-20);
-  padding-block: var(--spacing-2);
-  padding-inline: var(--spacing-4);
-  border-radius: var(--radius-component-md);
+.superui-tag--xsmall {
+  height: var(--tag-height-xsmall);
+  padding-inline: var(--tag-padding-x-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
-  font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
-.arch-tag--sm {
-  height: var(--spacing-24);
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-6);
-  border-radius: var(--radius-component-md);
+.superui-tag--small {
+  height: var(--tag-height-small);
+  padding-inline: var(--tag-padding-x-small);
   font-size: var(--typography-scale-label-small-font-size);
-  font-weight: var(--typography-scale-label-small-font-weight);
 }
 
-.arch-tag--md {
-  height: var(--spacing-32);
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-8);
-  border-radius: var(--radius-component-lg);
+.superui-tag--medium {
+  height: var(--tag-height-medium);
+  padding-inline: var(--tag-padding-x-medium);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+.superui-tag--large {
+  height: var(--tag-height-large);
+  padding-inline: var(--tag-padding-x-large);
   font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
-.arch-tag--lg {
-  height: var(--spacing-40);
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-10);
-  border-radius: var(--radius-component-lg);
-  border-width: var(--border-width-strong);
-  font-size: var(--typography-scale-label-large-font-size);
-  font-weight: var(--typography-scale-label-large-font-weight);
+.superui-tag--medium,
+.superui-tag--large {
+  gap: var(--tag-gap-large);
+  border-radius: var(--tag-radius-large);
 }
 
-/* ─── Hover overlay (actionable tags) ───────────────────────────────────────── */
+/* ─── Variants ────────────────────────────────────────────────────────────────── */
 
-.arch-tag--clickable,
-.arch-tag--closeable {
-  cursor: pointer;
+.superui-tag--neutral {
+  border-color: var(--tag-border-neutral);
+  background-color: var(--tag-bg-neutral);
+  color: var(--tag-text-neutral);
 }
 
-.arch-tag--clickable::before,
-.arch-tag--closeable::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-color: transparent;
-  pointer-events: none;
+.superui-tag--primary {
+  background-color: var(--tag-bg-primary);
+  color: var(--tag-text-primary);
 }
 
-@media (hover: hover) {
-  .arch-tag--clickable:hover::before,
-  .arch-tag--closeable:hover::before {
-    background-color: var(--color-background-overlay);
-  }
-}
-
-.arch-tag--clickable:active::before,
-.arch-tag--closeable:active::before {
-  background-color: var(--color-background-overlay);
-}
-
-/* ─── Focus ─────────────────────────────────────────────────────────────────── */
-
-.arch-tag--clickable:focus-visible,
-.arch-tag--closeable:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 var(--spacing-2) var(--color-border-focus);
-}
-
-/* ─── Disabled ──────────────────────────────────────────────────────────────── */
-
-.arch-tag--disabled {
-  cursor: not-allowed;
-}
-
-/* ─── Start enhancer ────────────────────────────────────────────────────────── */
-
-.arch-tag__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: inherit;
-}
-
-.arch-tag--xs .arch-tag__icon,
-.arch-tag--sm .arch-tag__icon {
-  padding-inline-end: var(--spacing-4);
-}
-
-.arch-tag--md .arch-tag__icon {
-  padding-inline-end: var(--spacing-8);
-}
-
-.arch-tag--lg .arch-tag__icon {
-  padding-inline-end: var(--spacing-12);
-}
-
-/* ─── Label ──────────────────────────────────────────────────────────────────── */
-
-.arch-tag__label {
-  display: inline;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-/* ─── Remove button ──────────────────────────────────────────────────────────── */
-
-.arch-tag__remove {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  appearance: none;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  color: inherit;
-  outline: none;
-  line-height: 1;
-}
-
-.arch-tag--xs .arch-tag__remove,
-.arch-tag--sm .arch-tag__remove {
-  margin-inline-start: var(--spacing-4);
-}
-
-.arch-tag--md .arch-tag__remove {
-  margin-inline-start: var(--spacing-8);
-}
-
-.arch-tag--lg .arch-tag__remove {
-  margin-inline-start: var(--spacing-12);
-}
-
-.arch-tag__remove:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
-  border-radius: var(--radius-component-sm);
-}
-
-.arch-tag--disabled .arch-tag__remove {
-  cursor: not-allowed;
-}
-
-/* ─── Variant: neutral ───────────────────────────────────────────────────────── */
-
-.arch-tag--neutral {
-  background-color: var(--color-background-muted);
-  color: var(--color-text-default);
-}
-
-.arch-tag--neutral.arch-tag--secondary {
-  background-color: transparent;
-  border-color: var(--color-border-default);
-  color: var(--color-text-default);
-}
-
-/* ─── Variant: primary ───────────────────────────────────────────────────────── */
-
-.arch-tag--primary {
-  background-color: var(--color-background-inverse);
-  color: var(--color-text-inverse);
-}
-
-.arch-tag--primary.arch-tag--secondary {
-  background-color: transparent;
-  border-color: var(--color-border-strong);
-  color: var(--color-text-default);
-}
-
-/* ─── Variant: info ──────────────────────────────────────────────────────────── */
-
-.arch-tag--info {
+.superui-tag--info {
+  border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
   color: var(--color-feedback-info-text);
 }
 
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
-
-.arch-tag--success {
+.superui-tag--success {
+  border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
   color: var(--color-feedback-success-text);
 }
 
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
-
-.arch-tag--warning {
+.superui-tag--warning {
+  border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
   color: var(--color-feedback-warning-text);
 }
 
-/* ─── Variant: danger ────────────────────────────────────────────────────────── */
-
-.arch-tag--danger {
+.superui-tag--danger {
+  border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
   color: var(--color-feedback-danger-text);
 }
 
-/* ─── Checked (selection mode) ───────────────────────────────────────────────── */
+/* ─── Strong and soft ─────────────────────────────────────────────────────────── */
 
-.arch-tag--checked {
+.superui-tag--neutral.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-neutral-strong);
+  color: var(--tag-text-neutral-strong);
+}
+
+.superui-tag--info.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-info-strong);
+  color: var(--tag-text-info-strong);
+}
+
+.superui-tag--success.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-success-strong);
+  color: var(--tag-text-success-strong);
+}
+
+.superui-tag--warning.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-warning-strong);
+  color: var(--tag-text-warning-strong);
+}
+
+.superui-tag--danger.superui-tag--strong {
+  border-color: transparent;
+  background-color: var(--tag-bg-danger-strong);
+  color: var(--tag-text-danger-strong);
+}
+
+.superui-tag--primary.superui-tag--soft {
+  background-color: var(--color-accent-subtle);
+  color: var(--color-accent-subtle-text);
+}
+
+.superui-tag--secondary {
+  border-color: var(--color-border-default);
+  background-color: transparent;
+  color: var(--color-text-default);
+}
+
+.superui-tag--primary.superui-tag--secondary {
+  border-color: var(--color-border-strong);
+}
+
+/* ─── On a photo ──────────────────────────────────────────────────────────────── */
+
+/* The usual fills are solid already, but a light tag gets lost on a light photo. The shadow
+   gives it an edge, and gray gets the strongest text. */
+.superui-tag--on-photo {
+  border-color: transparent;
+  box-shadow: var(--shadow-component-medium);
+}
+
+/* No shadow shows on black, so a dark tag has a thin edge there, as FloatingButton has. */
+.superui-tag--on-photo:not(.superui-tag--checked, .superui-tag--own-colors, .superui-tag--disabled) {
+  border-color: var(--tag-edge-on-photo);
+}
+
+.superui-tag--on-photo:is(.superui-tag--strong, .superui-tag--primary:not(.superui-tag--soft, .superui-tag--secondary, .superui-tag--checked)):not(.superui-tag--own-colors, .superui-tag--disabled) {
+  border-color: var(--tag-edge-on-photo-strong);
+}
+
+.superui-tag--on-photo.superui-tag--neutral:not(.superui-tag--strong, .superui-tag--own-colors) {
+  background-color: var(--tag-bg-on-photo);
+  color: var(--tag-text-on-photo);
+}
+
+/* ─── Hover and pressed ───────────────────────────────────────────────────────── */
+
+/* See-through layers, so the color of the tag still shows. */
+.superui-tag--clickable {
+  cursor: pointer;
+}
+
+.superui-tag--clickable::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .superui-tag--clickable:hover::before {
+    background-color: var(--color-background-hover);
+  }
+
+  .superui-tag--primary.superui-tag--clickable:hover::before {
+    background-color: var(--color-accent-layer-hover);
+  }
+}
+
+.superui-tag--clickable:active::before {
+  background-color: var(--color-background-active);
+}
+
+.superui-tag--primary.superui-tag--clickable:active::before {
+  background-color: var(--color-accent-layer-active);
+}
+
+/* On a strong fill the usual layer would not show. */
+@media (hover: hover) {
+  .superui-tag--strong:not(.superui-tag--primary).superui-tag--clickable:hover::before {
+    background-color: var(--color-background-inverse-hover);
+  }
+
+  .superui-tag--primary.superui-tag--soft.superui-tag--clickable:hover::before {
+    background-color: var(--color-background-hover);
+  }
+
+  /* Own colors bring their own layer. */
+  .superui-tag.superui-tag--own-colors.superui-tag--clickable:hover::before {
+    background-color: transparent;
+  }
+}
+
+.superui-tag--strong:not(.superui-tag--primary).superui-tag--clickable:active::before {
+  background-color: var(--color-background-inverse-active);
+}
+
+.superui-tag--primary.superui-tag--soft.superui-tag--clickable:active::before {
+  background-color: var(--color-background-active);
+}
+
+.superui-tag.superui-tag--own-colors.superui-tag--clickable:active::before {
+  background-color: transparent;
+}
+
+.superui-tag--own-colors {
+  border-color: transparent;
+}
+
+/* ─── Checked (selection mode) ────────────────────────────────────────────────── */
+
+.superui-tag--checked {
   border-color: currentColor;
+}
+
+/* ─── Focus ───────────────────────────────────────────────────────────────────── */
+
+.superui-tag--clickable:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* The label of a tag that you can press and remove. It covers the whole tag. */
+.superui-tag__action {
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  appearance: none;
+  border: none;
+  border-radius: inherit;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: inherit;
+}
+
+.superui-tag__action::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width-default));
+  border-radius: inherit;
+}
+
+/* ─── Area to press ───────────────────────────────────────────────────────────── */
+
+/* A large tag is a little lower than a finger needs. This adds what is missing, above and below. */
+.superui-tag--large.superui-tag--clickable[role]::after,
+.superui-tag--large .superui-tag__action::before,
+.superui-tag--large .superui-tag__remove.superui-tag__remove::before {
+  inset-block: calc((var(--tag-height-large) - var(--size-target-minimum)) / 2 - var(--border-width-default));
+}
+
+.superui-tag--large.superui-tag--clickable[role]::after,
+.superui-tag--large .superui-tag__action::before {
+  content: '';
+  position: absolute;
+  inset-inline: calc(-1 * var(--border-width-default));
+}
+
+.superui-tag__action:focus-visible {
+  outline: none;
+}
+
+.superui-tag__action:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* ─── Disabled ────────────────────────────────────────────────────────────────── */
+
+.superui-tag.superui-tag.superui-tag--disabled {
+  border-color: transparent;
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.superui-tag.superui-tag.superui-tag--checked.superui-tag--disabled {
+  border-color: currentColor;
+}
+
+/* ─── Icon and label ──────────────────────────────────────────────────────────── */
+
+.superui-tag__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.superui-tag .superui-tag__icon > svg,
+.superui-tag .superui-tag__remove.superui-tag__remove svg {
+  inline-size: var(--size-icon-xsmall);
+  block-size: var(--size-icon-xsmall);
+}
+
+.superui-tag:is(.superui-tag--medium, .superui-tag--large) .superui-tag__icon > svg,
+.superui-tag:is(.superui-tag--medium, .superui-tag--large) .superui-tag__remove.superui-tag__remove svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-tag.superui-tag--large .superui-tag__icon > svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-tag__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─── Remove button ───────────────────────────────────────────────────────────── */
+
+/* Button's own size is taller than the tag. The class is written twice, so this one wins in
+   any order of the stylesheets. */
+.superui-tag .superui-tag__remove.superui-tag__remove {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-tag .superui-tag__remove {
+  position: static; /* So the area below takes its place from the tag. */
+  flex-shrink: 0;
+  min-block-size: 0;
+  border-radius: inherit;
+  color: inherit;
+}
+
+/* The end of the tag, up to the label, belongs to the button. */
+.superui-tag .superui-tag__remove::before {
+  content: '';
+  position: absolute;
+  inset-block: calc(-1 * var(--border-width-default));
+  inset-inline-end: calc(-1 * var(--border-width-default));
+  inline-size: calc(var(--tag-gap) + var(--size-icon-medium) + var(--tag-padding-x-small) + var(--border-width-default));
+}
+
+.superui-tag--xsmall .superui-tag__remove::before {
+  inline-size: calc(var(--tag-gap) + var(--size-icon-medium) + var(--tag-padding-x-xsmall) + var(--border-width-default));
+}
+
+.superui-tag:is(.superui-tag--medium, .superui-tag--large) .superui-tag__remove::before {
+  inline-size: calc(var(--tag-gap-large) + var(--size-icon-medium) + var(--tag-padding-x-large) + var(--border-width-default));
+}
+
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-tag .superui-tag__remove:hover {
+    background-color: var(--color-background-active);
+  }
+
+  .superui-tag--primary .superui-tag__remove:hover {
+    background-color: var(--color-accent-layer-active);
+  }
+}
+
+.superui-tag .superui-tag__remove:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 0;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, and gives every tag the same outline. */
+
+@media (forced-colors: active) {
+  .superui-tag.superui-tag.superui-tag--checked {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border-color: Highlight;
+  }
+
+  .superui-tag--checked:focus-visible,
+  .superui-tag--checked .superui-tag__action:focus-visible::after {
+    outline-color: CanvasText;
+  }
+
+  .superui-tag.superui-tag--checked .superui-tag__remove:focus-visible {
+    outline-color: HighlightText;
+  }
+
+  .superui-tag.superui-tag.superui-tag--disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-tag.superui-tag.superui-tag--checked.superui-tag--disabled {
+    border-color: GrayText;
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .superui-tag--checked.superui-tag--disabled .superui-tag__remove:disabled {
+    background-color: transparent;
+    color: inherit;
+  }
 }

@@ -3,6 +3,11 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Alert } from './Alert';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -43,15 +48,15 @@ describe('Alert — variants', () => {
   const variants = ['info', 'success', 'warning', 'danger'] as const;
 
   variants.forEach((variant) => {
-    it(`applies arch-alert--${variant} class`, () => {
+    it(`applies superui-alert--${variant} class`, () => {
       const { container } = render(<Alert variant={variant} title={variant} />);
-      expect(container.firstChild).toHaveClass(`arch-alert--${variant}`);
+      expect(container.firstChild).toHaveClass(`superui-alert--${variant}`);
     });
   });
 
   it('defaults to variant=info', () => {
     const { container } = render(<Alert title="Default" />);
-    expect(container.firstChild).toHaveClass('arch-alert--info');
+    expect(container.firstChild).toHaveClass('superui-alert--info');
   });
 });
 
@@ -106,7 +111,28 @@ describe('Alert — onClose', () => {
 describe('Alert — icon', () => {
   it('renders a default icon when icon prop is not provided', () => {
     const { container } = render(<Alert title="T" />);
-    expect(container.querySelector('.arch-alert__icon')).toBeInTheDocument();
+    expect(container.querySelector('.superui-alert__icon')).toBeInTheDocument();
+  });
+
+  it.each([
+    ['info', InfoIcon],
+    ['success', CheckCircleIcon],
+    ['warning', WarningIcon],
+    ['danger', ErrorIcon],
+  ] as const)('fills the %s icon and keeps the close icon outlined', (variant, StatusIcon) => {
+    const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
+    const { container } = render(
+      <>
+        <Alert variant={variant} title="T" onClose={vi.fn()} />
+        <span data-testid="filled"><StatusIcon filled /></span>
+        <span data-testid="outlined"><StatusIcon /></span>
+        <span data-testid="close"><CloseIcon /></span>
+      </>,
+    );
+    const statusPath = pathOf(container.querySelector('.superui-alert__icon'));
+    expect(statusPath).toBe(pathOf(screen.getByTestId('filled')));
+    expect(statusPath).not.toBe(pathOf(screen.getByTestId('outlined')));
+    expect(pathOf(container.querySelector('button'))).toBe(pathOf(screen.getByTestId('close')));
   });
 
   it('renders a custom icon when provided', () => {
@@ -116,7 +142,7 @@ describe('Alert — icon', () => {
 
   it('suppresses the icon when icon=null', () => {
     const { container } = render(<Alert title="T" icon={null} />);
-    expect(container.querySelector('.arch-alert__icon')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-alert__icon')).not.toBeInTheDocument();
   });
 });
 

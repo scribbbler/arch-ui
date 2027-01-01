@@ -1,0 +1,43 @@
+/* The live example on the page of Long list. */
+
+.docs-messages {
+  block-size: var(--size-container-xsmall);
+  overflow: auto;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+}
+
+.markdown .docs-messages ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The rows are measured, and margins aren't. */
+.markdown .docs-messages li {
+  margin: 0;
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+  border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* As high as the rows that aren't drawn. */
+.markdown .docs-messages .docs-messages__gap {
+  block-size: var(--docs-gap);
+  padding: 0;
+  border: none;
+}
+
+@media print {
+  .docs-messages {
+    block-size: auto;
+    overflow: visible;
+  }
+}
+
+/* The first rows of a list that goes on below, in the do and don't pairs. */
+.docs-cut-list {
+  block-size: var(--size-container-xxsmall);
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+}

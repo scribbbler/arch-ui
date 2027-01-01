@@ -6,25 +6,25 @@
   "version": "0.1.0",
   "props": {
     "gap": {
-      "type": "string",
-      "description": "Spacing token name for gap between children (e.g. 'spacing-component-md')",
+      "type": "Responsive<string>",
+      "description": "Spacing token name for gap between children (e.g. 'spacing-component-medium').",
       "required": false
     },
     "align": {
-      "type": "'start' | 'center' | 'end' | 'stretch'",
-      "description": "Cross-axis alignment (maps to align-items)",
+      "type": "Responsive<'start' | 'center' | 'end' | 'stretch'>",
+      "description": "Cross-axis alignment (maps to align-items).",
       "required": false,
       "default": "stretch"
     },
     "justify": {
-      "type": "'start' | 'center' | 'end' | 'space-between'",
-      "description": "Main-axis alignment (maps to justify-content)",
+      "type": "Responsive<'start' | 'center' | 'end' | 'space-between'>",
+      "description": "Main-axis alignment (maps to justify-content).",
       "required": false,
       "default": "start"
     },
     "direction": {
-      "type": "'column' | 'column-reverse'",
-      "description": "Stack direction",
+      "type": "Responsive<'column' | 'column-reverse' | 'row' | 'row-reverse'>",
+      "description": "Which way things go. { base: 'column', medium: 'row' } puts them next to each other from 600px. The reversed ones change only the look, not the reading order.",
       "required": false,
       "default": "column"
     },
@@ -36,20 +36,26 @@
     },
     "children": {
       "type": "React.ReactNode",
-      "required": false
+      "required": false,
+      "description": "Content."
     }
   },
   "usage": {
     "do": [
       "Use Stack for vertical layouts with consistent spacing",
-      "Use gap prop with spacing tokens for consistent rhythm"
+      "Use gap prop with spacing tokens for consistent rhythm",
+      "Use direction with screen sizes to put things next to each other when there is room."
     ],
     "doNot": [
-      "Do not use Stack for horizontal layouts — use Inline instead",
-      "Do not pass raw pixel values to gap — use token names"
+      "Do not pass raw pixel values to gap — use token names",
+      "Do not use a reversed direction when the order matters. Screen readers and Tab follow the code."
     ]
   },
   "accessibility": {
-    "notes": "Stack is a layout utility with no inherent semantics. Use the 'as' prop for semantic elements like 'nav', 'section', or 'ul'."
+    "notes": [
+      "Stack is a layout utility with no inherent semantics. Use the 'as' prop for semantic elements like 'nav', 'section', or 'ul'."
+    ],
+    "keyboardInteraction": [],
+    "ariaAttributes": []
   }
 }

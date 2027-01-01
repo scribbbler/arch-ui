@@ -2,6 +2,11 @@ import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Notification } from './Notification';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
@@ -25,12 +30,37 @@ describe('Notification — rendering', () => {
 
   it('applies the base class', () => {
     render(<Notification>Msg</Notification>);
-    expect(screen.getByRole('status')).toHaveClass('arch-notification');
+    expect(screen.getByRole('status')).toHaveClass('superui-notification');
   });
 
   it('applies a custom className', () => {
     render(<Notification className="my-notif">Msg</Notification>);
-    expect(screen.getByRole('status')).toHaveClass('arch-notification', 'my-notif');
+    expect(screen.getByRole('status')).toHaveClass('superui-notification', 'my-notif');
+  });
+});
+
+/* ─── Icons ──────────────────────────────────────────────────────────────────── */
+
+describe('Notification — icons', () => {
+  it.each([
+    ['info', InfoIcon],
+    ['success', CheckCircleIcon],
+    ['warning', WarningIcon],
+    ['error', ErrorIcon],
+  ] as const)('fills the %s icon and keeps the close icon outlined', (variant, StatusIcon) => {
+    const pathOf = (element: Element | null) => element?.querySelector('path')?.getAttribute('d');
+    const { container } = render(
+      <>
+        <Notification variant={variant} closeable onClose={vi.fn()}>Message</Notification>
+        <span data-testid="filled"><StatusIcon filled /></span>
+        <span data-testid="outlined"><StatusIcon /></span>
+        <span data-testid="close"><CloseIcon /></span>
+      </>,
+    );
+    const statusPath = pathOf(container.querySelector('.superui-notification__icon'));
+    expect(statusPath).toBe(pathOf(screen.getByTestId('filled')));
+    expect(statusPath).not.toBe(pathOf(screen.getByTestId('outlined')));
+    expect(pathOf(container.querySelector('button'))).toBe(pathOf(screen.getByTestId('close')));
   });
 });
 
@@ -39,22 +69,22 @@ describe('Notification — rendering', () => {
 describe('Notification — variants', () => {
   it('defaults to variant="info"', () => {
     render(<Notification>Info</Notification>);
-    expect(screen.getByRole('status')).toHaveClass('arch-notification--info');
+    expect(screen.getByRole('status')).toHaveClass('superui-notification--info');
   });
 
   it('applies the "success" variant class', () => {
     render(<Notification variant="success">Done</Notification>);
-    expect(screen.getByRole('status')).toHaveClass('arch-notification--success');
+    expect(screen.getByRole('status')).toHaveClass('superui-notification--success');
   });
 
   it('applies the "warning" variant class', () => {
     render(<Notification variant="warning">Watch out</Notification>);
-    expect(screen.getByRole('alert')).toHaveClass('arch-notification--warning');
+    expect(screen.getByRole('alert')).toHaveClass('superui-notification--warning');
   });
 
   it('applies the "error" variant class', () => {
     render(<Notification variant="error">Failed</Notification>);
-    expect(screen.getByRole('alert')).toHaveClass('arch-notification--error');
+    expect(screen.getByRole('alert')).toHaveClass('superui-notification--error');
   });
 });
 
@@ -87,19 +117,19 @@ describe('Notification — ARIA roles', () => {
 describe('Notification — closeable', () => {
   it('does not render close button by default', () => {
     const { container } = render(<Notification>Msg</Notification>);
-    expect(container.querySelector('.arch-notification__close')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-notification__close')).not.toBeInTheDocument();
   });
 
   it('does not render close button when closeable=true but no onClose', () => {
     const { container } = render(<Notification closeable>Msg</Notification>);
-    expect(container.querySelector('.arch-notification__close')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-notification__close')).not.toBeInTheDocument();
   });
 
   it('renders close button when closeable=true and onClose is provided', () => {
     const { container } = render(
       <Notification closeable onClose={() => {}}>Msg</Notification>
     );
-    expect(container.querySelector('.arch-notification__close')).toBeInTheDocument();
+    expect(container.querySelector('.superui-notification__close')).toBeInTheDocument();
   });
 
   it('fires onClose when the close button is clicked', async () => {

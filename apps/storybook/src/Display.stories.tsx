@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Display } from '@arch-ui/components';
+import { Display } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Display',
@@ -28,5 +28,10 @@ export const Small: Story = {
 };
 
 export const XSmall: Story = {
+  name: 'XSmall',
   args: { size: 'xsmall', children: 'Display XSmall — 36px' },
+};
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
 };

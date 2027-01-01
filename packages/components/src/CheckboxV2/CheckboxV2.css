@@ -1,25 +1,27 @@
-/* CheckboxV2 — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours. */
+/* CheckboxV2 — Super UI component styles
+   Shares the checkbox tokens with Checkbox. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2 {
+/* Only what you see can be pressed. A larger area would cover the choice above.
+   In a group, the space between the choices belongs to them. See decision 0062. */
+.superui-checkbox-v2 {
   display: inline-flex;
   align-items: flex-start;
-  gap: var(--spacing-8);
+  gap: var(--checkbox-gap);
   cursor: pointer;
   user-select: none;
-  min-block-size: 2.75rem;
   position: relative;
+  min-block-size: var(--size-control-xxsmall);
 }
 
-.arch-checkbox-v2--disabled {
+.superui-checkbox-v2--disabled {
   cursor: not-allowed;
 }
 
 /* ─── Hidden native input ────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__input {
+.superui-checkbox-v2__input {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -33,156 +35,171 @@
 
 /* ─── Visual box ─────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__box {
+.superui-checkbox-v2__box {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-
-  inline-size: var(--spacing-18);
-  block-size: var(--spacing-18);
-  min-inline-size: var(--spacing-18);
-  min-block-size: var(--spacing-18);
-
-  border: var(--border-width-medium) solid var(--color-border-default);
-  border-radius: var(--radius-component-sm);
-  background-color: var(--color-background-default);
+  box-sizing: border-box;
+  inline-size: var(--checkbox-size);
+  block-size: var(--checkbox-size);
+  /* Centers the box on the first line of the label. */
+  margin-block-start: calc(
+    (var(--typography-scale-paragraph-medium-line-height) - var(--checkbox-size)) / 2
+  );
+  border: var(--checkbox-border-width) solid var(--checkbox-border);
+  border-radius: var(--checkbox-radius);
+  background-color: var(--checkbox-bg);
 
   transition:
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
-
-  position: relative;
-  margin-block-start: var(--spacing-4);
+    border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-checkbox-v2__box {
+  .superui-checkbox-v2__box {
     transition: none;
   }
 }
 
-/* ─── Checkmark (::after) ────────────────────────────────────────────────────── */
+/* ─── Checkmark and dash icon ────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__box::after {
-  content: '';
-  display: none;
-  position: absolute;
-}
-
-/* Checked: angled checkmark via border trick */
-.arch-checkbox-v2--checked .arch-checkbox-v2__box::after {
-  display: block;
-  inline-size: 35%;
-  block-size: 60%;
-  border-inline-end: var(--border-width-medium) solid var(--color-action-primary-text);
-  border-block-end: var(--border-width-medium) solid var(--color-action-primary-text);
-  transform: rotate(45deg) translate(-10%, -15%);
-}
-
-/* Indeterminate: horizontal dash */
-.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box::after {
-  display: block;
-  inline-size: 55%;
-  block-size: var(--border-width-medium);
-  background-color: var(--color-action-primary-text);
-  border: none;
-  transform: none;
-  inset-inline-start: 50%;
-  inset-block-start: 50%;
-  translate: -50% -50%;
-  position: absolute;
+.superui-checkbox-v2__box svg {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  color: var(--checkbox-mark);
+  /* Thickens the drawing. Without it, the dash is too faint on 1x screens. */
+  stroke: currentColor;
+  stroke-width: var(--border-width-strong);
 }
 
 /* ─── Checked state ──────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2--checked .arch-checkbox-v2__box,
-.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box {
-  background-color: var(--color-action-primary);
-  border-color: var(--color-action-primary);
+.superui-checkbox-v2--checked .superui-checkbox-v2__box,
+.superui-checkbox-v2--indeterminate .superui-checkbox-v2__box {
+  border-color: var(--checkbox-bg-checked);
+  background-color: var(--checkbox-bg-checked);
 }
 
-/* ─── Error state ────────────────────────────────────────────────────────────── */
+/* ─── Hover and pressed ──────────────────────────────────────────────────────── */
+/* An empty box darkens a little. A checked one moves along its own color. */
 
-.arch-checkbox-v2--error .arch-checkbox-v2__box {
-  border-color: var(--color-border-danger);
+@media (hover: hover) {
+  .superui-checkbox-v2:hover .superui-checkbox-v2__box {
+    background-color: var(--checkbox-bg-hover);
+  }
+
+  .superui-checkbox-v2--checked:hover .superui-checkbox-v2__box,
+  .superui-checkbox-v2--indeterminate:hover .superui-checkbox-v2__box {
+    border-color: var(--checkbox-bg-checked-hover);
+    background-color: var(--checkbox-bg-checked-hover);
+  }
 }
 
-.arch-checkbox-v2--error.arch-checkbox-v2--checked .arch-checkbox-v2__box,
-.arch-checkbox-v2--error.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box {
-  background-color: var(--color-action-primary);
-  border-color: var(--color-border-danger);
+.superui-checkbox-v2:active .superui-checkbox-v2__box {
+  background-color: var(--checkbox-bg-active);
 }
 
-/* ─── Disabled state ─────────────────────────────────────────────────────────── */
-
-.arch-checkbox-v2--disabled .arch-checkbox-v2__box {
-  background-color: var(--color-background-disabled);
-  border-color: var(--color-border-disabled);
-}
-
-.arch-checkbox-v2--disabled.arch-checkbox-v2--checked .arch-checkbox-v2__box,
-.arch-checkbox-v2--disabled.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box {
-  background-color: var(--color-background-disabled);
-  border-color: var(--color-border-disabled);
-}
-
-.arch-checkbox-v2--disabled.arch-checkbox-v2--checked .arch-checkbox-v2__box::after,
-.arch-checkbox-v2--disabled.arch-checkbox-v2--indeterminate .arch-checkbox-v2__box::after {
-  border-color: var(--color-text-disabled);
-  background-color: var(--color-text-disabled);
+.superui-checkbox-v2--checked:active .superui-checkbox-v2__box,
+.superui-checkbox-v2--indeterminate:active .superui-checkbox-v2__box {
+  border-color: var(--checkbox-bg-checked-active);
+  background-color: var(--checkbox-bg-checked-active);
 }
 
 /* ─── Focus visible ──────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__input:focus-visible + .arch-checkbox-v2__box {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-checkbox-v2__input:focus-visible + .superui-checkbox-v2__box {
+  border-color: var(--checkbox-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-/* ─── Hover (non-disabled) ───────────────────────────────────────────────────── */
+/* ─── Error state ────────────────────────────────────────────────────────────── */
+/* Stays red with focus, hover and press. */
 
-.arch-checkbox-v2:not(.arch-checkbox-v2--disabled):hover .arch-checkbox-v2__box {
-  border-color: var(--color-action-primary-hover);
+.superui-checkbox-v2--error .superui-checkbox-v2__input + .superui-checkbox-v2__box {
+  border-color: var(--color-border-danger);
 }
 
-.arch-checkbox-v2:not(.arch-checkbox-v2--disabled).arch-checkbox-v2--checked:hover .arch-checkbox-v2__box,
-.arch-checkbox-v2:not(.arch-checkbox-v2--disabled).arch-checkbox-v2--indeterminate:hover .arch-checkbox-v2__box {
-  background-color: var(--color-action-primary-hover);
-  border-color: var(--color-action-primary-hover);
+.superui-checkbox-v2--error.superui-checkbox-v2--checked .superui-checkbox-v2__input + .superui-checkbox-v2__box,
+.superui-checkbox-v2--error.superui-checkbox-v2--indeterminate .superui-checkbox-v2__input + .superui-checkbox-v2__box {
+  border-color: var(--color-action-destructive);
+  background-color: var(--color-action-destructive);
+}
+
+.superui-checkbox-v2--error .superui-checkbox-v2__box svg {
+  color: var(--color-action-destructive-text);
+}
+
+/* ─── Disabled state ─────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-checkbox-v2.superui-checkbox-v2--disabled .superui-checkbox-v2__input + .superui-checkbox-v2__box {
+  border-color: var(--color-border-disabled);
+  background-color: var(--color-background-disabled);
+}
+
+.superui-checkbox-v2.superui-checkbox-v2--disabled .superui-checkbox-v2__box svg {
+  color: var(--color-icon-disabled);
 }
 
 /* ─── Content (label + description) ──────────────────────────────────────────── */
 
-.arch-checkbox-v2__content {
+.superui-checkbox-v2__content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-4);
-  padding-block-start: var(--spacing-4);
+  gap: var(--spacing-inline-xsmall);
 }
 
 /* ─── Label ──────────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__label {
+.superui-checkbox-v2__label {
   font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-weight-regular);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
-  line-height: 1.5;
+  line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-checkbox-v2--disabled .arch-checkbox-v2__label {
+.superui-checkbox-v2--disabled .superui-checkbox-v2__label {
   color: var(--color-text-disabled);
 }
 
 /* ─── Description ────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-v2__description {
-  font-size: var(--typography-scale-text-sm);
-  font-weight: var(--typography-weight-regular);
+.superui-checkbox-v2__description {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-regular);
   color: var(--color-text-subtle);
-  line-height: 1.5;
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-checkbox-v2--disabled .arch-checkbox-v2__description {
+.superui-checkbox-v2--disabled .superui-checkbox-v2__description {
   color: var(--color-text-disabled);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser empties the box, so the mark takes the text color to stay visible. */
+
+@media (forced-colors: active) {
+  /* Also inside something that keeps its own colors, such as a chosen row. */
+  .superui-checkbox-v2__box {
+    forced-color-adjust: auto;
+    color: CanvasText;
+  }
+
+  .superui-checkbox-v2 .superui-checkbox-v2__box.superui-checkbox-v2__box svg {
+    color: inherit;
+  }
+
+  /* Disabled takes the system's gray. */
+  .superui-checkbox-v2.superui-checkbox-v2--disabled .superui-checkbox-v2__input + .superui-checkbox-v2__box {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-checkbox-v2--disabled .superui-checkbox-v2__label,
+  .superui-checkbox-v2--disabled .superui-checkbox-v2__description {
+    color: GrayText;
+  }
 }

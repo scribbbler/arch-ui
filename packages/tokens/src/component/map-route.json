@@ -1,0 +1,28 @@
+{
+  "map-route": {
+    "stroke": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "stroke-other": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "casing": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "width": {
+      "$value": "{size.mark.small}",
+      "$type": "dimension"
+    },
+    "width-other": {
+      "$value": "{size.mark.xsmall}",
+      "$type": "dimension"
+    },
+    "casing-width": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    }
+  }
+}

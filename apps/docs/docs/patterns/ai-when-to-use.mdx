@@ -1,0 +1,69 @@
+---
+sidebar_label: When to use AI
+title: "When to use AI"
+description: "AI is good at some jobs and wrong for others. Start with what people need."
+instead: "Know what you want to build? Go to the components: [AI chat](/components/ai-chat) and [AI message](/components/ai-message)."
+keywords: [AI, assistant, chatbot, artificial intelligence, good use, trust]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import { AiLabel } from '../../../../packages/components/src/AiMessage';
+import { AiLauncher } from '../../../../packages/components/src/AiChat';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+<Sample>
+  <AiLauncher>Ask about this report</AiLauncher>
+</Sample>
+
+Most problems don't need AI. A clear page, a good search or a short form is faster, and it is right every time.
+
+## Decision checklist
+
+1. **Is there one right answer?** Show it. Opening hours belong on the page.
+2. **What happens if it is wrong?** A weak idea for a project name is harmless. A wrong amount on an invoice is not.
+3. **Can people check it?** If they can't, they have to trust it. That is a lot to ask.
+4. **Is typing easier than pressing?** Booking a meeting room takes three taps. Describing it takes longer.
+
+## Use cases
+
+| A good job for AI | Better without |
+|-------------------|----------------|
+| Finding a photo from "the beach, last summer" | Showing a list of all photos |
+| Explaining a sudden rise in orders | Ordering, paying or canceling |
+| Suggesting a title for a report | Adding up an invoice |
+| Making long meeting notes shorter | Showing opening hours |
+
+## AI disclosure
+
+People have a right to know, and it helps them decide what to check. Use the word, right next to the thing AI made.
+
+<Sample>
+  <AiLabel /> Suggested title: Orders per month, January to June
+</Sample>
+
+- **Keep it black and white.** Glitter and bright colors promise magic. People need a tool.
+- **Don't let it pretend.** No feelings, no "Let me think", no small talk.
+
+## User control
+
+- **Let them start it.** [AI chat](/components/ai-chat) waits behind a button.
+- **Let them stop it**, at any moment.
+- **Keep the other way open.** Everything AI can do should also work without it.
+- **Ask before it acts.** Sending, paying and deleting are for people.
+
+## Privacy
+
+Say it before the first question, in one or two sentences. Who can read it? How long do you keep it? The [introduction](/components/ai-chat) has a place for this.
+
+## Launch checklist
+
+- Try 20 real questions, also strange and rude ones.
+- Decide what it must never answer. Read [Refusals](/patterns/ai-cannot-help).
+- Choose who reads the ratings, and how often.
+
+## Best practices

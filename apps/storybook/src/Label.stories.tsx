@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Label } from '@arch-ui/components';
+import { Label } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Label',
@@ -25,5 +25,10 @@ export const Small: Story = {
 };
 
 export const XSmall: Story = {
+  name: 'XSmall',
   args: { size: 'xsmall', children: 'Label XSmall — 12px / 500' },
+};
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
 };

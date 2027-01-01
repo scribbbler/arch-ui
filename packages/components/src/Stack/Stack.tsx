@@ -1,15 +1,20 @@
-import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
+import { asIs, createLayoutVars, tokenVar, type Responsive } from "../responsive/responsive";
 import "./Stack.css";
 
-export interface StackProps {
+export interface StackProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
   /** Spacing token for gap between children. */
-  gap?: string;
+  gap?: Responsive<string>;
   /** Cross-axis alignment. */
-  align?: "start" | "center" | "end" | "stretch";
+  align?: Responsive<"start" | "center" | "end" | "stretch">;
   /** Main-axis alignment. */
-  justify?: "start" | "center" | "end" | "space-between";
-  /** Stack direction. */
-  direction?: "column" | "column-reverse";
+  justify?: Responsive<"start" | "center" | "end" | "space-between">;
+  /**
+   * Which way things go. `{ base: "column", medium: "row" }` puts them next to each other
+   * from 600px. The reversed ones change only the look: they are still read, and reached
+   * with Tab, in the order of the code.
+   */
+  direction?: Responsive<"column" | "column-reverse" | "row" | "row-reverse">;
   /** HTML element to render. */
   as?: ElementType;
   /** Content. */
@@ -27,23 +32,23 @@ const Stack = forwardRef<HTMLElement, StackProps>(
       direction,
       as: Component = "div",
       className,
+      style,
       children,
       ...rest
     },
     ref,
   ) => {
-    const cssVars: CSSProperties & Record<string, string | undefined> = {};
-
-    if (gap) cssVars["--stack-gap"] = `var(--${gap})`;
-    if (align) cssVars["--stack-align"] = align;
-    if (justify) cssVars["--stack-justify"] = justify;
-    if (direction) cssVars["--stack-direction"] = direction;
+    const vars = createLayoutVars();
+    vars.set("--stack-gap", gap, tokenVar, "normal");
+    vars.set("--stack-align", align, asIs, "stretch");
+    vars.set("--stack-justify", justify, asIs, "start");
+    vars.set("--stack-direction", direction, asIs, "column");
 
     return (
       <Component
         ref={ref}
-        className={`arch-stack${className ? ` ${className}` : ""}`}
-        style={cssVars}
+        className={vars.className("superui-stack", className)}
+        style={vars.style(style)}
         {...rest}
       >
         {children}

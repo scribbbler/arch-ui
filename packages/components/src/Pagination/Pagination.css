@@ -1,58 +1,69 @@
-/* Pagination — arch-ui component styles
+/* Pagination — Super UI component styles
    Uses Button and IconButton internally. CSS handles layout and size-specific overrides. */
 
-.arch-pagination {
+.superui-pagination {
   display: flex;
   align-items: center;
-  color: var(--color-background-inverse);
+  color: var(--color-text-default);
 }
 
-.arch-pagination__list {
+.superui-pagination__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.arch-pagination__item {
+.superui-pagination__item {
   display: inline-flex;
 }
 
 /* Page number buttons — make square (same width as height) */
-.arch-pagination__item .arch-button {
+.superui-pagination__item .superui-button {
   padding-inline: 0;
 }
 
-.arch-pagination--mini .arch-pagination__item .arch-button { min-inline-size: var(--spacing-28); }
-.arch-pagination--compact .arch-pagination__item .arch-button { min-inline-size: var(--spacing-36); }
-.arch-pagination--default .arch-pagination__item .arch-button { min-inline-size: var(--spacing-48); }
-.arch-pagination--large .arch-pagination__item .arch-button { min-inline-size: var(--spacing-56); }
+.superui-pagination--xsmall .superui-pagination__item .superui-button { min-inline-size: var(--size-control-xsmall); }
+.superui-pagination--small .superui-pagination__item .superui-button { min-inline-size: var(--size-control-small); }
+.superui-pagination--medium .superui-pagination__item .superui-button { min-inline-size: var(--size-control-medium); }
+.superui-pagination--large .superui-pagination__item .superui-button { min-inline-size: var(--size-control-large); }
 
-/* ─── Max label ────────────────────────────────────────────────────────────── */
+/* ─── Lists to pick from ───────────────────────────────────────────────────── */
 
-.arch-pagination__max-label {
-  margin-inline-start: var(--spacing-8);
-  margin-inline-end: var(--spacing-16);
+.superui-pagination__picker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  white-space: nowrap;
 }
 
-/* ─── Dropdown container ───────────────────────────────────────────────────── */
-
-.arch-pagination__dropdown {
-  position: relative;
-  margin-inline-start: var(--spacing-16);
-  margin-inline-end: var(--spacing-8);
+.superui-pagination .superui-pagination__item.superui-pagination__picker {
+  padding-inline: var(--spacing-component-small);
 }
 
-.arch-pagination__dropdown:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+/* Only as wide as the longest number. */
+.superui-pagination__picker > .superui-select-wrapper {
+  inline-size: auto;
+}
+
+/* Without the number of pages, the space beside the list goes too. */
+.superui-pagination .superui-pagination__item.superui-pagination__picker--short {
+  padding-inline: 0;
+}
+
+/* The two parts go under each other when there is no room. */
+.superui-pagination:has(> .superui-pagination__rows) {
+  flex-wrap: wrap;
+  gap: var(--spacing-component-medium) var(--spacing-component-xlarge);
 }
 
 /* Ellipsis — match button height per size */
-.arch-pagination__ellipsis {
+.superui-pagination__ellipsis {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -60,26 +71,43 @@
   user-select: none;
 }
 
-.arch-pagination--mini .arch-pagination__ellipsis {
-  min-inline-size: var(--spacing-20);
-  block-size: var(--spacing-28);
+.superui-pagination--xsmall .superui-pagination__ellipsis {
+  min-inline-size: var(--size-icon-medium);
+  block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
 }
 
-.arch-pagination--compact .arch-pagination__ellipsis {
-  min-inline-size: var(--spacing-24);
-  block-size: var(--spacing-36);
+.superui-pagination--small .superui-pagination__ellipsis {
+  min-inline-size: var(--size-icon-large);
+  block-size: var(--size-control-small);
   font-size: var(--typography-scale-label-small-font-size);
 }
 
-.arch-pagination--default .arch-pagination__ellipsis {
-  min-inline-size: var(--spacing-32);
-  block-size: var(--spacing-48);
+.superui-pagination--medium .superui-pagination__ellipsis {
+  min-inline-size: var(--size-icon-xlarge);
+  block-size: var(--size-control-medium);
   font-size: var(--typography-scale-label-medium-font-size);
 }
 
-.arch-pagination--large .arch-pagination__ellipsis {
-  min-inline-size: var(--spacing-36);
-  block-size: var(--spacing-56);
+.superui-pagination--large .superui-pagination__ellipsis {
+  min-inline-size: var(--size-control-small);
+  block-size: var(--size-control-large);
   font-size: var(--typography-scale-label-large-font-size);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the current page takes the system's color for what is chosen. */
+
+@media (forced-colors: active) {
+  .superui-pagination__item .superui-button[aria-current="page"] {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    outline-color: Highlight;
+  }
+
+  .superui-pagination__item .superui-button[aria-current="page"]:focus-visible {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 var(--border-width-focus) Canvas;
+  }
 }

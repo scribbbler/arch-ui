@@ -5,8 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "tablist",
-    "keyboardInteraction": ["ArrowLeft", "ArrowRight", "Home", "End"],
-    "ariaAttributes": ["aria-selected", "aria-orientation"],
+    "keyboardInteraction": [
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End"
+    ],
+    "ariaAttributes": [
+      "aria-selected",
+      "aria-orientation"
+    ],
     "notes": [
       "Each tab is a button with role='tab' inside a role='tablist' container.",
       "Arrow keys navigate between tabs. Home and End jump to first and last tab.",
@@ -18,14 +26,17 @@
   "props": {
     "tabs": {
       "type": "TabMotionItem[]",
-      "description": "Array of tab definitions. Each item has a unique 'key' and a 'label' (ReactNode)."
+      "required": true,
+      "description": "Array of tab definitions. Each item has a unique 'key' and a 'label' (ReactNode). Optional are an icon before the label ('artwork'), and another one while the tab is open ('activeArtwork'), such as the filled one."
     },
     "activeKey": {
       "type": "string",
+      "required": true,
       "description": "The key of the currently active tab (controlled)."
     },
     "onChange": {
       "type": "(key: string) => void",
+      "required": true,
       "description": "Called when the user activates a different tab."
     },
     "fill": {
@@ -52,19 +63,27 @@
     ]
   },
   "tokens": [
-    "color-background-primary",
-    "color-text-default",
-    "color-text-subtle",
-    "color-border-subtle",
+    "border-width-divider",
+    "border-width-focus",
     "color-border-focus",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "typography-scale-text-sm",
-    "typography-weight-regular",
-    "typography-weight-semibold",
-    "motion-duration-fast",
+    "color-text-default",
+    "color-text-disabled",
+    "motion-semantic-duration-normal",
+    "motion-semantic-duration-slow",
     "motion-semantic-easing-default",
-    "border-width-medium"
+    "motion-semantic-easing-linear",
+    "spacing-component-large",
+    "spacing-component-small",
+    "tabs-divider",
+    "tabs-indicator",
+    "tabs-indicator-width",
+    "tabs-panel-padding",
+    "tabs-radius",
+    "tabs-text",
+    "tabs-text-selected",
+    "tabs-weight",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "z-semantic-raised"
   ]
 }

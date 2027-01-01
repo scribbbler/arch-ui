@@ -1,0 +1,68 @@
+/* EmptyState — Super UI component styles
+   Heading and Paragraph set the text. The size of the illustration is in illustration-slot. */
+
+.superui-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-large);
+  box-sizing: border-box;
+  padding: var(--spacing-container-gap-xlarge) var(--spacing-component-large);
+  text-align: center;
+}
+
+.superui-empty-state--small {
+  padding: var(--spacing-component-xlarge) var(--spacing-component-large);
+}
+
+/* ─── Text and buttons ───────────────────────────────────────────────────────── */
+
+.superui-empty-state__text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-xsmall);
+  inline-size: 100%;
+  max-inline-size: var(--empty-state-text-width);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.superui-empty-state__action {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-component-small);
+  max-inline-size: 100%;
+  margin-block-start: var(--spacing-component-small);
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────────── */
+/* An empty line of text sets the height. Two classes, to win over the sizes of Skeleton. */
+
+.superui-empty-state .superui-empty-state__title-placeholder::before,
+.superui-empty-state .superui-empty-state__description-placeholder::before {
+  content: '\200b';
+}
+
+.superui-empty-state .superui-empty-state__title-placeholder {
+  inline-size: 50%;
+  block-size: auto;
+  line-height: var(--typography-scale-heading-small-line-height);
+  border-radius: var(--radius-component-small);
+}
+
+.superui-empty-state .superui-empty-state__description-placeholder {
+  inline-size: 75%;
+  block-size: auto;
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  border-radius: var(--radius-component-small);
+}
+
+.superui-empty-state--small .superui-empty-state__title-placeholder {
+  line-height: var(--typography-scale-heading-xsmall-line-height);
+}
+
+.superui-empty-state--small .superui-empty-state__description-placeholder {
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}

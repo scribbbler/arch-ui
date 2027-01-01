@@ -1,0 +1,24 @@
+{
+  "mobile-header": {
+    "height": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    },
+    "title-height": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "floating-bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "floating-shadow": {
+      "$value": "{shadow.floating.small}",
+      "$type": "shadow"
+    }
+  }
+}

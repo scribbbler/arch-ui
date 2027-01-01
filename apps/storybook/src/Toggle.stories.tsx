@@ -1,18 +1,22 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Toggle, FormControl } from '@arch-ui/components';
+import { Toggle, FormControl, Stack } from '@superuikit/components';
+import { CheckIcon } from '@superuikit/icons/CheckIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 
 const meta = {
   title: 'Input and Selection/Toggle',
   component: Toggle,
   argTypes: {
-    size: { control: 'select', options: ['sm', 'md'] },
+    size: { control: 'select', options: ['small', 'medium'] },
     checked: { control: 'boolean' },
     disabled: { control: 'boolean' },
   },
   args: {
     children: 'Enable notifications',
-    size: 'md',
+    size: 'medium',
+    /* Without it, React warns about the stories that set `checked`. */
+    onChange: () => {},
   },
 } satisfies Meta<typeof Toggle>;
 
@@ -22,11 +26,11 @@ type Story = StoryObj<typeof meta>;
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 export const SizeSmall: Story = {
-  args: { size: 'sm', children: 'Small toggle' },
+  args: { size: 'small', children: 'Small toggle' },
 };
 
 export const SizeMedium: Story = {
-  args: { size: 'md', children: 'Medium toggle' },
+  args: { size: 'medium', children: 'Medium toggle' },
 };
 
 /* ─── States ─────────────────────────────────────────────────────────────────── */
@@ -83,4 +87,23 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+/* ─── Label placement and icons ──────────────────────────────────────────────── */
+
+export const LabelFirst: Story = { args: { labelPlacement: 'start', fullWidth: true, children: 'Reminders' } };
+
+export const WithIcons: Story = {
+  args: { onIcon: <CheckIcon />, offIcon: <CloseIcon />, defaultChecked: true, children: 'Notifications' },
+};
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  render: () => (
+    <Stack>
+      <Toggle size="xsmall">Email</Toggle>
+      <Toggle size="xsmall">Phone</Toggle>
+      <Toggle size="xsmall">Post</Toggle>
+    </Stack>
+  ),
 };

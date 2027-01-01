@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Carousel.css | .superui-carousel | --superui-carousel-inset | unknown token | var(--superui-carousel-gutter)": "Set by what is around the carousel, such as CardMedia. See decision 0069."
+  }
+}

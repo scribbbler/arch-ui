@@ -1,0 +1,237 @@
+---
+sidebar_label: Box
+title: "Box"
+description: "A box gives its content space, a color, a line or a shadow."
+keywords: [container, padding, spacing]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Facts, Growing, Narrowed, Trial } from '@site/src/samples/box';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <Trial />
+</Sample>
+
+**Common alternative names**
+
+Container, panel, wrapper
+
+## Usage
+
+A box has no style of its own. You choose what it gives.
+
+### When to use
+
+Use it when nothing else fits. Most of the time something does.
+
+- A short text needs a color behind it.
+- Things inside should follow the width of a panel, not of the screen.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show one thing with a picture and a title | [Card](/components/card) |
+| Tell people something important | [Alert](/components/alert) |
+| Put space between things | [Stack](/components/stack) |
+
+## Behavior
+
+### Width
+
+A box takes all the space it gets. Long lines are hard to read, so give it a widest size. Pick a text color that goes with its background.
+
+<Sample>
+  <Narrowed />
+</Sample>
+
+### Responsive spacing
+
+On a phone, every bit of width counts. Give the box less space there.
+
+<Sample>
+  <Growing />
+</Sample>
+
+## Best practices
+
+- **Look for something else first.** Most of the time there is a component that already does it.
+
+## Accessibility
+
+A box means nothing to a screen reader. If it holds a part of the page, the person building it can say so.
+
+## Examples
+
+Three facts in one quiet box.
+
+### Narrow
+
+<Sample isPhone>
+  <Facts isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Facts />
+</Sample>
+
+## Related components
+
+- [Stack and inline](/components/stack): puts even space between things
+- [Grid](/components/grid): puts things in columns
+- [Card](/components/card): things that belong together, in one box
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+A box has no style until you give it one. Its padding, border, corners and background come from the tokens you name in its props, and [Design tokens](/foundations/design-tokens) lists them.
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Text in a box
+
+A box has no words of its own. Write what's inside it as you would on the page, and keep lines short enough to read.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `padding` | `Responsive<string>` |  | Spacing token name for all sides padding (e.g. 'spacing-component-medium'). |
+| `paddingX` | `Responsive<string>` |  | Spacing token for inline (horizontal) padding. |
+| `paddingY` | `Responsive<string>` |  | Spacing token for block (vertical) padding. |
+| `margin` | `Responsive<string>` |  | Spacing token name for all sides margin. |
+| `marginX` | `Responsive<string>` |  | Spacing token for inline (horizontal) margin. |
+| `marginY` | `Responsive<string>` |  | Spacing token for block (vertical) margin. |
+| `background` | `Responsive<string>` |  | Color token name for background (e.g. 'color-surface-raised'). |
+| `color` | `Responsive<string>` |  | Color token for the text. Pick one that is easy to read on the background. |
+| `border` | `Responsive<string>` |  | Color token name for border color. |
+| `radius` | `Responsive<string>` |  | Radius token name (e.g. 'radius-component-medium'). |
+| `shadow` | `Responsive<string>` |  | Shadow token name (e.g. 'shadow-component-small'). |
+| `width` | `Responsive<string>` |  | Size token for the width, 'full' for all the room there is, or 'fit' for as much as the content needs. |
+| `maxWidth` | `Responsive<string>` |  | The most it can be wide. |
+| `height` | `Responsive<string>` |  | Size token for the height, or 'full' or 'fit'. Text can need more, so prefer minHeight. |
+| `minHeight` | `Responsive<string>` |  | The least it is high. |
+| `maxHeight` | `Responsive<string>` |  | The most it can be high. |
+| `position` | `Responsive<'static' \| 'relative' \| 'absolute' \| 'sticky' \| 'fixed'>` |  | How it is placed. 'relative' is also what a box inside with 'absolute' counts from. |
+| `top` | `Responsive<string>` |  | Space to the top of what it is placed in: a spacing token, or '0'. Needs position. |
+| `bottom` | `Responsive<string>` |  | The same for the bottom. |
+| `start` | `Responsive<string>` |  | The same for the side where a line of text starts. |
+| `end` | `Responsive<string>` |  | The same for the side where a line of text ends. |
+| `zIndex` | `Responsive<string>` |  | Layer token, such as 'z-semantic-raised'. Needs position. |
+| `as` | `React.ElementType` | `div` | HTML element to render. Default: 'div'. |
+| `children` | `React.ReactNode` |  | Content to render inside the box |
+| `isContainer` | `boolean` | `false` | Things inside follow the width of this box, not of the screen. It needs a width from outside. |
+
+Other HTML attributes go to the root element.
+
+### Screen sizes
+
+Every prop with `Responsive` takes one value, or a value from each screen size up.
+
+| Name | From | Usually |
+|------|------|---------|
+| `base` | 0 | A phone |
+| `small` | 480px | A big phone, or a phone on its side |
+| `medium` | 600px | A small tablet |
+| `large` | 768px | A tablet |
+| `xlarge` | 1024px | A laptop |
+| `xxlarge` | 1280px | A wide screen |
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Box } from '@superuikit/components';
+
+export function Note() {
+  return (
+    <Box
+      padding={{ base: 'spacing-component-small', medium: 'spacing-layout-content-gap' }}
+      background="color-background-muted"
+      radius="radius-component-medium"
+    >
+      Your free trial ends on Friday.
+    </Box>
+  );
+}
+```
+
+### Rules
+
+- Pass names of tokens, without `var()`. Pixels and colors don't work. Sizes also take `'full'` and `'fit'`, and places take `'0'`.
+- With `position="absolute"`, give the box around it `position="relative"`.
+- Never use a fixed `height` for text. People can make text larger, and then it doesn't fit.
+- Set `as` when the box means something: `as="section"`.
+- Nest two boxes at most. When you only need space between things, use a [Stack](/components/stack).
+
+## Variants
+
+### Light text on a dark box
+
+```tsx
+<Box background="color-background-inverse" color="color-text-inverse" maxWidth="size-container-small">
+  Your order is packed.
+</Box>
+```
+
+### Container box
+
+In a narrow panel, the width of the screen says little. With `isContainer`, things inside follow the width of the box.
+
+```tsx
+<Box isContainer>
+  <Grid columns={{ base: 1, medium: 2 }}>…</Grid>
+</Box>
+```
+
+### Text on a picture
+
+```tsx
+<Box position="relative" width="full" maxWidth="size-container-small">
+  <img src={photo} alt="A lake with mountains behind it" />
+  <Box position="absolute" bottom="spacing-component-small" start="spacing-component-small" background="color-background-inverse" color="color-text-inverse">
+    Lake, 12 photos
+  </Box>
+</Box>
+```
+
+## Accessibility implementation
+
+- It has no role. Give it one with `as`, such as `section` or `aside`, and a name.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- A box with `isContainer` doesn't grow with its content. It needs a width from what is around it.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

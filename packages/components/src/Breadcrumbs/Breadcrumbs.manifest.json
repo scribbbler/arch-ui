@@ -5,11 +5,17 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "keyboardInteraction": ["Tab"],
-    "ariaAttributes": ["aria-label", "aria-current"],
+    "keyboardInteraction": [
+      "Tab"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current"
+    ],
     "notes": [
-      "Wraps the list in a <nav> element with aria-label=\"Breadcrumb\".",
+      "Wraps the list in a <nav> element. Its name comes from the locale: \"Breadcrumbs navigation\" in English.",
       "The last item (current page) has aria-current=\"page\" and is rendered as a <span>, not a link.",
+      "An earlier item without an href is plain text. It can't be reached with Tab.",
       "Separator elements are aria-hidden to avoid noise for screen readers.",
       "Links have :focus-visible styling using var(--color-border-focus)."
     ]
@@ -17,12 +23,23 @@
   "props": {
     "items": {
       "type": "Array<{ label: string; href?: string }>",
-      "description": "Ordered array of breadcrumb items. The last item is treated as the current page."
+      "required": true,
+      "description": "The steps, in order. The last one is the current page. An earlier one without an href is plain text."
     },
     "separator": {
       "type": "ReactNode",
-      "default": "/",
-      "description": "The separator rendered between breadcrumb items. Defaults to a forward slash."
+      "default": "<ChevronRightIcon />",
+      "description": "The separator rendered between breadcrumb items. Defaults to a small arrow, which turns around in a right-to-left page."
+    },
+    "hasLastSeparator": {
+      "type": "boolean",
+      "default": "false",
+      "description": "When true, there is a separator after the last item too."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Names this trail, such as \"Order steps\", when a page has more than one. Defaults to \"Breadcrumbs navigation\"."
     },
     "className": {
       "type": "string",
@@ -39,20 +56,22 @@
     "dont": [
       "Do not use breadcrumbs for single-level sites — they add noise without value.",
       "Do not make the last item a link — it must be a span with aria-current=\"page\".",
-      "Do not provide more than 5-6 items — truncate intermediate levels if the hierarchy is deep."
+      "Do not provide more than 5-6 items. Use short names: a long path goes on to a second line, and no level is left out."
     ]
   },
   "tokens": [
+    "border-width-focus",
+    "breadcrumbs-gap",
+    "breadcrumbs-text",
+    "breadcrumbs-text-current",
+    "color-border-focus",
     "color-text-default",
     "color-text-subtle",
-    "color-text-link",
-    "color-text-link-hover",
-    "color-border-focus",
-    "spacing-inline-xs",
-    "spacing-inline-sm",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-small",
+    "size-icon-small",
+    "spacing-focus-offset",
+    "typography-emphasis-medium"
   ]
 }

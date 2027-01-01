@@ -1,16 +1,16 @@
-/* Breadcrumbs — arch-ui component styles
+/* Breadcrumbs — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root nav ───────────────────────────────────────────────────────────────── */
 
-.arch-breadcrumbs {
+.superui-breadcrumbs {
   display: block;
   color: var(--color-text-default);
 }
 
 /* ─── List ───────────────────────────────────────────────────────────────────── */
 
-.arch-breadcrumbs__list {
+.superui-breadcrumbs__list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -22,49 +22,65 @@
 
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
 
-.arch-breadcrumbs__item {
-  display: inline-block;
+/* The text sits at the same height with and without a separator. */
+.superui-breadcrumbs__item {
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
 }
 
 /* ─── Separator ──────────────────────────────────────────────────────────────── */
 
-.arch-breadcrumbs__separator {
+.superui-breadcrumbs__separator {
   display: inline-flex;
   align-items: center;
-  margin-inline: var(--spacing-8);
+  margin-inline: var(--breadcrumbs-gap);
   color: var(--color-text-subtle);
-  vertical-align: middle;
   user-select: none;
+}
+
+.superui-breadcrumbs__arrow {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-breadcrumbs__arrow:dir(rtl) {
+  transform: scaleX(-1);
 }
 
 /* ─── Link ───────────────────────────────────────────────────────────────────── */
 
-.arch-breadcrumbs__link {
-  color: var(--color-text-link);
+.superui-breadcrumbs__link {
+  color: var(--breadcrumbs-text);
   text-decoration: none;
-  transition: color var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-breadcrumbs__link:hover {
-  color: var(--color-text-link-hover);
+.superui-breadcrumbs__link:hover {
+  color: var(--color-text-default);
   text-decoration: underline;
 }
 
-.arch-breadcrumbs__link:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
-  border-radius: var(--radius-xs);
+.superui-breadcrumbs__link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  border-radius: var(--radius-component-small);
+}
+
+/* A step without an address. */
+.superui-breadcrumbs__text {
+  color: var(--breadcrumbs-text);
 }
 
 /* ─── Current page ───────────────────────────────────────────────────────────── */
 
-.arch-breadcrumbs__current {
-  color: var(--color-text-default);
-  font-weight: var(--typography-weight-medium);
+.superui-breadcrumbs__current {
+  color: var(--breadcrumbs-text-current);
+  font-weight: var(--typography-emphasis-medium);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-breadcrumbs__link {
+  .superui-breadcrumbs__link {
     transition: none;
   }
 }

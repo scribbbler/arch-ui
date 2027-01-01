@@ -1,187 +1,444 @@
 ---
 sidebar_label: Dialog
 title: "Dialog"
-description: "A modal overlay that asks the user to confirm or cancel a focused action."
-eyebrow: "MESSAGING"
-status: "Draft"
+description: "A dialog asks one short question, or gives one piece of news, and waits for an answer."
+keywords: [confirmation, prompt, alert dialog]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
-import { Dialog } from '../../../../packages/components/src/Dialog';
+import BadgeCredit from '@site/src/components/BadgeCredit';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import {
+  AskAtBottom,
+  AskInCorner,
+  BusyDialog,
+  DeleteFile,
+  OneButton,
+  ProjectSettings,
+  TeamMember,
+  ThreeButtons,
+  TwoButtons,
+  WithBadge,
+  WithIcon,
+  WithPicture,
+} from '@site/src/samples/dialog';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '320px', width: '100%', background: '#fff', borderRadius: '12px', overflow: 'hidden', boxShadow: '0 4px 24px rgba(0,0,0,0.12)'}}>
-    <div style={{padding: '16px 20px', borderBottom: '1px solid #E2E2E2', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-      <span style={{fontSize: '16px', fontWeight: 700}}>Confirm action</span>
-      <span style={{fontSize: '16px', color: '#727272'}}>&#10005;</span>
-    </div>
-    <div style={{padding: '20px', fontSize: '14px', color: '#5E5E5E'}}>Are you sure you want to proceed? This action cannot be undone.</div>
-    <div style={{padding: '12px 20px 16px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-      <Button kind="primary" fullWidth>Confirm</Button>
-      <Button kind="tertiary" fullWidth>Cancel</Button>
-    </div>
-  </div>
-</div>
+<Sample isRow>
+  <DeleteFile />
+</Sample>
 
 **Common alternative names**
 
-Confirmation, Prompt, Alert dialog
-
----
+Alert dialog, confirmation, prompt, popup
 
 ## Anatomy
 
-A dialog is a modal overlay that contains a heading dock, optional content, and a button dock for actions. It appears on a dimmed backdrop.
+A title, and one to three buttons. A short message is optional. So is a badge, a picture or an icon above the title.
 
-<div style={{background: '#666', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: '160px 280px 160px', gap: '0', alignItems: 'start'}}>
+### Iconography
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '0'}}>
-  <div style={{fontSize: '13px', color: '#fff', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Modal overlay<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '24px'}}>Heading dock<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '16px'}}>Content container<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '16px'}}>Button dock<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
+Choose one of three, or none when they add nothing.
+
+- **A badge** is a small, simple drawing of the subject. It suits news and friendly questions.
+- **A picture** goes from edge to edge. Use it when people have to see something, such as their photos.
+- **An icon** says what kind of question it is. It sits on a round surface, which is red for something dangerous.
+
+<Sample isRow>
+  <WithBadge />
+  <WithIcon />
+  <WithPicture />
+</Sample>
+
+<BadgeCredit isCaption />
+
+## Usage
+
+A dialog stops people for a moment. Use it only when that's worth it.
+
+### Types
+
+Press a button to see the dialog.
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **One button** | <OneButton /> | There is news people have to see, and nothing to choose. |
+| **Two buttons** | <TwoButtons /> | People go ahead, or go back. This is the usual one. |
+| **Three buttons** | <ThreeButtons /> | There are two ways to go ahead, such as "Save" and "Don't save". |
+| **Danger** | <DeleteFile isInTable /> | Going ahead removes something. |
+
 </div>
 
-<div style={{background: '#fff', borderRadius: '12px', overflow: 'hidden', display: 'flex', flexDirection: 'column'}}>
-  <div style={{padding: '16px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #E2E2E2'}}>
-    <span style={{fontSize: '16px', fontWeight: 700}}>Confirm action</span>
-    <span style={{fontSize: '16px', color: '#727272', cursor: 'pointer'}}>✕</span>
-  </div>
-  <div style={{padding: '20px'}}>
-    <div style={{fontSize: '14px', color: '#5E5E5E'}}>Are you sure you want to proceed? This action cannot be undone.</div>
-  </div>
-  <div style={{padding: '12px 20px 16px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-    <Button kind="primary" fullWidth>Confirm</Button>
-    <Button kind="tertiary">Cancel</Button>
-  </div>
-</div>
+#### Corner placement
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '8px', paddingLeft: '16px'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Close button<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, marginTop: '8px'}}>Heading<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, marginTop: '24px'}}>Accessory view<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, marginTop: '8px'}}>Confirm button<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Dismiss button<br/><span style={{fontWeight: 400}}>(Recommended)</span></div>
-</div>
+If the answer can wait, put the question in a corner. People keep working, and answer when they like.
 
-</div>
-</div>
+<Sample isRow>
+  <AskInCorner />
+</Sample>
 
-Usage guidelines coming soon.
+#### Top and bottom placement
+
+At the top or the bottom, a dialog leaves the middle of the page free. That helps when the question is about what people see there.
+
+<Sample isRow>
+  <AskAtBottom />
+</Sample>
+
+### When to use
+
+- People are about to lose something, like a file or their changes.
+- There is one question, and people can answer it right away.
+- Nobody should miss the news.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A form, or more than a few lines | [Modal](/components/modal) |
+| News that doesn't need an answer | [Toast](/components/toast) or [Snackbar](/components/snackbar) |
+| Something about one thing on the page | [Popover](/components/popover) |
+
+## Behavior
+
+### Loading
+
+When the answer takes a moment, the main button shows a spinner. The dialog stays open until it's done.
+
+<Sample isRow>
+  <BusyDialog openLabel="Publish page" title="Publish this page?" confirmLabel="Publish" cancelLabel="Not yet">Everyone with the link can read it.</BusyDialog>
+</Sample>
+
+### Width
+
+There are four widths. Pick the one that fits the words, and use the same one for the same kind of question.
+
+### Wrapping and truncation
+
+A long title goes on in the next line. A long text scrolls, and the title and the buttons stay in view.
+
+### Motion
+
+It fades in and moves up a little. If someone has asked their device to reduce motion, it is there at once.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | It is at the bottom, close to the thumb, unless you place it at the top. The buttons are below each other, with the main one on top. |
+| **Tablet and computer** | It is in the middle, unless you place it somewhere else. The buttons are side by side, with the main one at the end. |
+
+### Order of the buttons
+
+The main button is last in the row, and on top on a phone. The dialog does this by itself. [Button](/components/button#order-of-the-buttons) has the order for other places.
+
+### Closing
+
+Every answer closes the dialog. Escape and a press outside it do the same as Cancel. While people can use the page next to it, a press outside leaves it open.
+
+## Best practices
+
+- **Use the corner only for questions that can wait.** A dialog there is easy to miss.
+- **Check it on a phone.** The buttons are below each other there, with the main one on top.
+
+### Purpose
+
+### Buttons
+
+### Placement
+
+## Accessibility
+
+- People can always leave with the Escape key.
+- For a dangerous question, let the keyboard start on the safe button.
+- The icon isn't read out loud. Neither is a badge, unless it has a name. So the title must say it all.
+
+## Examples
+
+### Unsaved changes
+
+Change a field, then close the settings. The question only comes when something would get lost.
+
+<Sample isNarrow>
+  <ProjectSettings />
+</Sample>
+
+### A person leaves the team
+
+The dialog says what the person loses, and the page shows that it worked.
+
+<Sample>
+  <TeamMember />
+</Sample>
+
+## Related components
+
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+- [Popover](/components/popover): a small panel beside a button
+- [Toast](/components/toast): a short message that goes away by itself
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+XSmall is for a few words and one button. The title sits 4px closer to its text than the other parts do.
+
+On a window under 600px wide it leaves 16px at each side.
+
+### Picture and icon
+
+The picture is 240px high, and gives up height in a low window. The icon is 32px, on a round surface of 64px.
+
+A badge has three sizes, and stands alone. It is 64px, unless you choose another one.
+
+| Badge | Size |
+|-------|------|
+| **Medium** | 56px |
+| **Large** | 64px |
+| **XLarge** | 80px |
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Opening** | 200ms |
+| **Closing** | At once |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-dialog .superui-dialog__title',
+    Message: '.superui-dialog .superui-dialog__body',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+The title keeps its color in both types. Only the icon and the main button turn red.
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-dialog',
+    Danger: '.superui-dialog.superui-dialog--danger',
+  }}
+  columns={{
+    Background: 'background-color',
+    Text: 'color',
+    Icon: '.superui-dialog__icon => color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The title |
+| **Role** | An alert dialog. When people can use the page next to it, it is a dialog. |
+| **Description** | The text below the title |
+| **Icon** | Nothing |
+| **Badge** | Nothing, unless you give it a name |
+| **Picture** | Its text alternative, if it has one |
+| **Main button while it works** | That it is busy |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Titles
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+The title is the question. The main button repeats its verb.
 
-Status & changelog coming soon.
+## Message
+
+## Button labels
+
+Each button says what it does, like "Delete file" and "Keep it", not "Yes" and "No". See [Button](/components/button?tab=content).
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-```jsx
-import { Dialog } from '@arch-ui/components';
-
-<Dialog
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  title="Delete account?"
-  description="This action is permanent and cannot be undone."
-  confirmLabel="Delete"
-  onConfirm={handleDelete}
-/>
-```
-
-### Danger confirmation
-
-For destructive actions, use the `danger` variant to visually reinforce the severity.
-
-```jsx
-<Dialog
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  variant="danger"
-  title="Remove team member?"
-  description="They will lose access to all shared projects immediately."
-  confirmLabel="Remove"
-  cancelLabel="Keep"
-  onConfirm={handleRemove}
-/>
-```
-
----
-
-### Information dialog
-
-For non-destructive confirmations or acknowledgements.
-
-```jsx
-<Dialog
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  title="Terms updated"
-  description="We have updated our terms of service. Please review the changes."
-  confirmLabel="I understand"
-  onConfirm={() => setIsOpen(false)}
-/>
-```
-
----
-
-## Expected props
+## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isOpen` | `boolean` | `false` | Whether the dialog is visible. |
-| `onClose` | `() => void` | **required** | Called when the dialog is dismissed (overlay click, Escape key, or cancel). |
-| `title` | `string` | **required** | Dialog heading. |
-| `description` | `ReactNode` | -- | Supporting body text. |
-| `variant` | `'default' \| 'danger'` | `'default'` | Visual treatment. `'danger'` highlights the confirm button as destructive. |
-| `confirmLabel` | `string` | `'Confirm'` | Label for the primary action button. |
-| `cancelLabel` | `string` | `'Cancel'` | Label for the secondary (cancel) button. |
-| `onConfirm` | `() => void` | -- | Called when the user clicks the confirm button. |
-| `className` | `string` | -- | Additional CSS class names. |
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Cancel, Escape, or a click outside |
+| `onConfirm` | `() => void` | Required | The main button |
+| `title` | `string` | Required | The question |
+| `children` | `ReactNode` | | One or two sentences |
+| `confirmLabel`, `cancelLabel` | `string` | `'Confirm'`, `'Cancel'` | Words on the buttons |
+| `showCancel` | `boolean` | `true` | |
+| `alternativeLabel`, `onAlternative` | `string`, `() => void` | | The third button |
+| `isConfirmLoading` | `boolean` | `false` | Shows a spinner on the main button |
+| `variant` | `'default' \| 'danger'` | `'default'` | |
+| `illustration` | `ReactNode` | | A badge above the title: an SVG or an image |
+| `illustrationSize` | `'medium' \| 'large' \| 'xlarge'` | `'large'` | 56px, 64px or 80px |
+| `icon`, `picture` | `ReactNode` | | Above the title. A badge takes the place of the icon. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `placement` | `'center' \| 'top' \| 'bottom' \| 'top-start' \| 'top-end' \| 'bottom-start' \| 'bottom-end'` | `'center'` | `top` and `bottom` are in the middle of that edge |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
+| `initialFocus` | `'first' \| 'cancel' \| 'confirm' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
+| `className`, `ref` | | | Go to the panel |
 
----
+## Basic usage
+
+A button that asks before it deletes.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Dialog } from '@superuikit/components';
+import { DeleteIcon } from '@superuikit/icons/DeleteIcon';
+
+export function DeleteFile({ onDelete }: { onDelete: () => void }) {
+  const [isOpen, setIsOpen] = useState(false);
+  return (
+    <>
+      <Button kind="dangerSecondary" onClick={() => setIsOpen(true)}>Delete file</Button>
+      <Dialog
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        onConfirm={() => {
+          onDelete();
+          setIsOpen(false);
+        }}
+        variant="danger"
+        icon={<DeleteIcon />}
+        title="Delete this file?"
+        confirmLabel="Delete file"
+        cancelLabel="Keep it"
+      >
+        Everyone in the project loses access to it.
+      </Dialog>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always close it yourself in `onConfirm` and `onAlternative`. Only Cancel, Escape and a click outside call `onClose`.
+- Set `initialFocus="cancel"` when the text has a link and the question is dangerous. Without a link, Cancel has focus first anyway.
+- Always give a `picture` an `alt` text, or an empty one if it is decorative.
+- Never use `isBlocking={false}` for a question people must answer.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| One button | `showCancel={false}` |
+| Two buttons | Nothing extra |
+| Three buttons | `alternativeLabel` and `onAlternative` |
+| Danger | `variant="danger"` |
+
+### Dialog beside the page
+
+```tsx
+<Dialog
+  isOpen={isOpen}
+  onClose={close}
+  onConfirm={rate}
+  placement="bottom-end"
+  isBlocking={false}
+  size="small"
+  title="How was the video call?"
+  confirmLabel="Rate it"
+  cancelLabel="Not now"
+>
+  It takes a few seconds.
+</Dialog>
+```
+
+### Three ways out
+
+```tsx
+<Dialog
+  isOpen={isOpen}
+  onClose={close}
+  onConfirm={saveAndClose}
+  alternativeLabel="Don’t save"
+  onAlternative={closeWithoutSaving}
+  confirmLabel="Save"
+  title="Save your changes?"
+>
+  You changed the title and the due date.
+</Dialog>
+```
+
+### Dialog with a badge
+
+```tsx
+<Dialog
+  isOpen={isOpen}
+  onClose={close}
+  onConfirm={openAlbum}
+  illustration={<img src="/badges/gift.svg" alt="" />}
+  illustrationSize="xlarge"
+  title="Your album is ready"
+  confirmLabel="See the photos"
+/>
+```
+
+### Busy main button
+
+```tsx
+<Dialog isOpen={isOpen} onClose={close} onConfirm={publish} isConfirmLoading={isPublishing} title="Publish this page?" />
+```
 
 ## Keyboard interaction
 
-| Key | Behaviour |
-|---|---|
-| Escape | Closes the dialog (triggers `onClose`). |
-| Tab | Cycles focus within the dialog. Focus is trapped while open. |
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | Moves through the dialog, and starts again at the end. With `isBlocking={false}` it can leave. |
+| `Enter`, `Space` | Presses the button that has focus |
+| `Escape` | Calls `onClose` |
+| Arrow keys | Scroll a long text, once it has focus |
 
----
+## Accessibility implementation
 
-## Accessibility
+- It is an `alertdialog` with `aria-modal`. With `isBlocking={false}` it is a `dialog` without it.
+- The title names it, and the text describes it.
+- Focus stays inside, and goes back when it closes.
+- While the main button is busy, focus is on the dialog itself.
+- A long text with nothing to press inside gets a tab stop, so the keyboard can scroll it.
 
-- Uses the native `<dialog>` element or `role="alertdialog"` with `aria-modal="true"`.
-- Focus is moved into the dialog on open and trapped until closed.
-- On close, focus returns to the element that triggered the dialog.
-- The title is linked via `aria-labelledby` and the description via `aria-describedby`.
-- For destructive actions, the cancel button should receive initial focus rather than the confirm button, reducing accidental confirmations.
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- With `isBlocking={false}`, the dialog is at the end of the page for the keyboard. Focus goes there when it opens, unless you say `'none'`.
+- A screen reader doesn't say that a dialog with `'none'` has opened. Use [`announce`](/components/announcer) if people should know.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

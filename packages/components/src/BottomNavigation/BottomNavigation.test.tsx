@@ -42,7 +42,7 @@ describe('BottomNavigation — rendering', () => {
 
   it('applies a custom className', () => {
     render(<BottomNavigation items={items} className="custom" />);
-    expect(screen.getByRole('navigation')).toHaveClass('arch-bottom-navigation', 'custom');
+    expect(screen.getByRole('navigation')).toHaveClass('superui-bottom-navigation', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -58,12 +58,12 @@ describe('BottomNavigation — rendering', () => {
 describe('BottomNavigation — active item', () => {
   it('applies active class to the active item', () => {
     render(<BottomNavigation items={items} activeKey="home" />);
-    expect(screen.getByText('Home').closest('button')).toHaveClass('arch-bottom-navigation__item--active');
+    expect(screen.getByText('Home').closest('button')).toHaveClass('superui-bottom-navigation__item--active');
   });
 
   it('does not apply active class to inactive items', () => {
     render(<BottomNavigation items={items} activeKey="home" />);
-    expect(screen.getByText('Search').closest('button')).not.toHaveClass('arch-bottom-navigation__item--active');
+    expect(screen.getByText('Search').closest('button')).not.toHaveClass('superui-bottom-navigation__item--active');
   });
 
   it('sets aria-current="page" on the active item', () => {

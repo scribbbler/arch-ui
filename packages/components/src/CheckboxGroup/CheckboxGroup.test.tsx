@@ -3,7 +3,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { CheckboxGroup } from './CheckboxGroup';
-import { Checkbox } from '../Checkbox/Checkbox';
+import { Checkbox } from '../Checkbox';
+import { CheckboxV2 } from '../CheckboxV2';
 
 /* ─── Rendering ──────────────────────────────────────────────────────────────── */
 
@@ -44,9 +45,9 @@ describe('CheckboxGroup — rendering', () => {
     expect(screen.getByRole('group')).toHaveClass('custom-group');
   });
 
-  it('always applies the arch-checkbox-group class', () => {
+  it('always applies the superui-checkbox-group class', () => {
     render(<CheckboxGroup legend="Options" />);
-    expect(screen.getByRole('group')).toHaveClass('arch-checkbox-group');
+    expect(screen.getByRole('group')).toHaveClass('superui-checkbox-group');
   });
 
   it('forwards a ref to the fieldset element', () => {
@@ -62,16 +63,16 @@ describe('CheckboxGroup — rendering', () => {
 describe('CheckboxGroup — direction', () => {
   it('renders vertical layout by default', () => {
     const { container } = render(<CheckboxGroup legend="Options" />);
-    const items = container.querySelector('.arch-checkbox-group__items');
-    expect(items).not.toHaveClass('arch-checkbox-group__items--horizontal');
+    const items = container.querySelector('.superui-checkbox-group__items');
+    expect(items).not.toHaveClass('superui-checkbox-group__items--horizontal');
   });
 
   it('applies horizontal class when direction is horizontal', () => {
     const { container } = render(
       <CheckboxGroup legend="Options" direction="horizontal" />
     );
-    const items = container.querySelector('.arch-checkbox-group__items');
-    expect(items).toHaveClass('arch-checkbox-group__items--horizontal');
+    const items = container.querySelector('.superui-checkbox-group__items');
+    expect(items).toHaveClass('superui-checkbox-group__items--horizontal');
   });
 });
 
@@ -85,6 +86,17 @@ describe('CheckboxGroup — disabled propagation', () => {
       </CheckboxGroup>
     );
     expect(screen.getByRole('group')).toBeDisabled();
+  });
+
+  it('makes child checkboxes look disabled too', () => {
+    render(
+      <CheckboxGroup legend="Options" disabled>
+        <Checkbox onChange={vi.fn()}>Option A</Checkbox>
+        <CheckboxV2 onChange={vi.fn()} label="Option B" />
+      </CheckboxGroup>
+    );
+    expect(screen.getByText('Option A').closest('label')).toHaveClass('superui-checkbox--disabled');
+    expect(screen.getByText('Option B').closest('label')).toHaveClass('superui-checkbox-v2--disabled');
   });
 
   it('disables child checkboxes when group is disabled', () => {

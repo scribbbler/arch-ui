@@ -1,159 +1,322 @@
 ---
 sidebar_label: Phone input
 title: "Phone input"
-description: "A phone number input with a country code selector button and automatic dial code display."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+description: "A phone input is a field for a phone number, with the code of its country."
+keywords: [telephone input, phone number field, international phone, country code]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { PhoneInput } from '../../../../packages/components/src/PhoneInput';
 import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  DeliveryPhone,
+  GermanPhone,
+  IndianPhone,
+  NarrowDelivery,
+  NordicPhone,
+  phoneLoading,
+  phoneStates,
+  WideDelivery,
+} from '@site/src/samples/phone-input';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <PhoneInput value="" onChange={() => {}} country="US" placeholder="Phone number" />
-  </div>
-</div>
+<Sample isNarrow>
+  <DeliveryPhone />
+</Sample>
 
 **Common alternative names**
 
-Telephone input, phone number field, international phone
+Phone number field, telephone input, mobile number field
 
-Usage guidelines coming soon.
+## Anatomy
+
+A button with the country, and next to it the field for the number. A state icon at the end is optional.
+
+## Usage
+
+The first part shows the code of the country, and opens a list to search. The second part takes the number.
+
+### When to use
+
+- You want to call or text people who may live in different countries.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| Everybody has a number from one country | A phone input with only that country, as below |
+| You need a country, but no number | [Country picker](/components/country-picker) |
+
+### Use cases
+
+#### Limited list
+
+A short list is quicker.
+
+<Sample isNarrow>
+  <NordicPhone />
+</Sample>
+
+#### One country
+
+With one country there is no list at all, and the code just stands in front.
+
+<Sample isNarrow>
+  <IndianPhone />
+</Sample>
+
+## Behavior
+
+### States
+
+<NamedSamples columns={2} items={phoneStates} />
+
+The states are the same as those of an [input](/components/input). In a read-only field, the code has no arrow and can't be opened.
+
+### Loading
+
+A spinner, a check mark or a cross sits at the end of the number.
+
+<NamedSamples columns={2} items={phoneLoading} />
+
+### Width
+
+Both parts together are as wide as the space they are in. The list is as wide as the field.
+
+### Wrapping and truncation
+
+The number stays on one line, without spaces. In the list, a long name of a country goes to a second line.
+
+### Motion
+
+The arrow turns around when the list opens. If someone has asked their device to reduce motion, it changes at once.
+
+### Default country
+
+Choose the one most people are in, or the one from their address. People then only type their number.
+
+### Language
+
+Countries get their names in the language of your page. People still find one by its English name.
+
+<Sample isNarrow>
+  <GermanPhone />
+</Sample>
+
+## Best practices
+
+- **Don't be strict.** Numbers have different lengths in every country. If you have to be sure, send a code.
+- **Let people change the country at any time.** It keeps the number, so nobody has to type it again.
+
+## Accessibility
+
+- **Give it a label people can see.** The words inside the field go away when they type.
+- **The list works with a keyboard.** Type a name or a code, move with the arrows, and choose with Enter.
+
+## Examples
+
+The same delivery on two screens. On the wide one, the name and the number share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowDelivery />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideDelivery />
+</Sample>
+
+## Related components
+
+- [Input](/components/input): one line of text
+- [Country picker](/components/country-picker): a list of countries
+- [Input mask](/components/input-mask): adds spaces and dashes while people type
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The button with the code gets wider for a longer code, but never narrower than this:
+
+<SpecTable
+  label="Size"
+  rows={{
+    XSmall: '.superui-phone-input.superui-phone-input--xsmall',
+    Small: '.superui-phone-input.superui-phone-input--small',
+    Medium: '.superui-phone-input.superui-phone-input--medium',
+    Large: '.superui-phone-input.superui-phone-input--large',
+  }}
+  columns={{
+    'Narrowest country button': '.superui-phone-input__country-btn => min-inline-size',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    'List of countries': '.superui-phone-input__menu',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Arrow turning around** | 200ms |
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+The colors are those of [Input](/components/input?tab=specs), in every state.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, for both parts together |
+| **Country button** | The country and its code, such as "Country code US +1" |
+| **Number** | A field for a phone number, with the name of the label |
+| **Description** | The error, then the hint |
+| **List of countries** | A window called "Choose a country", with a search in it |
+| **Nothing found** | "No countries found", when no country fits the search |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Use the everyday word.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| MSISDN | Phone number |
+
+## Hints
+
+Say what you will do with the number. Many people don't like to give it.
+
+| Instead of | Write |
+|------------|-------|
+| Required for verification | We'll text you a code |
+
+## Error messages
+
+In an error, say what looks wrong.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | | Digits only. Going back to `undefined` clears the field. |
+| `defaultValue` | `string` | `''` | The number at the start |
+| `onChange` | `(digits: string) => void` | | |
+| `country` | `string` | | Two-letter code, such as `'GB'` |
+| `defaultCountry` | `string` | `'US'` | The country at the start. If `countries` has no `'US'`, it is the first of them. |
+| `onCountryChange` | `(country: string) => void` | | The number stays |
+| `countries` | `string[]` | All 243 | Only these. They show in the order of their names. |
+| `locale` | `string` | `lang` of the page | The language of the names, such as `'de'` |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `placeholder` | `string` | `labels.phoneNumber` | |
+| `error`, `positive`, `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
+| `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
+| `name`, `countryName` | `string` | | Send the digits and the country with a form |
+| `labels` | `Partial<PhoneInputLabels>` | | `countryMenu`, `searchCountries`, `countryList`, `noCountries`, `countryCode`, `phoneNumber`, `phoneNumberInput` |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | On the number |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the number |
 
-```jsx
-import { PhoneInput } from '@arch-ui/components';
+`COUNTRY_DIAL_CODES` gives the dial code for a two-letter code, such as `COUNTRY_DIAL_CODES.GB`.
 
-function Example() {
-  const [phone, setPhone] = React.useState('');
-  const [country, setCountry] = React.useState('US');
+## Basic usage
+
+The app keeps the number and the country apart, and puts them together when it saves.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { COUNTRY_DIAL_CODES, FormControl, FormLabel, PhoneInput } from '@superuikit/components';
+
+export function PhoneField({ onSave }: { onSave: (number: string) => void }) {
+  const [number, setNumber] = useState('');
+  const [country, setCountry] = useState('GB');
 
   return (
-    <PhoneInput
-      value={phone}
-      onChange={(v) => setPhone(v)}
-      country={country}
-      onCountryChange={(c) => setCountry(c)}
-    />
+    <FormControl id="phone">
+      <FormLabel>Phone number</FormLabel>
+      <PhoneInput value={number} onChange={setNumber} country={country} onCountryChange={setCountry} />
+      <button type="button" onClick={() => onSave(COUNTRY_DIAL_CODES[country] + number.replace(/^0/, ''))}>Save</button>
+    </FormControl>
   );
 }
 ```
 
-### Supported countries
+### Rules
 
-The component ships with dial codes for the following countries:
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Save the dial code and the number together, like `+447700900123`. In most countries, a first zero goes away. In Italy it stays.
+- Check the number on your server. This field only makes sure that there are digits.
+- With a `name`, a form receives the digits without the country. Add `countryName` to receive its two-letter code too.
+- The names follow the `lang` of the page. Translate the other words with `phoneInput` in the `locale` of `AppProvider`, or with `labels` for one field.
 
-| Code | Country | Dial code |
-|---|---|---|
-| US | United States | +1 |
-| CA | Canada | +1 |
-| GB | United Kingdom | +44 |
-| DE | Germany | +49 |
-| FR | France | +33 |
-| IN | India | +91 |
-| JP | Japan | +81 |
-| AU | Australia | +61 |
-| BR | Brazil | +55 |
-| CN | China | +86 |
+## Keyboard interaction
 
----
+| Key | Action |
+|-----|--------|
+| `Enter`, `Space`, `Up arrow` or `Down arrow`, on the code | Opens the list |
+| Letters or digits | Searches by name, short name like UK, or code |
+| `Up arrow`, `Down arrow`, `Home`, `End` | Moves in the list |
+| `Enter` | Chooses the country |
+| `Escape` | Closes the list |
+| `Tab` | Closes the list and goes to the number |
 
-## Sizes
+## Accessibility implementation
 
-| Size | Min height | Font scale |
-|---|---|---|
-| `mini` | 28px | Paragraph XSmall |
-| `compact` | 36px | Paragraph Small |
-| `default` | 48px | Paragraph Medium |
-| `large` | 56px | Paragraph Large |
+- Both parts are a `group` with the name of the label.
+- The code is a button, such as "Country code US +1". It opens a `dialog` with a search and a `listbox`. After a choice, focus goes back to it.
+- When the search finds nothing, screen readers say so.
+- The number has `type="tel"`, so phones show digits.
 
----
+## Related tokens
 
-## Props
+<TokenTable />
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `string` | `''` | Phone number value (digits only). |
-| `onChange` | `(value: string) => void` | `undefined` | Called when the phone number changes. Receives digits only. |
-| `country` | `string` | `'US'` | ISO 2-letter country code. |
-| `onCountryChange` | `(country: string) => void` | `undefined` | Called when the country code changes. |
-| `disabled` | `boolean` | `false` | Disables the entire component. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling height, padding, and font size. |
-| `error` | `boolean` | `false` | Shows an error border style on the input. |
-| `positive` | `boolean` | `false` | Shows a positive (success) border style on the input. |
-| `placeholder` | `string` | `'Phone number'` | Placeholder text for the phone number input. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the outer wrapper. |
+## Known limits
 
----
+- It doesn't put spaces in the number, and doesn't know how long it should be.
+- Names come from the browser, so they can differ a little between browsers. If it doesn't know a language, they are in English.
+- Places that share a code each have a row. A search for a code shows the chosen country first, then the main one.
+- An area code is part of the number. The Bahamas have +1, not +1 242.
 
-## Accessibility
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-- The root element uses `role="group"` with `aria-label="Phone number input"`.
-- The country button uses `aria-label` that includes the country code and dial code (e.g., "Country code US +1").
-- The phone input uses `aria-label="Phone number"` and `type="tel"` for proper mobile keyboard.
-- `inputMode="tel"` ensures the telephone keypad on mobile devices.
-- Error state sets `aria-invalid` on the input.
-- Focus is indicated with `color-border-focus` and a 2px outline.
-- The component is `forwardRef` compatible.
+## Status
 
----
+<ComponentStatus />
 
-## Best practices
+## Changelog
 
-**Do:**
-- Use PhoneInput for international phone number collection.
-- Pre-select the country based on the user's locale or shipping address.
-- Validate the phone number format on the server side since client validation varies by country.
-
-**Don't:**
-- Do not use PhoneInput for domestic-only phone numbers where the country is fixed -- use Input with `type="tel"` instead.
-- Do not store the dial code and number separately -- combine them for E.164 format storage.
-
----
-
-## Design tokens
-
-| Token | Role |
-|---|---|
-| `color-background-default` | Input background |
-| `color-border-default` | Default border |
-| `color-border-focus` | Focus border and outline |
-| `color-border-danger` | Error state border |
-| `color-border-success` | Positive state border |
-| `color-text-placeholder` | Placeholder text |
-| `color-background-disabled` | Disabled background |
-| `radius-component-md` | Input end corners |
-| `radius-none` | Input start corners (adjacent to button) |
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

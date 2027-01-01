@@ -1,204 +1,559 @@
 ---
 sidebar_label: Data table
 title: "Data table"
-description: "An enhanced table component with built-in sorting, filtering, row selection, and pagination."
-eyebrow: "DATA AND TABLES"
-status: "Draft"
+description: "A data table helps people find, sort and work with rows, even when there are thousands."
+keywords: [data grid, spreadsheet, sortable table, filter, bulk actions, pagination]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { DataTable } from '../../../../packages/components/src/DataTable';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Files, FilteredFiles, LoadingFiles, ManyFiles, NoFiles, Orders, SelectedFiles, SharedFiles, Visits } from '@site/src/samples/data-table';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <DataTable
-      columns={[
-        { key: 'name', title: 'Name', sortable: true },
-        { key: 'email', title: 'Email' },
-        { key: 'role', title: 'Role' },
-      ]}
-      data={[
-        { name: 'Alice Park', email: 'alice@example.com', role: 'Admin' },
-        { name: 'Bob Chen', email: 'bob@example.com', role: 'Editor' },
-        { name: 'Carol Diaz', email: 'carol@example.com', role: 'Viewer' },
-      ]}
-    />
-  </div>
-</div>
+<Sample>
+  <Files />
+</Sample>
 
 **Common alternative names**
 
-Grid, data grid, spreadsheet
+Data grid, sortable table, grid view
 
-Usage guidelines coming soon.
+## Anatomy
+
+From top to bottom: a search field and a filter button, the column headings with the rows under them, and the page controls. A bar with actions shows when rows are chosen.
+
+## Usage
+
+A data table helps people find the few rows they need, and do something with them.
+
+### When to use
+
+- People look for a few rows among many.
+- People put rows in their own order, or see only one kind.
+- People change many rows at once, like deleting ten files.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| Compare a few facts | [Table](/components/table) |
+| Pick one thing from a list | [List](/components/list) or [Select](/components/select) |
+| Look at pictures | A grid of [cards](/components/card) |
+
+### Use cases
+
+Start with the rows. Add one thing at a time.
+
+| People want to | Turn on |
+|----------------|---------|
+| Find one row they know | **Search** |
+| See the highest, newest, or first | **Sort** |
+| Keep only rows of one kind | **Filters** |
+| Change many rows at once | **Selection** |
+| Do something with one row | **Row actions** |
+| Compare columns that are far apart | **Pinned column** |
+
+#### Filters
+
+Open the filters below.
+
+<Sample>
+  <FilteredFiles />
+</Sample>
+
+- **Dates that come back,** like every Saturday, or all mornings.
+- **All except these,** when it's quicker to say what to leave out.
+- **Small bars above a range** show where most rows are, so people don't end up with nothing.
+
+#### Selection and actions
+
+<Sample>
+  <SelectedFiles />
+</Sample>
+
+Checking the box at the top selects the rows on this page. People then get a second step to select all pages.
+
+The last column has a [menu button](/components/menu) for each row. If the menus make a long table noisy, they can hide until people point at the row. They always show on a touch screen, and can be reached with the Tab key. If people don't know the table yet, keep them in view.
+
+#### Many rows
+
+This table has 10,000 rows. Give it a height, and it only draws the ones near what you see.
+
+<Sample>
+  <ManyFiles />
+</Sample>
+
+#### Many columns
+
+This table has 60 columns. It only draws the ones near what you see, so it stays quick. Pinned columns always stay.
+
+<Sample>
+  <Visits />
+</Sample>
+
+Most people don't need 60 columns. Ask first which ones they look at.
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Plain rows, with a thin line between them. |
+| **Hover** | A thin layer of color over the row or the column name under the mouse. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A blue ring in the column name, or around the control. When the table scrolls, its frame can have the ring. |
+| **Selected** | A checked box and a gray row. |
+| **Marked** | A strong bar at the start of the row, like the one that is open beside the table. |
+| **Match** | The words people searched for are bold and underlined. |
+
+#### Empty state
+
+"Nothing here yet" and "nothing matches" are different. The table writes the second one for you.
+
+<Sample>
+  <NoFiles />
+</Sample>
+
+### Loading
+
+Gray bars keep the place of the rows. You can also cover the rows with a short message while new ones load.
+
+<Sample>
+  <LoadingFiles />
+</Sample>
+
+### Width
+
+Names stay on one line, and only very long ones wrap. When there is no more room, the table scrolls inside its frame.
+
+Drag the edge of a column, or move it with the arrow keys. The first column stays in view.
+
+<Sample>
+  <SharedFiles />
+</Sample>
+
+### Wrapping and truncation
+
+Long text wraps, and the row gets taller. Numbers and dates stay on one line. After people change a width, a column name that is too long gets cut off.
+
+### Breakpoints
+
+On a phone, the table scrolls sideways in its frame. Pinned columns stay, unless they would fill most of it.
+
+### Pagination
+
+- **Pages** are best for most tables. People know where they are, and can come back.
+- **Scrolling** suits a log that people skim.
+- **Show more** suits a short list that sometimes gets long.
+
+## Best practices
+
+- **Repeat how many rows are selected** before you delete anything. Some can be out of sight.
+
+## Accessibility
+
+- **Name the table and its rows.** A checkbox is then read as "Select Report 1", not "Select".
+- **Results are read aloud** after a search, filter, or sort, like "12 of 340 rows".
+- **Find in the browser** misses rows that aren't drawn. Turn on search in a long table.
+
+## Examples
+
+The orders of one week on two screens.
+
+### Narrow
+
+Only the columns that people need while they pack.
+
+<Sample isPhone>
+  <Orders isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Orders />
+</Sample>
+
+## Related components
+
+- [Table](/components/table): rows and columns people read
+- [Table data](/components/table-data): sorts, filters and splits rows
+- [Pagination](/components/pagination): splits a long list into pages
+- [Long list](/components/long-list): keeps thousands of rows fast
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+{/* The row, the pictures and the table come from src/measurements/data-table.tsx. */}
+
+All sizes follow the density setting. The text in a row shares one line, and all lines are equally light.
+
+### Widths
+
+A name stays on one line up to 240px, and wraps when it is longer. With the arrow keys, the edge of a column moves 16px, and with Shift 64px.
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-data-table__thead .superui-data-table__th',
+    Cell: '.superui-data-table__td',
+    'Chosen row': '.superui-data-table__tbody .superui-data-table__tr.superui-data-table__tr--selected',
+    'Striped row': '.superui-data-table.superui-data-table--striped .superui-data-table__tr--even',
+    Caption: '.superui-data-table__caption',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Row, hover': '.superui-data-table__tbody .superui-data-table__tr:hover',
+    'Row, pressed': '.superui-data-table__tbody .superui-data-table__tr:active',
+    'Column name, hover': '.superui-data-table__sort-button:hover',
+    'Column name, pressed': '.superui-data-table__sort-button:active',
+    'Column name, focus': '.superui-data-table__sort-button:focus-visible',
+    'Found words': '.superui-data-table__match',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The line above the table |
+| **Role** | A table |
+| **Checkbox of a row** | "Select" and the name of the row, like "Select Report 1" |
+| **Checkbox at the top** | How many rows it selects, like "Select all 5 rows" |
+| **After a sort** | The column and the way, like "Sorted by File, up" |
+| **After a search or a filter** | How many rows are left, like "12 of 340 rows" |
+| **After a selection** | How many are selected, and how many of those are not shown |
+| **Edge of a column** | "Width of" and the name of the column |
+| **Bars above a range** | One sentence, like "From 1 to 10. Most are 4 to 6." |
+| **Rows that are loading** | "Loading rows." |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Column names
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Name columns with one or two words, and use the same words in the filters.
 
-Status & changelog coming soon.
+## Values
+
+Write what people would say, not what your data has.
+
+| Instead of | Write |
+|------------|-------|
+| Shared: true | Shared: Yes |
+
+## Action labels
+
+Say how many rows an action is about, right on its button.
+
+| Instead of | Write |
+|------------|-------|
+| Execute | Delete 3 files |
+
+## Empty states
+
+Say what is missing, and what people can do. "Nothing yet" needs other words than "nothing found".
+
+| Instead of | Write |
+|------------|-------|
+| No data | No files yet |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+### Table
 
-```jsx
-import { DataTable } from '@arch-ui/components';
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `columns` | `DataTableColumn[]` | Required | See below |
+| `data` | `Row[]` | Required | The rows |
+| `caption` | `string` | | Names the table, and shows above it |
+| `aria-label`, `aria-labelledby` | `string` | | Names it without a caption |
+| `lines` | `'horizontal' \| 'vertical' \| 'grid' \| 'none'` | `'horizontal'` | Lines between cells |
+| `size` | `'small' \| 'medium' \| 'large'` | `'small'` | Space in the cells |
+| `isStriped` | `boolean` | `false` | Tints every other row |
+| `maxHeight` | `string` | | The tallest it gets |
+| `isHeaderPinned` | `boolean` | `true` with `maxHeight` | Keeps the header in view |
+| `isWindowed` | `boolean` | `true` from 200 rows with `maxHeight` | Draws only the rows near what people see |
+| `isColumnWindowed` | `boolean` | `false` | Draws only the columns near what people see |
+| `resizable` | `boolean` | `false` | Lets people change column widths |
+| `columnWidths` | `Record<string, number>` | | Widths in pixels. Also `defaultColumnWidths` and `onColumnWidthsChange`. |
+| `labels` | `Partial<DataTableLabels>` | From `AppProvider`, or English | Replaces the built-in words, such as `emptyState` for a table without rows |
+| `paginationLabels` | `Partial<PaginationLabels>` | | Replaces the words of the page buttons. With two tables on a page, name the pages of each: `{ pagination: 'Pages of files' }`. |
+| `className`, `ref` | | | Go to the outer `<div>` |
 
-const columns = [
-  { key: 'name', header: 'Name', sortable: true },
-  { key: 'email', header: 'Email', sortable: true },
-  { key: 'role', header: 'Role', filterable: true },
+### Search and filters
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `sortable` | `boolean` | `false` | Lets people sort |
+| `isSearchable` | `boolean` | `false` | Adds a search field |
+| `sort` | `{ key, direction } \| null` | | Also `defaultSort` and `onSortChange` |
+| `search` | `string` | | Also `defaultSearch` and `onSearchChange` |
+| `filters` | `Record<string, TableFilter>` | | Also `defaultFilters` and `onFiltersChange`. See [Table data](/components/table-data?tab=code#a-filter). |
+| `locale` | `string` | `lang` of the page | The language to sort and write in |
+
+### Rows people select
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isSelectable` | `boolean` | `false` | Adds checkboxes |
+| `selectedIds` | `(string \| number)[]` | | Also `defaultSelectedIds` and `onSelectionChange` |
+| `getRowId` | `(row, index) => string \| number` | `row.id` | Names a row for your code |
+| `getRowName` | `(row) => string` | The row header | Names a row for people |
+| `canSelectRow` | `(row) => boolean` | All rows | Which rows can be selected |
+| `renderBulkActions` | `({ selectedIds, selectedRows, clearSelection }) => ReactNode` | | Actions for the selected rows |
+| `renderRowActions` | `(row) => ReactNode` | | Actions for one row |
+| `showRowActions` | `'always' \| 'hover'` | `'always'` | With `'hover'` they show when people point at the row or tab to it |
+| `markedRowId` | `string \| number` | | Points out one row, such as the open one |
+
+### Pagination and loading
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `pageSize` | `number` | | Rows on a page. Also `defaultPageSize` and `onPageSizeChange`. |
+| `page` | `number` | | The first is 1. Also `defaultPage` and `onPageChange`. |
+| `pageSizeOptions` | `number[]` | | Lets people choose the page size |
+| `isServerDriven` | `boolean` | `false` | Your server does the work |
+| `totalRows` | `number` | | How many rows match on the server |
+| `loading` | `boolean` | `false` | Covers the table while rows load |
+| `loadingRows` | `number` | | Shows placeholder rows instead of the cover |
+| `emptyMessage` | `string` | | Text when there is no data |
+| `emptyState` | `ReactNode` | | Replaces `emptyMessage` |
+| `onLoadMore`, `isLoadingMore` | `() => void`, `boolean` | | Adds a "Show more" button |
+
+### Column
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `key` | `string` | Required. The name of the value in a row. |
+| `title` | `string` | Required. The header. |
+| `type` | `'text' \| 'number' \| 'date' \| 'boolean' \| 'category'` | What it holds |
+| `sortable`, `isFilterable` | `boolean` | Lets people sort or filter by it |
+| `isSearchable` | `boolean` | Set `false` to leave it out of the search |
+| `isRowHeader` | `boolean` | Names the row |
+| `dateFilters` | `('weekday' \| 'month' \| 'quarter' \| 'half' \| 'year' \| 'time')[]` | More ways to filter a date than from day to day |
+| `canFilterExcept` | `boolean` | Adds "All except these" to its filter |
+| `filterBars` | `boolean \| { min, max, count }[]` | Small bars above a range of numbers. With `isServerDriven`, give them yourself. |
+| `isPinned` | `boolean` | Keeps it in view, and puts it first |
+| `align` | `'start' \| 'center' \| 'end'` | Numbers go to the end, others to the start |
+| `width`, `minWidth` | `string` | Such as `'200px'`. On the column with names, either one turns off the room for names of up to 240px. |
+| `render` | `(value, row) => ReactNode` | Draws the cell |
+| `format` | `(value, row) => string` | Writes the value. Search looks at this text. |
+| `getValue` | `(row) => unknown` | Reads the value, when it isn't `row[key]` |
+| `options` | `{ value, label }[]` | The categories to choose from |
+| `compare` | `(a, b) => number` | Your own order |
+
+## Basic usage
+
+Files that people can search, sort, filter and delete.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
+
+interface FileRow { id: number; name: string; folder: string; size: number; day: string }
+
+const columns: DataTableColumn<FileRow>[] = [
+  { key: 'name', title: 'File', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'folder', title: 'Folder', type: 'category', isFilterable: true },
+  { key: 'size', title: 'Size (MB)', type: 'number', sortable: true, isFilterable: true },
+  { key: 'day', title: 'Changed', type: 'date', sortable: true, isFilterable: true },
 ];
 
-const rows = [
-  { id: '1', name: 'Alice Park', email: 'alice@example.com', role: 'Admin' },
-  { id: '2', name: 'Bob Chen', email: 'bob@example.com', role: 'Editor' },
-  { id: '3', name: 'Carol Diaz', email: 'carol@example.com', role: 'Viewer' },
-];
+interface FilesProps { files: FileRow[]; onDelete: (ids: (string | number)[]) => void }
 
-function UserTable() {
+export function Files({ files, onDelete }: FilesProps) {
   return (
     <DataTable
-      caption="Team members"
+      caption="Files"
       columns={columns}
-      data={rows}
-      selectable
+      data={files}
+      sortable
+      isSearchable
+      isSelectable
+      defaultPageSize={20}
+      renderBulkActions={({ selectedIds }) => (
+        <Button kind="dangerSecondary" size="xsmall" onClick={() => onDelete(selectedIds)}>Delete</Button>
+      )}
     />
   );
 }
 ```
 
----
+### Rules
 
-## Expected props
+- Always set `caption` or `aria-label`, and `isRowHeader` on one column.
+- Set `type` on each column. It decides how values are sorted, filtered, and written.
+- Write `columns` outside the component, or in `useMemo`. Keep `data` the same between renders too.
+- Give each row an `id`, or pass `getRowId`.
+- Turn on `sortable` for the table and for each column people can sort.
+- With `maxHeight` and many rows, also set `isSearchable`.
+- With `isServerDriven`, set `options` on every category column you filter.
+- To hold a choice in your app, pass the value and its `on…Change`. To only set where it starts, pass `default…`.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `caption` | `string` | -- | Accessible description of the table. Required. |
-| `columns` | `ColumnDef[]` | -- | Column definitions controlling headers, sorting, and filtering. Required. |
-| `data` | `Row[]` | -- | Array of row objects. Each row should have a unique `id`. Required. |
-| `selectable` | `boolean` | `false` | When true, renders checkboxes for row selection. |
-| `onSelectionChange` | `(selectedIds: string[]) => void` | -- | Called when the selection changes. |
-| `sortable` | `boolean` | `false` | Global toggle for column sorting (individual columns can override). |
-| `paginated` | `boolean` | `false` | When true, renders a Pagination control below the table. |
-| `pageSize` | `number` | `10` | Number of rows per page when `paginated` is true. |
-| `emptyState` | `ReactNode` | -- | Content shown when data is empty. |
-| `className` | `string` | -- | Additional class names. |
+## Variants
 
-### ColumnDef
+| Name | Code |
+|------|------|
+| Search | `isSearchable` |
+| Sort | `sortable` |
+| Filters | `isFilterable` on a column |
+| Selection | `isSelectable` |
+| Bar with actions | `renderBulkActions` |
+| Row actions | `renderRowActions` |
+| Pinned column | `isPinned` on a column |
+| Only draw the columns near what you see | `isColumnWindowed` |
+| Marked row | `markedRowId` |
+| Pages | `defaultPageSize` |
+| Show more | `onLoadMore` |
 
-| Prop | Type | Description |
-|---|---|---|
-| `key` | `string` | The property name in the row object. |
-| `header` | `string` | Column header label. |
-| `sortable` | `boolean` | When true, the column header is clickable for sorting. |
-| `filterable` | `boolean` | When true, a filter control appears for this column. |
-| `width` | `string` | Optional fixed width (e.g., `'200px'`). |
-| `align` | `'start' \| 'center' \| 'end'` | Cell content alignment. |
-| `render` | `(value, row) => ReactNode` | Custom cell renderer. |
+### Server data
 
----
+Hold the choices yourself, and pass only the rows of this page.
 
-## Sorting
-
-Columns marked `sortable: true` render a clickable header. Clicking toggles between ascending, descending, and unsorted states. The current sort state is indicated by an arrow icon.
-
-```jsx
-const columns = [
-  { key: 'name', header: 'Name', sortable: true },
-  { key: 'created', header: 'Created', sortable: true },
-];
-```
-
----
-
-## Row selection
-
-When `selectable` is true, a checkbox column is prepended. A header checkbox toggles all rows. Selected row IDs are reported via `onSelectionChange`.
-
-```jsx
+```tsx
 <DataTable
-  caption="Select items"
+  caption="Files"
   columns={columns}
-  data={rows}
-  selectable
-  onSelectionChange={(ids) => console.log('Selected:', ids)}
+  data={result.rows}
+  totalRows={result.total}
+  isServerDriven
+  loading={isLoading}
+  loadingRows={20}
+  sortable
+  sort={sort}
+  onSortChange={setSort}
+  page={page}
+  onPageChange={setPage}
+  pageSize={20}
 />
 ```
 
----
+### Row actions on hover
 
-## Pagination
-
-Enable built-in pagination for large data sets. The Pagination component renders below the table.
-
-```jsx
+```tsx
 <DataTable
-  caption="Transactions"
+  caption="Files"
   columns={columns}
-  data={transactions}
-  paginated
-  pageSize={25}
+  data={files}
+  showRowActions="hover"
+  renderRowActions={(row) => (
+    <MenuButton
+      kind="tertiary"
+      size="xsmall"
+      shape="square"
+      showArrow={false}
+      aria-label={`More for ${row.name}`}
+      items={[{ label: 'Share' }]}
+      onItemSelect={() => share(row)}
+    >
+      <MoreHorizIcon />
+    </MenuButton>
+  )}
 />
 ```
 
----
+### Header that stays
 
-## Custom cell rendering
-
-Use the `render` function on a column definition to customise how cell values are displayed.
-
-```jsx
-const columns = [
-  { key: 'status', header: 'Status', render: (value) => <Badge>{value}</Badge> },
-];
+```tsx
+<DataTable caption="Stock" columns={columns} data={products} maxHeight="480px" />
 ```
 
----
+### No match for a search
 
-## Empty state
-
-Provide an `emptyState` node to display when the data array is empty.
-
-```jsx
+```tsx
 <DataTable
-  caption="Search results"
+  caption="Orders"
   columns={columns}
-  data={[]}
-  emptyState={<p>No results found. Try adjusting your filters.</p>}
+  data={orders}
+  isSearchable
+  search={search}
+  onSearchChange={setSearch}
+  labels={{ noMatchTitle: `No order for “${search}”` }}
 />
 ```
 
----
+## Keyboard interaction
 
-## Accessibility
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves through the search, the filters, the column names, the rows and the pages |
+| `Enter`, `Space` | Sorts by a column, or presses a button |
+| `Space` | Checks a box |
+| Arrow keys | Scroll a table that has focus |
+| `Left arrow`, `Right arrow` | Move the edge of a column. With `Shift`, in bigger steps |
+| `Home` | Makes the column as narrow as it goes |
+| `Escape` | Stops a drag |
 
-- Built on the base Table component, inheriting its semantic HTML structure and required `caption`.
-- Sortable column headers use `aria-sort` (`ascending`, `descending`, or `none`).
-- Row selection checkboxes have `aria-label` values such as "Select row Alice Park" and "Select all rows".
-- The header checkbox uses `aria-checked="mixed"` when some but not all rows are selected.
-- Pagination controls use the Pagination component's built-in ARIA attributes.
+## Accessibility implementation
+
+- It's a real `<table>`, so the reading keys of a screen reader work.
+- `aria-sort` is on the header cell. The button in it sorts.
+- With pages or many rows, `aria-rowcount` and `aria-rowindex` give the real numbers. With `isColumnWindowed`, so do `aria-colcount` and `aria-colindex`.
+- An edge is a separator. Left and Right move it 16px, and with Shift 64px. Home makes the column as narrow as it goes. Escape stops a drag.
+- When a bar, tag, or panel goes away, focus moves to a control that is still there.
+- When the table scrolls, its frame takes focus, so the arrow keys work.
+- Selected and marked rows have an outline or bar in high contrast mode.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- It sorts by one column at a time.
+- A date filter works in one way at a time, such as by weekday or by time.
+- Parts of a date and times follow the time zone of the reader.
+- With `isServerDriven`, there is no "Select all" for the other pages.
+- Pinned columns scroll along when they would fill more than 60% of the frame.
+- The last column has no edge to drag, because it takes the room that is left.
+- With `isColumnWindowed`, find in the browser misses columns that aren't drawn.
+- When only some rows are drawn, columns get their width from the first rows. Set `minWidth` when later rows are wider.
+- "Show more" is a button. Rows don't load by themselves at the end.
+- Built-in words are in English until you change them. Use `datatable` in the `locale` of `AppProvider` for every table, or `labels` for one.
+- **Height:** without `maxHeight`, the column names scroll away with the page.
+- **No rows at all:** the built-in text only says that there are none. Set `emptyState` or `emptyMessage` to say why, and what to do.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

@@ -7,7 +7,7 @@ export const definition = {
     type: 'object' as const,
     properties: {
       category: { type: 'string', description: 'Filter by category (e.g. "layout", "form", "feedback").' },
-      status: { type: 'string', description: 'Filter by status (e.g. "stable", "beta", "deprecated").' },
+      status: { type: 'string', description: 'Filter by status (e.g. "stable", "beta", "deprecated"). Before version 1, nothing is "stable".' },
     },
   },
 };

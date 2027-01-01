@@ -15,10 +15,10 @@ describe("Box", () => {
   });
 
   it("applies token CSS variables for padding", () => {
-    render(<Box padding="spacing-component-md">content</Box>);
+    render(<Box padding="spacing-component-medium">content</Box>);
     const el = screen.getByText("content");
     expect(el.style.getPropertyValue("--box-padding")).toBe(
-      "var(--spacing-component-md)",
+      "var(--spacing-component-medium)",
     );
   });
 
@@ -43,7 +43,7 @@ describe("Box", () => {
 
   it("applies className", () => {
     render(<Box className="custom">content</Box>);
-    expect(screen.getByText("content")).toHaveClass("arch-box", "custom");
+    expect(screen.getByText("content")).toHaveClass("superui-box", "custom");
   });
 
   it("passes axe accessibility check", async () => {

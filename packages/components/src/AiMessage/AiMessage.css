@@ -1,0 +1,348 @@
+/* AiMessage and AiLabel — Super UI component styles */
+
+/* ─── The word AI ────────────────────────────────────────────────────────────── */
+
+.superui-ai-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-inline-size: var(--size-media-xsmall);
+  min-block-size: var(--size-tag-xsmall);
+  padding-inline: var(--spacing-control-gap-small);
+  border-radius: var(--radius-component-small);
+  background-color: var(--ai-message-label-bg);
+  color: var(--ai-message-label-text);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+  font-weight: var(--typography-emphasis-strong);
+  white-space: nowrap;
+}
+
+/* ─── Message ────────────────────────────────────────────────────────────────── */
+
+.superui-ai-message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-component-medium);
+  min-inline-size: 0;
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  overflow-wrap: anywhere;
+}
+
+/* Focus comes here only when a button inside has gone. */
+.superui-ai-message:focus {
+  outline: none;
+}
+
+.superui-ai-message:focus-visible {
+  border-radius: var(--radius-component-medium);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-ai-message--person {
+  align-items: flex-end;
+  gap: var(--spacing-component-xsmall);
+  padding-inline-start: var(--spacing-container-gap-xlarge);
+}
+
+.superui-ai-message__name {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  max-inline-size: 100%;
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+/* ─── Content ────────────────────────────────────────────────────────────────── */
+
+.superui-ai-message__content {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+
+.superui-ai-message--ai .superui-ai-message__content {
+  inline-size: 100%;
+}
+
+.superui-ai-message--person .superui-ai-message__content {
+  box-sizing: border-box;
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+  border-radius: var(--ai-message-bubble-radius);
+  background-color: var(--ai-message-bubble-bg);
+}
+
+.superui-ai-message__content--plain {
+  white-space: pre-wrap;
+}
+
+/* Plain elements inside an answer. :where() counts as nothing, so a Super UI component
+   or your own class wins over these. */
+
+:where(.superui-ai-message__content) > * + * {
+  margin-block-start: var(--spacing-component-medium);
+}
+
+/* The page's own spacing for text doesn't count here. */
+:where(.superui-ai-message__content) > :is(p, h1, h2, h3, h4, h5, h6, ul, ol, pre, table, blockquote, hr) {
+  margin-block: 0;
+}
+
+:where(.superui-ai-message__content) > * + :is(p, ul, ol, pre, table, blockquote, hr) {
+  margin-block-start: var(--spacing-component-medium);
+}
+
+:where(.superui-ai-message__content) :is(p, h1, h2, h3, h4, h5, h6) {
+  /* Each paragraph finds its own direction. A list and a table keep one, so bullets and
+     columns stay in line. */
+  unicode-bidi: plaintext;
+}
+
+:where(.superui-ai-message__content) :is(h1, h2, h3, h4, h5, h6) {
+  font-size: var(--typography-scale-label-large-font-size);
+  line-height: var(--typography-scale-label-large-line-height);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+:where(.superui-ai-message__content) > * + :is(h1, h2, h3, h4, h5, h6) {
+  margin-block-start: var(--spacing-component-xlarge);
+}
+
+:where(.superui-ai-message__content) :is(ul, ol) {
+  padding-inline-start: var(--spacing-component-xlarge);
+}
+
+:where(.superui-ai-message__content) li > p {
+  margin-block: 0;
+}
+
+:where(.superui-ai-message__content) li + li,
+:where(.superui-ai-message__content) li > :is(ul, ol) {
+  margin-block-start: var(--spacing-component-xsmall);
+}
+
+:where(.superui-ai-message__content) a {
+  color: var(--color-text-link);
+  text-underline-position: under;
+}
+
+:where(.superui-ai-message__content) a:focus-visible {
+  border-radius: var(--radius-component-small);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+:where(.superui-ai-message__content) :is(code, pre) {
+  border-radius: var(--radius-component-small);
+  background-color: var(--ai-message-code-bg);
+  font-family: var(--typography-family-code);
+  font-size: var(--typography-scale-code-small-font-size);
+  line-height: var(--typography-scale-code-small-line-height);
+}
+
+:where(.superui-ai-message__content) code {
+  padding-inline: var(--spacing-component-xsmall);
+}
+
+/* Code reads from left to right in every language. A long line scrolls on its own. */
+.superui-ai-message__content :is(code, pre) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.superui-ai-message__content pre {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  text-align: start;
+}
+
+.superui-ai-message__content pre:focus-visible,
+.superui-ai-message__content table:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+:where(.superui-ai-message__content) pre {
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
+}
+
+:where(.superui-ai-message__content) pre code {
+  padding: 0;
+  background: none;
+}
+
+/* A wide table scrolls on its own too. */
+:where(.superui-ai-message__content) > table {
+  display: block;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  overflow-wrap: normal;
+}
+
+:where(.superui-ai-message__content) :is(td, th) {
+  padding: var(--spacing-cell-padding-y-small) var(--spacing-cell-padding-x);
+  padding-inline-start: 0;
+  border-block-end: var(--border-width-divider) solid var(--color-border-divider);
+  text-align: start;
+  vertical-align: top;
+}
+
+:where(.superui-ai-message__content) blockquote {
+  margin-inline: 0;
+  padding-inline-start: var(--spacing-component-large);
+  border-inline-start: var(--border-width-strong) solid var(--color-border-strong);
+}
+
+:where(.superui-ai-message__content) hr {
+  border: 0;
+  border-block-start: var(--border-width-divider) solid var(--color-border-divider);
+}
+
+:where(.superui-ai-message__content) img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* ─── Progress ───────────────────────────────────────────────────────────────── */
+
+.superui-ai-message__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-ai-message__dots {
+  display: inline-flex;
+  gap: var(--spacing-control-gap-small);
+}
+
+.superui-ai-message__dots > span {
+  inline-size: var(--size-mark-small);
+  block-size: var(--size-mark-small);
+  border-radius: var(--radius-component-full);
+  background-color: currentColor;
+  animation: superui-ai-message-dot calc(2 * var(--motion-semantic-duration-loop))
+    var(--motion-semantic-easing-default) infinite;
+}
+
+.superui-ai-message__dots > span:nth-child(2) {
+  animation-delay: var(--motion-semantic-delay-short);
+}
+
+.superui-ai-message__dots > span:nth-child(3) {
+  animation-delay: calc(2 * var(--motion-semantic-delay-short));
+}
+
+@keyframes superui-ai-message-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--opacity-faint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-ai-message__dots > span {
+    animation: none;
+  }
+}
+
+/* ─── Note ───────────────────────────────────────────────────────────────────── */
+
+.superui-ai-message__note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-ai-message__note-text {
+  flex: 1 1 0;
+  min-inline-size: min(var(--size-container-xxsmall), 100%);
+}
+
+.superui-ai-message__note-text:empty {
+  display: none;
+}
+
+.superui-ai-message--person .superui-ai-message__note-text,
+.superui-ai-message__note:not(:has(.superui-ai-message__note-icon)) .superui-ai-message__note-text {
+  flex: 0 1 auto;
+  min-inline-size: 0;
+}
+
+/* These need to be noticed, so they stand in a frame. */
+.superui-ai-message--ai:is(.superui-ai-message--failed, .superui-ai-message--unsure) .superui-ai-message__note {
+  padding: var(--spacing-component-medium);
+  border: var(--border-width-default) solid var(--color-border-divider);
+  border-radius: var(--radius-component-medium);
+  color: var(--color-text-default);
+}
+
+.superui-ai-message__note-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-icon-default);
+}
+
+.superui-ai-message__note-icon svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-ai-message--failed .superui-ai-message__note-icon {
+  color: var(--color-icon-danger);
+}
+
+.superui-ai-message--unsure .superui-ai-message__note-icon {
+  color: var(--color-icon-warning);
+}
+
+.superui-ai-message--person.superui-ai-message--failed .superui-ai-message__note {
+  color: var(--color-text-danger);
+}
+
+.superui-ai-message__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--spacing-control-gap);
+  inline-size: 100%;
+}
+
+/* ─── High contrast ──────────────────────────────────────────────────────────── */
+/* Fills are gone there, so these get an edge. */
+
+@media (forced-colors: active) {
+  .superui-ai-label,
+  .superui-ai-message--person .superui-ai-message__content,
+  .superui-ai-message__content pre {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+
+  .superui-ai-message__dots > span {
+    background-color: CanvasText;
+  }
+}

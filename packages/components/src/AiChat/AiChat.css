@@ -1,0 +1,276 @@
+/* AiChat, AiStart, AiIntro and AiLauncher — Super UI component styles */
+
+/* ─── Conversation ───────────────────────────────────────────────────────────── */
+
+.superui-ai-chat {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  block-size: 100%;
+  min-block-size: 0;
+  background-color: var(--color-background-default);
+  color: var(--color-text-default);
+}
+
+.superui-ai-chat__view {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-block-size: 0;
+  border-block-end: var(--border-width-divider) solid transparent;
+}
+
+/* A line shows that the text goes on behind it. High contrast mode always shows the line. */
+.superui-ai-chat__view--more {
+  border-block-end-color: var(--color-border-divider);
+}
+
+.superui-ai-chat__log {
+  flex: 1 1 0;
+  min-block-size: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* The space above a question when it stops at the top. */
+  scroll-padding-block: var(--spacing-component-large);
+  outline: none;
+}
+
+/* Inside, because the edges are cut off by whatever is around it. */
+.superui-ai-chat__log:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-ai-chat__content,
+.superui-ai-chat__prompt {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: calc(var(--ai-chat-width) + 2 * var(--spacing-layout-page-gutter));
+  margin-inline: auto;
+  padding-inline: var(--spacing-layout-page-gutter);
+}
+
+.superui-ai-chat__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-container-gap-large);
+  padding-block: var(--spacing-component-xlarge);
+}
+
+/* In the middle, or from the top when there is no room. */
+.superui-ai-chat__content--start {
+  min-block-size: 100%;
+}
+
+.superui-ai-chat__content--start > * {
+  margin-block: auto;
+}
+
+.superui-ai-chat__prompt {
+  flex-shrink: 0;
+  padding-block: var(--spacing-component-small) var(--spacing-component-large);
+}
+
+/* Two classes, to win over Button. */
+.superui-ai-chat .superui-ai-chat__jump {
+  position: absolute;
+  inset-block-end: var(--spacing-component-small);
+  inset-inline: 0;
+  inline-size: max-content;
+  margin-inline: auto;
+  border: var(--border-width-default) solid var(--color-border-divider);
+  background-color: var(--color-surface-overlay);
+  box-shadow: var(--shadow-component-medium);
+}
+
+/* A low window, such as above an on-screen keyboard. */
+@media (height < 400px) {
+  .superui-ai-chat__content {
+    padding-block: var(--spacing-component-medium);
+  }
+
+  .superui-ai-chat__prompt {
+    padding-block: var(--spacing-component-xsmall) var(--spacing-component-small);
+  }
+}
+
+/* ─── Start screen ───────────────────────────────────────────────────────────── */
+
+.superui-ai-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-large);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+/* Two classes, to win over EmptyState. */
+.superui-ai-start .superui-ai-start__words {
+  padding: 0;
+}
+
+.superui-ai-start .superui-ai-start__suggestions {
+  max-inline-size: var(--size-container-medium);
+  margin-block-start: var(--spacing-component-small);
+}
+
+/* ─── First-time introduction ────────────────────────────────────────────────── */
+
+.superui-ai-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-component-large);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--ai-chat-width);
+  padding: var(--spacing-container-padding-large);
+  border-radius: var(--radius-component-large);
+  background-color: var(--ai-chat-intro-bg);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  overflow-wrap: anywhere;
+}
+
+.superui-ai-intro__title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--spacing-component-small);
+}
+
+.superui-ai-intro__lists {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-large) var(--spacing-component-xlarge);
+  inline-size: 100%;
+}
+
+.superui-ai-intro__list {
+  flex: 1 1 var(--size-container-xsmall);
+  min-inline-size: 0;
+}
+
+.superui-ai-intro .superui-ai-intro__heading {
+  margin-block-end: var(--spacing-component-small);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-ai-intro__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-component-small);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-ai-intro .superui-ai-intro__item {
+  margin: 0;
+  display: flex;
+  gap: var(--spacing-control-gap);
+}
+
+.superui-ai-intro__icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-ai-intro__more {
+  color: var(--color-text-subtle);
+}
+
+/* ─── Ways in ────────────────────────────────────────────────────────────────── */
+
+.superui-ai-launcher {
+  max-inline-size: 100%;
+}
+
+.superui-ai-launcher__words {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+}
+
+.superui-ai-launcher--field {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-medium);
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: var(--size-control-large);
+  margin: 0;
+  padding: var(--spacing-component-small) var(--spacing-component-large);
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-border-control);
+  border-radius: var(--radius-component-large);
+  background-color: var(--color-field-bg);
+  color: var(--color-text-default);
+  font-family: inherit;
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+}
+
+.superui-ai-launcher__text {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-ai-launcher__icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-ai-launcher__icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .superui-ai-launcher--field:hover:not(:disabled) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-ai-launcher--field:active:not(:disabled) {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
+}
+
+.superui-ai-launcher--field:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-ai-launcher--field:disabled {
+  border-color: var(--color-border-disabled);
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ─── High contrast ──────────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-ai-intro {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+
+  .superui-ai-launcher--field:disabled {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

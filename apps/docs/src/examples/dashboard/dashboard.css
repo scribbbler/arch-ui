@@ -1,0 +1,25 @@
+/* What the dashboard needs next to Super UI. Every value is a token. */
+
+/* AppShell hides its side menu on a narrow screen. This bar, with a menu button, takes its place. */
+@media (width >= 768px) {
+  .travel-phone-bar {
+    display: none;
+  }
+}
+
+/* A conversation has a fixed height, so that its messages scroll and the field stays in view. */
+.travel-inbox {
+  display: flex;
+  flex-direction: column;
+  block-size: var(--size-container-medium);
+}
+
+/* Every day is equally wide, however long the name of a guest is. */
+.travel-calendar.superui-table {
+  table-layout: fixed;
+  min-inline-size: var(--size-container-xlarge);
+}
+
+.travel-calendar.superui-table tr > :first-child {
+  inline-size: var(--size-column-small);
+}

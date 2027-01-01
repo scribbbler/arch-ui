@@ -1,0 +1,36 @@
+{
+  "shadow": {
+    "component": {
+      "small": {
+        "$value": "{shadow.dark-small}",
+        "$type": "shadow"
+      },
+      "medium": {
+        "$value": "{shadow.dark-medium}",
+        "$type": "shadow"
+      },
+      "large": {
+        "$value": "{shadow.dark-large}",
+        "$type": "shadow"
+      }
+    },
+    "floating": {
+      "small": {
+        "$value": "{shadow.dark-edge-small}",
+        "$type": "shadow"
+      },
+      "large": {
+        "$value": "{shadow.dark-edge-large}",
+        "$type": "shadow"
+      }
+    },
+    "overlay": {
+      "$value": "{shadow.dark-edge-xlarge}",
+      "$type": "shadow"
+    },
+    "sheet": {
+      "$value": "{shadow.dark-edge-above}",
+      "$type": "shadow"
+    }
+  }
+}

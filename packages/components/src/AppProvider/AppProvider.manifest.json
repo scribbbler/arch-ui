@@ -1,0 +1,56 @@
+{
+  "name": "AppProvider",
+  "version": "1.0.0",
+  "description": "One wrapper around an app. It sets the theme, accent, density and words, and keeps layers in order.",
+  "status": "beta",
+  "accessibility": {
+    "role": "none",
+    "keyboardInteraction": [],
+    "ariaAttributes": [],
+    "notes": [
+      "It adds no role. In development, the console says when text in the theme has a contrast under 4.5:1.",
+      "It does not set the language or direction of the page. Set lang and dir on the html element."
+    ]
+  },
+  "props": {
+    "theme": {
+      "type": "Theme",
+      "default": "LightTheme",
+      "description": "Colors, fonts and corners, from createTheme."
+    },
+    "accent": {
+      "type": "'black' | 'blue' | 'purple' | 'magenta' | 'teal' | 'green' | string",
+      "description": "Color of main actions, selected things, links and focus rings. Without it, black."
+    },
+    "density": {
+      "type": "'comfortable' | 'compact'",
+      "description": "Compact makes controls and gaps smaller. Without it, comfortable."
+    },
+    "locale": {
+      "type": "PartialLocale",
+      "description": "Your words for the built-in ones, in every component, also those only screen readers say. Those you leave out stay in English. The type Locale lists them all, and en_US has them in English."
+    },
+    "applyToRoot": {
+      "type": "boolean",
+      "default": true,
+      "description": "Styles the whole page, also what is outside the app. Set it to false for one part of a page."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Your app."
+    }
+  },
+  "usage": {
+    "do": [
+      "Put one AppProvider around the whole app.",
+      "Use a ThemeProvider inside it for one section with another look.",
+      "If a server makes the page, also write data-theme, data-accent and data-density on the html element, with the same values, and the class superui-theme. Otherwise people first see a light page with black buttons.",
+      "Values you write on the html element stay there when the app goes away. If only one part of a site has this look, use applyToRoot={false} there."
+    ],
+    "dont": [
+      "Do not put an AppProvider in another one.",
+      "Do not make a new theme object in every render. Create it once, outside the component."
+    ]
+  },
+  "tokens": []
+}

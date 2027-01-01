@@ -1,4 +1,7 @@
 import React, { forwardRef, ElementType, ComponentPropsWithRef } from 'react';
+import { getOwnColorStyle, OWN_COLORS_PRESSABLE_CLASS, useOwnColorCheck, type OwnColors } from '../own-colors/ownColors';
+import type { Accent } from '../Theme';
+import '../page-styles/pageStyles.css';
 import './Button.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -12,10 +15,10 @@ export type ButtonKind =
   | 'dangerSecondary'
   | 'dangerTertiary';
 
-export type ButtonSize = 'mini' | 'compact' | 'default' | 'large';
+export type ButtonSize = 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge';
 export type ButtonShape = 'default' | 'pill' | 'round' | 'circle' | 'square';
 
-/** Enum-like constants matching Base Web exports. */
+/** Enum-like constants for button props. */
 export const KIND = {
   primary: 'primary',
   secondary: 'secondary',
@@ -27,14 +30,16 @@ export const KIND = {
 } as const;
 
 export const SIZE = {
-  mini: 'mini',
-  compact: 'compact',
-  default: 'default',
+  xxsmall: 'xxsmall',
+  xsmall: 'xsmall',
+  small: 'small',
+  medium: 'medium',
   large: 'large',
+  xlarge: 'xlarge',
 } as const;
 
 export const SHAPE = {
-  default: 'default',
+  medium: 'medium',
   pill: 'pill',
   round: 'round',
   circle: 'circle',
@@ -53,11 +58,14 @@ type PolymorphicRef<E extends ElementType> = ComponentPropsWithRef<E>['ref'];
 export interface BaseButtonProps {
   /** Visual style. Defaults to 'primary'. */
   kind?: ButtonKind;
-  /** Size. Defaults to 'default'. */
+  /** Size. 'xxsmall' is for tight tools used with a mouse, 'xlarge' for screens seen from afar. Defaults to 'medium'. */
   size?: ButtonSize;
   /** Shape of the button. Defaults to 'default'. */
   shape?: ButtonShape;
-  /** Indicates that the button is selected (for toggle button groups). */
+  /**
+   * For a button that turns something on and off. Screen readers say whether it is on, so give
+   * `false` too when it's off. Leave it out for every other button.
+   */
   isSelected?: boolean;
   /** Disables the button. */
   disabled?: boolean;
@@ -69,6 +77,21 @@ export interface BaseButtonProps {
   startEnhancer?: React.ReactNode;
   /** A helper rendered at the end of the button. */
   endEnhancer?: React.ReactNode;
+  /**
+   * Puts a solid background and a soft edge behind the button, for use on a photo or a map.
+   */
+  hasBackground?: boolean;
+  /**
+   * Your own background and text color for this one button, instead of those of `kind`. For every
+   * button in a brand color, set the accent of the theme.
+   */
+  colors?: OwnColors;
+  /**
+   * An accent color for this one button: a full color for `primary`, a soft one for `secondary`,
+   * and colored words for the quiet kinds. `true` takes the accent of the theme around it, and a
+   * name another one. 'black' makes a neutral button in a colored section. The danger kinds stay red.
+   */
+  accent?: Accent | true;
   /** Stretches button to 100% container width. */
   fullWidth?: boolean;
   /** HTML button type. Defaults to 'button'. */
@@ -93,20 +116,22 @@ export type ButtonProps<E extends ElementType = 'button'> = BaseButtonProps & {
 /* ─── Kind → CSS class mapping ───────────────────────────────────────────────── */
 
 const kindClassMap: Record<ButtonKind, string> = {
-  primary: 'arch-button--primary',
-  secondary: 'arch-button--secondary',
-  tertiary: 'arch-button--tertiary',
-  minimal: 'arch-button--minimal',
-  dangerPrimary: 'arch-button--danger-primary',
-  dangerSecondary: 'arch-button--danger-secondary',
-  dangerTertiary: 'arch-button--danger-tertiary',
+  primary: 'superui-button--primary',
+  secondary: 'superui-button--secondary',
+  tertiary: 'superui-button--tertiary',
+  minimal: 'superui-button--minimal',
+  dangerPrimary: 'superui-button--danger-primary',
+  dangerSecondary: 'superui-button--danger-secondary',
+  dangerTertiary: 'superui-button--danger-tertiary',
 };
 
 const sizeClassMap: Record<ButtonSize, string> = {
-  mini: 'arch-button--mini',
-  compact: 'arch-button--compact',
-  default: 'arch-button--default',
-  large: 'arch-button--large',
+  xxsmall: 'superui-button--xxsmall',
+  xsmall: 'superui-button--xsmall',
+  small: 'superui-button--small',
+  medium: 'superui-button--medium',
+  large: 'superui-button--large',
+  xlarge: 'superui-button--xlarge',
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -123,7 +148,7 @@ type ButtonComponent = <E extends ElementType = 'button'>(
  * while keeping the visual style.
  *
  * @example
- * <Button kind="primary" size="default" onClick={handleSave}>Save</Button>
+ * <Button kind="primary" size="medium" onClick={handleSave}>Save</Button>
  * <Button as="a" href="/profile" kind="tertiary">View profile</Button>
  * <Button isLoading loadingText="Saving…">Save</Button>
  */
@@ -131,14 +156,17 @@ const Button = forwardRef(function Button(
   {
     as,
     kind = 'primary',
-    size = 'default',
+    size = 'medium',
     shape = 'default',
-    isSelected = false,
+    isSelected,
     disabled = false,
     isLoading = false,
     loadingText,
     startEnhancer,
     endEnhancer,
+    hasBackground = false,
+    colors,
+    accent,
     fullWidth = false,
     type = 'button',
     className,
@@ -150,15 +178,19 @@ const Button = forwardRef(function Button(
 ) {
   const Tag = (as ?? 'button') as ElementType;
   const isDisabled = disabled || isLoading;
+  const rootRef = useOwnColorCheck('Button', colors, ref);
 
   const classes = [
-    'arch-button',
+    'superui-button',
     kindClassMap[kind],
     sizeClassMap[size],
-    shape !== 'default' && `arch-button--shape-${shape}`,
-    isSelected && 'arch-button--selected',
-    isLoading && 'arch-button--loading',
-    fullWidth && 'arch-button--full-width',
+    shape !== 'default' && `superui-button--shape-${shape}`,
+    isSelected && 'superui-button--selected',
+    isLoading && 'superui-button--loading',
+    hasBackground && 'superui-button--on-photo',
+    accent && 'superui-button--accent',
+    colors && `superui-button--own-colors ${OWN_COLORS_PRESSABLE_CLASS}`,
+    fullWidth && 'superui-button--full-width',
     className,
   ]
     .filter(Boolean)
@@ -169,41 +201,60 @@ const Button = forwardRef(function Button(
 
   const label = isLoading && loadingText ? loadingText : children;
 
+  /* The attribute would take the focus away from the button that people just pressed, so while
+     it loads, only assistive technology hears that it is disabled, and its click is stopped. */
+  const isDisabledElement = isDisabled && (Tag !== 'button' || !disabled);
+  const elementProps: Record<string, unknown> = { ...rest };
+
+  /* Without an address, no key, menu or assistive technology can follow the link. The role
+     and the tab stop came with the address, so set them here. A component such as a router
+     link may need its address, so that one keeps it, and only its click is stopped. */
+  if (isDisabledElement && typeof Tag === 'string' && elementProps.href !== undefined) {
+    delete elementProps.href;
+    elementProps.role ??= 'link';
+    elementProps.tabIndex ??= 0;
+  }
+
+  /* Pressing Enter on a link or in a form is a click too, and so is a press by assistive technology. */
+  const stopClick = (event: React.MouseEvent) => event.preventDefault();
+
   return (
     <Tag
-      {...rest}
-      ref={ref}
+      {...elementProps}
+      ref={rootRef}
       type={typeAttr}
       className={classes}
-      disabled={Tag === 'button' ? isDisabled : undefined}
-      aria-disabled={Tag !== 'button' && isDisabled ? true : undefined}
+      style={getOwnColorStyle(colors, elementProps.style as React.CSSProperties)}
+      disabled={Tag === 'button' ? disabled : undefined}
+      aria-disabled={isDisabledElement ? true : undefined}
       aria-busy={isLoading ? true : undefined}
-      aria-pressed={isSelected ? true : undefined}
-      onClick={isDisabled ? undefined : onClick}
+      data-own-accent={typeof accent === 'string' ? accent : undefined}
+      aria-pressed={isSelected ?? elementProps['aria-pressed']}
+      onClick={isDisabledElement ? stopClick : isDisabled ? undefined : onClick}
     >
       {isLoading ? (
         <>
           <span
-            className="arch-button__spinner"
+            className="superui-button__spinner"
             role="presentation"
             aria-hidden="true"
           />
           {label && (
-            <span className="arch-button__label">{label}</span>
+            <span className="superui-button__label">{label}</span>
           )}
         </>
       ) : (
         <>
           {startEnhancer && (
-            <span className="arch-button__enhancer arch-button__enhancer--start" aria-hidden="true">
+            <span className="superui-button__enhancer superui-button__enhancer--start" aria-hidden="true">
               {startEnhancer}
             </span>
           )}
           {label && (
-            <span className="arch-button__label">{label}</span>
+            <span className="superui-button__label">{label}</span>
           )}
           {endEnhancer && (
-            <span className="arch-button__enhancer arch-button__enhancer--end" aria-hidden="true">
+            <span className="superui-button__enhancer superui-button__enhancer--end" aria-hidden="true">
               {endEnhancer}
             </span>
           )}

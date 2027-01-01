@@ -1,0 +1,16 @@
+{
+  "header-navigation": {
+    "padding-x": {
+      "$value": "{spacing.container.padding-large}",
+      "$type": "dimension"
+    },
+    "padding-y": {
+      "$value": "{spacing.container.padding-small}",
+      "$type": "dimension"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    }
+  }
+}

@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Input, FormControl, FormLabel, FormHelperText, FormErrorMessage } from '@arch-ui/components';
+import { Input, FormControl, FormLabel, FormHelperText, FormErrorMessage } from '@superuikit/components';
+import { SearchIcon } from '@superuikit/icons/SearchIcon';
 
 const meta = {
   title: 'Input and Selection/Input',
   component: Input,
   args: {
     placeholder: 'Enter text…',
-    size: 'md',
+    size: 'medium',
     type: 'text',
   },
   render: (args) => (
@@ -21,9 +22,9 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SizeSmall: Story = { args: { size: 'sm', placeholder: 'Small input' } };
-export const SizeMedium: Story = { args: { size: 'md', placeholder: 'Medium input' } };
-export const SizeLarge: Story = { args: { size: 'lg', placeholder: 'Large input' } };
+export const SizeSmall: Story = { args: { size: 'small', placeholder: 'Small input' } };
+export const SizeMedium: Story = { args: { size: 'medium', placeholder: 'Medium input' } };
+export const SizeLarge: Story = { args: { size: 'large', placeholder: 'Large input' } };
 
 export const Disabled: Story = {
   render: (args) => (
@@ -69,14 +70,8 @@ export const ReadOnly: Story = {
   args: { readOnly: true, value: 'Read-only value' },
 };
 
-const SearchIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-    <path d="M11.5 7a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Zm-.82 4.74a6 6 0 1 1 1.06-1.06l3.04 3.04a.75.75 0 1 1-1.06 1.06l-3.04-3.04Z" />
-  </svg>
-);
-
 export const WithLeftElement: Story = {
-  args: { leftElement: <SearchIcon />, placeholder: 'Search…' },
+  args: { leftElement: <SearchIcon size={16} />, placeholder: 'Search…' },
 };
 
 export const WithRightElement: Story = {
@@ -96,4 +91,9 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+export const Clearable: Story = { args: { clearable: true, defaultValue: 'Invoices' } };
+export const ShowPassword: Story = {
+  args: { type: 'password', revealable: true, defaultValue: 'sunny-day-9' },
 };

@@ -1,23 +1,36 @@
-import React, { forwardRef } from 'react';
-import { useFormControl } from '../FormControl/index';
+import React, { forwardRef, useCallback, useId, useRef } from 'react';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { useField } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
+import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useWords } from '../Locale/useWords';
+import { SELECT_WORDS } from './Select.labels';
 import './Select.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type SelectSize = 'xs' | 'sm' | 'md' | 'lg';
+export type SelectSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface SelectProps
   extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
-  /** Size variant controlling height, padding, and font size. Defaults to 'md'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: SelectSize;
-  /** Inserts a disabled empty-value option as a placeholder prompt. */
+  /** Inserts a disabled empty-value option as a prompt. Selected until the user chooses, unless value or defaultValue is set. */
   placeholder?: string;
   /** Enables multi-select listbox mode. */
   multiple?: boolean;
   /** Disables the select. Also picked up from nearest FormControl context. */
   disabled?: boolean;
+  /**
+   * People can read and reach the select, but not change it. Also picked up from nearest
+   * FormControl context.
+   */
+  readOnly?: boolean;
   /** Puts the select into an error visual state. Also triggered by FormControl invalid. */
   isError?: boolean;
   /** Shows a positive (success/valid) border style. */
@@ -34,7 +47,17 @@ export interface SelectProps
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
+  /** Said to people who use a screen reader, while the field is loading. Defaults to 'Loading'. */
+  loadingLabel?: string;
 }
+
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -64,94 +87,118 @@ export interface SelectProps
  */
 const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
   {
-    size = 'md',
+    size = 'medium',
     placeholder,
     multiple = false,
     disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
     isError = false,
-    positive = false,
+    positive: positiveProp = false,
     children,
     className,
     complete = false,
     incomplete = false,
     loading = false,
     preloading = false,
+    loadingLabel,
     id: idProp,
     'aria-describedby': ariaDescribedByProp,
     'aria-invalid': ariaInvalidProp,
+    onKeyDown,
     ...rest
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
-
-  const ctx = useFormControl();
-
-  /* Merge props with context — explicit props take priority */
-  const id = idProp ?? ctx.id ?? undefined;
-  const disabled = disabledProp ?? ctx.disabled;
-  const required = rest.required ?? ctx.required;
-  const invalid =
-    ariaInvalidProp !== undefined
-      ? ariaInvalidProp
-      : isError || ctx.invalid || undefined;
-
-  /* Build aria-describedby from context ids when inside a FormControl */
-  const describedByParts: string[] = [];
-  if (ariaDescribedByProp) {
-    describedByParts.push(ariaDescribedByProp as string);
-  } else if (ctx.id) {
-    if (ctx.invalid || isError) describedByParts.push(`${ctx.id}-error`);
-    describedByParts.push(`${ctx.id}-helper`);
-  }
+  const internalRef = useRef<HTMLSelectElement | null>(null);
+  const setRef = useCallback(
+    (node: HTMLSelectElement | null) => {
+      internalRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref]
+  );
+  useFieldFocus(internalRef);
+  useFormReset(internalRef, () => {
+    /* The browser chooses what it had at first, and React doesn't notice. */
+    if (!internalRef.current || rest.value === undefined) return;
+    const chosen = [rest.value].flat().map(String);
+    for (const option of internalRef.current.options) option.selected = chosen.includes(option.value);
+  });
+  const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    positive: positiveProp,
+    invalid: ariaInvalidProp ?? (isError || undefined),
+    'aria-label': rest['aria-label'],
+    'aria-labelledby': rest['aria-labelledby'],
+    'aria-describedby': ariaDescribedByProp,
+  });
+  const words = useWords('select', SELECT_WORDS, { loading: loadingLabel });
+  const loadingId = useId();
   const ariaDescribedBy =
-    describedByParts.length > 0 ? describedByParts.join(' ') : undefined;
+    [describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined;
+
+  /* A native select has no read-only state. The stylesheet stops the pointer, and this stops
+     the keys that open the list or choose from it. */
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLSelectElement>) => {
+    if (readOnly && event.key !== 'Tab' && !event.metaKey && !event.ctrlKey) event.preventDefault();
+    onKeyDown?.(event);
+  };
 
   /* Determine trailing icon: loading > complete > incomplete */
   let trailingIcon: React.ReactNode = null;
   if (loading) {
-    trailingIcon = <Spinner size="xs" />;
+    trailingIcon = <Spinner size="xsmall" />;
   } else if (complete) {
-    trailingIcon = (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-      </svg>
-    );
+    trailingIcon = <CheckCircleIcon filled />;
   } else if (incomplete) {
-    trailingIcon = (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
-      </svg>
-    );
+    trailingIcon = <CancelIcon filled />;
   }
 
   const wrapperClasses = [
-    'arch-select-wrapper',
-    complete && 'arch-select-wrapper--complete',
-    incomplete && 'arch-select-wrapper--incomplete',
-    loading && 'arch-select-wrapper--loading',
+    'superui-select-wrapper',
+    trailingIcon && 'superui-select-wrapper--has-icon',
+    complete && 'superui-select-wrapper--complete',
+    incomplete && 'superui-select-wrapper--incomplete',
+    loading && 'superui-select-wrapper--loading',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const selectClasses = [
-    'arch-select',
-    `arch-select--${size}`,
-    invalid ? 'arch-select--error' : '',
-    positive && !invalid ? 'arch-select--positive' : '',
+    'superui-select',
+    `superui-select--${size}`,
+    invalid ? 'superui-select--error' : '',
+    positive ? 'superui-select--positive' : '',
+    readOnly && !disabled ? 'superui-select--readonly' : '',
   ]
     .filter(Boolean)
     .join(' ');
+
+  /* Without this, the browser skips the disabled placeholder and picks the first
+     real option, so a form could submit a value nobody chose. */
+  const startsOnPlaceholder =
+    placeholder && !multiple && rest.value === undefined && rest.defaultValue === undefined;
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
+  }
 
   return (
     <div className={wrapperClasses}>
       <select
         {...rest}
-        ref={ref}
+        {...(startsOnPlaceholder && { defaultValue: '' })}
+        ref={setRef}
         id={id}
         disabled={disabled}
         multiple={multiple}
@@ -159,7 +206,9 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
         aria-required={required ? true : undefined}
         aria-invalid={invalid ? true : undefined}
         aria-disabled={disabled ? true : undefined}
+        aria-readonly={readOnly ? true : undefined}
         aria-describedby={ariaDescribedBy}
+        onKeyDown={handleKeyDown}
         className={selectClasses}
       >
         {placeholder && (
@@ -169,9 +218,15 @@ const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
         )}
         {children}
       </select>
+      {!multiple && <KeyboardArrowDownIcon className="superui-select__chevron" />}
       {trailingIcon && (
-        <span className="arch-select__trailing-icon" aria-hidden="true">
+        <span className="superui-select__trailing-icon" aria-hidden="true">
           {trailingIcon}
+        </span>
+      )}
+      {loading && (
+        <span id={loadingId}>
+          <VisuallyHidden>{words.loading}</VisuallyHidden>
         </span>
       )}
     </div>

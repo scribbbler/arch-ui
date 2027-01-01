@@ -1,0 +1,12 @@
+/* Hidden on screen, but still there for screen readers. */
+.superui-announcer {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: var(--border-width-default);
+  block-size: var(--border-width-default);
+  overflow: hidden;
+  clip-path: inset(50%);
+  /* Keeps the words apart. Some screen readers run them together when they wrap. */
+  white-space: nowrap;
+}

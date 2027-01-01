@@ -1,23 +1,9 @@
-/* Dialog — arch-ui component styles
+/* Dialog — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
-
-/* ─── Overlay ──────────────────────────────────────────────────────────────── */
-
-.arch-dialog-overlay {
-  position: fixed;
-  inset: 0;
-  background-color: var(--color-background-overlay);
-  animation: arch-dialog-overlay-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
-}
-
-@keyframes arch-dialog-overlay-enter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
 /* ─── Wrapper ───────────────────────────────────────────────────────────────── */
 
-.arch-dialog-wrapper {
+.superui-dialog-wrapper {
   position: fixed;
   inset: 0;
   z-index: var(--z-semantic-modal);
@@ -26,159 +12,278 @@
   justify-content: center;
 }
 
+/* Lets presses through to the page. */
+.superui-dialog-wrapper--beside {
+  pointer-events: none;
+}
+
+.superui-dialog-wrapper--beside .superui-dialog {
+  pointer-events: auto;
+}
+
 /* ─── Panel ─────────────────────────────────────────────────────────────────── */
 
-.arch-dialog {
+.superui-dialog {
   position: fixed;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
   z-index: var(--z-semantic-modal);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background-color: var(--color-background-default);
-  color: var(--color-text-default);
-  border-radius: var(--radius-component-lg);
-  box-shadow: var(--shadow-shallow-below);
-  border: none;
-  overflow: hidden;
+  gap: var(--dialog-gap);
+  box-sizing: border-box;
+  inline-size: var(--dialog-width);
+  max-inline-size: calc(100% - 2 * var(--spacing-container-padding-medium));
+  max-block-size: calc(100% - 2 * var(--dialog-edge));
+  padding: var(--dialog-padding);
+  overflow: auto;
   outline: none;
-  max-block-size: calc(100vh - var(--spacing-80));
-  max-inline-size: calc(100% - var(--spacing-80));
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
   transform: translate(-50%, -50%);
-  animation: arch-dialog-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+  border-radius: var(--dialog-radius);
+  background-color: var(--dialog-bg);
+  box-shadow: var(--dialog-shadow);
+  color: var(--color-text-default);
+  animation: superui-dialog-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
 }
 
-.arch-dialog:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+/* The transform always moves left, so start from the left edge here too. */
+.superui-dialog:dir(rtl) {
+  inset-inline: auto 50%;
 }
 
-/* ─── Sizes ────────────────────────────────────────────────────────────────── */
+.superui-dialog:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
 
-.arch-dialog--xs { inline-size: 30rem; }
-.arch-dialog--sm { inline-size: 40rem; }
-.arch-dialog--md { inline-size: 50rem; }
-.arch-dialog--lg { inline-size: 100%; }
-
-@keyframes arch-dialog-enter {
+@keyframes superui-dialog-enter {
   from {
     opacity: 0;
-    transform: translate(-50%, calc(-50% + var(--spacing-16)));
-  }
-  to {
-    opacity: 1;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, calc(-50% + var(--spacing-component-large)));
   }
 }
 
-@media (max-width: 599px) {
-  .arch-dialog {
-    inline-size: calc(100% - var(--spacing-32));
-    max-inline-size: none;
-    inset-block-start: auto;
-    inset-block-end: var(--spacing-16);
-    inset-inline-start: 50%;
+@media (width < 600px) {
+  .superui-dialog {
+    inset-block: auto var(--spacing-container-padding-medium);
     transform: translateX(-50%);
-    animation: arch-dialog-enter-mobile var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+    animation-name: superui-dialog-enter-mobile;
   }
 
-  @keyframes arch-dialog-enter-mobile {
+  @keyframes superui-dialog-enter-mobile {
     from {
       opacity: 0;
-      transform: translateX(-50%) translateY(var(--spacing-16));
-    }
-    to {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+      transform: translateX(-50%) translateY(var(--spacing-component-large));
     }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-dialog {
-    animation: none;
-  }
-
-  .arch-dialog-overlay {
+  .superui-dialog {
     animation: none;
   }
 }
 
-/* ─── Scroll container ─────────────────────────────────────────────────────── */
+/* ─── Sizes ─────────────────────────────────────────────────────────────────── */
 
-.arch-dialog__scroll {
-  flex: 1;
-  overflow-y: auto;
-  position: relative;
-  inline-size: 100%;
+.superui-dialog.superui-dialog--xsmall {
+  inline-size: var(--dialog-width-xsmall);
 }
 
-/* ─── Heading ──────────────────────────────────────────────────────────────── */
+.superui-dialog.superui-dialog--small {
+  inline-size: var(--dialog-width-small);
+}
 
-.arch-dialog__title {
-  position: sticky;
-  inset-block-start: 0;
-  padding-block-start: var(--spacing-24);
-  padding-inline: var(--spacing-24);
-  background-color: var(--color-background-default);
-  font-size: var(--typography-scale-heading-medium-font-size);
-  font-weight: var(--typography-scale-heading-medium-font-weight);
-  line-height: var(--typography-scale-heading-medium-line-height);
-  color: var(--color-text-default);
-  margin: 0;
+.superui-dialog.superui-dialog--large {
+  inline-size: var(--dialog-width-large);
+}
+
+/* ─── Corners ───────────────────────────────────────────────────────────────── */
+/* These outrank the centering above, also in right-to-left pages. */
+
+.superui-dialog.superui-dialog--corner.superui-dialog--top-start {
+  inset-block: var(--spacing-container-padding-large) auto;
+  inset-inline: var(--spacing-container-padding-large) auto;
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+.superui-dialog.superui-dialog--corner.superui-dialog--top-end {
+  inset-block: var(--spacing-container-padding-large) auto;
+  inset-inline: auto var(--spacing-container-padding-large);
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+.superui-dialog.superui-dialog--corner.superui-dialog--bottom-start {
+  inset-block: auto var(--spacing-container-padding-large);
+  inset-inline: var(--spacing-container-padding-large) auto;
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+.superui-dialog.superui-dialog--corner.superui-dialog--bottom-end {
+  inset-block: auto var(--spacing-container-padding-large);
+  inset-inline: auto var(--spacing-container-padding-large);
+  transform: none;
+  animation-name: superui-dialog-enter-corner;
+}
+
+@media (width < 600px) {
+  .superui-dialog.superui-dialog--corner[class] {
+    inset-inline: var(--spacing-container-padding-medium);
+    inline-size: auto;
+    max-inline-size: none;
+  }
+}
+
+@keyframes superui-dialog-enter-corner {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-component-large));
+  }
+}
+
+/* ─── Middle of the top or the bottom ────────────────────────────────────────── */
+
+.superui-dialog.superui-dialog--edge.superui-dialog--top {
+  inset-block: var(--spacing-container-padding-large) auto;
+  transform: translateX(-50%);
+  animation-name: superui-dialog-enter-edge;
+}
+
+.superui-dialog.superui-dialog--edge.superui-dialog--bottom {
+  inset-block: auto var(--spacing-container-padding-large);
+  transform: translateX(-50%);
+  animation-name: superui-dialog-enter-edge;
+}
+
+@keyframes superui-dialog-enter-edge {
+  from {
+    opacity: 0;
+    transform: translate(-50%, var(--spacing-component-large));
+  }
+}
+
+/* ─── Picture and icon ──────────────────────────────────────────────────────── */
+
+/* From edge to edge, so it goes over the padding of the panel. */
+.superui-dialog__picture {
+  /* In a low window the picture gives up its height long before the text has to scroll. */
+  flex: 0 1000 var(--dialog-picture-height);
+  min-block-size: 0;
+  margin-block-start: calc(-1 * var(--dialog-padding));
+  margin-inline: calc(-1 * var(--dialog-padding));
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  border-start-start-radius: var(--dialog-radius);
+  border-start-end-radius: var(--dialog-radius);
 }
 
-@media (max-width: 599px) {
-  .arch-dialog__title {
-    padding-inline: var(--spacing-16);
-  }
+.superui-dialog__picture > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.superui-dialog__icon {
+  display: flex;
+  flex-shrink: 0;
+  margin-block-end: var(--dialog-gap);
+}
+
+.superui-dialog__illustration {
+  margin-block-end: var(--dialog-gap);
+}
+
+/* On a round surface, so a thin icon isn't lost at the top. */
+.superui-dialog__icon:has(> svg) {
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--dialog-icon-surface-size);
+  block-size: var(--dialog-icon-surface-size);
+  border-radius: var(--radius-component-full);
+  /* Not the subtle background: in dark that is the color of the panel. */
+  background-color: var(--color-action-secondary);
+}
+
+.superui-dialog--danger .superui-dialog__icon:has(> svg) {
+  background-color: var(--color-feedback-danger-bg);
+}
+
+.superui-dialog__icon > svg {
+  inline-size: var(--dialog-icon-size);
+  block-size: var(--dialog-icon-size);
+}
+
+.superui-dialog--danger .superui-dialog__icon {
+  color: var(--color-text-danger);
+}
+
+/* ─── Title ─────────────────────────────────────────────────────────────────── */
+
+.superui-dialog__title {
+  flex-shrink: 0;
+  margin: 0;
+  /* Closer to its text than the other parts are to each other. */
+  margin-block-end: calc(-1 * var(--spacing-component-xsmall));
+  font-family: var(--typography-family-heading);
+  font-size: var(--typography-scale-heading-small-font-size);
+  font-weight: var(--typography-scale-heading-small-font-weight);
+  line-height: var(--typography-scale-heading-small-line-height);
+  overflow-wrap: anywhere;
 }
 
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
-.arch-dialog__body {
-  margin-block-start: var(--spacing-8);
-  margin-block-end: var(--spacing-24);
-  padding-inline: var(--spacing-24);
-  font-size: var(--typography-scale-paragraph-large-font-size);
-  line-height: var(--typography-scale-paragraph-large-line-height);
-  color: var(--color-text-default);
+/* It scrolls, so it clips. The extra room keeps the focus ring of a full-width field whole. */
+.superui-dialog__body {
+  --superui-dialog-ring-room: calc(var(--border-width-focus) + var(--spacing-focus-offset));
+
+  margin: calc(-1 * var(--superui-dialog-ring-room));
+  padding: var(--superui-dialog-ring-room);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-@media (max-width: 599px) {
-  .arch-dialog__body {
-    padding-inline: var(--spacing-16);
+.superui-dialog__body:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* Too short a window to scroll the body alone, so the whole dialog scrolls. */
+@media (max-height: 400px) {
+  .superui-dialog__body {
+    flex-shrink: 0;
+    overflow-y: visible;
   }
 }
 
 /* ─── Footer ────────────────────────────────────────────────────────────────── */
 
-.arch-dialog__footer {
+.superui-dialog__footer {
   display: flex;
-  align-items: center;
+  flex-shrink: 0;
+  flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--spacing-12);
-  padding-inline: var(--spacing-24);
-  padding-block-end: var(--spacing-24);
+  gap: var(--spacing-control-gap);
+  padding-block-start: var(--dialog-gap);
 }
 
-/* ─── Buttons ───────────────────────────────────────────────────────────────── */
-
-.arch-dialog__cancel:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+@media (width < 600px) {
+  .superui-dialog__footer {
+    flex-direction: column-reverse;
+  }
 }
 
-.arch-dialog__confirm:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
-}
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the edge of the dialog needs a line. */
 
-.arch-dialog__confirm--danger {
-  background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+@media (forced-colors: active) {
+  .superui-dialog:where(:not(:focus-visible)) {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

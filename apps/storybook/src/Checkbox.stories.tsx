@@ -4,7 +4,8 @@ import {
   Checkbox,
   FormControl,
   FormErrorMessage,
-} from '@arch-ui/components';
+  Stack,
+} from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Checkbox',
@@ -52,11 +53,11 @@ export const ErrorState: Story = {
     (Story) => (
       <FormControl id="checkbox-error" invalid>
         <Story />
-        <FormErrorMessage>You must accept the terms.</FormErrorMessage>
+        <FormErrorMessage>Accept the terms to go on.</FormErrorMessage>
       </FormControl>
     ),
   ],
-  args: { isError: true, children: 'You must accept the terms' },
+  args: { isError: true, children: 'I accept the terms' },
 };
 
 /* ─── Label Placement ────────────────────────────────────────────────────────── */
@@ -81,4 +82,19 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+export const KeepsItsOwnValue: Story = {
+  args: { checked: undefined, defaultChecked: true, children: 'Send me a copy' },
+};
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  render: () => (
+    <Stack>
+      <Checkbox>Email</Checkbox>
+      <Checkbox>Phone</Checkbox>
+      <Checkbox>Post</Checkbox>
+    </Stack>
+  ),
 };

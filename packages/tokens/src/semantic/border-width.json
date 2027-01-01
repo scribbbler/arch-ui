@@ -1,8 +1,26 @@
 {
   "border": {
     "width": {
-      "default": { "$value": "{border.width.thin}", "$type": "dimension" },
-      "strong": { "$value": "{border.width.medium}", "$type": "dimension" }
+      "default": {
+        "$value": "{border.width.thin}",
+        "$type": "dimension"
+      },
+      "strong": {
+        "$value": "{border.width.medium}",
+        "$type": "dimension"
+      },
+      "focus": {
+        "$value": "{border.width.medium}",
+        "$type": "dimension"
+      },
+      "divider": {
+        "$value": "{border.width.thin}",
+        "$type": "dimension"
+      },
+      "control": {
+        "$value": "{border.width.thin}",
+        "$type": "dimension"
+      }
     }
   }
 }

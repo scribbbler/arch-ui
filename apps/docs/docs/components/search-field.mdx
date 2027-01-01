@@ -1,0 +1,266 @@
+---
+sidebar_label: Search field
+title: "Search field"
+description: "A search field is a place to type what you are looking for, with a button to start over."
+keywords: [search box, search bar, find, filter]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  FileSearch,
+  NarrowSearch,
+  searchStates,
+  SlowSearch,
+  WideSearch,
+} from '@site/src/samples/search-field';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isNarrow>
+  <FileSearch />
+</Sample>
+
+**Common alternative names**
+
+Search box, search bar, search input, filter field
+
+## Anatomy
+
+An [input](/components/input) with a magnifying glass at the start and a Clear button at the end.
+
+## Usage
+
+People type what they look for, and see what fits. The magnifying glass says what it is for, and one press empties it.
+
+### When to use
+
+- People look through many things, such as products, people or help pages.
+- They know a word that is in the name of what they want.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| People pick one answer in a form | [Combobox](/components/combobox) |
+| People search in a menu | [Menu](/components/menu), which has its own search |
+| There are fewer than about ten things | No search. Show them all. |
+
+## Behavior
+
+### States
+
+<NamedSamples columns={2} items={searchStates} />
+
+The states are the same as those of an [input](/components/input). The Clear button only shows when there is text.
+
+### Loading
+
+Show that it is working, and keep the old results until the new ones are there.
+
+<Sample isNarrow>
+  <SlowSearch />
+</Sample>
+
+### Width
+
+A search field is as wide as the space it is in. On a wide screen, give it a limit, so it doesn't look like a bar.
+
+### Wrapping and truncation
+
+What people type stays on one line. When it is too long, its end is cut off.
+
+### Touch targets
+
+Use the medium size or larger on phones. The Clear button is small, so leave some space around the field.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
+
+### Results while typing
+
+It feels quick when the list is already on the page. Say how many there are.
+
+### Saved search
+
+When people open a result and come back, their search should still be there.
+
+## Best practices
+
+- **Say what each one searches** when there are two on a page.
+- **Read more about [empty pages](/components/empty-state)**, such as a search that finds nothing.
+
+## Accessibility
+
+- **Give it a name of its own,** like "Search files". People who use a screen reader can jump straight to it.
+- **Say how many results there are** in words that a screen reader picks up, not only in the list. [Announcer](/components/announcer) helps with that.
+
+## Examples
+
+The same files on two screens. On the wide one, the title and the search share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSearch />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSearch />
+</Sample>
+
+## Related components
+
+- [Input](/components/input): one line of text
+- [Combobox](/components/combobox): a list people can search by typing
+- [Select](/components/select): one choice from a list
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+It has the sizes of [Input](/components/input). In compact density, both icons sit 12px from the edge.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+The colors are those of [Input](/components/input?tab=specs), in every state.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Search area** | A place on the page that people can jump to, with the name of the field |
+| **Name** | What it searches, such as "Search files" |
+| **Role** | A search field |
+| **Value** | What people typed |
+| **Clear button** | "Clear the search" |
+| **Loading** | "Searching", at the end of the description |
+| **Number of results** | Nothing. Add a line of text that says it. |
+| **Magnifying glass** | Nothing |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Labels
+
+Name what people can search, such as products or people.
+
+| Instead of | Write |
+|------------|-------|
+| Search... | Search files |
+| Enter keyword | Search by name or date |
+
+## Nothing found
+
+When nothing fits, repeat what they typed. They may spot a mistake. Then offer a way on: "No file called Holidays. See all files."
+
+| Instead of | Write |
+|------------|-------|
+| 0 results found | No file called Holidays |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | | The text, kept by your app |
+| `defaultValue` | `string` | | The text at the start |
+| `onChange` | `(event) => void` | | For every letter |
+| `onSearch` | `(text: string) => void` | | With Enter, and with `''` when the field becomes empty. Without the spaces around it. |
+| `placeholder` | `string` | The `aria-label`, or `'Search'` | |
+| `isLandmark` | `boolean` | `true` | Lets screen readers jump to it |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | 28, 36, 48 or 56px high |
+| `loading` | `boolean` | `false` | A spinner at the end |
+| `rightElement` | `ReactNode` | | Something at the end, such as a shortcut |
+| `disabled`, `readOnly` | `boolean` | From `FormControl` | |
+| `preloading` | `boolean` | `false` | A gray shape in its place |
+| `labels` | `Partial<SearchFieldLabels>` | | `search`, `clear`, `loading` |
+| `className` | `string` | | On the element around it |
+| `ref` | `Ref` | | Points to the input |
+
+It also takes the other props of [Input](/components/input) and of an HTML input.
+
+## Basic usage
+
+A list that gets shorter while people type. The line above it says how many are left.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { SearchField } from '@superuikit/components';
+
+export function FileSearch({ files }: { files: string[] }) {
+  const [text, setText] = useState('');
+  const found = files.filter((name) => name.toLowerCase().includes(text.trim().toLowerCase()));
+  return (
+    <>
+      <SearchField aria-label="Search files" value={text} onChange={(event) => setText(event.target.value)} />
+      <p role="status">{found.length} files</p>
+      <ul>{found.map((name) => <li key={name}>{name}</li>)}</ul>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Always say what it searches, with `aria-label` or a `FormLabel`.
+- Use `onChange` for results while people type, and `onSearch` for results after Enter.
+- Set `isLandmark={false}` for a search inside something else, like a list in a panel.
+- Use a `role="status"` for the number of results. The field doesn't know it.
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter` | Searches |
+| `Escape` | Empties the field. A dialog around it stays open. |
+
+## Accessibility implementation
+
+- The field is a `searchbox` in an element with `role="search"`. Both have the same name.
+- On a phone, the Enter key says that it searches.
+
+## Related tokens
+
+It uses the tokens of [Input](/components/input?tab=code#related-tokens).
+
+## Known limits
+
+- It doesn't wait between letters. If each one asks a server, add a short pause.
+- It shows no list of its own. For suggestions below the field, use [Combobox](/components/combobox).
+- In a form, Enter also sends the form, as in every field.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

@@ -1,18 +1,28 @@
 import React, { forwardRef } from 'react';
+import { asIs, createLayoutVars, tokenVar, type Responsive } from '../responsive/responsive';
 import './FlexGrid.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export interface FlexGridProps {
-  /** FlexGridItem children. */
+export interface FlexGridProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className'> {
+  /** How many items next to each other. Then any children work, and `span` does nothing. */
+  columns?: Responsive<number>;
+  /**
+   * Spacing token for the space between items, in both directions, and none around them.
+   * With `columns`, defaults to 16px.
+   */
+  gap?: Responsive<string>;
+  /** Stretches the items in the last row, so no space is left. Needs `columns`. */
+  isLastRowFilled?: boolean;
+  /** The items. Without `columns`, each is a FlexGridItem. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
   className?: string;
 }
 
-export interface FlexGridItemProps {
+export interface FlexGridItemProps extends Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'className'> {
   /** Column span from 1 to 12. Defaults to 12 (full width). */
-  span?: number;
+  span?: Responsive<number>;
   /** Content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -28,17 +38,12 @@ export interface FlexGridItemProps {
  * as a fraction of 12 columns.
  */
 const FlexGridItem = forwardRef<HTMLDivElement, FlexGridItemProps>(
-  function FlexGridItem({ span = 12, children, className }, ref) {
-    const classes = ['arch-flex-grid__item', className]
-      .filter(Boolean)
-      .join(' ');
-
-    const style = {
-      '--arch-flex-grid-item-span': String(span),
-    } as React.CSSProperties;
+  function FlexGridItem({ span = 12, children, className, style, ...rest }, ref) {
+    const vars = createLayoutVars();
+    vars.set('--superui-flex-grid-item-span', span, asIs, '12');
 
     return (
-      <div ref={ref} className={classes} style={style}>
+      <div {...rest} ref={ref} className={vars.className('superui-flex-grid__item', className)} style={vars.style(style)}>
         {children}
       </div>
     );
@@ -66,15 +71,28 @@ FlexGridItem.displayName = 'FlexGridItem';
  *   <FlexGridItem span={4}>Third</FlexGridItem>
  *   <FlexGridItem span={4}>Third</FlexGridItem>
  * </FlexGrid>
+ *
+ * @example
+ * <FlexGrid columns={{ base: 1, medium: 2, xlarge: 4 }}>
+ *   {classes.map((item) => <ClassCard key={item.id} {...item} />)}
+ * </FlexGrid>
  */
 const FlexGrid = forwardRef<HTMLDivElement, FlexGridProps>(
-  function FlexGrid({ children, className }, ref) {
-    const classes = ['arch-flex-grid', className]
-      .filter(Boolean)
-      .join(' ');
+  function FlexGrid({ columns, gap, isLastRowFilled = false, children, className, style, ...rest }, ref) {
+    const vars = createLayoutVars();
+    vars.set('--superui-flex-grid-columns', columns, asIs, '1');
+    vars.set('--superui-flex-grid-gap', gap, tokenVar, '0px');
+    const hasColumns = columns !== undefined;
+    const classes = vars.className(
+      'superui-flex-grid',
+      (hasColumns || gap !== undefined) && 'superui-flex-grid--even',
+      hasColumns && 'superui-flex-grid--columns',
+      hasColumns && isLastRowFilled && 'superui-flex-grid--filled',
+      className
+    );
 
     return (
-      <div ref={ref} className={classes}>
+      <div {...rest} ref={ref} className={classes} style={vars.style(style)}>
         {children}
       </div>
     );

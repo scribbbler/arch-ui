@@ -41,47 +41,59 @@ describe('Checkbox — rendering', () => {
 /* ─── States via CSS classes ─────────────────────────────────────────────────── */
 
 describe('Checkbox — state classes', () => {
-  it('applies arch-checkbox--checked class when checked', () => {
+  it('applies superui-checkbox--checked class when checked', () => {
     const { container } = render(
       <Checkbox checked onChange={vi.fn()}>Checked</Checkbox>
     );
-    expect(container.firstChild).toHaveClass('arch-checkbox--checked');
+    expect(container.firstChild).toHaveClass('superui-checkbox--checked');
   });
 
-  it('does not apply arch-checkbox--checked when unchecked', () => {
+  it('does not apply superui-checkbox--checked when unchecked', () => {
     const { container } = render(
       <Checkbox checked={false} onChange={vi.fn()}>Unchecked</Checkbox>
     );
-    expect(container.firstChild).not.toHaveClass('arch-checkbox--checked');
+    expect(container.firstChild).not.toHaveClass('superui-checkbox--checked');
   });
 
-  it('applies arch-checkbox--indeterminate class when indeterminate', () => {
+  it('applies superui-checkbox--indeterminate class when indeterminate', () => {
     const { container } = render(
       <Checkbox indeterminate onChange={vi.fn()}>Indeterminate</Checkbox>
     );
-    expect(container.firstChild).toHaveClass('arch-checkbox--indeterminate');
+    expect(container.firstChild).toHaveClass('superui-checkbox--indeterminate');
   });
 
-  it('does not apply arch-checkbox--checked when indeterminate is true', () => {
+  it('does not apply superui-checkbox--checked when indeterminate is true', () => {
     const { container } = render(
       <Checkbox checked indeterminate onChange={vi.fn()}>Mixed</Checkbox>
     );
-    expect(container.firstChild).not.toHaveClass('arch-checkbox--checked');
-    expect(container.firstChild).toHaveClass('arch-checkbox--indeterminate');
+    expect(container.firstChild).not.toHaveClass('superui-checkbox--checked');
+    expect(container.firstChild).toHaveClass('superui-checkbox--indeterminate');
   });
 
-  it('applies arch-checkbox--disabled class when disabled', () => {
+  it('applies superui-checkbox--disabled class when disabled', () => {
     const { container } = render(
       <Checkbox disabled onChange={vi.fn()}>Disabled</Checkbox>
     );
-    expect(container.firstChild).toHaveClass('arch-checkbox--disabled');
+    expect(container.firstChild).toHaveClass('superui-checkbox--disabled');
   });
 
-  it('applies arch-checkbox--error class when isError', () => {
+  it('applies superui-checkbox--error class when isError', () => {
     const { container } = render(
       <Checkbox isError onChange={vi.fn()}>Error</Checkbox>
     );
-    expect(container.firstChild).toHaveClass('arch-checkbox--error');
+    expect(container.firstChild).toHaveClass('superui-checkbox--error');
+  });
+
+  it('shows an icon only when checked or indeterminate', () => {
+    const { container, rerender } = render(<Checkbox onChange={vi.fn()}>Label</Checkbox>);
+    const icon = () => container.querySelector('.superui-checkbox__box path')?.getAttribute('d');
+    expect(icon()).toBeUndefined();
+    rerender(<Checkbox checked onChange={vi.fn()}>Label</Checkbox>);
+    const check = icon();
+    expect(check).toBeTruthy();
+    rerender(<Checkbox indeterminate onChange={vi.fn()}>Label</Checkbox>);
+    expect(icon()).toBeTruthy();
+    expect(icon()).not.toBe(check);
   });
 
   it('sets aria-checked="mixed" when indeterminate', () => {
@@ -99,16 +111,16 @@ describe('Checkbox — state classes', () => {
 /* ─── Label placement ────────────────────────────────────────────────────────── */
 
 describe('Checkbox — labelPlacement', () => {
-  it('applies arch-checkbox--label-start when labelPlacement is start', () => {
+  it('applies superui-checkbox--label-start when labelPlacement is start', () => {
     const { container } = render(
       <Checkbox labelPlacement="start" onChange={vi.fn()}>Label</Checkbox>
     );
-    expect(container.firstChild).toHaveClass('arch-checkbox--label-start');
+    expect(container.firstChild).toHaveClass('superui-checkbox--label-start');
   });
 
-  it('does not apply arch-checkbox--label-start by default', () => {
+  it('does not apply superui-checkbox--label-start by default', () => {
     const { container } = render(<Checkbox onChange={vi.fn()}>Label</Checkbox>);
-    expect(container.firstChild).not.toHaveClass('arch-checkbox--label-start');
+    expect(container.firstChild).not.toHaveClass('superui-checkbox--label-start');
   });
 });
 

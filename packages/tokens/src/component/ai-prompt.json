@@ -1,0 +1,16 @@
+{
+  "ai-prompt": {
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "max-height": {
+      "$value": "{size.column.medium}",
+      "$type": "dimension"
+    },
+    "max-height-short": {
+      "$value": "{size.slot.xxlarge}",
+      "$type": "dimension"
+    }
+  }
+}

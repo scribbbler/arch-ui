@@ -1,23 +1,30 @@
 {
   "name": "Snackbar",
   "version": "1.0.0",
-  "description": "A brief auto-dismissing notification bar anchored to the bottom of the screen. Supports an optional action button. Uses a SnackbarProvider and useSnackbar hook pattern for imperative creation.",
+  "description": "A brief auto-dismissing notification bar at the bottom of the screen, or at another edge with position on SnackbarProvider. Supports an optional action button. Uses a SnackbarProvider and useSnackbar hook pattern for imperative creation.",
   "status": "stable",
   "accessibility": {
     "role": "status (polite) or alert (assertive for error variant)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["aria-live", "aria-atomic"],
+    "ariaAttributes": [
+      "aria-live",
+      "aria-atomic"
+    ],
     "notes": [
       "The snackbar uses aria-live='assertive' for error variant and aria-live='polite' for all others.",
       "aria-atomic='true' ensures screen readers announce the full snackbar message.",
       "Snackbars auto-dismiss after autoHideDuration (default 5000ms).",
+      "Default icons are filled Material Symbols with a different shape for each variant, and hidden from screen readers. The text carries the meaning.",
       "Animation respects prefers-reduced-motion.",
-      "Snackbars are rendered in a Portal attached to document.body."
+      "Snackbars are rendered in a Portal attached to document.body, and keep the theme, accent and density of the section that holds the provider.",
+      "The time stops under the mouse and while the keyboard is inside.",
+      "snackbar() gives back { update, close }. An update keeps the same live region, so the new words are read out. Progress is not."
     ]
   },
   "props": {
     "message": {
       "type": "string",
+      "required": true,
       "description": "The notification message text."
     },
     "actionLabel": {
@@ -35,10 +42,34 @@
       "default": "default",
       "description": "Visual and semantic variant."
     },
+    "icon": {
+      "type": "ReactNode",
+      "default": "variant default icon",
+      "description": "Override the icon of the variant. Pass null to hide it. The default variant has no icon of its own."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, shows a turning ring instead of the icon, and stays open."
+    },
+    "progress": {
+      "type": "number",
+      "description": "How far the work is, from 0 to 100. Fills the ring of isLoading."
+    },
     "autoHideDuration": {
       "type": "number",
       "default": 5000,
       "description": "Auto-dismiss delay in milliseconds."
+    },
+    "onClose": {
+      "type": "() => void",
+      "required": true,
+      "description": "Called when it is gone."
+    },
+    "isClosing": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, it closes with its animation, and then calls onClose."
     },
     "className": {
       "type": "string",
@@ -50,6 +81,18 @@
     "SnackbarProvider": "Wraps the application. Required to use useSnackbar.",
     "useSnackbar": "Hook that returns { snackbar(options) } for imperative creation."
   },
+  "snackbarProviderProps": {
+    "position": {
+      "type": "'top-left' | 'top-center' | 'top-right' | 'bottom-left' | 'bottom-center' | 'bottom-right'",
+      "default": "bottom-center",
+      "description": "Where the snackbars show."
+    },
+    "labels": {
+      "type": "Partial<SnackbarProviderLabels>",
+      "default": "{ notifications: 'Notifications' }",
+      "description": "Words to translate. notifications names the place where the snackbars show, for screen readers."
+    }
+  },
   "usage": {
     "do": [
       "Use SnackbarProvider once at the root of your app.",
@@ -59,35 +102,43 @@
     ],
     "dont": [
       "Do not use Snackbar for persistent messages — use Alert or Notification.",
-      "Do not stack more than one snackbar at a time.",
+      "Do not send many snackbars in a row. One shows at a time. The others wait in order, errors first, and each gets its full time. Join them into one, such as '5 files deleted'.",
+      "Do not leave a snackbar open without an end. It holds up the ones that wait, except for an error, which then shows beside it. Update or close a loading snackbar when the work is done.",
       "Do not place interactive elements beyond the single action button."
     ]
   },
   "tokens": [
-    "color-surface-raised",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-inverse",
-    "color-border-default",
-    "color-border-focus",
-    "color-feedback-success-bg",
-    "color-feedback-success-text",
-    "color-feedback-warning-bg",
-    "color-feedback-warning-text",
-    "color-feedback-danger-bg",
-    "color-feedback-danger-text",
-    "shadow-component-md",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "spacing-24",
-    "radius-component-md",
-    "typography-scale-paragraph-small-font-size",
-    "typography-weight-semibold",
     "border-width-default",
-    "border-width-medium",
-    "motion-duration-normal",
-    "motion-semantic-easing-default",
+    "border-width-focus",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
+    "color-border-focus",
+    "color-feedback-danger-bg",
+    "color-feedback-success-bg",
+    "color-feedback-warning-bg",
+    "color-icon-danger",
+    "color-icon-success",
+    "color-icon-warning",
+    "color-text-default",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-enter",
+    "size-icon-large",
+    "snackbar-bg",
+    "snackbar-max-width",
+    "snackbar-min-width",
+    "snackbar-padding",
+    "snackbar-radius",
+    "snackbar-shadow",
+    "snackbar-text",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
     "z-semantic-toast"
   ]
 }

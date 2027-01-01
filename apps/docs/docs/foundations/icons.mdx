@@ -1,0 +1,223 @@
+---
+sidebar_label: Icons
+title: "Icons"
+description: "Small pictures that help people find an action fast."
+instead: "Nothing to show yet on a page? An [empty state](/components/empty-state) has a badge and a few words."
+keywords: [icon, symbol, pictogram, glyph, svg, Material Symbols, search icon]
+eyebrow: "Styles"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import IconSearch from '@site/src/components/IconSearch';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { FileAndEvents, IconRow } from '@site/src/samples/icons';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample><FileAndEvents /></Sample>
+
+**Common alternative names**
+
+Symbols, pictograms, glyphs
+
+## Usage
+
+The word says what the button does. The icon helps people find it again next time.
+
+### Icon library
+
+<IconSearch />
+
+### Larger pictures
+
+An icon is small and quiet. For a benefit, a feature or a step, use a larger picture from [Illustrations](/foundations/illustrations).
+
+### Labels
+
+People agree on very few icons: a cross to close, a magnifying glass to search. For the rest, use a word too. [Button](/components/button) has more about buttons with only an icon.
+
+## Types
+
+<div className="docs-variants">
+
+| Style | Sample | When to use |
+|-------|--------|-------------|
+| **Outlined** | <IconRow /> | Almost everything. Not sure which to pick? Start here. |
+| **Filled** | <IconRow filled /> | The thing that is chosen now, and signs for messages |
+
+</div>
+
+Some icons, like a cross, have nothing to fill. Both looks are the same.
+
+### Sizes
+
+<div className="docs-variants">
+
+| Size | Sample | When to use |
+|------|--------|-------------|
+| **Large** | <IconRow size={24} /> | Icons on their own, and menus |
+| **Medium** | <IconRow size={20} /> | Icons in buttons and fields |
+| **Small** | <IconRow size={16} /> | Icons next to small text |
+
+</div>
+
+## Best practices
+
+- **Choose pictures that people know everywhere.** A post box or a hand sign means something else in another country.
+
+### Meaning
+
+### Style
+
+### Placement
+
+## Accessibility
+
+- An icon next to a word is silent. People who listen to the page hear the word only.
+- A button with only an icon needs a name they can hear. Say what it does: "Close", not "Cross".
+- Arrows that point forward turn around by themselves in languages that read from the right.
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+An icon next to text has the color of that text. These are for an icon that stands apart from text.
+
+### Icon colors
+
+<TokenTable
+  tokens={{
+    'color-icon-default': 'Default icons',
+    'color-icon-subtle': 'Subtle icons',
+    'color-icon-disabled': 'Icons people can’t use now',
+    'color-icon-inverse': 'Icons on a dark area',
+    'color-icon-danger': 'Danger',
+    'color-icon-warning': 'Warning',
+    'color-icon-success': 'Success',
+    'color-icon-info': 'Info',
+  }}
+/>
+
+### Icon sizes
+
+<TokenTable
+  tokens={{
+    'size-icon-small': 'Icons next to small text',
+    'size-icon-medium': 'Icons in buttons and fields',
+    'size-icon-large': 'Icons on their own, and menus',
+  }}
+/>
+
+There are two more, for your own drawings: `size-icon-xsmall` and `size-icon-xlarge`. The `Icon` component has all five.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `16 \| 20 \| 24` | `24` | Width and height in pixels: small, medium and large |
+| `filled` | `boolean` | `false` | The filled style |
+| `color` | `string` | `'currentColor'` | Any CSS color. Use a token, such as `var(--color-text-danger)`. |
+| `aria-label` | `string` | | The name of an icon that stands alone |
+| `rtl` | `boolean` | Set for each icon | Turns the icon around in right-to-left pages |
+
+Other SVG attributes and `ref` go to the `<svg>`.
+
+### Icon
+
+`Icon` from `@superuikit/components` goes around an icon or your own SVG, and gives it a size and a color.
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large' \| 'xlarge'` | `'medium'` | 12, 16, 20, 24 or 32px |
+| `color` | `string` | The color of the text | The name of a color token, such as `color-text-danger`. Anything else does nothing. |
+| `title` | `string` | | The name of an icon that stands alone |
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button } from '@superuikit/components';
+import { AddIcon } from '@superuikit/icons/AddIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+
+export function FileActions({ onAdd, onClose }: { onAdd: () => void; onClose: () => void }) {
+  return (
+    <>
+      <Button startEnhancer={<AddIcon size={20} />} onClick={onAdd}>
+        Add a file
+      </Button>
+      <Button kind="tertiary" shape="square" aria-label="Close" onClick={onClose}>
+        <CloseIcon size={20} />
+      </Button>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Import from `@superuikit/icons/AddIcon`, one icon at a time. The full list makes a development server slow.
+- Set `aria-label` on the button, not on the icon in it.
+- Set `aria-label` on the icon only when it stands alone and means something.
+- Never put `onClick` on an icon. Put the icon in a `Button`.
+- Leave `color` out, so the icon takes the color of its text.
+- Set `rtl={false}` on an icon that shouldn't turn around in right-to-left pages.
+
+### Icon names
+
+Names come from Google's Material Symbols: `calendar_month` is `CalendarMonthIcon`. A name that starts with a digit gets an underscore, such as `_360Icon`.
+
+## Variants
+
+### Custom icons
+
+Every place for an icon takes any React element, so your own SVG works too. Draw it with `currentColor`, and set `aria-hidden="true"`.
+
+```tsx
+<Button
+  startEnhancer={
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+      <path d="M12 2 22 20H2z" />
+    </svg>
+  }
+>
+  Add a tent
+</Button>
+```
+
+## Accessibility implementation
+
+- An icon is hidden from screen readers until it has an `aria-label`. Then it is an image with that name.
+
+## Known limits
+
+- There are three sizes. Drawings have one line thickness, made for 24px.
+- Older names such as `PlusIcon` still work, but are marked as deprecated. The search finds icons by both names.
+- **License:** the icons come from Google's Material Symbols, under Apache License 2.0. You can use them in products you sell.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="color-icon-, size-icon-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
+
+</TabItem>
+</Tabs>

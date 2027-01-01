@@ -1,166 +1,464 @@
 ---
 sidebar_label: Checkbox
 title: "Checkbox"
-description: "A toggle control that allows a user to select or deselect an option with checked, indeterminate, and error states."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+description: "A checkbox is a box to check, for picking several options or agreeing to one thing."
+keywords: [check, tick box, select all, multiple choice]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Checkbox } from '../../../../packages/components/src/Checkbox';
+import { CheckboxGroup } from '../../../../packages/components/src/CheckboxGroup';
+import { CheckboxV2 } from '../../../../packages/components/src/CheckboxV2';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { CheckboxStates, NarrowShare, WideShare } from '@site/src/samples/checkbox';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '24px', alignItems: 'center'}}>
-    <Checkbox checked onChange={() => {}}>Checked</Checkbox>
-    <Checkbox onChange={() => {}}>Unchecked</Checkbox>
-    <Checkbox indeterminate onChange={() => {}}>Indeterminate</Checkbox>
-  </div>
-</div>
+<Sample>
+  <CheckboxGroup legend="Which days suit you?" defaultValue={['mon']}>
+    <Checkbox value="mon">Monday</Checkbox>
+    <Checkbox value="wed">Wednesday</Checkbox>
+    <Checkbox value="fri">Friday</Checkbox>
+  </CheckboxGroup>
+</Sample>
 
 **Common alternative names**
 
-Check, tick box, check mark
+Check box, tick box, multiple choice, multi-select
 
-Usage guidelines coming soon.
+## Anatomy
+
+A box with a check mark or a dash, and a label beside it. A group also has a label of its own, above the options.
+
+## Usage
+
+Each box is a small yes or no. People check as many as they like, and usually press a button after that.
+
+### When to use
+
+- People can pick any number of options, also none.
+- People agree to one thing before they go on.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| Only one can be picked | [Radio](/components/radio) |
+| It works right away, without a "Save" button | [Toggle](/components/toggle) |
+| Options that need a picture or more text | [Tile](/components/tile) |
+
+### Use cases
+
+#### Single checkbox
+
+One box on its own is for one thing that people want or agree to. It needs no group label.
+
+<Sample>
+  <Checkbox defaultChecked={false}>Remind me one day before</Checkbox>
+</Sample>
+
+#### Second line
+
+Some options need a few more words. Put them in a second line, so the label stays short.
+
+<Sample>
+  <CheckboxGroup legend="What do you want to keep?" defaultValue={['files']}>
+    <CheckboxV2 value="files" label="Files" description="Everything in the shared folder" />
+    <CheckboxV2 value="history" label="History" description="Who changed what, for the last year" />
+  </CheckboxGroup>
+</Sample>
+
+## Behavior
+
+### States
+
+<CheckboxStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | An empty box with a gray outline. |
+| **Selected** | A filled box with a check mark. |
+| **Some selected** | A filled box with a dash. Only some of the options below it are checked. |
+| **Hover** | The color of the box changes a little, when people use a mouse. |
+| **Pressed** | The color changes a bit more. |
+| **Focus** | A blue ring around the box. It shows where the keyboard is. |
+| **Error** | A red box, checked or not, with a message below the group. |
+| **Disabled** | A gray box and faded words. A check mark stays in view. |
+
+The message says what to do, and stays until your app takes it away.
+
+<Sample>
+  <CheckboxGroup legend="Which days suit you?" required errorMessage="Pick at least one day.">
+    <Checkbox value="mon">Monday</Checkbox>
+    <Checkbox value="wed">Wednesday</Checkbox>
+  </CheckboxGroup>
+</Sample>
+
+### Wrapping and truncation
+
+A long label goes on in the next line, beside the box and never under it. It isn't cut off, because the end may be what matters.
+
+<Sample isPhone>
+  <Checkbox defaultChecked={false}>Send me a copy of everything I share with people outside my team</Checkbox>
+</Sample>
+
+### Touch targets
+
+People can press the box and its label. In a group that goes down the page, the space between two rows works too.
+
+### Motion
+
+The color fades in quickly. If someone has asked their device to reduce motion, it changes at once.
+
+### Select all
+
+Add one box on top for a longer list. A dash shows that only some are checked. The box on top skips a disabled one.
+
+<Sample>
+  <CheckboxGroup legend="Send me news about" selectAllLabel="Everything" defaultValue={['features']}>
+    <Checkbox value="features">New features</Checkbox>
+    <Checkbox value="sales">Offers</Checkbox>
+    <Checkbox value="events">Events</Checkbox>
+  </CheckboxGroup>
+</Sample>
+
+## Best practices
+
+- **Say why a disabled box can't be checked.** People can't find out by themselves.
+
+### Purpose
+
+### Hierarchy
+
+### Placement
+
+## Accessibility
+
+- **The label is part of the box,** so people can press either one.
+- **Give a group a label.** Screen readers say it before the options.
+- **Don't rely on red.** The message says in words what is wrong.
+
+## Examples
+
+The same choice on two screens. Check a team, and the button says how many there are.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowShare />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideShare />
+</Sample>
+
+## Related components
+
+- [Radio](/components/radio): one choice from a few
+- [Toggle](/components/toggle): turns one setting on or off
+- [Form field](/components/form-field): the label, hint and error around a field
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+A checkbox comes in one size. With a long label, the box stays level with the first line.
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Check mark': '.superui-checkbox__box svg',
+    'Row people can press': '.superui-checkbox',
+  }}
+  columns={{
+    Height: 'block-size ?? Fits the label',
+    'Lowest height': 'min-block-size ?? None',
+  }}
+/>
+
+### Spacing
+
+<SpecTable
+  components="CheckboxGroup"
+  label="Options in a group"
+  rows={{
+    'Below each other': '.superui-checkbox-group__items',
+    'Beside each other': '.superui-checkbox-group__items.superui-checkbox-group__items--horizontal',
+  }}
+  columns={{
+    'Between rows': 'row-gap',
+    'Between columns': 'column-gap',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Box from one color to another** | 100ms |
+
+## Type and color
+
+<SpecTable
+  components="Checkbox, CheckboxV2, CheckboxGroup"
+  label="Text"
+  rows={{
+    Label: '.superui-checkbox__label',
+    'Group label': '.superui-checkbox-group__legend',
+    'Second line': '.superui-checkbox-v2__description',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height ?? From the page',
+    Weight: 'font-weight',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Box, not chosen': '.superui-checkbox__box',
+    'Check mark': '.superui-checkbox__box svg',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Border: 'border-color ?? None',
+    Color: 'color ?? None',
+  }}
+/>
+
+When it's chosen, the box takes the control color of the accent. With an error it's red, chosen or not.
+
+### Colors by state
+
+<SpecTable
+  label="Box"
+  rows={{
+    Enabled: '.superui-checkbox .superui-checkbox__box',
+    Hover: '.superui-checkbox:hover .superui-checkbox__box',
+    Pressed: '.superui-checkbox:active .superui-checkbox__box',
+    'Selected, or some selected': '.superui-checkbox.superui-checkbox--checked .superui-checkbox__box',
+    'Selected, hover': '.superui-checkbox.superui-checkbox--checked:hover .superui-checkbox__box',
+    'Selected, pressed': '.superui-checkbox.superui-checkbox--checked:active .superui-checkbox__box',
+  }}
+  columns={{
+    Background: 'background-color',
+    Border: 'border-color',
+  }}
+/>
+
+These three win over the ones above:
+
+| State | Box |
+|-------|-----|
+| **Error** | The outline has `color-border-danger`. A chosen box is filled with `color-action-destructive`. |
+| **Focus** | A ring of `color-border-focus` outside the box, with a small gap. |
+| **Disabled** | The outline has `color-border-disabled`, and the fill `color-background-disabled`. The label has `color-text-disabled`. |
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A checkbox |
+| **State** | If it is checked. The box on top can also be partly checked, which many screen readers call "mixed". |
+| **Description** | The second line, if there is one |
+| **Group** | Its label, before the first option |
+| **Error** | Each box says that something is wrong. The message belongs to the group, and is read aloud when it appears. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- Keep options to a few words, and leave off the period. See [Writing](/foundations/writing).
+- Write each option so that checking it means yes.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Select all | Every day |
+| I don't want to miss news | Send me news |
+
+## Group labels
+
+## Error messages
+
+Say what to do, in the same words as the group label.
+
+| Instead of | Write |
+|------------|-------|
+| This field is required | Pick at least one day. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+### Checkbox
 
-```jsx
-import { Checkbox } from '@arch-ui/components';
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | | Label |
+| `checked`, `indeterminate` | `boolean` | `false` | |
+| `defaultChecked` | `boolean` | | Checked at the start, for a checkbox that keeps track itself |
+| `onChange` | `(event) => void` | | |
+| `value`, `name` | `string` | | For groups and forms |
+| `isError` | `boolean` | From the group or `FormControl` | |
+| `disabled` | `boolean` | From the group or `FormControl` | |
+| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | |
+| `id`, `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<input>` |
 
-function Example() {
-  const [checked, setChecked] = React.useState(false);
+### CheckboxV2
+
+It takes a `label` and a `description` as text, and `onChange` gets `true` or `false`. `error` turns it red. `checked`, `defaultChecked`, `indeterminate`, `value`, `name`, `disabled` and `className` are the same.
+
+### CheckboxGroup
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `legend` | `string` | Required | |
+| `value`, `defaultValue` | `string[]` | | The checked ones |
+| `onChange` | `(value: string[]) => void` | | |
+| `selectAllLabel` | `ReactNode` | | Adds the box on top |
+| `errorMessage` | `ReactNode` | | Also turns the boxes red |
+| `required` | `boolean` | From `FormControl` | Adds a star |
+| `name` | `string` | | For every checkbox in it |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | |
+| `disabled` | `boolean` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<fieldset>` |
+
+## Basic usage
+
+A group that keeps the checked days, with a box on top for all of them.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Checkbox, CheckboxGroup } from '@superuikit/components';
+
+export function DayPicker() {
+  const [days, setDays] = useState<string[]>([]);
 
   return (
-    <Checkbox
-      checked={checked}
-      onChange={(e) => setChecked(e.target.checked)}
-    >
-      Accept terms and conditions
-    </Checkbox>
+    <CheckboxGroup legend="Which days suit you?" selectAllLabel="Every day" value={days} onChange={setDays}>
+      <Checkbox value="mon">Monday</Checkbox>
+      <Checkbox value="wed">Wednesday</Checkbox>
+    </CheckboxGroup>
   );
 }
 ```
 
-### Indeterminate state
+### Rules
 
-Used to represent a partially selected group, such as a "select all" checkbox where only some children are checked.
+- In a group with `value`, `defaultValue`, `onChange` or `selectAllLabel`, give each checkbox a `value`. The group then decides what is checked.
+- On its own, a checkbox needs `checked` and `onChange`, or `defaultChecked` to keep track itself.
+- Always give a `Checkbox` a label in `children`. It has no `aria-label`.
+- Use `CheckboxV2` for a second line below the label.
+- Set `errorMessage` on the group, not `isError` on each box.
+- Never put a group in another group.
 
-```jsx
-<Checkbox
-  indeterminate={true}
-  onChange={handleSelectAll}
+## Variants
+
+| Name | Code |
+|------|------|
+| One box | `<Checkbox>` |
+| With a second line | `<CheckboxV2 description="…">` |
+| Group | `<CheckboxGroup legend="…">` |
+| With a box on top | `selectAllLabel` on the group |
+
+### One thing to agree to
+
+```tsx
+<Checkbox checked={isReminded} onChange={(event) => setIsReminded(event.target.checked)}>
+  Remind me one day before
+</Checkbox>
+```
+
+### Group with an error
+
+```tsx
+<CheckboxGroup
+  legend="Which days suit you?"
+  required
+  value={days}
+  onChange={setDays}
+  errorMessage={hasError ? 'Pick at least one day.' : undefined}
 >
-  Select all
-</Checkbox>
+  <Checkbox value="mon">Monday</Checkbox>
+  <Checkbox value="wed">Wednesday</Checkbox>
+</CheckboxGroup>
 ```
 
----
+### Options with a second line
 
-### Label placement
-
-Position the label relative to the checkbox using the `labelPlacement` prop.
-
-```jsx
-<Checkbox labelPlacement="start">Label before checkbox</Checkbox>
-<Checkbox labelPlacement="top">Label above</Checkbox>
-<Checkbox labelPlacement="bottom">Label below</Checkbox>
+```tsx
+<CheckboxGroup legend="What do you want to keep?" value={parts} onChange={setParts}>
+  <CheckboxV2 value="files" label="Files" description="Everything in the shared folder" />
+  <CheckboxV2 value="history" label="History" description="Who changed what, for the last year" />
+</CheckboxGroup>
 ```
 
----
+### Whole row
 
-### Error state
+In a list, the whole row checks the box, and the row's text is its label.
 
-```jsx
-<Checkbox isError checked={false}>
-  I agree to the terms
-</Checkbox>
+```tsx
+<List>
+  <ListItem control={<Checkbox checked={isIncluded} onChange={(event) => setIsIncluded(event.target.checked)} />}>
+    Meeting notes
+  </ListItem>
+</List>
 ```
 
----
+## Keyboard interaction
 
-## Props
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next checkbox |
+| `Space` | Checks or unchecks it. On the box on top, it does that for all. |
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `checked` | `boolean` | `false` | Whether the checkbox is checked. |
-| `indeterminate` | `boolean` | `false` | Shows an indeterminate (mixed) state. Sets `aria-checked="mixed"`. |
-| `disabled` | `boolean` | `false` | Disables the checkbox. |
-| `isError` | `boolean` | `false` | Shows error styling with a danger border. |
-| `onChange` | `(e: ChangeEvent) => void` | `undefined` | Called when the checked state changes. |
-| `children` | `ReactNode` | `undefined` | Label content rendered next to the checkbox. |
-| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Position of the label relative to the checkbox. |
-| `className` | `string` | `undefined` | Additional CSS class names for the wrapper. |
-| `id` | `string` | auto-generated | Forwarded to the native input element. |
-| `name` | `string` | `undefined` | Name attribute forwarded to the native input. |
-| `value` | `string` | `undefined` | Value attribute forwarded to the native input. |
+## Accessibility implementation
 
----
+- It is a native checkbox, and its label is a real `<label>`.
+- The box on top is a checkbox too, with the state "mixed" when some are checked.
+- A group is a `<fieldset>` with a `<legend>`.
+- An error message belongs to the group with `aria-describedby`, and is announced. Each box gets `aria-invalid`.
+- The rows are at least 24px high, so a press never reaches the one above or below.
 
-## Accessibility
+## Related tokens
 
-- Renders a real `<input type="checkbox">` that is visually hidden but accessible to screen readers and keyboard navigation.
-- The indeterminate state sets `aria-checked="mixed"` for assistive technology.
-- Error state sets `aria-invalid` on the input.
-- Focus is indicated with a visible outline using `color-border-focus`.
-- Minimum touch target of 44px is enforced.
-- The component is `forwardRef` compatible for imperative access to the underlying input.
+<TokenTable components="Checkbox, CheckboxV2, CheckboxGroup" />
 
----
+## Known limits
 
-## Best practices
+- `required` on a group only adds a star. Your app makes sure that people check something.
+- There is no read-only state. Show the answer as text instead.
+- **Label:** a `Checkbox` passes no `aria-label` on. Without `children` it has no name, except in the `control` of a `ListItem`.
 
-**Do:**
-- Use Checkbox for binary choices or multi-select lists.
-- Provide a visible label through the `children` prop whenever possible.
-- Use `indeterminate` for parent checkboxes that represent a partially selected group.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-**Don't:**
-- Do not use Checkbox for mutually exclusive options -- use Radio instead.
-- Do not use Checkbox as a toggle switch for instant actions -- use Toggle instead.
+## Status
 
----
+<ComponentStatus />
 
-## Design tokens
+## Changelog
 
-| Token | Role |
-|---|---|
-| `color-border-default` | Unchecked border |
-| `color-action-primary` | Checked/indeterminate background and border |
-| `color-action-primary-text` | Checkmark and dash colour |
-| `color-border-danger` | Error state border |
-| `color-background-disabled` | Disabled background |
-| `color-border-focus` | Focus outline |
-| `spacing-4` | Gap between checkbox and label |
-| `radius-component-sm` | Checkbox corner radius |
+<ComponentChanges components="Checkbox, CheckboxV2, CheckboxGroup" />
 
 </TabItem>
 </Tabs>

@@ -5,13 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "none",
-    "ariaAttributes": ["aria-hidden"],
+    "ariaAttributes": [
+      "aria-hidden"
+    ],
     "notes": [
       "aria-hidden='true' is always applied — the skeleton is purely decorative and must not be announced by screen readers.",
-      "Pair with a VisuallyHidden region or an aria-busy='true' container so screen readers know content is loading.",
       "When prefers-reduced-motion is set or animated=false, the shimmer animation is disabled and a plain static background is shown.",
-      "The component is not interactive and never receives focus."
-    ]
+      "The component is not interactive and never receives focus.",
+      "Put it in a SkeletonGroup. That marks the area with aria-busy, and says \"Loading\" and \"Loaded\" once."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "variant": {
@@ -34,6 +37,16 @@
       "default": true,
       "description": "Whether to show the shimmer animation. Has no effect when prefers-reduced-motion is set."
     },
+    "rows": {
+      "type": "number",
+      "default": "1",
+      "description": "Shows this many lines of text. The last one is shorter."
+    },
+    "fillSpace": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Takes all the space of the element around it, in both directions."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -47,23 +60,27 @@
   },
   "usage": {
     "do": [
-      "Always set aria-busy='true' on the surrounding container so screen readers know content is loading.",
-      "Use the text variant in stacks to simulate paragraph loading.",
-      "Set animated=false when you want a static placeholder without motion context."
+      "Put the shapes in a SkeletonGroup, so screen readers know that something is loading.",
+      "Copy the shape of the real content, so nothing jumps.",
+      "Use rows for a paragraph."
     ],
     "dont": [
-      "Do not rely on the Skeleton alone to communicate loading state to screen readers — pair it with aria-busy or a VisuallyHidden announcement.",
-      "Do not use a Skeleton when a Spinner is more appropriate (e.g. action in progress vs. content not yet loaded).",
-      "Do not apply inline styles — use the width/height props and the className prop."
+      "Do not use a Skeleton alone.",
+      "Do not use it for something people started, such as saving. Use a Spinner or a loading Button."
     ]
   },
   "tokens": [
-    "color-background-muted",
-    "color-background-subtle",
-    "radius-component-sm",
+    "border-width-default",
+    "motion-semantic-duration-slower",
+    "motion-semantic-easing-enter",
     "radius-component-full",
-    "typography-scale-text-sm",
-    "motion-duration-slow",
-    "motion-semantic-easing-default"
-  ]
+    "size-icon-small",
+    "skeleton-bg",
+    "skeleton-bg-highlight",
+    "skeleton-radius",
+    "spacing-component-small"
+  ],
+  "subcomponents": {
+    "SkeletonGroup": "Shows a placeholder until the content is there, and tells screen readers. Props: isLoading, placeholder, children, isAnnounced, labels."
+  }
 }

@@ -6,13 +6,21 @@ import './ButtonDock.css';
 export type ButtonDockPosition = 'fixed' | 'sticky';
 
 export interface ButtonDockProps {
+  /** A short note or other content above the buttons, such as a price or a checkbox. */
+  note?: React.ReactNode;
   /** Primary action button (typically a full-width Button). */
   primaryAction?: React.ReactNode;
-  /** Secondary action button rendered below the primary action. */
+  /** Secondary action button rendered below the primary action, or at the start when wide. */
   secondaryAction?: React.ReactNode;
-  /** Dismiss/cancel link rendered below the secondary action. */
+  /** More secondary buttons, after `secondaryAction`. Together with the others, four at most. */
+  moreActions?: React.ReactNode;
+  /** Dismiss/cancel link rendered below the secondary action, or after it when wide. */
   dismissAction?: React.ReactNode;
-  /** Controls whether the dock is fixed to the viewport or sticky. Defaults to 'fixed'. */
+  /**
+   * 'sticky' stays at the bottom of the screen too, and leaves room for itself, so it never covers
+   * the end of the page. Put it last in the page. 'fixed' lies over the page, which must leave room
+   * for it. Defaults to 'fixed'.
+   */
   position?: ButtonDockPosition;
   /** Additional CSS class names. */
   className?: string;
@@ -25,6 +33,8 @@ export interface ButtonDockProps {
  *
  * A fixed-position bottom action bar for primary and secondary actions.
  * Commonly used at the bottom of forms or pages to dock action buttons.
+ * Stacks the actions, or puts them in a row when it has 600px or more inside its padding:
+ * secondary and dismiss at the start, primary at the end.
  *
  * @example
  * <ButtonDock
@@ -36,8 +46,10 @@ export interface ButtonDockProps {
 const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
   function ButtonDock(
     {
+      note,
       primaryAction,
       secondaryAction,
+      moreActions,
       dismissAction,
       position = 'fixed',
       className,
@@ -45,26 +57,34 @@ const ButtonDock = forwardRef<HTMLDivElement, ButtonDockProps>(
     ref
   ) {
     const classes = [
-      'arch-button-dock',
-      `arch-button-dock--${position}`,
+      'superui-button-dock',
+      `superui-button-dock--${position}`,
       className,
     ]
       .filter(Boolean)
       .join(' ');
 
     return (
-      <div ref={ref} className={classes} role="contentinfo">
-        {primaryAction && (
-          <div className="arch-button-dock__primary">{primaryAction}</div>
-        )}
-        {secondaryAction && (
-          <div className="arch-button-dock__secondary">
-            {secondaryAction}
-          </div>
-        )}
-        {dismissAction && (
-          <div className="arch-button-dock__dismiss">{dismissAction}</div>
-        )}
+      <div ref={ref} className={classes}>
+        {note && <div className="superui-button-dock__note">{note}</div>}
+        <div className="superui-button-dock__actions">
+          {primaryAction && (
+            <div className="superui-button-dock__primary">{primaryAction}</div>
+          )}
+          {(secondaryAction || moreActions || dismissAction) && (
+            <div className="superui-button-dock__action-group">
+              {secondaryAction && (
+                <div className="superui-button-dock__secondary">
+                  {secondaryAction}
+                </div>
+              )}
+              {moreActions && <div className="superui-button-dock__more">{moreActions}</div>}
+              {dismissAction && (
+                <div className="superui-button-dock__dismiss">{dismissAction}</div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     );
   }

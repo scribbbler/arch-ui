@@ -19,7 +19,7 @@
     },
     "labels": {
       "type": "Partial<SkipNavLabels>",
-      "description": "Override default labels for internationalisation. SkipNavLabels: { skipToContent: string }. The children prop takes precedence over labels.skipToContent.",
+      "description": "Your own words, for example in another language. SkipNavLabels: { skipToContent: string }. The children prop takes precedence over labels.skipToContent.",
       "required": false,
       "default": "{ skipToContent: 'Skip to main content' }"
     }
@@ -39,5 +39,17 @@
     "role": "link",
     "keyboard": "Tab to reveal, Enter to activate and jump to main content",
     "notes": "Uses the visually-hidden-until-focused technique. Appears only on keyboard focus, skipping repetitive navigation for keyboard and screen reader users."
-  }
+  },
+  "tokens": [
+    "border-width-focus",
+    "color-border-focus",
+    "radius-component-small",
+    "shadow-component-medium",
+    "skip-nav-bg",
+    "skip-nav-layer",
+    "skip-nav-text",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-focus-offset"
+  ]
 }

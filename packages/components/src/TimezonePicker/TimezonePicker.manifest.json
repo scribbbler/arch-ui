@@ -1,25 +1,37 @@
 {
   "name": "TimezonePicker",
   "version": "1.0.0",
-  "description": "A searchable timezone selection dropdown. Renders a filterable list of IANA timezone options with UTC offset display.",
+  "description": "A searchable timezone selection dropdown. Renders a filterable list of IANA timezone options with their UTC offset, including daylight saving.",
   "status": "stable",
   "accessibility": {
-    "role": "combobox (input), listbox (dropdown), option (timezone entries)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Enter", "Escape"],
+    "role": "combobox (input), textbox (input with readOnly), listbox (dropdown), option (timezone entries)",
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
-      "aria-disabled",
+      "aria-activedescendant",
+      "aria-controls",
       "aria-selected",
       "aria-expanded",
       "aria-haspopup",
       "aria-autocomplete"
     ],
     "notes": [
-      "The input supports type-ahead filtering of timezone options.",
-      "Arrow keys navigate through filtered options in the dropdown.",
-      "Escape closes the dropdown and returns focus to the input.",
-      "Selected timezone is announced via aria-selected on the active option.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "The list opens when the input gets focus or is clicked. Typing filters it. After it closes, Enter, Space, ArrowUp, ArrowDown, or typing opens it again.",
+      "ArrowUp and ArrowDown move through the filtered options and Enter chooses one. Focus stays in the input, which points to the option with aria-activedescendant.",
+      "Escape or choosing an option closes the list, and focus stays in the input. Tab closes it and moves on.",
+      "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning keep it inside the element around the field, which can cut it off.",
+      "Selected timezone is announced via aria-selected on its option.",
+      "The option the arrow keys are on shows a ring inside its edge.",
+      "Clicked into or typed in, the input has a thick outline on its own edge, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field until the first edit, also while the list is open.",
+      "In a FormControl, the field takes its id, label, messages and states. Read-only, it is a plain textbox and has no list."
     ]
   },
   "props": {
@@ -33,27 +45,98 @@
       "default": "undefined",
       "description": "Callback fired when a timezone is selected."
     },
+    "date": {
+      "type": "Date",
+      "default": "now",
+      "description": "The moment the offsets are for, such as the date of a meeting. Many places change their offset for daylight saving, so the same place can show another offset in summer. The list goes from west to east on that date. Without it, a page from the server shows the offset only once the browser has taken over."
+    },
+    "id": {
+      "type": "string",
+      "description": "The id of the input, so that a label can point at it. Also inherited from FormControl."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the timezone picker input."
+      "description": "Disables the timezone picker input. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the timezone, but nobody can change it. Also inherited from FormControl."
     },
     "size": {
-      "type": "'compact' | 'default' | 'large'",
-      "default": "\"default\"",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "Controls the input height, padding, and font size."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root wrapper element."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "locale": {
+      "type": "string",
+      "default": "The lang of the page, or 'en-US'",
+      "description": "The language for the names of time zones, such as \"fr\". Each also has its place, such as New York."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that empties the field."
+    },
+    "labels": {
+      "type": "Partial<TimezonePickerLabels>",
+      "default": "undefined",
+      "description": "Words to translate or change."
+    },
+    "zones": {
+      "type": "'common' | 'all' | (string | { id: string; label?: string })[]",
+      "default": "\"common\"",
+      "description": "What is in the list: the 31 zones that people use most, every zone the browser knows, or your own."
+    },
+    "showShortNames": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the short name too, such as EST, for places that have one. It follows the season of the date."
+    },
+    "defaultValue": {
+      "type": "string | null",
+      "default": "undefined",
+      "description": "The timezone at the start, for a field that keeps its own. Use null to start empty."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the id, such as America/New_York."
     }
   },
   "usage": {
     "do": [
       "Always provide an accessible label via aria-label or a linked FormLabel.",
       "Display the UTC offset alongside the timezone name for user clarity.",
-      "Pair with Datepicker and Timepicker for full date-time-zone selection."
+      "Pair with Datepicker and Timepicker for full date-time-zone selection, and pass the chosen date, so that the offsets are right for that day.",
+      "Use zones='all' when people can be anywhere.",
+      "Save the id. Names and offsets change."
     ],
     "dont": [
       "Do not use for simple UTC offset selection — this is for IANA timezone selection.",
@@ -61,24 +144,58 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-muted",
-    "color-background-primary",
-    "color-background-disabled",
-    "color-border-default",
-    "color-border-subtle",
+    "border-width-control",
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
+    "color-background-hover",
+    "color-background-selected",
+    "color-border-floating",
     "color-border-focus",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-success",
+    "color-surface-overlay",
     "color-text-default",
     "color-text-subtle",
-    "color-text-inverse",
-    "color-text-disabled",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "shadow-sm",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-large",
+    "radius-component-medium",
+    "shadow-component-large",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "size-icon-small",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "spacing-control-padding-x-small",
+    "spacing-field-icon-gap",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "timepicker-max-height",
+    "typography-emphasis-strong",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-dropdown"
   ]
 }

@@ -1,10 +1,10 @@
-/* Accordion — arch-ui component styles
+/* Accordion — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web accordion. */
+   Visual design for accordion. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-accordion {
+.superui-accordion {
   display: flex;
   flex-direction: column;
   list-style-type: none;
@@ -17,117 +17,212 @@
 
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__item {
+.superui-accordion__item {
   display: flex;
   flex-direction: column;
   list-style-type: none;
   width: 100%;
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  border-block-end: var(--border-width-default) solid var(--accordion-divider);
 }
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__header {
+.superui-accordion__header {
   display: block;
   margin: 0;
   padding: 0;
 }
 
-.arch-accordion__trigger {
+.superui-accordion__trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-8);
+  gap: var(--spacing-component-large);
   inline-size: 100%;
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-20);
+  min-block-size: var(--accordion-row-height);
+  padding-block: var(--accordion-padding-y);
+  padding-inline: var(--accordion-padding-x);
   background: transparent;
   border: none;
   cursor: pointer;
   text-align: start;
   font-family: inherit;
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-weight-semibold);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-medium-line-height);
   color: var(--color-text-default);
   margin: 0;
   outline: none;
 }
 
-.arch-accordion__trigger:hover {
+.superui-accordion__trigger:hover {
   color: var(--color-text-default);
 }
 
-.arch-accordion__trigger:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+@media (hover: hover) {
+  .superui-accordion__trigger:hover:not([aria-disabled="true"]) {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-accordion__trigger:active:active:not([aria-disabled="true"]) {
+  background-color: var(--color-background-active);
+}
+
+.superui-accordion__trigger:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* ─── Compact and inset ──────────────────────────────────────────────────────── */
+
+.superui-accordion--compact .superui-accordion__trigger {
+  min-block-size: var(--accordion-row-height-compact);
+  padding-block: var(--accordion-padding-y-compact);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-accordion--compact .superui-accordion__content {
+  padding-block-end: var(--spacing-component-large);
+}
+
+.superui-accordion--compact .superui-accordion__arrow {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-accordion--inset {
+  box-sizing: border-box;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--accordion-border);
+  border-radius: var(--accordion-radius);
+}
+
+.superui-accordion--inset .superui-accordion__item:last-child {
+  border-block-end: none;
+}
+
+/* The ring follows the round corners of the box. */
+.superui-accordion--inset .superui-accordion__item:first-child .superui-accordion__trigger {
+  border-start-start-radius: var(--accordion-radius);
+  border-start-end-radius: var(--accordion-radius);
+}
+
+.superui-accordion--inset .superui-accordion__item:last-child .superui-accordion__trigger[aria-expanded="false"] {
+  border-end-start-radius: var(--accordion-radius);
+  border-end-end-radius: var(--accordion-radius);
+}
+
+/* ─── Arrow before the title ─────────────────────────────────────────────────── */
+
+.superui-accordion--arrow-start .superui-accordion__trigger {
+  justify-content: flex-start;
+}
+
+.superui-accordion--arrow-start .superui-accordion__icon {
+  order: -1;
+}
+
+/* The text still lines up with the title. */
+.superui-accordion--arrow-start .superui-accordion__content {
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-large) + var(--spacing-component-large));
+}
+
+.superui-accordion--arrow-start.superui-accordion--compact .superui-accordion__content {
+  padding-inline-start: calc(var(--accordion-padding-x) + var(--size-icon-medium) + var(--spacing-component-large));
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
-.arch-accordion__trigger[aria-disabled="true"] {
+.superui-accordion__trigger[aria-disabled="true"] {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
-.arch-accordion__item--disabled .arch-accordion__trigger {
+.superui-accordion__item--disabled .superui-accordion__trigger {
   cursor: not-allowed;
   color: var(--color-text-disabled);
 }
 
 /* ─── Icon ───────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__icon {
+.superui-accordion__icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  color: var(--color-text-subtle);
-  transition: transform var(--motion-duration-normal) var(--motion-semantic-easing-default);
+  color: var(--color-icon-subtle);
+  transition: transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
   transform-origin: center;
 }
 
-.arch-accordion__trigger[aria-expanded="true"] .arch-accordion__icon {
+.superui-accordion__arrow {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+.superui-accordion__trigger[aria-expanded="true"] .superui-accordion__icon {
   transform: rotate(-180deg);
 }
 
-.arch-accordion__trigger[aria-disabled="true"] .arch-accordion__icon {
+.superui-accordion__trigger[aria-disabled="true"] .superui-accordion__icon {
   cursor: not-allowed;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-accordion__icon {
+  .superui-accordion__icon {
     transition: none;
   }
 }
 
 /* ─── Panel ──────────────────────────────────────────────────────────────────── */
 
-.arch-accordion__panel {
+.superui-accordion__panel {
   overflow: hidden;
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows var(--motion-duration-normal) var(--motion-semantic-easing-default);
+  transition: grid-template-rows var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-accordion__panel[data-open="true"] {
+.superui-accordion__panel[data-open="true"] {
   grid-template-rows: 1fr;
 }
 
-.arch-accordion__panel-inner {
+/* A closed panel is only squashed, so its links must also leave the tab order. Hidden after the
+   panel has closed, shown before it opens. */
+.superui-accordion__panel-inner {
   overflow: hidden;
+  visibility: hidden;
+  transition: visibility var(--motion-semantic-duration-normal);
 }
 
-.arch-accordion__content {
-  padding-block-start: var(--spacing-24);
-  padding-block-end: var(--spacing-32);
-  padding-inline: var(--spacing-24);
-  color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
+.superui-accordion__panel[data-open="true"] > .superui-accordion__panel-inner {
+  visibility: visible;
+}
+
+.superui-accordion__content {
+  /* No space above, so the text belongs to its title. */
+  padding-block-end: var(--spacing-component-xlarge);
+  padding-inline: var(--accordion-padding-x); /* Lines up with the title. */
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   box-sizing: border-box;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-accordion__panel {
+  .superui-accordion__panel,
+  .superui-accordion__panel-inner {
     transition: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives disabled the same colors, so this uses the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-accordion__trigger[aria-disabled="true"],
+  .superui-accordion__trigger[aria-disabled="true"] .superui-accordion__icon {
+    color: GrayText;
   }
 }

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PinCode } from '@arch-ui/components';
+import { PinCode } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/PinCode',
@@ -8,7 +8,7 @@ const meta = {
   args: {
     value: '',
     length: 4,
-    size: 'default',
+    size: 'medium',
   },
   render: function PinCodeStory(args) {
     const [value, setValue] = useState(args.value ?? '');
@@ -45,11 +45,23 @@ export const Sizes: Story = {
     const [v4, setV4] = useState('');
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
-        <PinCode value={v1} onChange={setV1} size="mini" />
-        <PinCode value={v2} onChange={setV2} size="compact" />
-        <PinCode value={v3} onChange={setV3} size="default" />
+        <PinCode value={v1} onChange={setV1} size="xsmall" />
+        <PinCode value={v2} onChange={setV2} size="small" />
+        <PinCode value={v3} onChange={setV3} size="medium" />
         <PinCode value={v4} onChange={setV4} size="large" />
       </div>
     );
   },
+};
+
+export const Checking: Story = {
+  args: { value: '1234', loading: true, readOnly: true },
+};
+
+export const Right: Story = {
+  args: { value: '1234', positive: true },
+};
+
+export const Wrong: Story = {
+  args: { value: '1234', error: true },
 };

@@ -1,0 +1,7 @@
+{
+  "guidelines": "usage",
+  "consistency": "meaning",
+  "styles": "types",
+  "tokens": "semantic-tokens",
+  "screen-readers": "accessibility-implementation"
+}

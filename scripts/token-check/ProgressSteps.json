@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "ProgressSteps.css | @container superui-progress-steps (width < 600px) .superui-progress-steps--horizontal .superui-progress-steps__step:not(:last-child)::after, .superui-progress-steps--horizontal .superui-progress-steps__step:not(:first-child)::before | inline-size | raw share | 50%": "Each half of the line goes from the middle of the step to its edge.",
+    "ProgressSteps.css | @container superui-progress-steps (width < 280px) | @container | unknown breakpoint | 280px": "The width of the component, not of a screen. Three steps with longer words have too little room below it."
+  }
+}

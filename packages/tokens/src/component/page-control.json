@@ -1,0 +1,24 @@
+{
+  "page-control": {
+    "dot-size": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    },
+    "dot-size-large": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
+    "dot": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "dot-active": {
+      "$value": "{color.accent.control}",
+      "$type": "color"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    }
+  }
+}

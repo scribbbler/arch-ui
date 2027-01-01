@@ -1,0 +1,32 @@
+{
+  "message-card": {
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "media-size": {
+      "$value": "{size.media.xxlarge}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$type": "color"
+    },
+    "border-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    },
+    "column-min": {
+      "$value": "{size.column.medium}",
+      "$type": "dimension"
+    }
+  }
+}

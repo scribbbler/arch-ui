@@ -1,0 +1,252 @@
+---
+sidebar_label: Table data
+title: "Table data"
+description: "Table data sorts, filters, searches and selects the rows of a table you draw yourself."
+keywords: [headless table, sorting, filtering, selection, useTableData]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { ProductCards, Products } from '@site/src/samples/table-data';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isNarrow>
+  <Products />
+</Sample>
+
+**Common alternative names**
+
+Headless table, table logic, table hook
+
+## Usage
+
+This is the logic behind a table, without the styles. A [data table](/components/data-table) already has it inside. Use it alone when you want cards, a map, or a table of your own.
+
+### When to use
+
+- People sort, search or filter things that don't stand in a table, like cards or places on a map.
+- Your table needs a look that a data table doesn't have.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A table that is ready to use | [Data table](/components/data-table) |
+| A few rows that never change | [Table](/components/table) |
+
+### Use cases
+
+| Feature | What it does |
+|---------|--------------|
+| **Sort** | Puts text, numbers, and dates in the order people expect. "Item 10" comes after "Item 9". Empty values go last. |
+| **Search** | Finds every word, in any column. Capitals and accents don't matter. |
+| **Filter** | Keeps rows with a word, a range, a date, a yes or no, or a category. Or all rows except those. |
+| **Select** | Remembers rows, also when a filter hides them. |
+| **Turn pages** | Goes back to page 1 when the order or a filter changes. |
+
+## Best practices
+
+- **Say how many rows are selected** before people delete or move them. Some can be out of sight.
+
+## Accessibility
+
+When a search or a filter changes the rows, say so in words that a screen reader picks up. Otherwise only people who see the table know.
+
+## Examples
+
+The same products as cards. Press a color to see fewer.
+
+### Narrow
+
+<Sample isPhone>
+  <ProductCards isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <ProductCards />
+</Sample>
+
+## Related components
+
+- [Table](/components/table): rows and columns people read
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Pagination](/components/pagination): splits a long list into pages
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+The helpers sort, filter and split rows. They show nothing, so there are no sizes or colors here. What people see comes from [Table](/components/table) and [Data table](/components/data-table).
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+Table data shows nothing on screen, so the words are yours to write.
+
+## Results
+
+- **After a search or a filter,** say how many are left: "12 of 340 products".
+
+## Questions before an action
+
+## No results
+
+- **When nothing is left,** say what people searched for, and offer a way back.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+These are the options of `useTableData`.
+
+| Option | Type | Description |
+|------|------|-------------|
+| `rows` | `Row[]` | Required. All rows, or one page from a server. |
+| `columns` | `TableDataColumn[]` | Required |
+| `getRowId` | `(row, index) => string \| number` | Defaults to `row.id` |
+| `canSelectRow` | `(row) => boolean` | Defaults to all rows |
+| `sort`, `defaultSort`, `onSortChange` | `{ key, direction } \| null` | |
+| `filters`, `defaultFilters`, `onFiltersChange` | `Record<string, TableFilter>` | |
+| `search`, `defaultSearch`, `onSearchChange` | `string` | |
+| `selectedIds`, `defaultSelectedIds`, `onSelectionChange` | `(string \| number)[]` | |
+| `page`, `defaultPage`, `onPageChange` | `number` | The first page is 1 |
+| `pageSize`, `defaultPageSize`, `onPageSizeChange` | `number` | Without it, all rows are on one page |
+| `isServerDriven`, `totalRows` | `boolean`, `number` | Your server does the work |
+| `locale` | `string` | Defaults to the `lang` of the page |
+
+### Column
+
+| Field | Description |
+|-------|-------------|
+| `key` | Required. The name of the value in a row. |
+| `type` | `'text'`, `'number'`, `'date'`, `'boolean'`, or `'category'` |
+| `getValue` | Reads the value, when it isn't `row[key]` |
+| `format` | Writes the value for people. Search looks at this text. |
+| `options` | The categories, in the order to show them |
+| `compare` | Your own order |
+| `isSearchable` | Set `false` to leave it out of the search |
+
+### A filter
+
+| Type | Filter |
+|------|--------|
+| Text | `{ type: 'text', contains: 'pen' }` |
+| Number | `{ type: 'number', min: 6, max: 10 }` |
+| Date | `{ type: 'date', from: '2026-03-01', to: '2026-03-31' }` |
+| Weekday, month, quarter, half or year | `{ type: 'date', part: 'weekday', in: [6, 0] }` |
+| Time | `{ type: 'date', timeFrom: '09:00', timeTo: '12:00' }` |
+| Yes or no | `{ type: 'boolean', is: true }` |
+| Category | `{ type: 'category', in: ['Green', 'Blue'] }` |
+
+- **All except:** add `isExcept: true` to any filter but a yes or no. Rows with nothing in that column then stay.
+- **Weekdays** go from 0 for Sunday to 6 for Saturday. Months, quarters, and halves start at 1.
+- **Times** can go past midnight, such as from `22:00` to `02:00`.
+
+### Return value
+
+- **Rows:** `visible` for this page, `matching` for all pages, and `counts`.
+- **Choices now:** `sort`, `filters`, `search`, `page`, `pageSize`, `pageCount`, `selectedIds`, `selectedRows`, and `isNarrowed`.
+- **Changes:** `setSort`, `toggleSort`, `setFilter`, `setSearch`, `clearNarrowing`, `setPage`, and `setPageSize`.
+- **Selection:** `isSelected`, `toggleRow`, `toggleVisible`, `selectMatching`, and `clearSelection`.
+- **For your own cells:** `visibleSelection` says if `'none'`, `'some'` or `'all'` rows of this page are selected. `getCellText` writes a value the way the search reads it.
+
+## Basic usage
+
+A list of products with a search.
+
+```tsx
+import { Input, useTableData, type TableDataColumn } from '@superuikit/components';
+
+interface Product { id: number; name: string; price: number }
+
+const columns: TableDataColumn<Product>[] = [
+  { key: 'name', type: 'text' },
+  { key: 'price', type: 'number' },
+];
+
+export function Products({ rows }: { rows: Product[] }) {
+  const { search, setSearch, visible, counts } = useTableData({ rows, columns });
+  return (
+    <>
+      <Input aria-label="Search products" value={search} onChange={(event) => setSearch(event.target.value)} />
+      <p role="status">{counts.matching} of {counts.total} products</p>
+      <ul>{visible.map(({ id, row }) => <li key={id}>{row.name}</li>)}</ul>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Write `columns` outside the component, or in `useMemo`. A new array sorts the rows again.
+- Give each row an `id`, or pass `getRowId`.
+- Set a `type` on each column with numbers, dates, yes or no, or categories.
+- To hold a choice yourself, pass both `sort` and `onSortChange`. The others work the same way.
+- With `isServerDriven`, pass only the rows of this page, and `totalRows`.
+
+## Variants
+
+### Select all in two steps
+
+`toggleVisible` takes the rows of this page. `selectMatching` takes the rows of all pages.
+
+```tsx
+const { counts, visibleSelection, toggleVisible, selectMatching } = useTableData({ rows, columns, defaultPageSize: 20 });
+
+<Checkbox checked={visibleSelection === 'all'} indeterminate={visibleSelection === 'some'} onChange={toggleVisible}>
+  {counts.selected} selected
+</Checkbox>
+{counts.selected < counts.matching && (
+  <Button kind="tertiary" onClick={selectMatching}>Select all {counts.matching}</Button>
+)}
+```
+
+### Filter by a category
+
+```tsx
+const { visible, setFilter } = useTableData({ rows, columns });
+
+<TagGroup
+  aria-label="Color"
+  selectionMode="multiple"
+  tags={colors}
+  onSelectedChange={(chosen) => setFilter('color', { type: 'category', in: chosen })}
+/>
+```
+
+## Accessibility implementation
+
+It draws nothing. Put `counts` in an element with `role="status"`, so people hear what a search did. `counts.selectedHidden` says how many selected rows are out of sight.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- It sorts by one column at a time.
+- With `isServerDriven`, `selectMatching` can only select rows it has.
+- A server writes dates and numbers in US English first. The browser then uses the language of the page.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

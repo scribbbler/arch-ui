@@ -1,189 +1,318 @@
 ---
 sidebar_label: Message card
 title: "Message card"
-description: "A compact card that displays a message preview for messaging or notification list interfaces."
-eyebrow: "MESSAGING"
-status: "Draft"
+description: "A message card is a short piece of news with one thing to do."
+keywords: [promo, announcement, news]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Card } from '../../../../packages/components/src/Card';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
-import { Link } from '../../../../packages/components/src/Link';
-import { MessageCard } from '../../../../packages/components/src/MessageCard';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { AlbumsWithNews, Article, AutumnSale, InviteAFriend, PhotoBook } from '@site/src/samples/message-card';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '360px', width: '100%'}}>
-    <MessageCard
-      heading="Welcome aboard"
-      paragraph="We are glad to have you. Here is what to expect next."
-      buttonLabel="Get started"
-      onClick={() => {}}
-    />
-  </div>
-</div>
+<Sample>
+  <PhotoBook level={2} />
+</Sample>
 
 **Common alternative names**
 
-Chat bubble, Message bubble, Conversation item
-
----
+Promo card, announcement card, news card
 
 ## Anatomy
 
-A message card supports two layout variants — artwork on top and artwork on the side. Both share the same structural parts.
+A picture on top or beside, a heading, a short text, and one button.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexDirection: 'column', gap: '32px', alignItems: 'center'}}>
+## Usage
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'start'}}>
-  <div style={{display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '8px'}}>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Asset<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px', marginTop: '16px'}}>Heading</div>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Paragraph</div>
-  </div>
-  <div style={{maxWidth: '280px'}}>
-  <Card>
-    <div style={{background: '#E2E2E2', height: '120px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '24px', border: '1px solid #DE1135'}}>🖼</div>
-    <div style={{padding: '16px'}}>
-      <div style={{border: '1px solid #DE1135', borderRadius: '2px', display: 'inline-block', padding: '0 4px', marginBottom: '4px'}}>
-        <Heading level={5} size="xsmall">Heading</Heading>
-      </div>
-      <div style={{border: '1px solid #DE1135', borderRadius: '2px', display: 'inline-block', padding: '0 4px', marginBottom: '12px'}}>
-        <Paragraph size="small" color="color-text-secondary">Description text goes here</Paragraph>
-      </div>
-      <div style={{border: '1px solid #DE1135', borderRadius: '2px', display: 'inline-block', padding: '0 4px'}}>
-        <Link href="#" animateUnderline>Learn more</Link>
-      </div>
-    </div>
-  </Card>
-  </div>
-  <div style={{display: 'flex', flexDirection: 'column', gap: '16px', paddingTop: '140px', paddingLeft: '16px'}}>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>CTA</div>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Dismiss button<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  </div>
-</div>
+It sits in the page, between other things.
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'start'}}>
-  <div style={{display: 'flex', flexDirection: 'column', gap: '8px', paddingTop: '16px'}}>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Heading</div>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Paragraph</div>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>CTA</div>
-  </div>
-  <div style={{maxWidth: '280px'}}>
-  <Card>
-    <div style={{display: 'flex'}}>
-      <div style={{padding: '16px', flex: 1}}>
-        <Heading level={5} size="xsmall">Heading</Heading>
-        <div style={{marginBottom: '12px'}}>
-          <Paragraph size="small" color="color-text-secondary">Description text goes here</Paragraph>
-        </div>
-        <Link href="#" animateUnderline>Learn more</Link>
-      </div>
-      <div style={{background: '#E2E2E2', width: '80px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', border: '1px solid #DE1135'}}>🖼</div>
-    </div>
-  </Card>
-  </div>
-  <div style={{paddingTop: '16px', paddingLeft: '16px'}}>
-    <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Asset<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  </div>
-</div>
+### Types
 
-</div>
-</div>
+| Type | When to use |
+|------|-------------|
+| **Button** | People should do one clear thing. |
+| **Clickable** | It only leads somewhere, like an article. |
 
-Usage guidelines coming soon.
+#### Clickable
+
+<Sample>
+  <Article />
+</Sample>
+
+#### Custom colors
+
+Use your own colors only for a big moment, like a sale.
+
+<Sample>
+  <AutumnSale />
+</Sample>
+
+### When to use
+
+- There is good news, an offer or a tip.
+- It can wait until people have time to read it.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Say that something went wrong | [Alert](/components/alert) |
+| Confirm what people just did | [Snackbar](/components/snackbar) |
+| Show many things to choose from | [Card](/components/card) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The normal colors. |
+| **Hover** | A thin layer of color over a clickable card. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A ring around a clickable card, or around the button. |
+
+### Wrapping and truncation
+
+Long words go on in the next line. The card grows, and nothing is cut off.
+
+### Breakpoints
+
+A picture without a set place shares the width with the text. It moves to the top when there is no room.
+
+### Close button
+
+An offer or a tip needs a close button.
+
+<Sample>
+  <InviteAFriend />
+</Sample>
+
+## Best practices
+
+- **Use one or two sentences.** If the text gets longer, link to a page.
+
+## Accessibility
+
+A card you can press anywhere is still one link or button for a keyboard and a screen reader. Its name is the heading, or the words on the button.
+
+## Examples
+
+News about a photo book, above the albums.
+
+### Narrow
+
+<Sample isPhone>
+  <AlbumsWithNews />
+</Sample>
+
+### Wide
+
+<Sample>
+  <AlbumsWithNews />
+</Sample>
+
+## Related components
+
+- [Banner](/components/banner): a message across the top of a page or section
+- [Card](/components/card): things that belong together, in one box
+- [Alert](/components/alert): a message inside the page
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Picture"
+  rows={{
+    'Beside the text': '.superui-message-card.superui-message-card--layout-side',
+  }}
+  columns={{
+    Width: '.superui-message-card__image-wrapper => inline-size',
+  }}
+/>
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Around the text': '.superui-message-card__body',
+    Button: '.superui-message-card .superui-message-card__button',
+  }}
+  columns={{
+    'Above and below': 'padding-block',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Heading: '.superui-message-card .superui-message-card__heading',
+    Text: '.superui-message-card .superui-message-card__paragraph',
+    Button: '.superui-message-card .superui-message-card__button',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height ?? From the page',
+  }}
+/>
+
+### Card and button
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-message-card:not(.superui-message-card--own-colors)',
+    Button: '.superui-message-card .superui-message-card__button',
+  }}
+  columns={{
+    Background: 'background-color',
+    Text: 'color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **The card** | An article |
+| **Heading** | A heading |
+| **Picture** | Nothing, unless you describe it |
+| **A clickable card** | One link or button, named by its button or its heading |
+| **Close button** | "Close message", and the heading |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Heading and text
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+The heading is the news, in a few words. One or two sentences below it say what it means for people, or what to do.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Notification | Your photo book is ready |
+
+## Buttons
+
+Say what the button does. See [button](/components/button?tab=content) for more.
+
+| Instead of | Write |
+|------------|-------|
+| OK | Plan a pickup |
+| More | Read the article |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-```jsx
-import { MessageCard } from '@arch-ui/components';
-
-<MessageCard
-  sender="Jane Doe"
-  avatar={<Avatar name="Jane Doe" size="small" />}
-  message="Hey, are you available for a quick sync this afternoon?"
-  timestamp="2m ago"
-  onClick={() => navigate('/messages/123')}
-/>
-```
-
-### Unread state
-
-```jsx
-<MessageCard
-  sender="Alex Kim"
-  message="The design review is scheduled for tomorrow."
-  timestamp="1h ago"
-  unread
-/>
-```
-
----
-
-### With action menu
-
-```jsx
-<MessageCard
-  sender="Sam Lee"
-  message="Uploaded the final assets to the shared folder."
-  timestamp="Yesterday"
-  endEnhancer={<IconButton icon={<MoreIcon />} aria-label="Message options" />}
-/>
-```
-
----
-
-## Expected props
+## Props
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `sender` | `string` | **required** | Name of the message sender. |
-| `avatar` | `ReactNode` | -- | Avatar or icon for the sender. |
-| `message` | `string` | **required** | Message preview text. Typically truncated to one or two lines. |
-| `timestamp` | `string` | -- | Relative or absolute time label. |
-| `unread` | `boolean` | `false` | Whether the message is unread. Applies bold styling and an unread indicator. |
-| `onClick` | `() => void` | -- | Click handler. Makes the card interactive. |
-| `endEnhancer` | `ReactNode` | -- | Content rendered at the trailing edge (e.g. action menu). |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `image` | `string` |  | URL for the card image displayed at the top. |
+| `heading` | `string` |  | Heading text for the message. |
+| `paragraph` | `string` |  | Body paragraph text for the message. |
+| `buttonLabel` | `string` |  | Label for the call-to-action button. When omitted, the button is not rendered. |
+| `onClick` | `() => void` |  | Click handler for the call-to-action button. |
+| `imageAlt` | `string` | `''` | What the picture shows. Leave it out if the words of the card say it already. |
+| `imagePlacement` | `'top' \| 'start' \| 'end'` |  | 'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width, and the picture goes on top in a narrow place. |
+| `focalPoint` | `string` | `'center'` | The part of the picture to keep in view, such as 'top' or '30% 20%'. |
+| `level` | `1 \| 2 \| 3 \| 4 \| 5 \| 6` | `3` | The heading level in the page outline. |
+| `buttonKind` | `'primary' \| 'secondary' \| 'tertiary' \| 'minimal' \| 'dangerPrimary' \| 'dangerSecondary' \| 'dangerTertiary'` |  | The kind of the button, as in Button. |
+| `href` | `string` |  | Makes the button, or the heading when there is no button, a link. |
+| `clickable` | `boolean` | `false` | Lets people press anywhere on the card. It is still one button or link for a keyboard and a screen reader. |
+| `onClose` | `() => void` |  | Adds a close button in the corner, and runs when people press it. Take the card away then, and move the focus to what comes next. |
+| `labels` | `Partial<MessageCardLabels>` |  | Replaces the built-in words: close. |
+| `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. The button uses them the other way around. In development, a warning tells you when they are hard to read together. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
 
----
+## Basic usage
 
-## Accessibility
+News with a picture and one button.
 
-- Interactive cards should use `role="button"` or be wrapped in an anchor for navigation.
-- The unread state should be conveyed to screen readers, e.g. via `aria-label` that includes "unread" or a visually hidden status text.
-- The timestamp should use a `<time>` element with a `datetime` attribute for machine-readable dates.
-- Ensure sufficient colour contrast between read and unread states.
+```tsx
+import '@superuikit/tokens/css';
+import { MessageCard } from '@superuikit/components';
+
+export function PickupMessage({ photo, onPlan }: { photo: string; onPlan: () => void }) {
+  return (
+    <MessageCard
+      image={photo}
+      imagePlacement="end"
+      heading="Your photo book is ready"
+      paragraph="Pick it up before Friday."
+      buttonLabel="Plan a pickup"
+      onClick={onPlan}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always give it a `heading`.
+- Use `href` when it opens a page, `onClick` when it does something here.
+- Set `level` so the heading fits the page. It doesn't change the size.
+- Remove the card in `onClose`, and move the focus to what comes next. The card doesn't do it for you.
+- Remember that people closed it, and don't show the same message again.
+- Set `imageAlt` only if the picture says something the words don't.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Button | `<MessageCard heading="Your photo book is ready" buttonLabel="Plan a pickup" />` |
+| Clickable | `<MessageCard clickable href="/articles/mountains" heading="How to photograph mountains" />` |
+
+### Dismissible
+
+```tsx
+{!isSeen && <MessageCard heading="Invite a friend" onClose={markAsSeen} />}
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the button or link, then to the close button |
+| `Enter` | Presses it |
+| `Space` | Presses it, if it isn't a link |
+
+## Accessibility implementation
+
+- The root is an `article`. The heading is an `h3` unless you set `level`.
+- With `clickable`, the button or link is stretched over the card, and the focus ring goes around the card.
+- The close button comes last. Its name is "Close message", and the heading is its description.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- There is room for one button.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

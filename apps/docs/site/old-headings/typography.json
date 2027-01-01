@@ -1,0 +1,10 @@
+{
+  "guidelines": "usage",
+  "usage/types": "text-styles",
+  "number-of-sizes": "size",
+  "line-length": "easy-reading",
+  "heading-spacing": "heading-order",
+  "sizes": "heading-sizes",
+  "tokens": "semantic-tokens",
+  "semantics-and-contrast": "accessibility-implementation"
+}

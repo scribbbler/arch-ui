@@ -1,0 +1,20 @@
+{
+  "drawer": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "shadow": {
+      "$value": "{shadow.overlay}",
+      "$type": "shadow"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-large}",
+      "$type": "dimension"
+    },
+    "width": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { RadioGroup } from './RadioGroup';
+import type { RadioGroupProps } from './RadioGroup';
 import { Radio } from '../Radio/Radio';
 
 /* ─── Helpers ────────────────────────────────────────────────────────────────── */
@@ -96,14 +97,14 @@ describe('RadioGroup — rendering', () => {
 describe('RadioGroup — direction', () => {
   it('renders vertical layout by default', () => {
     const { container } = render(<ControlledRadioGroup />);
-    const items = container.querySelector('.arch-radio-group__items');
-    expect(items).not.toHaveClass('arch-radio-group__items--horizontal');
+    const items = container.querySelector('.superui-radio-group__items');
+    expect(items).not.toHaveClass('superui-radio-group__items--horizontal');
   });
 
   it('applies horizontal class when direction is horizontal', () => {
     const { container } = render(<ControlledRadioGroup direction="horizontal" />);
-    const items = container.querySelector('.arch-radio-group__items');
-    expect(items).toHaveClass('arch-radio-group__items--horizontal');
+    const items = container.querySelector('.superui-radio-group__items');
+    expect(items).toHaveClass('superui-radio-group__items--horizontal');
   });
 });
 
@@ -282,5 +283,103 @@ describe('RadioGroup — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Refs and optional props ────────────────────────────────────────────────── */
+
+describe('RadioGroup — arrow keys without a ref object or onChange', () => {
+  const radios = [
+    <Radio key="apple" value="apple">Apple</Radio>,
+    <Radio key="banana" value="banana">Banana</Radio>,
+  ];
+
+  it('works with a callback ref', async () => {
+    const user = userEvent.setup();
+    const ref = vi.fn();
+    const onChange = vi.fn();
+    render(
+      <RadioGroup ref={ref} legend="Fruit" name="fruit" value="apple" onChange={onChange}>
+        {radios}
+      </RadioGroup>
+    );
+    expect(ref).toHaveBeenCalledWith(screen.getByRole('radiogroup'));
+    await user.tab();
+    await user.keyboard('{ArrowDown}');
+    expect(screen.getByRole('radio', { name: 'Banana' })).toHaveFocus();
+    expect(onChange).toHaveBeenCalledWith('banana');
+  });
+
+  it('does not throw without onChange', () => {
+    /* Plain JavaScript callers can leave it out. */
+    const props = { legend: 'Fruit', name: 'fruit', value: 'apple' } as RadioGroupProps;
+    const onError = vi.fn((event: ErrorEvent) => event.preventDefault());
+    window.addEventListener('error', onError);
+    render(<RadioGroup {...props}>{radios}</RadioGroup>);
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Apple' }), { key: 'ArrowDown' });
+    fireEvent.click(screen.getByRole('radio', { name: 'Banana' }));
+    window.removeEventListener('error', onError);
+    expect(onError).not.toHaveBeenCalled();
+    expect(screen.getByRole('radio', { name: 'Banana' })).toHaveFocus();
+  });
+});
+
+/* ─── Other controls in an option ────────────────────────────────────────────── */
+
+describe('RadioGroup — arrow keys in other controls', () => {
+  const ARROWS = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+
+  it('leaves the arrow keys to a text field in an option', () => {
+    const onChange = vi.fn();
+    render(
+      <RadioGroup legend="Reason" name="reason" value="other" onChange={onChange}>
+        <Radio value="price">Price</Radio>
+        <Radio value="other">Other</Radio>
+        <input type="text" aria-label="Your reason" defaultValue="Too big" />
+      </RadioGroup>
+    );
+    const field = screen.getByRole('textbox');
+    field.focus();
+    for (const key of ARROWS) {
+      /* fireEvent returns false when something called preventDefault. */
+      expect(fireEvent.keyDown(field, { key }), key).toBe(true);
+    }
+    expect(field).toHaveFocus();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it('leaves them to radios that are not its own', () => {
+    const onChange = vi.fn();
+    render(
+      <RadioGroup legend="Plan" name="plan" value="a" onChange={onChange}>
+        <Radio value="a">A</Radio>
+        <Radio value="b">B</Radio>
+        <input type="radio" name="else" aria-label="Else" />
+      </RadioGroup>
+    );
+    expect(fireEvent.keyDown(screen.getByRole('radio', { name: 'Else' }), { key: 'ArrowDown' })).toBe(true);
+    expect(onChange).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'A' }), { key: 'ArrowUp' });
+    expect(onChange).toHaveBeenLastCalledWith('b');
+  });
+
+  it('keeps a group inside an option apart', () => {
+    const outer = vi.fn();
+    const inner = vi.fn();
+    render(
+      <RadioGroup legend="Delivery" name="delivery" value="home" onChange={outer}>
+        <Radio value="home">Home</Radio>
+        <RadioGroup legend="Day" name="day" value="today" onChange={inner}>
+          <Radio value="today">Today</Radio>
+          <Radio value="tomorrow">Tomorrow</Radio>
+        </RadioGroup>
+        <Radio value="shop">Shop</Radio>
+      </RadioGroup>
+    );
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Today' }), { key: 'ArrowDown' });
+    expect(inner).toHaveBeenCalledWith('tomorrow');
+    expect(outer).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole('radio', { name: 'Home' }), { key: 'ArrowDown' });
+    expect(outer).toHaveBeenCalledWith('shop');
   });
 });

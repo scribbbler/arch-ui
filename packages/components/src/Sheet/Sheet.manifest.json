@@ -1,28 +1,44 @@
 {
   "name": "Sheet",
   "version": "1.0.0",
-  "description": "A bottom sheet overlay that slides up from the bottom of the screen. Ideal for mobile-first interactions such as action menus, filters, or supplementary content.",
+  "description": "A panel at the bottom of the screen, made for phones. It can have set heights to drag between, close with a swipe, go through steps, and show as a panel on wide screens. Everything a drag does also works with a button.",
   "status": "stable",
   "accessibility": {
     "role": "dialog",
-    "ariaAttributes": ["aria-modal", "aria-labelledby"],
-    "keyboardInteraction": ["Escape (close)", "Tab / Shift+Tab (cycle within)"],
+    "ariaAttributes": [
+      "aria-modal",
+      "aria-labelledby",
+      "aria-label",
+      "aria-valuetext"
+    ],
+    "keyboardInteraction": [
+      "Escape (close)",
+      "Tab / Shift+Tab (cycle within)",
+      "On the handle: Enter / Space (next height), Arrow Up / Arrow Down (higher, lower), Home / End (lowest, highest)"
+    ],
     "notes": [
       "Uses role='dialog' and aria-modal='true'.",
       "aria-labelledby connects the dialog to the title element.",
       "Body scroll is locked while the sheet is open.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
       "Clicking the Overlay closes the sheet.",
-      "Slide-up animation respects prefers-reduced-motion."
+      "Slide-up animation respects prefers-reduced-motion.",
+      "Escape closes only the topmost overlay, and not if something inside has already used the key.",
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it.",
+      "With two or more heights, the handle is a button named 'Resize'. A screen reader says the new height.",
+      "When step changes, focus goes to the title.",
+      "With isBlocking={false} there is no aria-modal, no backdrop and no focus trap."
     ]
   },
   "props": {
     "isOpen": {
       "type": "boolean",
+      "required": true,
       "description": "Controls sheet visibility."
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the sheet should close."
     },
     "children": {
@@ -32,6 +48,80 @@
     "title": {
       "type": "string",
       "description": "Heading text for the sheet, rendered in the header."
+    },
+    "heights": {
+      "type": "('small' | 'medium' | 'large' | 'xlarge' | 'full')[]",
+      "description": "The heights people can choose: 30%, 55%, 85%, 95% or 100% of the screen. xlarge and full go over the header of the page. With two or more, the handle is a button and can be dragged. Without any, the sheet is as high as its content."
+    },
+    "heightSizes": {
+      "type": "Partial<Record<SheetHeight, string>>",
+      "description": "Your own sizes for the heights, in vh, dvh, px or rem, such as { small: '12rem' }. Keep them in order, from low to high. The names stay the same, because a screen reader says them."
+    },
+    "height": {
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'full'",
+      "description": "The height now, kept by your app."
+    },
+    "defaultHeight": {
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'full'",
+      "default": "the lowest of heights",
+      "description": "The height it opens with. The sheet keeps it from there."
+    },
+    "onHeightChange": {
+      "type": "(height) => void",
+      "description": "Called when people choose another height."
+    },
+    "closeOnSwipe": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, dragging the handle or the header down closes the sheet."
+    },
+    "step": {
+      "type": "number",
+      "description": "The step people are at, from 1. When it changes, focus goes to the title and the content starts at the top."
+    },
+    "stepCount": {
+      "type": "number",
+      "description": "How many steps there are. With step, it shows a bar with the progress."
+    },
+    "onBack": {
+      "type": "() => void",
+      "description": "Adds a back button at the start of the header."
+    },
+    "headerActions": {
+      "type": "ReactNode",
+      "description": "Buttons in the header, before the close button."
+    },
+    "footer": {
+      "type": "ReactNode",
+      "description": "Buttons at the bottom. They stay in view while the content scrolls."
+    },
+    "wideLayout": {
+      "type": "'bottom' | 'center' | 'side'",
+      "default": "bottom",
+      "description": "The look in a window of 600px or wider."
+    },
+    "isBlocking": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, people can use the page while it is open."
+    },
+    "initialFocus": {
+      "type": "'first' | 'panel' | 'none' | RefObject<HTMLElement>",
+      "default": "'first', or 'panel' with two or more heights",
+      "description": "What gets focus first."
+    },
+    "hasUnsavedChanges": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, every way to close first asks if people want to lose their changes."
+    },
+    "unsavedChangesLabels": {
+      "type": "Partial<UnsavedChangesLabels>",
+      "description": "Words of that question: title, text, keepEditing, discard."
+    },
+    "labels": {
+      "type": "Partial<SheetLabels>",
+      "description": "Words to translate or change: close, back, resize, small, medium, large, progress, step."
     },
     "className": {
       "type": "string",
@@ -48,25 +138,48 @@
     "dont": [
       "Do not use Sheet for desktop-only layouts — use Modal or Drawer instead.",
       "Do not nest a Sheet inside another Sheet or Modal.",
-      "Do not put critical form flows inside a Sheet — use a full page or Modal."
+      "Do not put a long form inside a Sheet. Two to five short questions are fine, one at a time. For more, use a full page."
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "color-border-default",
+    "border-width-default",
+    "border-width-focus",
+    "color-border-divider",
     "color-border-focus",
     "color-text-default",
-    "color-text-subtle",
-    "shadow-overlay",
-    "spacing-8",
-    "spacing-16",
-    "spacing-24",
-    "radius-component-lg",
-    "z-semantic-modal",
     "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "typography-scale-paragraph-medium-font-size",
-    "typography-weight-semibold",
-    "border-width-default"
+    "radius-component-full",
+    "radius-component-small",
+    "sheet-bg",
+    "sheet-handle",
+    "sheet-handle-height",
+    "sheet-handle-width",
+    "sheet-height-full",
+    "sheet-height-large",
+    "sheet-height-medium",
+    "sheet-height-small",
+    "sheet-height-xlarge",
+    "sheet-padding",
+    "sheet-radius",
+    "sheet-shadow",
+    "sheet-width-center",
+    "sheet-width-side",
+    "size-icon-medium",
+    "size-overlay-max-height",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "typography-family-heading",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "z-semantic-modal"
   ]
 }

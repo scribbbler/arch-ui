@@ -1,0 +1,249 @@
+---
+sidebar_label: Layout
+title: "Layout"
+description: "A layout is the frame of a page, with a header, content, a footer and a sidebar."
+keywords: [page, margins, header, footer, sidebar]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { App, Library } from '@site/src/samples/layout';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <App />
+</Sample>
+
+**Common alternative names**
+
+Page frame, page template, app frame
+
+## Anatomy
+
+A header on top, a sidebar at the start, the content, and a footer. Leave out what you don't need.
+
+## Usage
+
+Only the content is a must. Add the other parts when you need them.
+
+### Types
+
+Margins are the space on both sides of the page.
+
+| Type | When to use |
+|------|-------------|
+| **Narrow** | It's an app, and every bit of space counts. |
+| **Fluid** | The content uses the whole screen, like a map or a table. |
+| **Fixed** | People read or fill in forms. The content stops growing on a very wide screen. |
+
+### When to use
+
+- You start a new page or a new app.
+- Every page should have its header, sidebar and content in the same places.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Columns inside a section of the page | [Grid](/components/grid) |
+| A bar with the main places | [Top navigation](/components/top-navigation) |
+| A list of places at the side | [Side navigation](/components/side-navigation) |
+
+## Behavior
+
+### Width
+
+The two wider margins grow with the screen. With fixed margins, the content also stops growing on a very wide screen and stays in the middle.
+
+### Breakpoints
+
+On a wide screen, the sidebar stands beside the content. On a phone, put it above the content, or use a [Navigation header](/components/navigation-header) instead.
+
+## Best practices
+
+- **Use one layout on a page.**
+- **Don't use fixed margins with a sidebar.** The content then isn't in the middle of the page.
+
+## Accessibility
+
+- Screen readers can jump to each part. Give the sidebar a name, like "Pages".
+- Add a skip link, so people with a keyboard get to the content right away. Without it, they pass every link in the menu first.
+
+## Examples
+
+A library. People filter the books, and see them below or beside the filters.
+
+### Narrow
+
+<Sample isPhone>
+  <Library isPhone />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Library />
+</Sample>
+
+## Related components
+
+- [Grid](/components/grid): puts things in columns
+- [Box](/components/box): one container with its own padding and color
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-layout__header',
+    Sidebar: '.superui-layout__sidebar',
+    Content: '.superui-layout__content',
+    Footer: '.superui-layout__footer',
+  }}
+  columns={{
+    Sides: 'padding-inline',
+    'Above and below': 'padding-block',
+  }}
+/>
+
+### Margins
+
+| Screen | `narrow` | `fluid` | `fixed` |
+|--------|----------|---------|---------|
+| Below 600px | 16px | 16px | 16px |
+| From 600px | 16px | 24px | 24px |
+| From 1024px | 16px | 40px | 40px, and the content is at most 1280px wide |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-layout__header',
+    Sidebar: '.superui-layout__sidebar',
+    Content: '.superui-layout__content',
+    Footer: '.superui-layout__footer',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+A layout shows no words of its own, but screen readers say the names of its parts.
+
+## Names of parts
+
+- **Name the sidebar after what's in it,** like "Pages" or "Filters". Screen readers already say what kind of part it is.
+- **Name a skip link after where it goes:** "Skip to content".
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+### Layout
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` |  | Layout sub-components: LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter. |
+| `margins` | `'narrow' \| 'fluid' \| 'fixed'` | `'narrow'` | The space on both sides. 'narrow' is always 16px. 'fluid' grows with the screen: 16, 24 and 40px. 'fixed' does too, and keeps the content in the middle, at most 1280px wide. |
+| `stackBelow` | `'small' \| 'medium' \| 'large' \| 'xlarge' \| 'xxlarge'` |  | On screens narrower than this, the sidebar goes above the content. |
+| `className` | `string` |  | Additional CSS class names. |
+
+### Parts
+
+`LayoutHeader`, `LayoutSidebar`, `LayoutContent` and `LayoutFooter` take `children`, `className` and HTML attributes. `LayoutContent` also takes `as`: `'main'` (the default), `'div'`, `'section'` or `'article'`.
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Layout, LayoutContent, LayoutFooter, LayoutHeader, LayoutSidebar } from '@superuikit/components';
+
+export function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <Layout margins="fluid" stackBelow="large">
+      <LayoutHeader>My app</LayoutHeader>
+      <LayoutSidebar aria-label="Pages">…</LayoutSidebar>
+      <LayoutContent id="main">{children}</LayoutContent>
+      <LayoutFooter>Terms and privacy</LayoutFooter>
+    </Layout>
+  );
+}
+```
+
+### Rules
+
+- Use one `Layout` for a page, and put the parts directly in it.
+- Set `stackBelow` when there is a `LayoutSidebar`.
+- A page has one `main`. If it has one already, set `as="div"` on `LayoutContent`.
+
+## Variants
+
+### Page for reading
+
+```tsx
+<Layout margins="fixed">
+  <LayoutHeader>Walks</LayoutHeader>
+  <LayoutContent>{article}</LayoutContent>
+</Layout>
+```
+
+With `fixed`, the content can still be 1280px wide. Put long texts in a `Box` with a `maxWidth`.
+
+### Skip link
+
+Put it before the layout, and give the content the same `id`:
+
+```tsx
+<SkipNav targetId="main">Skip to content</SkipNav>
+<Layout stackBelow="large">
+  <LayoutSidebar aria-label="Pages">…</LayoutSidebar>
+  <LayoutContent id="main">{children}</LayoutContent>
+</Layout>
+```
+
+## Accessibility implementation
+
+- The parts are `header`, `aside`, `main` and `footer` elements.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- `margins` and `stackBelow` follow the screen, not a container.
+- The sidebar has no width of its own. Set one, or it is as wide as its content.
+- It always fills the height of the screen.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,18 @@
+/* MenuButton — Super UI component styles
+   All values must be var(--token-name). No hex, pixel literals, or named colours.
+   The button is a Button, and the list is a Menu. */
+
+.superui-menu-button__arrow {
+  transition: rotate var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+[aria-expanded="true"] > * > .superui-menu-button__arrow,
+[aria-expanded="true"] > .superui-menu-button__arrow {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-menu-button__arrow {
+    transition: none;
+  }
+}

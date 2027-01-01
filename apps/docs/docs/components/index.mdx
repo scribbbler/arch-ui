@@ -1,17 +1,21 @@
 ---
 slug: /components
-sidebar_position: 0
-title: Components
-description: Reusable, accessible UI building blocks designed to work together. Every component follows the Arch design system foundations — tokens, spacing, color, and typography — so your interfaces stay consistent.
+sidebar_label: Overview
+title: Overview
+description: Every component, with a small picture and what it is for.
+instead: "Know what you need, but not its name? See [Choosing a component](/components/which-one-do-i-need)"
+keywords: [all components, components, list, a to z, parts, gallery]
 eyebrow: Components
-status: Draft
 hide_title: true
+hide_table_of_contents: true
 ---
 
-import { CategoryCardGrid } from '@site/src/components/CategoryCard';
-import { componentCategories } from '@site/src/data/categories';
+import AllComponents from '@site/src/components/AllComponents';
+import BadgeCredit from '@site/src/components/BadgeCredit';
 import PageHeader from '@site/src/components/PageHeader';
 
 <PageHeader />
 
-<CategoryCardGrid items={componentCategories} />
+<AllComponents />
+
+<BadgeCredit isCaption pictures="Card and Empty state" />

@@ -1,24 +1,56 @@
-import React, { forwardRef, useCallback, useRef } from 'react';
+import React, { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { useAnnouncer } from '../announcer';
+import { useClearWithParent } from '../field/useClearWithParent';
+import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
+import { useField } from '../field/useField';
+import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useFormControl } from '../FormControl';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_PIN_CODE_LABELS, type PinCodeLabels } from './PinCode.labels';
 import './PinCode.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type PinCodeSize = 'mini' | 'compact' | 'default' | 'large';
+export type PinCodeSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface PinCodeProps {
   /** Number of digit fields. Defaults to 4. */
   length?: number;
   /** Current value string (e.g. "1234" or "12"). */
-  value: string;
+  value?: string;
+  /** The digits to start with, when you don't pass `value`. */
+  defaultValue?: string;
   /** Called when the value changes. */
-  onChange: (value: string) => void;
+  onChange?: (value: string) => void;
+  /** Called when the last empty field is filled. A good time to check the code. */
+  onComplete?: (value: string) => void;
+  /** Goes to the next field after a digit. Defaults to true. */
+  autoAdvance?: boolean;
+  /** Puts the cursor in the first field. Only when the page is about the code. */
+  autoFocus?: boolean;
+  /** Sends the whole code with a form, under this name. */
+  name?: string;
   /** Shows error state (red border). */
   error?: boolean;
-  /** Disables all inputs. */
+  /** Shows that the code is right (green border). */
+  positive?: boolean;
+  /** Disables all inputs. Also inherited from FormControl. */
   disabled?: boolean;
-  /** Size variant controlling input dimensions. Defaults to 'default'. */
+  /** Keeps the code as it is, such as while it is checked. Also inherited from FormControl. */
+  readOnly?: boolean;
+  /** The form can't be sent without the code. Also inherited from FormControl. */
+  required?: boolean;
+  /** Id of the first input. Inherited from FormControl. */
+  id?: string;
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
+  'aria-describedby'?: string;
+  /** Your own words, for example in another language. */
+  labels?: Partial<PinCodeLabels>;
+  /** Size variant controlling input dimensions. Defaults to 'medium'. */
   size?: PinCodeSize;
   /** Shows dots instead of digits (for passwords). Defaults to false. */
   mask?: boolean;
@@ -31,6 +63,14 @@ export interface PinCodeProps {
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
 }
+
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -48,11 +88,24 @@ export interface PinCodeProps {
 const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   {
     length = 4,
-    value,
+    value: valueProp,
+    defaultValue = '',
     onChange,
-    error = false,
-    disabled = false,
-    size = 'default',
+    onComplete,
+    autoAdvance = true,
+    autoFocus = false,
+    name,
+    error: errorProp = false,
+    positive: positiveProp = false,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    id: idProp,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    labels: labelsProp,
+    size = 'medium',
     mask = false,
     placeholder = '\u25CB',
     className,
@@ -61,15 +114,52 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
+  const labels = useWords('pinCode', DEFAULT_PIN_CODE_LABELS, labelsProp);
+  const {
+    id,
+    disabled,
+    readOnly,
+    required,
+    invalid: error,
+    positive,
+    describedBy,
+    labelledBy,
+  } = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    positive: positiveProp,
+    invalid: errorProp || undefined,
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+  });
+  const [ownValue, setOwnValue] = useState(defaultValue);
+  useClearWithParent(valueProp, () => setOwnValue(''));
+  const value = valueProp ?? ownValue;
+
   const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
+  /* One field is enough: the script then watches every field on the page. */
+  const firstRef = useRef<HTMLInputElement | null>(null);
+  useFieldFocus(firstRef);
+
+  /* `value` can't say which fields are empty, so remember where each digit is
+     for as long as the parent keeps the same digits. */
+  const [lastChars, setLastChars] = useState<string[]>([]);
+  useFormReset(firstRef, () => {
+    setLastChars([]);
+    setOwnValue(defaultValue);
+  });
+  const chars =
+    lastChars.length === length && lastChars.join('') === value
+      ? lastChars
+      : value.split('').concat(Array(length).fill('')).slice(0, length);
 
   const setInputRef = useCallback(
     (index: number) => (node: HTMLInputElement | null) => {
       inputRefs.current[index] = node;
+      if (index === 0) firstRef.current = node;
     },
     []
   );
@@ -84,49 +174,75 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
 
   const updateValue = useCallback(
     (newChars: string[]) => {
-      onChange(newChars.join(''));
+      const next = newChars.join('');
+      setLastChars(newChars);
+      setOwnValue(next);
+      onChange?.(next);
+      if (next.length === length && next !== value) onComplete?.(next);
     },
-    [onChange]
+    [length, onChange, onComplete, value]
   );
 
   const handleChange = useCallback(
     (index: number, char: string) => {
-      const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
-      chars[index] = char;
-      updateValue(chars);
+      const newChars = [...chars];
+      newChars[index] = char;
+      updateValue(newChars);
 
       /* Auto-advance to next input */
-      if (char && index < length - 1) {
+      if (char && autoAdvance && index < length - 1) {
         focusInput(index + 1);
       }
     },
-    [value, length, updateValue, focusInput]
+    [autoAdvance, chars, length, updateValue, focusInput]
+  );
+
+  /** A whole code at once: pasted, or filled in by the phone. */
+  const fillCode = useCallback(
+    (text: string) => {
+      const digits = text.replace(/\D/g, '').slice(0, length);
+      if (!digits) return;
+
+      updateValue(chars.map((char, index) => digits[index] ?? char));
+
+      /* Focus the next empty input, or the last filled one */
+      focusInput(Math.min(digits.length, length - 1));
+    },
+    [chars, length, updateValue, focusInput]
   );
 
   const handleInputChange = useCallback(
     (index: number) => (e: React.ChangeEvent<HTMLInputElement>) => {
       const inputValue = e.target.value;
-      /* Take only the last character entered (handles overwrite) */
-      const char = inputValue.slice(-1);
+      const inputType = (e.nativeEvent as InputEvent).inputType;
+      const isTyped = inputType === 'insertText' || inputType === 'insertCompositionText';
+      if (inputValue.length > (isTyped ? 2 : 1)) {
+        fillCode(inputValue);
+        return;
+      }
+      /* Next to the old digit, take only the one that was typed. */
+      const caret = e.target.selectionStart ?? inputValue.length;
+      const char = inputValue.length > 1 ? inputValue.charAt(Math.max(caret - 1, 0)) : inputValue;
       if (char && !/^\d$/.test(char)) return;
       handleChange(index, char);
     },
-    [handleChange]
+    [fillCode, handleChange]
   );
 
   const handleKeyDown = useCallback(
     (index: number) => (e: React.KeyboardEvent<HTMLInputElement>) => {
       if (e.key === 'Backspace') {
         e.preventDefault();
-        const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
-        if (chars[index]) {
+        if (readOnly) return;
+        const newChars = [...chars];
+        if (newChars[index]) {
           /* Clear current field */
-          chars[index] = '';
-          updateValue(chars);
+          newChars[index] = '';
+          updateValue(newChars);
         } else if (index > 0) {
           /* Move to previous field and clear it */
-          chars[index - 1] = '';
-          updateValue(chars);
+          newChars[index - 1] = '';
+          updateValue(newChars);
           focusInput(index - 1);
         }
       } else if (e.key === 'ArrowLeft' && index > 0) {
@@ -137,26 +253,15 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
         focusInput(index + 1);
       }
     },
-    [value, length, updateValue, focusInput]
+    [chars, length, readOnly, updateValue, focusInput]
   );
 
   const handlePaste = useCallback(
     (e: React.ClipboardEvent<HTMLInputElement>) => {
       e.preventDefault();
-      const pastedData = e.clipboardData.getData('text').replace(/\D/g, '').slice(0, length);
-      if (!pastedData) return;
-
-      const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
-      for (let i = 0; i < pastedData.length; i++) {
-        chars[i] = pastedData[i];
-      }
-      updateValue(chars);
-
-      /* Focus the next empty input, or the last filled one */
-      const nextIndex = Math.min(pastedData.length, length - 1);
-      focusInput(nextIndex);
+      if (!readOnly) fillCode(e.clipboardData.getData('text'));
     },
-    [value, length, updateValue, focusInput]
+    [fillCode, readOnly]
   );
 
   const handleFocus = useCallback(
@@ -169,43 +274,83 @@ const PinCode = forwardRef<HTMLDivElement, PinCodeProps>(function PinCode(
     []
   );
 
-  const chars = value.split('').concat(Array(length).fill('')).slice(0, length);
+  /* ── After a check ───────────────────────────────────────────────────── */
+
+  /* The app took a wrong code away. People start again at the first field. */
+  const lastValue = useRef(value);
+  useEffect(() => {
+    const wasTakenAway = value === '' && lastValue.current !== '' && lastChars.join('') !== '';
+    lastValue.current = value;
+    const { activeElement } = document;
+    if (wasTakenAway && inputRefs.current.some((input) => input === activeElement)) focusInput(0);
+  }, [value, lastChars, focusInput]);
+
+  const announce = useAnnouncer();
+  const hasOwnMessages = Boolean(useFormControl().id);
+  const state = loading ? 'checking' : error ? 'wrong' : positive ? 'right' : undefined;
+  const stateWords = state && (loading || !hasOwnMessages) ? labels[state] : undefined;
+  const lastState = useRef(state);
+  useEffect(() => {
+    if (state === lastState.current) return;
+    lastState.current = state;
+    if (stateWords) announce(stateWords);
+  }, [announce, state, stateWords]);
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
+  }
 
   const wrapperClasses = [
-    'arch-pincode',
-    `arch-pincode--${size}`,
-    error ? 'arch-pincode--error' : '',
-    loading && 'arch-pincode--loading',
+    'superui-pincode',
+    `superui-pincode--${size}`,
+    error ? 'superui-pincode--error' : '',
+    positive && 'superui-pincode--positive',
+    loading && 'superui-pincode--loading',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <div ref={ref} className={wrapperClasses} role="group" aria-label="Pin code input">
-      {Array.from({ length }, (_, index) => (
-        <input
-          key={index}
-          ref={setInputRef(index)}
-          className="arch-pincode__input"
-          type={mask ? 'password' : 'text'}
-          inputMode="numeric"
-          maxLength={1}
-          autoComplete={index === 0 ? 'one-time-code' : 'off'}
-          value={chars[index]}
-          placeholder={placeholder}
-          disabled={disabled}
-          aria-invalid={error ? true : undefined}
-          aria-label={`Digit ${index + 1} of ${length}`}
-          onChange={handleInputChange(index)}
-          onKeyDown={handleKeyDown(index)}
-          onPaste={handlePaste}
-          onFocus={handleFocus(index)}
-        />
-      ))}
+    <div
+      ref={ref}
+      className={wrapperClasses}
+      role="group"
+      aria-label={labelledBy ? undefined : (ariaLabel ?? labels.code)}
+      aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
+    >
+      {/* A code reads left to right on every page. */}
+      <div className="superui-pincode__digits" dir="ltr">
+        {Array.from({ length }, (_, index) => (
+          <input
+            key={index}
+            ref={setInputRef(index)}
+            id={index === 0 ? id : undefined}
+            className="superui-pincode__input"
+            type={mask ? 'password' : 'text'}
+            inputMode="numeric"
+            autoComplete={index === 0 ? 'one-time-code' : 'off'}
+            value={chars[index]}
+            placeholder={placeholder}
+            autoFocus={autoFocus && index === 0}
+            disabled={disabled}
+            readOnly={readOnly}
+            required={required}
+            aria-invalid={error ? true : undefined}
+            aria-label={labels.digit(index + 1, length)}
+            onChange={handleInputChange(index)}
+            onKeyDown={handleKeyDown(index)}
+            onPaste={handlePaste}
+            onFocus={handleFocus(index)}
+          />
+        ))}
+      </div>
+      <FormValue name={name} value={value} disabled={disabled} />
       {loading && (
-        <span className="arch-pincode__trailing-icon" aria-hidden="true">
-          <Spinner size="xs" />
+        <span className="superui-pincode__trailing-icon" aria-hidden="true">
+          <Spinner size="xsmall" />
         </span>
       )}
     </div>

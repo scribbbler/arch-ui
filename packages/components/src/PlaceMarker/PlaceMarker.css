@@ -1,0 +1,137 @@
+/* PlaceMarker — Super UI component styles
+   A light fill with a soft shadow, as the other parts of a map. See decision 0027. */
+
+.superui-place-marker {
+  display: inline-block;
+}
+
+.superui-place-marker__mark {
+  position: relative;
+  display: block;
+}
+
+/* ─── Shape ──────────────────────────────────────────────────────────────────── */
+
+.superui-place-marker__shape {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: var(--place-marker-size-medium);
+  block-size: var(--place-marker-size-medium);
+  border: var(--border-width-default) solid var(--place-marker-border);
+  border-radius: var(--radius-component-full);
+  background-color: var(--place-marker-bg);
+  box-shadow: var(--place-marker-shadow);
+  color: var(--place-marker-icon);
+}
+
+.superui-place-marker__shape svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-place-marker--entrance .superui-place-marker__shape {
+  border-radius: var(--radius-component-small);
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
+
+/* Without an icon, so it is filled dark with a light edge to stand out at this size. */
+.superui-place-marker--small .superui-place-marker__shape {
+  inline-size: var(--place-marker-size-small);
+  block-size: var(--place-marker-size-small);
+  border: var(--border-width-strong) solid var(--place-marker-border-selected);
+  background-color: var(--place-marker-bg-selected);
+}
+
+.superui-place-marker--large .superui-place-marker__shape {
+  inline-size: var(--place-marker-size-large);
+  block-size: var(--place-marker-size-large);
+}
+
+.superui-place-marker--large .superui-place-marker__shape svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+/* ─── Selected ───────────────────────────────────────────────────────────────── */
+/* Colors swap, and it grows. */
+
+.superui-place-marker--selected {
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-place-marker--selected .superui-place-marker__shape {
+  border: var(--border-width-strong) solid var(--place-marker-border-selected);
+  background-color: var(--place-marker-bg-selected);
+  color: var(--place-marker-icon-selected);
+  transform: scale(var(--size-scale-selected));
+}
+
+/* ─── Button ─────────────────────────────────────────────────────────────────── */
+
+.superui-place-marker__mark--button {
+  appearance: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-component-full);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.superui-place-marker--entrance .superui-place-marker__mark--button {
+  border-radius: var(--radius-component-small);
+}
+
+/* Keeps the area that can be pressed at 44px or more, without changing the look. */
+.superui-place-marker__mark--button::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
+  transform: translate(-50%, -50%);
+}
+
+[dir='rtl'] .superui-place-marker__mark--button::before {
+  transform: translate(50%, -50%);
+}
+
+@media (hover: hover) {
+  .superui-place-marker__mark--button:hover .superui-place-marker__shape {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+/* The ring goes around the shape, not around the name. The gap is filled, so it shows on any map. */
+.superui-place-marker__mark--button:focus-visible {
+  outline: none;
+}
+
+.superui-place-marker__mark--button:focus-visible .superui-place-marker__shape {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 calc(var(--spacing-focus-offset) + var(--border-width-focus) + var(--border-width-default)) var(--place-marker-bg);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-place-marker--small .superui-place-marker__shape {
+    forced-color-adjust: none;
+    border-color: Canvas;
+    background-color: CanvasText;
+  }
+
+  .superui-place-marker--selected .superui-place-marker__shape {
+    forced-color-adjust: none;
+    border-color: Canvas;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+}

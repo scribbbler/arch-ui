@@ -1,12 +1,17 @@
 /* ─── Overlay ────────────────────────────────────────────────────────────────── */
 
-.arch-overlay {
+.superui-overlay {
   position: fixed;
   inset: 0;
   z-index: var(--z-semantic-overlay);
   background-color: var(--color-background-overlay);
 }
 
-.arch-overlay--transparent {
+/* Right below its own panel, so it also dims a panel that was open before. */
+.superui-overlay.superui-overlay--under-panel {
+  z-index: var(--z-semantic-modal);
+}
+
+.superui-overlay.superui-overlay--transparent {
   background-color: transparent;
 }

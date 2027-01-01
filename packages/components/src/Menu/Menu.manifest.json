@@ -1,60 +1,161 @@
 {
   "name": "Menu",
   "version": "1.0.0",
-  "description": "Dropdown menu with items, groups, and dividers. Renders a list of actionable items that can include icons, disabled states, and visual dividers for grouping related actions.",
+  "description": "A list of actions, with icons, groups, submenus, and items to turn on or choose. MenuButton opens one from a button.",
   "status": "stable",
   "accessibility": {
     "role": "menu",
-    "ariaAttributes": ["aria-label", "aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "Enter",
+      "Space",
+      "Escape",
+      "Letters",
+      "Alt+ArrowUp",
+      "Alt+ArrowDown"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-disabled",
+      "aria-checked",
+      "aria-haspopup",
+      "aria-expanded",
+      "aria-labelledby",
+      "aria-describedby"
+    ],
     "notes": [
-      "Renders with role='menu' and items with role='menuitem'.",
+      "The list has role='menu'. Items have role='menuitem', 'menuitemcheckbox' or 'menuitemradio'.",
       "Disabled items are marked with aria-disabled='true' and are not focusable.",
-      "Divider items are rendered as separators with role='separator'.",
-      "All menu items are keyboard navigable with visible focus indicators."
+      "Divider items are rendered as separators with role='separator'. A group has role='group', named by its heading.",
+      "The menu is one tab stop. ArrowUp and ArrowDown move between items and wrap around; Home and End jump to the first and last item. Disabled items and dividers are skipped. Typing jumps to the next item that starts with those letters.",
+      "ArrowRight, Enter and Space open a submenu. ArrowLeft and Escape close it. In right-to-left pages the left and right arrows swap.",
+      "On a phone, or without room beside the menu, a submenu takes its place. A Back item goes back.",
+      "The description, detail and badge of an item describe it. They are not part of its name.",
+      "Menu renders only the list. Use MenuButton to open it from a button.",
+      "An item with an href is a link with role='menuitem'. The browser opens it, so Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open.",
+      "A link with target='_blank' shows an icon and has 'Opens in a new tab' as its description. A disabled link has no href.",
+      "With searchable, the search field is next to the menu, not in it. Down or Enter goes to the first item, and Up on the first item goes back to the field. The number of results is announced.",
+      "With onReorder, items have a handle at the start. Alt with ArrowUp or ArrowDown moves the item with focus, and aria-keyshortcuts says so. With a mouse or a finger, people drag the handle, or press it and then press the new place. The new place is announced.",
+      "A checkbox with mark 'switch' looks like a small switch. It keeps role=\"menuitemcheckbox\"."
     ]
   },
   "props": {
     "items": {
       "type": "MenuItem[]",
       "default": "[]",
-      "description": "Array of menu items to render. Items with divider=true render as visual separators."
+      "description": "The items, in order. Fields: label, icon, disabled, divider, id, type ('action', 'checkbox', 'radio' or 'group'), checked, mark ('tick' or 'switch', for a checkbox), danger, description, detail, badge, items (a submenu, or the items of a group), onSelect, keepOpen, href (a real link), target, picture (an Avatar in place of the icon)."
     },
     "onItemSelect": {
       "type": "(item: MenuItem) => void",
       "default": "undefined",
-      "description": "Callback fired when a non-disabled menu item is selected."
+      "description": "Callback fired when a non-disabled menu item is selected, also in a submenu."
+    },
+    "labels": {
+      "type": "Partial<MenuLabels>",
+      "default": "DEFAULT_MENU_LABELS",
+      "description": "Words to translate or change: back, empty, search, clearSearch, noResults, results, newTab. Menu shows the empty text only if you set it."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the root element."
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a search field above the items. With it, ref, className and id of Menu go to the box around the field and the list."
+    },
+    "linkComponent": {
+      "type": "React.ElementType",
+      "default": "\"a\"",
+      "description": "The link of your router, for items with an href."
+    },
+    "density": {
+      "type": "'default' | 'compact'",
+      "default": "\"default\"",
+      "description": "How much room the items take. Compact suits long menus on a computer."
+    },
+    "onReorder": {
+      "type": "(items: MenuItem[]) => void",
+      "default": "undefined",
+      "description": "Lets people put the items in their own order. Called with all items in the new order. Items in groups and submenus, and dividers, stay where they are."
     }
   },
   "usage": {
     "do": [
-      "Use Menu for contextual actions triggered by a button or right-click.",
-      "Group related items using dividers for visual clarity.",
-      "Provide aria-label on the root element to describe the menu purpose."
+      "Use MenuButton for a menu that opens from a button.",
+      "Group related items with a group or a divider.",
+      "Give a Menu an aria-label.",
+      "Keep checked in your app, and change it in onSelect.",
+      "Give an item an href if it goes to a page, so people can open it in a new tab.",
+      "Use searchable for more than about ten items."
     ],
     "dont": [
-      "Do not use Menu for primary navigation — use AppNavBar or SideNavigation instead.",
-      "Do not nest Menu components inside each other.",
-      "Do not render a menu without a triggering mechanism."
+      "Do not use Menu for primary navigation. Use AppNavBar or SideNavigation instead.",
+      "Do not use Menu to fill in a form. Use Select or Combobox.",
+      "Do not put a field or a switch from another component in an item. Use searchable for a search, and mark: 'switch' for a setting.",
+      "Do not go deeper than one submenu if you can avoid it."
     ]
   },
   "tokens": [
-    "color-background-default",
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-accent-control",
+    "color-accent-fill-text",
+    "color-background-disabled",
     "color-background-muted",
-    "color-text-default",
-    "color-text-subtle",
-    "color-border-subtle",
+    "color-border-control",
+    "color-border-default",
+    "color-border-divider",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "shadow-sm"
+    "color-border-strong",
+    "color-icon-disabled",
+    "color-icon-subtle",
+    "color-text-danger",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "menu-bg",
+    "menu-bg-hover",
+    "menu-border",
+    "menu-height-max",
+    "menu-item-height",
+    "menu-item-height-compact",
+    "menu-padding-x",
+    "menu-radius",
+    "menu-shadow",
+    "menu-width-max",
+    "menu-width-min",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "radius-component-full",
+    "size-icon-medium",
+    "size-icon-small",
+    "size-selection-thumb-xsmall",
+    "size-selection-thumb-xsmall-off",
+    "size-selection-track-x-xsmall",
+    "size-selection-track-y-xsmall",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "spacing-inline-xsmall",
+    "typography-emphasis-medium",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-dropdown"
   ]
 }

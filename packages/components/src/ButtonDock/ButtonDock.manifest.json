@@ -1,17 +1,20 @@
 {
   "name": "ButtonDock",
   "version": "1.0.0",
-  "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons.",
+  "description": "A fixed-position bottom action bar for primary and secondary actions. Commonly used at the bottom of forms, modals, or pages to dock action buttons. Stacks its actions, or puts them in a row when it has 600px or more inside its padding.",
   "status": "stable",
   "accessibility": {
-    "role": "contentinfo",
+    "role": "none",
     "keyboardInteraction": [
       "Tab — navigate between action buttons"
     ],
     "ariaAttributes": [],
     "notes": [
-      "The primary action button should be the first in tab order.",
-      "Actions are passed as ReactNode so consumers control the button semantics."
+      "It is not a landmark. For the footer of a page, put it in a <footer>.",
+      "The primary action is first in tab order, also in the wide layout, where it sits at the end of the row.",
+      "Actions are passed as ReactNode so consumers control the button semantics.",
+      "The note comes before the buttons for screen readers and the keyboard.",
+      "At the bottom of a phone it leaves room for the home bar, when the page sets viewport-fit=cover."
     ]
   },
   "props": {
@@ -23,17 +26,25 @@
     "secondaryAction": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "A secondary action button rendered below the primary action."
+      "description": "A secondary action button rendered below the primary action, or at the start of the row when the dock has 600px or more inside its padding."
+    },
+    "moreActions": {
+      "type": "ReactNode",
+      "description": "More secondary buttons, after secondaryAction. Together with the others, four at most."
     },
     "dismissAction": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "A dismiss/cancel link rendered below the secondary action."
+      "description": "A dismiss/cancel link rendered below the secondary action, or after it when the dock has 600px or more inside its padding."
     },
     "position": {
       "type": "'fixed' | 'sticky'",
       "default": "'fixed'",
-      "description": "Controls whether the dock is fixed to the viewport or sticky within its scroll container."
+      "description": "'sticky' stays at the bottom of the screen, or of its scroll container, and leaves room for itself. 'fixed' lies over the page, so your page must leave room for it at the end."
+    },
+    "note": {
+      "type": "ReactNode",
+      "description": "A short note or other content above the buttons, such as a price or a checkbox."
     },
     "className": {
       "type": "string",
@@ -44,6 +55,8 @@
   "usage": {
     "do": [
       "Use for forms with a submit and cancel action at the bottom.",
+      "At the end of a page that scrolls, use sticky and put the dock last in the page. It stays at the bottom of the screen and has its own room, so it never covers the end of the page.",
+      "On a page that can be shorter than the screen, give the page a min-block-size of 100dvh and a column layout, and let the content grow, so a sticky dock still sits at the bottom.",
       "Use sticky when the dock should scroll with a container.",
       "Ensure the primary action is always provided."
     ],
@@ -53,10 +66,13 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "shadow-shallow-above",
-    "spacing-16",
-    "spacing-12",
+    "button-dock-gap",
+    "button-dock-padding",
+    "color-background-default",
+    "color-text-default",
+    "spacing-control-gap",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
     "z-semantic-sticky"
   ]
 }

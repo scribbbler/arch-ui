@@ -1,144 +1,347 @@
 ---
 sidebar_label: Sheet
 title: "Sheet"
-description: "A panel overlay that slides in from the bottom or side of the viewport with drag-to-dismiss and snap points."
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
+description: "A sheet is a panel that comes up from the bottom of a phone, close to the thumb."
+keywords: [bottom sheet, action sheet, tray]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { AllShops, ChangeAddress, NearYou, SendPackage, SortFiles } from '@site/src/samples/sheet';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <Button kind="secondary">Open Sheet</Button>
-</div>
+<Sample isRow>
+  <NearYou />
+</Sample>
 
 **Common alternative names**
 
-Bottom sheet, side sheet, panel
+Bottom sheet, action sheet, tray
 
-Usage guidelines coming soon.
+## Anatomy
+
+A handle, a header with a title and a Close button, a body that scrolls, and a footer. The handle, the footer and a Back button are optional.
+
+## Usage
+
+Pull the sheet up for more. A press on the handle changes the height too. The cross closes it.
+
+### Types
+
+Press a button to see the sheet.
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <SortFiles size="small" /> | As high as its content. For short things, such as three choices. Not sure which to pick? Start here. |
+| **Heights** | <NearYou size="small" label="Shops" /> | A list that people peek at first, and then open |
+| **Steps** | <SendPackage size="small" label="Send" /> | Two to five short questions, one after the other |
+
+</div>
+
+### When to use
+
+- People mostly use a phone, and the thumb should reach everything.
+- The page above it still matters, such as a map.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A short question | [Dialog](/components/dialog) |
+| Something mostly used on a computer | [Drawer](/components/drawer) or [Modal](/components/modal) |
+| A list of actions for a button | [Menu](/components/menu) |
+
+## Behavior
+
+### Wrapping and truncation
+
+Long content scrolls. The title and the footer stay in view.
+
+### Motion
+
+It slides up. People who asked their device for less motion see no sliding.
+
+### Breakpoints
+
+A sheet over the full width of a laptop looks lost. Show it in the center for a task, or at the side for details.
+
+<Sample isRow>
+  <SortFiles wideLayout="center" label="Sort in the center" />
+  <SortFiles wideLayout="side" label="Sort at the side" />
+</Sample>
+
+### Steps
+
+Each step has a title, one question and one button. The bar shows how far along people are.
+
+<Sample isRow>
+  <SendPackage />
+</Sample>
+
+### Full height
+
+A long list or a map with details may need all the space. Let it open lower, so people see where it came from.
+
+<Sample isRow>
+  <AllShops />
+</Sample>
+
+### Non-blocking
+
+For a list next to a map, let people use both. The first example does that.
+
+### Unsaved changes
+
+Tell the sheet when something changed. It then asks before a swipe, the cross or a press outside closes it.
+
+## Best practices
+
+- **Show people the handle.** Only the handle and the top can be dragged. A drag in the content scrolls it.
+- **Put what matters most at the top.** The lowest height shows little.
+- **Leave the title at its own size.** Then every sheet looks the same, and none of them shouts.
+- **Put the main button last.** You set the order yourself, and a phone keeps it. [Button](/components/button#order-of-the-buttons) has the order for other places.
+
+## Accessibility
+
+- Nobody has to drag. With two heights or more, the handle is a button. There's always a cross.
+- With the keyboard, the arrow keys on the handle make the sheet higher or lower.
+- At each step, a screen reader starts at the new title. So make each title different.
+
+## Examples
+
+### New address
+
+Change the address and save it. The page shows the new one. Close it without saving, and it asks first.
+
+<Sample isNarrow>
+  <ChangeAddress />
+</Sample>
+
+## Related components
+
+- [Drawer](/components/drawer): a panel at the edge of the window
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Dialog](/components/dialog): a short question that needs an answer
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Heights
+
+| Height | Of the screen |
+|---|---|
+| **Small** | 30% |
+| **Medium** | 55% |
+| **Large** | 85%. A sheet without set heights stops here too. |
+| **XLarge** | 95%, over the header of the page |
+| **Full** | All of it. The corners are square, and the header keeps clear of a phone's clock. |
+
+### Wide windows
+
+From 600px, `center` is up to 576px wide, and `side` 480px. Both ignore `heights` and `closeOnSwipe`, and have no handle.
+
+### Handle
+
+<SpecTable
+  label="Part"
+  rows={{
+    Handle: '.superui-sheet__handle::after',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+    Color: 'background-color',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Opening** | 200ms |
+| **Closing** | At once |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Title: '.superui-sheet .superui-sheet__title',
+    Body: '.superui-sheet .superui-sheet__body',
+    Footer: '.superui-sheet .superui-sheet__footer',
+  }}
+  columns={{
+    'Font size': 'font-size ?? From its parts',
+    'Line height': 'line-height ?? None',
+    Weight: 'font-weight ?? Regular',
+    Sides: 'padding-inline ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The title |
+| **Role** | A dialog |
+| **Handle** | "Resize", a button, when there are two heights or more |
+| **New height** | Its name, such as "Half the screen" |
+| **Bar with steps** | "Step 2 of 3" |
+| **Cross** | "Close sheet" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Titles
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Give each step a different title.** A screen reader starts there.
+- **Ask one question per step,** in the title: "Which day?"
+- **Keep the title to one line,** so more of the content shows at the lowest height.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Step 2 | Which day? |
+
+## Help text
+
+## Button labels
+
+Say what the button does.
+
+| Instead of | Write |
+|------------|-------|
+| Select | Choose Friday |
+
+## Welcome and thank you
+
+## Progress messages
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
+| `title` | `string` | | Names the sheet |
+| `heights` | `SheetHeight[]` | | `'small'`, `'medium'`, `'large'`, `'xlarge'`, `'full'` |
+| `heightSizes` | `Partial<Record<SheetHeight, string>>` | | Your own sizes, such as `{ small: '12rem' }`. In `vh`, `dvh`, `px` or `rem`. |
+| `height`, `defaultHeight`, `onHeightChange` | | The lowest | Kept by your app, or by the sheet |
+| `closeOnSwipe` | `boolean` | `false` | |
+| `step`, `stepCount` | `number` | | From 1. Both show the bar. |
+| `onBack` | `() => void` | | Adds the back button |
+| `headerActions`, `footer` | `ReactNode` | | Buttons at the top and the bottom |
+| `wideLayout` | `'bottom' \| 'center' \| 'side'` | `'bottom'` | From 600px wide |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'`, or `'panel'` with two heights or more | |
+| `hasUnsavedChanges`, `unsavedChangesLabels` | | `false` | Asks before closing. See [Modal](/components/modal). |
+| `labels` | `Partial<SheetLabels>` | | `close`, `back`, `resize`, `small`, `medium`, `large`, `xlarge`, `full`, `progress`, `step(step, stepCount)` |
+| `className`, `ref` | | | Go to the panel |
 
-Sheet is built on top of the Drawer component with additional bottom-sheet affordances. Use Drawer with `position="bottom"` for the foundational behaviour.
+## Basic usage
 
-```jsx
-import { Drawer } from '@arch-ui/components';
+A list that people pull up, next to a page they can still use.
 
-function FilterSheet({ isOpen, onClose }) {
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Sheet } from '@superuikit/components';
+
+export function ShopsNearYou() {
+  const [isOpen, setIsOpen] = useState(false);
   return (
-    <Drawer
-      isOpen={isOpen}
-      onClose={onClose}
-      position="bottom"
-      size="24rem"
-      aria-label="Filters"
-    >
-      <div style={{ padding: 'var(--spacing-16)' }}>
-        <h2>Filters</h2>
-        <p>Filter controls go here.</p>
-        <button onClick={onClose}>Apply</button>
-      </div>
-    </Drawer>
+    <>
+      <Button onClick={() => setIsOpen(true)}>Shops near you</Button>
+      <Sheet
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        title="Shops near you"
+        heights={['small', 'medium', 'large']}
+        closeOnSwipe
+        isBlocking={false}
+        wideLayout="side"
+      >
+        Your list
+      </Sheet>
+    </>
   );
 }
 ```
 
----
+### Rules
 
-## When to use
+- Always give it a `title`.
+- Always keep `heights` outside the component, or the same between renders, if it is long to work out.
+- Set `heightSizes` in order, from low to high. If you change what a height means, change its word in `labels` too.
+- Set `step` and change the `title` with it. Focus moves only when `step` changes.
+- Set `onBack` to `undefined` at the first step, so there is no back button.
+- Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
 
-- **Mobile filters** -- present a list of filter controls that the user can dismiss by tapping the overlay or swiping down.
-- **Detail previews** -- show a summary of a selected item without navigating away from a list view.
-- **Action menus** -- on touch devices, a bottom sheet is more thumb-friendly than a dropdown or context menu.
-- **Side panels** -- on larger screens, a sheet sliding from the side can serve as a persistent inspector or properties panel.
+## Variants
 
----
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Heights | `heights` |
+| Steps | `step` and `stepCount` |
 
-## When not to use
+## Keyboard interaction
 
-- Dialogs that require an explicit response. Use Modal instead.
-- Navigation drawers that persist across pages. Use Drawer with `position="start"`.
-- Tooltips or small contextual panels. Use Popover.
+| Key | Action |
+|-----|--------|
+| `Enter` or `Space` on the handle | The next height, and from the highest back to the lowest |
+| `Up arrow`, `Down arrow` on the handle | One higher or lower |
+| `Home`, `End` on the handle | The lowest, the highest |
+| `Escape` | Closes it, or asks first with `hasUnsavedChanges` |
 
----
+With a finger or a mouse:
 
-## Anatomy
+| Action | What happens |
+|---|---|
+| Press on the handle | The next height, and from the highest back to the lowest |
+| Drag | Follows, then stops at the closest height. A flick goes further. |
+| Swipe down with `closeOnSwipe` | Closes past half of the lowest height |
 
-A typical Sheet contains:
+## Accessibility implementation
 
-1. **Handle** (optional) -- a small drag indicator bar at the top that signals the panel can be swiped to dismiss.
-2. **Header** -- a title and optional close button.
-3. **Content area** -- scrollable body for the sheet's primary content.
-4. **Footer** (optional) -- action buttons pinned to the bottom.
+- It is a `dialog`, with `aria-modal` only while it blocks the page.
+- The handle is a button named "Resize", only when there are two heights or more. A change is announced politely.
+- The bar is a `progressbar` that says "Step 2 of 3".
+- Everything a drag does also works with one press, as WCAG 2.5.7 asks.
 
----
+## Related tokens
 
-## Bottom sheet pattern
+<TokenTable />
 
-The most common pattern. The sheet slides up from the bottom edge with rounded top corners.
+## Known limits
 
-```jsx
-<Drawer isOpen={isOpen} onClose={onClose} position="bottom" size="50vh">
-  <div className="sheet-handle" />
-  <h3>Select an option</h3>
-  <ul>
-    <li><button>Option A</button></li>
-    <li><button>Option B</button></li>
-    <li><button>Option C</button></li>
-  </ul>
-</Drawer>
-```
+- It closes at once, without sliding out.
+- It doesn't move up by itself for the keyboard of a phone. Use the `large` height for a form, and test it.
+- After closing, it opens at `defaultHeight` again. Keep `height` in your app to remember it.
 
----
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-## Side sheet pattern
+## Status
 
-On tablet and desktop viewports, a side sheet provides an inspector or detail panel that coexists with the main content.
+<ComponentStatus />
 
-```jsx
-<Drawer isOpen={isOpen} onClose={onClose} position="end" size="24rem">
-  <h3>Item details</h3>
-  <p>Properties and metadata for the selected item.</p>
-</Drawer>
-```
+## Changelog
 
----
-
-## Accessibility
-
-- Inherits all Drawer accessibility features: `role="dialog"`, `aria-modal="true"`, focus trapping, scroll lock, and Escape key dismissal.
-- If a drag handle is present, ensure it has an accessible label (e.g., `aria-label="Drag to resize"`) and is keyboard operable.
-- Provide a clear close affordance (button or overlay tap) in addition to any gesture-based dismissal.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

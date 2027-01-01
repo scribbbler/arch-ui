@@ -1,4 +1,9 @@
-import React, { forwardRef } from 'react';
+import React, { cloneElement, forwardRef, useId } from 'react';
+import { Skeleton } from '../Skeleton';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_LABELS, type ListLabels } from './List.labels';
+import '../page-styles/pageStyles.css';
 import './List.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -7,11 +12,17 @@ export type ListVariant = 'bullet' | 'number' | 'none';
 export type ArtworkSize = 'small' | 'medium' | 'large';
 export type ListItemShape = 'default' | 'round';
 
-export interface ListProps {
+export interface ListProps extends Omit<React.HTMLAttributes<HTMLUListElement | HTMLOListElement>, 'children' | 'className'> {
   /** Visual style of list markers. Defaults to 'none'. */
   variant?: ListVariant;
   /** Override the rendered element. Auto-selects based on variant when omitted. */
   as?: 'ul' | 'ol';
+  /** Shows placeholder rows instead of the content. Screen readers hear "Loading" once. */
+  isLoading?: boolean;
+  /** How many placeholder rows to show. Match the number of rows you expect. Defaults to 3. */
+  loadingRows?: number;
+  /** Replaces the built-in words. */
+  labels?: Partial<ListLabels>;
   /** List content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -21,16 +32,37 @@ export interface ListProps {
 export interface ListItemProps {
   /** Icon or image rendered on the left. */
   artwork?: React.ReactNode;
-  /** Size of the artwork container. Defaults to 'medium'. */
+  /** Size of an icon: 16, 24 or 36px. Without it, an icon keeps its own size, which is 24px for ours. */
   artworkSize?: ArtworkSize;
   /** Shape of the artwork container. 'round' adds border-radius. Defaults to 'default'. */
   shape?: ListItemShape;
-  /** Action or info rendered on the right. */
+  /** Action or info at the end. A ListItemLabel here lines up with the end. */
   endEnhancer?: React.ReactNode;
-  /** Whether this is a sublist item (indented). */
+  /** A lower row, 48px, for rows that belong to the one above or for a dense list. */
   sublist?: boolean;
-  /** Click handler — makes the item interactive. */
+  /** Click handler. Puts a button in the row, so it also works with a keyboard. */
   onClick?: (e: React.SyntheticEvent) => void;
+  /** Makes the row a link. Buttons and links at the end of the row still work on their own. */
+  href?: string;
+  /** Where the link opens, such as '_blank'. */
+  target?: string;
+  /** The link of your router, for a row with an `href`. Defaults to a plain link. */
+  linkComponent?: React.ElementType;
+  /** @deprecated Use `linkComponent`. It does the same, and wins if both are set. */
+  linkAs?: React.ElementType;
+  /**
+   * A Checkbox, Radio or Toggle without words of its own. The whole row turns it on and off, and
+   * the content of the row is its name.
+   */
+  control?: React.ReactElement<{ id?: string; disabled?: boolean }>;
+  /** Side of the control. Defaults to 'end'. */
+  controlPlacement?: 'start' | 'end';
+  /** Shows that the row can't be used now. Defaults to false. */
+  disabled?: boolean;
+  /** Shows a placeholder for a row that is on its way. For a whole list, use `isLoading` on List. */
+  isLoading?: boolean;
+  /** Replaces the built-in words. */
+  labels?: Partial<ListLabels>;
   /** Item content. Use ListItemLabel for structured content. */
   children?: React.ReactNode;
   /** Additional CSS class names. */
@@ -42,7 +74,7 @@ export interface ListItemLabelProps {
   children: React.ReactNode;
   /** Secondary description below the label. */
   description?: React.ReactNode;
-  /** Whether this is inside a sublist item. */
+  /** The label of a lower row. A ListItem with `sublist` does this by itself. */
   sublist?: boolean;
   /** Additional CSS class names. */
   className?: string;
@@ -63,7 +95,7 @@ export interface ListHeadingProps {
   className?: string;
 }
 
-export interface DescriptionListProps {
+export interface DescriptionListProps extends Omit<React.HTMLAttributes<HTMLDListElement>, 'children' | 'className'> {
   children?: React.ReactNode;
   className?: string;
 }
@@ -88,21 +120,29 @@ export interface DescriptionDetailProps {
  *
  * @example
  * <List>
- *   <ListItem artwork={<UserIcon />} endEnhancer={<ChevronRightIcon />}>
+ *   <ListItem artwork={<PersonIcon />} endEnhancer={<ChevronRightIcon />}>
  *     <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
  *   </ListItem>
  * </List>
  */
 const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
-  function List({ variant = 'none', as, children, className }, ref) {
+  function List(
+    { variant = 'none', as, isLoading = false, loadingRows = 3, labels, children, className, ...rest },
+    ref
+  ) {
+    const words = useWords('list', DEFAULT_LABELS, labels);
     const Tag = as ?? (variant === 'number' ? 'ol' : 'ul');
-    const classes = ['arch-list', `arch-list--${variant}`, className]
+    const classes = ['superui-list', `superui-list--${variant}`, className]
       .filter(Boolean)
       .join(' ');
 
     return (
-      <Tag ref={ref as any} className={classes}>
-        {children}
+      <Tag {...rest} ref={ref as any} className={classes} aria-busy={isLoading || rest['aria-busy']}>
+        {isLoading
+          ? Array.from({ length: loadingRows }, (_, i) => (
+              <LoadingRow key={i} label={i === 0 ? words.loading : undefined} />
+            ))
+          : children}
       </Tag>
     );
   }
@@ -110,11 +150,36 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
 
 /* ─── ListItem ──────────────────────────────────────────────────────────────── */
 
+/** Only the first row has a label, so the others are nothing to screen readers. */
+const LoadingRow = forwardRef<
+  HTMLLIElement,
+  { label?: string; hasArtwork?: boolean; className?: string }
+>(function LoadingRow({ label, hasArtwork = true, className }, ref) {
+  return (
+    <li
+      ref={ref}
+      className={['superui-list-item superui-list-item--loading', className].filter(Boolean).join(' ')}
+      aria-hidden={label === undefined || undefined}
+    >
+      {label && <VisuallyHidden>{label}</VisuallyHidden>}
+      {hasArtwork && <Skeleton variant="circular" className="superui-list-item__artwork-placeholder" />}
+      <div className="superui-list-item__body">
+        <div className="superui-list-item__content">
+          <div className="superui-list-item__text-placeholder">
+            <Skeleton />
+            <Skeleton className="superui-list-item__description-placeholder" />
+          </div>
+        </div>
+      </div>
+    </li>
+  );
+});
+
 /**
  * ListItem
  *
  * A rich list row with optional artwork on the left, content in the middle,
- * and an endEnhancer on the right. Matches Base Web ListItem pattern.
+ * and an endEnhancer on the right.
  *
  * @example
  * <ListItem
@@ -125,23 +190,60 @@ const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(
  * </ListItem>
  */
 const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
-  { artwork, artworkSize = 'medium', shape = 'default', endEnhancer, sublist = false, onClick, children, className },
+  {
+    artwork,
+    artworkSize,
+    shape = 'default',
+    endEnhancer,
+    sublist = false,
+    onClick,
+    href,
+    target,
+    linkAs,
+    linkComponent: LinkTag = linkAs ?? 'a',
+    control,
+    controlPlacement = 'end',
+    disabled: isRowDisabled = false,
+    isLoading = false,
+    labels,
+    children,
+    className,
+  },
   ref
 ) {
-  const isInteractive = Boolean(onClick);
+  const ownId = useId();
+  const contentId = `${ownId}content`;
+  const { loading } = useWords('list', DEFAULT_LABELS, labels);
+
+  /* Below every hook, because a row changes between loading and loaded. */
+  if (isLoading) {
+    return <LoadingRow ref={ref} label={loading} hasArtwork={Boolean(artwork)} className={className} />;
+  }
+
+  const disabled = isRowDisabled || Boolean(control?.props.disabled);
+  const isLink = href !== undefined && !control;
+  const isInteractive = Boolean(onClick) || isLink || Boolean(control);
+  const controlId = control?.props.id ?? `${ownId}control`;
+  const Content = control ? 'label' : 'div';
+  const controlSlot = control && (
+    <div className="superui-list-item__control">{cloneElement(control, { id: controlId, disabled })}</div>
+  );
   const classes = [
-    'arch-list-item',
-    sublist && 'arch-list-item--sublist',
-    isInteractive && 'arch-list-item--interactive',
+    'superui-list-item',
+    sublist && 'superui-list-item--sublist',
+    isInteractive && !disabled && 'superui-list-item--interactive',
+    isLink && 'superui-list-item--link',
+    control && 'superui-list-item--choice',
+    disabled && 'superui-list-item--disabled',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const artworkClasses = [
-    'arch-list-item__artwork',
-    `arch-list-item__artwork--${artworkSize}`,
-    shape === 'round' && 'arch-list-item__artwork--round',
+    'superui-list-item__artwork',
+    artworkSize && `superui-list-item__artwork--${artworkSize}`,
+    shape === 'round' && 'superui-list-item__artwork--round',
   ]
     .filter(Boolean)
     .join(' ');
@@ -150,23 +252,36 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
     <li
       ref={ref}
       className={classes}
-      onClick={onClick}
-      role={isInteractive ? 'button' : undefined}
-      tabIndex={isInteractive ? 0 : undefined}
+      onClick={disabled ? undefined : onClick}
     >
+      {/* Covers the row. Its click bubbles to the <li>, as clicks on the content do. */}
+      {isLink && !disabled && (
+        <LinkTag href={href} target={target} className="superui-list-item__action" aria-labelledby={contentId} />
+      )}
+      {/* Without an address, nobody can follow it. */}
+      {isLink && disabled && (
+        <a role="link" aria-disabled="true" tabIndex={0} className="superui-list-item__action" aria-labelledby={contentId} />
+      )}
+      {onClick && !isLink && !control && (
+        <button type="button" className="superui-list-item__action" aria-labelledby={contentId} disabled={disabled} />
+      )}
+      {controlPlacement === 'start' && controlSlot}
       {artwork && (
         <div className={artworkClasses} aria-hidden="true">
           {artwork}
         </div>
       )}
-      <div className={`arch-list-item__content${sublist ? ' arch-list-item__content--sublist' : ''}`}>
-        {children}
+      <div className="superui-list-item__body">
+        <Content
+          id={isInteractive ? contentId : undefined}
+          htmlFor={control ? controlId : undefined}
+          className={`superui-list-item__content${sublist ? ' superui-list-item__content--sublist' : ''}`}
+        >
+          {children}
+        </Content>
+        {endEnhancer && <div className="superui-list-item__end-enhancer">{endEnhancer}</div>}
       </div>
-      {endEnhancer && (
-        <div className="arch-list-item__end-enhancer">
-          {endEnhancer}
-        </div>
-      )}
+      {controlPlacement === 'end' && controlSlot}
     </li>
   );
 });
@@ -180,15 +295,15 @@ const ListItem = forwardRef<HTMLLIElement, ListItemProps>(function ListItem(
  */
 const ListItemLabel = forwardRef<HTMLDivElement, ListItemLabelProps>(
   function ListItemLabel({ children, description, sublist = false, className }, ref) {
-    const classes = ['arch-list-item-label', sublist && 'arch-list-item-label--sublist', className]
+    const classes = ['superui-list-item-label', sublist && 'superui-list-item-label--sublist', className]
       .filter(Boolean)
       .join(' ');
 
     return (
       <div ref={ref} className={classes}>
-        <div className="arch-list-item-label__content">{children}</div>
+        <div className="superui-list-item-label__content">{children}</div>
         {description && (
-          <div className="arch-list-item-label__description">{description}</div>
+          <div className="superui-list-item-label__description">{description}</div>
         )}
       </div>
     );
@@ -205,23 +320,23 @@ const ListItemLabel = forwardRef<HTMLDivElement, ListItemLabelProps>(
  */
 const ListHeading = forwardRef<HTMLLIElement, ListHeadingProps>(
   function ListHeading({ heading, subHeading, endEnhancer, endEnhancerDescription, maxLines = 1, className }, ref) {
-    const classes = ['arch-list-heading', className].filter(Boolean).join(' ');
+    const classes = ['superui-list-heading', className].filter(Boolean).join(' ');
 
     return (
       <li ref={ref} className={classes}>
-        <div className="arch-list-heading__start">
-          <div className={`arch-list-heading__heading${maxLines === 1 ? ' arch-list-heading__heading--clamp' : ''}`}>
+        <div className="superui-list-heading__start">
+          <div className={`superui-list-heading__heading${maxLines === 1 ? ' superui-list-heading__heading--clamp' : ''}`}>
             {heading}
           </div>
           {subHeading && (
-            <div className="arch-list-heading__subheading">{subHeading}</div>
+            <div className="superui-list-heading__subheading">{subHeading}</div>
           )}
         </div>
         {(endEnhancer || endEnhancerDescription) && (
-          <div className="arch-list-heading__end">
+          <div className="superui-list-heading__end">
             {endEnhancer && <div>{endEnhancer}</div>}
             {endEnhancerDescription && (
-              <div className="arch-list-heading__end-description">{endEnhancerDescription}</div>
+              <div className="superui-list-heading__end-description">{endEnhancerDescription}</div>
             )}
           </div>
         )}
@@ -233,22 +348,22 @@ const ListHeading = forwardRef<HTMLLIElement, ListHeadingProps>(
 /* ─── DescriptionList ───────────────────────────────────────────────────────── */
 
 const DescriptionList = forwardRef<HTMLDListElement, DescriptionListProps>(
-  function DescriptionList({ children, className }, ref) {
-    const classes = ['arch-description-list', className].filter(Boolean).join(' ');
-    return <dl ref={ref} className={classes}>{children}</dl>;
+  function DescriptionList({ children, className, ...rest }, ref) {
+    const classes = ['superui-description-list', className].filter(Boolean).join(' ');
+    return <dl {...rest} ref={ref} className={classes}>{children}</dl>;
   }
 );
 
 const DescriptionTerm = forwardRef<HTMLElement, DescriptionTermProps>(
   function DescriptionTerm({ children, className }, ref) {
-    const classes = ['arch-description-term', className].filter(Boolean).join(' ');
+    const classes = ['superui-description-term', className].filter(Boolean).join(' ');
     return <dt ref={ref as any} className={classes}>{children}</dt>;
   }
 );
 
 const DescriptionDetail = forwardRef<HTMLElement, DescriptionDetailProps>(
   function DescriptionDetail({ children, className }, ref) {
-    const classes = ['arch-description-detail', className].filter(Boolean).join(' ');
+    const classes = ['superui-description-detail', className].filter(Boolean).join(' ');
     return <dd ref={ref as any} className={classes}>{children}</dd>;
   }
 );

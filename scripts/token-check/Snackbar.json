@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Snackbar.tsx |  | autoHideDuration | raw time in code | 5000": "How long the message stays. This is behaviour, set by a prop, not a style."
+  }
+}

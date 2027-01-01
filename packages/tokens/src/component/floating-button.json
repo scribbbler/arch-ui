@@ -1,0 +1,100 @@
+{
+  "floating-button": {
+    "size-xsmall": {
+      "$value": "{size.slot.xsmall}",
+      "$type": "dimension"
+    },
+    "size-small": {
+      "$value": "{size.slot.small}",
+      "$type": "dimension"
+    },
+    "size-medium": {
+      "$value": "{size.slot.medium}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.slot.large}",
+      "$type": "dimension"
+    },
+    "size-xlarge": {
+      "$value": "{size.slot.xlarge}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{spacing.component.large}",
+      "$type": "dimension"
+    },
+    "padding-x-large": {
+      "$value": "{spacing.component.xlarge}",
+      "$type": "dimension"
+    },
+    "offset": {
+      "$value": "{spacing.layout.page-gutter}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.floating.large}",
+      "$type": "shadow"
+    },
+    "bg-neutral": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "bg-neutral-translucent": {
+      "$value": "{color.surface.translucent-medium}",
+      "$type": "color"
+    },
+    "text-neutral": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "bg-primary": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text-primary": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "bg-accent": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "bg-accent-translucent": {
+      "$value": "{color.accent.control-active}",
+      "$type": "color"
+    },
+    "text-accent": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    },
+    "opacity-primary": {
+      "$value": "{opacity.strong}",
+      "$type": "number"
+    },
+    "opacity-accent": {
+      "$value": "{opacity.dense}",
+      "$type": "number"
+    },
+    "edge": {
+      "$value": "{color.border.on-inverse}",
+      "$type": "color"
+    },
+    "edge-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    },
+    "edge-neutral": {
+      "$value": "{color.border.on-surface}",
+      "$type": "color"
+    }
+  }
+}

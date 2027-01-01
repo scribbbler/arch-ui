@@ -1,0 +1,203 @@
+---
+sidebar_label: Theming
+title: "Theming"
+description: "Make Super UI look like your brand, with your color, font and corners."
+keywords: [brand, theme, theming, logo color, font, accent, density, customize, AppProvider]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
+import { Button } from '../../../../packages/components/src/Button';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Tag } from '../../../../packages/components/src/Tag';
+import { ThemeProvider, DarkTheme, createTheme } from '../../../../packages/components/src/Theme';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+export const brandTheme = createTheme({name: 'My brand', colorScheme: 'light', primitives: {primaryColor: '#8a3b12', baseRadius: '12px'}});
+export const Actions = () => <Inline gap="spacing-component-medium" align="center"><Button>Create project</Button><Button kind="secondary">Invite people</Button><Tag>Active</Tag></Inline>;
+
+<PageHeader />
+
+Only need dark mode? Go to [Dark mode](/get-started/dark-mode).
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample><Actions /></Sample>
+
+Make Super UI look like your brand. One color is often enough.
+
+## Theming options
+
+| Option | What it does |
+|------|--------------|
+| **Theme** | Your color, your font and how round the corners are. Light or dark. |
+| **Accent** | A ready-made color for main buttons, links and selected things. |
+| **Density** | Compact makes things smaller, so more fits on the screen. |
+| **Words** | Your own words, or [another language](/get-started/right-to-left). |
+
+## Guidelines
+
+### Brand color
+
+Pick the color of your brand. We work out the rest, like the text on a button and what it looks like when you press it.
+
+<Sample><ThemeProvider theme={brandTheme}><Actions /></ThemeProvider></Sample>
+
+### Color emphasis
+
+Black and white do most of the work. Color shows people where to go next.
+
+### Light and dark
+
+A color that looks good on white can be hard to see on black. Look at both.
+
+<Sample><ThemeProvider theme={DarkTheme} accent="blue"><Box padding="spacing-component-medium" background="color-background-default" radius="radius-component-medium"><Actions /></Box></ThemeProvider></Sample>
+
+## Best practices
+
+- **Keep text dark enough to read.** Pale text looks calm, but many people can't read it. The person building the page sees a warning.
+- **Color only a few things.** If everything stands out, nothing does.
+
+## Accessibility
+
+Text needs a contrast of at least 4.5:1 with what is behind it. That helps people who see less, and everyone in the sun.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
+
+```tsx
+import '@superuikit/tokens/css';
+import { AppProvider, createTheme } from '@superuikit/components';
+
+const brandTheme = createTheme({
+  name: 'My brand',
+  colorScheme: 'light',
+  primitives: { primaryColor: '#8a3b12', baseRadius: '12px' },
+});
+
+export function Root({ children }: { children: React.ReactNode }) {
+  return <AppProvider theme={brandTheme}>{children}</AppProvider>;
+}
+```
+
+## Rules
+
+- Put one `AppProvider` around the whole app.
+- Create the theme outside the component, so it isn't made again and again.
+- Set `lang` and `dir` on the `html` element. `AppProvider` doesn't.
+
+## Examples
+
+### Accent and density
+
+```tsx
+<AppProvider accent="blue" density="compact">…</AppProvider>
+```
+
+### Custom text
+
+Every component takes its words from here. Change the ones you need, and the others stay in English. `en_US` lists them all.
+
+```tsx
+<AppProvider locale={{ modal: { close: 'Schließen' } }}>…</AppProvider>
+```
+
+### Section theme
+
+```tsx
+<ThemeProvider theme={DarkTheme}>…</ThemeProvider>
+```
+
+### Custom class
+
+Your class wins over our styles, except for the text color of a link while the mouse is on it. Set that color for `:hover` too. This keeps the link styles of a page out of our components.
+
+```tsx
+<Button as="a" href="/reports" className="mine">See reports</Button>
+```
+
+```css
+.mine,
+.mine:hover {
+  color: white;
+}
+```
+
+The `colors` and `accent` of a [Button](/components/button) don't need this.
+
+### Server rendering
+
+When pages are made on a server or in a build, as with Next.js or Docusaurus, `AppProvider` sets the theme only after the app starts. Write the theme, and the `accent` and `density` if you set them, on the `html` element too, or the page starts white and black and then changes color. Add the class `superui-theme` too. It sets the font. [Dark mode](/get-started/dark-mode) has more.
+
+```html
+<html lang="en" class="superui-theme" data-theme="dark" data-accent="blue" data-density="compact">
+```
+
+### Plain CSS
+
+Set tokens in your own stylesheet, after ours. `@superuikit/tokens/brand-template` lists all that you can change.
+
+```css
+:root {
+  --radius-component-small: 12px;
+}
+```
+
+## Contrast warnings
+
+While you build, the console tells you when text in your theme is hard to read:
+
+```text
+[Super UI] Theme "My brand" (light): color-text-subtle on color-background-default has a contrast of 2.3:1. It needs at least 4.5:1, or people can't read it.
+```
+
+It checks page text, buttons, links, fields and messages, in themes with their own colors or accent. It says each thing once, and never in production.
+
+## Props
+
+### AppProvider
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `theme` | `Theme` | `LightTheme` | Colors, fonts and corners, from createTheme. |
+| `accent` | `'black' \| 'blue' \| 'purple' \| 'magenta' \| 'teal' \| 'green' \| string` |  | Color of main actions, selected things, links and focus rings. Without it, black. |
+| `density` | `'comfortable' \| 'compact'` |  | Compact makes controls and gaps smaller. Without it, comfortable. |
+| `locale` | `PartialLocale` |  | Your words for the built-in ones. Those you leave out stay in English. |
+| `applyToRoot` | `boolean` | `true` | Styles the whole page, also what is outside the app. Set it to false for one section of a page. |
+| `children` | `ReactNode` |  | Your app. |
+
+### ThemeProvider
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `theme` | `Theme` | Required | Colors, fonts and corners, from `createTheme`. |
+| `accent` | `string` | | Like in `AppProvider`. Without it, the one around it stays. |
+| `density` | `'comfortable' \| 'compact'` | | Like in `AppProvider`. Without it, the one around it stays. |
+| `applyToRoot` | `boolean` | `false` | Styles the whole page and not only what is inside. |
+
+### createTheme settings
+
+| In `primitives` | Changes |
+|-----------------|---------|
+| `primaryColor` | Main buttons, checked controls, links, focus rings and progress |
+| `successColor`, `warningColor`, `dangerColor`, `infoColor` | The background of messages |
+| `fontFamily`, `monoFontFamily` | Text, and code |
+| `baseRadius` | Corners |
+
+For anything else, use `overrides` with the name of a token, without the two dashes.
+
+## Known limits
+
+- A color name such as `silver`, or `var()`, can't be checked for contrast.
+- Only the pairs people read most are checked. Look at the rest yourself.
+
+</TabItem>
+</Tabs>

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Alert } from '@arch-ui/components';
+import { Alert } from '@superuikit/components';
+import { StarIcon } from '@superuikit/icons/StarIcon';
+import { BadgePlaceholder } from './Placeholder';
 
 const meta = {
   title: 'Messaging/Alert',
@@ -46,11 +48,7 @@ export const CustomIcon: Story = {
     variant: 'info',
     title: 'Custom icon',
     description: 'This alert uses a custom icon.',
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M8 1l2 5h5l-4 3.5 1.5 5L8 11.5 3.5 14.5 5 9.5 1 6h5z" fill="currentColor" />
-      </svg>
-    ),
+    icon: <StarIcon filled size={16} />,
   },
 };
 
@@ -71,4 +69,22 @@ export const Accessibility: Story = {
     description: 'Danger/warning alerts use role="alert" (assertive). Success/info use role="status" (polite). The dismiss button is focusable via Tab and activated with Enter or Space.',
     onClose: () => {},
   },
+};
+
+export const WithActions: Story = {
+  args: { variant: 'danger', title: 'Your card was declined', description: 'Use another card to keep your place.', actionText: 'Use another card', onAction: () => {}, secondaryActionText: 'Get help', onSecondaryAction: () => {} },
+};
+
+export const Strong: Story = { args: { ...WithActions.args, emphasis: 'strong' } };
+
+export const WithIllustration: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-large)' }}>
+      {(['soft', 'strong'] as const).flatMap((emphasis) =>
+        (['info', 'success', 'warning', 'danger'] as const).map((variant) => (
+          <Alert key={emphasis + variant} illustration={<BadgePlaceholder />} emphasis={emphasis} variant={variant} title={variant} description="Message with a badge." onClose={() => {}} />
+        ))
+      )}
+    </div>
+  ),
 };

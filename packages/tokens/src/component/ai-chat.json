@@ -1,0 +1,12 @@
+{
+  "ai-chat": {
+    "width": {
+      "$value": "{size.container.large}",
+      "$type": "dimension"
+    },
+    "intro-bg": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    }
+  }
+}

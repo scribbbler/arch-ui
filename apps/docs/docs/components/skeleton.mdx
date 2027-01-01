@@ -1,159 +1,290 @@
 ---
 sidebar_label: Skeleton
 title: "Skeleton"
-description: "A decorative placeholder rendered while content is loading, mimicking the shape of the content it replaces."
-eyebrow: "INDICATORS AND STATUS"
-status: "Draft"
+description: "A skeleton shows gray shapes in the place of things that are still loading."
+keywords: [placeholder, loading, shimmer, content loader]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Skeleton } from '../../../../packages/components/src/Skeleton';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Albums, BoxShape, CircleShape, TextShape } from '@site/src/samples/skeleton';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{width: '100%', maxWidth: '400px', display: 'flex', flexDirection: 'column', gap: '8px'}}>
-    <Skeleton variant="text" width="100%" />
-    <Skeleton variant="text" width="80%" />
-    <Skeleton variant="text" width="60%" />
-  </div>
-</div>
+<Sample isPhone>
+  <Albums count={1} />
+</Sample>
 
 **Common alternative names**
 
-Placeholder, Shimmer, Content loader
+Placeholder, loading shapes, shimmer, content loader
 
-Usage guidelines coming soon.
+## Anatomy
+
+Gray shapes in the place of what is coming.
+
+## Usage
+
+The page feels faster, and nothing jumps when the content comes.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Text** | <TextShape /> | Words are coming. The last line is shorter, like the end of a paragraph. |
+| **Circular** | <CircleShape /> | A person or a round picture is coming. |
+| **Rectangular** | <BoxShape /> | A photo, a map or a chart is coming. |
+
+</div>
+
+### When to use
+
+- A page or a card takes longer than a second.
+- You know what it will look like.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show that a button is working | A loading [Button](/components/button) |
+| Show how far it is | [Progress bar](/components/progress-bar) |
+| Say that there is nothing | [Empty state](/components/empty-state) |
+
+## Behavior
+
+### Motion
+
+A light moves over the shapes, so people see that the page still works. If someone has asked their device to reduce motion, the shapes stand still.
+
+### Shapes and sizes
+
+Use the same sizes and places as the content. Then nothing moves when it arrives.
+
+### Level of detail
+
+Draw the big things, such as a picture and a few lines.
+
+## Best practices
+
+- **Show nothing if things load in less than a second.** A skeleton would only flash.
+
+Not sure which sign fits a wait? See [Waiting](/patterns/waiting).
+
+### Purpose
+
+### Shapes
+
+## Accessibility
+
+Screen readers skip the shapes. A group around them says "Loading" once, and "Loaded" when it's done.
+
+## Examples
+
+Albums load. Press the button to see both moments.
+
+### Narrow
+
+<Sample isPhone>
+  <Albums count={2} />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Albums />
+</Sample>
+
+## Related components
+
+- [Spinner](/components/spinner): says that something is loading
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+- [Empty state](/components/empty-state): says what to do when there's nothing yet
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Type"
+  rows={{
+    Text: '.superui-skeleton.superui-skeleton--text',
+    Circular: '.superui-skeleton.superui-skeleton--circular',
+    Rectangular: '.superui-skeleton.superui-skeleton--rectangular',
+  }}
+  columns={{
+    Height: 'block-size ?? You set it',
+    Width: 'inline-size ?? You set it',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Several rows': '.superui-skeleton.superui-skeleton--rows',
+    'One row': '.superui-skeleton--rows .superui-skeleton__row',
+  }}
+  columns={{
+    'Space between': 'gap ?? None',
+    Height: 'block-size ?? Fits the rows',
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **The light, from one end to the other** | 500ms, again and again |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Shape: '.superui-skeleton',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Shapes** | Nothing |
+| **Group, while it loads** | "Loading", once |
+| **Group, when it's done** | "Loaded" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Spoken words
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+A skeleton shows no words. If there is more than one section, say what is loading.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Loading | Loading projects |
+
+## Error messages
+
+When loading fails, put words in its place.
+
+| Instead of | Write |
+|------------|-------|
+| Error 503 | We couldn't load the projects. Try again. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+### Skeleton
 
-```jsx
-import { Skeleton } from '@arch-ui/components';
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'text' \| 'circular' \| 'rectangular'` | `'text'` | Shape of the placeholder. text=single line, circular=equal-radius circle, rectangular=block. |
+| `width` | `string` |  | Inline size override. Accepts any CSS value (e.g. '100%', '200px'). Text variant defaults to 100%. |
+| `height` | `string` |  | Block size override. Accepts any CSS value. Circular variant uses width value to keep equal dimensions. |
+| `animated` | `boolean` | `true` | Whether to show the shimmer animation. Has no effect when prefers-reduced-motion is set. |
+| `rows` | `number` | `1` | Shows this many lines of text. The last one is shorter. |
+| `fillSpace` | `boolean` | `false` | Takes all the space of the element around it, in both directions. |
+| `className` | `string` |  | Additional CSS class names applied to the root element. |
 
-function Example() {
+Other HTML attributes go to the root element.
+
+### SkeletonGroup
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `isLoading` | `boolean` | `true` | Shows the placeholder. When it turns false, the children show. |
+| `placeholder` | `ReactNode` |  | The shapes to show while loading. |
+| `children` | `ReactNode` |  | The real content. |
+| `isAnnounced` | `boolean` | `true` | Tells screen readers when loading starts and ends. |
+| `labels` | `Partial<SkeletonGroupLabels>` |  | Replaces the built-in words: `loading` and `loaded`. |
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Skeleton, SkeletonGroup } from '@superuikit/components';
+
+export function ProjectList({ projects }: { projects?: string[] }) {
   return (
-    <div aria-busy="true">
-      <Skeleton variant="text" />
-      <Skeleton variant="text" width="80%" />
-      <Skeleton variant="rectangular" width="100%" height="200px" />
-    </div>
+    <SkeletonGroup isLoading={!projects} placeholder={<Skeleton rows={3} />}>
+      <ul>{projects?.map((name) => <li key={name}>{name}</li>)}</ul>
+    </SkeletonGroup>
   );
 }
 ```
 
----
+### Rules
 
-## Props
-
-| Prop | Type | Default | Description |
-|------|------|---------|-------------|
-| `variant` | `'text' \| 'circular' \| 'rectangular'` | `'text'` | Shape of the skeleton. |
-| `width` | `string` | `undefined` | Inline size override. Accepts any CSS length (e.g. `'100%'`, `'200px'`). |
-| `height` | `string` | `undefined` | Block size override. For `circular`, height matches `width` when omitted. |
-| `animated` | `boolean` | `true` | Whether to show the shimmer animation. Automatically disabled when `prefers-reduced-motion` is active. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root element. |
-
-All standard `span` HTML attributes are also supported via rest props.
-
----
+- Always put the shapes in one `SkeletonGroup`. Don't make a group for each shape.
+- Use `rows` with the `text` shape only.
+- Always give the element around `fillSpace` a height.
 
 ## Variants
 
-### Text
+| Name | Code |
+|------|------|
+| Text | `variant="text"` |
+| Circular | `variant="circular"` |
+| Rectangular | `variant="rectangular"` |
 
-The default variant. Full-width with a height matching `--typography-scale-paragraph-small-font-size` and small rounded corners. Stack multiple instances to represent paragraphs.
+### Picture
 
-```jsx
-<Skeleton variant="text" />
-<Skeleton variant="text" />
-<Skeleton variant="text" width="60%" />
+```tsx
+<AspectRatioBox aspectRatio={16 / 9}>
+  <Skeleton variant="rectangular" fillSpace />
+</AspectRatioBox>
 ```
 
----
+### Person
 
-### Circular
-
-A fully rounded shape. Ideal for avatar or icon placeholders. When only `width` is set, `height` is automatically mirrored to keep the element square.
-
-```jsx
-<Skeleton variant="circular" width="40px" />
-<Skeleton variant="circular" width="64px" height="64px" />
+```tsx
+<Skeleton variant="circular" width="48px" />
+<Skeleton rows={2} />
 ```
 
----
+## Accessibility implementation
 
-### Rectangular
+- The shapes have `aria-hidden="true"`. The group has `aria-busy` while loading.
+- With reduced motion, the shapes stand still.
+- The shapes can't take focus.
 
-A block-level shape with small rounded corners. Use it for images, cards, media thumbnails, or any rectangular content area.
+## Related tokens
 
-```jsx
-<Skeleton variant="rectangular" width="100%" height="180px" />
-<Skeleton variant="rectangular" width="320px" height="200px" />
-```
+<TokenTable />
 
----
+## Known limits
 
-## Animation
+- **Two groups:** next to each other, both say "Loading". Set `isAnnounced={false}` on one.
+- **Lines:** those in `rows` have the same height, whatever the text size is.
 
-The default shimmer sweeps a gradient from `--color-background-muted` through `--color-background-subtle` and back, using the `--motion-duration-slow` token for timing.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-Disable the shimmer by setting `animated={false}`:
+## Status
 
-```jsx
-<Skeleton animated={false} variant="rectangular" width="100%" height="80px" />
-```
+<ComponentStatus />
 
-When the user has `prefers-reduced-motion: reduce` enabled in their OS settings, the shimmer is automatically suppressed and Skeleton falls back to a flat `--color-background-muted` fill.
+## Changelog
 
----
-
-## Composing loading layouts
-
-Combine variants to mirror the shape of the content being loaded:
-
-```jsx
-<div aria-busy="true" style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-  <Skeleton variant="circular" width="48px" />
-  <div style={{ flex: 1 }}>
-    <Skeleton variant="text" width="40%" />
-    <Skeleton variant="text" width="70%" />
-  </div>
-</div>
-```
-
----
-
-## Accessibility
-
-- Skeleton always renders with `aria-hidden="true"`. It is invisible to screen readers.
-- Set `aria-busy="true"` on the parent container during loading. Remove it (or set to `false`) once content has loaded so assistive technology announces the update.
-- Skeleton does not accept interactive props. It is a purely visual indicator.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

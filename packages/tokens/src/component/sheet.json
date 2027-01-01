@@ -1,0 +1,60 @@
+{
+  "sheet": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.sheet}",
+      "$type": "shadow"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "handle-width": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "handle-height": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "handle": {
+      "$value": "{color.border.strong}",
+      "$type": "color"
+    },
+    "height-small": {
+      "$value": "{size.overlay.height-small}",
+      "$type": "dimension"
+    },
+    "height-medium": {
+      "$value": "{size.overlay.height-medium}",
+      "$type": "dimension"
+    },
+    "height-large": {
+      "$value": "{size.overlay.max-height}",
+      "$type": "dimension"
+    },
+    "height-xlarge": {
+      "$value": "{size.overlay.height-xlarge}",
+      "$type": "dimension"
+    },
+    "height-full": {
+      "$value": "{size.overlay.height-full}",
+      "$type": "dimension"
+    },
+    "width-center": {
+      "$value": "{size.overlay.medium}",
+      "$type": "dimension"
+    },
+    "width-side": {
+      "$value": "{size.container.medium}",
+      "$type": "dimension"
+    }
+  }
+}

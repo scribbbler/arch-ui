@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { PhoneInput } from '@arch-ui/components';
+import { PhoneInput } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/PhoneInput',
   component: PhoneInput,
   args: {
-    size: 'default',
+    size: 'medium',
     placeholder: 'Phone number',
   },
   render: (args) => {
@@ -34,21 +34,17 @@ export const DifferentCountries: Story = {
     const countries = ['US', 'GB', 'IN', 'DE', 'FR', 'JP'] as const;
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '400px' }}>
-        {countries.map((c) => {
-          const [val, setVal] = useState('');
-          return (
-            <PhoneInput
-              key={c}
-              value={val}
-              onChange={setVal}
-              country={c}
-              placeholder={`Phone (${c})`}
-            />
-          );
-        })}
+        {countries.map((c) => (
+          <PhoneInput key={c} defaultCountry={c} placeholder={`Phone (${c})`} />
+        ))}
       </div>
     );
   },
+};
+
+/** Without `value` and `country`, the field keeps both itself. */
+export const KeepsItsOwnValues: Story = {
+  render: () => <PhoneInput defaultCountry="GB" defaultValue="2079460000" />,
 };
 
 export const Disabled: Story = {
@@ -61,7 +57,7 @@ export const Error: Story = {
 
 export const Sizes: Story = {
   render: () => {
-    const sizes = ['mini', 'compact', 'default', 'large'] as const;
+    const sizes = ['xsmall', 'small', 'medium', 'large'] as const;
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '400px' }}>
         {sizes.map((s) => {
@@ -80,3 +76,7 @@ export const Sizes: Story = {
     );
   },
 };
+
+export const GermanNames: Story = { args: { locale: 'de', countries: ['DE', 'AT', 'CH'] } };
+
+export const OneCountry: Story = { args: { countries: ['IN'] } };

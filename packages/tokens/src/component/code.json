@@ -1,0 +1,16 @@
+{
+  "code": {
+    "family": {
+      "$value": "{typography.family.code}",
+      "$type": "fontFamily"
+    },
+    "bg": {
+      "$value": "{color.background.muted}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.small}",
+      "$type": "dimension"
+    }
+  }
+}

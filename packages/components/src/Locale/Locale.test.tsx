@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { renderHook } from '@testing-library/react';
 import { LocaleProvider, useLocale } from './LocaleProvider';
 import en_US from './en_US';
+import { Alert } from '../Alert';
 
 /* ─── useLocale defaults ────────────────────────────────────────────────────── */
 
@@ -13,19 +14,8 @@ describe('useLocale — defaults', () => {
     expect(result.current).toEqual(en_US);
   });
 
-  it('returns the correct accordion.collapse string', () => {
-    const { result } = renderHook(() => useLocale());
-    expect(result.current.accordion.collapse).toBe('Collapse');
-  });
-
-  it('returns the correct accordion.expand string', () => {
-    const { result } = renderHook(() => useLocale());
-    expect(result.current.accordion.expand).toBe('Expand');
-  });
-
   it('returns the correct dialog strings', () => {
     const { result } = renderHook(() => useLocale());
-    expect(result.current.dialog.close).toBe('Close');
     expect(result.current.dialog.confirm).toBe('Confirm');
     expect(result.current.dialog.cancel).toBe('Cancel');
   });
@@ -36,14 +26,13 @@ describe('useLocale — defaults', () => {
 describe('LocaleProvider — partial overrides', () => {
   it('merges a partial override into en_US defaults', () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LocaleProvider locale={{ dialog: { close: 'Cerrar' } }}>{children}</LocaleProvider>
+      <LocaleProvider locale={{ dialog: { confirm: 'Vale' } }}>{children}</LocaleProvider>
     );
 
     const { result } = renderHook(() => useLocale(), { wrapper });
     // Overridden value
-    expect(result.current.dialog.close).toBe('Cerrar');
+    expect(result.current.dialog.confirm).toBe('Vale');
     // Non-overridden values remain default
-    expect(result.current.dialog.confirm).toBe('Confirm');
     expect(result.current.dialog.cancel).toBe('Cancel');
   });
 
@@ -53,10 +42,9 @@ describe('LocaleProvider — partial overrides', () => {
     );
 
     const { result } = renderHook(() => useLocale(), { wrapper });
-    expect(result.current.alert.close).toBe('Dismiss');
+    expect(result.current.alert.dismiss).toBe('Dismiss');
     // Unrelated sections are untouched
-    expect(result.current.accordion.collapse).toBe('Collapse');
-    expect(result.current.pagination.next).toBe('Next');
+    expect(result.current.pagination.nextPage).toBe('Go to next page');
   });
 });
 
@@ -65,7 +53,7 @@ describe('LocaleProvider — partial overrides', () => {
 describe('LocaleProvider — nested', () => {
   it('inner provider merges over outer provider', () => {
     const wrapper = ({ children }: { children: React.ReactNode }) => (
-      <LocaleProvider locale={{ dialog: { close: 'Outer close' } }}>
+      <LocaleProvider locale={{ modal: { close: 'Outer close' } }}>
         <LocaleProvider locale={{ dialog: { confirm: 'Inner confirm' } }}>
           {children}
         </LocaleProvider>
@@ -74,11 +62,41 @@ describe('LocaleProvider — nested', () => {
 
     const { result } = renderHook(() => useLocale(), { wrapper });
     // Outer override persists
-    expect(result.current.dialog.close).toBe('Outer close');
+    expect(result.current.modal.close).toBe('Outer close');
     // Inner override applied
     expect(result.current.dialog.confirm).toBe('Inner confirm');
     // Default still present
     expect(result.current.dialog.cancel).toBe('Cancel');
+  });
+});
+
+/* ─── Old names ─────────────────────────────────────────────────────────────── */
+
+describe('LocaleProvider — names from before', () => {
+  it('still work', () => {
+    const { result } = renderHook(() => useLocale(), {
+      wrapper: ({ children }: { children: React.ReactNode }) => (
+        <LocaleProvider
+          locale={{
+            alert: { close: 'A' },
+            toast: { close: 'B' },
+            datatable: { loadingState: 'C' },
+            datepicker: { previousMonth: 'D', nextMonth: 'E' },
+            pagination: { prev: 'F', next: 'G', preposition: 'von' },
+          }}
+        >
+          {children}
+        </LocaleProvider>
+      ),
+    });
+    const { alert, toast, datatable, calendar, pagination } = result.current;
+    expect([alert.dismiss, toast.dismiss, datatable.loading, calendar.previousMonth, calendar.nextMonth]).toEqual(['A', 'B', 'C', 'D', 'E']);
+    expect([pagination.previousPage, pagination.nextPage, pagination.ofPages(3)]).toEqual(['F', 'G', 'von 3']);
+  });
+
+  it('give way to the new ones', () => {
+    render(<LocaleProvider locale={{ alert: { close: 'Alt', dismiss: 'Neu' } }}><Alert title="1" closeable onClose={() => undefined} /></LocaleProvider>);
+    expect(screen.getByRole('button', { name: 'Neu' })).toBeInTheDocument();
   });
 });
 

@@ -1,0 +1,372 @@
+---
+sidebar_label: Form field
+title: "Form field"
+description: "A form field gives a question a clear name, some help, and a kind word when something goes wrong."
+keywords: [FormControl, label, helper text, error message, character count, joined fields]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import { AboutYou, fieldStates, JoinedFields, NarrowAddress, ReceiptField, RequiredFields, WideAddress } from '@site/src/samples/form-field';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isNarrow>
+  <ReceiptField />
+</Sample>
+
+**Common alternative names**
+
+Field, form control, form group, form item
+
+## Anatomy
+
+A label above, the field, and below it a hint or an error. A counter or a link can sit at the end of the label row.
+
+## Usage
+
+A form field puts a name above a field and messages below it. Use it around every field in a form.
+
+### When to use
+
+- People type or choose an answer, like a name, a date or a country.
+- The answer needs some help, or it can be wrong.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A checkbox, a radio or a switch with words beside it | [Checkbox](/components/checkbox), [Radio](/components/radio) or [Toggle](/components/toggle). They bring their own name. |
+| A search on its own | [Search field](/components/search-field) |
+
+### Use cases
+
+#### Joined fields
+
+Join fields that make one answer, like an amount and its unit. A button can join too, such as one that copies a link.
+
+<Sample isNarrow>
+  <JoinedFields />
+</Sample>
+
+## Behavior
+
+### States
+
+<NamedSamples columns={2} items={fieldStates} />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A plain field with a thin outline. People can type. |
+| **Focus** | A blue ring, or a thick outline once people type. |
+| **Error** | A red outline, and a red message with a triangle below. |
+| **Success** | A green outline, and a green message with a check mark below. |
+| **Read-only** | A gray field with normal text, and "(read only)" after the name. People can read it and copy it. |
+| **Disabled** | A gray field with faded text. It doesn't matter right now. People can't reach it with a keyboard, so say why nearby. |
+
+### Width
+
+A field is as wide as the space it is in. Put it in a narrower space when the answer is short, like a zip code.
+
+### Wrapping and truncation
+
+A long name or message goes to a second line. Nothing is cut off. Joined fields always stay on one line.
+
+### Required and optional
+
+Mark the smaller group. If most fields are needed, mark the optional ones. A red star marks a field that people have to fill in.
+
+<Sample isNarrow>
+  <RequiredFields />
+</Sample>
+
+### Character counter
+
+People can keep typing past the end, then shorten it. Nothing is cut off.
+
+<Sample isNarrow>
+  <AboutYou />
+</Sample>
+
+## Best practices
+
+- **Show errors late.** Wait until people leave the field or send the form.
+- **Join two fields, or three with short words.** They get narrow on a phone.
+
+### Hierarchy
+
+### Placement
+
+### Feedback
+
+## Accessibility
+
+- **Give every field a visible name.** It's read aloud, and pressing it moves people into the field.
+- **Use words as well as red.** The error message does this for you.
+- **Name each joined field.** Only one takes the name above. Give the others one of their own, like "Unit".
+
+## Examples
+
+The same address on two screens. On the wide one, short answers share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowAddress />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideAddress />
+</Sample>
+
+## Related components
+
+- [Input](/components/input): one line of text
+- [Select](/components/select): one choice from a list
+- [Checkbox](/components/checkbox): any number of choices
+- [Textarea](/components/textarea): several lines of text
+- [Forms](/patterns/forms): how to put fields together
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Spacing
+
+There are 24px between two fields, and 16px between a field and anything else.
+
+<SpecTable
+  label="Where"
+  rows={{
+    'Between the label and the field': '.superui-form-label',
+    'Below a field': '.superui-form-control',
+  }}
+  columns={{
+    Space: 'margin-block-end',
+  }}
+/>
+
+<SpecTable
+  label="Message"
+  rows={{
+    Hint: '.superui-form-helper-text',
+    Error: '.superui-form-error-message',
+    Success: '.superui-form-success-message',
+  }}
+  columns={{
+    'Space above': 'margin-block-start',
+    'Space next to the icon': 'gap ?? No icon',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-form-label',
+    'Note in the label': '.superui-form-label .superui-form-label__note',
+    Hint: '.superui-form-helper-text',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color',
+  }}
+/>
+
+The label is as large as the text in the field, so a small field has a small label.
+
+### Colors by state
+
+<SpecTable
+  label="Message"
+  rows={{
+    Hint: '.superui-form-helper-text',
+    Error: '.superui-form-error-message',
+    Success: '.superui-form-success-message',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Star of a required field': '.superui-form-label[data-required="true"]::after',
+    'Label of a disabled field': '.superui-form-label[data-disabled="true"]',
+    Counter: '.superui-form-counter',
+    'Counter over the limit': '.superui-form-counter.superui-form-counter--over',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
+
+The colors of the field itself are on the page of each field, such as [Input](/components/input?tab=specs).
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label. It adds "(optional)" or "(read only)" when that is true. |
+| **Required** | That the field is required. The star itself is not read. |
+| **Hint** | After the name, as the description of the field |
+| **Error** | When it appears, and again as the description of the field. The error comes before the hint. |
+| **Success** | When it appears, unless it was there from the start |
+| **Counter** | Near the limit, one second after the last letter, such as "5 characters left" |
+| **Joined fields** | A group with the name of the label. Each field in it has a name too. |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Labels
+
+Name the field in one to three words, without "Please" or "Enter your".
+
+## Hints
+
+Use the hint for what people need before they answer. Leave it out when the name says it all.
+
+## Error messages
+
+Say in an error what to do, not only what is wrong.
+
+| Instead of | Write |
+|------------|-------|
+| This field is required | Enter your name |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+### Parts
+
+| Name | Code |
+|------|------|
+| Form field | `<FormControl>` |
+| Label | `<FormLabel>` |
+| Help, error, success | `<FormHelperText>`, `<FormErrorMessage>`, `<FormSuccessMessage>` |
+| Counter | `<FormCounter>` |
+| Joined fields | `<FieldGroup>` |
+| Read-only | `readOnly` on `<FormControl>` |
+| Disabled | `disabled` on `<FormControl>` |
+
+### FormControl
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `id` | `string` | Made for you | Id of the field. The messages get ids from it. |
+| `required` | `boolean` | `false` | Adds an asterisk |
+| `optional` | `boolean` | `false` | Adds "(optional)". Ignored with `required`. |
+| `invalid` | `boolean` | `false` | Shows `FormErrorMessage` |
+| `positive` | `boolean` | `false` | Shows `FormSuccessMessage`. `invalid` wins. |
+| `readOnly` | `boolean` | `false` | Adds "(read only)" |
+| `disabled` | `boolean` | `false` | |
+| `labels` | `Partial<FormControlLabels>` | | `optional`, `readOnly` |
+
+### FormLabel and FormCounter
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `endContent` | `ReactNode` | | `FormLabel`: at the end of the line, outside the name |
+| `count`, `max` | `number` | Required | `FormCounter`: characters used, and how many fit |
+| `announceFrom` | `number` | A tenth of `max` | `FormCounter`: how many are left when it starts to be read aloud |
+| `labels` | `Partial<FormCounterLabels>` | | `FormCounter`: `left(count)`, `over(count)` |
+
+`FieldGroup` takes the attributes of a `div`. Every part also takes `className` and `ref`.
+
+## Basic usage
+
+A text with a limit. The counter turns red when it is too long, and the error says what to do.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { FormControl, FormCounter, FormErrorMessage, FormLabel, Textarea } from '@superuikit/components';
+
+export function AboutYou() {
+  const [text, setText] = useState('');
+
+  return (
+    <FormControl invalid={text.length > 160}>
+      <FormLabel endContent={<FormCounter count={text.length} max={160} />}>About you</FormLabel>
+      <Textarea value={text} onChange={(e) => setText(e.target.value)} />
+      <FormErrorMessage>Make it a little shorter.</FormErrorMessage>
+    </FormControl>
+  );
+}
+```
+
+### How it works
+
+These fields take their id, name, description and every state from `FormControl`: `Input`, `Textarea`, `Select`, `Combobox`, `Slider`, `RangeSlider`, `PhoneInput`, `PaymentCard`, `PinCode`, `FileUpload`, `Datepicker`, `DateRangePicker`, `Timepicker`, `TimezonePicker`, `Stepper` and `Rating`. `Toggle` takes `id`, `required` and `disabled`.
+
+`Checkbox`, `Radio`, their second versions and their groups have a name of their own. They take only `disabled` and `invalid`.
+
+### Rules
+
+- Put fields right under each other, without a `gap`. Each one brings its own space. If your form makes the space itself, set `--form-control-gap` and `--form-control-label-gap` to `0px` in your CSS.
+- Use one `FormControl` for each answer. Never put one inside another.
+- Set states on `FormControl`. A field's own prop wins over it.
+- Set `invalid` yourself when `FormCounter` is over the limit.
+- Never set `maxLength` on a field with a `FormCounter`. It cuts pasted text without a word.
+- Always give an `aria-label` to every field in a `FieldGroup` except the main one.
+
+## Variants
+
+### Amount with a unit
+
+```tsx
+<FormControl>
+  <FormLabel>Weight</FormLabel>
+  <FieldGroup>
+    <Input inputMode="decimal" />
+    <Select aria-label="Unit"><option>kg</option><option>pounds</option></Select>
+  </FieldGroup>
+</FormControl>
+```
+
+## Accessibility implementation
+
+- `FormLabel` is a `<label>` for the field, with the id `{id}-label`. The field gets the `id` of the `FormControl`.
+- `aria-describedby` of the field points to the error, the hint, the success message and the counter.
+- `FormErrorMessage` has `role="alert"`, so an error is announced when it appears. So is a success, unless it was there from the start.
+- `FormCounter` describes the field. It is announced near the limit, one second after the last letter.
+- A `FieldGroup` in a `FormControl` is a group with the same name as its main field.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- Checkboxes, radios and switches have no read-only state.
+- `Rating` with `isCompact` only shows a score, so it doesn't read `FormControl`.
+- `FieldGroup` never wraps to a second line.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

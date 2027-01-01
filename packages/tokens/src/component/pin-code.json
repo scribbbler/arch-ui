@@ -1,0 +1,8 @@
+{
+  "pin-code": {
+    "gap": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    }
+  }
+}

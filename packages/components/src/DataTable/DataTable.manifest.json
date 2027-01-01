@@ -1,84 +1,311 @@
 {
   "name": "DataTable",
-  "version": "1.0.0",
-  "description": "A feature-rich data table component with sorting, filtering, and pagination. Built on semantic HTML table elements with accessible column headers and interactive controls.",
+  "version": "1.1.0",
+  "description": "A table people can sort, search, filter, select from and act on. It stays quick with thousands of rows, and can get them from your server. For a few facts to compare, use Table.",
   "status": "stable",
   "accessibility": {
     "role": "table",
-    "keyboardInteraction": ["Enter", "Space"],
-    "ariaAttributes": ["aria-sort"],
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space",
+      "Arrow keys on the edge of a column, and to scroll",
+      "Shift with an arrow key for a bigger step",
+      "Home on an edge for the narrowest column",
+      "Escape while dragging an edge"
+    ],
+    "ariaAttributes": [
+      "aria-sort",
+      "aria-busy",
+      "aria-rowcount",
+      "aria-rowindex",
+      "aria-current",
+      "aria-expanded"
+    ],
     "notes": [
-      "Sortable column headers are rendered as buttons with aria-sort indicating current sort state.",
-      "The table uses a <caption> derived from an internal accessible description.",
-      "Loading state announces via aria-busy on the table element.",
-      "Empty state message is presented in a table cell spanning all columns.",
-      "Focus indicator uses var(--color-border-focus) on sortable headers."
+      "It is a real <table>, named by caption, aria-label or aria-labelledby.",
+      "Headers people can sort by hold a button. aria-sort is on the header cell.",
+      "Each checkbox is named by its row. The one in the header says how many rows it selects.",
+      "After a sort, search, filter or selection, the result is announced once people stop.",
+      "The edge of a column is a separator that people can move with the arrow keys.",
+      "With pages, or when only some rows are drawn, aria-rowcount and aria-rowindex give the real place of each row.",
+      "A table bigger than its frame can be scrolled with the keyboard.",
+      "When a control goes away, focus moves to one that is still there.",
+      "The small bars above a range are one image with a sentence, such as \"From 1 to 10. Most are 4 to 6.\"",
+      "Row actions that show on hover can always be reached with Tab, and always show on a touch screen."
     ]
   },
   "props": {
     "columns": {
       "type": "DataTableColumn[]",
-      "description": "REQUIRED. Array of column definitions including key, title, optional sortable flag, optional width, and optional render function."
+      "required": true,
+      "description": "key, title, sortable, width, minWidth, render, type ('text', 'number', 'date', 'boolean' or 'category'), getValue, format, options, compare, isSearchable, isFilterable, isPinned, isRowHeader and align. For filters also dateFilters (a list of 'weekday', 'month', 'quarter', 'half', 'year' and 'time'), canFilterExcept, and filterBars (true, or your own bars)."
     },
     "data": {
       "type": "any[]",
-      "description": "REQUIRED. Array of data objects to display as rows."
+      "required": true,
+      "description": "The rows. With isServerDriven, only those to show now."
+    },
+    "caption": {
+      "type": "string",
+      "description": "Names the table, and shows above it."
     },
     "sortable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, enables sorting on columns that have sortable set to true."
+      "description": "Lets people sort columns that have sortable set to true."
+    },
+    "isSearchable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a search field."
+    },
+    "isSelectable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a checkbox to each row."
     },
     "resizable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, columns can be resized by dragging column borders."
+      "description": "Lets people change the width of columns."
+    },
+    "sort, defaultSort, onSortChange": {
+      "type": "{ key, direction } | null",
+      "description": "The order. Held by your app, or by the table."
+    },
+    "filters, defaultFilters, onFiltersChange": {
+      "type": "Record<string, TableFilter>",
+      "description": "The filters, by column key."
+    },
+    "search, defaultSearch, onSearchChange": {
+      "type": "string",
+      "description": "The search."
+    },
+    "selectedIds, defaultSelectedIds, onSelectionChange": {
+      "type": "(string | number)[]",
+      "description": "The selected rows."
+    },
+    "page, defaultPage, onPageChange": {
+      "type": "number",
+      "description": "The page. The first is 1."
+    },
+    "pageSize, defaultPageSize, onPageSizeChange": {
+      "type": "number",
+      "description": "Rows on a page. Without it there are no pages."
+    },
+    "pageSizeOptions": {
+      "type": "number[]",
+      "description": "Lets people choose how many rows a page has."
+    },
+    "columnWidths, defaultColumnWidths, onColumnWidthsChange": {
+      "type": "Record<string, number>",
+      "description": "The width of each column in pixels."
+    },
+    "isServerDriven": {
+      "type": "boolean",
+      "default": false,
+      "description": "Your server sorts, filters, searches and pages."
+    },
+    "totalRows": {
+      "type": "number",
+      "description": "With isServerDriven: how many rows match."
+    },
+    "getRowId": {
+      "type": "(row, index) => string | number",
+      "description": "Names a row for the code. Defaults to row.id."
+    },
+    "getRowName": {
+      "type": "(row) => string",
+      "description": "Names a row for people, on its checkbox. Defaults to the row header, or the first column."
+    },
+    "canSelectRow": {
+      "type": "(row) => boolean",
+      "description": "Says which rows can be selected."
+    },
+    "renderBulkActions": {
+      "type": "({ selectedIds, selectedRows, clearSelection }) => ReactNode",
+      "description": "Buttons beside how many rows are selected."
+    },
+    "renderRowActions": {
+      "type": "(row) => ReactNode",
+      "description": "A last column with one or two buttons, or a menu."
+    },
+    "showRowActions": {
+      "type": "'always' | 'hover'",
+      "default": "always",
+      "description": "With 'hover' the row actions appear when people point at a row or reach it with the keyboard. On a touch screen they always show."
+    },
+    "markedRowId": {
+      "type": "string | number",
+      "description": "Points out one row, such as the one that is open."
+    },
+    "lines": {
+      "type": "'horizontal' | 'vertical' | 'grid' | 'none'",
+      "default": "horizontal",
+      "description": "Lines between cells."
+    },
+    "size": {
+      "type": "'small' | 'medium' | 'large'",
+      "default": "small",
+      "description": "Space in the cells."
+    },
+    "isStriped": {
+      "type": "boolean",
+      "default": false,
+      "description": "Tints every other row."
+    },
+    "maxHeight": {
+      "type": "string",
+      "description": "The tallest the table gets. The rest scrolls."
+    },
+    "isHeaderPinned": {
+      "type": "boolean",
+      "description": "Keeps the header in view. Defaults to true with a maxHeight."
+    },
+    "isWindowed": {
+      "type": "boolean",
+      "description": "Draws only the rows near what people see. Defaults to true from 200 rows, with a maxHeight."
+    },
+    "isColumnWindowed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Draws only the columns near what people see, for a table with dozens of columns."
     },
     "loading": {
       "type": "boolean",
       "default": false,
-      "description": "When true, displays a loading state overlay on the table."
+      "description": "Covers the table while rows load."
+    },
+    "loadingRows": {
+      "type": "number",
+      "description": "Shows this many placeholder rows while loading, instead of the cover."
     },
     "emptyMessage": {
       "type": "string",
-      "default": "No data available",
-      "description": "Message displayed when the data array is empty."
+      "default": "No rows match the filter criteria defined.",
+      "description": "Shown when there is no data."
+    },
+    "emptyState": {
+      "type": "ReactNode",
+      "description": "Shown instead of emptyMessage."
+    },
+    "onLoadMore, isLoadingMore": {
+      "type": "() => void, boolean",
+      "description": "Adds a button that asks for more rows."
+    },
+    "labels": {
+      "type": "Partial<DataTableLabels>",
+      "description": "Replaces the built-in words."
+    },
+    "paginationLabels": {
+      "type": "Partial<PaginationLabels>",
+      "description": "Replaces the words of the page buttons."
     },
     "className": {
       "type": "string",
-      "default": "undefined",
       "description": "Additional CSS class names on the root element."
+    },
+    "locale": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The language for numbers, dates and sorting, such as 'fr'. Also for the fields in the filters. Defaults to the language of the page."
     }
   },
   "usage": {
     "do": [
-      "Provide meaningful column titles for accessibility.",
-      "Use the render function for custom cell rendering when needed.",
-      "Use the loading prop while data is being fetched.",
-      "Use emptyMessage to provide helpful guidance when no data is present."
+      "Set caption, and isRowHeader on the column that names the row.",
+      "Set the type of each column, so it sorts and filters as people expect.",
+      "Keep columns and data the same between renders. Write columns outside the component.",
+      "Offer isSearchable from about 50 rows.",
+      "Give each row an id when people can select.",
+      "Set showRowActions to 'hover' only when every action is also on the page of the row."
     ],
     "dont": [
-      "Do not use DataTable for non-tabular content — use List or Grid instead.",
-      "Do not place complex interactive widgets inside cells — keep cells focused on data display.",
-      "Do not omit column definitions."
+      "Do not use DataTable for a few facts to compare. Use Table.",
+      "Do not hide row actions on your own until people point at the row. Use showRowActions: with 'hover' they still show for touch and keyboard.",
+      "Do not put more than two buttons in renderRowActions. Use a menu.",
+      "Do not pin more than two columns. On a small screen they scroll along with the rest."
     ]
   },
+  "examples": [
+    {
+      "title": "Search, sort and filter",
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} sortable isSearchable />"
+    },
+    {
+      "title": "Select and act",
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} isSelectable renderBulkActions={({ selectedIds }) => <Button size=\"xsmall\" onClick={() => remove(selectedIds)}>Delete</Button>} />"
+    },
+    {
+      "title": "Thousands of rows",
+      "code": "<DataTable caption=\"Projects\" columns={columns} data={projects} maxHeight=\"480px\" isSearchable />"
+    }
+  ],
+  "relatedComponents": [
+    "Table",
+    "Pagination",
+    "EmptyState"
+  ],
   "tokens": [
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
     "color-background-default",
-    "color-background-muted",
-    "color-background-subtle",
+    "color-background-hover",
+    "color-border-focus",
+    "color-border-selected",
+    "color-border-strong",
     "color-text-default",
     "color-text-subtle",
-    "color-border-default",
-    "color-border-subtle",
-    "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "shadow-sm",
-    "border-width-default"
+    "radius-component-small",
+    "size-column-medium",
+    "size-container-small",
+    "size-container-xsmall",
+    "size-container-xxsmall",
+    "size-control-large",
+    "size-control-medium",
+    "size-icon-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "spacing-field-label-gap",
+    "spacing-focus-offset",
+    "table-border",
+    "table-divider",
+    "table-filter-bar",
+    "table-scroll-cover",
+    "table-scroll-shadow",
+    "table-scroll-width",
+    "table-filter-bar-gap",
+    "table-filter-bar-out",
+    "table-filter-bars-height",
+    "table-header-weight",
+    "table-marker",
+    "table-marker-width",
+    "table-match",
+    "table-padding-x",
+    "table-padding-y-large",
+    "table-padding-y-medium",
+    "table-padding-y-small",
+    "table-radius",
+    "table-row-layer-active",
+    "table-row-layer-hover",
+    "table-row-selected",
+    "table-row-striped",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "z-semantic-raised",
+    "z-semantic-sticky",
+    "color-background-subtle",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-line-height",
+    "table-name-width"
   ]
 }

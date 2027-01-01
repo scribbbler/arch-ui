@@ -13,9 +13,10 @@
       "aria-pressed (on each child Button via isSelected)"
     ],
     "notes": [
-      "Each child Button receives isSelected which sets aria-pressed.",
-      "When disabled is true on the group, all child buttons are disabled.",
-      "The root element has role=\"group\" to associate the buttons semantically."
+      "When disabled is true on the group, all child buttons are disabled and show their disabled colors. A child with its own disabled stays disabled when the group isn't.",
+      "The root element has role=\"group\" to associate the buttons semantically.",
+      "Each button has aria-pressed true or false when selected is given, and none when it isn't.",
+      "A row that scrolls has no tab stop of its own: focus moves from button to button, and the row follows."
     ]
   },
   "props": {
@@ -26,35 +27,52 @@
     },
     "selected": {
       "type": "number | number[]",
-      "description": "Currently selected index (radio mode) or array of selected indices (checkbox mode)."
+      "description": "The selected index (radio mode) or indices (checkbox mode). Use [] while nothing is chosen. Leave it out when the buttons are plain actions: they then have no on or off state."
+    },
+    "defaultSelected": {
+      "type": "number | number[]",
+      "description": "What is chosen at the start, if the group keeps the choice itself. Use [] for nothing."
     },
     "onChange": {
       "type": "(event: React.MouseEvent, index: number) => void",
-      "description": "Called when the user clicks a button. Receives the click event and the button index."
+      "description": "Called when the user clicks a button. Receives the click event and the button index. Runs after the button's own onClick, and not if that calls preventDefault."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
+      "type": "'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'",
+      "default": "medium",
       "description": "Size applied to all child buttons."
     },
     "shape": {
-      "type": "'default' | 'pill' | 'circle' | 'square'",
+      "type": "'default' | 'pill' | 'round' | 'circle' | 'square'",
       "default": "default",
       "description": "Shape applied to all child buttons. First and last children get appropriate border-radius."
     },
     "kind": {
-      "type": "'primary' | 'secondary' | 'tertiary' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
+      "type": "'primary' | 'secondary' | 'tertiary' | 'minimal' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
       "default": "secondary",
-      "description": "Visual kind applied to all child buttons."
+      "description": "Visual kind applied to all child buttons. 'minimal' has no padding, so the words line up with the text around them."
+    },
+    "isOutlined": {
+      "type": "boolean",
+      "default": false,
+      "description": "Draws a line round each button, in place of the gray fill."
     },
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables all buttons in the group."
+      "description": "Disables all buttons in the group. To disable one button, set disabled on that button."
     },
     "children": {
       "type": "ReactNode",
       "description": "Button elements to render inside the group."
+    },
+    "overflow": {
+      "type": "'wrap' | 'scroll'",
+      "description": "What happens when the buttons don't fit: go on a new line, or scroll sideways. Without it they stay on one line and can stick out."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What the group is for. Screen readers say it before the first button."
     },
     "className": {
       "type": "string",
@@ -67,7 +85,9 @@
       "Use ButtonGroup for toggle-style selection between a small set of options.",
       "Keep the number of options between 2 and 5 for best usability.",
       "Use radio mode for mutually exclusive choices, checkbox mode for multi-select.",
-      "Pass Button components as children."
+      "Pass Button components as children.",
+      "Name the group with aria-label or aria-labelledby.",
+      "Use overflow='wrap' to show every choice, and 'scroll' where there is room for one line only."
     ],
     "dont": [
       "Do not mix different component types as children — only use Button.",
@@ -76,17 +96,12 @@
     ]
   },
   "tokens": [
-    "color-border-subtle",
-    "color-border-focus",
-    "color-action-secondary",
-    "color-action-secondary-hover",
-    "color-action-secondary-active",
-    "color-action-secondary-text",
-    "radius-md",
-    "radius-full",
     "border-width-default",
-    "spacing-4",
-    "motion-duration-fast",
-    "motion-easing-default"
+    "button-group-gap",
+    "color-border-control",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-container-gap-medium",
+    "z-semantic-raised"
   ]
 }

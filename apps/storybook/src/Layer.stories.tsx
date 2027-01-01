@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Layer, LayerManager } from '@arch-ui/components';
+import { Layer, LayerManager } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Layer',
@@ -25,7 +25,7 @@ export const Default: Story = {
               left: '0',
               width: '150px',
               height: '150px',
-              backgroundColor: 'var(--color-background-secondary)',
+              backgroundColor: 'var(--color-background-subtle)',
               color: 'var(--color-text-default)',
               display: 'flex',
               alignItems: 'center',
@@ -43,7 +43,7 @@ export const Default: Story = {
               left: '30px',
               width: '150px',
               height: '150px',
-              backgroundColor: 'var(--color-background-tertiary)',
+              backgroundColor: 'var(--color-background-muted)',
               color: 'var(--color-text-default)',
               display: 'flex',
               alignItems: 'center',

@@ -5,19 +5,33 @@
   "status": "stable",
   "accessibility": {
     "role": "none",
-    "keyboardInteraction": ["Enter", "Space", "ArrowDown", "ArrowUp", "Home", "End"],
-    "ariaAttributes": ["aria-expanded", "aria-controls", "aria-labelledby", "aria-disabled"],
+    "keyboardInteraction": [
+      "Enter",
+      "Space",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End"
+    ],
+    "ariaAttributes": [
+      "aria-expanded",
+      "aria-controls",
+      "aria-labelledby",
+      "aria-disabled"
+    ],
     "notes": [
-      "Each section header is a <button> element with aria-expanded and aria-controls.",
-      "Each panel has role='region' and aria-labelledby pointing to its trigger button.",
+      "Each section header is a <button> element with aria-expanded and aria-controls. Its accessible name is the section's title.",
+      "An open panel has role='region' and aria-labelledby pointing to its trigger button. A closed one has no role.",
       "Arrow keys move focus between header buttons.",
       "Home/End move focus to first/last header.",
-      "Animation respects prefers-reduced-motion."
+      "Animation respects prefers-reduced-motion.",
+      "Links and fields in a closed panel are hidden from the keyboard and from screen readers."
     ]
   },
   "props": {
     "items": {
       "type": "Array<{ title: ReactNode; content: ReactNode; disabled?: boolean }>",
+      "required": true,
       "description": "Array of accordion sections. Each item must have a title (string or ReactNode), content ReactNode, and an optional disabled flag."
     },
     "allowMultiple": {
@@ -30,6 +44,10 @@
       "default": "[]",
       "description": "Indices of sections that are expanded by default on first render."
     },
+    "expanded": {
+      "type": "ReadonlyArray<number | string>",
+      "description": "The open sections, when your app keeps them. Change it in onChange, whose texts can go straight in here."
+    },
     "disabled": {
       "type": "boolean",
       "default": false,
@@ -38,6 +56,26 @@
     "onChange": {
       "type": "(expandedItems: string[]) => void",
       "description": "Called when the set of expanded items changes. Receives indices of expanded items as string array."
+    },
+    "density": {
+      "type": "'default' | 'compact'",
+      "default": "default",
+      "description": "'compact' has smaller text and less space, for settings and side panels."
+    },
+    "variant": {
+      "type": "'default' | 'inset'",
+      "default": "default",
+      "description": "'inset' draws one box with round corners around the sections."
+    },
+    "arrowPlacement": {
+      "type": "'start' | 'end'",
+      "default": "end",
+      "description": "start puts the arrow before the title."
+    },
+    "headingLevel": {
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": "3",
+      "description": "The heading level of the titles in the page outline."
     },
     "className": {
       "type": "string",
@@ -49,7 +87,8 @@
     "do": [
       "Use for FAQs, settings panels, or any grouped content that benefits from progressive disclosure.",
       "Provide concise, descriptive titles for each section.",
-      "Use allowMultiple when sections are independent and users may need to compare content."
+      "Use allowMultiple when sections are independent and users may need to compare content.",
+      "Use expanded with onChange for \"open all\", for a link that opens a section, or to show a section with a mistake in it."
     ],
     "dont": [
       "Do not nest Accordions inside Accordion panels — use a flat structure.",
@@ -58,19 +97,35 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-surface-raised",
-    "color-text-default",
-    "color-text-subtle",
-    "color-border-default",
+    "accordion-border",
+    "accordion-divider",
+    "accordion-padding-x",
+    "accordion-padding-y",
+    "accordion-padding-y-compact",
+    "accordion-radius",
+    "accordion-row-height",
+    "accordion-row-height-compact",
+    "border-width-default",
+    "border-width-focus",
+    "color-background-active",
+    "color-background-hover",
     "color-border-focus",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "typography-scale-text-md",
-    "typography-weight-semibold",
-    "radius-component-sm",
-    "motion-duration-normal",
-    "motion-semantic-easing-default"
+    "color-icon-subtle",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "size-icon-large",
+    "size-icon-medium",
+    "spacing-component-large",
+    "spacing-component-xlarge",
+    "typography-emphasis-medium",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

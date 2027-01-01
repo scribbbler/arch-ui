@@ -1,39 +1,52 @@
 {
   "name": "Tabs",
   "version": "1.0.0",
-  "description": "A controlled tab component supporting horizontal and vertical orientations with two visual variants: line (bottom-border indicator) and enclosed (folder-tab style). Fully keyboard accessible with arrow-key navigation.",
+  "description": "Tabs supporting horizontal and vertical orientations with two visual variants: line (a line under the active tab) and enclosed (tabs with a tinted active background). Fully keyboard accessible with arrow-key navigation.",
   "status": "stable",
   "accessibility": {
     "role": "tablist",
     "keyboardInteraction": [
-      "ArrowLeft / ArrowRight — navigate tabs in horizontal orientation",
+      "ArrowLeft / ArrowRight — navigate tabs in horizontal orientation, the other way around in a right-to-left page",
       "ArrowUp / ArrowDown — navigate tabs in vertical orientation",
       "Home — move focus to first enabled tab",
       "End — move focus to last enabled tab",
-      "Tab — move focus into the active tab panel"
+      "Tab — move focus into the active tab panel",
+      "Enter / Space — open the tab with focus, with activation='manual'"
     ],
     "ariaAttributes": [
       "aria-selected",
       "aria-controls",
       "aria-labelledby",
       "aria-disabled",
-      "aria-orientation"
+      "aria-orientation",
+      "aria-label"
     ],
     "notes": [
       "Disabled tabs have aria-disabled=\"true\" and are skipped in arrow-key navigation.",
       "Each tab has a unique id and aria-controls pointing to its panel id.",
       "Each panel has role=\"tabpanel\", tabIndex=0, and aria-labelledby pointing to its tab id.",
-      "The tablist has aria-orientation matching the orientation prop."
+      "The tablist has aria-orientation matching the orientation prop.",
+      "endContent sits outside the tablist, so it is not read as a tab.",
+      "A crowded row scrolls, and scrolls to the active tab by itself."
     ]
   },
   "props": {
     "tabs": {
-      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode }>",
-      "description": "Array of tab definitions. Each item provides a label, a unique value, panel content, an optional disabled flag, and an optional artwork (icon) slot rendered before the label."
+      "type": "Array<{ label: string; value: string; content: ReactNode; disabled?: boolean; artwork?: ReactNode; activeArtwork?: ReactNode; description?: ReactNode; badge?: ReactNode }>",
+      "required": true,
+      "description": "Array of tab definitions. Each item has a label, a unique value and the panel content. Optional are a disabled flag, an icon before the label (`artwork`), another icon while the tab is open (`activeArtwork`, such as the filled one), a second line under the label, and a badge after it."
+    },
+    "id": {
+      "type": "string",
+      "description": "The start of the ids of the tabs and panels, if you need to link to one: `id-tab-value` and `id-panel-value`. Without it, each Tabs makes its own, so two on one page never share an id."
     },
     "activeValue": {
       "type": "string",
-      "description": "The value of the currently active tab. This is a controlled prop — the parent must update it via onChange."
+      "description": "The open tab, if your app keeps it."
+    },
+    "defaultActiveValue": {
+      "type": "string",
+      "description": "The tab that is open at the start, if the tabs keep it themselves. Defaults to the first one."
     },
     "onChange": {
       "type": "(value: string) => void",
@@ -42,7 +55,7 @@
     "variant": {
       "type": "'line' | 'enclosed'",
       "default": "line",
-      "description": "Visual style. 'line' shows a bottom border on the active tab. 'enclosed' renders tabs as folder-style raised cards."
+      "description": "Visual style. 'line' shows a line along the edge of the active tab. 'enclosed' also gives the active tab a tinted background and rounded outer corners."
     },
     "orientation": {
       "type": "'horizontal' | 'vertical'",
@@ -59,6 +72,28 @@
       "default": false,
       "description": "When true, all tab panels are rendered in the DOM (inactive panels hidden with CSS) for SEO purposes."
     },
+    "activation": {
+      "type": "'automatic' | 'manual'",
+      "default": "automatic",
+      "description": "What the arrow keys do. 'automatic' opens a tab as soon as it has focus. 'manual' only moves the focus, and Enter or Space opens the tab."
+    },
+    "isAnimated": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, the active line slides to the next tab."
+    },
+    "endContent": {
+      "type": "ReactNode",
+      "description": "Something at the end of the row, such as a button. It stays in place when the tabs scroll. Only for horizontal tabs."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the row of tabs."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "The id of the heading that names the row of tabs."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -66,14 +101,14 @@
     }
   },
   "variants": {
-    "line": "Default. Active tab is underlined with the primary action colour. Works on light and dark surfaces.",
-    "enclosed": "Active tab appears raised like a folder tab. Best used above a bordered content panel."
+    "line": "Default. The active tab has a line in the accent colour, which covers the grey line beside the tabs.",
+    "enclosed": "The active tab also has a tinted background. Best used above a bordered content panel."
   },
   "usage": {
     "do": [
       "Use tabs to switch between parallel views of the same level of hierarchy.",
       "Keep tab labels short (1–3 words) so the tablist does not overflow.",
-      "Provide an activeValue and onChange — this is a controlled component.",
+      "Give defaultActiveValue when the tabs keep the open one themselves, or activeValue with onChange when your app does.",
       "Ensure each tab value is unique within the set."
     ],
     "dont": [
@@ -84,32 +119,36 @@
     ]
   },
   "tokens": [
-    "color-text-default",
-    "color-text-subtle",
-    "color-action-primary",
-    "color-action-ghost",
-    "color-action-ghost-hover",
-    "color-action-ghost-text",
-    "color-background-default",
-    "color-background-subtle",
-    "color-border-default",
+    "border-width-divider",
+    "border-width-focus",
+    "color-accent-subtle-text",
+    "color-background-selected",
     "color-border-focus",
-    "color-border-subtle",
-    "color-surface-base",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-sm",
-    "spacing-inline-md",
-    "radius-component-sm",
-    "radius-component-md",
-    "typography-scale-text-md",
-    "typography-weight-medium",
-    "typography-weight-semibold",
-    "border-width-default",
-    "border-width-medium",
-    "spacing-inline-xs",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "size-column-small",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "tabs-divider",
+    "tabs-height",
+    "tabs-indicator",
+    "tabs-indicator-width",
+    "tabs-padding-x",
+    "tabs-panel-padding",
+    "tabs-radius",
+    "tabs-text",
+    "tabs-text-selected",
+    "tabs-weight",
+    "typography-emphasis-regular",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

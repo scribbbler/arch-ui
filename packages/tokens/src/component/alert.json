@@ -1,0 +1,28 @@
+{
+  "alert": {
+    "radius": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.container.gap-medium}",
+      "$type": "dimension"
+    },
+    "border-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    },
+    "icon-size": {
+      "$value": "{size.icon.medium}",
+      "$type": "dimension"
+    },
+    "title-weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    }
+  }
+}

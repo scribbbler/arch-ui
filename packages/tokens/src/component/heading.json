@@ -1,0 +1,8 @@
+{
+  "heading": {
+    "family": {
+      "$value": "{typography.family.heading}",
+      "$type": "fontFamily"
+    }
+  }
+}

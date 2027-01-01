@@ -1,0 +1,8 @@
+{
+  "empty-state": {
+    "text-width": {
+      "$value": "{size.overlay.small}",
+      "$type": "dimension"
+    }
+  }
+}

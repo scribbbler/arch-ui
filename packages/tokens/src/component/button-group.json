@@ -1,0 +1,12 @@
+{
+  "button-group": {
+    "gap": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
+    }
+  }
+}

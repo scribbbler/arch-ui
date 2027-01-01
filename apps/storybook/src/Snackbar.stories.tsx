@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Snackbar, SnackbarProvider, useSnackbar } from '@arch-ui/components';
+import { Button, Snackbar, SnackbarProvider, useSnackbar } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/Snackbar',
@@ -39,7 +39,7 @@ function SnackbarTrigger({
 }) {
   const { snackbar } = useSnackbar();
   return (
-    <button
+    <Button kind="secondary" size="small"
       type="button"
       onClick={() =>
         snackbar({
@@ -51,8 +51,8 @@ function SnackbarTrigger({
         })
       }
     >
-      Show Snackbar
-    </button>
+      Show the message
+    </Button>
   );
 }
 
@@ -109,4 +109,8 @@ export const WithAction: Story = {
       actionLabel={args.actionLabel}
     />
   ),
+};
+
+export const Progress: Story = {
+  args: { message: 'Uploading 3 of 8 photos', isLoading: true, progress: 37, onClose: () => {} },
 };

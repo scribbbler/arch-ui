@@ -1,29 +1,54 @@
-import React, { forwardRef, useState, useCallback, useRef, useEffect } from 'react';
+import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
+import { CalendarMonthIcon } from '@superuikit/icons/CalendarMonthIcon';
+import { Button } from '../Button';
+import {
+  CalendarView,
+  toRange,
+  toRangeChoices,
+  type CalendarOptions,
+  type QuickChoice,
+} from '../Calendar';
+import { useKeptValue } from '../kept-value/useKeptValue';
+import { TypedField } from '../typed-field/TypedField';
+import { useTypedText, type Reading } from '../typed-field/useTypedText';
+import { getDateExample, formatDay, formatTime, getPattern, isDayAllowed, parseTime, toDay, toPlainDate } from '../date-utils/dates';
+import { useField, type PassedFieldProps } from '../field/useField';
+import { useFormReset } from '../field/useFormReset';
+import { FormValue } from '../field/FormValue';
+import { useFieldFocus } from '../field-focus/fieldFocus';
+import { ErrorHint, OutsideFormControl } from '../FormControl';
+import { getHourFormat, useLanguage } from '../language/useLanguage';
 import { Skeleton } from '../Skeleton';
-import { Spinner } from '../Spinner';
+import { Timepicker } from '../Timepicker';
+import type { DatepickerLabels } from './Datepicker.labels';
+import { useDatepickerWords } from './useDatepickerWords';
+import { ApplyBar, getMinutes, getStatus, NINE, readDate, skeletonHeights, splitTime, withTime } from './dateField';
+import { getDateColumn, getDateColumns, getNearestDay, getTimeColumns } from '../wheel/columns';
+import { Wheel } from '../wheel/Wheel';
+import { useDraft } from './useDraft';
+import { useCalendarPopup } from './useCalendarPopup';
 import './Datepicker.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type DatepickerSize = 'compact' | 'default' | 'large';
+export type DatepickerSize = 'small' | 'medium' | 'large';
 
-export interface DatepickerProps {
-  /** The currently selected date. */
-  value?: Date | null;
-  /** Callback fired when a date is selected or cleared. */
-  onChange?: (date: Date | null) => void;
-  /** The earliest selectable date. */
-  minDate?: Date;
-  /** The latest selectable date. */
-  maxDate?: Date;
-  /** Placeholder text shown when no date is selected. */
-  placeholder?: string;
-  /** Disables the datepicker input and prevents opening the calendar. */
+/** What Datepicker and DateRangePicker have in common. */
+export interface DateFieldOptions extends CalendarOptions {
+  /** Shows Cancel and Apply below the calendar. Nothing changes until people press Apply. */
+  needsApply?: boolean;
+  /** Disables the datepicker input and prevents opening the calendar. Also inherited from FormControl. */
   disabled?: boolean;
-  /** Controls the input height, padding, and font size. Defaults to 'default'. */
+  /** Shows the date, but nobody can change it. Also inherited from FormControl. */
+  readOnly?: boolean;
+  /** Shows a button that empties the field. */
+  clearable?: boolean;
+  /** Controls the input height, padding, and font size. Defaults to 'medium'. */
   size?: DatepickerSize;
-  /** Date format string used to display the selected date. Defaults to 'MM/DD/YYYY'. */
+  /** Date format string used to display the selected date. Defaults to the one of the language. */
   formatString?: string;
+  /** Words to translate or change. */
+  labels?: Partial<DatepickerLabels>;
   /** Additional CSS class names applied to the root wrapper element. */
   className?: string;
   /** Shows a green checkmark trailing icon indicating a complete/valid field. */
@@ -36,60 +61,44 @@ export interface DatepickerProps {
   preloading?: boolean;
 }
 
-/* ─── Helpers ────────────────────────────────────────────────────────────────── */
-
-const WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-
-function getDaysInMonth(year: number, month: number): number {
-  return new Date(year, month + 1, 0).getDate();
+export interface DatepickerProps extends DateFieldOptions {
+  /** 'wheel' shows columns to spin in place of a calendar, which is quick on a phone. Defaults to 'calendar'. */
+  appearance?: 'calendar' | 'wheel';
+  /** The id of the input, so that a label can point at it. Also inherited from FormControl. */
+  id?: string;
+  /** The currently selected date. */
+  value?: Date | null;
+  /**
+   * The date at the start, for a field that remembers its own date. Use null to start empty.
+   * Leave out `value` then.
+   */
+  defaultValue?: Date | null;
+  /** Name of the field in a form. Sends 2026-03-14, or 2026-03-14T09:30 with `showTime`, in every language. */
+  name?: string;
+  /** Callback fired when a date is selected or cleared. */
+  onChange?: (date: Date | null) => void;
+  /** Placeholder text shown when no date is selected. Defaults to text.placeholder, or to the format if people can type. */
+  placeholder?: string;
+  /** Lets people type a date too. The calendar then opens from a button in the field. */
+  allowTyping?: boolean;
+  /** Asks for a time as well. */
+  showTime?: boolean;
+  /** 12 or 24 hours, with `showTime`. Defaults to what is usual in the language. */
+  timeFormat?: '12' | '24';
+  /** Minutes between the times in the list, with `showTime`. Defaults to 30. */
+  timeStep?: number;
+  /** Buttons that choose a day, such as "Tomorrow". */
+  quickChoices?: QuickChoice<Date>[];
 }
-
-function getFirstDayOfMonth(year: number, month: number): number {
-  return new Date(year, month, 1).getDay();
-}
-
-function isSameDay(a: Date, b: Date): boolean {
-  return (
-    a.getFullYear() === b.getFullYear() &&
-    a.getMonth() === b.getMonth() &&
-    a.getDate() === b.getDate()
-  );
-}
-
-function isToday(date: Date): boolean {
-  return isSameDay(date, new Date());
-}
-
-function formatDate(date: Date, formatStr: string): string {
-  const mm = String(date.getMonth() + 1).padStart(2, '0');
-  const dd = String(date.getDate()).padStart(2, '0');
-  const yyyy = String(date.getFullYear());
-  return formatStr.replace('MM', mm).replace('DD', dd).replace('YYYY', yyyy);
-}
-
-function isDateDisabled(date: Date, minDate?: Date, maxDate?: Date): boolean {
-  if (minDate && date < new Date(minDate.getFullYear(), minDate.getMonth(), minDate.getDate())) {
-    return true;
-  }
-  if (maxDate && date > new Date(maxDate.getFullYear(), maxDate.getMonth(), maxDate.getDate())) {
-    return true;
-  }
-  return false;
-}
-
-const MONTH_NAMES = [
-  'January', 'February', 'March', 'April', 'May', 'June',
-  'July', 'August', 'September', 'October', 'November', 'December',
-];
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
 /**
  * Datepicker
  *
- * A date selection input that displays a calendar grid popover on focus or
- * click. Supports min/max date constraints, multiple sizes, and custom date
- * formatting.
+ * A date selection input that displays a calendar grid popover on click, Enter,
+ * Space, or an up or down arrow. People can also type a date with `allowTyping`,
+ * and choose a time with `showTime`. For a start and an end, use `DateRangePicker`.
  *
  * @example
  * <Datepicker
@@ -101,14 +110,34 @@ const MONTH_NAMES = [
  */
 const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepicker(
   {
-    value = null,
+    value: valueProp,
+    defaultValue,
     onChange,
+    name,
     minDate,
     maxDate,
-    placeholder = 'Select date',
-    disabled = false,
-    size = 'default',
-    formatString = 'MM/DD/YYYY',
+    isDateBlocked,
+    locale: givenLocale,
+    firstDayOfWeek,
+    months,
+    monthLayout,
+    cellSize,
+    getDayMark,
+    showMonthLists,
+    appearance = 'calendar',
+    needsApply = false,
+    quickChoices,
+    allowTyping = false,
+    showTime = false,
+    timeFormat: givenTimeFormat,
+    timeStep = 30,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    clearable = false,
+    size = 'medium',
+    formatString: givenPattern,
+    placeholder: givenPlaceholder,
+    labels,
     className,
     complete = false,
     incomplete = false,
@@ -118,220 +147,281 @@ const Datepicker = forwardRef<HTMLDivElement, DatepickerProps>(function Datepick
   },
   ref
 ) {
-  /* ── Preloading: render skeleton instead of component ──────────────── */
-  if (preloading) {
-    return <Skeleton width="100%" height="48px" />;
-  }
-  const [open, setOpen] = useState(false);
-  const today = new Date();
-  const viewDate = value ?? today;
-  const [viewMonth, setViewMonth] = useState(viewDate.getMonth());
-  const [viewYear, setViewYear] = useState(viewDate.getFullYear());
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const text = useDatepickerWords(labels);
+  /* Typed dates are read in the same language as they are shown in. */
+  const locale = useLanguage(givenLocale);
+  const formatString = givenPattern ?? getPattern(locale);
+  const timeFormat = givenTimeFormat ?? getHourFormat(locale);
+  const placeholder = givenPlaceholder ?? (allowTyping ? formatString : text.placeholder);
+  const limits = { minDate, maxDate, isDateBlocked };
+  const given = rest as PassedFieldProps;
+  const field = useField({ ...given, disabled: disabledProp, readOnly: readOnlyProp, invalid: given['aria-invalid'] });
+  const { disabled, readOnly } = field;
+  /* Without a value and a default value the field stays empty, as it always has. */
+  const [value, setValue, resetValue] = useKeptValue<Date | null>(
+    valueProp === undefined && defaultValue === undefined ? null : valueProp,
+    defaultValue ?? null,
+    onChange,
+    null
+  );
 
-  /* Determine trailing icon: loading > complete > incomplete */
-  let trailingIcon: React.ReactNode = null;
-  if (loading) {
-    trailingIcon = <Spinner size="xs" />;
-  } else if (complete) {
-    trailingIcon = (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-      </svg>
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  useFieldFocus(wrapperRef);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const errorId = useId();
+  const popupId = useId();
+  const popup = useCalendarPopup(wrapperRef);
+
+  const [chosen, setChosen] = useDraft(value, setValue, { ...popup, needsApply });
+
+  const isWheel = appearance === 'wheel';
+  /* Where the wheel stands before people choose: today, or as close as it can be. */
+  const getWheelStart = () => {
+    const day = getNearestDay(new Date(), limits);
+    return day && (showTime ? withTime(day, NINE) : toDay(day));
+  };
+  const wheelDate = isWheel && popup.isOpen ? (chosen ?? getWheelStart()) : null;
+  /* The middle of the column of days, from when the wheel opened. */
+  const [wheelMiddle, setWheelMiddle] = useState({ key: 0, date: new Date(0) });
+  if (wheelDate && wheelMiddle.key !== popup.popupKey) setWheelMiddle({ key: popup.popupKey, date: wheelDate });
+
+  if (preloading && popup.isOpen) popup.hide();
+
+  const setInputRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputRef.current = node;
+      /* The public ref type says div, but it has always been given the input. */
+      const publicNode = node as unknown as HTMLDivElement | null;
+      if (typeof ref === 'function') {
+        ref(publicNode);
+      } else if (ref) {
+        ref.current = publicNode;
+      }
+    },
+    [ref]
+  );
+
+  /* ── Text ── */
+
+  const addTime = (day: string, date: Date) => (showTime ? `${day}, ${formatTime(getMinutes(date), timeFormat)}` : day);
+  const format = (date: Date) => addTime(formatDay(date, formatString), date);
+  const getExample = (date: Date) => addTime(getDateExample(date, formatString, locale), date);
+
+  const read = (typed: string): Reading<Date> => {
+    const [dayText, timeText] = showTime ? splitTime(typed) : [typed, null];
+    const reading = readDate(dayText as string, { pattern: formatString, locale, limits, labels: text });
+    if ('error' in reading || !showTime) return reading;
+    const minutes = timeText ? parseTime(timeText) : getMinutes(value);
+    return minutes === null
+      ? { error: text.notADate(getExample(withTime(minDate ?? new Date(), NINE))) }
+      : { value: withTime(reading.value, minutes) };
+  };
+
+  const typed = useTypedText({ value, format, read, onCommit: setValue });
+  useFormReset(wrapperRef, () => {
+    typed.reset();
+    resetValue();
+  });
+
+  /* ── Calendar ── */
+
+  const openCalendar = (opener: HTMLElement | null) => popup.open(opener);
+
+  const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (readOnly) return;
+    /* In a field people type in, only the arrows open the calendar. */
+    const keys = allowTyping ? ['ArrowDown', 'ArrowUp'] : ['Enter', ' ', 'ArrowDown', 'ArrowUp'];
+    if (keys.includes(event.key)) {
+      event.preventDefault();
+      openCalendar(event.currentTarget);
+    } else if (allowTyping) {
+      typed.inputProps.onKeyDown(event);
+    }
+  };
+
+  const handlePick = (day: Date | null, isClick: boolean) => {
+    if (!day) return;
+    if (!needsApply) typed.reset();
+    setChosen(showTime ? withTime(day, getMinutes(chosen)) : day);
+    if (showTime || needsApply) return;
+    popup.close();
+    /* Chosen with the mouse, so the field needs no ring. */
+    if (isClick) inputRef.current?.setAttribute('data-typing', '');
+  };
+
+  const handleSpin = (date: Date) => {
+    if (!needsApply) typed.reset();
+    setChosen(date);
+  };
+
+  /* What the wheel shows counts as chosen when people say they are done. */
+  const handleWheelDone = () => {
+    if (!chosen && wheelDate) handleSpin(wheelDate);
+    popup.close();
+  };
+
+  const renderWheel = (date: Date) => {
+    const shared = { date, limits, locale };
+    const onPick = (day: Date) => handleSpin(showTime ? withTime(day, getMinutes(date)) : day);
+    const columns = showTime
+      ? [
+          getDateColumn({ ...shared, label: text.day, around: wheelMiddle.date, onPick }),
+          ...getTimeColumns({
+            minutes: getMinutes(date),
+            step: timeStep,
+            format: timeFormat,
+            labels: text,
+            onPick: (minutes) => handleSpin(withTime(date, minutes)),
+          }),
+        ]
+      : getDateColumns({ ...shared, labels: text, onPick });
+    return (
+      <>
+        <Wheel key={popup.popupKey} columns={columns} />
+        {!needsApply && (
+          <div className="superui-datepicker__apply">
+            <Button size="small" onClick={handleWheelDone}>{text.done}</Button>
+          </div>
+        )}
+      </>
     );
-  } else if (incomplete) {
-    trailingIcon = (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
-      </svg>
-    );
+  };
+
+  /* Preloading: render a skeleton instead. Must stay below every hook. */
+  if (preloading) {
+    return <Skeleton width="100%" height={skeletonHeights[size]} />;
   }
+
+  /* ── Render ── */
+
+  const status = getStatus({ loading, complete, incomplete });
+  const canChange = !disabled && !readOnly;
 
   const wrapperClasses = [
-    'arch-datepicker',
-    `arch-datepicker--${size}`,
-    complete && 'arch-datepicker--complete',
-    incomplete && 'arch-datepicker--incomplete',
-    loading && 'arch-datepicker--loading',
+    'superui-datepicker',
+    'superui-popup-scope',
+    `superui-datepicker--${size}`,
+    status && 'superui-datepicker--has-icon',
+    complete && 'superui-datepicker--complete',
+    field.positive && 'superui-datepicker--positive',
+    incomplete && 'superui-datepicker--incomplete',
+    loading && 'superui-datepicker--loading',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
-  /* Close on outside click */
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
-        setOpen(false);
-      }
-    }
-    if (open) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [open]);
-
-  const handleToggle = useCallback(() => {
-    if (!disabled) {
-      setOpen((prev) => !prev);
-    }
-  }, [disabled]);
-
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false);
-      }
-    },
-    []
+  const input = (
+    <input
+      ref={setInputRef}
+      type="text"
+      readOnly={!allowTyping || readOnly}
+      className="superui-datepicker__input superui-popup-anchor"
+      placeholder={placeholder}
+      disabled={disabled}
+      {...(allowTyping ? typed.inputProps : { value: value ? format(value) : '' })}
+      onClick={allowTyping || !canChange ? undefined : (event) => popup.toggle(event.currentTarget)}
+      onKeyDown={handleInputKeyDown}
+      /* The input opens the calendar itself, so it is a combobox. A plain text field can't say that it
+         is open. In a field people type in, the button says it. */
+      {...(!allowTyping && !readOnly && {
+        role: 'combobox',
+        'aria-haspopup': 'dialog',
+        'aria-expanded': popup.isOpen,
+        'aria-controls': popup.isOpen ? popupId : undefined,
+      } as const)}
+      {...rest}
+      id={field.id}
+      aria-required={given['aria-required'] ?? (field.required || undefined)}
+      aria-invalid={typed.error || field.invalid ? true : given['aria-invalid']}
+      aria-describedby={[field.describedBy, typed.error && errorId].filter(Boolean).join(' ') || undefined}
+    />
   );
-
-  const handleDayClick = useCallback(
-    (day: Date) => {
-      if (isDateDisabled(day, minDate, maxDate)) return;
-      onChange?.(day);
-      setOpen(false);
-    },
-    [onChange, minDate, maxDate]
-  );
-
-  const prevMonth = useCallback(() => {
-    setViewMonth((m) => {
-      if (m === 0) {
-        setViewYear((y) => y - 1);
-        return 11;
-      }
-      return m - 1;
-    });
-  }, []);
-
-  const nextMonth = useCallback(() => {
-    setViewMonth((m) => {
-      if (m === 11) {
-        setViewYear((y) => y + 1);
-        return 0;
-      }
-      return m + 1;
-    });
-  }, []);
-
-  /* Build day cells */
-  const daysInMonth = getDaysInMonth(viewYear, viewMonth);
-  const firstDay = getFirstDayOfMonth(viewYear, viewMonth);
-  const prevMonthDays = getDaysInMonth(viewYear, viewMonth - 1);
-  const dayCells: React.ReactNode[] = [];
-
-  /* Leading days from previous month */
-  for (let i = firstDay - 1; i >= 0; i--) {
-    const day = new Date(viewYear, viewMonth - 1, prevMonthDays - i);
-    dayCells.push(
-      <button
-        key={`prev-${i}`}
-        type="button"
-        className="arch-datepicker__day arch-datepicker__day--outside"
-        disabled={isDateDisabled(day, minDate, maxDate)}
-        onClick={() => handleDayClick(day)}
-        tabIndex={-1}
-      >
-        {prevMonthDays - i}
-      </button>
-    );
-  }
-
-  /* Current month days */
-  for (let d = 1; d <= daysInMonth; d++) {
-    const day = new Date(viewYear, viewMonth, d);
-    const selected = value ? isSameDay(day, value) : false;
-    const todayClass = isToday(day) ? 'arch-datepicker__day--today' : '';
-    const selectedClass = selected ? 'arch-datepicker__day--selected' : '';
-    dayCells.push(
-      <button
-        key={d}
-        type="button"
-        className={['arch-datepicker__day', todayClass, selectedClass].filter(Boolean).join(' ')}
-        disabled={isDateDisabled(day, minDate, maxDate)}
-        onClick={() => handleDayClick(day)}
-        aria-selected={selected}
-        aria-current={isToday(day) ? 'date' : undefined}
-        tabIndex={0}
-      >
-        {d}
-      </button>
-    );
-  }
-
-  /* Trailing days from next month */
-  const remaining = 42 - dayCells.length;
-  for (let i = 1; i <= remaining; i++) {
-    const day = new Date(viewYear, viewMonth + 1, i);
-    dayCells.push(
-      <button
-        key={`next-${i}`}
-        type="button"
-        className="arch-datepicker__day arch-datepicker__day--outside"
-        disabled={isDateDisabled(day, minDate, maxDate)}
-        onClick={() => handleDayClick(day)}
-        tabIndex={-1}
-      >
-        {i}
-      </button>
-    );
-  }
 
   return (
-    <div ref={wrapperRef} className={wrapperClasses} onKeyDown={handleKeyDown}>
-      <input
-        ref={ref as React.Ref<HTMLInputElement>}
-        type="text"
-        readOnly
-        className="arch-datepicker__input"
-        value={value ? formatDate(value, formatString) : ''}
-        placeholder={placeholder}
-        disabled={disabled}
-        onClick={handleToggle}
-        aria-haspopup="dialog"
-        aria-expanded={open}
-        {...rest}
-      />
-      {trailingIcon && (
-        <span className="arch-datepicker__trailing-icon" aria-hidden="true">
-          {trailingIcon}
-        </span>
+    <div ref={wrapperRef} className={wrapperClasses} {...popup.rootProps}>
+      {allowTyping || clearable || readOnly ? (
+        <TypedField
+          isTyping={allowTyping}
+          isReadOnly={readOnly}
+          status={status}
+          clear={clearable && canChange && !typed.isEmpty ? text.clear : undefined}
+          onClear={() => {
+            typed.reset();
+            setValue(null);
+            inputRef.current?.focus();
+          }}
+          opener={
+            allowTyping && canChange
+              ? { label: text.open, icon: <CalendarMonthIcon />, popup: 'dialog', isOpen: popup.isOpen, onPress: popup.toggle }
+              : undefined
+          }
+        >
+          {input}
+        </TypedField>
+      ) : (
+        <>
+          {input}
+          {status}
+        </>
       )}
-      {open && (
-        <div className="arch-datepicker__popover" role="dialog" aria-label="Calendar">
-          <div className="arch-datepicker__header">
-            <button
-              type="button"
-              className="arch-datepicker__nav-btn"
-              onClick={prevMonth}
-              aria-label="Previous month"
-            >
-              &#8249;
-            </button>
-            <span className="arch-datepicker__header-label">
-              {MONTH_NAMES[viewMonth]} {viewYear}
-            </span>
-            <button
-              type="button"
-              className="arch-datepicker__nav-btn"
-              onClick={nextMonth}
-              aria-label="Next month"
-            >
-              &#8250;
-            </button>
+      <FormValue name={name} value={toPlainDate(value, showTime)} disabled={disabled} />
+      {typed.error && (
+        <ErrorHint id={errorId}>{typed.error}</ErrorHint>
+      )}
+      {popup.isOpen && (
+        <OutsideFormControl>
+          <div {...popup.popupProps} id={popupId} className="superui-datepicker__popover superui-popup" aria-label={text.calendar}>
+            {wheelDate && renderWheel(wheelDate)}
+            {!isWheel && <CalendarView
+              key={popup.popupKey}
+              {...limits}
+              range={toRange(chosen)}
+              isRange={false}
+              locale={locale}
+              firstDayOfWeek={firstDayOfWeek}
+              months={months}
+              monthLayout={monthLayout}
+              cellSize={cellSize}
+              getDayMark={getDayMark}
+              showMonthLists={showMonthLists}
+              quickChoices={toRangeChoices(quickChoices)}
+              labels={text}
+              takesFocus
+              onTabOut={showTime || needsApply ? undefined : popup.handleTabOut}
+              onPick={({ start }, isClick) => handlePick(start, isClick)}
+            />}
+            {showTime && !isWheel && (
+              <div className="superui-datepicker__time">
+                <Timepicker
+                  aria-label={text.time}
+                  size="small"
+                  format={timeFormat}
+                  step={timeStep}
+                  value={chosen ? formatTime(getMinutes(chosen), timeFormat) : null}
+                  onChange={(time) => {
+                    const minutes = parseTime(time ?? '');
+                    const day = chosen ?? new Date();
+                    if (minutes !== null && isDayAllowed(day, limits)) setChosen(withTime(day, minutes));
+                  }}
+                />
+                {!needsApply && <Button size="small" onClick={popup.close}>{text.done}</Button>}
+              </div>
+            )}
+            {needsApply && (
+              <ApplyBar
+                labels={text}
+                isReady={chosen !== null || wheelDate !== null}
+                onCancel={popup.close}
+                onApply={() => {
+                  typed.reset();
+                  setValue(chosen ?? wheelDate);
+                  popup.close();
+                }}
+              />
+            )}
           </div>
-          <div className="arch-datepicker__weekdays" role="row">
-            {WEEKDAYS.map((wd) => (
-              <span key={wd} className="arch-datepicker__weekday" role="columnheader">
-                {wd}
-              </span>
-            ))}
-          </div>
-          <div className="arch-datepicker__grid" role="grid" aria-label="Calendar days">
-            {dayCells}
-          </div>
-        </div>
+        </OutsideFormControl>
       )}
     </div>
   );

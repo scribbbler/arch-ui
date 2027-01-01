@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Heading } from '@arch-ui/components';
+import { Heading, HeadingSection } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Heading',
@@ -46,4 +46,22 @@ export const CustomSize: Story = {
     size: 'xxlarge',
     children: 'h3 with xxlarge size (40px)',
   },
+};
+
+export const LevelByNesting: Story = {
+  render: () => (
+    <>
+      <Heading id="help">Help center (h1)</Heading>
+      <HeadingSection>
+        <Heading>Orders (h2)</Heading>
+        <HeadingSection>
+          <Heading>Cancel an order (h3)</Heading>
+        </HeadingSection>
+      </HeadingSection>
+    </>
+  ),
+};
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
 };

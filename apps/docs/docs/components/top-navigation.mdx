@@ -1,128 +1,360 @@
 ---
 sidebar_label: Top navigation
 title: "Top navigation"
-description: "A horizontal navigation bar for second-level navigation within a product area or section."
-eyebrow: "NAVIGATION"
-status: "Draft"
+description: "Top navigation is a bar with the main places of a site, and a menu for the person's account."
+keywords: [app bar, site header, menu bar]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { AppNavBar } from '../../../../packages/components/src/AppNavBar';
+import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Bar, Museum, PERSON } from '@site/src/samples/top-navigation';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <AppNavBar
-      title="My App"
-      items={[
-        { label: 'Overview', href: '#', active: true },
-        { label: 'Analytics', href: '#' },
-        { label: 'Settings', href: '#' },
-      ]}
-    />
-  </div>
-</div>
+<Sample><Bar name="Example" person={PERSON} /></Sample>
 
 **Common alternative names**
 
-Horizontal nav, nav bar, menu bar
+App bar, site header, menu bar, navbar
 
-Usage guidelines coming soon.
+## Anatomy
+
+A logo and a name at the start, links to the main places in the middle, and the person's account button at the end.
+
+### Iconography
+
+Icons are optional. If you use them, give every place one. Fill the icon of the current place, and outline the others.
+
+## Usage
+
+The main places of a site, in a row above every page. People see at once what there is, and where they are.
+
+### Types
+
+The start is always the same: a logo or a name, then the places. What comes after that depends on your site.
+
+| Part | When to use |
+|------|-------------|
+| **Group** | Some places belong together. People press it to see them. |
+| **User menu** | Somebody is signed in. |
+| **Button** | Nobody is signed in yet. |
+
+<Sample><Bar name="Example with a button" userInfo={<Button size="small">Sign in</Button>} /></Sample>
+
+### When to use
+
+- Your site has a few main places, and people should see them on every page.
+- The page needs its full width, so a menu beside it would take too much room.
+- People sign in, and need a way to their account.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Many places in an app | [Side navigation](/components/side-navigation) |
+| The main places of a phone app | [Bottom navigation](/components/bottom-navigation) |
+| Sections of one page | [Tabs](/components/tabs) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Gray words. |
+| **Hover** | The words get the normal text color, when people use a mouse. |
+| **Focus** | A blue ring around the place. It shows where the keyboard is. |
+| **Current page** | Words in the normal text color, and a thick line below them. A group with the current page has the same line. |
+| **Open** | The arrow of a group points up, and its places are below it. |
+
+### Width
+
+The bar is as wide as the page. The person's menu or the button is always at the end.
+
+### Wrapping and truncation
+
+Every place stays on one line. When the places have moved into the menu, a long site name is cut off at its end.
+
+### Touch targets
+
+A place can be pressed over the full height of the bar.
+
+### Motion
+
+The arrow of a group turns quickly. If someone has asked their device to reduce motion, it just changes.
+
+### Breakpoints
+
+On a phone, or when the places don't fit in the bar, they move into a menu. The button for it is at the start of the bar. The name of the person goes away, and the picture stays.
+
+## Best practices
+
+- **Use a short site name.** On a phone, a long one is cut off.
+
+## Accessibility
+
+- Groups open when people press them, not when the mouse passes by. So nothing opens by surprise.
+- Escape closes a group, and people are back where they were.
+
+## Examples
+
+### Narrow
+
+On a phone, all places are behind the button at the start.
+
+<Sample isPhone><Museum name="Museum on a phone" /></Sample>
+
+### Wide
+
+The same bar on a wide screen. Press a place, or open the group and pick one there.
+
+<Sample><Museum name="Museum" /></Sample>
+
+## Related components
+
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
+- [Bottom navigation](/components/bottom-navigation): the main places of a phone app
+- [Navigation header](/components/navigation-header): a header you lay out yourself
+- [Mobile header](/components/mobile-header): the bar at the top of a phone screen
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-app-nav-bar',
+    'Row in the menu': '.superui-app-nav-bar__row',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size',
+  }}
+/>
+
+The line of the current page is 2px high.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-app-nav-bar',
+    Place: '.superui-app-nav-bar__item',
+    'Row in the menu': '.superui-app-nav-bar__row',
+  }}
+  columns={{
+    'Above and below': 'padding-block ?? None',
+    'Side padding': 'padding-inline ?? None',
+    'Space between': 'gap ?? None',
+  }}
+/>
+
+There are 40px between two places.
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Places of a group': '.superui-app-nav-bar__panel',
+    'Row in the menu': '.superui-app-nav-bar__row',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Site name': '.superui-app-nav-bar .superui-app-nav-bar__title',
+    Place: '.superui-app-nav-bar__item',
+    'Second line of a row': '.superui-app-nav-bar__row .superui-app-nav-bar__row-description',
+    "Person's second line": '.superui-app-nav-bar .superui-app-nav-bar__person-description',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-app-nav-bar',
+    'Places of a group': '.superui-app-nav-bar__panel',
+  }}
+  columns={{
+    Background: 'background-color',
+    Shadow: 'box-shadow ?? None',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-app-nav-bar__item',
+    Hover: '.superui-app-nav-bar__item:hover',
+    'Current page': '.superui-app-nav-bar__item--active',
+  }}
+  columns={{
+    Text: 'color',
+    Line: 'border-block-end-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the bar** | "Application navigation", or the name you give it |
+| **Name of a place** | Its label |
+| **Role** | A link, in a navigation |
+| **Current page** | That it is the current page |
+| **Group** | A button, and if it is open or closed |
+| **Menu button on a phone** | "Menu", and that it opens a dialog |
+| **Person's menu** | The name and "your account", then the second line |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Names
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- Use one or two words that match the title of the page.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Our offering | Products |
+| Log out of your account | Sign out |
+
+## Second lines
+
+- In a group, add a short second line only where names look alike.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` | | Also the title of the phone menu |
+| `logo` | `ReactNode` | | |
+| `items` | `NavItem[]` | `[]` | See below |
+| `person` | `AppNavBarPerson` | | `{ name, description, src, items, onItemSelect }`. `description` is a second line under the name. The items are those of [Menu](/components/menu) |
+| `userInfo` | `ReactNode` | | Your own content at the end |
+| `hasPhoneMenu` | `boolean` | `false` | A menu below 768 pixels, and wherever the items don't fit |
+| `linkComponent` | `ElementType` | `'a'` | For items with an `href` |
+| `labels` | `Partial<AppNavBarLabels>` | | `navigation`, `menu`, `close`, `person(name)` |
+| `className`, `ref` | | | Go to the `<nav>` |
 
-```jsx
-import { TopNavigation } from '@arch-ui/components';
+`NavItem`:
 
-function ProjectNav() {
+| Prop | Type | Description |
+|---|---|---|
+| `label` | `string` | Required |
+| `href`, `active` | | A link, and if it is the current page |
+| `onClick` | `(event) => void` | Without an `href`, the item is a button |
+| `icon`, `content` | `ReactNode` | `content` shows instead of the label |
+| `activeIcon` | `ReactNode` | Icon for the current item, such as the filled one |
+| `items` | `NavItem[]` | The second level |
+| `description` | `ReactNode` | Second line, in a group only |
+
+## Basic usage
+
+A bar with a link, a group and the menu of a person.
+
+```tsx
+import '@superuikit/tokens/css';
+import { AppNavBar } from '@superuikit/components';
+
+export function SiteBar({ onSignOut }: { onSignOut: () => void }) {
   return (
-    <TopNavigation
+    <AppNavBar
+      title="My app"
+      hasPhoneMenu
       items={[
-        { label: 'Overview', href: '/project/overview', active: true },
-        { label: 'Analytics', href: '/project/analytics' },
-        { label: 'Settings', href: '/project/settings' },
+        { label: 'Home', href: '/', active: true },
+        {
+          label: 'Projects',
+          items: [
+            { label: 'Website', href: '/website', description: 'Pages, blog and shop' },
+            { label: 'Yearly report', href: '/report' },
+          ],
+        },
       ]}
+      person={{ name: 'Ada Reed', items: [{ label: 'Sign out', onSelect: onSignOut }] }}
     />
   );
 }
 ```
 
----
+### Rules
 
-## Expected props
+- Always set `active` on the current page yourself. Its group is then marked as well.
+- With icons, pass the outlined one as `icon` and the filled one as `activeIcon`.
+- Use `hasPhoneMenu` for new code. Without it, the row scrolls sideways when the places don't fit.
+- Set `linkComponent` to the link of your router.
+- Never put a link or a button in `content`. The whole item is already one.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `items` | `TopNavItem[]` | -- | Array of navigation links. |
-| `className` | `string` | -- | Additional class names. |
+## Variants
 
-### TopNavItem
+### Nobody is signed in
 
-| Prop | Type | Description |
-|---|---|---|
-| `label` | `string` | Visible text for the link. |
-| `href` | `string` | Destination URL. |
-| `active` | `boolean` | When true, the item is styled as the current page. |
-| `disabled` | `boolean` | When true, the item is non-interactive. |
+```tsx
+<AppNavBar title="My app" items={items} hasPhoneMenu userInfo={<Button size="small">Sign in</Button>} />
+```
 
----
+## Keyboard interaction
 
-## Anatomy
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next place, and through the places of an open group |
+| `Enter` | Opens a page, or opens and closes a group |
+| `Space` | Opens and closes a group |
+| `Escape` | Closes a group or the menu, and goes back to its button |
 
-1. **Container** -- a horizontal bar, often with a bottom border, spanning the content width.
-2. **Nav items** -- a row of text links or buttons. The active item is indicated by an underline or accent colour.
-3. **Overflow** (optional) -- when items exceed the available width, a horizontal scroll or "More" dropdown handles the overflow.
+## Accessibility implementation
 
----
+- A `<nav>` with links. The current one has `aria-current="page"`.
+- A group is a button with `aria-expanded`, and its links come right after it. It is not an ARIA menu.
+- The phone menu is a modal dialog. The person menu is an ARIA menu.
 
-## When to use
+## Related tokens
 
-- Second-level navigation within a section that already has a global Navigation Header.
-- Switching between views of the same data set (e.g., list view vs. grid view), when Tabs are too heavyweight.
+<TokenTable />
 
----
+## Known limits
 
-## When not to use
+- There are two levels.
+- The bar doesn't stay at the top by itself.
 
-- Primary site-wide navigation. Use Navigation Header.
-- Content that benefits from persistent panels. Use Tabs.
-- More than seven to eight items. Consider a different information architecture or use overflow handling.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
----
+## Status
 
-## Accessibility
+<ComponentStatus />
 
-- Renders inside a `<nav>` landmark with a descriptive `aria-label` (e.g., "Project navigation").
-- The active item carries `aria-current="page"`.
-- Items are rendered as anchor elements or buttons, ensuring they are keyboard focusable.
-- Disabled items have `aria-disabled="true"` and are excluded from the tab order.
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

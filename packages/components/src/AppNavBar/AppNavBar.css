@@ -1,192 +1,374 @@
-/* AppNavBar — arch-ui component styles
+/* AppNavBar — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar {
-  box-sizing: border-box;
-  background-color: var(--color-background-default);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
-}
-
-/* ─── Desktop menu layout ──────────────────────────────────────────────────── */
-
-.arch-app-nav-bar__desktop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: auto;
-}
-
-/* ─── Spacing container ────────────────────────────────────────────────────── */
-
-.arch-app-nav-bar__spacing {
+.superui-app-nav-bar {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  block-size: 100%;
-  padding-block: var(--spacing-10);
+  gap: var(--spacing-container-gap-xlarge);
+  min-block-size: var(--size-control-large);
+  padding-inline: var(--spacing-component-large);
+  background-color: var(--app-nav-bar-bg);
+  border-block-end: var(--border-width-default) solid var(--app-nav-bar-divider);
 }
 
 /* ─── Start (logo + title) ──────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__start {
+.superui-app-nav-bar__start {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   flex-shrink: 0;
+  padding-block: var(--spacing-component-small);
 }
 
-.arch-app-nav-bar__logo {
+.superui-app-nav-bar__logo {
   display: inline-flex;
   align-items: center;
 }
 
-.arch-app-nav-bar__title {
-  font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-weight-semibold);
+.superui-app-nav-bar__title {
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   text-decoration: none;
   white-space: nowrap;
 }
 
-/* ─── Side menu button ─────────────────────────────────────────────────────── */
+/* ─── Menu button on a phone ───────────────────────────────────────────────── */
 
-.arch-app-nav-bar__side-menu-btn {
+.superui-app-nav-bar__side-menu-btn {
   box-sizing: border-box;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  inline-size: var(--size-target-minimum);
+  block-size: var(--size-target-minimum);
   background-color: transparent;
   color: var(--color-text-default);
   border: none;
-  padding: var(--spacing-4);
+  border-radius: var(--radius-component-medium);
+  padding: 0;
   margin: 0;
-  margin-inline-end: var(--spacing-16);
+  /* Lines the icon up with the edge of the page. */
+  margin-inline-start: calc((var(--size-icon-large) - var(--size-target-minimum)) / 2);
   cursor: pointer;
   appearance: none;
 }
 
-.arch-app-nav-bar__side-menu-btn:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+@media (hover: hover) {
+  .superui-app-nav-bar__side-menu-btn:hover {
+    background-color: var(--color-background-hover);
+  }
 }
 
-/* ─── Primary menu container ───────────────────────────────────────────────── */
+.superui-app-nav-bar__side-menu-btn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
 
-.arch-app-nav-bar__primary {
-  box-sizing: border-box;
+/* ─── Items ─────────────────────────────────────────────────────────────────── */
+
+/* Scrolls sideways when the items don't fit. As tall as the bar and over its line, so the mark of
+   the current item covers that line, as in Tabs. */
+.superui-app-nav-bar__items {
   display: flex;
-  flex-direction: row;
-  flex-grow: 1;
-  flex-wrap: nowrap;
-  justify-content: flex-end;
+  align-self: stretch;
   align-items: stretch;
-  block-size: 100%;
-  padding-inline-end: var(--spacing-32);
+  margin-block: 0 calc(-1 * var(--border-width-default));
+  gap: var(--spacing-container-gap-xlarge);
+  flex: 1;
+  min-inline-size: 0;
+  overflow-x: auto;
+  list-style: none;
+  margin-inline: 0;
+  padding: 0;
+}
+
+.superui-app-nav-bar__item-wrapper {
+  display: flex;
+}
+
+/* ─── Small screens ────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  /* The items are gone, so the name goes next to the button. */
+  .superui-app-nav-bar--phone-menu {
+    gap: var(--spacing-component-small);
+  }
+
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__side-menu-btn {
+    display: flex;
+  }
+
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__items {
+    display: none;
+  }
+
+  /* A long name makes room for the buttons. */
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__start {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .superui-app-nav-bar--phone-menu .superui-app-nav-bar__title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .superui-app-nav-bar .superui-app-nav-bar__person-name {
+    display: none;
+  }
+
+  /* The hidden name leaves two gaps between the picture and the arrow. */
+  .superui-app-nav-bar .superui-app-nav-bar__person {
+    gap: var(--spacing-control-gap-small);
+  }
+}
+
+/* The same when the items don't fit in the bar, such as beside a side navigation. */
+.superui-app-nav-bar--no-room {
+  gap: var(--spacing-component-small);
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__side-menu-btn {
+  display: flex;
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__items {
+  display: none;
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__start {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-app-nav-bar--no-room .superui-app-nav-bar__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ─── Main menu item ───────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__item {
+.superui-app-nav-bar__item {
   box-sizing: border-box;
   display: flex;
   align-items: center;
+  gap: var(--spacing-control-gap);
+  padding-block: 0;
   color: var(--color-text-subtle);
-  margin-inline: var(--spacing-20);
-  border-block-end: var(--border-width-medium) solid transparent;
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
+  text-decoration: none;
+  border-block-end: var(--border-width-strong) solid transparent;
   cursor: pointer;
   white-space: nowrap;
 }
 
-.arch-app-nav-bar__item:first-child {
-  margin-inline-start: 0;
-}
-
-.arch-app-nav-bar__item:last-child {
-  margin-inline-end: 0;
-}
-
-.arch-app-nav-bar__item:hover {
+.superui-app-nav-bar__item:hover {
   color: var(--color-text-default);
+  text-decoration: none;
 }
 
-.arch-app-nav-bar__item--active {
-  color: var(--color-text-default);
-  border-block-end-color: var(--color-border-selected);
+.superui-app-nav-bar__item--active,
+.superui-app-nav-bar__item--active:hover {
+  color: var(--app-nav-bar-text-current);
+  border-block-end-color: var(--app-nav-bar-indicator);
   cursor: default;
 }
 
-.arch-app-nav-bar__item:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+.superui-app-nav-bar__item:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-.arch-app-nav-bar__item-icon {
+.superui-app-nav-bar__item-icon {
   display: inline-flex;
   align-items: center;
 }
 
-/* ─── Secondary menu container ─────────────────────────────────────────────── */
+/* ─── Group of links ───────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__secondary {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  align-items: stretch;
-  margin: auto;
-  overflow: auto;
-  block-size: 100%;
+/* A button that looks like the links next to it. */
+button.superui-app-nav-bar__item {
+  margin: 0;
+  padding-inline: 0;
+  border-block-start: none;
+  border-inline: none;
+  border-radius: 0;
+  background: none;
+  font-family: inherit;
 }
 
-/* ─── User menu button ─────────────────────────────────────────────────────── */
+.superui-app-nav-bar__item.superui-app-nav-bar__item--group {
+  cursor: pointer;
+}
 
-.arch-app-nav-bar__user-menu-btn {
+.superui-app-nav-bar__arrow {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-app-nav-bar__item[aria-expanded='true'] .superui-app-nav-bar__arrow {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-app-nav-bar__arrow {
+    transition: none;
+  }
+}
+
+.superui-app-nav-bar__panel {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-semantic-dropdown);
+  --superui-menu-room: 100dvh;
+  box-sizing: border-box;
+  inline-size: max-content;
+  min-inline-size: var(--size-container-xsmall);
+  max-inline-size: min(var(--size-container-small), 100dvw - 2 * var(--spacing-component-small));
+  max-block-size: calc(var(--superui-menu-room) - 2 * var(--spacing-component-small));
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--spacing-component-small);
+  border: none;
+  border-radius: var(--radius-component-large);
+  background-color: var(--app-nav-bar-panel-bg);
+  box-shadow: var(--app-nav-bar-panel-shadow);
+  list-style: none;
+}
+
+/* ─── Links in a group and in the phone menu ───────────────────────────────── */
+
+.superui-app-nav-bar__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-app-nav-bar__rows-title {
+  display: block;
+  padding-block: var(--spacing-component-large) var(--spacing-component-xsmall);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-app-nav-bar__row {
   box-sizing: border-box;
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: transparent;
-  color: var(--color-text-default);
+  gap: var(--spacing-control-gap);
+  inline-size: 100%;
+  min-block-size: var(--size-control-medium);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-component-medium);
   border: none;
-  padding: 0;
-  margin: 0;
+  border-radius: var(--radius-component-medium);
+  background: none;
+  color: var(--color-text-default);
+  font: inherit;
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  text-align: start;
+  text-decoration: none;
   cursor: pointer;
-  appearance: none;
 }
 
-.arch-app-nav-bar__user-menu-btn:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+/* The text lines up with the title. The fill on hover goes out to both sides. */
+.superui-app-nav-bar__rows .superui-app-nav-bar__row {
+  inline-size: calc(100% + 2 * var(--spacing-component-medium));
+  margin-inline: calc(-1 * var(--spacing-component-medium));
 }
 
-/* ─── User profile tile ────────────────────────────────────────────────────── */
-
-.arch-app-nav-bar__profile {
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  justify-content: flex-start;
-  block-size: 100%;
+@media (hover: hover) {
+  .superui-app-nav-bar__row:hover {
+    background-color: var(--color-background-hover);
+  }
 }
 
-.arch-app-nav-bar__profile-picture {
-  margin-inline-end: var(--spacing-16);
+.superui-app-nav-bar__row--active {
+  font-weight: var(--typography-emphasis-strong);
 }
 
-.arch-app-nav-bar__profile-info {
-  box-sizing: border-box;
-  align-self: center;
+.superui-app-nav-bar__row:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-app-nav-bar__row-text {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-app-nav-bar__row-description {
+  display: block;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+/* ─── Person menu ──────────────────────────────────────────────────────────── */
+
+.superui-app-nav-bar__person-name {
+  display: block;
+  max-inline-size: var(--size-container-xxsmall);
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.superui-app-nav-bar__person-description {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-label-xsmall-line-height);
 }
 
 /* ─── End (user info) ───────────────────────────────────────────────────────── */
 
-.arch-app-nav-bar__end {
+.superui-app-nav-bar__end {
   display: flex;
   align-items: center;
+  gap: var(--spacing-component-small);
   margin-inline-start: auto;
+  padding-block: var(--spacing-component-small);
   flex-shrink: 0;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser shows see-through lines, so every item would have the line of the current one. */
+
+@media (forced-colors: active) {
+  .superui-app-nav-bar__item {
+    border-block-end-color: Canvas;
+  }
+
+  /* Above the line of the bar, or the other items would cut it. */
+  .superui-app-nav-bar__items {
+    margin-block-end: 0;
+  }
+
+  .superui-app-nav-bar__item--active,
+  .superui-app-nav-bar__item--active:hover {
+    border-block-end-color: Highlight;
+  }
+
+  .superui-app-nav-bar__panel {
+    border: var(--border-width-default) solid CanvasText;
+  }
 }

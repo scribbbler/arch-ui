@@ -1,18 +1,18 @@
-/* Avatar — arch-ui component styles
+/* Avatar — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web avatar.
-   Sizes and font scales match Uber Base. */
+   Visual design for avatar.
+   Sizes and font scales are defined below. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar {
+.superui-avatar {
   display: inline-block;
   box-sizing: border-box;
   overflow: hidden;
   flex-shrink: 0;
 
-  inline-size: var(--arch-avatar-size);
-  block-size: var(--arch-avatar-size);
+  inline-size: var(--superui-avatar-size);
+  block-size: var(--superui-avatar-size);
 
   font-family: inherit;
   user-select: none;
@@ -20,22 +20,22 @@
 
 /* ─── Shape ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar--circle {
-  border-radius: var(--radius-full);
+.superui-avatar--circle {
+  border-radius: var(--avatar-radius);
 }
 
-.arch-avatar--square {
-  border-radius: var(--radius-md);
+.superui-avatar--square {
+  border-radius: var(--radius-component-medium);
 }
 
-/* ─── Fallback background (when image fails to load) ────────────────────────── */
+/* ─── Fallback background (behind initials) ──────────────────────────────────── */
 
-.arch-avatar--fallback {
+.superui-avatar--fallback {
   background-color: var(--color-background-inverse);
 }
 
-/* ─── Sizes — matches Uber Base exactly ──────────────────────────────────────
-   scale1000 = 32px default, but Base Web uses these named sizes:
+/* ─── Sizes ──────────────────────────────────────────────────────────────────
+   scale1000 = 32px default, with these named sizes:
    xsmall:  24px  LabelXSmall (12px)
    small:   36px  LabelMedium (16px)
    medium:  48px  HeadingXSmall (20px)
@@ -44,45 +44,45 @@
    xxlarge: 112px DisplayMedium (52px)
    ──────────────────────────────────────────────────────────────────────────── */
 
-.arch-avatar--xsmall {
-  --arch-avatar-size: var(--spacing-24);
+.superui-avatar--xsmall {
+  --superui-avatar-size: var(--avatar-size-xsmall);
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
-.arch-avatar--small {
-  --arch-avatar-size: var(--spacing-36);
+.superui-avatar--small {
+  --superui-avatar-size: var(--avatar-size-small);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
-.arch-avatar--medium {
-  --arch-avatar-size: var(--spacing-48);
+.superui-avatar--medium {
+  --superui-avatar-size: var(--avatar-size-medium);
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
 }
 
-.arch-avatar--large {
-  --arch-avatar-size: var(--spacing-64);
+.superui-avatar--large {
+  --superui-avatar-size: var(--avatar-size-large);
   font-size: var(--typography-scale-heading-medium-font-size);
   font-weight: var(--typography-scale-heading-medium-font-weight);
 }
 
-.arch-avatar--xlarge {
-  --arch-avatar-size: var(--spacing-80);
+.superui-avatar--xlarge {
+  --superui-avatar-size: var(--avatar-size-xlarge);
   font-size: var(--typography-scale-heading-xlarge-font-size);
   font-weight: var(--typography-scale-heading-xlarge-font-weight);
 }
 
-.arch-avatar--xxlarge {
-  --arch-avatar-size: var(--spacing-112);
+.superui-avatar--xxlarge {
+  --superui-avatar-size: var(--avatar-size-xxlarge);
   font-size: var(--typography-scale-display-medium-font-size);
   font-weight: var(--typography-scale-display-medium-font-weight);
 }
 
 /* ─── Image ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar__image {
+.superui-avatar__image {
   display: block;
   inline-size: 100%;
   block-size: 100%;
@@ -92,12 +92,56 @@
 
 /* ─── Initials ───────────────────────────────────────────────────────────────── */
 
-.arch-avatar__initials {
+.superui-avatar__initials {
   display: flex;
   align-items: center;
   justify-content: center;
   height: 100%;
   color: var(--color-text-inverse);
-  line-height: 1;
+  line-height: var(--typography-line-height-single);
   text-transform: uppercase;
+}
+
+.superui-avatar__icon {
+  inline-size: 60%;
+  block-size: 60%;
+}
+
+/* ─── One color per person ───────────────────────────────────────────────────── */
+
+.superui-avatar--color-1 {
+  background-color: var(--avatar-bg-1);
+}
+
+.superui-avatar--color-2 {
+  background-color: var(--avatar-bg-2);
+}
+
+.superui-avatar--color-3 {
+  background-color: var(--avatar-bg-3);
+}
+
+.superui-avatar--color-4 {
+  background-color: var(--avatar-bg-4);
+}
+
+.superui-avatar--color-5 {
+  background-color: var(--avatar-bg-5);
+}
+
+.superui-avatar--color-6 {
+  background-color: var(--avatar-bg-6);
+}
+
+[class*="superui-avatar--color-"] > .superui-avatar__initials {
+  color: var(--avatar-text-colored);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. */
+
+@media (forced-colors: active) {
+  .superui-avatar--fallback {
+    border: var(--border-width-default) solid;
+  }
 }

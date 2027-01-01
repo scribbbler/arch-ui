@@ -1,0 +1,251 @@
+---
+sidebar_label: Location dot
+title: "Location dot"
+description: "A location dot shows people where they are on a map."
+keywords: [you are here, blue dot, gps, current location, heading, accuracy, puck]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { LocationDot } from '../../../../packages/components/src/LocationDot';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { DotLooks, WalkToTheLibrary } from '@site/src/samples/location-dot';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<DotLooks />
+
+**Common alternative names**
+
+You are here dot, current location, position marker
+
+## Anatomy
+
+A dot with a thin edge. A tip shows the direction, and a pale circle shows how sure the phone is.
+
+## Usage
+
+The dot answers "where am I?". Around it, you can show how sure that is and which way someone faces.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Dot** | <ExamplePicture label="A dot"><LocationDot /></ExamplePicture> | People look around on the map. Not sure which to pick? Start here. |
+| **Accuracy circle** | <ExamplePicture label="A dot in a circle"><LocationDot accuracyRadius={22} /></ExamplePicture> | The place is a guess. They are somewhere in the circle. |
+| **Heading** | <ExamplePicture label="A dot that points one way"><LocationDot heading={60} /></ExamplePicture> | You know which way they face. |
+| **Arrow** | <ExamplePicture label="An arrow"><LocationDot kind="arrow" heading={60} /></ExamplePicture> | People follow a route, and the direction matters most. |
+| **Lost** | <ExamplePicture label="A gray dot"><LocationDot isLost /></ExamplePicture> | The signal is gone. This is the last place you know. |
+
+</div>
+
+### When to use
+
+- People look for something near them.
+- People follow a way on the map.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show a place | [Map marker](/components/map-markers) |
+| Show other people, or things that move | [Map marker](/components/map-markers) |
+| A button that finds people | [Map controls](/components/map-controls) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Known** | A filled dot with a thin edge. |
+| **Not sure** | The dot in the middle of a pale circle. |
+| **Lost** | A hollow gray dot. The circle and the direction go away, because they are old too. |
+
+Nobody can press the dot. A press goes through to the map.
+
+### Motion
+
+The dot doesn't glide. It moves from place to place in one step.
+
+## Best practices
+
+- **Small is for a little map in a card.** Medium is for most maps.
+- **Large is for people who follow a way,** and only glance at the screen.
+
+## Accessibility
+
+- **Say it in words too.** Under the map, write the nearest street.
+- **Announce what matters.** The dot moves without a sound, so tell people when they arrive or go the wrong way.
+
+## Examples
+
+Someone walks to the library. The words below the map say the same as the arrow.
+
+### Narrow
+
+<Sample isPhone>
+  <WalkToTheLibrary />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WalkToTheLibrary />
+</Sample>
+
+## Related components
+
+- [Map markers](/components/map-markers): pins on a map
+- [Map controls](/components/map-controls): zoom and location buttons
+- [Map labels](/components/map-labels): a word on a map
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+The size includes the room for the direction, so the dot itself is smaller.
+
+{/* The row, the pictures and the table come from src/measurements/location-dot.tsx. */}
+
+## Type and color
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Known: '.superui-location-dot',
+    Lost: '.superui-location-dot.superui-location-dot--lost',
+  }}
+  columns={{
+    Dot: '.superui-location-dot__fill => fill',
+    Edge: '.superui-location-dot__edge => stroke',
+  }}
+/>
+
+### Circle
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Accuracy circle': '.superui-location-dot__accuracy',
+  }}
+  columns={{
+    Background: 'background-color',
+    Edge: 'border-color',
+    'Width of the edge': 'border-width',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **The place is known** | An image named "You are here" |
+| **The place is a guess** | "You are near here" |
+| **No signal** | "Your last known place" |
+| **Direction** | After the place, like "facing east" |
+| **The dot moves** | Nothing |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Names for the place
+
+- Say "near" when the place is a guess.
+- Speak to the person: "You are here", not "User location".
+
+| Instead of | Write |
+|------------|-------|
+| Current GPS position | You are here |
+| Low accuracy | You are near here |
+| Signal error | Your last known place |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `position` | `MapPosition` |  | Where someone is, in pixels, `{ x, y }`, from the top left corner of the box that holds the parts. Leave it out if the map places the element. |
+| `kind` | `'dot' \| 'arrow'` | `'dot'` | 'arrow' is for finding the way, when the direction matters most. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How large the drawing is. |
+| `heading` | `number` |  | Which way someone faces, in degrees clockwise from the top of the map. |
+| `accuracyRadius` | `number` | `0` | How far off the place can be, in pixels. Draws a circle. |
+| `isLost` | `boolean` | `false` | There is no signal, so this is the last known place. Hides the circle and the direction. |
+| `labels` | `Partial<LocationDotLabels>` | English | Your own words, for example in another language. |
+| `className` | `string` |  | Additional CSS class names on the root element. |
+| `ref` | `Ref` | | Points to the root element |
+
+## Basic usage
+
+A dot with a circle and a direction.
+
+```tsx
+import '@superuikit/tokens/css';
+import { LocationDot } from '@superuikit/components';
+
+export function YouAreHere() {
+  // Put this in the box over your map. It needs position: relative.
+  return <LocationDot position={{ x: 170, y: 90 }} accuracyRadius={44} heading={60} />;
+}
+```
+
+### Rules
+
+- Set `position` in pixels, or leave it out if your map places the element by its middle.
+- The browser gives accuracy in meters. Turn it into pixels, again after each zoom.
+- `heading` is 0 at the top of the map and goes clockwise. If people can turn the map, subtract its turn.
+- Set `isLost` yourself when the last place is old.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Dot | `<LocationDot />` |
+| Accuracy circle | `<LocationDot accuracyRadius={40} />` |
+| Heading | `<LocationDot heading={60} />` |
+| Arrow | `<LocationDot kind="arrow" heading={60} />` |
+| Lost | `<LocationDot isLost />` |
+
+## Accessibility implementation
+
+- An image with a name that says how sure the place is and which way someone faces, such as "You are near here, facing east".
+- The name changes silently.
+- The dot can't take focus.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- The dot doesn't glide between places. It goes where you put it.
+- `labels.facing` gets degrees from 0 to 359, so you can write the direction in any language.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

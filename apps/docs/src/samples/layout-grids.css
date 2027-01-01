@@ -1,0 +1,98 @@
+/* The do and don't pairs on the page of Layout grids. */
+
+.docs-layout-grids-photo {
+  display: block;
+  inline-size: 100%;
+  block-size: var(--size-slot-large);
+  border-radius: var(--radius-component-small);
+  object-fit: cover;
+}
+
+/* The mistake: each thing starts a bit further in. */
+.docs-layout-grids-steps > :nth-child(2) {
+  margin-inline-start: var(--spacing-16);
+}
+
+.docs-layout-grids-steps > :nth-child(3) {
+  inline-size: calc(100% - var(--spacing-40));
+  margin-inline-start: var(--spacing-40);
+}
+
+/* The mistake: a picture that is wider than its card, and covers the gap. */
+.docs-layout-grids-wide-photo {
+  position: relative;
+  inline-size: calc(100% + var(--spacing-component-medium) + var(--spacing-component-xlarge));
+  max-inline-size: none;
+}
+
+/* The mistake: a tag as wide as its column. */
+.docs-layout-grids-stretched.superui-tag {
+  justify-content: center;
+  inline-size: 100%;
+}
+
+/* A page with a panel at its side. */
+.docs-layout-grids-page {
+  display: grid;
+  grid-template-columns: 1fr var(--size-column-medium);
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-background-muted);
+}
+
+.docs-layout-grids-panel {
+  min-inline-size: 0;
+  padding: var(--spacing-component-medium);
+  border-inline-start: var(--border-width-default) solid var(--color-border-default);
+  background: var(--color-background-default);
+}
+
+/* A tool with a menu at its side. In the mistake, the menu shrinks too. */
+.docs-layout-grids-tool {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+}
+
+.docs-layout-grids-tool--squeezed {
+  grid-template-columns: 1fr 5fr;
+}
+
+.docs-layout-grids-menu {
+  min-inline-size: 0;
+  padding: var(--spacing-component-medium);
+  background: var(--color-background-subtle);
+  overflow-wrap: anywhere;
+}
+
+.docs-layout-grids-cards {
+  min-inline-size: 0;
+  padding: var(--spacing-component-medium);
+  overflow-wrap: anywhere;
+}
+
+/* The end of a very narrow page. What doesn't fit is cut off. */
+.docs-layout-grids-narrow {
+  box-sizing: border-box;
+  overflow: hidden;
+  inline-size: var(--size-column-medium);
+  margin-inline: auto;
+  padding: var(--spacing-component-large);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+}
+
+.docs-layout-grids-narrow .superui-button {
+  flex-shrink: 0;
+}
+
+/* The same product on a wide and on a narrow screen. */
+.docs-layout-grids-screens {
+  display: grid;
+  grid-template-columns: 5fr 3fr;
+  align-items: start;
+  gap: var(--spacing-component-large);
+}

@@ -1,0 +1,262 @@
+/* AiPrompt and AiSuggestions — Super UI component styles */
+
+.superui-ai-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-field-label-gap);
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.superui-ai-prompt__label {
+  color: var(--color-field-label);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+/* ─── Box ────────────────────────────────────────────────────────────────────── */
+
+.superui-ai-prompt__box {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-control-gap-small);
+  box-sizing: border-box;
+  padding: var(--spacing-control-gap-small);
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--ai-prompt-radius);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+}
+
+/* The text and its unseen copy lie on top of each other. The copy sets the height. */
+.superui-ai-prompt__field {
+  position: relative;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.superui-ai-prompt__size,
+.superui-ai-prompt__input {
+  box-sizing: border-box;
+  padding-block: calc((var(--size-control-medium) - var(--typography-scale-paragraph-medium-line-height)) / 2);
+  padding-inline: var(--spacing-field-padding-x);
+  font-family: inherit;
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  letter-spacing: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.superui-ai-prompt__size {
+  max-block-size: var(--ai-prompt-max-height);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.superui-ai-prompt__input {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  appearance: none;
+  resize: none;
+  overflow-y: auto;
+  border: none;
+  background: none;
+  color: inherit;
+  caret-color: var(--color-field-text);
+  outline: none;
+  /* Keeps a scroll in the text from moving the conversation. */
+  overscroll-behavior: contain;
+}
+
+.superui-ai-prompt__input::placeholder {
+  color: var(--color-field-placeholder);
+  opacity: 1;
+}
+
+/* Reached with Tab: the same ring as a button. Clicked into or typing: a thick outline. */
+.superui-ai-prompt__box:has(.superui-ai-prompt__input:focus:not([data-typing])) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-ai-prompt__box:has(.superui-ai-prompt__input[data-typing]:focus) {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-ai-prompt__box--disabled {
+  border-color: var(--color-field-border-disabled);
+  background-color: var(--color-field-bg-disabled);
+  color: var(--color-field-text-disabled);
+  cursor: not-allowed;
+}
+
+.superui-ai-prompt__input:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+}
+
+/* Fits the corner of the box. Two classes, to win over Button. */
+.superui-ai-prompt .superui-ai-prompt__send {
+  border-radius: var(--radius-component-medium);
+}
+
+/* ─── Note ───────────────────────────────────────────────────────────────────── */
+
+.superui-ai-prompt__note {
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+}
+
+.superui-ai-prompt__wait {
+  color: var(--color-text-default);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+/* A low window, such as above an on-screen keyboard. The note stays for screen readers. */
+@media (height < 400px) {
+  .superui-ai-prompt__size {
+    max-block-size: var(--ai-prompt-max-height-short);
+  }
+
+  .superui-ai-prompt__note:not(:has(.superui-ai-prompt__wait)) {
+    position: absolute;
+    inline-size: var(--border-width-default);
+    block-size: var(--border-width-default);
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* ─── Suggestions ────────────────────────────────────────────────────────────── */
+
+.superui-ai-suggestions {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.superui-ai-suggestions__label {
+  margin-block-end: var(--spacing-component-small);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-ai-suggestions__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-ai-suggestions--inline .superui-ai-suggestions__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-small);
+}
+
+.superui-ai-suggestions .superui-ai-suggestions__item {
+  margin: 0;
+}
+
+.superui-ai-suggestions--inline .superui-ai-suggestions__item {
+  max-inline-size: 100%;
+}
+
+.superui-ai-suggestions--list .superui-ai-suggestions__item + .superui-ai-suggestions__item {
+  border-block-start: var(--border-width-divider) solid var(--color-border-divider);
+}
+
+.superui-ai-suggestions__button {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-medium);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: var(--size-target-minimum);
+  margin: 0;
+  appearance: none;
+  border: none;
+  background-color: transparent;
+  color: var(--color-text-default);
+  font-family: inherit;
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  font-weight: var(--typography-emphasis-medium);
+  text-align: start;
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-ai-suggestions--list .superui-ai-suggestions__button {
+  inline-size: 100%;
+  padding: var(--spacing-component-medium) var(--spacing-component-small);
+}
+
+.superui-ai-suggestions--inline .superui-ai-suggestions__button {
+  padding: var(--spacing-component-small) var(--spacing-component-medium);
+  border: var(--border-width-default) solid var(--color-border-control);
+  border-radius: var(--radius-component-medium);
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-ai-suggestions__text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-ai-suggestions .superui-ai-suggestions__icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  color: var(--color-icon-subtle);
+}
+
+.superui-ai-suggestions__icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .superui-ai-suggestions__button:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-ai-suggestions__button:active {
+  background-color: var(--color-background-active);
+}
+
+.superui-ai-suggestions__button:focus-visible {
+  border-radius: var(--radius-component-medium);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-ai-suggestions__button {
+    transition: none;
+  }
+}
+
+/* ─── High contrast ──────────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-ai-prompt__box--disabled {
+    border-color: GrayText;
+  }
+
+  .superui-ai-suggestions .superui-ai-suggestions__icon {
+    color: ButtonText;
+  }
+}

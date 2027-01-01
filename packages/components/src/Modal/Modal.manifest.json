@@ -5,28 +5,40 @@
   "status": "stable",
   "accessibility": {
     "role": "dialog | alertdialog",
-    "ariaAttributes": ["aria-modal", "aria-labelledby"],
-    "keyboardInteraction": ["Escape (close, if closeOnEscape=true)", "Tab / Shift+Tab (cycle within)"],
+    "ariaAttributes": [
+      "aria-modal",
+      "aria-labelledby"
+    ],
+    "keyboardInteraction": [
+      "Escape (close, if closeOnEscape=true)",
+      "Tab / Shift+Tab (cycle within)"
+    ],
     "notes": [
       "role='dialog' and aria-modal='true' are set on the dialog element.",
       "aria-labelledby connects the dialog to ModalHeader's heading element.",
       "Body scroll is locked (overflow:hidden) while the modal is open.",
       "Focus is trapped inside via FocusTrap and restored to the trigger on close.",
-      "Clicking the Overlay closes the modal when closeOnOverlayClick=true (default)."
+      "Clicking the Overlay closes the modal when closeOnOverlayClick=true (default).",
+      "Escape closes only the topmost overlay, and not if something inside has already used the key.",
+      "A click must start and end outside the panel to close it.",
+      "Long text with nothing focusable inside becomes a tab stop, so the keyboard can scroll it.",
+      "With isBlocking={false} there is no aria-modal, no backdrop and no focus trap. Escape still closes it."
     ]
   },
   "props": {
     "isOpen": {
       "type": "boolean",
+      "required": true,
       "description": "Controls modal visibility."
     },
     "onClose": {
       "type": "() => void",
+      "required": true,
       "description": "Called when the modal should close."
     },
     "size": {
-      "type": "'sm' | 'md' | 'lg' | 'xl' | 'full'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'full'",
+      "default": "medium",
       "description": "Controls the max-width of the modal panel."
     },
     "closeOnOverlayClick": {
@@ -49,6 +61,30 @@
       "default": true,
       "description": "When true, the modal animates in on mount. Set to false for instant appearance."
     },
+    "placement": {
+      "type": "'center' | 'top-start' | 'top-end' | 'bottom-start' | 'bottom-end'",
+      "default": "center",
+      "description": "Where it goes. A corner suits one that doesn't block the page. On a phone it is as wide as the screen."
+    },
+    "isBlocking": {
+      "type": "boolean",
+      "default": true,
+      "description": "When false, people can use the page while it is open: no backdrop, the page scrolls, and Tab can leave."
+    },
+    "initialFocus": {
+      "type": "'first' | 'panel' | 'none' | RefObject<HTMLElement>",
+      "default": "first",
+      "description": "What gets focus first: the first control, the panel itself, or an element of your own. 'none' leaves focus on the page, with isBlocking={false} only."
+    },
+    "hasUnsavedChanges": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, Escape, a click outside, the close button in the header and OverlayCloseButton first ask if people want to lose their changes."
+    },
+    "unsavedChangesLabels": {
+      "type": "Partial<UnsavedChangesLabels>",
+      "description": "Words of that question: title, text, keepEditing, discard."
+    },
     "children": {
       "type": "ReactNode",
       "description": "Modal content. Typically composed of ModalHeader, ModalBody, and ModalFooter."
@@ -58,21 +94,37 @@
     "ModalHeader": {
       "description": "Renders the modal title in a header element. Includes a close button. Provides aria-labelledby id to the parent dialog.",
       "props": {
-        "children": { "type": "ReactNode", "description": "Title content." },
-        "onClose": { "type": "() => void", "description": "Handler for the close button." },
-        "labels": { "type": "Partial<ModalLabels>", "default": "{ close: 'Close' }", "description": "Override default labels for internationalisation. ModalLabels: { close: string }." }
+        "children": {
+          "type": "ReactNode",
+          "description": "Title content."
+        },
+        "onClose": {
+          "type": "() => void",
+          "description": "Handler for the close button."
+        },
+        "labels": {
+          "type": "Partial<ModalLabels>",
+          "default": "{ close: 'Close' }",
+          "description": "Your own words, for example in another language. ModalLabels: { close: string }."
+        }
       }
     },
     "ModalBody": {
       "description": "Scrollable body area of the modal.",
       "props": {
-        "children": { "type": "ReactNode", "description": "Body content." }
+        "children": {
+          "type": "ReactNode",
+          "description": "Body content."
+        }
       }
     },
     "ModalFooter": {
       "description": "Footer area, typically containing action buttons.",
       "props": {
-        "children": { "type": "ReactNode", "description": "Footer content, usually buttons." }
+        "children": {
+          "type": "ReactNode",
+          "description": "Footer content, usually buttons."
+        }
       }
     }
   },
@@ -89,20 +141,39 @@
     ]
   },
   "tokens": [
-    "color-surface-base",
-    "color-border-default",
+    "border-width-default",
+    "border-width-focus",
+    "color-background-overlay",
     "color-border-focus",
     "color-text-default",
-    "shadow-overlay",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "spacing-component-xl",
-    "radius-component-lg",
-    "z-semantic-modal",
-    "motion-duration-normal",
+    "modal-bg",
+    "modal-padding",
+    "modal-radius",
+    "modal-shadow",
+    "modal-width-large",
+    "modal-width-medium",
+    "modal-width-small",
+    "modal-width-xlarge",
+    "motion-semantic-duration-normal",
     "motion-semantic-easing-enter",
-    "motion-semantic-easing-exit",
-    "spacing-8",
-    "motion-semantic-duration-normal"
+    "radius-component-medium",
+    "size-control-small",
+    "size-icon-medium",
+    "size-target-minimum",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "spacing-inline-xsmall",
+    "typography-family-heading",
+    "typography-scale-heading-small-font-size",
+    "typography-scale-heading-small-font-weight",
+    "typography-scale-heading-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "z-semantic-modal",
+    "z-semantic-raised"
   ]
 }

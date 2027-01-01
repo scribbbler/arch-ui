@@ -1,6 +1,6 @@
 /* ─── Drawer — root ──────────────────────────────────────────────────────────── */
 
-.arch-drawer-root {
+.superui-drawer-root {
   position: fixed;
   inset: 0;
   overflow: auto;
@@ -9,158 +9,223 @@
 
 /* ─── Drawer — backdrop ──────────────────────────────────────────────────────── */
 
-.arch-drawer-backdrop {
+.superui-drawer-backdrop {
   position: fixed;
   inset: 0;
   background-color: var(--color-background-overlay);
   -webkit-tap-highlight-color: transparent;
   touch-action: none;
-  opacity: 0;
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-drawer-backdrop--visible {
-  opacity: 1;
+/* One rule, not a hidden one and a visible one. A minifier can change their order. */
+.superui-drawer-backdrop:not(.superui-drawer-backdrop--visible) {
+  opacity: 0;
 }
 
 /* ─── Drawer — base ──────────────────────────────────────────────────────────── */
 
-.arch-drawer {
+.superui-drawer {
   position: fixed;
   z-index: var(--z-semantic-modal);
-  background-color: var(--color-background-default);
-  border-radius: var(--radius-component-lg);
+  background-color: var(--drawer-bg);
+  box-shadow: var(--drawer-shadow);
+  color: var(--color-text-default);
   display: flex;
   flex-direction: column;
+  box-sizing: border-box;
+  /* The panel scrolls, so it clips. This keeps the focus ring of a full-width field whole. */
+  padding: calc(var(--border-width-focus) + var(--spacing-focus-offset));
+  overflow-y: auto;
   outline: none;
-  opacity: 0;
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-drawer--visible {
-  opacity: 1;
+.superui-drawer:not(.superui-drawer--visible) {
+  opacity: 0;
 }
 
-.arch-drawer:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* Inside the edge, because the panel touches the sides of the window. */
+.superui-drawer:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
+
+/* Only the corners inside the window are round. The others touch its edge. */
 
 /* ─── Drawer — positions ─────────────────────────────────────────────────────── */
 
 /* End (inline-end) — slides from the right in LTR */
-.arch-drawer--end {
+.superui-drawer--end {
   inset-block: 0;
   inset-inline-end: 0;
   max-inline-size: 100%;
+  border-start-start-radius: var(--radius-component-large);
+  border-end-start-radius: var(--radius-component-large);
   block-size: 100%;
 }
 
 /* Start (inline-start) — slides from the left in LTR */
-.arch-drawer--start {
+.superui-drawer--start {
   inset-block: 0;
   inset-inline-start: 0;
   max-inline-size: 100%;
+  border-start-end-radius: var(--radius-component-large);
+  border-end-end-radius: var(--radius-component-large);
   block-size: 100%;
 }
 
 /* Top */
-.arch-drawer--top {
+.superui-drawer--top {
   inset-inline: 0;
   inset-block-start: 0;
   inline-size: 100%;
   max-block-size: 100%;
+  border-end-start-radius: var(--radius-component-large);
+  border-end-end-radius: var(--radius-component-large);
 }
 
 /* Bottom */
-.arch-drawer--bottom {
+.superui-drawer--bottom {
   inset-inline: 0;
   inset-block-end: 0;
   inline-size: 100%;
   max-block-size: 100%;
+  border-start-start-radius: var(--radius-component-large);
+  border-start-end-radius: var(--radius-component-large);
 }
 
 /* ─── Drawer — transitions ───────────────────────────────────────────────────── */
 
 /* Open state — no transform */
-.arch-drawer--open {
+.superui-drawer--open {
   transform: translate(0, 0);
 }
 
 /* Closed states — slid off screen */
-.arch-drawer--end.arch-drawer--closed {
+.superui-drawer--end.superui-drawer--closed {
   transform: translateX(100%);
 }
 
-.arch-drawer--start.arch-drawer--closed {
+.superui-drawer--start.superui-drawer--closed {
   transform: translateX(-100%);
 }
 
-.arch-drawer--top.arch-drawer--closed {
+.superui-drawer--top.superui-drawer--closed {
   transform: translateY(-100%);
 }
 
-.arch-drawer--bottom.arch-drawer--closed {
+.superui-drawer--bottom.superui-drawer--closed {
   transform: translateY(100%);
 }
 
-/* ─── Drawer — body ──────────────────────────────────────────────────────────── */
+/* ─── Drawer — header, body and footer ───────────────────────────────────────── */
+/* Only with a title or a footer. The body then scrolls alone, and the other two stay. */
 
-.arch-drawer__body {
+.superui-drawer.superui-drawer--with-parts {
+  padding: 0;
+}
+
+.superui-drawer__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--spacing-component-medium);
+  padding-block: var(--drawer-padding) var(--spacing-component-medium);
+  padding-inline: var(--drawer-padding);
+}
+
+.superui-drawer__title {
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--typography-family-heading);
+  font-size: var(--typography-scale-heading-small-font-size);
+  font-weight: var(--typography-scale-heading-small-font-weight);
+  line-height: var(--typography-scale-heading-small-line-height);
+}
+
+/* The extra class outranks Button. The margins line the cross up with the first line of the
+   title and with the edge of the content. */
+.superui-drawer .superui-drawer__close {
+  flex-shrink: 0;
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-end: calc(-1 * var(--spacing-component-small));
+}
+
+.superui-drawer__body {
+  flex: 1;
+  min-block-size: 0;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  /* Room above for the focus ring of a field, because what scrolls also clips. */
+  padding-block: var(--spacing-component-xsmall) var(--drawer-padding);
+  padding-inline: var(--drawer-padding);
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  margin: var(--spacing-28);
-  overflow: auto;
-  inline-size: 100%;
-  flex: 1;
 }
 
-/* ─── Drawer — close button ──────────────────────────────────────────────────── */
+.superui-drawer__body:first-child {
+  padding-block-start: var(--drawer-padding);
+}
 
-.arch-drawer__close {
+.superui-drawer__body:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* The buttons share the width, and wrap when they don't fit. */
+.superui-drawer__footer {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  inset-block-start: var(--spacing-12);
-  inset-inline-end: var(--spacing-12);
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  padding: 0;
-  background: transparent;
-  border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-component-sm);
-  color: var(--color-text-default);
-  cursor: pointer;
-  transition: color var(--motion-semantic-duration-normal);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  padding-block: var(--spacing-component-medium) max(var(--spacing-component-large), env(safe-area-inset-bottom));
+  padding-inline: var(--drawer-padding);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
 }
 
-.arch-drawer__close:hover {
-  color: var(--color-text-subtle);
+.superui-drawer__footer > * {
+  flex: 1 1 auto;
 }
 
-.arch-drawer__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* Too short a window to scroll the body alone, so the whole drawer scrolls. */
+@media (max-height: 400px) {
+  .superui-drawer__body {
+    flex-shrink: 0;
+    overflow-y: visible;
+  }
 }
 
 /* ─── No animation ───────────────────────────────────────────────────────────── */
 
-.arch-drawer--no-animate {
+.superui-drawer--no-animate {
   transition: none;
 }
 
 /* ─── Reduced motion ──────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-drawer {
+  .superui-drawer {
     transition: none;
   }
 
-  .arch-drawer-backdrop {
+  .superui-drawer-backdrop {
     transition: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the edge of the drawer needs a line. An outline moves
+   nothing. */
+
+@media (forced-colors: active) {
+  .superui-drawer {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
   }
 }

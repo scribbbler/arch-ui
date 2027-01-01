@@ -1,0 +1,34 @@
+/* A badge illustration, and the gray shape in its place. */
+
+.docs-badge-illustration {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.docs-badge-illustration__placeholder {
+  fill: var(--color-icon-disabled);
+}
+
+/* The black parts of a drawing would vanish on a dark page, so there it gets a white surface. The shadow makes the
+   surface larger than the drawing without moving anything. --on-light has a value only on a dark page. */
+.docs-badge-illustration--drawing {
+  --_surface: var(--on-light, var(--color-white)) var(--on-dark, transparent);
+
+  border-radius: var(--radius-component-small);
+  background-color: var(--_surface);
+  box-shadow: 0 0 0 var(--spacing-component-xsmall) var(--_surface);
+}
+
+/* A white disk behind a round drawing with holes, so its sign is white on every color. It ends just inside the edge. */
+.docs-badge-illustration--round-back {
+  background-image: radial-gradient(closest-side, var(--color-white) 95%, transparent 95%);
+}
+
+/* High contrast mode keeps the colors of pictures, so the surface has to stay as well. */
+@media (forced-colors: active) {
+  .docs-badge-illustration--drawing {
+    --_surface: var(--color-white);
+
+    forced-color-adjust: none;
+  }
+}

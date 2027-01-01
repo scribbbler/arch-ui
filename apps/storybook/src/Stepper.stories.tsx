@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Stepper } from '@arch-ui/components';
+import { Stepper } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Stepper',
   component: Stepper,
   args: {
     value: 1,
-    size: 'default',
+    size: 'medium',
   },
   render: function StepperStory(args) {
     const [value, setValue] = useState(args.value ?? 1);
@@ -40,11 +40,32 @@ export const Sizes: Story = {
     const [v4, setV4] = useState(4);
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
-        <Stepper value={v1} onChange={setV1} size="mini" />
-        <Stepper value={v2} onChange={setV2} size="compact" />
-        <Stepper value={v3} onChange={setV3} size="default" />
+        <Stepper value={v1} onChange={setV1} size="xsmall" />
+        <Stepper value={v2} onChange={setV2} size="small" />
+        <Stepper value={v3} onChange={setV3} size="medium" />
         <Stepper value={v4} onChange={setV4} size="large" />
       </div>
     );
   },
+};
+
+export const Typing: Story = {
+  args: { 'aria-label': 'Copies', isEditable: true, value: 12, min: 1, max: 40 },
+};
+
+const inHours = (minutes: number) =>
+  [minutes >= 60 && `${Math.floor(minutes / 60)} h`, (minutes % 60 || minutes < 60) && `${minutes % 60} min`]
+    .filter(Boolean)
+    .join(' ');
+
+export const Minutes: Story = {
+  args: { 'aria-label': 'Meeting length', isEditable: true, value: 90, step: 15, max: 600, formatValue: inHours },
+};
+
+export const KeepsItsOwnValue: Story = {
+  args: { value: undefined, defaultValue: 2, 'aria-label': 'Seats' },
+};
+
+export const FullWidth: Story = {
+  args: { fullWidth: true },
 };

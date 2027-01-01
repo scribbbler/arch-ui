@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { FileUpload } from '@arch-ui/components';
+import { FileUpload, useFileUploads } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/FileUpload',
@@ -134,4 +134,65 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+/* ─── List of files ──────────────────────────────────────────────────────────── */
+
+export const FileList: Story = {
+  args: {
+    multiple: true,
+    onRemove: () => {},
+    onRetry: () => {},
+    items: [
+      { id: '1', name: 'team-photo.jpg', size: 1400000 },
+      { id: '2', name: 'front-door.jpg', size: 3200000, status: 'uploading', progress: 62 },
+      { id: '3', name: 'invoice-march.pdf', size: 210000, status: 'failed', error: 'You went offline.' },
+      { id: '4', name: 'notes.txt', size: 900, status: 'waiting' },
+    ],
+  },
+};
+
+/* The files stay on this page: the progress is only for show. */
+function PretendUpload() {
+  const uploads = useFileUploads({
+    send: (_file, { onProgress, signal }) =>
+      new Promise<void>((resolve) => {
+        let progress = 0;
+        const timer = setInterval(() => {
+          progress += 10;
+          onProgress(progress);
+          if (progress === 100) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 200);
+        signal.addEventListener('abort', () => clearInterval(timer));
+      }),
+  });
+  return (
+    <FileUpload multiple accept="image/*" maxFiles={5} {...uploads.field}>
+      <p>Drop up to 5 images here, or choose them</p>
+    </FileUpload>
+  );
+}
+
+export const WithProgress: Story = { render: () => <PretendUpload /> };
+
+const photos = [
+  { id: '1', name: 'team-photo.jpg', size: 1400000 },
+  { id: '2', name: 'front-door.jpg', size: 3200000, status: 'uploading' as const, progress: 62 },
+  { id: '3', name: 'summer-picnic-with-a-long-name.jpg', size: 210000, status: 'failed' as const },
+];
+const nothing = () => undefined;
+
+export const PictureGrid: Story = {
+  args: { layout: 'grid', multiple: true, items: photos, onRemove: nothing, onRetry: nothing, children: 'Drop photos here, or choose them' },
+};
+
+export const CompactRows: Story = {
+  args: { layout: 'compact', multiple: true, items: photos, onRemove: nothing, onRetry: nothing, children: 'Drop photos here, or choose them' },
+};
+
+export const InPlaceOfTheZone: Story = {
+  args: { hideZoneWhenFull: true, items: photos.slice(0, 1), onRemove: nothing, children: 'Drop a photo here, or choose one' },
 };

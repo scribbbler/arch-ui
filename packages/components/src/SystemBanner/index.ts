@@ -1,1 +1,1 @@
-export { SystemBanner, type SystemBannerProps, type SystemBannerVariant } from './SystemBanner';
+export { SystemBanner, type SystemBannerLabels, type SystemBannerProps, type SystemBannerVariant } from './SystemBanner';

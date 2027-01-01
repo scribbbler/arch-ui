@@ -1,133 +1,242 @@
 ---
 sidebar_label: Navigation header
 title: "Navigation header"
-description: "A top-level header bar providing brand identity, primary navigation links, and utility actions."
-eyebrow: "NAVIGATION"
-status: "Draft"
+description: "A navigation header is a simple bar at the top of a page, with a name and a few links."
+keywords: [header, top bar, app bar, menu bar, logo, site header]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { HeaderNavigation, HeaderNavigationLeft, HeaderNavigationRight } from '../../../../packages/components/src/HeaderNavigation';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { LibrarySite, SmallHeader } from '@site/src/samples/navigation-header';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <HeaderNavigation>
-      <HeaderNavigationLeft>
-        <span style={{fontWeight: 700, fontSize: '16px'}}>Acme</span>
-        <a href="#" style={{marginLeft: '16px', fontSize: '14px'}}>Products</a>
-        <a href="#" style={{marginLeft: '16px', fontSize: '14px'}}>Pricing</a>
-        <a href="#" style={{marginLeft: '16px', fontSize: '14px'}}>Docs</a>
-      </HeaderNavigationLeft>
-      <HeaderNavigationRight>
-        <span style={{fontSize: '14px'}}>Sign in</span>
-      </HeaderNavigationRight>
-    </HeaderNavigation>
-  </div>
-</div>
+<Sample>
+  <SmallHeader />
+</Sample>
 
 **Common alternative names**
 
-App bar, top bar, header bar
+Header, top bar, app bar, menu bar, site header
 
-Usage guidelines coming soon.
+## Anatomy
+
+A row with a place at the start and one at the end. You decide what goes in each.
+
+## Usage
+
+Your name on one side, what people can do on the other. That's all it does, and for a small site that is enough.
+
+### When to use
+
+You have up to three short links, and they fit next to each other on a phone.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| More links, a menu, an account or a version for phones | [Top navigation](/components/top-navigation) |
+| An app on a phone, with a title and Back | [Mobile header](/components/mobile-header) |
+| Many places in a tool for work | [Side navigation](/components/side-navigation) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A link in the color of the text, without a line. |
+| **Hover** | A line under the link, when people use a mouse. |
+| **Focus** | A blue ring around the link. It shows where the keyboard is. |
+
+### Wrapping and truncation
+
+What doesn't fit goes to the next line, and the bar gets taller. Links don't move into a menu on a phone.
+
+### Scrolling
+
+It scrolls away with the page. That leaves more room to read.
+
+### Home link
+
+People press the name or logo to go to the first page. Make it a link.
+
+### Consistency
+
+Same links, same order, on every page. Then people stop looking and start knowing.
+
+## Best practices
+
+- **Make the whole name a link,** also when it is a picture. People press it when they are lost.
+
+## Accessibility
+
+- Mark the page people are on, and not with color alone.
+- Give people a way to skip the links and go right to the text.
+
+## Examples
+
+### A small site
+
+Three pages with one header. The page you are on is bold, and the name always leads home.
+
+<Sample>
+  <LibrarySite />
+</Sample>
+
+## Related components
+
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Mobile header](/components/mobile-header): the bar at the top of a phone screen
+- [Tabs](/components/tabs): switches between sections of one page
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+It is as wide as the page. It gets higher when the links need more lines.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-header-navigation',
+    Start: '.superui-header-navigation__left',
+    End: '.superui-header-navigation__right',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size ?? Fits its content',
+    'Above and below': 'padding-block ?? None',
+    Sides: 'padding-inline ?? None',
+    'Between parts': 'column-gap ?? None',
+    'Between lines': 'row-gap ?? None',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-header-navigation',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+A line below it keeps it apart from the page.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | "Header navigation", until you give it one |
+| **Role** | Navigation |
+| **Link of this page** | "Current page", if you mark it |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Links
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Use one word for each link,** or two. Then they fit in one row, also on a phone.
+- **Use the names of the pages.** People should recognize the title when they arrive.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Our offering | Products |
+
+## Button labels
+
+Start buttons with a verb, like "Sign in".
+
+| Instead of | Write |
+|------------|-------|
+| My account area | Sign in |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Part | Code |
+|------|------|
+| The bar | `<HeaderNavigation>` |
+| Start, left in English | `<HeaderNavigationLeft>` |
+| End, right in English | `<HeaderNavigationRight>` |
 
-```jsx
-import { NavigationHeader } from '@arch-ui/components';
+All three take `children`, `className`, `ref` and any HTML attribute.
 
-function AppHeader() {
+## Basic usage
+
+A name, a link and a button.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, HeaderNavigation, HeaderNavigationLeft, HeaderNavigationRight } from '@superuikit/components';
+
+export function SiteHeader({ onSignIn }: { onSignIn: () => void }) {
   return (
-    <NavigationHeader
-      logo={<img src="/logo.svg" alt="Acme" />}
-      items={[
-        { label: 'Products', href: '/products' },
-        { label: 'Pricing', href: '/pricing' },
-        { label: 'Docs', href: '/docs' },
-      ]}
-      actions={<button>Sign in</button>}
-    />
+    <HeaderNavigation aria-label="Main">
+      <HeaderNavigationLeft>
+        <a href="/">My app</a>
+      </HeaderNavigationLeft>
+      <HeaderNavigationRight>
+        <a href="/projects" aria-current="page">Projects</a>
+        <Button size="small" onClick={onSignIn}>Sign in</Button>
+      </HeaderNavigationRight>
+    </HeaderNavigation>
   );
 }
 ```
 
----
+### Rules
 
-## Expected props
+- Set `aria-label` when a page has more than one navigation.
+- Set `aria-current="page"` on the link of the current page, and give it a style of its own.
+- Use `<SkipNav>` before it. See [Accessibility](/foundations/accessibility).
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `logo` | `ReactNode` | -- | Brand mark or wordmark rendered at the leading edge of the header. |
-| `items` | `NavItem[]` | -- | Array of primary navigation links. |
-| `actions` | `ReactNode` | -- | Utility controls (sign in, search, avatar) rendered at the trailing edge. |
-| `sticky` | `boolean` | `false` | When true, the header sticks to the top of the viewport on scroll. |
-| `className` | `string` | -- | Additional class names. |
+## Keyboard interaction
 
-### NavItem
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | To the next link or button, or the one before |
+| `Enter` | Opens the link |
 
-| Prop | Type | Description |
-|---|---|---|
-| `label` | `string` | Visible text for the navigation link. |
-| `href` | `string` | Destination URL. |
-| `active` | `boolean` | When true, the item is styled as the current section. |
+## Accessibility implementation
 
----
+- It is a `<nav>`, named "Header navigation" until you set `aria-label`. It isn't a `<header>`, so put it in one if your page needs it.
+- Plain links in it have no line until people point at them. With the keyboard they get the blue ring.
 
-## Anatomy
+## Related tokens
 
-1. **Logo region** -- the brand identity, typically a clickable link back to the home page.
-2. **Primary navigation** -- horizontal list of top-level section links.
-3. **Actions region** -- utility controls such as search, sign-in button, or user avatar.
-4. **Mobile toggle** (responsive) -- a hamburger button that opens a collapsible or off-canvas menu on small viewports.
+<TokenTable />
 
----
+## Known limits
 
-## Sticky behaviour
+- It doesn't stick to the top or have a menu.
+- There is no look for the current page.
 
-When `sticky` is enabled, the header remains fixed at the top of the viewport as the user scrolls. Consider adding a subtle bottom border or shadow on scroll to visually separate the header from page content.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
----
+## Status
 
-## Responsive considerations
+<ComponentStatus />
 
-On viewports narrower than the design system's tablet breakpoint, the primary navigation should collapse behind a hamburger button. The mobile menu can render as a Drawer (`position="start"`) or an expanding panel beneath the header.
+## Changelog
 
----
-
-## Accessibility
-
-- Wraps navigation links in a `<nav>` landmark with `aria-label="Main"`.
-- The mobile toggle button should have `aria-expanded` reflecting the menu state and `aria-controls` pointing to the collapsible panel.
-- Active items should carry `aria-current="page"` when the link matches the current URL.
-- The logo link should have meaningful alt text or an `aria-label`.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

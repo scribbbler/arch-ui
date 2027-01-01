@@ -1,189 +1,310 @@
-/* Banner — arch-ui component styles
+/* Banner — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base ───────────────────────────────────────────────────────────────────── */
+/* ─── Base ────────────────────────────────────────────────────────────────────── */
 
-.arch-banner {
+.superui-banner {
   display: grid;
-  grid-template-columns: min-content auto min-content;
-  grid-template-rows: auto minmax(0, min-content);
-  grid-column-gap: var(--spacing-16);
-  border-radius: var(--radius-component-md);
-  margin: var(--spacing-16);
-  position: relative;
-}
-
-/* ─── Leading content (artwork) ─────────────────────────────────────────────── */
-
-.arch-banner__leading {
-  display: flex;
-  align-items: center;
-}
-
-.arch-banner__leading--with-artwork {
-  padding-inline-start: var(--spacing-16);
-}
-
-/* ─── Message content ───────────────────────────────────────────────────────── */
-
-.arch-banner__message {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block-start: var(--spacing-16);
-}
-
-.arch-banner__message--trailing-action {
-  padding-block-end: var(--spacing-16);
-}
-
-/* ─── Title ──────────────────────────────────────────────────────────────────── */
-
-.arch-banner__title {
-  font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-scale-label-medium-font-weight);
-  line-height: var(--typography-scale-label-medium-line-height);
-}
-
-/* ─── Description ────────────────────────────────────────────────────────────── */
-
-.arch-banner__description {
+  /* Both can shrink, so long text or a long action wraps instead of pushing the
+     close button out of the banner. */
+  grid-template-columns: min-content minmax(0, 1fr) fit-content(65%);
+  border-radius: var(--banner-radius);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-/* ─── Trailing content ──────────────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
-.arch-banner__trailing {
+/* The hidden character makes this as tall as a line of text, so the icon sits in
+   the middle of the first line. */
+.superui-banner__icon {
+  display: inline-flex;
+  color: var(--color-icon-default);
+  align-items: center;
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-block-start: var(--banner-padding);
+  padding-inline-start: var(--banner-padding);
+}
+
+.superui-banner__icon::before {
+  content: '\200b';
+}
+
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-banner__status-icon {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+/* ─── Illustration ───────────────────────────────────────────────────────────── */
+
+/* In the middle beside the text, with the same space on all sides. */
+.superui-banner__illustration {
+  align-self: center;
+  margin-block: var(--banner-padding);
+  margin-inline-start: var(--banner-padding);
+}
+
+/* ─── Picture ─────────────────────────────────────────────────────────────────── */
+
+.superui-banner__picture {
+  align-self: flex-start;
+  inline-size: var(--banner-picture-size);
+  block-size: var(--banner-picture-size);
+  margin-block: var(--banner-padding);
+  margin-inline-start: var(--banner-padding);
+  border-radius: var(--radius-component-small);
+  overflow: hidden;
+}
+
+.superui-banner__picture > * {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* ─── Message ─────────────────────────────────────────────────────────────────── */
+
+/* The first column is for the icon, so the message starts in the second. */
+.superui-banner__message {
+  grid-column-start: 2;
   display: flex;
-  grid-row-end: span 2;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-component-xsmall);
+  padding-block: var(--banner-padding);
+  padding-inline: var(--banner-gap) var(--banner-padding);
+  overflow-wrap: anywhere;
+}
+
+/* Without an icon, the message has the same space at the start as at the top. */
+.superui-banner__message:first-child {
+  padding-inline-start: var(--banner-padding);
+}
+
+.superui-banner__title {
+  font-weight: var(--typography-emphasis-medium);
+}
+
+/* Lines the first word up with the text above. */
+.superui-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xsmall);
+  margin-block: var(--spacing-component-xsmall) calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
+
+/* The close button then goes to the top, next to the first line. */
+.superui-banner:has(.superui-banner__actions) .superui-banner__trailing-button {
+  align-items: flex-start;
+  padding-block-start: var(--banner-padding);
+}
+
+/* ─── Buttons ─────────────────────────────────────────────────────────────────── */
+
+.superui-banner__trailing {
+  display: flex;
+  grid-column-start: 3;
   margin-inline-start: auto;
 }
 
-/* ─── Trailing button container ─────────────────────────────────────────────── */
-
-.arch-banner__trailing-button {
+.superui-banner__trailing-button {
   display: flex;
   align-items: center;
-  padding-inline-end: var(--spacing-16);
+  gap: var(--banner-gap);
+  padding-inline-end: var(--banner-padding);
 }
 
-/* ─── Trailing icon button ──────────────────────────────────────────────────── */
-
-.arch-banner__trailing-icon-button {
+/* Actions stand beside the text, until that gets too narrow. Then they wrap and go under it. */
+.superui-banner__row {
+  grid-column: 2 / 3;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  background: none;
-  border: none;
-  color: inherit;
-  cursor: pointer;
-  padding-inline: var(--spacing-16);
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
+  justify-content: space-between;
+  column-gap: calc(var(--banner-padding) + var(--spacing-component-small));
+  row-gap: var(--spacing-component-medium);
+  min-inline-size: 0;
+  padding-block: var(--banner-padding);
+  padding-inline: var(--banner-gap);
 }
 
-.arch-banner__trailing-icon-button:hover {
-  box-shadow: inset 999px 999px 0 var(--color-background-subtle);
+/* Without an icon, the text has the same space at the start as at the top. */
+.superui-banner__row:first-child {
+  padding-inline-start: var(--banner-padding);
 }
 
-.arch-banner__trailing-icon-button:active {
-  box-shadow: inset 999px 999px 0 var(--color-background-muted);
+/* Without a close button, the actions have the same space at the end. */
+.superui-banner__row:last-child {
+  grid-column-end: 4;
+  padding-inline-end: var(--banner-padding);
 }
 
-.arch-banner__trailing-icon-button:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-banner .superui-banner__row > .superui-banner__message {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+  padding: 0;
 }
 
-/* ─── Below content ─────────────────────────────────────────────────────────── */
-
-.arch-banner__below {
-  grid-column-start: 2;
+/* The margins at the top and the bottom keep a banner with one line of text as high as without
+   actions. The one at the start lines the first word up with the text above. */
+.superui-banner__beside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xsmall) var(--banner-gap);
+  min-inline-size: 0;
+  margin-block: calc(-1 * var(--spacing-component-small));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
 }
 
-.arch-banner__below--with-action {
-  padding-block-start: var(--spacing-8);
-  padding-block-end: var(--spacing-16);
+/* On a phone they often go under it, and the close button stays next to the first line. */
+@media (width < 480px) {
+  .superui-banner__row + .superui-banner__trailing .superui-banner__trailing-button {
+    align-items: flex-start;
+    padding-block-start: var(--banner-padding);
+  }
 }
 
-/* ─── Close button (legacy) ──────────────────────────────────────────────────── */
+/* ─── Action button ───────────────────────────────────────────────────────────── */
 
-.arch-banner__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
-  color: inherit;
-  flex-shrink: 0;
-  position: absolute;
-  inset-inline-end: var(--spacing-16);
-  inset-block-start: 50%;
-  transform: translateY(-50%);
-}
-
-.arch-banner__close:hover {
-  box-shadow: inset 999px 999px 0 var(--color-background-subtle);
-}
-
-.arch-banner__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
-}
-
-/* ─── Action button ─────────────────────────────────────────────────────────── */
-
-.arch-banner__action {
-  display: inline-flex;
-  align-items: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4) var(--spacing-8);
-  border-radius: var(--radius-component-sm);
+.superui-banner .superui-banner__action {
+  flex-shrink: 1;
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
   font-size: var(--typography-scale-paragraph-small-font-size);
-  font-weight: var(--typography-weight-semibold);
-  white-space: nowrap;
+  font-weight: var(--typography-emphasis-strong);
+  white-space: normal;
+  overflow-wrap: anywhere;
   text-decoration: underline;
 }
 
-.arch-banner__action:hover {
-  opacity: 0.8;
+.superui-banner .superui-banner__action:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.arch-banner__action:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* ─── Close button ────────────────────────────────────────────────────────────── */
+
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-banner .superui-banner__close.superui-banner__close {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
-/* ─── Variant: info ──────────────────────────────────────────────────────────── */
+.superui-banner .superui-banner__close {
+  flex-shrink: 0;
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
 
-.arch-banner--info {
+/* A larger area to press than the button you see. It ends before anything beside it. */
+.superui-banner .superui-banner__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  transform: translate(-50%, -50%);
+}
+
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-banner .superui-banner__close:hover {
+    background-color: var(--color-background-active);
+  }
+}
+
+/* Button draws the focus ring here. */
+
+/* ─── Variant: info ───────────────────────────────────────────────────────────── */
+
+.superui-banner--info {
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
 
-.arch-banner--success {
+.superui-banner--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
-.arch-banner--warning {
+.superui-banner--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
-/* ─── Variant: danger ────────────────────────────────────────────────────────── */
+/* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
-.arch-banner--danger {
+.superui-banner--danger {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
+}
+
+/* ─── Strong look ─────────────────────────────────────────────────────────────── */
+/* The colors of the soft look, the other way around. */
+
+.superui-banner--strong.superui-banner--info {
+  background-color: var(--color-feedback-info-strong);
+  color: var(--color-feedback-info-strong-text);
+}
+
+.superui-banner--strong.superui-banner--success {
+  background-color: var(--color-feedback-success-strong);
+  color: var(--color-feedback-success-strong-text);
+}
+
+.superui-banner--strong.superui-banner--warning {
+  background-color: var(--color-feedback-warning-strong);
+  color: var(--color-feedback-warning-strong-text);
+}
+
+.superui-banner--strong.superui-banner--danger {
+  background-color: var(--color-feedback-danger-strong);
+  color: var(--color-feedback-danger-strong-text);
+}
+
+.superui-banner.superui-banner--strong .superui-banner__icon {
+  color: inherit;
+}
+
+/* The usual hover layers don't show on a dark fill. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-banner--strong .superui-banner__action:hover:not(:disabled):not([aria-disabled="true"]),
+  .superui-banner--strong .superui-banner__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-banner--strong .superui-banner__action:active:not(:disabled):not([aria-disabled="true"]),
+.superui-banner--strong .superui-banner__close:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on the fill too. */
+.superui-banner.superui-banner--strong .superui-banner__action:focus-visible,
+.superui-banner.superui-banner--strong .superui-banner__close:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill, so the banner needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-banner {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

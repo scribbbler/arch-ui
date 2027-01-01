@@ -1,0 +1,42 @@
+{
+  "name": "OverlayCloseButton",
+  "version": "1.0.0",
+  "description": "A button that closes the Modal, Drawer or Sheet it is in. If there are unsaved changes, it asks first. It takes the props of Button.",
+  "status": "beta",
+  "accessibility": {
+    "role": "button",
+    "keyboardInteraction": ["Enter / Space (close, or ask first)"],
+    "ariaAttributes": [],
+    "notes": [
+      "The question is an alertdialog above the panel. 'Keep editing' has focus first, and Escape chooses it too.",
+      "After 'Keep editing', focus goes back to where it was."
+    ]
+  },
+  "props": {
+    "kind": {
+      "type": "ButtonKind",
+      "default": "tertiary",
+      "description": "The look of the button. See Button."
+    },
+    "children": {
+      "type": "ReactNode",
+      "default": "Cancel",
+      "description": "The words on the button. Without them it says 'Cancel', from the locale."
+    },
+    "onClick": {
+      "type": "MouseEventHandler",
+      "description": "Called first. Call preventDefault on the event to keep the panel open."
+    }
+  },
+  "usage": {
+    "do": [
+      "Use it for Cancel in a Modal, Drawer or Sheet with hasUnsavedChanges.",
+      "Put it before the main action, in the footer."
+    ],
+    "dont": [
+      "Do not use it outside a Modal, Drawer or Sheet. It then only calls onClick.",
+      "Do not use it for the button that saves."
+    ]
+  },
+  "tokens": []
+}

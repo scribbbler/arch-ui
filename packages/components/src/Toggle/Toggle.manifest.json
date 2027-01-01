@@ -5,7 +5,11 @@
   "status": "stable",
   "accessibility": {
     "role": "switch",
-    "keyboardInteraction": ["Space", "Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Space",
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-checked",
       "aria-disabled",
@@ -17,9 +21,10 @@
       "The underlying input has type='checkbox' and role='switch' — assistive technology announces on/off state via aria-checked.",
       "Thumb position is the primary non-color indicator: off = inline-start, on = inline-end.",
       "Focus indicator is a 2px solid outline on the track using var(--color-border-focus) with a 2px offset.",
-      "Disabled state reduces opacity and sets cursor: not-allowed.",
+      "Disabled state uses the disabled colors and sets cursor: not-allowed.",
       "prefers-reduced-motion is respected — transition is disabled when the user has opted out of motion.",
-      "Touch target meets 44x44px minimum for the md size via min-block-size on the label wrapper."
+      "Only what you see can be pressed, at least 24px tall, so a press never reaches a toggle above or below.",
+      "The icons are not read aloud."
     ]
   },
   "props": {
@@ -49,26 +54,44 @@
       "description": "Optional label text rendered beside the track."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md'",
-      "default": "md",
-      "description": "Size variant. xs renders the smallest track for very dense UIs; sm renders a narrower track; md meets the 44px touch-target minimum."
+      "type": "'xsmall' | 'small' | 'medium'",
+      "default": "medium",
+      "description": "Size variant. xsmall renders the smallest track for very dense UIs; small renders a narrower track; medium is the default."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outermost wrapper element."
+    },
+    "labelPlacement": {
+      "type": "'start' | 'end'",
+      "default": "'end'",
+      "description": "Side of the label. Use 'start' for a list of settings."
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": false,
+      "description": "Takes the whole width, with the label and the switch at opposite ends."
+    },
+    "onIcon": {
+      "type": "ReactNode",
+      "description": "Icon in the handle while it is on. Not shown at size xsmall."
+    },
+    "offIcon": {
+      "type": "ReactNode",
+      "description": "Icon in the handle while it is off. Not shown at size xsmall."
     }
   },
   "sizes": {
-    "xs": "track is 24px wide × 14px tall — very compact, for dense UIs. Well below 44px touch target.",
-    "sm": "track is 32px wide × 18px tall — suitable for dense UIs. Below 44px touch target; avoid on touch-primary interfaces.",
-    "md": "track is 44px wide × 24px tall — default. Wrapper meets 44px touch target via min-block-size."
+    "xsmall": "track is 28px wide × 16px tall — very compact, for dense UIs.",
+    "small": "track is 40px wide × 24px tall — suitable for dense UIs.",
+    "medium": "track is 52px wide × 28px tall — default."
   },
   "usage": {
     "do": [
       "Always provide a visible label (children) or aria-label so the toggle has an accessible name.",
       "Use inside a FormControl when the toggle is part of a labelled form field group.",
-      "Use size='sm' only in dense UIs such as settings panels with many options."
+      "Use size='small' only in dense UIs such as settings panels with many options."
     ],
     "dont": [
       "Do not use a Toggle for multi-step choices — use a Checkbox group or Radio group instead.",
@@ -77,19 +100,51 @@
     ]
   },
   "tokens": [
-    "color-action-primary",
-    "color-action-primary-hover",
-    "color-background-muted",
+    "border-width-focus",
+    "border-width-strong",
+    "color-accent-control-active",
+    "color-background-active",
     "color-background-disabled",
     "color-border-default",
     "color-border-focus",
-    "color-border-disabled",
+    "color-icon-disabled",
+    "color-icon-inverse",
     "color-text-default",
     "color-text-disabled",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "radius-component-full",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "motion-semantic-easing-settle",
+    "size-control-xxsmall",
+    "size-icon-small",
+    "size-icon-xsmall",
+    "size-selection-thumb-medium",
+    "size-selection-thumb-medium-off",
+    "size-selection-thumb-small",
+    "size-selection-thumb-small-off",
+    "size-selection-thumb-xsmall",
+    "size-selection-thumb-xsmall-off",
+    "size-selection-track-x-medium",
+    "size-selection-track-x-small",
+    "size-selection-track-x-xsmall",
+    "size-selection-track-y-medium",
+    "size-selection-track-y-small",
+    "size-selection-track-y-xsmall",
+    "spacing-component-medium",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "spacing-inline-xsmall",
+    "toggle-bg-off",
+    "toggle-bg-on",
+    "toggle-bg-on-hover",
+    "toggle-border-off",
+    "toggle-radius",
+    "toggle-thumb-off",
+    "toggle-thumb-on",
+    "toggle-thumb-radius",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

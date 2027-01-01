@@ -30,8 +30,8 @@ describe('Stepper — rendering', () => {
   });
 
   it('applies size class', () => {
-    render(<Stepper value={0} onChange={vi.fn()} size="compact" />);
-    expect(screen.getByRole('group')).toHaveClass('arch-stepper--compact');
+    render(<Stepper value={0} onChange={vi.fn()} size="small" />);
+    expect(screen.getByRole('group')).toHaveClass('superui-stepper--small');
   });
 
   it('forwards a ref to the root element', () => {
@@ -98,5 +98,23 @@ describe('Stepper — accessibility', () => {
     const { container } = render(<Stepper value={5} onChange={vi.fn()} />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Stepper — a step that passes the limit', () => {
+  it('stops at the limit, and then turns the button off', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Stepper defaultValue={8} min={1} max={10} step={4} onChange={onChange} />);
+    const plus = screen.getByRole('button', { name: 'Increase value' });
+    const minus = screen.getByRole('button', { name: 'Decrease value' });
+    await user.click(plus);
+    expect(onChange).toHaveBeenLastCalledWith(10);
+    expect(plus).toBeDisabled();
+    for (const next of [6, 2, 1]) {
+      await user.click(minus);
+      expect(onChange).toHaveBeenLastCalledWith(next);
+    }
+    expect(minus).toBeDisabled();
   });
 });

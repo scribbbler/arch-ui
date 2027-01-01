@@ -1,59 +1,59 @@
-/* Divider — arch-ui component styles
+/* Divider — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web divider. */
+   Visual design for divider. */
 
 /* ─── Horizontal (section size — default) ────────────────────────────────────── */
 
-.arch-divider--horizontal {
+.superui-divider--horizontal {
   display: block;
   border: none;
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  border-block-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
   block-size: 0;
   inline-size: 100%;
-  margin-block: var(--spacing-8);
-}
-
-/* ─── Horizontal module size (thicker divider) ───────────────────────────────── */
-
-.arch-divider--module {
-  border-block-start-width: var(--spacing-4);
+  margin-block: var(--spacing-component-small);
 }
 
 /* ─── Vertical ───────────────────────────────────────────────────────────────── */
 
-.arch-divider--vertical {
+.superui-divider--vertical {
   display: inline-block;
   border: none;
-  border-inline-start: var(--border-width-default) solid var(--color-border-default);
+  border-inline-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
   inline-size: 0;
-  block-size: 1em;
-  margin-inline: var(--spacing-8);
+  block-size: var(--size-text-height);
+  margin-inline: var(--spacing-component-small);
   vertical-align: middle;
 }
 
 /* ─── With label (horizontal only) ─────────────────────────────────────────── */
 
-.arch-divider--with-label {
+.superui-divider--with-label {
   display: flex;
   align-items: center;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   border: none;
   block-size: auto;
-  margin-block: var(--spacing-8);
+  margin-block: var(--spacing-component-small);
 }
 
-.arch-divider__line {
+.superui-divider__line {
   flex: 1;
   block-size: 0;
   border: none;
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  border-block-start: var(--superui-divider-width, var(--divider-width)) solid var(--divider-color);
 }
 
-.arch-divider__label {
+.superui-divider__label {
   flex-shrink: 0;
   font-family: inherit;
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-subtle);
   white-space: nowrap;
+}
+
+/* ─── Thick ──────────────────────────────────────────────────────────────────── */
+
+.superui-divider--module {
+  --superui-divider-width: var(--divider-width-strong);
 }

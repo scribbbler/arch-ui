@@ -1,0 +1,123 @@
+---
+sidebar_label: RTL
+title: "RTL"
+description: "Arabic, Hebrew and Persian read from right to left. The whole page turns around with them."
+keywords: [right to left, rtl, Arabic, Hebrew, Persian, Urdu, language, translation, translate, localization, i18n, internationalization]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { Breadcrumbs } from '../../../../packages/components/src/Breadcrumbs';
+import { Button } from '../../../../packages/components/src/Button';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { ProgressBar } from '../../../../packages/components/src/ProgressBar';
+import { Tag } from '../../../../packages/components/src/Tag';
+import { ArrowForwardIcon } from '@superuikit/icons/ArrowForwardIcon';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+Writing words that are easy to translate? Go to [Writing](/foundations/writing).
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <div dir="rtl" lang="ar">
+    <Inline gap="spacing-component-medium" align="center">
+      <Button endEnhancer={<ArrowForwardIcon size={20} />}>متابعة</Button>
+      <Button kind="secondary">إلغاء</Button>
+      <Tag>جديد</Tag>
+    </Inline>
+  </div>
+</Sample>
+
+These say "Continue", "Cancel" and "New". The first button is on the right, and its arrow points left.
+
+## Mirroring
+
+| Turns around | Stays the same |
+|--------------|----------------|
+| The order of things in a row | Numbers and phone numbers |
+| Arrows for next and back | A cross, a clock and a checkmark |
+| The side a panel comes from | Photos and maps |
+| The arrow keys, in tabs and menus | Your logo |
+
+You don't need a second design. Check the one you have.
+
+## Localization
+
+1. **Say which language it is.** Screen readers then read it in the right way.
+2. **Translate our words too.** Components like a modal say "Close". They are in English until you change them.
+3. **Leave room.** A short English word can be twice as long in German.
+4. **Check dates and numbers.** 05/06 isn't the same day everywhere.
+5. **Ask someone who speaks it** to use the page.
+
+## Best practices
+
+- **Bring your own translations.** Ours are in English only.
+- **Check mixed text.** An English name in an Arabic sentence can put a period in the wrong place.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Quick start
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+```tsx
+import '@superuikit/tokens/css';
+import { AppProvider, type PartialLocale } from '@superuikit/components';
+
+const arabic: PartialLocale = {
+  modal: { close: 'إغلاق' },
+};
+
+export function Root({ children }: { children: React.ReactNode }) {
+  return <AppProvider locale={arabic}>{children}</AppProvider>;
+}
+```
+
+It worked if the page starts on the right.
+
+## Rules
+
+- Set `lang` and `dir` on `html`. `AppProvider` doesn't do it.
+- In your own CSS, write `margin-inline-start` and `inset-inline-end`, never left or right.
+- Put `dir="auto"` around text that people wrote themselves.
+- Keep `locale` outside the component, so it isn't made again and again.
+
+## Translations
+
+| Where | How |
+|-------|-----|
+| In the whole app | `locale` on `AppProvider`. What you leave out stays in English. |
+| In one component | Its `labels`. They win over `locale`. |
+
+Every component follows `AppProvider`, also with the words that only screen readers say. To translate everything, copy `en_US` and write your words in it. Only `AccessibilityChecker` stays in English, because it is for the people who build the page.
+
+## Dates and numbers
+
+| Component | Language of its dates |
+|-----------|-----------------------|
+| Calendars, and fields for dates, times, time zones and lengths of time | The `lang` of the page |
+| `CountryPicker`, `PhoneInput` | The names of countries too: the `lang` of the page |
+| `DataTable`, charts | The `lang` of the page |
+
+Set `locale="ar"` on one of them to give it another language. `Timepicker` has `format` for 12 or 24 hours instead. A page from a server starts in American English, and changes when the app starts.
+
+## Known limits
+
+- The number in a `PhoneInput` stays left to right.
+- `TreeView` keeps its arrow keys as they are.
+- Icons that point somewhere turn around. Pass `rtl` to turn another one.
+- Nobody who reads from right to left has tested our components yet.
+
+</TabItem>
+</Tabs>

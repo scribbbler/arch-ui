@@ -1,23 +1,38 @@
 {
   "name": "Table",
-  "version": "1.0.0",
-  "description": "A semantic HTML table component with sub-components for all table sections. Supports striped rows, bordered cells, and two size presets. Caption is required for accessibility.",
+  "version": "1.1.0",
+  "description": "A semantic HTML table with sub-components for all table sections. Has line styles, three sizes, headers people can sort by, a filter list for the header of a column, a header and first column that stay in view, and rows for loading and empty. Caption is required for accessibility.",
   "status": "stable",
   "accessibility": {
     "role": "table",
-    "keyboardInteraction": [],
-    "ariaAttributes": [],
+    "keyboardInteraction": [
+      "Tab reaches a header people can sort by, and a table that scrolls",
+      "Enter or Space sorts",
+      "Arrow keys scroll a table that has focus",
+      "Enter or Space on a filter button opens its list. Tab moves through it, Space checks a box, and Escape closes it and goes back to the button"
+    ],
+    "ariaAttributes": [
+      "aria-sort on the header the rows are sorted by",
+      "aria-busy while loading",
+      "aria-current on a marked row",
+      "role=region with the caption as its name, only while the table scrolls"
+    ],
     "notes": [
       "The caption prop is required and renders a <caption> element for screen reader context.",
       "Th requires a scope attribute ('col' or 'row') to identify header cells correctly.",
       "Use Thead, Tbody, and Tfoot for proper semantic grouping.",
-      "Avoid using the Table for layout — it is strictly for tabular data."
+      "Avoid using the Table for layout — it is strictly for tabular data.",
+      "A sortable header is a real button, and the header cell says the direction.",
+      "isSelected only changes the look of a row. Put a checkbox in the row, so everyone knows.",
+      "A selected row has an outline in high contrast mode.",
+      "The filter button says the column and how many are chosen, such as \"Filter by Team, 2 chosen\". The number also shows, so color is not the only sign."
     ]
   },
   "props": {
     "caption": {
       "type": "string",
-      "description": "REQUIRED. Accessible caption for the table. Rendered as a <caption> element."
+      "required": true,
+      "description": "Accessible caption for the table. Rendered as a <caption> element."
     },
     "striped": {
       "type": "boolean",
@@ -27,12 +42,37 @@
     "bordered": {
       "type": "boolean",
       "default": false,
-      "description": "When true, all cells have visible borders."
+      "description": "When true, all cells have visible borders. The same as lines='grid'."
     },
     "size": {
-      "type": "'sm' | 'md'",
-      "default": "md",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Controls cell padding density."
+    },
+    "lines": {
+      "type": "'horizontal' | 'vertical' | 'grid' | 'none'",
+      "default": "horizontal",
+      "description": "Which lines to draw between cells. The frame around the table stays."
+    },
+    "maxHeight": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The tallest the table gets, such as '320px'. After that it scrolls."
+    },
+    "isHeaderPinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keeps the header in view while the rows scroll. Needs maxHeight, or a parent with a height."
+    },
+    "isFirstColumnPinned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Keeps the first column in view while the table scrolls sideways."
+    },
+    "isLoading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Sets aria-busy. Pair it with TableLoadingRows."
     },
     "className": {
       "type": "string",
@@ -44,36 +84,77 @@
     "Thead": "Renders <thead> — the table header group.",
     "Tbody": "Renders <tbody> — the table body group.",
     "Tfoot": "Renders <tfoot> — the table footer group.",
-    "Tr": "Renders <tr> — a table row.",
-    "Th": "Renders <th> — a header cell. Requires scope='col' or scope='row'.",
-    "Td": "Renders <td> — a data cell."
+    "Tr": "Renders <tr> — a table row. isSelected gives it the selected look. isMarked points out one row, such as the one open beside the table.",
+    "Th": "Renders <th> — a header cell. Requires scope='col' or scope='row'. With onSort it is a button, and sort ('asc', 'desc' or 'none') sets the arrow and aria-sort. action takes one small control, such as a filter button.",
+    "Td": "Renders <td> — a data cell.",
+    "TableSortButton": "The button inside a header people can sort by. Th adds it by itself. Use it in your own <th aria-sort>, such as in TableSemantic.",
+    "TableLoadingRows": "Placeholder rows for Tbody. Takes columns, rows (default 3) and labels.",
+    "TableEmptyRow": "One row over all columns that says why there are no others. Takes columns, and text or an EmptyState.",
+    "TableColumnFilter": "A button for the action of Th. Opens a list of checkboxes, so people pick which rows to see. Takes column (its name), options (words, or { value, label }), value or defaultValue, onChange with all chosen values, isSearchable (on for more than 8 options) and labels. Filter the rows yourself, or with setFilter of useTableData."
   },
   "usage": {
     "do": [
       "Always provide a caption that describes the table's purpose.",
       "Use scope='col' on header cells in Thead and scope='row' on header cells in Tbody.",
       "Use striped for long tables to aid row scanning.",
-      "Use size='sm' for dense data tables within compact layouts."
+      "Use size='small' for dense data tables within compact layouts.",
+      "Sort the rows yourself in onSort, or use useTableData.",
+      "Set maxHeight together with isHeaderPinned.",
+      "Use TableColumnFilter for a column with a few values that repeat, such as a team or a status."
     ],
     "dont": [
       "Do not use Table for layout or non-tabular content.",
       "Do not omit the caption prop.",
-      "Do not omit the scope attribute on Th elements."
+      "Do not omit the scope attribute on Th elements.",
+      "Do not use isFirstColumnPinned when cells in the first column span rows.",
+      "Do not pin a first column wider than half a phone screen.",
+      "Do not use TableColumnFilter for names or numbers that are all different. Use DataTable, which has a filter for each type."
     ]
   },
   "tokens": [
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
     "color-background-default",
-    "color-background-subtle",
-    "color-surface-raised",
-    "color-border-default",
+    "color-background-hover",
+    "color-border-focus",
+    "color-surface-overlay",
     "color-text-default",
     "color-text-subtle",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "typography-weight-semibold",
-    "border-width-default"
+    "size-column-medium",
+    "size-container-xsmall",
+    "size-control-large",
+    "size-icon-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "spacing-focus-offset",
+    "table-border",
+    "table-divider",
+    "table-header-text",
+    "table-header-weight",
+    "table-marker",
+    "table-marker-width",
+    "table-padding-x",
+    "table-padding-y-large",
+    "table-padding-y-medium",
+    "table-padding-y-small",
+    "table-radius",
+    "table-row-layer-active",
+    "table-row-layer-hover",
+    "table-row-selected",
+    "table-row-striped",
+    "table-scroll-cover",
+    "table-scroll-shadow",
+    "table-scroll-width",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised",
+    "z-semantic-sticky"
   ]
 }

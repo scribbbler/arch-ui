@@ -1,18 +1,13 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Icon } from '@arch-ui/components';
-
-const CircleSvg = () => (
-  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" />
-  </svg>
-);
+import { Icon } from '@superuikit/components';
+import { CircleIcon } from '@superuikit/icons/CircleIcon';
 
 const meta = {
   title: 'Utilities/Icon',
   component: Icon,
   argTypes: {
-    size: { control: 'select', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large', 'xlarge'] },
     color: { control: 'text' },
     title: { control: 'text' },
   },
@@ -23,29 +18,38 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   args: {
-    size: 'md',
-    children: <CircleSvg />,
+    size: 'medium',
+    children: <CircleIcon filled />,
   },
 };
 
 export const Small: Story = {
   args: {
-    size: 'sm',
-    children: <CircleSvg />,
+    size: 'small',
+    children: <CircleIcon filled />,
   },
 };
 
 export const Large: Story = {
   args: {
-    size: 'lg',
-    children: <CircleSvg />,
+    size: 'large',
+    children: <CircleIcon filled />,
   },
 };
 
 export const WithTitle: Story = {
   args: {
-    size: 'md',
+    size: 'medium',
     title: 'Circle icon',
-    children: <CircleSvg />,
+    children: <CircleIcon filled />,
+  },
+};
+
+/** The color is the name of a token. Without it, an icon has the color of the text around it. */
+export const WithColor: Story = {
+  args: {
+    size: 'large',
+    color: 'color-text-danger',
+    children: <CircleIcon filled />,
   },
 };

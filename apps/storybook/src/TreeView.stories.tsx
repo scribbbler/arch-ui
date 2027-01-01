@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TreeView } from '@arch-ui/components';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
+import { FolderOpenIcon } from '@superuikit/icons/FolderOpenIcon';
+import { Badge, Button, TreeView, type TreeNode } from '@superuikit/components';
 
 const meta = {
   title: 'Content Display/TreeView',
@@ -67,4 +69,46 @@ export const WithSelection: Story = {
       />
     );
   },
+};
+
+function FilesTree(props: Omit<React.ComponentProps<typeof TreeView>, 'items'>) {
+  const [open, setOpen] = useState(['photos', 'events']);
+  const [selected, setSelected] = useState('picnic');
+  const node = (id: string, label: string, rest: Partial<TreeNode> = {}): TreeNode => ({
+    id,
+    label,
+    isExpanded: open.includes(id),
+    ...rest,
+  });
+  return (
+    <TreeView
+      aria-label="Files"
+      {...props}
+      selectedId={selected}
+      onSelect={setSelected}
+      onToggle={(id) => setOpen(open.includes(id) ? open.filter((o) => o !== id) : [...open, id])}
+      items={[
+        node('photos', 'Photos', {
+          endEnhancer: <Badge>{12}</Badge>,
+          children: [
+            node('events', 'Events', {
+              children: [
+                node('picnic', 'Summer picnic', { endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }),
+                node('party', 'Winter party', { endEnhancer: <Button size="xsmall" kind="tertiary">Rename</Button> }),
+              ],
+            }),
+            node('products', 'Products'),
+          ],
+        }),
+        node('invoices', 'Invoices', { children: [node('march', 'March')] }),
+      ]}
+    />
+  );
+}
+
+export const Guides: Story = { args: { items: [] }, render: () => <FilesTree showGuides /> };
+
+export const OwnIcons: Story = {
+  args: { items: [] },
+  render: () => <FilesTree showGuides keepClosed openIcon={<FolderOpenIcon />} closedIcon={<FolderIcon />} />,
 };

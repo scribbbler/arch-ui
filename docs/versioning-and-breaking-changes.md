@@ -14,6 +14,8 @@ All packages use semantic versioning: `MAJOR.MINOR.PATCH`
 | MINOR | New components, new tokens, new variants, new props (backward compatible) |
 | MAJOR | Breaking changes (see full list below) |
 
+Before 1.0.0, a breaking change is a minor bump, and its changeset starts with **Breaking:**.
+
 Packages are versioned independently using changesets. A token change and a component change in the same PR get separate changeset entries.
 
 ---

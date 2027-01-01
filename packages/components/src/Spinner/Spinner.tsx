@@ -1,17 +1,18 @@
 import React, { forwardRef } from 'react';
+import { useWords } from '../Locale/useWords';
 import { DEFAULT_LABELS, type SpinnerLabels } from './Spinner.labels';
 import './Spinner.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
-export type SpinnerSize = 'xs' | 'sm' | 'md' | 'lg';
+export type SpinnerSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
-  /** Diameter of the spinner. xs=16px, sm=20px, md=32px, lg=48px. Defaults to 'md'. */
+  /** Diameter of the spinner. xsmall=16px, small=24px, medium=28px, large=32px. Defaults to 'medium'. */
   size?: SpinnerSize;
   /** Accessible label announced by screen readers. Defaults to 'Loading'. */
   'aria-label'?: string;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<SpinnerLabels>;
   /** Additional CSS class names applied to the root element. */
   className?: string;
@@ -28,11 +29,11 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLSpanElement> {
  *
  * @example
  * <Spinner />
- * <Spinner size="lg" aria-label="Saving changes" />
+ * <Spinner size="large" aria-label="Saving changes" />
  */
 const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   {
-    size = 'md',
+    size = 'medium',
     'aria-label': ariaLabel,
     labels,
     className,
@@ -40,11 +41,11 @@ const Spinner = forwardRef<HTMLSpanElement, SpinnerProps>(function Spinner(
   },
   ref
 ) {
-  const mergedLabels = { ...DEFAULT_LABELS, ...labels };
+  const mergedLabels = useWords('spinner', DEFAULT_LABELS, labels);
   const resolvedAriaLabel = ariaLabel ?? mergedLabels.loading;
   const classes = [
-    'arch-spinner',
-    `arch-spinner--${size}`,
+    'superui-spinner',
+    `superui-spinner--${size}`,
     className,
   ]
     .filter(Boolean)

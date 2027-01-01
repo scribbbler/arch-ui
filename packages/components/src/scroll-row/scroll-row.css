@@ -1,0 +1,79 @@
+/* Scroll row — one line that scrolls sideways. For ButtonGroup and TagGroup.
+   The padding keeps focus rings from being cut off, and the margin takes its place back. */
+
+.superui-scroll-row {
+  --superui-scroll-row-start: 0px;
+  --superui-scroll-row-end: 0px;
+
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  align-items: center;
+  max-inline-size: calc(100% + 2 * var(--spacing-component-xsmall));
+  min-block-size: var(--size-target-minimum);
+  margin: calc(-1 * var(--spacing-component-xsmall));
+  padding: var(--spacing-component-xsmall);
+  overflow: auto hidden;
+  overscroll-behavior-inline: contain;
+  /* What gets focus stops short of the faded edge. */
+  scroll-padding-inline: var(--spacing-component-xlarge);
+  scrollbar-width: none;
+}
+
+.superui-scroll-row > * {
+  flex-shrink: 0;
+}
+
+/* A mouse without a sideways wheel needs something to drag. */
+@media (hover: hover) and (pointer: fine) {
+  .superui-scroll-row {
+    scrollbar-width: thin;
+  }
+}
+
+/* An edge fades while there is more behind it. Without overflow there is no timeline, so
+   nothing fades. */
+@supports (animation-timeline: scroll(self inline)) {
+  .superui-scroll-row {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      currentColor var(--superui-scroll-row-start) calc(100% - var(--superui-scroll-row-end)),
+      transparent
+    );
+    animation: superui-scroll-row var(--motion-semantic-easing-linear) both;
+    animation-timeline: scroll(self inline);
+  }
+
+  .superui-scroll-row:dir(rtl) {
+    mask-image: linear-gradient(
+      to left,
+      transparent,
+      currentColor var(--superui-scroll-row-start) calc(100% - var(--superui-scroll-row-end)),
+      transparent
+    );
+  }
+}
+
+@keyframes superui-scroll-row {
+  0% {
+    --superui-scroll-row-start: 0px;
+    --superui-scroll-row-end: var(--spacing-component-xlarge);
+  }
+
+  2%,
+  98% {
+    --superui-scroll-row-start: var(--spacing-component-xlarge);
+    --superui-scroll-row-end: var(--spacing-component-xlarge);
+  }
+
+  100% {
+    --superui-scroll-row-start: var(--spacing-component-xlarge);
+    --superui-scroll-row-end: 0px;
+  }
+}
+
+@media (forced-colors: active) {
+  .superui-scroll-row {
+    mask-image: none;
+  }
+}

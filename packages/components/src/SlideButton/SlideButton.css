@@ -1,0 +1,231 @@
+/* SlideButton — Super UI component styles
+   The component sets --superui-slide-position, where the handle is from 0 to 1, and
+   --superui-slide-label, how clear the label is while someone slides. */
+
+/* ─── Base ───────────────────────────────────────────────────────────────────── */
+
+.superui-slide-button {
+  --superui-slide-bg: var(--slide-button-bg);
+  --superui-slide-text: var(--slide-button-text);
+  --superui-slide-handle-bg: var(--slide-button-handle-bg);
+  --superui-slide-handle-icon: var(--slide-button-handle-icon);
+  --superui-slide-height: var(--slide-button-height-medium);
+  --superui-slide-handle-size: calc(
+    var(--superui-slide-height) - var(--slide-button-handle-gap) - var(--slide-button-handle-gap)
+  );
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: var(--slide-button-max-width);
+  min-block-size: var(--superui-slide-height);
+  margin: 0;
+  /* Room for the handle on both sides keeps the label in the center. */
+  padding-block: var(--spacing-component-small);
+  padding-inline: calc(var(--superui-slide-height) + var(--slide-button-handle-gap));
+
+  appearance: none;
+  border: none;
+  border-radius: var(--slide-button-radius);
+  outline: none;
+  background-color: var(--superui-slide-bg);
+  color: var(--superui-slide-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  font-family: inherit;
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
+}
+
+.superui-slide-button--large {
+  --superui-slide-height: var(--slide-button-height-large);
+
+  font-size: var(--typography-scale-label-large-font-size);
+  font-weight: var(--typography-scale-label-large-font-weight);
+  line-height: var(--typography-scale-label-large-line-height);
+}
+
+.superui-slide-button--danger {
+  --superui-slide-bg: var(--slide-button-danger-bg);
+  --superui-slide-text: var(--slide-button-danger-text);
+  --superui-slide-handle-bg: var(--slide-button-danger-handle-bg);
+  --superui-slide-handle-icon: var(--slide-button-danger-handle-icon);
+}
+
+.superui-slide-button__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+  opacity: var(--superui-slide-label);
+}
+
+/* ─── Handle ─────────────────────────────────────────────────────────────────── */
+
+/* Where the handle can go. */
+.superui-slide-button__rail {
+  position: absolute;
+  inset: var(--slide-button-handle-gap);
+  pointer-events: none;
+}
+
+.superui-slide-button__handle {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--superui-slide-position, 0) * (100% - var(--superui-slide-handle-size)));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--superui-slide-handle-size);
+  border-radius: var(--slide-button-handle-radius);
+  background-color: var(--superui-slide-handle-bg);
+  color: var(--superui-slide-handle-icon);
+  pointer-events: auto;
+  cursor: grab;
+  /* A finger can still scroll the page up and down from here. */
+  touch-action: pan-y;
+  transition: inset-inline-start var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
+}
+
+/* A larger area to grab than the eye sees. */
+.superui-slide-button__handle::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--slide-button-handle-gap));
+}
+
+.superui-slide-button--sliding,
+.superui-slide-button--sliding .superui-slide-button__handle {
+  cursor: grabbing;
+}
+
+/* Follows the finger. */
+.superui-slide-button--sliding .superui-slide-button__handle {
+  transition: none;
+}
+
+.superui-slide-button__handle > svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-slide-button--large .superui-slide-button__handle > svg {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+.superui-slide-button__arrow:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.superui-slide-button__spinner {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  border: var(--border-width-strong) solid transparent;
+  border-block-start-color: currentColor;
+  border-radius: var(--radius-component-full);
+  animation: superui-slide-button-spin var(--motion-semantic-duration-loop) var(--motion-semantic-easing-linear) infinite;
+}
+
+/* A faint ring in the same color as the moving arc. */
+.superui-slide-button__spinner::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--border-width-strong));
+  border: var(--border-width-strong) solid currentColor;
+  border-radius: inherit;
+  opacity: var(--opacity-faint);
+}
+
+@keyframes superui-slide-button-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── States ─────────────────────────────────────────────────────────────────── */
+
+@media (hover: hover) {
+  .superui-slide-button--primary:hover:not(:disabled, [aria-disabled='true']) {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+
+  .superui-slide-button--danger:hover:not(:disabled, [aria-disabled='true']) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-slide-button[aria-disabled='true'],
+.superui-slide-button[aria-disabled='true'] .superui-slide-button__handle {
+  cursor: default;
+}
+
+.superui-slide-button--loading[aria-disabled='true'],
+.superui-slide-button--loading[aria-disabled='true'] .superui-slide-button__handle {
+  cursor: progress;
+}
+
+.superui-slide-button:disabled {
+  --superui-slide-bg: var(--color-background-disabled);
+  --superui-slide-text: var(--color-text-disabled);
+  --superui-slide-handle-bg: var(--color-surface-base);
+  --superui-slide-handle-icon: var(--color-text-disabled);
+
+  cursor: not-allowed;
+}
+
+.superui-slide-button:disabled .superui-slide-button__handle {
+  pointer-events: none;
+}
+
+.superui-slide-button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-slide-button__handle {
+    transition: none;
+  }
+
+  .superui-slide-button__spinner {
+    animation: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-slide-button {
+    background-color: ButtonFace;
+    background-image: none;
+    color: ButtonText;
+  }
+
+  .superui-slide-button:disabled {
+    color: GrayText;
+  }
+
+  .superui-slide-button:not(:focus-visible) {
+    outline: var(--border-width-default) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+
+  .superui-slide-button__handle {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+    color: ButtonFace;
+  }
+
+  .superui-slide-button:disabled .superui-slide-button__handle {
+    background-color: GrayText;
+    color: Canvas;
+  }
+}

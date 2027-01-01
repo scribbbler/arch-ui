@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Breadcrumbs } from '@arch-ui/components';
+import { Breadcrumbs } from '@superuikit/components';
+import { ChevronRightIcon } from '@superuikit/icons/ChevronRightIcon';
 
 const meta = {
   title: 'Navigation/Breadcrumbs',
@@ -59,6 +60,13 @@ export const ArrowSeparator: Story = {
       { label: 'Settings', href: '/settings' },
       { label: 'Profile' },
     ],
-    separator: '\u2192',
+    separator: <ChevronRightIcon size={16} />,
+  },
+};
+
+export const PlainStepAndLastSeparator: Story = {
+  args: {
+    hasLastSeparator: true,
+    items: [{ label: 'Home', href: '/' }, { label: 'Reports' }, { label: 'Sales in March' }],
   },
 };

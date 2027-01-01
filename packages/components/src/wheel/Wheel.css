@@ -1,0 +1,88 @@
+/* Wheel — Super UI internal styles */
+
+.superui-wheel {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-component-xsmall);
+}
+
+/* The band behind what is chosen, over the whole width. */
+.superui-wheel::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(2 * var(--size-control-small));
+  inset-inline: 0;
+  block-size: var(--size-control-small);
+  box-sizing: border-box;
+  /* Shows in high contrast mode, where the browser removes fills. */
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-background-selected);
+}
+
+.superui-wheel__time {
+  display: flex;
+  flex: 3 1 0;
+  gap: var(--spacing-component-xsmall);
+}
+
+/* Five rows, with room above the first and below the last, so that they reach the middle. */
+.superui-wheel__column {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: calc(5 * var(--size-control-small));
+  padding-block: calc(2 * var(--size-control-small));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-component-medium);
+  cursor: default;
+}
+
+/* The words are in the middle of a row, in both directions. */
+.superui-wheel__option {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--size-control-small);
+  padding-inline: var(--spacing-component-small);
+  scroll-snap-align: center;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.superui-wheel__option[aria-selected='true'] {
+  color: var(--color-text-default);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.superui-wheel__option[aria-disabled='true'] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .superui-wheel__option:hover:not([aria-disabled='true']) {
+    color: var(--color-text-default);
+  }
+}
+
+/* Inside, because the columns are close to each other. */
+.superui-wheel__column:focus {
+  outline: none;
+}
+
+.superui-wheel__column:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}

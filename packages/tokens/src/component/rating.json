@@ -1,0 +1,16 @@
+{
+  "rating": {
+    "icon-size": {
+      "$value": "{size.icon.large}",
+      "$type": "dimension"
+    },
+    "icon-selected": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "icon": {
+      "$value": "{color.icon.empty}",
+      "$type": "color"
+    }
+  }
+}

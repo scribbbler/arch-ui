@@ -1,31 +1,33 @@
-/* Sheet — arch-ui component styles
+/* Sheet — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Panel ─────────────────────────────────────────────────────────────────── */
 
-.arch-sheet {
+.superui-sheet {
   position: fixed;
   z-index: var(--z-semantic-modal);
   inset-inline: 0;
   inset-block-end: 0;
-  background-color: var(--color-background-default);
-  border-start-start-radius: var(--radius-component-lg);
-  border-start-end-radius: var(--radius-component-lg);
-  box-shadow: var(--shadow-deep-above);
-  max-block-size: 85vh;
+  background-color: var(--sheet-bg);
+  color: var(--color-text-default);
+  border-start-start-radius: var(--sheet-radius);
+  border-start-end-radius: var(--sheet-radius);
+  box-shadow: var(--sheet-shadow);
+  max-block-size: var(--size-overlay-max-height);
   display: flex;
   flex-direction: column;
   outline: none;
   overflow: hidden;
-  animation: arch-sheet-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+  animation: superui-sheet-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) backwards;
 }
 
-.arch-sheet:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-sheet:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  /* Inside the edge, because the sheet touches the sides of the window. */
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-@keyframes arch-sheet-enter {
+@keyframes superui-sheet-enter {
   from {
     opacity: 0;
     transform: translateY(100%);
@@ -37,78 +39,209 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-sheet {
+  .superui-sheet {
     animation: none;
   }
 }
 
-/* ─── Handle ────────────────────────────────────────────────────────────────── */
+/* ─── Set heights ───────────────────────────────────────────────────────────── */
 
-.arch-sheet__handle {
-  display: flex;
-  justify-content: center;
-  padding-block: var(--spacing-8);
+.superui-sheet--draggable {
+  transition:
+    block-size var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
+    transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-sheet__handle::after {
+.superui-sheet--height-small {
+  block-size: var(--sheet-height-small);
+}
+
+.superui-sheet--height-medium {
+  block-size: var(--sheet-height-medium);
+}
+
+.superui-sheet--height-large {
+  block-size: var(--sheet-height-large);
+}
+
+/* These two go over the header of the page, past the height where other sheets stop. */
+.superui-sheet--height-xlarge {
+  block-size: var(--sheet-height-xlarge);
+}
+
+.superui-sheet--height-full {
+  block-size: var(--sheet-height-full);
+}
+
+/* A set height, also one of the app's own, can be as high as the screen. */
+.superui-sheet[class*='superui-sheet--height-'] {
+  max-block-size: 100%;
+}
+
+/* Over the whole screen there is no page to see at the corners, and a phone's clock needs room. */
+.superui-sheet--height-full:not(.superui-sheet--dragging) {
+  border-radius: 0;
+}
+
+.superui-sheet--height-full > .superui-sheet__top {
+  padding-block-start: env(safe-area-inset-top);
+}
+
+/* Follows the finger at once. */
+.superui-sheet.superui-sheet--dragging {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-sheet.superui-sheet--draggable {
+    transition: none;
+  }
+}
+
+/* The browser would scroll the page instead. */
+.superui-sheet--draggable .superui-sheet__top {
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.superui-sheet--dragging .superui-sheet__top {
+  cursor: grabbing;
+}
+
+/* ─── Handle ────────────────────────────────────────────────────────────────── */
+
+.superui-sheet__handle {
+  display: flex;
+  justify-content: center;
+  padding-block: var(--spacing-component-small);
+}
+
+.superui-sheet__handle::after {
   content: '';
-  inline-size: var(--spacing-32);
-  block-size: var(--spacing-4);
-  background-color: var(--color-border-subtle);
-  border-radius: var(--radius-component-sm);
+  inline-size: var(--sheet-handle-width);
+  block-size: var(--sheet-handle-height);
+  background-color: var(--sheet-handle);
+  border-radius: var(--radius-component-full);
+}
+
+/* A button that changes the height. The part to press is larger than the line you see. */
+button.superui-sheet__handle {
+  position: relative;
+  inline-size: 100%;
+  margin: 0;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: inherit;
+  touch-action: none;
+  outline: none;
+}
+
+button.superui-sheet__handle::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  /* Down to the title, but not over it. */
+  block-size: calc(100% + var(--spacing-component-xlarge));
+}
+
+button.superui-sheet__handle:hover::after {
+  background-color: currentColor;
+}
+
+button.superui-sheet__handle:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Header ────────────────────────────────────────────────────────────────── */
 
-.arch-sheet__header {
+.superui-sheet__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-start: var(--spacing-24);
-  padding-inline: var(--spacing-24);
+  gap: var(--spacing-component-small);
+  padding-block-start: var(--spacing-component-xlarge);
+  padding-inline: var(--spacing-component-xlarge);
   flex-shrink: 0;
 }
 
-@media (max-width: 599px) {
-  .arch-sheet__header {
-    padding-inline: var(--spacing-16);
+@media (width < 600px) {
+  .superui-sheet__header {
+    padding-inline: var(--sheet-padding);
   }
 }
 
-.arch-sheet__title {
-  font-size: var(--typography-scale-heading-medium-font-size);
-  font-weight: var(--typography-scale-heading-medium-font-weight);
-  line-height: var(--typography-scale-heading-medium-line-height);
+.superui-sheet__title {
+  flex: 1;
+  min-inline-size: 0;
+  outline: none;
+  overflow-wrap: anywhere;
+  font-family: var(--typography-family-heading);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   margin: 0;
 }
 
-/* ─── Close button ──────────────────────────────────────────────────────────── */
-
-.arch-sheet__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-8);
-  background: none;
-  border: none;
-  border-radius: var(--radius-component-sm);
-  color: var(--color-text-subtle);
-  cursor: pointer;
-  line-height: 1;
+.superui-sheet__title:focus-visible {
+  border-radius: var(--radius-component-small);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.arch-sheet__close:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-sheet__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--spacing-component-xsmall);
+}
+
+/* Lines the arrow up with the edge of the content. */
+.superui-sheet .superui-sheet__back {
+  flex-shrink: 0;
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
+
+.superui-sheet__back-icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.superui-sheet__progress {
+  margin-block-start: var(--spacing-component-medium);
+}
+
+/* ─── Close button ──────────────────────────────────────────────────────────── */
+
+.superui-sheet .superui-sheet__close {
+  flex-shrink: 0;
+}
+
+.superui-sheet .superui-sheet__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-sheet__close-icon {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
-.arch-sheet__body {
-  margin-block-start: var(--spacing-8);
-  margin-block-end: var(--spacing-24);
-  padding-inline: var(--spacing-24);
+.superui-sheet__body {
+  /* It scrolls, so it clips. The extra room keeps the focus ring of a field whole. */
+  --superui-sheet-ring-room: calc(var(--border-width-focus) + var(--spacing-focus-offset));
+  margin-block-start: calc(var(--spacing-component-small) - var(--superui-sheet-ring-room));
+  margin-block-end: calc(var(--spacing-component-xlarge) - var(--superui-sheet-ring-room));
+  padding-block: var(--superui-sheet-ring-room);
+  padding-inline: var(--spacing-component-xlarge);
   overflow-y: auto;
   flex: 1;
   color: var(--color-text-default);
@@ -116,8 +249,110 @@
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-@media (max-width: 599px) {
-  .arch-sheet__body {
-    padding-inline: var(--spacing-16);
+.superui-sheet__body:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+@media (width < 600px) {
+  .superui-sheet__body {
+    padding-inline: var(--sheet-padding);
+  }
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────────── */
+
+/* The buttons share the width, and wrap when they don't fit. */
+.superui-sheet__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  padding-block: var(--spacing-component-medium) max(var(--spacing-component-large), env(safe-area-inset-bottom));
+  padding-inline: var(--sheet-padding);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
+}
+
+.superui-sheet__footer > * {
+  flex: 1 1 auto;
+}
+
+@media (width >= 600px) {
+  .superui-sheet .superui-sheet__footer {
+    padding-inline: var(--spacing-component-xlarge);
+  }
+}
+
+/* ─── Wide screens ──────────────────────────────────────────────────────────── */
+/* A panel of its own, without a handle. It outranks the set heights. */
+
+@media (width >= 600px) {
+  .superui-sheet.superui-sheet--wide-center {
+    inset-block: 0;
+    margin: auto;
+    inline-size: calc(100% - 2 * var(--spacing-component-xlarge));
+    max-inline-size: var(--sheet-width-center);
+    block-size: fit-content;
+    max-block-size: var(--size-overlay-max-height);
+    border-radius: var(--sheet-radius);
+    animation-name: superui-sheet-enter-center;
+  }
+
+  .superui-sheet.superui-sheet--wide-side {
+    inset-block: 0;
+    inset-inline: auto 0;
+    inline-size: var(--sheet-width-side);
+    max-inline-size: 100%;
+    block-size: auto;
+    max-block-size: none;
+    border-radius: 0;
+    border-start-start-radius: var(--sheet-radius);
+    border-end-start-radius: var(--sheet-radius);
+    animation-name: superui-sheet-enter-center;
+  }
+
+  .superui-sheet--wide-center .superui-sheet__handle,
+  .superui-sheet--wide-side .superui-sheet__handle {
+    display: none;
+  }
+
+  .superui-sheet--wide-center .superui-sheet__top,
+  .superui-sheet--wide-side .superui-sheet__top {
+    cursor: auto;
+    touch-action: auto;
+    user-select: auto;
+  }
+}
+
+@keyframes superui-sheet-enter-center {
+  from {
+    opacity: 0;
+    transform: translateY(var(--spacing-component-large));
+  }
+}
+
+/* Too short a window to scroll the body alone, so the whole sheet scrolls. */
+@media (max-height: 400px) {
+  .superui-sheet:has(> .superui-sheet__footer) {
+    overflow-y: auto;
+  }
+
+  .superui-sheet:has(> .superui-sheet__footer) > .superui-sheet__body {
+    flex: 1 0 auto;
+    overflow-y: visible;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the edge of the sheet needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-sheet {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
+
+  .superui-sheet__handle::after {
+    background-color: CanvasText;
   }
 }

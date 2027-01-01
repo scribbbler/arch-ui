@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Link } from '@arch-ui/components';
+import { Link } from '@superuikit/components';
 
 const meta = {
   title: 'Navigation/Link',
@@ -25,11 +25,15 @@ export const Inverse: Story = {
   args: { href: '#', variant: 'inverse', children: 'Inverse link' },
   decorators: [
     (Story) => (
-      <div style={{ background: '#1a1a2e', padding: 16 }}>
+      <div style={{ background: 'var(--color-background-inverse)', padding: 16 }}>
         <Story />
       </div>
     ),
   ],
+};
+
+export const AnimatedUnderline: Story = {
+  args: { href: '#', animateUnderline: true, children: 'Point at this link' },
 };
 
 export const External: Story = {

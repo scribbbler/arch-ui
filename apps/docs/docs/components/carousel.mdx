@@ -1,0 +1,307 @@
+---
+sidebar_label: Carousel
+title: "Carousel"
+description: "A carousel is a row of cards or pictures that people move sideways to see more."
+keywords: [slider, slideshow, gallery, horizontal scroll, card row]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Events, LakePhotos, Topics } from '@site/src/samples/carousel';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <Events />
+</Sample>
+
+**Common alternative names**
+
+Slider, slideshow, gallery, card row
+
+## Anatomy
+
+A header with a title, a count and two arrow buttons, and under it the items in one row.
+
+## Usage
+
+People swipe, scroll, or press the arrows.
+
+### Types
+
+| Type | When to use |
+|------|-------------|
+| **Medium** | Cards hold a title and a line or two. Not sure which to pick? Start here. |
+| **Small** | Items are mostly a picture or a short word. |
+| **Large** | Cards hold more to read, or a big picture. |
+| **Full** | Each item deserves full attention, like photos of one product. |
+| **Auto** | Items differ in width, like topics. |
+
+#### Full
+
+<Sample>
+  <LakePhotos title="Photos of the garden" itemSize="full" />
+</Sample>
+
+#### Auto
+
+<Sample>
+  <Topics />
+</Sample>
+
+### When to use
+
+- People browse things that belong together, like photos or events.
+- It's fine if nobody sees the last item.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Compare everything at once | [Grid](/components/grid) or [list](/components/list) |
+| Show steps in an order | [Progress steps](/components/progress-steps) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Start and end** | The arrow that can't go further is gray, and keeps focus. |
+| **Everything fits** | No arrows and no count. The title stays. |
+| **One item** | The same. In a narrow place, it fills the width. |
+
+### Width
+
+More items fit on a wider screen. When the width changes, the first item in view stays first.
+
+### Motion
+
+The row slides to the next items. It jumps for people who ask for less motion.
+
+## Best practices
+
+- **Link to a page with all items.** Many people never reach the end.
+- **Expect a plain row on wide screens.** A short row that fits looks like cards side by side.
+- **Offer another way to find items.** Searching the page in the browser only finds words in items that are in view.
+
+## Accessibility
+
+- **Give the row a name.** People who hear the screen read aloud use it to decide if they want to go in.
+- **Describe each picture** that says something the words don't.
+
+## Examples
+
+What is on this week. Few cards fit on a phone, and more on a wide screen.
+
+### Narrow
+
+<Sample isPhone>
+  <Events count={5} label="Five events this week" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Events itemSize="small" label="All events this week" />
+</Sample>
+
+## Related components
+
+- [Page controls](/components/page-controls): dots that show which page people are on
+- [Card](/components/card): things that belong together, in one box
+- [Grid](/components/grid): puts things in columns
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+How many items fit side by side. The width is that of the carousel, not the window.
+
+| Width | Small | Medium | Large | Full |
+|-------|------|------|------|------|
+| Under 480px | 2 | 1 | 1 | 1 |
+| 480px | 3 | 2 | 1 | 1 |
+| 768px | 4 | 3 | 2 | 1 |
+| 1024px | 6 | 4 | 3 | 1 |
+
+At 320px a small item is about 130px wide. Long words don't fit there.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Items: '.superui-carousel__track',
+    Buttons: '.superui-carousel__controls',
+  }}
+  columns={{
+    'Space between': 'gap',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Count: '.superui-carousel__count',
+  }}
+  columns={{
+    Color: 'color',
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **The row** | Its name and "carousel" |
+| **Each item** | "slide" and its place, like "3 of 8" |
+| **The arrows** | "Previous" and "Next" |
+| **An arrow at the end of the row** | That it is unavailable |
+| **After each move** | What is in view, like "2–4 of 8" |
+| **Items out of view** | Nothing |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Name of the row
+
+Name the row after what is in it.
+
+- Say what the items have in common, in two to four words.
+- Don't write "swipe" or "scroll". The card that peeks in shows it.
+
+| Instead of | Write |
+|------------|-------|
+| Featured | Events this week |
+| Carousel | Photos of the lake |
+| You may also like | Lamps that go with this desk |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | Name of the row for screen readers |
+| `children` | `ReactNode` | | The items |
+| `header` | `ReactNode` | | Shown on the same line as the buttons |
+| `itemSize` | `'small' \| 'medium' \| 'large' \| 'full' \| 'auto'` | `'medium'` | How wide the items are |
+| `index` | `number` | | First item in view, from 0. Controls the row |
+| `defaultIndex` | `number` | `0` | First item in view at the start |
+| `onIndexChange` | `(index: number) => void` | | Runs after the row stops at another item |
+| `labels` | `Partial<CarouselLabels>` | English | Words: `carousel`, `item`, `previous`, `next`, `position`, `showing` |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref<HTMLElement>` | | Points to the root `<section>` |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+A row of cards with a title above it.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Card, CardBody, Carousel, Heading } from '@superuikit/components';
+
+const events = [
+  { name: 'Product demo', time: 'Monday, 6 PM' },
+  { name: 'Design review', time: 'Tuesday, 10 AM' },
+  { name: 'Book club', time: 'Wednesday, 6 PM' },
+  { name: 'Language exchange', time: 'Thursday, 7 PM' },
+  { name: 'Office tour', time: 'Friday, 2 PM' },
+];
+
+export function EventsThisWeek() {
+  return (
+    <Carousel
+      label="Events this week"
+      header={<Heading level={2} size="small">Events this week</Heading>}
+    >
+      {events.map(({ name, time }) => (
+        <Card key={name}>
+          <CardBody>
+            <strong>{name}</strong>
+            <br />
+            {time}
+          </CardBody>
+        </Card>
+      ))}
+    </Carousel>
+  );
+}
+```
+
+### Rules
+
+- Import `Carousel` from `@superuikit/components`.
+- Always set `label`. It is not shown, so also set `header` if people should see a title.
+- Pass one child per item, each with a `key`.
+- Set `index` and `onIndexChange` together to control it. Use `defaultIndex` only to choose where it starts.
+- Never move `index` on a timer.
+- Never put a carousel in a carousel.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Medium | `<Carousel>` |
+| Small | `<Carousel itemSize="small">` |
+| Large | `<Carousel itemSize="large">` |
+| Full | `<Carousel itemSize="full">` |
+| Auto | `<Carousel itemSize="auto">` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the arrows, then to the items in view and the one that peeks in |
+| `Enter`, `Space` | Presses an arrow |
+| `Left arrow`, `Right arrow` | Move the row, if the items hold nothing to focus |
+
+## Accessibility implementation
+
+- The root is a named region with `aria-roledescription="carousel"`. Each item is a group named by its place.
+- The buttons come before the items. At the end of the row, a button gets `aria-disabled` and keeps focus.
+- An item that peeks in moves into view when it gets focus.
+- If the items hold nothing to focus, the row itself takes `Tab`.
+- Items out of view are `inert`. An item with focus never is.
+- The count is a polite live region.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- The last items share one stop. With 8 items and room for 4, `onIndexChange` never goes above 4.
+- Items out of view are `inert`, so the browser's search on the page doesn't find them.
+- Before JavaScript loads, the buttons show even if everything fits.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

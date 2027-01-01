@@ -1,0 +1,8 @@
+{
+  "allow": {
+    "RangeSlider.css | .superui-range-slider__line | block-size | token of another component | var(--slider-track-size)": "The same line and handles as Slider, whose range inputs it uses, so a theme changes both together.",
+    "RangeSlider.css | .superui-range-slider__line | background-color | token of another component | var(--slider-track-bg)": "The same line and handles as Slider, whose range inputs it uses, so a theme changes both together.",
+    "RangeSlider.css | .superui-range-slider__way | margin-inline | token of another component | var(--slider-thumb-size)": "The same line and handles as Slider, whose range inputs it uses, so a theme changes both together.",
+    "RangeSlider.css | .superui-range-slider__fill | background-color | token of another component | var(--slider-fill-bg)": "The same line and handles as Slider, whose range inputs it uses, so a theme changes both together."
+  }
+}

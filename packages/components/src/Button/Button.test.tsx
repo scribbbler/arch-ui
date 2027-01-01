@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeAll } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Button } from './Button';
@@ -62,7 +62,7 @@ describe('Button — rendering', () => {
 
   it('applies fullWidth class when fullWidth is true', () => {
     render(<Button fullWidth>Full</Button>);
-    expect(screen.getByRole('button', { name: 'Full' })).toHaveClass('arch-button--full-width');
+    expect(screen.getByRole('button', { name: 'Full' })).toHaveClass('superui-button--full-width');
   });
 
   it('forwards a ref to the underlying element', () => {
@@ -77,12 +77,12 @@ describe('Button — rendering', () => {
 
 describe('Button — kinds', () => {
   const kinds = [
-    { kind: 'primary', expectedClass: 'arch-button--primary' },
-    { kind: 'secondary', expectedClass: 'arch-button--secondary' },
-    { kind: 'tertiary', expectedClass: 'arch-button--tertiary' },
-    { kind: 'dangerPrimary', expectedClass: 'arch-button--danger-primary' },
-    { kind: 'dangerSecondary', expectedClass: 'arch-button--danger-secondary' },
-    { kind: 'dangerTertiary', expectedClass: 'arch-button--danger-tertiary' },
+    { kind: 'primary', expectedClass: 'superui-button--primary' },
+    { kind: 'secondary', expectedClass: 'superui-button--secondary' },
+    { kind: 'tertiary', expectedClass: 'superui-button--tertiary' },
+    { kind: 'dangerPrimary', expectedClass: 'superui-button--danger-primary' },
+    { kind: 'dangerSecondary', expectedClass: 'superui-button--danger-secondary' },
+    { kind: 'dangerTertiary', expectedClass: 'superui-button--danger-tertiary' },
   ] as const;
 
   kinds.forEach(({ kind, expectedClass }) => {
@@ -95,7 +95,7 @@ describe('Button — kinds', () => {
 
   it('defaults to kind="primary"', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('arch-button--primary');
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--primary');
   });
 });
 
@@ -103,10 +103,10 @@ describe('Button — kinds', () => {
 
 describe('Button — sizes', () => {
   const sizes = [
-    { size: 'mini', expectedClass: 'arch-button--mini' },
-    { size: 'compact', expectedClass: 'arch-button--compact' },
-    { size: 'default', expectedClass: 'arch-button--default' },
-    { size: 'large', expectedClass: 'arch-button--large' },
+    { size: 'xsmall', expectedClass: 'superui-button--xsmall' },
+    { size: 'small', expectedClass: 'superui-button--small' },
+    { size: 'medium', expectedClass: 'superui-button--medium' },
+    { size: 'large', expectedClass: 'superui-button--large' },
   ] as const;
 
   sizes.forEach(({ size, expectedClass }) => {
@@ -117,9 +117,9 @@ describe('Button — sizes', () => {
     });
   });
 
-  it('defaults to size="default"', () => {
+  it('defaults to size="medium"', () => {
     render(<Button>Default</Button>);
-    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('arch-button--default');
+    expect(screen.getByRole('button', { name: 'Default' })).toHaveClass('superui-button--medium');
   });
 });
 
@@ -180,12 +180,107 @@ describe('Button — disabled state', () => {
   });
 });
 
+describe('Button — disabled link', () => {
+  it.each([{ disabled: true }, { isLoading: true }])('cannot be followed with %o', (props) => {
+    render(
+      <Button as="a" href="/classes" {...props}>
+        See classes
+      </Button>
+    );
+    const link = screen.getByRole('link', { name: 'See classes' });
+    expect(link).not.toHaveAttribute('href');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it('stays in the tab order, and Enter does nothing', async () => {
+    const user = userEvent.setup();
+    const handler = vi.fn();
+    render(
+      <Button as="a" href="/classes" disabled onClick={handler}>
+        See classes
+      </Button>
+    );
+    await user.tab();
+    expect(screen.getByRole('link')).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  it('gets its address back when it is enabled', () => {
+    const { rerender } = render(<Button as="a" href="/classes" disabled>See classes</Button>);
+    rerender(<Button as="a" href="/classes">See classes</Button>);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('href', '/classes');
+    expect(link).not.toHaveAttribute('role');
+    expect(link).not.toHaveAttribute('tabindex');
+    expect(link).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('stops the click of a router link, which keeps its address', () => {
+    const follow = vi.fn();
+    /* Router links move only if nothing prevented the click. */
+    const RouterLink = ({ to, onClick, ...rest }: { to: string; onClick?: React.MouseEventHandler }) => (
+      <a
+        {...rest}
+        href={to}
+        onClick={(event) => {
+          onClick?.(event);
+          if (!event.defaultPrevented) follow(to);
+          event.preventDefault();
+        }}
+      />
+    );
+    const { rerender } = render(<Button as={RouterLink} to="/classes" disabled>See classes</Button>);
+    const link = screen.getByRole('link');
+    expect(link).toHaveAttribute('aria-disabled', 'true');
+    fireEvent.click(link);
+    expect(follow).not.toHaveBeenCalled();
+    rerender(<Button as={RouterLink} to="/classes">See classes</Button>);
+    fireEvent.click(link);
+    expect(follow).toHaveBeenCalledWith('/classes');
+  });
+
+  it('passes axe', async () => {
+    const { container } = render(<Button as="a" href="/classes" disabled>See classes</Button>);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
 /* ─── Loading state ──────────────────────────────────────────────────────────── */
 
 describe('Button — loading state', () => {
-  it('disables the button when loading', () => {
-    render(<Button isLoading>Save</Button>);
+  it('is disabled when loading, and keeps the focus', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<Button>Save</Button>);
+    await user.tab();
+    rerender(<Button isLoading>Save</Button>);
+    const button = screen.getByRole('button');
+    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).toHaveFocus();
+    rerender(<Button>Save</Button>);
+    expect(button).toHaveFocus();
+    expect(button).not.toHaveAttribute('aria-disabled');
+  });
+
+  it('takes the focus away when it is disabled too', () => {
+    render(<Button isLoading disabled>Save</Button>);
     expect(screen.getByRole('button')).toBeDisabled();
+  });
+
+  it('sends no form a second time while loading', async () => {
+    const user = userEvent.setup();
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault());
+    render(
+      <form onSubmit={onSubmit}>
+        <input aria-label="Name" />
+        <Button type="submit" isLoading>Save</Button>
+      </form>
+    );
+    await user.type(screen.getByRole('textbox'), 'Ada{Enter}');
+    screen.getByRole('button').focus();
+    await user.keyboard('{Enter} ');
+    screen.getByRole('button').click();
+    expect(onSubmit).not.toHaveBeenCalled();
   });
 
   it('sets aria-busy when loading', () => {
@@ -204,13 +299,13 @@ describe('Button — loading state', () => {
 
   it('applies the loading class when loading', () => {
     render(<Button isLoading>Save</Button>);
-    expect(screen.getByRole('button')).toHaveClass('arch-button--loading');
+    expect(screen.getByRole('button')).toHaveClass('superui-button--loading');
   });
 
   it('renders the spinner element when loading', () => {
     render(<Button isLoading>Save</Button>);
     expect(
-      screen.getByRole('button').querySelector('.arch-button__spinner')
+      screen.getByRole('button').querySelector('.superui-button__spinner')
     ).toBeInTheDocument();
   });
 });

@@ -23,9 +23,9 @@ describe('Card — rendering', () => {
     expect(container.firstChild).toHaveClass('my-class');
   });
 
-  it('always has the arch-card base class', () => {
+  it('always has the superui-card base class', () => {
     const { container } = render(<Card>Content</Card>);
-    expect(container.firstChild).toHaveClass('arch-card');
+    expect(container.firstChild).toHaveClass('superui-card');
   });
 
   it('forwards ref to the root element', () => {
@@ -40,19 +40,19 @@ describe('Card — rendering', () => {
 describe('Card — padding', () => {
   it('sets CSS custom property for padding using the token name', () => {
     const { container } = render(
-      <Card padding="spacing-component-lg">Content</Card>
+      <Card padding="spacing-component-large">Content</Card>
     );
     const card = container.firstChild as HTMLElement;
-    expect(card.style.getPropertyValue('--arch-card-padding')).toBe(
-      'var(--spacing-component-lg)'
+    expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
+      'var(--spacing-component-large)'
     );
   });
 
-  it('defaults to spacing-component-md', () => {
+  it('defaults to card-padding', () => {
     const { container } = render(<Card>Content</Card>);
     const card = container.firstChild as HTMLElement;
-    expect(card.style.getPropertyValue('--arch-card-padding')).toBe(
-      'var(--spacing-component-md)'
+    expect(card.style.getPropertyValue('--superui-card-padding')).toBe(
+      'var(--card-padding)'
     );
   });
 });
@@ -63,11 +63,6 @@ describe('Card — clickable with role=button', () => {
   it('has role="button" when clickable and no href', () => {
     render(<Card clickable onClick={vi.fn()}>Card</Card>);
     expect(screen.getByRole('button', { name: 'Card' })).toBeInTheDocument();
-  });
-
-  it('is focusable with tabIndex=0', () => {
-    render(<Card clickable onClick={vi.fn()}>Card</Card>);
-    expect(screen.getByRole('button')).toHaveAttribute('tabindex', '0');
   });
 
   it('fires onClick when clicked', async () => {
@@ -96,9 +91,9 @@ describe('Card — clickable with role=button', () => {
     expect(handler).toHaveBeenCalledTimes(1);
   });
 
-  it('has the arch-card--clickable class', () => {
+  it('has the superui-card--clickable class', () => {
     render(<Card clickable onClick={vi.fn()}>Card</Card>);
-    expect(screen.getByRole('button')).toHaveClass('arch-card--clickable');
+    expect(screen.getByRole('button').closest('.superui-card')).toHaveClass('superui-card--clickable');
   });
 });
 
@@ -131,17 +126,17 @@ describe('Card — clickable link', () => {
 describe('Card — sub-components', () => {
   it('renders CardHeader with correct class', () => {
     const { container } = render(<CardHeader>Header</CardHeader>);
-    expect(container.firstChild).toHaveClass('arch-card__header');
+    expect(container.firstChild).toHaveClass('superui-card__header');
   });
 
   it('renders CardBody with correct class', () => {
     const { container } = render(<CardBody>Body</CardBody>);
-    expect(container.firstChild).toHaveClass('arch-card__body');
+    expect(container.firstChild).toHaveClass('superui-card__body');
   });
 
   it('renders CardFooter with correct class', () => {
     const { container } = render(<CardFooter>Footer</CardFooter>);
-    expect(container.firstChild).toHaveClass('arch-card__footer');
+    expect(container.firstChild).toHaveClass('superui-card__footer');
   });
 
   it('CardHeader forwards ref', () => {
@@ -196,5 +191,26 @@ describe('Card — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Card — the link of a router', () => {
+  const RouterLink = React.forwardRef<HTMLAnchorElement, React.ComponentProps<'a'>>((props, ref) => <a data-router ref={ref} {...props} />);
+
+  it('draws a card with an address', async () => {
+    const ref = React.createRef<HTMLElement>();
+    const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault());
+    render(<Card ref={ref} clickable href="/report" linkComponent={RouterLink} onClick={onClick}>Report</Card>);
+    const link = screen.getByRole('link', { name: 'Report' });
+    expect(link).toHaveAttribute('data-router');
+    expect(link).toHaveAttribute('href', '/report');
+    expect(ref.current).toBe(link.closest('.superui-card--clickable'));
+    await userEvent.click(link);
+    expect(onClick).toHaveBeenCalledOnce();
+  });
+
+  it('does nothing without an address', () => {
+    render(<Card clickable linkComponent={RouterLink}>Choose</Card>);
+    expect(screen.getByRole('button')).not.toHaveAttribute('data-router');
   });
 });

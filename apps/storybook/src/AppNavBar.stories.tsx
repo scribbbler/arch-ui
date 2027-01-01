@@ -1,8 +1,10 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { AppNavBar } from '@arch-ui/components';
-
-const PlaceholderIcon = () => <span aria-hidden="true">●</span>;
+import { AppNavBar, Button } from '@superuikit/components';
+import { DashboardIcon } from '@superuikit/icons/DashboardIcon';
+import { DeployedCodeIcon } from '@superuikit/icons/DeployedCodeIcon';
+import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
+import { GroupIcon } from '@superuikit/icons/GroupIcon';
 
 const meta = {
   title: 'Navigation/AppNavBar',
@@ -16,37 +18,78 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const person = {
+  name: 'Ada Reed',
+  items: [{ label: 'Your account' }, { label: 'Sign out' }],
+};
+
 export const Default: Story = {
   args: {
-    title: 'My Application',
+    title: 'Workspace',
+    hasPhoneMenu: true,
     items: [
       { label: 'Home', href: '#', active: true },
-      { label: 'Dashboard', href: '#' },
-      { label: 'Settings', href: '#' },
+      { label: 'Files', href: '#files' },
+      { label: 'Team', href: '#team' },
     ],
-    userInfo: <span>John Doe</span>,
+    person,
   },
 };
 
 export const WithLogo: Story = {
   args: {
-    logo: <PlaceholderIcon />,
-    title: 'Acme Corp',
+    logo: <DeployedCodeIcon />,
+    title: 'Workspace',
+    hasPhoneMenu: true,
     items: [
-      { label: 'Home', href: '#', active: true },
-      { label: 'Products', href: '#' },
+      { label: 'Product', href: '#', active: true },
+      { label: 'Pricing', href: '#pricing' },
     ],
+    userInfo: <Button size="small">Sign in</Button>,
   },
 };
 
 export const WithActiveItem: Story = {
   args: {
-    title: 'App',
+    title: 'Workspace',
+    hasPhoneMenu: true,
     items: [
-      { label: 'Home', href: '#' },
-      { label: 'Dashboard', href: '#', active: true, icon: <PlaceholderIcon /> },
-      { label: 'Reports', href: '#' },
+      { label: 'Overview', href: '#', active: true, icon: <DashboardIcon size={20} />, activeIcon: <DashboardIcon filled size={20} /> },
+      { label: 'Files', href: '#files', icon: <DescriptionIcon size={20} />, activeIcon: <DescriptionIcon filled size={20} /> },
+      { label: 'Team', href: '#team', icon: <GroupIcon size={20} />, activeIcon: <GroupIcon filled size={20} /> },
     ],
-    userInfo: <span>Jane</span>,
   },
+};
+
+export const WithMenus: Story = {
+  /* As wide as the window, because an app has its bar over the whole page. */
+  decorators: [
+    (Story) => (
+      <div style={{ inlineSize: 'min(960px, 100vw - 48px)', marginInlineStart: 'calc((100% - min(960px, 100vw - 48px)) / 2)' }}>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    logo: <DeployedCodeIcon />,
+    title: 'Workspace',
+    hasPhoneMenu: true,
+    items: [
+      { label: 'Home', href: '#', active: true },
+      {
+        label: 'Finance',
+        items: [
+          { label: 'Invoices', href: '#invoices', description: 'Sent, paid and overdue' },
+          { label: 'Reports', href: '#reports', description: 'Sales for every month' },
+        ],
+      },
+      { label: 'Team', href: '#team' },
+    ],
+    person: { name: 'Ada Reed', description: 'Design team', items: [{ label: 'Your orders' }, { label: 'Sign out' }] },
+  },
+};
+
+/** The items don't fit beside the name of the person, so they go into the menu on any screen. */
+export const LittleRoom: Story = {
+  args: WithMenus.args,
 };

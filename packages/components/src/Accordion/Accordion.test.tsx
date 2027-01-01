@@ -29,10 +29,13 @@ describe('Accordion — rendering', () => {
     expect(buttons).toHaveLength(3);
   });
 
-  it('renders panels with role="region"', () => {
+  it('makes only open panels a region', async () => {
+    const user = userEvent.setup();
     render(<Accordion items={items} />);
-    const regions = screen.getAllByRole('region');
-    expect(regions).toHaveLength(3);
+    expect(screen.queryAllByRole('region')).toHaveLength(0);
+    await user.click(screen.getByRole('button', { name: 'Section Two' }));
+    expect(screen.getAllByRole('region')).toHaveLength(1);
+    expect(screen.getByRole('region', { name: 'Section Two' })).toBeInTheDocument();
   });
 
   it('applies custom className', () => {
@@ -130,16 +133,16 @@ describe('Accordion — aria-expanded', () => {
   it('aria-controls points to the panel id', () => {
     render(<Accordion items={items} />);
     const buttons = screen.getAllByRole('button');
-    const regions = screen.getAllByRole('region');
     buttons.forEach((btn, i) => {
-      const controlsId = btn.getAttribute('aria-controls');
-      expect(controlsId).toBeTruthy();
-      expect(regions[i].id).toBe(controlsId);
+      const panel = document.getElementById(btn.getAttribute('aria-controls') as string);
+      expect(panel).toHaveClass('superui-accordion__panel');
+      expect(panel).toHaveTextContent(['Content one', 'Content two', 'Content three'][i]);
     });
   });
 
-  it('panel aria-labelledby points to the trigger button id', () => {
-    render(<Accordion items={items} />);
+  it('panel aria-labelledby points to the trigger button id', async () => {
+    render(<Accordion items={items} allowMultiple />);
+    for (const button of screen.getAllByRole('button')) await userEvent.click(button);
     const buttons = screen.getAllByRole('button');
     const regions = screen.getAllByRole('region');
     regions.forEach((region, i) => {
@@ -240,3 +243,60 @@ describe('Accordion — accessibility', () => {
 
 /* ─── Suppress unused import warning ─────────────────────────────────────────── */
 void vi;
+
+/* ─── Names ──────────────────────────────────────────────────────────────────── */
+
+describe('Accordion — names', () => {
+  it('names each header and panel with its title, open or closed', () => {
+    render(<Accordion items={items} defaultExpanded={[0]} />);
+    items.forEach(({ title }) => {
+      expect(screen.getByRole('button', { name: title })).toBeInTheDocument();
+    });
+    expect(screen.getByRole('region', { name: items[0].title })).toBeInTheDocument();
+  });
+});
+
+describe('Accordion — kept by the app', () => {
+  const App = ({ onChange, allowMultiple }: { onChange?: (open: string[]) => void; allowMultiple?: boolean }) => {
+    const [open, setOpen] = React.useState<Array<number | string>>([]);
+    return (
+      <>
+        <button onClick={() => setOpen([0, 1, 2])}>Open all</button>
+        <Accordion items={items} allowMultiple={allowMultiple} expanded={open} onChange={(next) => { setOpen(next); onChange?.(next); }} />
+      </>
+    );
+  };
+  const open = () => screen.getAllByRole('button').filter((b) => b.getAttribute('aria-expanded') === 'true').map((b) => b.textContent);
+
+  it('opens and closes sections from outside, and still by a press', async () => {
+    const onChange = vi.fn();
+    render(<App allowMultiple onChange={onChange} />);
+    await userEvent.click(screen.getByText('Open all'));
+    expect(open()).toEqual(['Section One', 'Section Two', 'Section Three']);
+    expect(onChange).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('button', { name: 'Section Two' }));
+    expect(open()).toEqual(['Section One', 'Section Three']);
+    expect(onChange).toHaveBeenLastCalledWith(['0', '2']);
+  });
+
+  it('changes nothing when the app says no', async () => {
+    const onChange = vi.fn();
+    render(<Accordion items={items} expanded={[0]} onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Section Two' }));
+    expect(onChange).toHaveBeenCalledWith(['1']);
+    expect(open()).toEqual(['Section One']);
+  });
+
+  it('calls onChange once for each press, also in strict mode', async () => {
+    const onChange = vi.fn();
+    render(<React.StrictMode><Accordion items={items} onChange={onChange} /></React.StrictMode>);
+    await userEvent.click(screen.getByRole('button', { name: 'Section Two' }));
+    expect(onChange).toHaveBeenCalledTimes(1);
+  });
+
+  it('puts the arrow before the title without changing what is read', () => {
+    const { container } = render(<Accordion items={items} arrowPlacement="start" />);
+    expect(container.firstChild).toHaveClass('superui-accordion--arrow-start');
+    expect(screen.getByRole('button', { name: 'Section One' })).toBeInTheDocument();
+  });
+});

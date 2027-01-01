@@ -1,11 +1,11 @@
-/* List — arch-ui component styles
+/* List — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web list.
-   Matches Base Web ListItem pattern: artwork | content | endEnhancer */
+   Visual design for list.
+   ListItem pattern: artwork | content | endEnhancer */
 
 /* ─── List container ─────────────────────────────────────────────────────────── */
 
-.arch-list {
+.superui-list {
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -18,135 +18,371 @@
   list-style-type: none;
 }
 
-.arch-list--bullet {
+.superui-list--bullet {
   list-style-type: disc;
-  padding-inline-start: var(--spacing-16);
+  padding-inline-start: var(--list-padding-x);
 }
 
-.arch-list--number {
+.superui-list--number {
   list-style-type: decimal;
-  padding-inline-start: var(--spacing-16);
+  padding-inline-start: var(--list-padding-x);
 }
 
-.arch-list--none {
+.superui-list--none {
   list-style-type: none;
 }
 
 /* ─── ListItem ───────────────────────────────────────────────────────────────── */
 
-.arch-list-item {
+.superui-list-item {
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: var(--spacing-48);
-  background-color: var(--color-background-default);
+  min-height: var(--list-row-height);
   list-style: none;
   overflow: hidden;
 }
 
-/* ─── ListItem shapes ────────────────────────────────────────────────────────── */
+/* ─── ListItem with a number or a bullet ─────────────────────────────────────── */
+/* A flex row has no marker of its own. This one takes the same room in every row, up to 99, so the
+   words line up. */
 
-.arch-list-item--round {
-  border-radius: var(--radius-xl);
+:is(.superui-list--number, .superui-list--bullet) > .superui-list-item:not(.superui-list-item--loading) {
+  counter-increment: list-item;
+  inline-size: auto;
+  margin-inline-start: calc(-1 * var(--list-padding-x));
+}
+
+:is(.superui-list--number, .superui-list--bullet) > .superui-list-item:not(.superui-list-item--loading)::before {
+  content: '•';
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-inline-size: var(--size-icon-xlarge);
+  padding-inline-end: var(--spacing-component-small);
+  text-align: end;
+}
+
+.superui-list.superui-list--number > .superui-list-item:not(.superui-list-item--loading)::before {
+  content: counter(list-item) '.';
+  font-variant-numeric: tabular-nums;
 }
 
 /* ─── ListItem interactive ───────────────────────────────────────────────────── */
 
-.arch-list-item--interactive {
+.superui-list-item--interactive {
+  position: relative;
+  isolation: isolate;
   cursor: pointer;
+}
+
+@media (hover: hover) {
+  .superui-list-item--interactive:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-list-item--interactive:active {
+  background-color: var(--color-background-active);
+}
+
+/* A button that covers the row, under its content, so the row can be used with a
+   keyboard and controls in the row still work. */
+.superui-list-item__action {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
   background: none;
   border: none;
-  width: 100%;
-  text-align: start;
-  font: inherit;
-  color: inherit;
-  padding: 0;
-  box-shadow: none;
+  border-radius: inherit;
+  cursor: pointer;
 }
 
-.arch-list-item--interactive:hover {
-  background-color: var(--color-background-subtle);
+.superui-list-item--interactive > :not(.superui-list-item__action) {
+  position: relative;
 }
 
-.arch-list-item--interactive:focus-visible {
-  box-shadow: inset 0 0 0 var(--spacing-2) var(--color-border-focus);
-  outline: none;
+/* On top, so the content's divider doesn't cut the ring. Clicks pass through. */
+.superui-list-item__action:focus-visible {
+  z-index: var(--z-semantic-raised);
+  pointer-events: none;
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* ─── Link rows ──────────────────────────────────────────────────────────────── */
+/* Clicks fall through the content to the link under it, except on other controls. */
+
+.superui-list-item--link > :not(.superui-list-item__action) {
+  pointer-events: none;
+}
+
+.superui-list-item--link > :not(.superui-list-item__action) :is(a, button, input, select, textarea, label, summary, [tabindex]) {
+  pointer-events: auto;
+}
+
+/* ─── Choice rows ────────────────────────────────────────────────────────────── */
+/* The label covers the row, under the control and what is at the end. */
+
+.superui-list-item--choice .superui-list-item__content {
+  cursor: inherit;
+}
+
+.superui-list-item--choice .superui-list-item__content::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.superui-list-item--choice {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The label's cover belongs to the whole row. */
+.superui-list-item--choice > .superui-list-item__body {
+  position: static;
+}
+
+/* A RadioGroup is as narrow as its content. Rows need the full width, so the controls line up
+   at the edge. */
+:has(> .superui-list > .superui-list-item--choice) {
+  align-self: stretch;
+}
+
+.superui-list-item__control {
+  flex-shrink: 0;
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-list-item--choice .superui-list-item__end-enhancer {
+  z-index: var(--z-semantic-raised);
+}
+
+/* A checkbox takes the same room as an icon, so the text of all rows lines up. */
+.superui-list-item__control:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--list-picture-width);
+}
+
+/* In the middle of a row with one or two lines. A taller row grows below it, so it stays at the
+   place it has in the other rows, beside the first lines. */
+.superui-list-item__artwork,
+.superui-list-item__control:first-child {
+  align-self: stretch;
+  min-block-size: min-content;
+  max-block-size: calc(var(--list-row-height) + var(--spacing-component-medium));
+}
+
+.superui-list-item--sublist > :is(.superui-list-item__artwork, .superui-list-item__control:first-child) {
+  max-block-size: calc(var(--list-row-height-compact) + var(--spacing-component-small));
+}
+
+.superui-list-item__control:last-child {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-inline-end: var(--list-padding-x);
+  border-block-end: var(--border-width-default) solid var(--list-divider);
+}
+
+/* ─── Disabled rows ──────────────────────────────────────────────────────────── */
+
+.superui-list-item--disabled,
+.superui-list-item--disabled .superui-list-item__artwork,
+.superui-list-item--disabled .superui-list-item__end-enhancer,
+.superui-list-item--disabled .superui-list-item__end-enhancer > svg,
+.superui-list-item--disabled .superui-list-item-label :is(
+  .superui-list-item-label__content,
+  .superui-list-item-label__description
+) {
+  position: relative;
+  color: var(--color-text-disabled);
+}
+
+.superui-list-item--disabled,
+.superui-list-item--disabled .superui-list-item__action {
+  cursor: not-allowed;
+}
+
+/* ─── Loading rows ───────────────────────────────────────────────────────────── */
+
+.superui-list-item .superui-list-item__artwork-placeholder {
+  flex-shrink: 0;
+  inline-size: var(--size-media-small);
+  block-size: var(--size-media-small);
+  /* In the middle of the room for a picture, so the text doesn't jump when it arrives. */
+  margin-inline: calc((var(--list-picture-width) - var(--size-media-small)) / 2);
+}
+
+.superui-list-item__text-placeholder {
+  display: grid;
+  /* As tall as a label with two lines. */
+  gap: var(--spacing-component-medium);
+  inline-size: 100%;
+  padding-block: var(--list-padding-y);
+}
+
+.superui-list-item__text-placeholder .superui-list-item__description-placeholder {
+  inline-size: 60%;
 }
 
 /* ─── Artwork ────────────────────────────────────────────────────────────────── */
 
-.arch-list-item__artwork {
+.superui-list-item__artwork {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-sizing: border-box;
+  /* Icons and small pictures sit in the middle, so the text of all rows lines up. A large picture
+     makes the room wider. */
+  min-inline-size: var(--list-picture-width);
+  padding-inline: var(--spacing-component-medium);
   color: var(--color-text-default);
 }
 
-/* Small artwork (<=36px) centered in scale1600 (48px) container */
-.arch-list-item__artwork--small {
-  width: var(--spacing-48);
-  justify-content: center;
+/* A checkbox has its own room, so an icon after it only adds its own width. */
+.superui-list-item__control:first-child + .superui-list-item__artwork {
+  min-inline-size: 0;
+  padding-inline-start: 0;
 }
 
-/* Larger artwork gets padding on sides */
-.arch-list-item__artwork--medium,
-.arch-list-item__artwork--large {
-  padding-inline-start: var(--spacing-16);
-  padding-inline-end: var(--spacing-16);
-}
-
-.arch-list-item__artwork--round {
-  border-radius: var(--radius-full);
+.superui-list-item__artwork.superui-list-item__artwork--round > * {
+  border-radius: var(--radius-component-full);
   overflow: hidden;
 }
 
-.arch-list-item__artwork svg {
-  width: 100%;
-  height: 100%;
+/* artworkSize sets the size of an SVG. Without it, an SVG keeps its own size. */
+.superui-list-item__artwork svg:not([width]) {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
-/* ─── Content ────────────────────────────────────────────────────────────────── */
+.superui-list-item__artwork > svg:not([width]),
+.superui-list-item__artwork.superui-list-item__artwork--medium > svg {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
 
-.arch-list-item__content {
+.superui-list-item__artwork.superui-list-item__artwork--small > svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-list-item__artwork.superui-list-item__artwork--large > svg {
+  inline-size: var(--size-media-small);
+  block-size: var(--size-media-small);
+}
+
+/* ─── Text and what is at the end ────────────────────────────────────────────── */
+
+/* One line under both, to the edge of the row. */
+.superui-list-item__body {
   display: flex;
+  /* Buttons go below the text before they squeeze it. */
+  flex-wrap: wrap;
   align-items: center;
-  flex-grow: 1;
-  min-width: 0;
-  min-height: var(--spacing-48);
-  justify-content: space-between;
-  border-block-end: var(--border-width-default) solid var(--color-border-subtle);
-  padding-inline-end: var(--spacing-16);
-  margin-inline-start: var(--spacing-16);
+  align-self: stretch;
+  flex: 1;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  /* With the same space off the content, this only shows below something that moved down. */
+  padding-block: var(--spacing-component-small);
+  border-block-end: var(--border-width-default) solid var(--list-divider);
+  margin-inline-start: var(--list-padding-x);
 }
 
-.arch-list-item:last-child .arch-list-item__content {
+:is(.superui-list-item__artwork, .superui-list-item__artwork-placeholder, .superui-list-item__control:first-child) + .superui-list-item__body {
+  margin-inline-start: 0;
+}
+
+.superui-list-item:last-child > :is(.superui-list-item__body, .superui-list-item__control) {
   border-block-end: none;
 }
 
-.arch-list-item--sublist .arch-list-item__content {
-  min-height: auto;
+.superui-list-item__content {
+  display: flex;
+  align-items: center;
+  /* In a narrow row, something short stays beside the text: only what takes more than half goes below. */
+  flex: 1 1 min(var(--list-text-width-min), 50%);
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: var(--list-row-height);
+  margin-block: calc(-1 * var(--spacing-component-small));
+  justify-content: space-between;
+  padding-inline-end: var(--list-padding-x);
+}
+
+/* Two buttons with words take half of a narrow row, so they go below the text sooner. Buttons with
+   only an icon stay beside it. */
+.superui-list-item__body:has(
+  .superui-list-item__end-enhancer
+    .superui-button:not(.superui-button--shape-square, .superui-button--shape-circle)
+    ~ .superui-button:not(.superui-button--shape-square, .superui-button--shape-circle)
+) .superui-list-item__content {
+  flex-basis: var(--list-text-width-min-actions);
+}
+
+/* ─── Compact rows ───────────────────────────────────────────────────────────── */
+
+.superui-list-item--sublist,
+.superui-list-item--sublist .superui-list-item__content {
+  min-height: var(--list-row-height-compact);
+}
+
+.superui-list-item--sublist .superui-list-item__body {
+  padding-block: var(--spacing-component-xsmall);
+}
+
+.superui-list-item--sublist .superui-list-item__content {
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
 }
 
 /* ─── End enhancer ───────────────────────────────────────────────────────────── */
 
-.arch-list-item__end-enhancer {
+.superui-list-item__end-enhancer {
   display: flex;
   align-items: center;
+  gap: var(--spacing-component-small);
   flex-shrink: 0;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  padding-block: var(--spacing-component-xsmall);
+  padding-inline-end: var(--list-padding-x);
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-list-item__end-enhancer > svg {
+  color: var(--color-icon-subtle);
+}
+
+.superui-list-item--sublist .superui-list-item__end-enhancer {
+  padding-block: var(--spacing-inline-xsmall);
+}
+
+/* Two lines at the end, such as a price and how it was paid. */
+.superui-list-item__end-enhancer .superui-list-item-label {
+  align-items: flex-end;
+  /* The row has the space already. */
+  padding-block: 0;
+  text-align: end;
 }
 
 /* ─── ListItemLabel ──────────────────────────────────────────────────────────── */
 
-.arch-list-item-label {
+.superui-list-item-label {
   display: flex;
   flex-direction: column;
-  padding-block: var(--spacing-12);
+  gap: var(--spacing-component-xsmall);
+  padding-block: var(--list-padding-y);
 }
 
-.arch-list-item-label__content {
+.superui-list-item-label__content {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
   line-height: var(--typography-scale-label-medium-line-height);
@@ -154,86 +390,80 @@
   margin: 0;
 }
 
-.arch-list-item-label__description {
+.superui-list-item-label__description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  color: var(--color-text-default);
+  color: var(--color-text-subtle);
   margin: 0;
 }
 
-.arch-list-item-label--sublist .arch-list-item-label__content {
-  font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-scale-label-medium-font-weight);
-  margin-block: var(--spacing-12);
+:is(.superui-list-item--sublist .superui-list-item-label, .superui-list-item-label--sublist) {
+  gap: 0;
+  padding-block: var(--spacing-component-small);
 }
 
 /* ─── ListHeading ────────────────────────────────────────────────────────────── */
 
-.arch-list-heading {
+.superui-list-heading {
   display: flex;
-  align-items: center;
+  /* A link at the end is on the last line of the heading. */
+  align-items: last baseline;
   width: 100%;
-  background-color: var(--color-background-default);
   overflow: hidden;
-  min-height: var(--spacing-48);
+  min-height: var(--list-row-height);
   list-style: none;
 }
 
-.arch-list-heading__start {
+.superui-list-heading__start {
   display: flex;
   flex-direction: column;
+  /* Takes the room that is left, so what is at the end isn't cut. */
   flex-grow: 1;
-  width: 100%;
-  min-width: 0;
-  padding-block-start: var(--spacing-16);
-  padding-block-end: var(--spacing-8);
-  padding-inline-end: var(--spacing-16);
-  margin-inline-start: var(--spacing-16);
+  flex-basis: 0;
+  min-inline-size: 40%;
+  padding-block-start: var(--spacing-component-large);
+  padding-block-end: var(--spacing-component-small);
+  padding-inline-end: var(--list-padding-x);
+  margin-inline-start: var(--list-padding-x);
 }
 
-.arch-list-heading__heading {
+.superui-list-heading__heading {
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
   line-height: var(--typography-scale-heading-xsmall-line-height);
   color: var(--color-text-default);
   margin: 0;
-  margin-inline-end: var(--spacing-16);
+  margin-inline-end: var(--spacing-component-large);
 }
 
-.arch-list-heading__heading--clamp {
+.superui-list-heading__heading--clamp {
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.arch-list-heading__subheading {
+.superui-list-heading__subheading {
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-subtle);
   margin: 0;
-  margin-inline-end: var(--spacing-16);
+  margin-inline-end: var(--spacing-component-large);
 }
 
-.arch-list-heading__subheading--clamp {
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.arch-list-heading__end {
+.superui-list-heading__end {
   display: flex;
   flex-direction: column;
   align-items: flex-end;
+  padding-block-end: var(--spacing-component-small);
+  margin-inline-end: var(--list-padding-x);
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  /* Not cut, or the focus ring of a button or link here would be. Long words wrap. */
+  overflow-wrap: anywhere;
 }
 
-.arch-list-heading__end-description {
+.superui-list-heading__end-description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);
   margin: 0;
@@ -244,23 +474,37 @@
 
 /* ─── DescriptionList ────────────────────────────────────────────────────────── */
 
-.arch-description-list {
+.superui-description-list {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: var(--spacing-4) var(--spacing-16);
+  gap: var(--spacing-control-gap-small) var(--spacing-component-large);
   margin: 0;
   padding: 0;
   color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
 }
 
-.arch-description-term {
-  font-weight: var(--typography-weight-medium);
+.superui-description-term {
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-subtle);
   margin: 0;
 }
 
-.arch-description-detail {
+.superui-description-detail {
   margin-inline-start: 0;
   color: var(--color-text-default);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-list-item--disabled,
+  .superui-list-item--disabled .superui-list-item__artwork,
+  .superui-list-item--disabled .superui-list-item__end-enhancer,
+  .superui-list-item--disabled .superui-list-item-label :is(
+    .superui-list-item-label__content,
+    .superui-list-item-label__description
+  ) {
+    color: GrayText;
+  }
 }

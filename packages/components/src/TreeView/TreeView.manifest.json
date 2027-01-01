@@ -5,20 +5,42 @@
   "status": "stable",
   "accessibility": {
     "role": "tree",
-    "keyboardInteraction": ["Enter", "Space"],
-    "ariaAttributes": ["role", "aria-expanded", "aria-selected"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End",
+      "Enter",
+      "Space",
+      "Letters"
+    ],
+    "ariaAttributes": [
+      "role",
+      "aria-expanded",
+      "aria-selected",
+      "aria-label",
+      "aria-labelledby"
+    ],
     "notes": [
       "The root element uses role='tree' and child items use role='treeitem'.",
       "Expandable nodes use aria-expanded to communicate state.",
       "Selected nodes use aria-selected to communicate selection.",
-      "Toggle buttons use Enter and Space to expand/collapse nodes.",
-      "Focus indicator uses var(--color-border-focus) on interactive nodes."
+      "The tree is one tab stop: the last focused node, or else the selected or first one.",
+      "ArrowRight opens a node or moves to its first child. ArrowLeft closes a node or moves to its parent. Enter and Space select a node and open or close it.",
+      "Focus indicator uses var(--color-border-focus) on interactive nodes.",
+      "Typing a letter goes to the next row that starts with it. Letters typed quickly are read as one word.",
+      "Tab goes from the current row to its own buttons and links, then out of the tree. Those of other rows are skipped."
     ]
   },
   "props": {
     "items": {
       "type": "TreeNode[]",
-      "description": "REQUIRED. Array of tree node objects. Each node has id, label, optional children, and optional isExpanded."
+      "required": true,
+      "description": "The branches. Each has an id and a label, and may have children, isExpanded and endEnhancer (something at the end of the row, such as a count or a button)."
     },
     "onToggle": {
       "type": "(id: string) => void",
@@ -32,6 +54,28 @@
       "type": "string",
       "default": "undefined",
       "description": "The id of the currently selected node."
+    },
+    "showGuides": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Draws lines that show how deep a row is."
+    },
+    "openIcon": {
+      "type": "ReactNode",
+      "description": "Your own icon for a branch that is open."
+    },
+    "closedIcon": {
+      "type": "ReactNode",
+      "description": "Your own icon for a branch that is closed."
+    },
+    "keepClosed": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Keeps the rows of closed branches in the page, hidden. What people typed or loaded in them then stays."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What the tree holds. Screen readers say it first."
     },
     "className": {
       "type": "string",
@@ -48,24 +92,25 @@
     ],
     "dont": [
       "Do not use TreeView for flat lists — use List instead.",
-      "Do not place complex interactive widgets inside node labels.",
-      "Do not create circular parent-child references in the items array."
+      "Do not create circular parent-child references in the items array.",
+      "Do not put more than two buttons in a row."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-muted",
-    "color-background-subtle",
-    "color-text-default",
-    "color-text-subtle",
-    "color-border-default",
+    "border-width-default",
+    "border-width-focus",
+    "color-background-hover",
+    "color-border-divider",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "color-text-default",
+    "radius-component-small",
+    "size-control-small",
+    "size-icon-small",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "tree-view-bg-selected",
+    "tree-view-text-selected"
   ]
 }

@@ -1,11 +1,14 @@
-import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { forwardRef, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from "react";
 import "./Paragraph.css";
+import '../page-styles/pageStyles.css';
 
 type ParagraphSize = "large" | "medium" | "small" | "xsmall";
 
-export interface ParagraphProps {
+export interface ParagraphProps extends Omit<HTMLAttributes<HTMLElement>, "color" | "style"> {
   /** Paragraph size. Default: 'medium'. */
   size?: ParagraphSize;
+  /** Makes every letter and digit equally wide, so amounts line up under each other. */
+  isMono?: boolean;
   /** Semantic text color token name. Default: 'color-text-default'. */
   color?: string;
   /** Truncate with ellipsis. */
@@ -30,6 +33,7 @@ const Paragraph = forwardRef<HTMLElement, ParagraphProps>(
     {
       size = "medium",
       color = "color-text-default",
+      isMono = false,
       truncate = false,
       as: Component = "p",
       className,
@@ -49,8 +53,9 @@ const Paragraph = forwardRef<HTMLElement, ParagraphProps>(
     };
 
     const classes = [
-      "arch-paragraph",
-      truncate ? "arch-paragraph--truncate" : null,
+      "superui-paragraph",
+      truncate ? "superui-paragraph--truncate" : null,
+      isMono ? "superui-paragraph--mono" : null,
       className,
     ]
       .filter(Boolean)

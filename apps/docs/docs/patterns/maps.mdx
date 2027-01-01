@@ -1,0 +1,136 @@
+---
+sidebar_label: Maps
+title: "Maps"
+description: "How to put markers, labels, routes and buttons on a map, and make it work for everyone."
+instead: "Only one address to show? Write it down with a [link](/components/link). Nobody needs a map for that."
+keywords: [map, directions, places, location, map words]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import { MapWithList } from '@site/src/samples/maps';
+
+<PageHeader />
+
+<MapWithList />
+
+Choose a place on the map or in the list. Both show it.
+
+You bring the map. We bring what goes on top: [markers](/components/map-markers), [labels](/components/map-labels), [routes](/components/map-routes), the [location dot](/components/location-dot) and the [buttons](/components/map-controls).
+
+## When to use
+
+A map helps when people ask "which one is near me?" or "how do I get there?". If they already know the place, an address with a link is quicker.
+
+## Steps
+
+1. **Start with the list.** Name, address, and what helps people choose.
+2. **Add the map next to it,** with the same places.
+3. **Connect the two.** When people choose a place in one, show it in the other.
+4. **Show the way in.** Mark the door once people zoom in.
+
+On a phone, put the list below the map. Leave room next to the map, so people can still scroll the page.
+
+## Content guidelines
+
+Use the same word for the same thing everywhere.
+
+| Word | Use it for |
+|------|------------|
+| **Map** | The picture of the streets. Not "map view". |
+| **Place** | Anything with a name. Not "location" or "point of interest". |
+| **Pin** | A marker that people move. Say "Move the pin". |
+| **Where you are** | The person's own place. Not "GPS position". |
+| **Find me** | The button that looks for the person. |
+| **Way** | How to get there, with the time first: "12 min by the river". |
+| **Door** | Where people go in: "North door". Not "entrance B". |
+| **Zoom in**, **zoom out** | Closer, and further away. |
+
+Write "north" and "left of the bridge", not only "here" or "on the map".
+
+## Best practices
+
+- **Let a few things stand out.** Use one chosen marker, a few big ones, and small dots for the rest.
+
+## Accessibility
+
+- **Everything on the map is also in the list.** That is the most important rule on this page.
+- **Dragging always has another way.** Let people type an address or use the arrow keys. They can also move the map under a marker that stays in the middle.
+- **Offer zoom buttons.** Not everyone can pinch.
+
+## Code
+
+### Basic usage
+
+Put a box over your map and place the components in it, in pixels from its top left corner. Your map can turn a place into pixels. The function is often called `project` or something like it.
+
+```tsx
+import { useEffect, useState } from 'react';
+import { MapMarker, type MapPosition } from '@superuikit/components';
+
+interface Place {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+}
+
+// What this example needs from your map. Rename to match yours.
+interface YourMap {
+  toPixels: (place: Place) => MapPosition;
+  onMove: (listener: () => void) => () => void;
+}
+
+// The parent holds the map too, and needs position: relative and overflow: hidden.
+export function Places({ map, places }: { map: YourMap; places: Place[] }) {
+  const [chosen, setChosen] = useState<string>();
+  const [, redraw] = useState(0);
+
+  // Ask for new pixels each time the map moves or zooms.
+  useEffect(() => map.onMove(() => redraw((count) => count + 1)), [map]);
+
+  return places.map((place) => (
+    <MapMarker
+      key={place.id}
+      hasOutline
+      label={place.name}
+      position={map.toPixels(place)}
+      isSelected={place.id === chosen}
+      onClick={() => setChosen(place.id)}
+    />
+  ));
+}
+```
+
+### Markers placed by the map
+
+Many maps take an element and keep it on its place. Then leave `position` out, and tell the map which point of the element touches the ground.
+
+| Part | Point |
+|------|-------|
+| `MapMarker` | `getMapMarkerAnchor({ stem })` |
+| `MapLabel` | `getMapLabelAnchor(placement)`, with `keepInView={false}` |
+| `PlaceMarker`, `LocationDot` | The middle, `{ x: 0.5, y: 0.5 }` |
+
+The numbers are shares of the width and height from the top left corner. If your map wants pixels, multiply them by the size of the element.
+
+### Stacking order
+
+Later components lie on top: routes, place markers, map markers, the location dot, labels, then controls.
+
+### Movable pins
+
+- **The pin moves:** `isDraggable`, with `positionText` for the address. See [map markers](/components/map-markers).
+- **The map moves:** keep one `MapMarker` in the middle, set `isDragging` while the map moves, and read the middle of the map when it stops. Most maps already move with the arrow keys.
+- **Always:** a text field for the address.
+
+### Map colors
+
+Each component has a fill and an edge in the opposite color, so one of them shows on a light or a dark map. `MapMarker` needs `hasOutline` for that. On a map that is mostly middle gray neither is certain, so pick a light or a dark map style.
+
+### Known limits
+
+- Parts don't group or move out of each other's way.
+- With hundreds of places, let the map draw them, and use these components for the chosen one.

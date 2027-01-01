@@ -1,0 +1,28 @@
+{
+  "app-nav-bar": {
+    "bg": {
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "text-current": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "indicator": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "panel-bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "panel-shadow": {
+      "$value": "{shadow.floating.small}",
+      "$type": "shadow"
+    }
+  }
+}

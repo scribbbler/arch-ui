@@ -18,14 +18,14 @@
   },
   "props": {
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
-      "default": "md",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge'",
+      "default": "medium",
       "description": "Controls the rendered size of the icon."
     },
     "color": {
       "type": "string",
       "default": "undefined",
-      "description": "CSS custom property name (without '--') for the icon colour. Must be a valid colour token."
+      "description": "The name of a color token without '--', such as 'color-text-danger'. Without it, the icon has the color of the text around it. Anything else, such as a hex value, does nothing."
     },
     "title": {
       "type": "string",
@@ -55,11 +55,10 @@
     ]
   },
   "tokens": [
-    "color-text-default",
-    "color-text-subtle",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16"
+    "icon-size-large",
+    "icon-size-medium",
+    "icon-size-small",
+    "icon-size-xlarge",
+    "icon-size-xsmall"
   ]
 }

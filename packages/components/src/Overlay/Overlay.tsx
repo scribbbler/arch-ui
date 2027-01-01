@@ -32,8 +32,8 @@ const Overlay = forwardRef<HTMLDivElement, OverlayProps>(function Overlay(
   ref
 ) {
   const classes = [
-    'arch-overlay',
-    transparent && 'arch-overlay--transparent',
+    'superui-overlay',
+    transparent && 'superui-overlay--transparent',
     className,
   ]
     .filter(Boolean)

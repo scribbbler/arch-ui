@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ButtonGroup, Button } from '@arch-ui/components';
+import { ButtonGroup, Button } from '@superuikit/components';
 
 function ButtonGroupDemo(
   props: Omit<React.ComponentProps<typeof ButtonGroup>, 'onChange'> & {
@@ -33,7 +33,7 @@ const meta = {
   render: (args) => <ButtonGroupDemo {...args} />,
   argTypes: {
     mode: { control: 'radio', options: ['radio', 'checkbox'] },
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     shape: { control: 'radio', options: ['default', 'pill', 'circle', 'square'] },
     kind: {
       control: 'select',
@@ -43,7 +43,7 @@ const meta = {
   },
   args: {
     kind: 'secondary',
-    size: 'default',
+    size: 'medium',
     mode: 'radio',
     children: (
       <>
@@ -103,7 +103,7 @@ export const CheckboxMode: Story = {
 export const Sizes: Story = {
   render: () => (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', alignItems: 'flex-start' }}>
-      {(['mini', 'compact', 'default', 'large'] as const).map((size) => (
+      {(['xsmall', 'small', 'medium', 'large'] as const).map((size) => (
         <ButtonGroupDemo key={size} size={size} selected={0} kind="secondary">
           <Button>{size}</Button>
           <Button>Two</Button>
@@ -128,4 +128,39 @@ export const Disabled: Story = {
       </>
     ),
   },
+};
+
+const manyButtons = (
+  <>
+        <Button>Support</Button>
+        <Button>Product</Button>
+        <Button>Design</Button>
+        <Button>Research</Button>
+        <Button>Training</Button>
+        <Button>Billing</Button>
+        <Button>Sales</Button>
+        <Button>Legal</Button>
+  </>
+);
+
+export const Wraps: Story = { args: { overflow: 'wrap', 'aria-label': 'Team', children: manyButtons } };
+export const Scrolls: Story = { args: { overflow: 'scroll', 'aria-label': 'Team', children: manyButtons } };
+export const OneDisabled: Story = {
+  args: {
+    children: (
+      <>
+        <Button>Morning</Button>
+        <Button disabled>Afternoon</Button>
+        <Button>Evening</Button>
+      </>
+    ),
+  },
+};
+
+export const Outlined: Story = {
+  args: { isOutlined: true, defaultSelected: 0, children: [<Button key="1">Morning</Button>, <Button key="2">Afternoon</Button>, <Button key="3" disabled>Evening</Button>] },
+};
+
+export const NoPadding: Story = {
+  args: { kind: 'minimal', children: [<Button key="1">Print</Button>, <Button key="2">Share</Button>, <Button key="3">Copy</Button>] },
 };

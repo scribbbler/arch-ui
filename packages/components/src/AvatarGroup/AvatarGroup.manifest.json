@@ -19,8 +19,8 @@
       "description": "Maximum number of avatars to display. Extras are collapsed into a '+N' overflow badge."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-      "default": "md",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'",
+      "default": "medium",
       "description": "Size forwarded to each Avatar and the overflow badge. Controls visual dimensions."
     },
     "children": {
@@ -45,14 +45,33 @@
     ]
   },
   "tokens": [
+    "border-width-strong",
+    "color-background-default",
     "color-background-muted",
     "color-text-default",
-    "color-surface-base",
     "radius-component-full",
-    "radius-component-md",
-    "typography-scale-text-xs",
-    "typography-scale-text-sm",
-    "typography-weight-medium",
-    "spacing-inline-xs"
+    "size-media-large",
+    "size-media-medium",
+    "size-media-small",
+    "size-media-xlarge",
+    "size-media-xsmall",
+    "size-media-xxlarge",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "typography-scale-display-medium-font-size",
+    "typography-scale-display-medium-font-weight",
+    "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-font-weight",
+    "typography-scale-heading-xlarge-font-size",
+    "typography-scale-heading-xlarge-font-weight",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight"
   ]
 }

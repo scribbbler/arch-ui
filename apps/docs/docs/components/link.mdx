@@ -1,149 +1,306 @@
 ---
 sidebar_label: Link
 title: "Link"
-description: "An accessible anchor element for inline and standalone navigation with colour variants and external link indicators."
-eyebrow: "NAVIGATION"
-status: "Draft"
+description: "A link is a few words that take people to another page or place."
+keywords: [hyperlink, url, anchor, text link, new tab, external]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
+import { Box } from '../../../../packages/components/src/Box';
 import { Link } from '../../../../packages/components/src/Link';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import { ThemeProvider } from '../../../../packages/components/src/Theme';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { StorageHelp } from '@site/src/samples/link';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', gap: '24px', alignItems: 'center', minHeight: '200px'}}>
-    <Link href="#">Default link</Link>
-    <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">External link</Link>
-    <Link href="#" animateUnderline>Animated underline</Link>
-  </div>
-</div>
+<Sample><Paragraph>New here? Read <Link href="#first">how to invite your team</Link> before you start.</Paragraph></Sample>
 
 **Common alternative names**
 
-Anchor, hyperlink, text link
+Hyperlink, text link, anchor
 
-Usage guidelines coming soon.
+## Anatomy
+
+A few words with a line under them. An icon after them is optional, and says that the link leaves this site.
+
+## Usage
+
+A line under the words shows that people can press them. It is there from the start, not only under the mouse.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <Link href="#projects">All projects</Link> | Almost everything. Not sure which to pick? Start here. |
+| **Subtle** | <Link href="#terms" variant="subtle">Terms</Link> | Small print, or a long list of links at the bottom |
+| **Inverse** | <Box padding="spacing-component-small" background="color-background-inverse" radius="radius-component-medium"><Link href="#contact" variant="inverse">Contact us</Link></Box> | A dark area in a light page |
+
+</div>
+
+### When to use
+
+- People go to another page, or to another part of this one.
+- A word in a text needs more explanation, and another page has it.
+- A list of articles or files leads to each of them.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| Something happens, like saving or deleting | A [button](/components/button) |
+| It is the main thing to do on the page | A [button](/components/button) that opens a page |
+| People move around your product | [Top navigation](/components/top-navigation) |
+| The whole card goes somewhere | A [card](/components/card) people can press |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The words, with a line under them. |
+| **Hover** | The words change color a little, when people use a mouse. |
+| **Pressed** | The words get another color for a moment. |
+| **Focus** | A blue ring around the words, in place of the line. It shows where the keyboard is. |
+| **Visited** | The words are gray, because people opened this page before. An inverse link keeps its color. |
+
+### Wrapping and truncation
+
+A long link goes on in the next line, and so does its line. Its end is never cut off.
+
+### Touch targets
+
+A link is only as high as its words, so it is easy to miss with a finger.
+
+### Motion
+
+In a menu, the line can grow in under the mouse. Nothing shows a link before that, so never use it in a sentence. On a touch screen, the line is always there. If someone has asked their device to reduce motion, it appears at once.
+
+<Sample isRow><Link href="#pricing" animateUnderline>Pricing</Link><Link href="#help" animateUnderline>Help</Link></Sample>
+
+### New tab
+
+<Sample><Paragraph>Watch the <Link href="https://example.com" external target="_blank" rel="noopener noreferrer">video about sharing files</Link>.</Paragraph></Sample>
+
+Open a new tab only if people would lose their work otherwise. The Back button doesn't work there.
+
+## Best practices
+
+- **Use a link to go somewhere, and a button to do something.** [Button](/components/button) shows the difference.
+- **Links people opened before turn gray by themselves.** That helps in a list of articles.
+
+## Accessibility
+
+- Never take the line away. Color alone doesn't show it to everyone.
+- Links in a sentence are small to tap. Give important ones a line of their own.
+
+## Examples
+
+### Narrow
+
+<Sample isPhone>
+  <StorageHelp />
+</Sample>
+
+### Wide
+
+<Sample>
+  <StorageHelp />
+</Sample>
+
+## Related components
+
+- [Button](/components/button): does something when people press it
+- [Breadcrumbs](/components/breadcrumbs): shows where a page sits
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+A link takes the text size and line height of the words around it. The icon after an external link is as tall as those words.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Link: '.superui-link',
+  }}
+  columns={{
+    'Line under the words': 'text-decoration-thickness',
+    'Focus ring': ':focus-visible => outline-width',
+  }}
+/>
+
+### Spacing
+
+The icon sits 4px after the words. The focus ring sits 2px outside them.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Changing color** | 100ms |
+| **The line that grows in** | 500ms |
+
+## Type and color
+
+A link has the font and the weight of the text around it.
+
+### Colors by state
+
+<SpecTable
+  label="Variant"
+  rows={{
+    Default: '.superui-link.superui-link--default',
+    Subtle: '.superui-link.superui-link--subtle',
+    Inverse: '.superui-link.superui-link--inverse',
+  }}
+  columns={{
+    New: 'color',
+    Visited: ':visited => color',
+    Hover: ':hover => color',
+    Pressed: ':active => color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The words of the link |
+| **Role** | A link |
+| **New tab** | "(opens in new tab)", after the words |
+| **Icon** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Link text
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- Say where the link goes. People often jump from link to link and hear only those words.
+- Leave the period outside the link.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Click here | See all orders |
+| Read more | Read about refunds |
+| example.com/report/12 | Yearly report |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `href` | `string` | Required | |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router |
+| `variant` | `'default' \| 'subtle' \| 'inverse'` | `'default'` | |
+| `external` | `boolean` | `false` | Adds the icon. With `target="_blank"` it also adds "(opens in new tab)" for screen readers. |
+| `animateUnderline` | `boolean` | `false` | The line grows in under the mouse. Touch screens always show it. |
+| `labels` | `{ opensInNewTab?: string }` | `'(opens in new tab)'` | Your own words, for example in another language |
+| `className` | `string` | | |
 
-```jsx
-import { Link } from '@arch-ui/components';
+Other `<a>` attributes and `ref` go to the `<a>`.
 
-function Footer() {
+## Basic usage
+
+A link in a sentence.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Link, Paragraph } from '@superuikit/components';
+
+export function FirstSteps() {
   return (
-    <p>
-      Read our <Link href="/privacy">Privacy Policy</Link> for details.
-    </p>
+    <Paragraph>
+      New here? Read <Link href="/invite">how to invite your team</Link> before you start.
+    </Paragraph>
   );
 }
 ```
 
----
+### Rules
 
-## Props
-
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `href` | `string` | -- | The URL the link points to. Required. |
-| `external` | `boolean` | `false` | When true, appends "(opens in new tab)" to the accessible label and renders an external link icon. Does not auto-set `target`. |
-| `variant` | `'default' \| 'subtle' \| 'inverse'` | `'default'` | Colour variant. |
-| `animateUnderline` | `boolean` | `false` | When true, the underline animates in on hover instead of being always visible. |
-| `children` | `ReactNode` | -- | Link label content. |
-| `className` | `string` | -- | Additional CSS class names. |
-
-Link also accepts all native `AnchorHTMLAttributes` and supports `ref` forwarding.
-
----
+- Always set `href`. Use a `Button` for an action.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
+- For a new tab, set both `external` and `target="_blank"`. `external` alone only adds the icon.
+- Don't use `animateUnderline` in a sentence. There is no line until people point at it.
+- Use `<Button as="a" href="…">` for a link that looks like a button.
 
 ## Variants
 
-### Default
+| Name | Code |
+|------|------|
+| Default | Nothing extra |
+| Subtle | `variant="subtle"` |
+| Inverse | `variant="inverse"` |
 
-The standard link colour, suited for body text and inline navigation.
+### External link
 
-```jsx
-<Link href="/about">About us</Link>
-```
-
----
-
-### Subtle
-
-A muted colour that blends with secondary text. Useful for footnotes, metadata, or dense link lists.
-
-```jsx
-<Link href="/terms" variant="subtle">Terms of service</Link>
-```
-
----
-
-### Inverse
-
-A light colour designed for use on dark backgrounds.
-
-```jsx
-<Link href="/contact" variant="inverse">Contact us</Link>
-```
-
----
-
-## External links
-
-Setting `external` renders a small arrow-box icon after the link text and adjusts the accessible label so screen readers announce "(opens in new tab)".
-
-```jsx
-<Link href="https://github.com" external target="_blank" rel="noopener noreferrer">
-  GitHub
+```tsx
+<Link href="https://example.com" external target="_blank" rel="noopener noreferrer">
+  Video about sharing files
 </Link>
 ```
 
-Note: `external` does not set `target="_blank"` automatically. Set it yourself when you want the link to open in a new tab.
+### Link of your router
 
----
+```tsx
+import NextLink from 'next/link';
 
-## Animated underline
-
-When `animateUnderline` is enabled, the underline slides in from the left on hover rather than being present at rest.
-
-```jsx
-<Link href="/features" animateUnderline>Explore features</Link>
+<Link href="/orders" linkComponent={NextLink}>All orders</Link>
 ```
 
----
+It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
 
-## Accessibility
+## Keyboard interaction
 
-- Renders as a native `<a>` element with full keyboard and screen reader support.
-- When `external` is true and the children are a string, the component sets `aria-label` to `"{children} (opens in new tab)"`.
-- When `external` is true and children are not a plain string, it falls back to `aria-description="(opens in new tab)"`.
-- The external icon is marked `aria-hidden="true"` and `focusable="false"` so it does not interfere with assistive technology.
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the link |
+| `Enter` | Opens it |
+
+## Accessibility implementation
+
+- With `external` and `target="_blank"`, "(opens in new tab)" is part of the name. If the content is more than text, it becomes the description.
+- The icon is hidden from screen readers.
+- With reduced motion, the line of `animateUnderline` appears at once.
+- Its contrast with the page is 21:1 in light and 13.4:1 in dark. A visited link has 4.8:1 and 7.8:1.
+
+## Related tokens
+
+The thickness of the line under the words is `link-underline-width`.
+
+<TokenTable />
+
+## Known limits
+
+- It is as high as its text, so it can be lower than 44px.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

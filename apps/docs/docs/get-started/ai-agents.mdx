@@ -1,0 +1,70 @@
+---
+sidebar_label: Agent usage
+title: "Agent usage"
+description: "AI agents can read these pages too, and build with the right components."
+keywords: [AI, agent, MCP, llms.txt, Claude, Cursor, Copilot, ChatGPT, prompt, assistant]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import SiteFile from '@site/src/components/SiteFile';
+
+<PageHeader />
+
+Putting AI in your own product? Go to [When to use AI](/patterns/ai-when-to-use).
+
+An agent that doesn't know Super UI makes things up: colors, names, settings. Give it our guide, and it uses what is really there.
+
+## Agent guide
+
+<SiteFile to="/llms.txt">llms.txt</SiteFile> lists every component and the main tokens. Each component links to a short file with its props, sizes and tokens. We make those files from the code, so they stay right.
+
+Give your agent the address of that file, then ask for something like this:
+
+> Build a page to invite people to a project, with Super UI. Read llms.txt first. Before you use a component, open its file. Use only the components, props and tokens you find there, and tell me what is missing.
+
+## MCP server
+
+The project also has a server that answers questions, such as "which colors can text have?". It uses MCP, a common way for agents to use tools.
+
+It works from a copy of the project only.
+
+1. Get a copy and run `pnpm install`, as in [Installation](/get-started/set-it-up).
+2. Add this to the MCP settings of your agent, with your own folder:
+
+```json
+{
+  "mcpServers": {
+    "super-ui": {
+      "command": "pnpm",
+      "args": [
+        "--silent",
+        "--dir",
+        "/your/folder/super-ui/packages/mcp-server",
+        "exec",
+        "tsx",
+        "/your/folder/super-ui/packages/mcp-server/src/index.ts"
+      ]
+    }
+  }
+}
+```
+
+3. Start your agent again.
+
+**It worked** if you ask "Which props does the Super UI Button have?" and it answers with `kind` and `size`.
+
+## Output review
+
+An agent can be wrong and sound sure. Look at these yourself:
+
+- Are the colors tokens, or codes like `#333333`?
+- Can you use the page with only a keyboard?
+- Do the words make sense to someone who is new?
+
+## Known limits
+
+- The search knows names and everyday words, such as "dropdown". For a long question it may still give the wrong component first.
+- The check for code (`validate_usage`) looks at one component at a time. For some components, such as `CardHeader`, it can only say that it didn't check.

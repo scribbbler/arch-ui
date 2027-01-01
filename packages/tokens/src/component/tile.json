@@ -1,0 +1,28 @@
+{
+  "tile": {
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.default}",
+      "$type": "color"
+    },
+    "border-selected": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "bg-selected": {
+      "$value": "{color.surface.raised}",
+      "$type": "color"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "min-width": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension"
+    }
+  }
+}

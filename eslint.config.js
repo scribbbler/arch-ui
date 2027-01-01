@@ -2,11 +2,11 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 import eslintConfigPrettier from "eslint-config-prettier";
 import globals from "globals";
-import archPlugin from "./packages/eslint-plugin-arch/src/index.ts";
+import superuiPlugin from "./packages/eslint-plugin/src/index.ts";
 
 export default tseslint.config(
   {
-    ignores: ["**/dist/", "**/build/", "**/node_modules/", "**/*.d.ts", "**/storybook-static/"],
+    ignores: ["**/dist/", "**/build/", "**/node_modules/", "**/*.d.ts", "**/storybook-static/", "**/.docusaurus/"],
   },
   js.configs.recommended,
   ...tseslint.configs.strict,
@@ -25,37 +25,56 @@ export default tseslint.config(
       "no-console": "error",
     },
   },
-  // Arch Design System — CSS rules (processed as JS by the arch/css processor)
+  // Super UI Design System — CSS rules (processed as JS by the superui/css processor)
   {
     files: ["packages/components/src/**/*.css"],
-    plugins: { arch: archPlugin },
-    processor: "arch/css",
+    plugins: { superui: superuiPlugin },
+    processor: "superui/css",
     rules: {
       // Disable TS/JS rules that conflict with the CSS processor wrapper
       "@typescript-eslint/no-unused-vars": "off",
       "@typescript-eslint/no-require-imports": "off",
       "no-unused-vars": "off",
-      // Arch CSS rules
-      "arch/no-hardcoded-values": "error",
-      "arch/no-unknown-token": "error",
-      "arch/no-physical-properties": "error",
+      // Super UI CSS rules
+      "superui/no-hardcoded-values": "error",
+      "superui/no-unknown-token": "error",
+      "superui/no-physical-properties": "error",
     },
   },
-  // Arch Design System — TSX rules
+  // Super UI Design System — TSX rules
   {
     files: ["packages/components/src/**/*.tsx"],
-    plugins: { arch: archPlugin },
+    plugins: { superui: superuiPlugin },
     rules: {
-      "arch/no-inline-style": "error",
-      "arch/no-direct-component-import": "error",
+      "superui/no-inline-style": "error",
+      "superui/no-direct-component-import": "error",
     },
   },
-  // Arch Design System — manifest required
+  // Docs site: its build turns [...x] into code that only works when x is an array
+  {
+    files: ["apps/docs/src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        ...[
+          "Literal",
+          "TemplateLiteral",
+          "NewExpression",
+          "CallExpression[callee.property.name=/^(querySelectorAll|matchAll|getClientRects)$/]",
+          "CallExpression[callee.property.name=/^(keys|values|entries)$/][callee.object.name!='Object']",
+        ].map((item) => ({
+          selector: `ArrayExpression > SpreadElement > ${item}`,
+          message: "This breaks in the built site. Use Array.from().",
+        })),
+      ],
+    },
+  },
+  // Super UI Design System — manifest required
   {
     files: ["packages/components/src/*/index.ts"],
-    plugins: { arch: archPlugin },
+    plugins: { superui: superuiPlugin },
     rules: {
-      "arch/manifest-required": "error",
+      "superui/manifest-required": "error",
     },
   },
 );

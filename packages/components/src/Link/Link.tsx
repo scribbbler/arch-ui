@@ -1,17 +1,25 @@
-import { forwardRef, type AnchorHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ElementType, type ReactNode } from "react";
+import { OpenInNewIcon } from "@superuikit/icons/OpenInNewIcon";
+import { useWords } from "../Locale/useWords";
+import { DEFAULT_LABELS, type LinkLabels } from "./Link.labels";
 import "./Link.css";
+import '../page-styles/pageStyles.css';
 
 type LinkVariant = "default" | "subtle" | "inverse";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** The URL the link points to. */
   href: string;
-  /** When true, appends ' (opens in new tab)' to aria-label. Does NOT auto-set target. */
+  /** The link of your router. Defaults to a plain link. */
+  linkComponent?: ElementType;
+  /** Adds the icon for a link to another place. With target="_blank" it also tells screen readers about the new tab. Does NOT set target. */
   external?: boolean;
   /** Color variant. Default: 'default'. */
   variant?: LinkVariant;
-  /** When true, the underline animates in on hover. Defaults to false. */
+  /** The line grows in under the mouse, and there is none before. Touch screens always show it. Not for links inside a sentence. */
   animateUnderline?: boolean;
+  /** Your own words, for example in another language. */
+  labels?: Partial<LinkLabels>;
   /** Link label content. */
   children?: ReactNode;
   /** Additional CSS class names. */
@@ -22,67 +30,47 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(
   (
     {
       href,
+      linkComponent: LinkTag = "a",
       external = false,
       variant = "default",
       animateUnderline = false,
+      labels,
       className,
       children,
+      target,
       "aria-label": ariaLabel,
       ...rest
     },
     ref,
   ) => {
     const classes = [
-      "arch-link",
-      `arch-link--${variant}`,
-      animateUnderline ? "arch-link--animate-underline" : "",
+      "superui-link",
+      `superui-link--${variant}`,
+      animateUnderline ? "superui-link--animate-underline" : "",
       className,
     ]
       .filter(Boolean)
       .join(" ");
 
-    const resolvedAriaLabel =
-      external && ariaLabel
-        ? `${ariaLabel} (opens in new tab)`
-        : external && typeof children === "string"
-        ? `${children} (opens in new tab)`
-        : external
-        ? undefined
-        : ariaLabel;
-
-    const externalAriaDescription = external && !resolvedAriaLabel
-      ? "(opens in new tab)"
-      : undefined;
+    const { opensInNewTab } = useWords('link', DEFAULT_LABELS, labels);
+    const saysNewTab = external && target?.toLowerCase() === "_blank";
+    const name = ariaLabel ?? (typeof children === "string" ? children : undefined);
 
     return (
-      <a
+      <LinkTag
         ref={ref}
         href={href}
+        target={target}
         className={classes}
-        aria-label={resolvedAriaLabel}
-        aria-description={externalAriaDescription}
+        aria-label={saysNewTab && name ? `${name} ${opensInNewTab}` : ariaLabel}
+        aria-description={saysNewTab && !name ? opensInNewTab : undefined}
         {...rest}
       >
         {children}
         {external && (
-          <svg
-            className="arch-link__external-icon"
-            aria-hidden="true"
-            focusable="false"
-            viewBox="0 0 16 16"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <path
-              d="M6 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3M9 2h5m0 0v5m0-5L7 9"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          <OpenInNewIcon className="superui-link__external-icon" />
         )}
-      </a>
+      </LinkTag>
     );
   },
 );

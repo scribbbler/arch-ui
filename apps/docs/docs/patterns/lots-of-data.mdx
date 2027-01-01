@@ -1,0 +1,124 @@
+---
+sidebar_label: Data tables
+title: "Data tables"
+description: "Help people find, compare and change things in a long list or a big table."
+instead: "Want to show a trend, not every number? Use a [chart](/components/charts)."
+keywords: [lots of data, table, data, grid, list, filter, search, sort, pages, select rows, bulk actions, dashboard]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Orders } from '@site/src/samples/lots-of-data';
+
+<PageHeader />
+
+<Sample><Orders /></Sample>
+
+Search, sort by the number of items, and check two rows. A bar appears with what you can do.
+
+## Display options
+
+| Need | Use |
+|------|-----|
+| Compare things on several points | [Data table](/components/data-table) |
+| Read a few facts | [Table](/components/table) |
+| Pick one thing and open it | [List](/components/list) |
+| Choose by picture | [Cards](/components/card) |
+| See what goes up or down | [Charts](/components/charts) |
+
+## Steps
+
+1. **Ask what people look for.** That is your first column.
+2. **Show five or six columns.** Put the rest on a page of its own.
+3. **Start with a good order.** The newest first, or what needs work.
+4. **Let people make it shorter.** Search for a name, filter for a kind.
+5. **Let people act.** On one row, or on many at once.
+
+## Row selection
+
+- **Say how many,** right where the actions are.
+- **"Select all" takes this page first.** Our table then offers all pages, as a second step.
+- **Hide actions that don't fit.** If nothing can be done with a pick, leave the checkboxes out.
+- **Ask or offer undo** before many things go away. See [Confirm and undo](/patterns/confirm-and-undo).
+
+## Pagination
+
+| Way | Good for |
+|-----|----------|
+| **Pages** | Finding something again: "it was on page 3" |
+| **Show more** | Looking around, without a goal |
+| **All rows in a frame that scrolls** | Work where people compare all day |
+
+## Best practices
+
+- **Keep the chosen rows** when people go to the next page. Ours stay.
+
+## Accessibility
+
+- Give the table a name, so people who listen know which one they are in.
+- Make the first column name the row. It is read with every other cell.
+
+## Code
+
+### Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, DataTable, type DataTableColumn } from '@superuikit/components';
+
+interface Order { id: number; name: string; shipping: string; items: number; day: string }
+
+const columns: DataTableColumn<Order>[] = [
+  { key: 'name', title: 'Customer', type: 'text', sortable: true, isRowHeader: true },
+  { key: 'shipping', title: 'Shipping', type: 'category', isFilterable: true },
+  { key: 'items', title: 'Items', type: 'number', sortable: true },
+  { key: 'day', title: 'Day', type: 'date', sortable: true },
+];
+
+interface OrdersProps { orders: Order[]; onPrint: (ids: (string | number)[]) => void }
+
+export function Orders({ orders, onPrint }: OrdersProps) {
+  return (
+    <DataTable
+      caption="Orders in May"
+      columns={columns}
+      data={orders}
+      sortable
+      isSearchable
+      isSelectable
+      defaultPageSize={20}
+      defaultSort={{ key: 'day', direction: 'desc' }}
+      getRowName={(row) => row.name}
+      renderBulkActions={({ selectedIds }) => (
+        <Button kind="secondary" size="xsmall" onClick={() => onPrint(selectedIds)}>Print labels</Button>
+      )}
+    />
+  );
+}
+```
+
+### Rules
+
+- Always set `caption`, and `isRowHeader` on one column.
+- Set `getRowName`, so each checkbox has a clear name.
+- Give every row an `id`. Picks then stay right when rows move.
+- Write `columns` outside the component.
+
+### Large datasets
+
+| Need | Use |
+|------|-----|
+| Up to a few hundred rows | All rows in `data`, with `defaultPageSize` |
+| Thousands of rows, all in the browser | `isWindowed` with `maxHeight`, so only rows in view are drawn |
+| More than that | `isServerDriven` with `totalRows`. Your server sorts, filters and searches. |
+
+[Data table](/components/data-table) has the code for each.
+
+### Known limits
+
+- It sorts by one column at a time.
+- With `isServerDriven`, people can't pick the rows of all pages at once.
+- "Show more" is a button. Rows don't load by themselves.

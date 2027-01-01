@@ -1,215 +1,417 @@
 ---
 sidebar_label: Banner
 title: "Banner"
-description: "A full-width announcement bar for site-wide or page-level status messages."
-eyebrow: "MESSAGING"
-status: "Draft"
+description: "A banner is a message at the top of a page, about that page."
+keywords: [message, announcement, notice]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Banner } from '../../../../packages/components/src/Banner';
+import BadgeCredit from '@site/src/components/BadgeCredit';
 import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  ClosedOnMonday,
+  Danger,
+  Info,
+  Reports,
+  StatusBadges,
+  Strong,
+  Success,
+  TwoActions,
+  Warning,
+  WithBadge,
+  WithPicture,
+} from '@site/src/samples/banner';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%', display: 'flex', flexDirection: 'column', gap: '12px'}}>
-    <Banner variant="info" actionText="Learn more" onAction={() => {}}>
-      New feature available — check out the updated dashboard.
-    </Banner>
-    <Banner variant="success">Operation completed successfully.</Banner>
-    <Banner variant="warning" onClose={() => {}}>Scheduled maintenance on Saturday 10 pm – 2 am UTC.</Banner>
-    <Banner variant="danger">Service disruption in progress. We are investigating.</Banner>
-  </div>
-</div>
+<Sample>
+  <ClosedOnMonday />
+</Sample>
 
 **Common alternative names**
 
-Notice, Announcement bar, Info bar
-
----
+Page message, announcement bar, notice, notification bar
 
 ## Anatomy
 
-A banner is a full-width container that holds a message with optional artwork and an action. It supports both multi-line layouts with a headline and single-line layouts with paragraph text only.
+A message, with a title above it. An icon, a badge or a small picture at the start, an action and a Close button are optional.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', flexDirection: 'column', gap: '32px'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '100px auto 100px', gap: '0', alignItems: 'center'}}>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '24px', alignItems: 'flex-end'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Inset</div>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Content<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-    </div>
-    <Banner variant="info" actionText="Learn more" onAction={() => {}}>
-      <strong>Headline text</strong> — Paragraph text with supporting details about this notification.
-    </Banner>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '16px', paddingLeft: '8px'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-        <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Container<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Required)</span></div>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-        <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Action<br/><span style={{fontSize: '12px', fontWeight: 400}}>(Optional)</span></div>
-      </div>
-    </div>
-  </div>
-  <div style={{textAlign: 'center', fontSize: '12px', color: '#727272', fontStyle: 'italic'}}>Multi-line: headline + paragraph</div>
-  <div style={{display: 'grid', gridTemplateColumns: '100px auto 100px', gap: '0', alignItems: 'center'}}>
-    <div style={{display: 'flex', alignItems: 'center', gap: '8px', justifyContent: 'flex-end'}}>
-      <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Paragraph<br/>text</div>
-      <div style={{width: '16px', borderTop: '1px solid #DE1135'}}></div>
-    </div>
-    <Banner variant="success" actionText="Action" onAction={() => {}}>
-      Single-line paragraph text with a brief message.
-    </Banner>
-    <div></div>
-  </div>
-  <div style={{textAlign: 'center', fontSize: '12px', color: '#727272', fontStyle: 'italic'}}>Single-line: paragraph only</div>
+### Iconography
+
+Each type has its own icon, so color is never the only sign. The icon has the color of the words.
+
+A badge is a small drawing that takes the place of the icon. Each type has a badge for its status.
+
+- **Use the icon by default.** It is calm, and it fits everywhere.
+- **Use a badge when the banner stands alone** and people should notice it.
+- **Use only icons or only badges in one place.** Together, they look like a mistake.
+
+<NamedSamples columns={2} items={StatusBadges} />
+
+<BadgeCredit isCaption />
+
+On the strong look, a badge keeps its own colors. A thin edge in the color of the text sets it apart from the background.
+
+A badge can also show what the banner is about, such as a gift for a new feature.
+
+<Sample>
+  <WithBadge />
+</Sample>
+
+A picture is larger, and fills the start of the banner. Use it when people have to see something, such as a new device.
+
+<Sample>
+  <WithPicture />
+</Sample>
+
+## Usage
+
+A banner is news about the whole page. It stays until people close it, or until it's no longer true.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Info** | <Info /> | Something is good to know |
+| **Success** | <Success /> | Something worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Danger** | <Danger /> | Something went wrong |
+
 </div>
 
-### Leading artwork
+#### Emphasis
 
-The leading position supports custom icons or badges to reinforce the banner's intent.
+Soft is the default. Strong fills the banner with color. Keep it for news that people must not miss.
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '16px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{width: '24px', height: '24px', borderRadius: '50%', background: '#266EF1', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '12px', fontWeight: 700}}>i</div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Custom icon</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Base icons at size 24. Use semantic icons that match the banner variant (info, success, warning, danger).</p>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '32px', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-      <div style={{width: '40px', height: '40px', borderRadius: '50%', background: '#FFC043', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '18px'}}>&#9888;</div>
-    </div>
-    <div style={{paddingTop: '16px'}}>
-      <div style={{fontSize: '16px', fontWeight: 700, marginBottom: '8px'}}>Custom badge</div>
-      <p style={{fontSize: '14px', color: '#5E5E5E', margin: 0}}>Asset library badges at size 40. Used when a stronger visual emphasis is needed beyond a simple icon.</p>
-    </div>
-  </div>
-</div>
+<Sample>
+  <Strong />
+</Sample>
 
-Usage guidelines coming soon.
+### When to use
+
+- There is news about everything on the page, such as an office that is closed.
+- Something changes soon, and people have time to act.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A message next to the thing it is about | [Alert](/components/alert) |
+| News about the whole product, on every page | [System banner](/components/system-banner) |
+| A short message that goes away by itself | [Toast](/components/toast) |
+
+## Behavior
+
+### Width
+
+A banner is as wide as the page it is on.
+
+### Wrapping and truncation
+
+A long message goes on in the next line. Don't shorten it: the end is often the date.
+
+### Touch targets
+
+The cross looks small, but the area that people can press is larger.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | The actions go under the text. They stay beside it only when the text is short. |
+| **Tablet and computer** | The actions are beside the text, or under it if you choose so. |
+
+### Actions
+
+One or two actions, beside the text or under it. Under works better for long text.
+
+<Sample>
+  <TwoActions />
+</Sample>
+
+### Closing
+
+Leave out the cross only when the news blocks people's work.
+
+## Best practices
+
+- **Keep a closed banner closed.** Remember it, so the banner isn't back on the next page.
+
+Not sure how loud a message should be? See [Errors](/patterns/errors).
+
+### Purpose
+
+### Buttons
+
+### Placement
+
+### Icons
+
+### Color
+
+## Accessibility
+
+- A screen reader reads warnings and errors at once. It reads the others when it has a moment.
+- Describe the picture in words, or leave the description empty when it's only decoration.
+
+## Examples
+
+A page of reports. The banner is about all of them, so it stands above the title.
+
+### Narrow
+
+<Sample isPhone>
+  <Reports isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Reports />
+</Sample>
+
+## Related components
+
+- [Alert](/components/alert): a message inside the page
+- [System banner](/components/system-banner): a message about the whole app
+- [Message card](/components/message-card): news with a picture and a button
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Status icon': '.superui-banner__status-icon',
+    Picture: '.superui-banner__picture',
+  }}
+  columns={{
+    Width: 'inline-size',
+    Height: 'block-size',
+  }}
+/>
+
+A badge is 40px, in the middle beside the text.
+
+Actions beside the text go under it when a longer text would get narrower than 240px.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Message: '.superui-banner__message',
+  }}
+  columns={{
+    'Above and below': 'padding-block',
+    'Between the title and the message': 'gap',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-banner',
+    Picture: '.superui-banner .superui-banner__picture',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Banner: '.superui-banner',
+    'Words of an action': '.superui-banner .superui-banner__action',
+  }}
+  columns={{
+    'Font size': 'font-size ?? None',
+    'Line height': 'line-height ?? From the button',
+  }}
+/>
+
+<SpecTable
+  label="Type"
+  rows={{
+    Info: '.superui-banner.superui-banner--info',
+    Success: '.superui-banner.superui-banner--success',
+    Warning: '.superui-banner.superui-banner--warning',
+    Danger: '.superui-banner.superui-banner--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Icon: '.superui-banner__icon => color',
+  }}
+/>
+
+The words and the icon are black, and light in dark mode. The background shows the kind of news.
+
+### Strong
+
+The icon takes the color of the text. A badge keeps its own colors, and gets a thin edge in the color of the text.
+
+<SpecTable
+  label="Type"
+  rows={{
+    Info: '.superui-banner.superui-banner--strong.superui-banner--info',
+    Success: '.superui-banner.superui-banner--strong.superui-banner--success',
+    Warning: '.superui-banner.superui-banner--strong.superui-banner--warning',
+    Danger: '.superui-banner.superui-banner--strong.superui-banner--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Role** | An alert for a warning or an error, and a status for the others |
+| **Name** | None. The title and the message are read as text. |
+| **Icon** | Nothing |
+| **Badge** | Nothing, unless you give it a name |
+| **Picture** | Its description, if it has one |
+| **Actions** | Buttons with their words |
+| **Close button** | "Dismiss banner" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Title and message
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Put the news in the title. People may read nothing else. Say when it ends, if it does.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Important notice | Our office is closed on Monday |
+
+For the period at the end of a sentence, see [Writing](/foundations/writing).
+
+## Action labels
+
+Say where the action goes.
+
+| Instead of | Write |
+|------------|-------|
+| Click here | See dates |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Banner } from '@arch-ui/components';
-
-<Banner variant="info">
-  New feature available -- check out the updated dashboard.
-</Banner>
-```
-
-### Variants
-
-```jsx
-<Banner variant="info">Informational message.</Banner>
-<Banner variant="success">Operation completed successfully.</Banner>
-<Banner variant="warning">Scheduled maintenance on Saturday 10 pm - 2 am UTC.</Banner>
-<Banner variant="danger">Service disruption in progress. We are investigating.</Banner>
-```
-
----
-
-### With action button
-
-Add an inline action alongside the message.
-
-```jsx
-<Banner
-  variant="info"
-  actionText="Learn more"
-  onAction={() => navigate('/changelog')}
->
-  Version 0.10 is now available.
-</Banner>
-```
-
----
-
-### Dismissible banner
-
-```jsx
-const [visible, setVisible] = useState(true);
-
-{visible && (
-  <Banner variant="warning" onClose={() => setVisible(false)}>
-    Your session will expire in 5 minutes.
-  </Banner>
-)}
-```
-
----
-
-### Action and dismiss together
-
-```jsx
-<Banner
-  variant="info"
-  actionText="Update now"
-  onAction={handleUpdate}
-  onClose={() => setVisible(false)}
->
-  A new version is available.
-</Banner>
-```
-
----
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic variant controlling colour. |
-| `children` | `ReactNode` | -- | Banner content. Keep brief -- one or two sentences. |
-| `actionText` | `string` | -- | Text for an inline action button. |
-| `onAction` | `() => void` | -- | Callback fired when the action button is clicked. |
-| `onClose` | `() => void` | -- | When provided, a dismiss button is rendered. |
-| `className` | `string` | -- | Additional CSS class names. |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | |
+| `title` | `string` | | Bold line above the text |
+| `children` | `ReactNode` | | The text |
+| `icon` | `ReactNode \| null` | The variant's icon | `null` hides it |
+| `illustration` | `ReactNode` | | A badge instead of the icon, such as one for the status: an SVG or an image, 40px |
+| `picture` | `ReactNode` | | Shows instead of the icon and the badge |
+| `actionText`, `onAction` | | | First action |
+| `secondaryActionText`, `onSecondaryAction` | | | Second action |
+| `actionPlacement` | `'beside' \| 'below'` | `'beside'` | Beside the text, actions go below when it gets too narrow |
+| `onClose` | `() => void` | | Adds the close button |
+| `labels` | `Partial<BannerLabels>` | `{ dismiss: 'Dismiss banner' }` | |
+| `className`, `ref` | | | Go to the banner |
 
----
+## Basic usage
 
-## Accessibility
+```tsx
+import '@superuikit/tokens/css';
+import { Banner } from '@superuikit/components';
 
-- Uses `role="alert"` for `danger` and `warning` variants and `role="status"` for `info` and `success`.
-- The dismiss button carries `aria-label="Dismiss banner"`.
-- Both the action and dismiss buttons have `:focus-visible` outlines for keyboard navigation.
-- Banner content is centered with the close button absolutely positioned at the inline end, so content flow is not disrupted.
+export const ClosedBanner = ({ onSeeDates, onClose }: { onSeeDates: () => void; onClose: () => void }) => (
+  <Banner variant="warning" title="Our office is closed on Monday" actionText="See dates" onAction={onSeeDates} onClose={onClose}>
+    You can still place orders. We send them on Tuesday.
+  </Banner>
+);
+```
+
+### Rules
+
+- Always add the space around it yourself, for example with a `Stack`. The banner has none, so it lines up with the page.
+- Always give an action both its words and its function. Without one of them, it doesn't show.
+- Use the icon by default. Set `illustration` when the banner stands alone and people should notice it.
+- Never mix icons and badges in one place.
+- Never put more than one banner on a page.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Info, Success, Warning, Danger | `variant` |
+| Soft, Strong | `emphasis` |
+
+### Actions under the text
+
+```tsx
+<Banner title="Your plan ends on Friday" actionText="Renew" onAction={renew} actionPlacement="below">
+  You keep all your files when you renew.
+</Banner>
+```
+
+### Banner with a badge
+
+```tsx
+<Banner variant="warning" illustration={<img src="/badges/warning.svg" alt="" />} title="Your plan ends soon" onClose={close}>
+  Renew it by May 2.
+</Banner>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the actions, then to the close button |
+| `Enter`, `Space` | Presses the one with focus |
+
+## Accessibility implementation
+
+- `warning` and `danger` have the role `alert`. The others have `status`.
+- The icon and a badge are hidden from screen readers. A badge with an `alt` or `aria-label` is read.
+- The picture isn't hidden, so an `<img>` needs an `alt`.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Badges with holes:** on the strong look the background shows through, and the thin edge goes around each hole too. Fill the holes in your drawing.
+- **Closing:** it doesn't hide itself. Your app does, in `onClose`.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

@@ -1,0 +1,74 @@
+/* TableColumnFilter — Super UI component styles
+   Button, Popover, Checkbox and Input bring their own. */
+
+/* Taller than the words beside it, but the header stays as high as without it. */
+.superui-button.superui-table-filter {
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
+  font-variant-numeric: tabular-nums;
+}
+
+/* The class is written twice, so this wins over Button's own size for icons, also beside the number. */
+.superui-button.superui-table-filter.superui-table-filter.superui-button--xsmall svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-table-filter__panel {
+  display: grid;
+  gap: var(--spacing-component-medium);
+  box-sizing: border-box;
+  inline-size: var(--size-container-xsmall);
+  max-inline-size: 100%;
+  padding: var(--spacing-component-large);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-table-filter__title {
+  font-weight: var(--typography-emphasis-medium);
+  overflow-wrap: anywhere;
+}
+
+/* A long list scrolls, so that the buttons under it stay in view. The space at the edges
+   keeps the focus ring of a checkbox whole. */
+.superui-table-filter__list {
+  display: grid;
+  gap: var(--spacing-component-small);
+  margin: calc(-1 * var(--spacing-component-xsmall));
+  padding: var(--spacing-component-xsmall);
+}
+
+/* The shadow says there is more. */
+.superui-table-filter__list--long {
+  max-block-size: var(--size-column-medium);
+  overflow-y: auto;
+  background:
+    linear-gradient(to bottom, var(--color-surface-overlay) 50%, transparent) top / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to top, var(--color-surface-overlay) 50%, transparent) bottom / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to bottom, var(--table-scroll-shadow), transparent) top / 100% var(--table-scroll-width) no-repeat scroll,
+    linear-gradient(to top, var(--table-scroll-shadow), transparent) bottom / 100% var(--table-scroll-width) no-repeat scroll;
+}
+
+.superui-table-filter__list:empty {
+  display: none;
+}
+
+.superui-table-filter__status {
+  color: var(--color-text-subtle);
+}
+
+.superui-table-filter__actions {
+  display: flex;
+  gap: var(--spacing-component-small);
+}
+
+.superui-button.superui-table-filter__done {
+  margin-inline-start: auto;
+}
+
+@media (forced-colors: active) {  /* Shadows don't show here, so a line says where the list is cut. */
+  .superui-table-filter__list--long {
+    border-block: var(--border-width-default) solid CanvasText;
+    background: none;
+  }
+}

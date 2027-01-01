@@ -1,23 +1,21 @@
-import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ReactNode } from "react";
+import { asIs, createLayoutVars, tokenVar, type Responsive } from "../responsive/responsive";
 import "./Grid.css";
 
-interface ResponsiveColumns {
-  base?: number;
-  sm?: number;
-  md?: number;
-  lg?: number;
-  xl?: number;
-}
-
-export interface GridProps {
-  /** Number of columns (1–12), 'auto', or responsive object. */
-  columns?: number | "auto" | ResponsiveColumns;
+export interface GridProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "className"> {
+  /** How many columns, up to 12, or 'auto' for as many as fit. Also takes a value for each screen size. */
+  columns?: Responsive<number | "auto">;
   /** Spacing token for gap. */
-  gap?: string;
+  gap?: Responsive<string>;
   /** Spacing token for row gap. */
-  rowGap?: string;
+  rowGap?: Responsive<string>;
   /** Spacing token for column gap. */
-  colGap?: string;
+  colGap?: Responsive<string>;
+  /**
+   * Where things sit in a row when one of them is higher: at the top, in the middle, at the
+   * bottom, or as high as the row. Default: "stretch".
+   */
+  align?: Responsive<"start" | "center" | "end" | "stretch" | "baseline">;
   /** HTML element to render. */
   as?: ElementType;
   /** Content. */
@@ -26,9 +24,10 @@ export interface GridProps {
   className?: string;
 }
 
+/** Columns stay as wide as the grid allows. A plain `1fr` grows with a long word or a table, past the edge of a phone. */
 function columnsValue(n: number | "auto"): string {
-  if (n === "auto") return "repeat(auto-fill, minmax(200px, 1fr))";
-  return `repeat(${n}, 1fr)`;
+  if (n === "auto") return "repeat(auto-fill, minmax(min(var(--size-column-medium), 100%), 1fr))";
+  return `repeat(${n}, minmax(0, 1fr))`;
 }
 
 const Grid = forwardRef<HTMLElement, GridProps>(
@@ -38,34 +37,29 @@ const Grid = forwardRef<HTMLElement, GridProps>(
       gap,
       rowGap,
       colGap,
+      align,
       as: Component = "div",
       className,
+      style,
       children,
       ...rest
     },
     ref,
   ) => {
-    const cssVars: CSSProperties & Record<string, string | undefined> = {};
-
-    if (typeof columns === "object") {
-      if (columns.base) cssVars["--grid-columns"] = columnsValue(columns.base);
-      if (columns.sm) cssVars["--grid-columns-sm"] = columnsValue(columns.sm);
-      if (columns.md) cssVars["--grid-columns-md"] = columnsValue(columns.md);
-      if (columns.lg) cssVars["--grid-columns-lg"] = columnsValue(columns.lg);
-      if (columns.xl) cssVars["--grid-columns-xl"] = columnsValue(columns.xl);
-    } else {
-      cssVars["--grid-columns"] = columnsValue(columns);
-    }
-
-    if (gap) cssVars["--grid-gap"] = `var(--${gap})`;
-    if (rowGap) cssVars["--grid-row-gap"] = `var(--${rowGap})`;
-    if (colGap) cssVars["--grid-col-gap"] = `var(--${colGap})`;
+    const vars = createLayoutVars();
+    vars.set("--grid-columns", columns, columnsValue, columnsValue(1));
+    /* So an item can't be wider than the grid. With 'auto' nobody knows, so 12. */
+    vars.set("--grid-count", columns, (count) => (count === "auto" ? "12" : String(count)), "1");
+    vars.set("--grid-gap", gap, tokenVar, "0px");
+    vars.set("--grid-row-gap", rowGap, tokenVar, "var(--grid-gap, 0px)");
+    vars.set("--grid-col-gap", colGap, tokenVar, "var(--grid-gap, 0px)");
+    vars.set("--grid-align", align, asIs, "stretch");
 
     return (
       <Component
         ref={ref}
-        className={`arch-grid${className ? ` ${className}` : ""}`}
-        style={cssVars}
+        className={vars.className("superui-grid", align !== undefined && "superui-grid--aligned", className)}
+        style={vars.style(style)}
         {...rest}
       >
         {children}

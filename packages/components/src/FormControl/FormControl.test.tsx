@@ -31,9 +31,9 @@ describe('FormControl — rendering', () => {
     expect(screen.getByTestId('child')).toBeInTheDocument();
   });
 
-  it('applies arch-form-control class', () => {
+  it('applies superui-form-control class', () => {
     const { container } = render(<FormControl />);
-    expect(container.firstChild).toHaveClass('arch-form-control');
+    expect(container.firstChild).toHaveClass('superui-form-control');
   });
 
   it('applies custom className', () => {
@@ -75,13 +75,13 @@ describe('FormLabel', () => {
     expect(label).toHaveAttribute('for', 'username');
   });
 
-  it('applies arch-form-label class', () => {
+  it('applies superui-form-label class', () => {
     render(
       <FormControl id="test">
         <FormLabel>Label</FormLabel>
       </FormControl>
     );
-    expect(screen.getByText('Label')).toHaveClass('arch-form-label');
+    expect(screen.getByText('Label')).toHaveClass('superui-form-label');
   });
 
   it('applies data-required when required=true', () => {
@@ -151,19 +151,30 @@ describe('FormHelperText', () => {
     expect(screen.getByText('Hint')).toHaveAttribute('id', 'help-field-helper');
   });
 
-  it('applies arch-form-helper-text class', () => {
+  it('applies superui-form-helper-text class', () => {
     render(
       <FormControl id="h">
         <FormHelperText>Note</FormHelperText>
       </FormControl>
     );
-    expect(screen.getByText('Note')).toHaveClass('arch-form-helper-text');
+    expect(screen.getByText('Note')).toHaveClass('superui-form-helper-text');
   });
 });
 
 /* ─── FormErrorMessage ───────────────────────────────────────────────────────── */
 
 describe('FormErrorMessage', () => {
+  it('starts with a warning triangle that screen readers skip', () => {
+    render(
+      <FormControl invalid>
+        <FormErrorMessage>Enter a date</FormErrorMessage>
+      </FormControl>
+    );
+    const icon = screen.getByRole('alert').querySelector('svg');
+    expect(icon).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByRole('alert')).toHaveTextContent(/^Enter a date$/);
+  });
+
   it('does NOT render when invalid=false', () => {
     render(
       <FormControl id="err">
@@ -199,19 +210,19 @@ describe('FormErrorMessage', () => {
         <FormErrorMessage>Something went wrong</FormErrorMessage>
       </FormControl>
     );
-    expect(screen.getByText('Something went wrong')).toHaveAttribute(
+    expect(screen.getByRole('alert')).toHaveAttribute(
       'id',
       'err-id-error'
     );
   });
 
-  it('applies arch-form-error-message class', () => {
+  it('applies superui-form-error-message class', () => {
     render(
       <FormControl id="err-cls" invalid>
         <FormErrorMessage>Bad input</FormErrorMessage>
       </FormControl>
     );
-    expect(screen.getByText('Bad input')).toHaveClass('arch-form-error-message');
+    expect(screen.getByRole('alert')).toHaveClass('superui-form-error-message');
   });
 
   it('shows error message only when invalid state changes to true', () => {
@@ -246,6 +257,11 @@ describe('useFormControl', () => {
       required: false,
       disabled: false,
       invalid: false,
+      readOnly: false,
+      optional: false,
+      positive: false,
+      messageIds: [],
+      hasLabel: false,
     });
   });
 

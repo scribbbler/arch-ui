@@ -1,0 +1,59 @@
+{
+  "name": "InputMask",
+  "version": "1.0.0",
+  "description": "Formats a text field while someone types, such as a date or a reference number, and keeps the cursor where they left it. A hook, useInputMask, and three functions that do the same without React. There is no element to render.",
+  "category": "utility",
+  "status": "stable",
+  "accessibility": {
+    "notes": [
+      "The field stays a normal text field. Screen readers read the formatted text.",
+      "A mask is not spoken. Always write the format in the helper text, such as \"Day, month and year, like 04 09 2027\".",
+      "Backspace and Delete step over the characters that the mask added, so the cursor never gets stuck.",
+      "Digits typed on Arabic, Persian, Hindi and full-width keyboards become 0 to 9."
+    ]
+  },
+  "props": {
+    "mask": {
+      "type": "string | ((plain: string) => string)",
+      "description": "The format. 0 is a digit, a is a letter, * is either. Other characters are added for people. A backslash before a character keeps it as it is. Use a function when the format depends on what was typed.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "What was typed, without the format. Leave it out to let the hook keep it."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "''",
+      "description": "The text to start with, when value is not passed."
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "description": "Called with what was typed, without the format. Not called when an edit changes only the format."
+    }
+  },
+  "usage": {
+    "do": [
+      "Spread the result on a field: <Input {...date.field} />.",
+      "Say what the format is in the helper text.",
+      "Save the plain value. Format it again when you show it."
+    ],
+    "doNot": [
+      "Do not use a mask when the format differs by country, such as names, addresses or phone numbers. Use PhoneInput for those.",
+      "Do not use a mask to check an answer. 39/19/2027 fits the format of a date.",
+      "Do not use it on a number or email field. Browsers do not tell where the cursor is there."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Date",
+      "code": "const date = useInputMask({ mask: '00/00/0000', value, onChange: setValue });\n<Input {...date.field} />"
+    },
+    {
+      "title": "Without React",
+      "code": "applyMask('ks42', 'aa-00') // 'ks-42'\nremoveMask('ks-42', 'aa-00') // 'ks42'"
+    }
+  ],
+  "relatedComponents": ["Input", "PaymentCard", "PhoneInput"],
+  "tokens": []
+}

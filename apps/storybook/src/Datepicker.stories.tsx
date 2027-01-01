@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Datepicker } from '@arch-ui/components';
+import { DateRangePicker, Datepicker } from '@superuikit/components';
 
 function DatepickerDemo(props: React.ComponentProps<typeof Datepicker>) {
   const [value, setValue] = useState<Date | null>(props.value ?? null);
@@ -13,7 +13,7 @@ const meta = {
   render: (args) => <DatepickerDemo {...args} />,
   argTypes: {
     disabled: { control: 'boolean' },
-    size: { control: 'select', options: ['compact', 'default', 'large'] },
+    size: { control: 'select', options: ['small', 'medium', 'large'] },
     placeholder: { control: 'text' },
   },
 } satisfies Meta<typeof Datepicker>;
@@ -41,9 +41,54 @@ export const Disabled: Story = {
   },
 };
 
-export const Compact: Story = {
+export const Small: Story = {
   args: {
-    size: 'compact',
+    size: 'small',
     'aria-label': 'Select date',
   },
+};
+
+export const Typing: Story = {
+  args: { allowTyping: true, clearable: true, value: new Date(2026, 2, 12), 'aria-label': 'Delivery date' },
+};
+
+export const WithTime: Story = {
+  args: { allowTyping: true, showTime: true, 'aria-label': 'Meeting' },
+};
+
+export const RangeWithTimes: Story = {
+  render: () => (
+    <DateRangePicker
+      aria-label="Team meeting"
+      showTime
+      clearable
+      defaultValue={{ start: new Date(2026, 2, 12, 10), end: new Date(2026, 2, 12, 13) }}
+    />
+  ),
+};
+
+export const ReadOnly: Story = {
+  args: { readOnly: true, value: new Date(2026, 2, 12), 'aria-label': 'Delivery date' },
+};
+
+export const Range: Story = {
+  render: () => <DateRangePicker aria-label="Project dates" clearable />,
+};
+
+export const ApplyButton: Story = {
+  args: { needsApply: true, defaultValue: new Date(2026, 2, 12), 'aria-label': 'Delivery date' },
+};
+
+const project = { start: new Date(2026, 2, 4), end: new Date(2026, 2, 12) };
+
+export const RangeInOneField: Story = {
+  render: () => <DateRangePicker aria-label="Project dates" isOneField needsApply cellSize="small" defaultValue={project} />,
+};
+
+export const RangeWithLockedStart: Story = {
+  render: () => <DateRangePicker aria-label="Project dates" lockedDate="start" defaultValue={project} />,
+};
+
+export const SpinningWheel: Story = {
+  args: { appearance: 'wheel', showTime: true, timeStep: 15, defaultValue: new Date(2026, 2, 14, 14), 'aria-label': 'Pick up on' },
 };

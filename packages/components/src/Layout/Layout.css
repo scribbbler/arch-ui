@@ -1,34 +1,10 @@
-/* Layout — arch-ui component styles
-   Aligned with Uber Base Web layout-grid visual design.
+/* Layout — Super UI component styles
+   Visual design for a full page.
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Grid Wrapper — Base Web: auto margin, max-width for fixed behavior ────── */
+/* ─── Full page: header, sidebar, content and footer ────────────────── */
 
-.arch-layout-grid-wrapper {
-  margin: auto;
-}
-
-.arch-layout-grid-wrapper--fixed {
-  max-width: var(--arch-layout-grid-max-width, none);
-}
-
-/* ─── Grid — Base Web: flex-wrap, box-sizing, responsive gutters/margins ────── */
-
-.arch-layout-grid {
-  box-sizing: border-box;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-/* ─── Cell — Base Web: box-sizing, width computed from span/columns ──────────── */
-
-.arch-layout-grid__cell {
-  box-sizing: border-box;
-}
-
-/* ─── Legacy full-page layout (header/sidebar/content/footer) ────────────────── */
-
-.arch-layout {
+.superui-layout {
   display: grid;
   grid-template-areas:
     'header  header'
@@ -42,17 +18,17 @@
 
 /* ─── Header ─────────────────────────────────────────────────────────────────── */
 
-.arch-layout__header {
+.superui-layout__header {
   grid-area: header;
   padding-inline: var(--spacing-layout-page-gutter);
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-small);
   background-color: var(--color-background-default);
   border-block-end: var(--border-width-default) solid var(--color-border-subtle);
 }
 
 /* ─── Sidebar ────────────────────────────────────────────────────────────────── */
 
-.arch-layout__sidebar {
+.superui-layout__sidebar {
   grid-area: sidebar;
   padding-inline: var(--spacing-layout-page-gutter);
   padding-block: var(--spacing-layout-page-gutter);
@@ -62,7 +38,7 @@
 
 /* ─── Content ────────────────────────────────────────────────────────────────── */
 
-.arch-layout__content {
+.superui-layout__content {
   grid-area: content;
   padding-inline: var(--spacing-layout-page-gutter);
   padding-block: var(--spacing-layout-page-gutter);
@@ -71,10 +47,131 @@
 
 /* ─── Footer ─────────────────────────────────────────────────────────────────── */
 
-.arch-layout__footer {
+.superui-layout__footer {
   grid-area: footer;
   padding-inline: var(--spacing-layout-page-gutter);
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-small);
   background-color: var(--color-background-default);
   border-block-start: var(--border-width-default) solid var(--color-border-subtle);
+}
+
+/* ─── Page margins ───────────────────────────────────────────────────────────── */
+
+.superui-layout--fluid,
+.superui-layout--fixed {
+  --superui-layout-margin: var(--layout-margin-small);
+}
+
+@media (width >= 600px) {
+  .superui-layout--fluid,
+  .superui-layout--fixed {
+    --superui-layout-margin: var(--layout-margin-medium);
+  }
+}
+
+@media (width >= 1024px) {
+  .superui-layout--fluid,
+  .superui-layout--fixed {
+    --superui-layout-margin: var(--layout-margin-large);
+  }
+}
+
+.superui-layout--fluid > .superui-layout__header,
+.superui-layout--fluid > .superui-layout__content,
+.superui-layout--fluid > .superui-layout__footer {
+  padding-inline: var(--superui-layout-margin);
+}
+
+/* Colors and lines still go from edge to edge. */
+.superui-layout--fixed > .superui-layout__header,
+.superui-layout--fixed > .superui-layout__content,
+.superui-layout--fixed > .superui-layout__footer {
+  padding-inline: max(var(--superui-layout-margin), (100% - var(--layout-content-width)) / 2);
+}
+
+/* ─── Sidebar above the content on narrow screens ────────────────────────────── */
+
+@media (width < 480px) {
+  .superui-layout--stack-below-small {
+    grid-template-areas:
+      'header'
+      'sidebar'
+      'content'
+      'footer';
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .superui-layout--stack-below-small > .superui-layout__sidebar {
+    border-inline-end: 0;
+    border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}
+
+@media (width < 600px) {
+  .superui-layout--stack-below-medium {
+    grid-template-areas:
+      'header'
+      'sidebar'
+      'content'
+      'footer';
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .superui-layout--stack-below-medium > .superui-layout__sidebar {
+    border-inline-end: 0;
+    border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}
+
+@media (width < 768px) {
+  .superui-layout--stack-below-large {
+    grid-template-areas:
+      'header'
+      'sidebar'
+      'content'
+      'footer';
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .superui-layout--stack-below-large > .superui-layout__sidebar {
+    border-inline-end: 0;
+    border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}
+
+@media (width < 1024px) {
+  .superui-layout--stack-below-xlarge {
+    grid-template-areas:
+      'header'
+      'sidebar'
+      'content'
+      'footer';
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .superui-layout--stack-below-xlarge > .superui-layout__sidebar {
+    border-inline-end: 0;
+    border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+  }
+}
+
+@media (width < 1280px) {
+  .superui-layout--stack-below-xxlarge {
+    grid-template-areas:
+      'header'
+      'sidebar'
+      'content'
+      'footer';
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .superui-layout--stack-below-xxlarge > .superui-layout__sidebar {
+    border-inline-end: 0;
+    border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "allow": {
+    "ProgressBar.css | .superui-progressbar__fill | transform | raw share | -102%": "Starts just outside the track, so no sliver shows at zero.",
+    "ProgressBar.css | @keyframes superui-progressbar-indeterminate 0% | inline-size | raw share | 30%": "Path of the moving bar when progress is unknown, as a share of the track.",
+    "ProgressBar.css | @keyframes superui-progressbar-indeterminate 0% | inset-inline-start | raw share | -40%": "Path of the moving bar when progress is unknown, as a share of the track.",
+    "ProgressBar.css | @keyframes superui-progressbar-indeterminate 100% | inline-size | raw share | 60%": "Path of the moving bar when progress is unknown, as a share of the track.",
+    "ProgressBar.css | @keyframes superui-progressbar-indeterminate 60% | inline-size | raw share | 60%": "Path of the moving bar when progress is unknown, as a share of the track.",
+    "ProgressBar.css | @media (prefers-reduced-motion: reduce) .superui-progressbar--indeterminate .superui-progressbar__fill | inline-size | raw share | 50%": "With reduced motion, a still half-full bar stands in for the moving one."
+  }
+}

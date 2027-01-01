@@ -1,14 +1,68 @@
-.arch-box {
-  padding: var(--box-padding);
-  padding-inline: var(--box-padding-x, var(--box-padding));
-  padding-block: var(--box-padding-y, var(--box-padding));
-  margin: var(--box-margin);
-  margin-inline: var(--box-margin-x, var(--box-margin));
-  margin-block: var(--box-margin-y, var(--box-margin));
+/* Custom properties reach everything inside. These start again here, so what is inside
+   another one doesn't take over its values. */
+:where(.superui-box) {
+  --box-padding: initial;
+  --box-padding-x: initial;
+  --box-padding-y: initial;
+  --box-margin: initial;
+  --box-margin-x: initial;
+  --box-margin-y: initial;
+  --box-background: initial;
+  --box-border: initial;
+  --box-border-width: initial;
+  --box-radius: initial;
+  --box-shadow: initial;
+  --box-color: initial;
+  --box-width: initial;
+  --box-max-width: initial;
+  --box-height: initial;
+  --box-min-height: initial;
+  --box-max-height: initial;
+  --box-position: initial;
+  --box-top: initial;
+  --box-bottom: initial;
+  --box-start: initial;
+  --box-end: initial;
+  --box-z-index: initial;
+}
+
+.superui-box {
+  /* Each ends with a value: a minifier writes the sides as one, and one empty side would then empty them all. */
+  padding: var(--box-padding, 0);
+  padding-inline: var(--box-padding-x, var(--box-padding, 0));
+  padding-block: var(--box-padding-y, var(--box-padding, 0));
+  margin: var(--box-margin, 0);
+  margin-inline: var(--box-margin-x, var(--box-margin, 0));
+  margin-block: var(--box-margin-y, var(--box-margin, 0));
   background: var(--box-background);
   border-color: var(--box-border);
   border-style: solid;
   border-width: var(--box-border-width, 0);
   border-radius: var(--box-radius);
   box-shadow: var(--box-shadow);
+}
+
+.superui-box--colored {
+  color: var(--box-color, inherit);
+}
+
+.superui-box--sized {
+  box-sizing: border-box;
+  inline-size: var(--box-width, auto);
+  max-inline-size: var(--box-max-width, none);
+  block-size: var(--box-height, auto);
+  min-block-size: var(--box-min-height, auto);
+  max-block-size: var(--box-max-height, none);
+}
+
+.superui-box--placed {
+  position: var(--box-position, static);
+  inset-block: var(--box-top, auto) var(--box-bottom, auto);
+  inset-inline: var(--box-start, auto) var(--box-end, auto);
+  z-index: var(--box-z-index, auto);
+}
+
+/* Screen sizes inside count from this box. It needs a width from outside. */
+.superui-box--container {
+  container-type: inline-size;
 }

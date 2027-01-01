@@ -1,0 +1,16 @@
+{
+  "skeleton": {
+    "bg": {
+      "$value": "{color.background.muted}",
+      "$type": "color"
+    },
+    "bg-highlight": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.small}",
+      "$type": "dimension"
+    }
+  }
+}

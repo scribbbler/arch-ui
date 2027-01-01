@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { axe } from "vitest-axe";
+import { createStyleResolver } from "../test-utils/cascade";
 import { Paragraph } from "./Paragraph";
 
 describe("Paragraph", () => {
@@ -37,12 +38,12 @@ describe("Paragraph", () => {
 
   it("applies truncate class", () => {
     render(<Paragraph truncate>long text</Paragraph>);
-    expect(screen.getByText("long text")).toHaveClass("arch-paragraph--truncate");
+    expect(screen.getByText("long text")).toHaveClass("superui-paragraph--truncate");
   });
 
   it("does not apply truncate class by default", () => {
     render(<Paragraph>text</Paragraph>);
-    expect(screen.getByText("text")).not.toHaveClass("arch-paragraph--truncate");
+    expect(screen.getByText("text")).not.toHaveClass("superui-paragraph--truncate");
   });
 
   it("applies custom color", () => {
@@ -57,5 +58,18 @@ describe("Paragraph", () => {
     const { container } = render(<Paragraph>Body text content</Paragraph>);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe("Paragraph with fixed-width letters", () => {
+  it("uses the fixed-width font only when asked", () => {
+    const { rerender } = render(<Paragraph className="mine">$11,111</Paragraph>);
+    expect(screen.getByText("$11,111")).not.toHaveClass("superui-paragraph--mono");
+    rerender(<Paragraph isMono className="mine">$11,111</Paragraph>);
+    const text = screen.getByText("$11,111");
+    expect(text).toHaveClass("superui-paragraph", "superui-paragraph--mono", "mine");
+    expect(text).not.toHaveAttribute("ismono");
+    const resolve = createStyleResolver(["Paragraph/Paragraph.css"]);
+    expect(resolve(text, "font-family")).toBe("var(--typography-family-code)");
   });
 });

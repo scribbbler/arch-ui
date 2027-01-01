@@ -1,0 +1,8 @@
+{
+  "link": {
+    "underline-width": {
+      "$value": "{border.width.default}",
+      "$type": "dimension"
+    }
+  }
+}

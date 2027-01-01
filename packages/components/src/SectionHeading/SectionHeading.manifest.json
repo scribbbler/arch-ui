@@ -1,0 +1,78 @@
+{
+  "name": "SectionHeading",
+  "version": "1.0.0",
+  "description": "Names a part of a page. Shows a title, with an optional line of text under it and one thing at the end of the row, such as a button or a link.",
+  "category": "typography",
+  "status": "stable",
+  "anatomy": {
+    "description": "A row with text at the start and room for one thing at the end.",
+    "parts": [
+      { "name": "title", "description": "A real heading, h1 to h6.", "required": true },
+      { "name": "description", "description": "One or two short sentences under the title.", "required": false },
+      { "name": "endEnhancer", "description": "One button, icon button, link or short text at the end of the row. It is next to the heading in the page, not inside it.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "heading",
+    "ariaAttributes": ["aria-busy"],
+    "notes": [
+      "The level sets the h1 to h6 element. Choose it from the outline of the page, without skipping one. The size only changes the look.",
+      "The end slot is outside the heading, so a screen reader doesn't read a button as part of the title.",
+      "While isLoading is true there is no heading. Screen readers get the words in labels.loading instead.",
+      "Set titleId, and give the section around it aria-labelledby with the same id, to name that section."
+    ]
+  },
+  "props": {
+    "title": { "type": "React.ReactNode", "required": true, "description": "The name of the section. Long titles wrap." },
+    "description": { "type": "React.ReactNode", "default": "undefined", "description": "Text under the title." },
+    "endEnhancer": { "type": "React.ReactNode", "default": "undefined", "description": "One thing at the end of the row, such as a small button. Hidden while loading." },
+    "level": { "type": "1 | 2 | 3 | 4 | 5 | 6", "default": "2", "description": "The heading level in the page outline." },
+    "size": { "type": "'small' | 'medium' | 'large'", "default": "medium", "description": "How big the text looks. Independent of level." },
+    "isLoading": { "type": "boolean", "default": "false", "description": "Shows placeholders in place of the text." },
+    "titleId": { "type": "string", "default": "undefined", "description": "id of the heading element." },
+    "labels": { "type": "Partial<SectionHeadingLabels>", "default": "undefined", "description": "Replaces the built-in words: loading ('Loading')." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLDivElement>", "default": "undefined", "description": "Points to the root element." }
+  },
+  "sizes": {
+    "small": "20px title, 14px description. For a section inside a card or panel.",
+    "medium": "24px title, 16px description.",
+    "large": "28px title, 16px description. For the main sections of a page."
+  },
+  "states": {
+    "loading": "Placeholders for the title, and for the description if there is one.",
+    "narrow": "When the title would get less than 200px, the end slot moves to a line of its own."
+  },
+  "usage": {
+    "do": [
+      "Set level to match the outline of the page.",
+      "Keep the end slot to one thing, with a small button or a link.",
+      "Say what the button is about, such as 'See all orders'."
+    ],
+    "doNot": [
+      "Do not choose a level for its size. Use size.",
+      "Do not put a button or link in title.",
+      "Do not use it inside a List. Use ListHeading there."
+    ]
+  },
+  "examples": [
+    { "title": "With a description and a button", "code": "<SectionHeading title=\"This week's orders\" description=\"Change an order by noon the day before.\" endEnhancer={<Button kind=\"secondary\" size=\"small\">See all orders</Button>} />" }
+  ],
+  "relatedComponents": ["Heading", "Paragraph", "List", "EmptyState"],
+  "tokens": [
+    "color-text-subtle",
+    "radius-component-small",
+    "size-column-medium",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "typography-scale-heading-medium-line-height",
+    "typography-scale-heading-small-line-height",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}

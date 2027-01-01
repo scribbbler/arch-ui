@@ -1,16 +1,19 @@
 import React, {
   createContext,
   forwardRef,
-  useCallback,
   useContext,
-  useEffect,
-  useId,
-  useRef,
-  useState,
+  useImperativeHandle,
 } from 'react';
-import { createPortal } from 'react-dom';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { LoadingMark } from '../autoClose/LoadingMark';
+import { useAutoClose } from '../autoClose/useAutoClose';
+import { useMessageStack, type MessageHandle } from '../autoClose/useMessageStack';
+import { Portal } from '../Portal';
+import { useWords } from '../Locale/useWords';
 import {
   DEFAULT_TOAST_LABELS,
   DEFAULT_PROVIDER_LABELS,
@@ -38,8 +41,20 @@ export interface ToastOptions {
   /** Visual/semantic variant. Defaults to 'default'. */
   variant?: ToastVariant;
   /**
+   * Override the icon of the variant. Pass null to hide it.
+   * The 'default' variant has no icon of its own.
+   */
+  icon?: React.ReactNode;
+  /**
+   * When true, shows a turning ring instead of the icon, and the toast stays open. Set it to
+   * false when the work is done.
+   */
+  isLoading?: boolean;
+  /** How far the work is, from 0 to 100, when you know. Fills the ring of isLoading. */
+  progress?: number;
+  /**
    * Auto-dismiss delay in milliseconds. Pass 0 for persistent toast.
-   * Defaults to 5000.
+   * Defaults to 5000, or to 0 while isLoading.
    */
   duration?: number;
   /** Whether the close button is visible. Defaults to true. */
@@ -53,9 +68,14 @@ export interface ToastItem extends ToastOptions {
 export interface ToastProps extends ToastOptions {
   /** Called when the toast is dismissed. */
   onClose: () => void;
-  /** Whether to pause the auto-dismiss timer when hovering. Defaults to true. */
+  /**
+   * Whether to pause the auto-dismiss timer while the mouse is over it, or the keyboard is
+   * in it. Defaults to true.
+   */
   pauseOnHover?: boolean;
-  /** Override default labels for internationalisation. */
+  /** When true, it closes with its animation, and then calls onClose. Defaults to false. */
+  isClosing?: boolean;
+  /** Your own words, for example in another language. */
   labels?: Partial<ToastLabels>;
   /** Additional CSS class names. */
   className?: string;
@@ -64,7 +84,7 @@ export interface ToastProps extends ToastOptions {
 export interface ToastProviderProps {
   /** Stack position on screen. Defaults to 'top-right'. */
   position?: ToastPosition;
-  /** Override default labels for internationalisation. */
+  /** Your own words, for example in another language. */
   labels?: Partial<ToastProviderLabels>;
   /** App content to wrap. */
   children: React.ReactNode;
@@ -72,34 +92,23 @@ export interface ToastProviderProps {
 
 /* ─── Context ────────────────────────────────────────────────────────────────── */
 
+/** What `toast()` gives back, to change or close the toast later. */
+export type ToastHandle = MessageHandle<ToastOptions>;
+
 interface ToastContextValue {
-  toast: (options: ToastOptions) => void;
+  toast: (options: ToastOptions) => ToastHandle;
 }
 
 const ToastContext = createContext<ToastContextValue | null>(null);
 
-/* ─── Close icon ─────────────────────────────────────────────────────────────── */
+/* ─── Default icons ──────────────────────────────────────────────────────────── */
 
-function CloseIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      width="14"
-      height="14"
-      viewBox="0 0 14 14"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M11 3L3 11M3 3l8 8"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
+const defaultIcons: Record<ToastVariant, React.ReactNode> = {
+  default: null,
+  success: <CheckCircleIcon filled className="superui-toast__status-icon" />,
+  warning: <WarningIcon filled className="superui-toast__status-icon" />,
+  danger: <ErrorIcon filled className="superui-toast__status-icon" />,
+};
 
 /* ─── ToastItem component ────────────────────────────────────────────────────── */
 
@@ -114,64 +123,38 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
     variant = 'default',
     title,
     description,
-    duration = 5000,
+    icon,
+    isLoading = false,
+    progress,
+    duration = isLoading ? 0 : 5000,
     closeable = true,
     pauseOnHover = true,
+    isClosing = false,
     onClose,
     labels,
     className,
   },
   ref
 ) {
-  const locale = useLocale();
-  const mergedLabels = { ...DEFAULT_TOAST_LABELS, dismiss: locale.toast.close, ...labels };
-  const [exiting, setExiting] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const remainingRef = useRef(duration);
-  const startTimeRef = useRef(Date.now());
-  const exitDuration = 200; // ms — matches motion-duration-fast approximately
-
-  const dismiss = useCallback(() => {
-    setExiting(true);
-    timerRef.current = setTimeout(() => {
-      onClose();
-    }, exitDuration);
-  }, [onClose]);
-
-  useEffect(() => {
-    if (duration === 0) return;
-    remainingRef.current = duration;
-    startTimeRef.current = Date.now();
-    const id = setTimeout(dismiss, duration);
-    timerRef.current = id;
-    return () => {
-      clearTimeout(id);
-      if (timerRef.current !== null) {
-        clearTimeout(timerRef.current);
-      }
-    };
-  }, [duration, dismiss]);
-
-  const handleMouseEnter = useCallback(() => {
-    if (!pauseOnHover || duration === 0) return;
-    if (timerRef.current !== null) {
-      clearTimeout(timerRef.current);
-    }
-    remainingRef.current = remainingRef.current - (Date.now() - startTimeRef.current);
-  }, [pauseOnHover, duration]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (!pauseOnHover || duration === 0 || remainingRef.current <= 0) return;
-    startTimeRef.current = Date.now();
-    timerRef.current = setTimeout(dismiss, remainingRef.current);
-  }, [pauseOnHover, duration, dismiss]);
+  const mergedLabels = useWords('toast', DEFAULT_TOAST_LABELS, labels);
+  const { elementRef, isExiting, dismiss, pauseHandlers } = useAutoClose<HTMLDivElement>({
+    duration,
+    content: [title, description, variant, isLoading].join('|'),
+    canPause: pauseOnHover,
+    isClosing,
+    onClose,
+  });
+  useImperativeHandle(ref, () => elementRef.current as HTMLDivElement);
 
   const ariaLive = variant === 'danger' ? 'assertive' : 'polite';
 
+  const ownIcon = icon === undefined ? defaultIcons[variant] : icon;
+  const resolvedIcon = isLoading ? <LoadingMark progress={progress} /> : ownIcon;
+
   const classes = [
-    'arch-toast',
-    variant !== 'default' && `arch-toast--${variant}`,
-    exiting && 'arch-toast--exiting',
+    'superui-toast',
+    `superui-toast--${variant}`,
+    isExiting && 'superui-toast--exiting',
     className,
   ]
     .filter(Boolean)
@@ -179,26 +162,30 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
 
   return (
     <div
-      ref={ref}
+      ref={elementRef}
       className={classes}
       role={variant === 'danger' ? 'alert' : 'status'}
       aria-live={ariaLive}
       aria-atomic="true"
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      {...pauseHandlers}
     >
-      <span className="arch-toast__body">
-        <strong className="arch-toast__title">{title}</strong>
+      {resolvedIcon !== null && (
+        <span className="superui-toast__icon" aria-hidden="true">
+          {resolvedIcon}
+        </span>
+      )}
+      <span className="superui-toast__body">
+        <strong className="superui-toast__title">{title}</strong>
         {description && (
-          <span className="arch-toast__description">{description}</span>
+          <span className="superui-toast__description">{description}</span>
         )}
       </span>
       {closeable && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
-          className="arch-toast__close"
+          className="superui-toast__close"
           aria-label={mergedLabels.dismiss}
           onClick={dismiss}
           startEnhancer={<CloseIcon />}
@@ -208,13 +195,21 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
   );
 });
 
+/** Three at a time. See decisions/0065-messages-wait-for-a-place.md. */
+const LINE = {
+  most: 3,
+  isError: ({ variant }: ToastOptions) => variant === 'danger',
+  staysOpen: ({ isLoading, duration }: ToastOptions) => duration === 0 || (isLoading === true && duration === undefined),
+};
+
 /* ─── ToastProvider ──────────────────────────────────────────────────────────── */
 
 /**
  * ToastProvider
  *
  * Place once at the root of your application. Provides the useToast hook and
- * renders a portal-mounted toast stack.
+ * renders a portal-mounted toast stack. It shows three toasts at most. The next one waits, and
+ * then gets its full time. An error goes before the others that wait.
  *
  * @example
  * <ToastProvider position="top-right">
@@ -222,52 +217,41 @@ const Toast = forwardRef<HTMLDivElement, ToastProps>(function Toast(
  * </ToastProvider>
  */
 function ToastProvider({ position = 'top-right', labels, children }: ToastProviderProps) {
-  const mergedProviderLabels = { ...DEFAULT_PROVIDER_LABELS, ...labels };
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const uid = useId();
-  const counterRef = useRef(0);
-
-  const addToast = useCallback((options: ToastOptions) => {
-    counterRef.current += 1;
-    const id = `${uid}-toast-${counterRef.current}`;
-    setToasts((prev) => [...prev, { ...options, id }]);
-  }, [uid]);
-
-  const removeToast = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  }, []);
+  const mergedProviderLabels = useWords('toast', DEFAULT_PROVIDER_LABELS, labels);
+  const { items: toasts, add: addToast, remove: removeToast } = useMessageStack<ToastOptions>('toast', LINE);
 
   const containerClasses = [
-    'arch-toast-container',
-    `arch-toast-container--${position}`,
+    'superui-toast-container',
+    `superui-toast-container--${position}`,
   ].join(' ');
-
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-    return () => setMounted(false);
-  }, []);
 
   return (
     <ToastContext.Provider value={{ toast: addToast }}>
       {children}
-      {mounted &&
-        createPortal(
-          <div className={containerClasses} aria-label={mergedProviderLabels.notifications}>
-            {toasts.map((item) => (
-              <Toast
-                key={item.id}
-                variant={item.variant}
-                title={item.title}
-                description={item.description}
-                duration={item.duration}
-                closeable={item.closeable}
-                onClose={() => removeToast(item.id)}
-              />
-            ))}
-          </div>,
-          document.body
-        )}
+      <Portal>
+        {/* A part of the page only while it has something to say, so that nobody finds an empty one. */}
+        <div
+          role={toasts.length ? 'region' : undefined}
+          className={containerClasses}
+          aria-label={toasts.length ? mergedProviderLabels.notifications : undefined}
+        >
+          {toasts.map((item) => (
+            <Toast
+              key={item.id}
+              variant={item.variant}
+              title={item.title}
+              description={item.description}
+              icon={item.icon}
+              isLoading={item.isLoading}
+              progress={item.progress}
+              duration={item.duration}
+              closeable={item.closeable}
+              isClosing={item.isClosing}
+              onClose={() => removeToast(item.id)}
+            />
+          ))}
+        </div>
+      </Portal>
     </ToastContext.Provider>
   );
 }
@@ -283,6 +267,11 @@ function ToastProvider({ position = 'top-right', labels, children }: ToastProvid
  * @example
  * const { toast } = useToast();
  * toast({ title: 'Saved', variant: 'success' });
+ *
+ * @example
+ * const saving = toast({ title: 'Saving', isLoading: true });
+ * await save();
+ * saving.update({ title: 'Saved', variant: 'success', isLoading: false });
  */
 function useToast(): ToastContextValue {
   const ctx = useContext(ToastContext);

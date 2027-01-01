@@ -1,0 +1,24 @@
+{
+  "popover": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.large}",
+      "$type": "shadow"
+    },
+    "arrow-size": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.floating}",
+      "$type": "color"
+    }
+  }
+}

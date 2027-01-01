@@ -1,168 +1,712 @@
 ---
 sidebar_label: Charts
 title: "Charts"
-description: "A set of data visualisation components for presenting quantitative information as graphical displays."
-eyebrow: "DATA AND TABLES"
-status: "Draft"
+description: "A chart turns numbers into a picture, so people understand them faster."
+keywords: [graph, plot, data visualization, bar chart, line chart, area chart, pie chart, donut, sparkline, histogram, scatter, bubble, waterfall, treemap, box map, sankey, flow chart, bump chart, ranking]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import {
+  Areas,
+  Bars,
+  ChartStates,
+  Flow,
+  Lines,
+  Money,
+  Orders,
+  Pie,
+  Ranking,
+  SmallLine,
+  Storage,
+  SupportWeek,
+  UploadSizes,
+  UploadTimes,
+} from '@site/src/samples/charts';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '16px', padding: '32px 0'}}>
-    <div style={{display: 'flex', alignItems: 'flex-end', gap: '8px', height: '120px'}}>
-      <div style={{width: '32px', height: '40%', background: '#E2E2E2', borderRadius: '4px 4px 0 0'}}></div>
-      <div style={{width: '32px', height: '65%', background: '#D0D0D0', borderRadius: '4px 4px 0 0'}}></div>
-      <div style={{width: '32px', height: '50%', background: '#E2E2E2', borderRadius: '4px 4px 0 0'}}></div>
-      <div style={{width: '32px', height: '80%', background: '#D0D0D0', borderRadius: '4px 4px 0 0'}}></div>
-      <div style={{width: '32px', height: '55%', background: '#E2E2E2', borderRadius: '4px 4px 0 0'}}></div>
-    </div>
-    <span style={{fontSize: '14px', color: '#727272', fontWeight: 500}}>Charts preview coming soon</span>
-  </div>
-</div>
+<Sample>
+  <Orders />
+</Sample>
 
 **Common alternative names**
 
-Data visualization, graphs, plots
+Graph, plot, data visualization
 
-Usage guidelines coming soon.
+## Anatomy
+
+A plot of the numbers with a title and a summary. A legend names the colors, and a button shows the same numbers as a table. The table is for people who can't see the plot, and for all who prefer to read.
+
+## Usage
+
+Start with what you want people to see.
+
+### Types
+
+#### Bar chart
+
+Which is biggest. Bars are the easiest to compare. Not sure which to pick? Start here. A sideways bar chart leaves room for long names.
+
+<Sample>
+  <Bars />
+</Sample>
+
+#### Line chart
+
+Change over time.
+
+<Sample>
+  <Lines />
+</Sample>
+
+#### Area chart
+
+Change in a total and its parts.
+
+<Sample>
+  <Areas />
+</Sample>
+
+#### Pie chart
+
+Parts of one whole. It can also be a ring, called a donut, with the total in the middle.
+
+<Sample>
+  <Pie />
+</Sample>
+
+#### Sparkline
+
+A hint of change beside a number.
+
+<Sample>
+  <SmallLine />
+</Sample>
+
+#### Histogram
+
+What is usual, and what is rare. It counts for you. Give it a list, such as how long each upload took.
+
+<Sample>
+  <UploadTimes />
+</Sample>
+
+#### Scatter chart
+
+If two things go together. Each dot is one thing, like one upload.
+
+<Sample>
+  <UploadSizes />
+</Sample>
+
+#### Waterfall chart
+
+How you got from one amount to another. Each step starts where the last one ended.
+
+<Sample>
+  <Money />
+</Sample>
+
+#### Treemap chart
+
+Many parts of one whole. Each box is a part, and a bigger box is a bigger part. Groups share a color and stay together. Use it when you have too many parts for a pie chart.
+
+<Sample>
+  <Storage />
+</Sample>
+
+#### Sankey chart
+
+Where amounts come from and go to. Bands run from one step to the next. A thicker band is a larger amount. Point at a step to see everything that comes in and leaves.
+
+<Sample>
+  <Flow />
+</Sample>
+
+#### Ranking chart
+
+Who is first, and how that changes. Number 1 is at the top. The chart works out the places from your numbers.
+
+<Sample>
+  <Ranking />
+</Sample>
+
+### When to use
+
+- People should see something faster than they can read the numbers.
+- You want to show a change, a difference, or how parts make a whole.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| One or two numbers | Large text. They don't need a chart |
+| Look up exact numbers | [Table](/components/table) |
+| How far along something is | [Progress bar](/components/progress-bar) |
+
+## Behavior
+
+### States
+
+Charts tell people when there is nothing to see, and why.
+
+<ChartStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Loading** | A gray placeholder |
+| **Loading again** | The old chart, faded |
+| **Empty** | “Nothing to show yet”, as a small [empty state](/components/empty-state) |
+| **Error** | “This chart didn’t load” |
+
+### Width
+
+Charts are as wide as the space they are in. Sideways bars take more height when there are more of them.
+
+### Wrapping and truncation
+
+A name takes up to two lines. Then it is cut with three dots.
+
+### Motion
+
+Charts don't move by themselves.
+
+### Details
+
+Point at the picture, tap it, or use the arrow keys to see each number. A tap shows the same details as the mouse. They stay until the next tap.
+
+## Best practices
+
+- **Show five groups at most.** After eight, the rest turn gray or are added up as “Other”. A donut does this after six parts.
+- **Keep names short.** Long ones get cut on small screens. The full name is in the details and the table.
+- **Keep the table within reach.** Small boxes and steps have no name until people point at them.
+- **Use a Sankey chart for one direction.** If something goes back to an earlier step, a line of text says so, and the table has it.
+- **Leave lines straight.** A round curve shows numbers that don't exist.
+- **Keep a group in one color.** If Spain is blue in one chart, keep it blue in the next.
+
+### Purpose
+
+### Amount
+
+### Similar sizes
+
+### Order
+
+### Color
+
+### Long names
+
+### Missing numbers
+
+## Accessibility
+
+- **Write the summary every time.** People who can't see the picture hear it first.
+- **Leave “Show as table” where it is.** It has the same numbers, for anyone who prefers to read them. Hide it only for a small chart in a card, and write the most important numbers next to it.
+- **Never rely on color.** Each group also has its own pattern or shape. Read more in [Color](/foundations/color).
+- **Never let a sparkline stand alone.** It is skipped when the screen is read aloud.
+
+## Examples
+
+The week of a support team.
+
+### Narrow
+
+<Sample isPhone>
+  <SupportWeek isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <SupportWeek />
+</Sample>
+
+## Related components
+
+- [Table](/components/table): rows and columns people read
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Progress bar](/components/progress-bar): how far along something is, as a line
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+{/* The row, the pictures and the table come from src/measurements/charts.tsx. */}
+
+<SpecTable
+  label="Size"
+  rows={{
+    Small: '.superui-chart.superui-chart--small',
+    Medium: '.superui-chart',
+    Large: '.superui-chart.superui-chart--large',
+  }}
+  columns={{
+    'Height of other charts, placeholders and messages': '.superui-chart__state => block-size',
+  }}
+/>
+
+Charts are as wide as their container. Sideways bars are 40px high each, or more with several groups, so the chart grows with its rows. `SankeyChart` and `RankingChart` get taller when there are more steps or places than fit. A sparkline is 96 by 24px.
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Axis and labels': '.superui-chart .superui-chart__plot',
+    'Total in a donut': '.superui-chart .superui-chart__total',
+    'Numbers beside a pie': '.superui-chart .superui-chart__parts',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Color: 'color ?? None',
+  }}
+/>
+
+### Colors of groups
+
+Every series takes the next color of the chart colors, in the order you give them. The list is under [Related tokens](/components/charts?tab=code#related-tokens).
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The title |
+| **Summary** | Your sentence, after the title |
+| **Picture** | “chart”, and how to use the arrow keys |
+| **A point** | Its name, group and number, such as “June, Japan, 36 orders” |
+| **No numbers yet** | “Loading chart” |
+| **Under the mouse** | Nothing. Only the arrow keys are spoken |
+| **Sparkline** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+The title says what the chart shows. The summary says what to notice.
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+## Titles
 
-Status & changelog coming soon.
+Say what the numbers are, and of what.
+
+| Instead of | Write |
+|------------|-------|
+| Orders data | Orders by country |
+
+## Summaries
+
+One sentence. Say the answer, not the topic.
+
+## Names and units
+
+- Put the unit in the title or next to the numbers, once.
+
+| Instead of | Write |
+|------------|-------|
+| val_2 | Japan |
+
+## Text about a chart
+
+Use the name of a line or bar, not its color.
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Available chart types
+### Charts
 
-### Bar Chart
+| Name | Code |
+|------|------|
+| Bar chart | `<BarChart />` |
+| Sideways bars | `<BarChart direction="sideways" />` |
+| Ordered bars | `<BarChart order="most-first" />` |
+| Stacked bars | `<BarChart layout="stacked" />` |
+| 100% bars | `<BarChart layout="percent" />` |
+| Line chart | `<LineChart />` |
+| Area chart | `<AreaChart />` |
+| 100% areas | `<AreaChart layout="percent" />` |
+| Donut | `<PieChart />` |
+| Pie | `<PieChart shape="pie" />` |
+| Sparkline | `<Sparkline />` |
+| Histogram | `<Histogram />` |
+| Scatter | `<ScatterChart />` |
+| Bubbles | `<ScatterChart bubble="pieces" />` |
+| Waterfall chart | `<WaterfallChart />` |
+| Treemap chart | `<TreemapChart />` |
+| Treemap with groups | `<TreemapChart group="kind" />` |
+| Sankey chart | `<SankeyChart />` |
+| Ranking chart | `<RankingChart />` |
 
-Compares discrete categories using horizontal or vertical bars. Best for showing rankings, comparisons across groups, or changes over a small number of time periods.
-
-```jsx
-import { BarChart } from '@arch-ui/components';
-
-<BarChart
-  caption="Revenue by quarter"
-  data={[
-    { label: 'Q1', value: 12000 },
-    { label: 'Q2', value: 18500 },
-    { label: 'Q3', value: 15200 },
-    { label: 'Q4', value: 21000 },
-  ]}
-/>
-```
-
----
-
-### Line Chart
-
-Displays trends over a continuous axis (typically time). Best for showing change over time, growth rates, or comparing multiple series.
-
-```jsx
-import { LineChart } from '@arch-ui/components';
-
-<LineChart
-  caption="Daily active users"
-  series={[
-    { label: 'Mobile', data: [120, 150, 180, 200, 175] },
-    { label: 'Desktop', data: [90, 85, 95, 110, 105] },
-  ]}
-  xLabels={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-/>
-```
-
----
-
-### Area Chart
-
-Similar to a line chart but with the area below the line filled, emphasising volume or cumulative totals.
-
-```jsx
-import { AreaChart } from '@arch-ui/components';
-
-<AreaChart
-  caption="Storage usage over time"
-  data={[10, 25, 40, 55, 70, 68, 75]}
-  xLabels={['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul']}
-/>
-```
-
----
-
-### Pie / Donut Chart
-
-Shows proportions of a whole. Use when there are fewer than six segments and the goal is to show relative share.
-
-```jsx
-import { DonutChart } from '@arch-ui/components';
-
-<DonutChart
-  caption="Traffic sources"
-  data={[
-    { label: 'Organic', value: 45 },
-    { label: 'Paid', value: 30 },
-    { label: 'Referral', value: 15 },
-    { label: 'Direct', value: 10 },
-  ]}
-/>
-```
-
----
-
-## Expected common props
+Every chart except `Sparkline` takes these:
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `caption` | `string` | -- | Accessible description of the chart. Required. |
-| `data` | `DataPoint[] \| Series[]` | -- | The data to visualise. Shape varies by chart type. Required. |
-| `height` | `number \| string` | `300` | Chart height. |
-| `colorScale` | `string[]` | -- | Custom colour palette. When omitted, uses the design system's categorical colour tokens. |
-| `showLegend` | `boolean` | `true` | When true, renders a legend. |
-| `showTooltip` | `boolean` | `true` | When true, hovering a data point shows a tooltip with the exact value. |
-| `animate` | `boolean` | `true` | When true, the chart animates on initial render. |
-| `className` | `string` | -- | Additional class names. |
+|------|------|---------|-------------|
+| `title` | `string` | Required | What the chart shows, such as "Orders by country". |
+| `summary` | `string` | Required | One sentence that says what people should notice, such as "Orders doubled from March to June". |
+| `headingLevel` | `2 \| 3 \| 4 \| 5 \| 6` |  | Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text. |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | How tall the chart is. Sideways bars grow with their rows instead. |
+| `loading` | `boolean` |  | Shows that the numbers are on their way. A chart that is already there stays, but fades. |
+| `error` | `ReactNode` |  | Shows that something went wrong. Pass `true`, or your own message. |
+| `view` | `'chart' \| 'table'` |  | 'chart' or 'table'. Use with onViewChange to control it. |
+| `defaultView` | `'chart' \| 'table'` | `'chart'` | What to show first. |
+| `onViewChange` | `(view: ChartView) => void` |  | Called when someone presses "Show as table" or "Show as chart". |
+| `hideTableButton` | `boolean` | `false` | Hides "Show as table", for a small chart in a card. Screen readers still get the table. |
+| `format` | `ChartNumberFormat` |  | How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function. |
+| `unit` | `ChartUnit` |  | What is counted, such as "orders", or a function that picks "order" for 1. It follows the number in the details. |
+| `locale` | `string` | The page's, then the reader's | A language tag such as 'de-DE', for numbers and dates. |
+| `labels` | `Partial<ChartLabels>` |  | Replaces the words in the chart. |
 
----
+Each has `className` and `ref`, and passes other HTML attributes to its root element: a `<figure>`, or an `<svg>` for `Sparkline`.
 
-## Design guidance
+### BarChart props
 
-- **Use colour tokens** -- chart colours should come from the design system's categorical palette tokens rather than arbitrary hex values. This ensures consistency and accessibility across themes.
-- **Always provide a caption** -- even though charts are visual, the caption gives screen readers and search engines context.
-- **Limit categories** -- pie and donut charts work best with fewer than six segments. For more categories, use a bar chart.
-- **Label axes** -- line and bar charts should include axis labels that clarify what the numbers represent.
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each bar or group of bars. |
+| `x` | `string` | Required | The column with the names under the bars. |
+| `xName` | `string` | `x`, with a capital letter | What to call the names in the table. |
+| `y` | `ChartColumns` | Required | The column with the numbers, or a list for more than one group. |
+| `layout` | `'grouped' \| 'stacked' \| 'percent'` | `'grouped'` | With more than one group: side by side, on top of each other, or as shares of 100%. |
+| `direction` | `'upright' \| 'sideways'` | `'upright'` | 'sideways' leaves room for long names. |
+| `order` | `'data' \| 'most-first' \| 'least-first'` | `'data'` | Which bar comes first. |
+| `colors` | `'category' \| 'scale'` | `'category'` | 'scale' colors groups that have an order, up to 5, from light to dark. |
+| `showValues` | `boolean` |  | Writes the number at the end of each bar. By default, when there is one group and every number fits. |
+| `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
 
----
+### LineChart props
 
-## Accessibility
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each point along the chart. |
+| `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `y` | `ChartColumns` | Required | The column with the numbers, or a list for more than one line. |
+| `colors` | `'category' \| 'scale'` | `'category'` | 'scale' colors groups that have an order, up to 5, from light to dark. |
+| `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
+| `startAtZero` | `boolean` | `true` | Starts the numbers at zero. Turn it off to see small changes in large numbers. |
 
-- Every chart renders a `caption` or `aria-label` describing its purpose.
-- Data points should be reachable via keyboard. Each segment, bar, or point is focusable and reveals a tooltip on focus.
-- Charts should include a visually hidden data table fallback so screen reader users can access the underlying data.
-- Colour alone should not be the only differentiator between series. Use pattern fills, labels, or distinct marker shapes alongside colour.
-- Animations respect `prefers-reduced-motion: reduce`.
+### AreaChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each point along the chart. |
+| `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `y` | `ChartColumns` | Required | The column with the numbers, or a list for more than one line. |
+| `colors` | `'category' \| 'scale'` | `'category'` | 'scale' colors groups that have an order, up to 5, from light to dark. |
+| `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
+| `layout` | `'stacked' \| 'percent' \| 'overlap'` | `'stacked'` | With more than one group: on top of each other, as shares of 100%, or each from zero. |
+
+### PieChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each part. More than 6 parts: the smallest become "Other". |
+| `x` | `string` | Required | The column with the names of the parts. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `y` | `string \| ChartSeries` | Required | The column with the numbers. |
+| `shape` | `'donut' \| 'pie'` | `'donut'` | 'donut' has the total in the middle. |
+
+### Sparkline props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `values` | `readonly (number \| null)[]` | Required | The numbers, first to last. `null` leaves a gap. |
+| `kind` | `'line' \| 'area'` | `'line'` | 'area' tints the space under the line. |
+
+### Histogram props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each thing you measured. The chart does the counting. |
+| `x` | `string` | Required | The column with the numbers to sort into ranges. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `bins` | `number` |  | About how many ranges to make. The chart picks the nearest number that gives round ends. |
+
+### ScatterChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each dot. |
+| `x` | `string` | Required | The column with the numbers along the bottom. |
+| `xName` | `string` | `x`, with a capital letter | What those numbers are. Shown on the chart. |
+| `y` | `string` | Required | The column with the numbers up the side. |
+| `yName` | `string` | `y`, with a capital letter | What those numbers are. Shown on the chart. |
+| `bubble` | `string` |  | Turns the dots into bubbles: the column whose numbers set their size. |
+| `bubbleName` | `string` | `bubble`, with a capital letter | What those numbers are. |
+| `group` | `string` |  | The column that puts dots into groups, such as a type of file. |
+| `name` | `string` |  | The column with the name of each dot. |
+| `xFormat` | `ChartNumberFormat` |  | How to write the numbers along the bottom. |
+| `yFormat` | `ChartNumberFormat` |  | How to write the numbers up the side. |
+| `bubbleFormat` | `ChartNumberFormat` |  | How to write the numbers behind the size of a bubble. |
+
+### WaterfallChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each step, in order. |
+| `x` | `string` | Required | The column with the names of the steps. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `y` | `string \| ChartSeries` | Required | The column with how much each step adds, or takes away if it is below zero. |
+| `total` | `string` | `'total'` | The column that marks a total with `true`. A total starts at zero. Without a number of its own it shows the sum so far. |
+| `showValues` | `boolean` |  | Writes the number at each bar. By default, when every number fits. |
+
+### TreemapChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each box. |
+| `x` | `string` | Required | The column with the names of the boxes. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `y` | `string \| ChartSeries` | Required | The column with the numbers that set the size of each box. |
+| `group` | `string` |  | The column that puts boxes into groups, such as a type of file. Boxes of a group sit together. |
+| `groupName` | `string` | `group`, with a capital letter | What to call that column in the table. |
+
+### SankeyChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each band: from where, to where, and how much. |
+| `from` | `string` | Required | The column with the step where a band starts. |
+| `fromName` | `string` | `from`, with a capital letter | What to call that column in the table. |
+| `to` | `string` | Required | The column with the step where a band ends. The same name in both columns is the same step. |
+| `toName` | `string` | `to`, with a capital letter | What to call that column in the table. |
+| `y` | `string \| ChartSeries` | Required | The column with the numbers that set how thick each band is. |
+
+### RankingChart props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `data` | `object[]` | Required | One object for each moment along the chart. |
+| `x` | `string` | Required | The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'. |
+| `xName` | `string` | `x`, with a capital letter | What to call that column in the table. |
+| `y` | `ChartColumns` | Required | The columns to rank against each other. |
+| `order` | `'most-first' \| 'least-first' \| 'given'` | `'most-first'` | Who is number 1: 'most-first' for the highest number, 'least-first' for the lowest, such as the fastest time. 'given' if your numbers are places already. |
+| `timeZone` | `string` | The reader's | The time zone of dates with a time, such as 'Europe/Paris'. |
+
+### TypeScript types
+
+| Type | What to pass |
+|------|--------------|
+| `ChartColumns` | A column name, a `ChartSeries`, or a list of them |
+| `ChartSeries` | `{ key, name, color }`. `name` is what people read, and `color` is 1 to 8. Only `key` is required |
+| `ChartUnit` | A word, or `(value) => string` |
+| `ChartNumberFormat` | Options for `Intl.NumberFormat`, or `(value) => string` |
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { BarChart } from '@superuikit/components';
+
+const countries = [
+  { country: 'Spain', orders: 42 },
+  { country: 'Japan', orders: 31 },
+  { country: 'Kenya', orders: 18 },
+];
+
+export function OrdersByCountry() {
+  return (
+    <BarChart
+      title="Orders by country"
+      summary="Most orders come from Spain: 42 of 91."
+      data={countries}
+      x="country"
+      y="orders"
+      unit="orders"
+    />
+  );
+}
+```
+
+### Rules
+
+- Always write a `title` and a `summary`. The summary says what to notice.
+- Use plain numbers in `data`. Set `format` for money and percent, and `unit` for a word after the number.
+- Never replace a missing number with `0`. Leave it out, or pass `null`.
+- Use `Date` objects for moments, and text such as `'2026-03-14'` or `'2026-03'` for days and months.
+- Set `locale` and `timeZone` when a server makes the page. Without them, it draws with `en-US` and UTC until the browser takes over.
+- Use `y={{ key: 'japan', name: 'Japan' }}` when the column name isn't what people should read.
+- Set `color` to keep a group in the same color on every chart.
+- Always put a `Sparkline` next to its number.
+
+## Variants
+
+### Several groups with dates
+
+```tsx
+<LineChart
+  title="Orders by country"
+  summary="Orders grew in both countries from January to March."
+  data={[
+    { month: '2026-01', spain: 30, japan: 22 },
+    { month: '2026-02', spain: 34, japan: null },
+    { month: '2026-03', spain: 42, japan: 28 },
+  ]}
+  x="month"
+  y={[
+    { key: 'spain', name: 'Spain' },
+    { key: 'japan', name: 'Japan' },
+  ]}
+/>
+```
+
+### Bars from large to small
+
+```tsx
+<BarChart {...chart} direction="sideways" order="most-first" />
+```
+
+`PieChart` keeps the order of your rows. Sort them first:
+
+```tsx
+<PieChart {...chart} data={[...costs].sort((a, b) => b.cost - a.cost)} />
+```
+
+### Groups with an order
+
+Answers such as rarely, sometimes and often get stronger, one after another:
+
+```tsx
+<BarChart {...chart} layout="percent" colors="scale" />
+```
+
+### Loading, empty and error
+
+| State | How |
+|-------|-----|
+| Loading | `loading` with empty `data` |
+| Loading again | `loading` with `data` |
+| Empty | Empty `data`, or no numbers in it |
+| Error | `error`, or your own message in it |
+
+### Totals and steps
+
+`total: true` starts at zero, and works out its own number if you leave it out:
+
+```tsx
+<WaterfallChart
+  title="Our March money"
+  summary="We kept €900 of the €4,200 we earned."
+  data={[
+    { step: 'Orders', amount: 4200, total: true },
+    { step: 'Shipping', amount: -1100 },
+    { step: 'Rent', amount: -2200 },
+    { step: 'Left over', total: true },
+  ]}
+  x="step"
+  y="amount"
+  format={{ style: 'currency', currency: 'EUR' }}
+/>
+```
+
+### Amounts that flow
+
+Each row is a band, and the same name in both columns is the same step:
+
+```tsx
+<SankeyChart
+  title="From first visit to paid plan"
+  summary="Most people who start a free trial choose a paid plan."
+  data={[
+    { from: 'Website', to: 'Free trial', people: 140 },
+    { from: 'Free trial', to: 'Paid plan', people: 90 },
+    { from: 'Free trial', to: 'Left', people: 50 },
+  ]}
+  from="from"
+  to="to"
+  y="people"
+/>
+```
+
+### Places
+
+Pass the numbers, not the places:
+
+```tsx
+<RankingChart
+  title="Countries with the most orders"
+  summary="Japan passed Spain in February."
+  data={[
+    { month: '2026-01', spain: 30, japan: 22 },
+    { month: '2026-02', spain: 31, japan: 38 },
+  ]}
+  x="month"
+  y={[
+    { key: 'spain', name: 'Spain' },
+    { key: 'japan', name: 'Japan' },
+  ]}
+/>
+```
+
+If the fastest time wins, set `order="least-first"`. If your numbers are places already, set `order="given"`.
+
+### One and many
+
+One word for 1 and another for the rest:
+
+```tsx
+<BarChart {...chart} unit={(count) => (count === 1 ? 'order' : 'orders')} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------------|
+| `Tab` | Goes to the picture, and shows the details of the first point |
+| `Left arrow`, `Right arrow` | The point before or after, as you see them |
+| `Up arrow`, `Down arrow` | The group before or after. With one group, the point |
+| `Home`, `End` | The first or last point |
+| `Escape` | Closes the details without closing a dialog around the chart |
+
+- In a flow chart, up and down move between steps. Right goes through the bands that leave a step, and left goes back.
+
+## Accessibility implementation
+
+- The root is a `<figure>`, named by the title and described by the summary. Set `headingLevel` to make the title a heading.
+- The picture is one tab stop with `role="application"`. Its name is the title.
+- Each point is spoken with its name, group and number, such as “June, Japan, 36 orders”. Hover is not spoken.
+- Lines and shapes have at least 3:1 contrast with the page. Fills have patterns, lines have shapes, and high contrast mode adds dashes.
+- `Sparkline` has `aria-hidden="true"`.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Groups:** there are 8 colors. After that, `stacked` and `percent` layouts add up the rest as “Other”. `LineChart`, `overlap` areas and `grouped` bars draw them in one gray. `PieChart` keeps the 5 largest of more than 6 parts.
+- **Colors with a middle:** only `WaterfallChart` has a color for more and one for less. No chart colors amounts around a middle, such as colder and warmer. For a picture of your own, use `--color-chart-above`, `--color-chart-below` and a light gray.
+- **Missing numbers:** a stacked or percent area leaves out the whole row, because its total isn't known. Percent also leaves out rows with a number below zero.
+- **Names:** up to two lines, then cut with three dots. Text width is estimated, so a name may be cut a little early.
+- **Numbers at bars:** only with one group, if all fit, and for up to 12 upright bars. `showValues` lifts the limit of 12.
+- **Numbers in `x`:** `BarChart`, `LineChart` and `AreaChart` read them as names, evenly spaced. Use `ScatterChart` for two measurements.
+- **Dates:** one cell that isn't a date turns the whole column into names. `BarChart` gives every row the same space, also when dates are missing.
+- **Tables:** all rows are in the page at once. Add up thousands of rows first.
+- **One type per chart:** you can't mix bars and lines, use two scales, or hide a group from the legend.
+- **Treemap chart:** one or two levels. Zero, missing numbers and numbers below zero have no box. After eight groups, the smallest are gray and called “Other”.
+- **Sankey chart:** a band that would close a circle isn't drawn. All bands have one color, and names tell the steps apart. If there is no room for a name, the largest steps keep theirs. The details and the table have the rest.
+- **Ranking chart:** equal numbers share a place, and the next place is skipped: 1, 2, 2, 4. A round mark says how many share it, and the details name them. With `order="given"`, a number below 1 is a gap.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

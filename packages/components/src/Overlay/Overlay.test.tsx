@@ -15,19 +15,19 @@ describe('Overlay — rendering', () => {
     expect(el).toHaveAttribute('aria-hidden', 'true');
   });
 
-  it('applies the arch-overlay class', () => {
+  it('applies the superui-overlay class', () => {
     const { container } = render(<Overlay />);
-    expect(container.firstChild).toHaveClass('arch-overlay');
+    expect(container.firstChild).toHaveClass('superui-overlay');
   });
 
   it('does NOT apply the transparent class by default', () => {
     const { container } = render(<Overlay />);
-    expect(container.firstChild).not.toHaveClass('arch-overlay--transparent');
+    expect(container.firstChild).not.toHaveClass('superui-overlay--transparent');
   });
 
   it('applies the transparent class when transparent=true', () => {
     const { container } = render(<Overlay transparent />);
-    expect(container.firstChild).toHaveClass('arch-overlay--transparent');
+    expect(container.firstChild).toHaveClass('superui-overlay--transparent');
   });
 
   it('applies a custom className', () => {

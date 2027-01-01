@@ -1,0 +1,47 @@
+/* LoadingMark — the ring at the start of a Toast or a Snackbar.
+   It has the color of the text, so it shows on every variant. */
+
+.superui-loading-mark {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  border-radius: var(--radius-component-full);
+  background: conic-gradient(currentColor var(--superui-progress-value), transparent 0);
+  mask: radial-gradient(closest-side, transparent calc(100% - var(--border-width-strong)), currentColor 0);
+}
+
+/* The rest of the ring. */
+.superui-loading-mark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  opacity: var(--opacity-faint);
+}
+
+.superui-loading-mark.superui-loading-mark--turning {
+  background: conic-gradient(currentColor 0.25turn, transparent 0);
+  animation: superui-loading-mark-turn var(--motion-semantic-duration-loop) var(--motion-semantic-easing-linear) infinite;
+}
+
+@keyframes superui-loading-mark-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-loading-mark--turning {
+    animation: none;
+  }
+}
+
+/* The browser removes backgrounds. The ring has only one color, so it can keep its own. */
+@media (forced-colors: active) {
+  .superui-loading-mark {
+    color: CanvasText;
+    forced-color-adjust: none;
+  }
+}

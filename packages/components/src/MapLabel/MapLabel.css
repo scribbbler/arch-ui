@@ -1,0 +1,314 @@
+/* MapLabel — Super UI component styles
+   On a light map the shadow sets it apart. A dark theme and high contrast mode add an edge. See
+   decision 0027.
+   Sides are left and right, not start and end, because a map isn't mirrored. */
+
+.superui-map-label {
+  /* How far the pointer sticks out. */
+  --superui-map-label-reach: var(--map-label-pointer-size);
+
+  --superui-map-label-fill: var(--map-label-bg);
+  --superui-map-label-edge: var(--map-label-border);
+
+  display: inline-block;
+  box-sizing: border-box;
+  inline-size: max-content;
+  max-inline-size: var(--map-label-max-width);
+}
+
+/* The spot is placed from here. */
+.superui-map-label:not(.superui-map-placed) {
+  position: relative;
+}
+
+/* The pointer is part of the box, so the edge of the box touches the map. */
+.superui-map-label--top { padding: 0 0 var(--superui-map-label-reach); }
+.superui-map-label--bottom { padding: var(--superui-map-label-reach) 0 0; }
+.superui-map-label--left { padding: 0 var(--superui-map-label-reach) 0 0; }
+.superui-map-label--right { padding: 0 0 0 var(--superui-map-label-reach); }
+
+/* Leaves room for half of the spot, so that the label doesn't cover it. */
+.superui-map-label--spotted {
+  --superui-map-label-off: calc(var(--map-label-spot-size) / 2 + var(--border-width-strong));
+}
+.superui-map-label--spotted.superui-map-label--top { padding-bottom: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--bottom { padding-top: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--left { padding-right: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--right { padding-left: calc(var(--superui-map-label-reach) + var(--superui-map-label-off)); }
+.superui-map-label--spotted.superui-map-label--top-left { padding: 0 var(--superui-map-label-off) var(--superui-map-label-off) 0; }
+.superui-map-label--spotted.superui-map-label--top-right { padding: 0 0 var(--superui-map-label-off) var(--superui-map-label-off); }
+.superui-map-label--spotted.superui-map-label--bottom-left { padding: var(--superui-map-label-off) var(--superui-map-label-off) 0 0; }
+.superui-map-label--spotted.superui-map-label--bottom-right { padding: var(--superui-map-label-off) 0 0 var(--superui-map-label-off); }
+
+/* ─── Spot ───────────────────────────────────────────────────────────────────── */
+/* Lies on the point of the label, and always has the colors of a chosen label: dark with a light
+   edge in a light theme. */
+
+.superui-map-label__spot {
+  position: absolute;
+  box-sizing: border-box;
+  inline-size: var(--map-label-spot-size);
+  block-size: var(--map-label-spot-size);
+  border: var(--border-width-strong) solid var(--map-label-border-selected);
+  border-radius: var(--radius-component-full);
+  background-color: var(--map-label-bg-selected);
+  transform: translate(-50%, -50%);
+}
+
+.superui-map-label__spot--square { border-radius: 0; }
+
+.superui-map-label--top .superui-map-label__spot { inset: 100% auto auto 50%; }
+.superui-map-label--bottom .superui-map-label__spot { inset: 0 auto auto 50%; }
+.superui-map-label--left .superui-map-label__spot { inset: 50% auto auto 100%; }
+.superui-map-label--right .superui-map-label__spot { inset: 50% auto auto 0; }
+.superui-map-label--top-left .superui-map-label__spot { inset: 100% auto auto 100%; }
+.superui-map-label--top-right .superui-map-label__spot { inset: 100% auto auto 0; }
+.superui-map-label--bottom-left .superui-map-label__spot { inset: 0 auto auto 100%; }
+.superui-map-label--bottom-right .superui-map-label__spot { inset: 0 auto auto 0; }
+
+/* ─── Bubble ─────────────────────────────────────────────────────────────────── */
+
+.superui-map-label__bubble {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding: var(--spacing-component-small) var(--spacing-component-medium);
+  border: var(--border-width-default) solid var(--superui-map-label-edge);
+  border-radius: var(--map-label-radius);
+  background-color: var(--superui-map-label-fill);
+  box-shadow: var(--map-label-shadow);
+  color: var(--map-label-text);
+  font-family: var(--typography-family-body);
+  text-align: start;
+}
+
+.superui-map-label__icon {
+  display: flex;
+  flex: none;
+}
+
+.superui-map-label__icon svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-map-label__words {
+  display: block;
+  min-inline-size: 0;
+}
+
+/* One line each. The whole text is still there for screen readers. */
+.superui-map-label__text,
+.superui-map-label__detail {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.superui-map-label__text {
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-map-label__detail {
+  color: var(--map-label-text-detail);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
+
+.superui-map-label--small .superui-map-label__bubble {
+  gap: var(--spacing-component-xsmall);
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
+}
+
+.superui-map-label--small .superui-map-label__text {
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+.superui-map-label--small .superui-map-label__icon svg {
+  inline-size: var(--size-icon-xsmall);
+  block-size: var(--size-icon-xsmall);
+}
+
+.superui-map-label--large .superui-map-label__bubble {
+  padding: var(--spacing-component-medium) var(--spacing-component-large);
+}
+
+.superui-map-label--large .superui-map-label__text {
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
+}
+
+.superui-map-label--large .superui-map-label__detail {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-map-label--large .superui-map-label__icon svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+/* ─── Pointer ────────────────────────────────────────────────────────────────── */
+/* Drawn pointing down, and turned for the other sides. Its fill covers the edge of the bubble
+   where they meet, and its line runs on into that edge, so the two are one shape. */
+
+.superui-map-label__pointer {
+  position: absolute;
+  inline-size: calc(2 * var(--superui-map-label-reach));
+  block-size: var(--superui-map-label-reach);
+  overflow: visible;
+}
+
+.superui-map-label__pointer-fill {
+  fill: var(--superui-map-label-fill);
+}
+
+.superui-map-label__pointer-edge {
+  fill: none;
+  stroke: var(--superui-map-label-edge);
+  stroke-width: var(--border-width-default);
+  stroke-linejoin: round;
+}
+
+/* The bubble's own edge counts as outside here, so each side adds it. */
+.superui-map-label--top .superui-map-label__pointer {
+  inset: calc(100% + var(--border-width-default)) auto auto 50%;
+  transform: translateX(-50%);
+}
+
+.superui-map-label--bottom .superui-map-label__pointer {
+  inset: auto auto calc(100% + var(--border-width-default)) 50%;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+/* Turned around the middle of its base, which lies on the edge of the bubble. */
+.superui-map-label--left .superui-map-label__pointer {
+  inset: 50% auto auto calc(100% + var(--border-width-default));
+  transform-origin: 50% 0;
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.superui-map-label--right .superui-map-label__pointer {
+  inset: 50% calc(100% + var(--border-width-default)) auto auto;
+  transform-origin: 50% 0;
+  transform: translateX(50%) rotate(90deg);
+}
+
+/* At a corner the bubble itself is the pointer: the corner on the point is square. In order:
+   top left, top right, bottom right, bottom left. */
+.superui-map-label--top-left .superui-map-label__bubble { border-radius: var(--map-label-radius) var(--map-label-radius) 0 var(--map-label-radius); }
+.superui-map-label--top-right .superui-map-label__bubble { border-radius: var(--map-label-radius) var(--map-label-radius) var(--map-label-radius) 0; }
+.superui-map-label--bottom-left .superui-map-label__bubble { border-radius: var(--map-label-radius) 0 var(--map-label-radius) var(--map-label-radius); }
+.superui-map-label--bottom-right .superui-map-label__bubble { border-radius: 0 var(--map-label-radius) var(--map-label-radius) var(--map-label-radius); }
+
+/* ─── Selected ───────────────────────────────────────────────────────────────── */
+
+.superui-map-label--selected {
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-map-label--selected {
+  --superui-map-label-fill: var(--map-label-bg-selected);
+  --superui-map-label-edge: var(--map-label-border-selected);
+}
+
+.superui-map-label--selected .superui-map-label__bubble {
+  color: var(--map-label-text-selected);
+}
+
+.superui-map-label--selected .superui-map-label__detail {
+  color: inherit;
+}
+
+/* ─── Own colors ─────────────────────────────────────────────────────────────── */
+/* A chosen label swaps the two, so it still differs, and is as easy to read. */
+
+.superui-map-label--own-colors {
+  --superui-map-label-fill: var(--superui-own-background);
+}
+
+.superui-map-label--own-colors.superui-map-label--selected {
+  --superui-map-label-fill: var(--superui-own-text);
+  --superui-map-label-edge: var(--superui-own-background);
+}
+
+.superui-map-label--own-colors :is(.superui-map-label__bubble, .superui-map-label__detail) {
+  color: var(--superui-own-text);
+}
+
+.superui-map-label--own-colors.superui-map-label--selected :is(.superui-map-label__bubble, .superui-map-label__detail) {
+  color: var(--superui-own-background);
+}
+
+/* ─── Button ─────────────────────────────────────────────────────────────────── */
+
+.superui-map-label__bubble--button {
+  appearance: none;
+  cursor: pointer;
+}
+
+/* Keeps the area that can be pressed 44px tall or more, without changing the look. */
+.superui-map-label__bubble--button::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: 0;
+  block-size: 100%;
+  min-block-size: var(--size-target-minimum);
+  transform: translateY(-50%);
+}
+
+@media (hover: hover) {
+  .superui-map-label__bubble--button:hover .superui-map-label__text {
+    text-decoration: underline;
+  }
+}
+
+/* The gap is filled, so the ring shows on any map. */
+.superui-map-label__bubble--button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 calc(var(--spacing-focus-offset) + var(--border-width-focus) + var(--border-width-default)) var(--map-label-border-selected);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-map-label .superui-map-label__spot {
+    forced-color-adjust: none;
+    border-color: Canvas;
+    background-color: CanvasText;
+  }
+
+  .superui-map-label .superui-map-label__bubble {
+    --superui-map-label-fill: Canvas;
+    --superui-map-label-edge: CanvasText;
+
+    color: CanvasText;
+  }
+
+  .superui-map-label .superui-map-label__detail {
+    color: inherit;
+  }
+
+  .superui-map-label--selected .superui-map-label__bubble {
+    --superui-map-label-fill: Highlight;
+
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .superui-map-label--own-colors.superui-map-label--selected :is(.superui-map-label__bubble, .superui-map-label__detail) {
+    color: HighlightText;
+  }
+}

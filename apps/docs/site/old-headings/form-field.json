@@ -1,0 +1,12 @@
+{
+  "say-which-fields-people-can-skip": "required-and-optional",
+  "say-what-went-wrong-or-right": "states",
+  "show-how-much-room-is-left": "character-counter",
+  "join-fields-that-make-one-answer": "joined-fields",
+  "show-what-cant-be-changed": "states",
+  "error-and-success": "states",
+  "read-only-and-disabled": "states",
+  "sizes": "type-and-color",
+  "code/joined-fields": "amount-with-a-unit",
+  "joined-fields-1": "amount-with-a-unit"
+}

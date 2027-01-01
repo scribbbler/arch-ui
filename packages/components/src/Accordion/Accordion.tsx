@@ -1,5 +1,6 @@
 import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
-import { useLocale } from '../Locale';
+import { KeyboardArrowDownIcon } from '@superuikit/icons/KeyboardArrowDownIcon';
+import '../page-styles/pageStyles.css';
 import './Accordion.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -13,43 +14,35 @@ export interface AccordionItem {
   disabled?: boolean;
 }
 
+export type AccordionDensity = 'default' | 'compact';
+export type AccordionVariant = 'default' | 'inset';
+
 export interface AccordionProps {
+  /** 'compact' has smaller text and less space, for settings and side panels. Defaults to 'default'. */
+  density?: AccordionDensity;
+  /** 'inset' draws one box with round corners around the sections. Defaults to 'default'. */
+  variant?: AccordionVariant;
+  /** The heading level of the titles in the page outline. Defaults to 3. */
+  headingLevel?: 2 | 3 | 4 | 5 | 6;
   /** Array of accordion sections. */
   items: AccordionItem[];
   /** When true, multiple sections may be open at the same time. Defaults to false. */
   allowMultiple?: boolean;
   /** Indices of sections expanded on first render. */
   defaultExpanded?: number[];
+  /**
+   * Indices of the open sections, when your app keeps them. Change it in `onChange`, whose texts
+   * can go straight in here.
+   */
+  expanded?: ReadonlyArray<number | string>;
+  /** 'start' puts the arrow before the title. Defaults to 'end'. */
+  arrowPlacement?: 'start' | 'end';
   /** When true, all accordion panels are disabled and cannot be toggled. Defaults to false. */
   disabled?: boolean;
   /** Called when expanded items change. Receives indices of currently expanded items as strings. */
   onChange?: (expandedItems: string[]) => void;
   /** Additional CSS class names. */
   className?: string;
-}
-
-/* ─── Chevron icon ───────────────────────────────────────────────────────────── */
-
-function ChevronDownIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      focusable="false"
-      xmlns="http://www.w3.org/2000/svg"
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
-      fill="none"
-    >
-      <path
-        d="M4 6l4 4 4-4"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -64,42 +57,38 @@ function ChevronDownIcon() {
  * @example
  * <Accordion
  *   items={[
- *     { title: 'What is arch-ui?', content: 'A design system.' },
- *     { title: 'How do I install it?', content: 'Run pnpm add @arch-ui/components.' },
+ *     { title: 'What is Super UI?', content: 'A design system.' },
+ *     { title: 'How do I install it?', content: 'Run pnpm add @superuikit/components.' },
  *   ]}
  * />
  */
 const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
-  { items, allowMultiple = false, defaultExpanded = [], disabled = false, onChange, className },
+  {
+    items,
+    allowMultiple = false,
+    defaultExpanded = [],
+    expanded,
+    arrowPlacement = 'end',
+    disabled = false,
+    onChange,
+    density = 'default',
+    variant = 'default',
+    headingLevel = 3,
+    className,
+  },
   ref
 ) {
-  const locale = useLocale();
   const uid = useId();
-  const [openIndices, setOpenIndices] = useState<Set<number>>(
-    () => new Set(defaultExpanded)
-  );
+  const [ownExpanded, setOwnExpanded] = useState<ReadonlyArray<number | string>>(defaultExpanded);
+  const openIndices = new Set((expanded ?? ownExpanded).map(Number));
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const toggle = useCallback(
-    (index: number) => {
-      setOpenIndices((prev) => {
-        const next = new Set(prev);
-        if (next.has(index)) {
-          next.delete(index);
-        } else {
-          if (!allowMultiple) {
-            next.clear();
-          }
-          next.add(index);
-        }
-        if (onChange) {
-          onChange(Array.from(next).map(String));
-        }
-        return next;
-      });
-    },
-    [allowMultiple, onChange]
-  );
+  const toggle = (index: number) => {
+    const next = new Set(allowMultiple || openIndices.has(index) ? openIndices : []);
+    if (!next.delete(index)) next.add(index);
+    if (expanded === undefined) setOwnExpanded([...next]);
+    onChange?.([...next].map(String));
+  };
 
   const handleKeyDown = useCallback(
     (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -124,7 +113,16 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
     [items.length]
   );
 
-  const classes = ['arch-accordion', disabled ? 'arch-accordion--disabled' : '', className].filter(Boolean).join(' ');
+  const Heading = `h${headingLevel}` as const;
+
+  const classes = [
+    'superui-accordion',
+    density === 'compact' && 'superui-accordion--compact',
+    variant === 'inset' && 'superui-accordion--inset',
+    arrowPlacement === 'start' && 'superui-accordion--arrow-start',
+    disabled ? 'superui-accordion--disabled' : '',
+    className,
+  ].filter(Boolean).join(' ');
 
   return (
     <div ref={ref} className={classes}>
@@ -135,18 +133,17 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
         const isItemDisabled = disabled || item.disabled === true;
 
         return (
-          <div key={index} className={`arch-accordion__item${isItemDisabled ? ' arch-accordion__item--disabled' : ''}`}>
-            <h3 className="arch-accordion__header">
+          <div key={index} className={`superui-accordion__item${isItemDisabled ? ' superui-accordion__item--disabled' : ''}`}>
+            <Heading className="superui-accordion__header">
               <button
                 id={triggerId}
                 ref={(el) => {
                   triggerRefs.current[index] = el;
                 }}
                 type="button"
-                className="arch-accordion__trigger"
+                className="superui-accordion__trigger"
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                aria-label={isOpen ? locale.accordion.collapse : locale.accordion.expand}
                 aria-disabled={isItemDisabled ? 'true' : undefined}
                 onClick={() => {
                   if (!isItemDisabled) toggle(index);
@@ -154,20 +151,21 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(function Accordion(
                 onKeyDown={(e) => handleKeyDown(e, index)}
               >
                 <span>{item.title}</span>
-                <span className="arch-accordion__icon">
-                  <ChevronDownIcon />
+                <span className="superui-accordion__icon">
+                  <KeyboardArrowDownIcon className="superui-accordion__arrow" />
                 </span>
               </button>
-            </h3>
+            </Heading>
             <div
               id={panelId}
-              role="region"
-              aria-labelledby={triggerId}
-              className="arch-accordion__panel"
+              /* A closed one is empty, so it is no part of the page to go to. */
+              role={isOpen ? 'region' : undefined}
+              aria-labelledby={isOpen ? triggerId : undefined}
+              className="superui-accordion__panel"
               data-open={isOpen ? 'true' : 'false'}
             >
-              <div className="arch-accordion__panel-inner">
-                <div className="arch-accordion__content">{item.content}</div>
+              <div className="superui-accordion__panel-inner">
+                <div className="superui-accordion__content">{item.content}</div>
               </div>
             </div>
           </div>

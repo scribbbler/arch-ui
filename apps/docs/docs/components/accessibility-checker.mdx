@@ -1,0 +1,261 @@
+---
+sidebar_label: Accessibility checker
+title: "Accessibility checker"
+description: "An accessibility checker looks at your page while you build, and says in plain words what to fix."
+keywords: [a11y, axe, audit, testing, contrast, WCAG]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  {/* On a phone, only the list, so its words can be read. */}
+  <picture>
+    <source media="(max-width: 599px)" srcSet={useBaseUrl('/img/components/accessibility-checker-phone.png')} />
+    <img src={useBaseUrl('/img/components/accessibility-checker.png')} alt="A list in the corner of a page, titled 3 accessibility problems. The first is open. It says that a button has no words, who has trouble with it and how to fix it." width="816" />
+  </picture>
+</Sample>
+
+**Common alternative names**
+
+Accessibility audit, page check, linter
+
+## Anatomy
+
+A panel in a corner of the page, over your app. Each result has four parts.
+
+| It says | For example |
+|---------|-------------|
+| **What is wrong** | A button has no words, so nobody hears what it does. |
+| **Who it affects** | People who listen to the page with a screen reader or control it with their voice. |
+| **How to fix it** | Write text in it. If it only has an icon, give it a name that says what it does. |
+| **Where it is** | Press Show, and the page scrolls there and puts a frame around it. |
+
+## Usage
+
+A small button in the corner counts the problems on the page. Press it to see the list. It works only while you build, so the people who use your app never see it.
+
+### When to use
+
+- You build an app, and want to find problems while they are easy to fix.
+- You want to know who a problem keeps out, and what to do.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Find out if people can really use the page | The [checklist and tests](/foundations/accessibility) |
+| Tell people who can't see the screen that something changed | [Announcer](/components/announcer) |
+
+## Behavior
+
+### Position
+
+Is it on top of something? The button with four arrows moves it to another corner, and it stays there until you close the tab. The cross folds it into a small button.
+
+### Order of results
+
+The problems that keep the most people out come first. "Look at these yourself" holds the ones the check isn't sure about, such as words on a photo.
+
+### Hidden content
+
+It checks what is on the page right now. Open the menus and dialogs, and make some mistakes in the forms.
+
+### Finding a problem on the page
+
+While it shows where a problem is, the list gets lower. It goes to another corner if it would cover that place.
+
+### Limits of automatic checks
+
+**An empty list doesn't mean that your page is accessible.** A machine finds only some problems. It sees that a picture has a text, but not that the text is wrong. It can't tell if a page makes sense.
+
+## Best practices
+
+- **After an empty list, go on yourself:**
+  - Put the mouse away, and use the page with the keyboard.
+  - Turn on a screen reader, and listen to the page.
+  - Zoom in to 200%.
+  - Ask people with disabilities to use it, and pay them for it.
+- **Keep every rule on.** Leave one out only if it doesn't fit your app.
+- **Keep it on while you work.** A problem is easiest to fix right after you made it.
+- **Fix the first problems first.** They keep the most people out.
+
+## Accessibility
+
+- It speaks only when you ask it to check again, so it never talks into your work.
+- Its words are in English, also on a page in another language.
+
+## Related components
+
+- [Announcer](/components/announcer): tells screen readers about a change
+- [Form field](/components/form-field): the label, hint and error around a field
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    Panel: '.superui-checker .superui-checker__panel',
+    'List of problems': '.superui-checker .superui-checker__body',
+  }}
+  columns={{
+    Width: 'inline-size ?? Fits the words',
+    Corners: 'border-radius ?? None',
+    'Side padding': 'padding-inline ?? None',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Code example': '.superui-checker__panel .superui-checker__example',
+    Label: '.superui-checker__panel .superui-checker__label',
+  }}
+  columns={{
+    'Font size': 'font-size ?? From the panel',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **The panel** | A region named "Accessibility checker" |
+| **A problem** | A heading with a button that says if it is open |
+| **After "Check again"** | What it found |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Reports
+
+The checker writes its own words. Each result says what is wrong, who it affects and how to fix it. You can pass it on as it is.
+
+When you report a problem yourself, keep that order: what, who, how.
+
+| Instead of | Write |
+|------------|-------|
+| Missing label | This button has no name. People who listen to the page don't know what it does. |
+
+## Rules you leave out
+
+Write down why in one sentence, for the person who comes after you.
+
+| Instead of | Write |
+|------------|-------|
+| Turned off | Left out, because the map has a list beside it. |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `corner` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | The corner of the window it starts in. People can move it. |
+| `defaultIsOpen` | `boolean` | `false` | Shows the list right away, not only the button. |
+| `ignore` | `readonly string[]` |  | The ids of rules to leave out, such as ['region']. The list shows the name of each rule. |
+
+## Basic usage
+
+The checker sits once at the end of the app.
+
+```tsx
+import '@superuikit/tokens/css';
+import { AccessibilityChecker, AppProvider } from '@superuikit/components';
+
+export function Root() {
+  return (
+    <AppProvider>
+      <App />
+      <AccessibilityChecker />
+    </AppProvider>
+  );
+}
+```
+
+There is nothing else to install.
+
+### How it works
+
+- **Only in development.** It shows when `NODE_ENV` is `development`, not in tests or in production. A production build has no trace of it or of axe-core. A test builds one and looks.
+- **On demand.** Other Super UI components don't load it.
+- **Private.** It sends nothing over the network.
+- **Clear of what it shows.** While it shows an element, the list gets lower. It goes to another corner if it would cover the element.
+- **Out of the way.** It waits until the page has been quiet for a second, stops when you start typing, and goes on later. A page that never rests is checked every ten seconds.
+- **The rules** are those of [axe-core](https://github.com/dequelabs/axe-core) for WCAG 2.2, levels A and AA, and for good practice. The words are ours.
+
+### Rules
+
+- Use it once, at the end of the app.
+- Never wrap it in your own check for development. It does that itself.
+- Use a bundler that replaces `process.env.NODE_ENV`. Vite, webpack, Next.js and esbuild do.
+
+### License
+
+axe-core comes with `@superuikit/components`, under the Mozilla Public License 2.0. You can use it in any project, also a closed one. It isn't part of what you ship.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Closed at the start | `<AccessibilityChecker />` |
+| Open at the start | `<AccessibilityChecker defaultIsOpen />` |
+| In another corner | `<AccessibilityChecker corner="top-end" />` |
+| Without one rule | `<AccessibilityChecker ignore={['region']} />` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the button, or through the list |
+| `Enter`, `Space` | Opens the list or a problem, moves the list, or shows an element |
+| `Escape` | Closes the list |
+
+## Accessibility implementation
+
+- It is a region named "Accessibility checker", at the end of the page. It leaves itself out of the check.
+- It speaks only after you press "Check again".
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- On a very big page, the check holds up the page for about a quarter of a second at a time, only while you do nothing. A page with 6,000 elements took 17 such steps on our test computer.
+- It doesn't look inside frames.
+- It can't run at the same moment as another tool that uses axe-core. It then tries again.
+- An open dialog keeps the Tab key inside, so use the mouse to reach the list.
+- Its words are in English.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

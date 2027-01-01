@@ -1,0 +1,54 @@
+{
+  "about": "Every real address that still carries the old name, in one place. They stay as they are until the GitHub repository and website are really renamed. Then run: node scripts/rename-switch-links.mjs --repo OWNER/NAME --site https://ADDRESS/PATH/",
+  "status": "waiting",
+  "repo": "scribbbler/arch-ui",
+  "site": "https://scribbbler.github.io/arch-ui/",
+  "fallbackSite": "https://arch-ui.dev",
+  "seenIn": [
+    {
+      "file": ".changeset/config.json",
+      "line": 3,
+      "text": "\"changelog\": [\"@changesets/changelog-github\", { \"repo\": \"scribbbler/arch-ui\" }],"
+    },
+    {
+      "file": ".github/workflows/storybook.yml",
+      "line": 35,
+      "text": "DOCS_URL: https://scribbbler.github.io"
+    },
+    {
+      "file": ".github/workflows/storybook.yml",
+      "line": 36,
+      "text": "DOCS_BASE_URL: /arch-ui/"
+    },
+    {
+      "file": ".github/workflows/storybook.yml",
+      "line": 41,
+      "text": "STORYBOOK_BASE_PATH: /arch-ui/storybook/"
+    },
+    {
+      "file": "apps/docs/docusaurus.config.js",
+      "line": 41,
+      "text": "url: process.env.DOCS_URL || 'https://arch-ui.dev',"
+    },
+    {
+      "file": "apps/docs/docusaurus.config.js",
+      "line": 78,
+      "text": "{ href: 'https://scribbbler.github.io/arch-ui/storybook/', label: 'Storybook', position: 'right' },"
+    },
+    {
+      "file": "apps/docs/docusaurus.config.js",
+      "line": 79,
+      "text": "{ href: 'https://github.com/scribbbler/arch-ui', label: 'GitHub', position: 'right' },"
+    },
+    {
+      "file": "apps/docs/src/components/SiteFooter.tsx",
+      "line": 20,
+      "text": "href=\"https://github.com/scribbbler/arch-ui\""
+    },
+    {
+      "file": "apps/docs/src/components/SiteFooter.tsx",
+      "line": 28,
+      "text": "href=\"https://scribbbler.github.io/arch-ui/storybook/\""
+    }
+  ]
+}

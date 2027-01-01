@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef, useState, useEffect, useCallback } from 'react';
+import { isRtl } from '../motion/isRtl';
 import './TabsMotion.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -8,6 +9,10 @@ export interface TabMotionItem {
   key: string;
   /** Visible label rendered inside the tab button. */
   label: React.ReactNode;
+  /** Optional icon before the label. */
+  artwork?: React.ReactNode;
+  /** Another icon while the tab is open, such as the filled one. Without it, `artwork` stays. */
+  activeArtwork?: React.ReactNode;
 }
 
 export type TabsMotionFill = 'fixed' | 'intrinsic';
@@ -58,15 +63,16 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
     if (activeIndex === -1) return;
 
     const activeTab = tabRefs.current[activeIndex];
-    const container = activeTab?.parentElement;
-    if (!activeTab || !container) return;
+    const tabList = activeTab?.parentElement;
+    if (!activeTab || !tabList) return;
 
-    const containerRect = container.getBoundingClientRect();
-    const tabRect = activeTab.getBoundingClientRect();
-
+    /* Offsets are relative to the tab list, so they stay right when it scrolls.
+       The indicator starts at the list's right edge in right-to-left layouts. */
+    const { offsetLeft, offsetWidth } = activeTab;
+    const distance = isRtl(tabList) ? offsetLeft + offsetWidth - tabList.clientWidth : offsetLeft;
     setIndicatorStyle({
-      width: `${tabRect.width}px`,
-      transform: `translateX(${tabRect.left - containerRect.left}px)`,
+      width: `${offsetWidth}px`,
+      transform: `translateX(${distance}px)`,
     });
   }, [activeKey, tabs]);
 
@@ -89,10 +95,11 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
     (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
       let nextIndex: number | null = null;
 
-      if (event.key === 'ArrowRight') {
+      const isSwapped = isRtl(event.currentTarget);
+      if (event.key === (isSwapped ? 'ArrowLeft' : 'ArrowRight')) {
         event.preventDefault();
         nextIndex = index < tabs.length - 1 ? index + 1 : 0;
-      } else if (event.key === 'ArrowLeft') {
+      } else if (event.key === (isSwapped ? 'ArrowRight' : 'ArrowLeft')) {
         event.preventDefault();
         nextIndex = index > 0 ? index - 1 : tabs.length - 1;
       } else if (event.key === 'Home') {
@@ -112,8 +119,8 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
   );
 
   const rootClasses = [
-    'arch-tabs-motion',
-    fill === 'fixed' && 'arch-tabs-motion--fill-fixed',
+    'superui-tabs-motion',
+    fill === 'fixed' && 'superui-tabs-motion--fill-fixed',
     className,
   ]
     .filter(Boolean)
@@ -124,10 +131,11 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
       <div
         role="tablist"
         aria-orientation="horizontal"
-        className="arch-tabs-motion__tablist"
+        className={`superui-tabs-motion__tablist superui-tabs-motion__tablist--horizontal${fill === 'intrinsic' ? ' superui-tabs-motion__tablist--intrinsic' : ''}`}
       >
         {tabs.map((tab, index) => {
           const isActive = tab.key === activeKey;
+          const artwork = (isActive && tab.activeArtwork) || tab.artwork;
           return (
             <button
               key={tab.key}
@@ -136,19 +144,24 @@ const TabsMotion = forwardRef<HTMLDivElement, TabsMotionProps>(function TabsMoti
               }}
               role="tab"
               type="button"
-              className={`arch-tabs-motion__tab${isActive ? ' arch-tabs-motion__tab--active' : ''}`}
+              className={`superui-tabs-motion__tab${isActive ? ' superui-tabs-motion__tab--active' : ''}`}
               aria-selected={isActive}
               tabIndex={isActive ? 0 : -1}
               onClick={() => onChange(tab.key)}
               onKeyDown={(e) => handleKeyDown(e, index)}
             >
+              {artwork && (
+                <span className="superui-tabs-motion__artwork" aria-hidden="true">
+                  {artwork}
+                </span>
+              )}
               {tab.label}
             </button>
           );
         })}
         <div
           ref={indicatorRef}
-          className="arch-tabs-motion__indicator"
+          className="superui-tabs-motion__indicator superui-tabs-motion__indicator--horizontal superui-tabs-motion__indicator--animate"
           aria-hidden="true"
           style={indicatorStyle}
         />

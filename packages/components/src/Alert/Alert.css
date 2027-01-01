@@ -1,115 +1,241 @@
-/* Alert — arch-ui component styles
+/* Alert — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base ───────────────────────────────────────────────────────────────────── */
+/* ─── Base ────────────────────────────────────────────────────────────────────── */
 
-.arch-alert {
+.superui-alert {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  padding: var(--spacing-16);
-  border-radius: var(--radius-component-md);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-}
-
-/* ─── Icon ───────────────────────────────────────────────────────────────────── */
-
-.arch-alert__icon {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  margin-inline-end: var(--spacing-16);
-}
-
-/* ─── Body ───────────────────────────────────────────────────────────────────── */
-
-.arch-alert__body {
-  flex: 1;
-  min-inline-size: 0;
-}
-
-/* ─── Title ──────────────────────────────────────────────────────────────────── */
-
-.arch-alert__title {
-  display: block;
-  font-weight: var(--typography-weight-semibold);
-  margin-block-end: var(--spacing-4);
-}
-
-/* ─── Description ────────────────────────────────────────────────────────────── */
-
-.arch-alert__description {
-  display: block;
+  gap: var(--alert-gap);
+  padding: var(--alert-padding);
+  border: var(--alert-border-width) solid transparent;
+  border-radius: var(--alert-radius);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-/* ─── Close button ───────────────────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
-.arch-alert__close {
+.superui-alert__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  color: var(--color-icon-default);
   flex-shrink: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
+}
+
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-alert__status-icon {
+  inline-size: var(--alert-icon-size);
+  block-size: var(--alert-icon-size);
+}
+
+/* ─── Illustration ───────────────────────────────────────────────────────────── */
+
+/* In the middle beside the text, with the same space on all sides. The close button stays at the top. */
+.superui-alert--illustrated {
+  align-items: center;
+  gap: var(--alert-padding);
+}
+
+.superui-alert--illustrated .superui-alert__close {
+  align-self: flex-start;
+}
+
+/* ─── Body ────────────────────────────────────────────────────────────────────── */
+
+.superui-alert__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-alert__title {
+  display: block;
+  font-weight: var(--alert-title-weight);
+}
+
+/* Close to its title, but a line of its own. */
+.superui-alert__title + .superui-alert__description {
+  margin-block-start: var(--spacing-component-xsmall);
+}
+
+.superui-alert__description {
+  display: block;
+}
+
+/* ─── Actions ─────────────────────────────────────────────────────────────────── */
+
+.superui-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-xsmall);
+}
+
+/* Lines the first word up with the text above. */
+.superui-alert__body > .superui-alert__actions {
+  margin-block: var(--spacing-component-xsmall) calc(-1 * var(--spacing-component-xsmall));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
+
+/* Beside the text, until that gets too narrow. Then they wrap and go under it. The buttons have
+   some space before their words. The margin takes it away under the text, and the gap gives it
+   back beside the text. */
+.superui-alert__row {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  column-gap: calc(var(--alert-gap) + var(--spacing-component-small));
+  row-gap: var(--spacing-component-xsmall);
+  min-inline-size: 0;
+}
+
+.superui-alert__row > .superui-alert__body {
+  flex: 1 1 var(--size-container-xsmall);
+  /* A short text needs less. */
+  max-inline-size: max-content;
+}
+
+.superui-alert__row > .superui-alert__actions {
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+}
+
+.superui-alert .superui-alert__action {
+  flex-shrink: 1;
+  min-inline-size: 0;
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
   color: inherit;
-  inline-size: var(--spacing-16);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
 }
 
-.arch-alert__close:hover {
-  opacity: 0.8;
+.superui-alert .superui-alert__action:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.arch-alert__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* ─── Close button ────────────────────────────────────────────────────────────── */
+
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-alert .superui-alert__close.superui-alert__close {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
-/* ─── Variant: info ──────────────────────────────────────────────────────────── */
+.superui-alert .superui-alert__close {
+  flex-shrink: 0;
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
 
-.arch-alert--info {
+/* A larger area to press than the button you see. It ends before anything beside it. */
+.superui-alert .superui-alert__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  transform: translate(-50%, -50%);
+}
+
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-alert .superui-alert__close:hover {
+    background-color: var(--color-background-active);
+  }
+}
+
+.superui-alert .superui-alert__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* ─── Variant: info ───────────────────────────────────────────────────────────── */
+
+.superui-alert--info {
+  border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
-.arch-alert--info .arch-alert__icon {
-  color: var(--color-icon-info);
-}
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
 
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
-
-.arch-alert--success {
+.superui-alert--success {
+  border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
-.arch-alert--success .arch-alert__icon {
-  color: var(--color-icon-success);
-}
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
-
-.arch-alert--warning {
+.superui-alert--warning {
+  border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
-.arch-alert--warning .arch-alert__icon {
-  color: var(--color-icon-warning);
-}
+/* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
-/* ─── Variant: danger ────────────────────────────────────────────────────────── */
-
-.arch-alert--danger {
+.superui-alert--danger {
+  border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
-.arch-alert--danger .arch-alert__icon {
-  color: var(--color-icon-danger);
+/* ─── Strong look ─────────────────────────────────────────────────────────────── */
+/* The colors of the soft look, the other way around. */
+
+.superui-alert--strong.superui-alert--info {
+  border-color: transparent;
+  background-color: var(--color-feedback-info-strong);
+  color: var(--color-feedback-info-strong-text);
+}
+
+.superui-alert--strong.superui-alert--success {
+  border-color: transparent;
+  background-color: var(--color-feedback-success-strong);
+  color: var(--color-feedback-success-strong-text);
+}
+
+.superui-alert--strong.superui-alert--warning {
+  border-color: transparent;
+  background-color: var(--color-feedback-warning-strong);
+  color: var(--color-feedback-warning-strong-text);
+}
+
+.superui-alert--strong.superui-alert--danger {
+  border-color: transparent;
+  background-color: var(--color-feedback-danger-strong);
+  color: var(--color-feedback-danger-strong-text);
+}
+
+.superui-alert.superui-alert--strong .superui-alert__icon {
+  color: inherit;
+}
+
+/* The usual hover layers don't show on a dark fill. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-alert--strong .superui-alert__action:hover:not(:disabled):not([aria-disabled="true"]),
+  .superui-alert--strong .superui-alert__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-alert--strong .superui-alert__action:active:not(:disabled):not([aria-disabled="true"]),
+.superui-alert--strong .superui-alert__close:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on the fill too. */
+.superui-alert.superui-alert--strong .superui-alert__action:focus-visible,
+.superui-alert.superui-alert--strong .superui-alert__close:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
 }

@@ -1,10 +1,10 @@
-/* TableSemantic — arch-ui component styles
+/* TableSemantic — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web table-semantic. */
+   Visual design for table-semantic. */
 
 /* ─── Wrapper ───────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic__wrapper {
+.superui-table-semantic__wrapper {
   position: relative;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
@@ -12,9 +12,24 @@
   transform: scale(1);
 }
 
+.superui-table-semantic__wrapper--limited {
+  max-block-size: var(--superui-table-semantic-max-height);
+}
+
+/* A table wider than its frame scrolls, and then takes focus. */
+.superui-table-semantic__wrapper:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* Around the frame, because the pinned header would cover a ring inside it. */
+.superui-table-semantic__wrapper--limited:focus-visible {
+  outline-offset: var(--spacing-focus-offset);
+}
+
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic {
+.superui-table-semantic {
   inline-size: 100%;
   border-spacing: 0;
   box-sizing: border-box;
@@ -24,121 +39,147 @@
 
 /* ─── Header ────────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic th {
+.superui-table-semantic th {
   position: sticky;
   inset-block-start: 0;
   text-align: start;
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   background-color: var(--color-background-default);
   white-space: nowrap;
-  z-index: 1;
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  z-index: var(--z-semantic-raised);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
-/* ─── Head cell sortable ─────────────────────────────────────────────────────── */
-
-.arch-table-semantic th[data-sortable] {
-  cursor: pointer;
-  outline: none;
-}
-
-.arch-table-semantic th[data-sortable]:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
-}
-
-.arch-table-semantic th[data-sortable]:hover {
-  background-color: var(--color-background-subtle);
+/* A caption in the table's own voice, like Table's. */
+.superui-table-semantic caption {
+  padding: var(--table-padding-y-medium);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-align: start;
 }
 
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic td {
-  vertical-align: top;
+.superui-table-semantic td {
+  vertical-align: baseline;
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Divider: horizontal (default) ─────────────────────────────────────────── */
 
-.arch-table-semantic td {
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+.superui-table-semantic td {
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
-.arch-table-semantic tr:last-child td {
+.superui-table-semantic tr:last-child td {
   border-block-end: none;
 }
 
 /* ─── Divider: vertical ──────────────────────────────────────────────────────── */
 
-.arch-table-semantic--vertical th:not(:last-child),
-.arch-table-semantic--vertical td:not(:last-child) {
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+.superui-table-semantic--vertical tbody td {
+  border-block-end: none;
+}
+
+.superui-table-semantic--vertical th:not(:last-child),
+.superui-table-semantic--vertical td:not(:last-child) {
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Divider: grid ──────────────────────────────────────────────────────────── */
+/* The frame draws the top and the start, and each cell its bottom and end. So no line is double. */
 
-.arch-table-semantic--grid {
-  border: var(--border-width-default) solid var(--color-border-default);
+.superui-table-semantic--grid {
+  border-block-start: var(--border-width-divider) solid var(--table-divider);
+  border-inline-start: var(--border-width-divider) solid var(--table-divider);
 }
 
-.arch-table-semantic--grid th,
-.arch-table-semantic--grid td {
-  border: var(--border-width-default) solid var(--color-border-default);
+.superui-table-semantic--grid th,
+.superui-table-semantic--grid td,
+.superui-table-semantic--grid tr:last-child td {
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
 }
 
 /* ─── Divider: clean (no borders) ────────────────────────────────────────────── */
 
-.arch-table-semantic--clean th {
+.superui-table-semantic--clean th {
   border-block-end: none;
 }
 
-.arch-table-semantic--clean td {
+.superui-table-semantic--clean td {
   border-block-end: none;
 }
 
-/* ─── Sizes — match Base Web sizeToCellPadding ───────────────────────────────── */
+/* ─── Sizes — cell padding per size ──────────────────────────────────────────── */
 
-.arch-table-semantic--compact th,
-.arch-table-semantic--compact td {
-  padding: var(--spacing-12);
+.superui-table-semantic--small th,
+.superui-table-semantic--small td {
+  padding: var(--table-padding-y-medium);
 }
 
-.arch-table-semantic--default th,
-.arch-table-semantic--default td {
-  padding: var(--spacing-16);
+.superui-table-semantic--medium th,
+.superui-table-semantic--medium td {
+  padding: var(--table-padding-x);
 }
 
-.arch-table-semantic--spacious th,
-.arch-table-semantic--spacious td {
-  padding: var(--spacing-24);
+.superui-table-semantic--large th,
+.superui-table-semantic--large td {
+  padding: var(--spacing-component-xlarge);
+}
+
+/* A header people can sort by. The button fills the cell, so all of it can be pressed. */
+.superui-table-semantic th:has(> .superui-table-sort) {
+  padding: 0;
+}
+
+.superui-table-semantic--small .superui-table-sort {
+  padding: var(--table-padding-y-medium);
+}
+
+.superui-table-semantic--medium .superui-table-sort {
+  padding: var(--table-padding-x);
+}
+
+.superui-table-semantic--large .superui-table-sort {
+  padding: var(--spacing-component-xlarge);
 }
 
 /* ─── Row hover ──────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic tbody tr:hover {
-  background-color: var(--color-background-subtle);
+@media (hover: hover) {
+  .superui-table-semantic tbody tr:hover {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+}
+
+.superui-table-semantic tbody tr:active {
+  background-image: linear-gradient(var(--table-row-layer-active) 0 0);
 }
 
 /* ─── Striped ───────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic--striped tbody tr:nth-child(even) {
-  background-color: var(--color-background-subtle);
+.superui-table-semantic--striped tbody tr:nth-child(even) {
+  background-color: var(--table-row-striped);
 }
 
 /* ─── Hoverable (explicit opt-in) ────────────────────────────────────────────── */
 
-.arch-table-semantic--hoverable tbody tr:hover {
+.superui-table-semantic--hoverable tbody tr:hover {
   background-color: var(--color-background-muted);
 }
 
-/* ─── Loading / Empty messages ───────────────────────────────────────────────── */
+/* ─── Print ──────────────────────────────────────────────────────────────── */
 
-.arch-table-semantic__loading,
-.arch-table-semantic__empty {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-default);
-  padding: var(--spacing-16);
+/* Paper doesn't scroll, so nothing may be hidden. */
+@media print {
+  .superui-table-semantic__wrapper--limited {
+    max-block-size: none;
+    overflow: visible;
+  }
 }

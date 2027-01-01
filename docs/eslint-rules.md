@@ -6,7 +6,7 @@ Standard ESLint handles general code quality. The design system needs additional
 
 ## Rules to Implement
 
-Create a local ESLint plugin at `packages/eslint-plugin-arch/` with these rules. The plugin is added to the root ESLint config and applies to all packages.
+Create a local ESLint plugin at `packages/eslint-plugin/` with these rules. The plugin is added to the root ESLint config and applies to all packages.
 
 ---
 
@@ -31,8 +31,8 @@ font-size: 14px;
 ```css
 /* Correct */
 background-color: var(--color-action-primary);
-padding: var(--spacing-component-padding-md);
-border-radius: var(--radius-button);
+padding: var(--spacing-component-medium);
+border-radius: var(--radius-component-medium);
 ```
 
 **Exception:** `0` (zero) and `100%` are allowed without a token. Transitions and transforms that use `translate`, `scale`, or `rotate` with geometric values are allowed.
@@ -41,7 +41,7 @@ border-radius: var(--radius-button);
 
 ### Rule 2: `ds/no-unknown-token`
 
-**What it catches:** A `var(--token-name)` reference in a `.css` file where `token-name` does not exist in `packages/tokens/build/json/tokens.json`.
+**What it catches:** A `var(--token-name)` reference in a `.css` file where `token-name` does not exist in `packages/tokens/build/json/tokens.json`. Names that start with `superui-` are a component's own properties and are left alone. `scripts/check-tokens.mjs` checks that something sets them.
 
 **Applies to:** All `.css` files in `packages/components/`
 
@@ -109,21 +109,21 @@ module.exports = {
     {
       files: ['packages/components/src/**/*.css'],
       rules: {
-        '@arch/no-hardcoded-values': 'error',
-        '@arch/no-unknown-token': 'error',
+        'superui/no-hardcoded-values': 'error',
+        'superui/no-unknown-token': 'error',
       },
     },
     {
       files: ['packages/components/src/**/*.tsx'],
       rules: {
-        '@arch/no-inline-style': 'error',
-        '@arch/no-direct-component-import': 'error',
+        'superui/no-inline-style': 'error',
+        'superui/no-direct-component-import': 'error',
       },
     },
     {
       files: ['packages/components/src/*/index.ts'],
       rules: {
-        '@arch/manifest-required': 'error',
+        'superui/manifest-required': 'error',
       },
     },
   ],
@@ -137,3 +137,10 @@ module.exports = {
 Lint runs in CI before tests. A lint failure blocks the PR. There are no warnings — everything is an error. Warnings accumulate and get ignored.
 
 Claude Code: if a lint rule fires, fix the root cause. Do not add `eslint-disable` comments unless there is a documented exception in this file. Adding an undocumented disable comment is a policy violation.
+
+### Baseline of existing errors
+
+Errors that existed on 2026-12-24 are recorded in `eslint-suppressions.json` at the repo root (see `decisions/0011-use-eslint-suppressions-baseline.md`). Lint fails only on errors beyond that baseline.
+
+- After fixing a baselined error, run `pnpm exec eslint . --prune-suppressions` and commit the smaller file. Lint fails until you do.
+- Never add entries to make new code pass. Do not run `--suppress-all` or `--suppress-rule`; fix the root cause instead.

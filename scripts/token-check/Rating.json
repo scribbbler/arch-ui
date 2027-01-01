@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Rating.css | .superui-rating__star-half-overlay | width | raw share | 50%": "Half a star is half as wide as a whole one."
+  }
+}

@@ -1,8 +1,20 @@
-import React, { forwardRef, useCallback, useRef } from 'react';
+import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { VisibilityIcon } from '@superuikit/icons/VisibilityIcon';
+import { VisibilityOffIcon } from '@superuikit/icons/VisibilityOffIcon';
 import { Button } from '../Button';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
-import { useFormControl } from '../FormControl/index';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { clearField } from '../field/clearField';
+import { useField } from '../field/useField';
+import { useOwnText } from '../field/useOwnText';
+import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_INPUT_LABELS, type InputLabels } from './Input.labels';
+import { useSlotWidth } from './useSlotWidth';
 import './Input.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -16,7 +28,7 @@ export type InputType =
   | 'url'
   | 'tel';
 
-export type InputSize = 'xs' | 'sm' | 'md' | 'lg';
+export type InputSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface InputProps
   extends Omit<
@@ -25,7 +37,7 @@ export interface InputProps
   > {
   /** HTML input type. Defaults to 'text'. */
   type?: InputType;
-  /** Size variant controlling height, padding, and font size. Defaults to 'md'. */
+  /** Size variant controlling height, padding, and font size. Defaults to 'medium'. */
   size?: InputSize;
   /** Node rendered in the leading (inline-start) slot — typically an icon. */
   leftElement?: React.ReactNode;
@@ -33,6 +45,8 @@ export interface InputProps
   rightElement?: React.ReactNode;
   /** Shows a clear button when the input has a value. Fires onChange with an empty value on clear. */
   clearable?: boolean;
+  /** Shows a button that shows and hides the password. Only for type 'password'. */
+  revealable?: boolean;
   /** Shows a positive (success/valid) border style. */
   positive?: boolean;
   /** Disables the input. Also picked up from nearest FormControl context. */
@@ -47,9 +61,19 @@ export interface InputProps
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the input. */
   preloading?: boolean;
+  /** Your own words, for example in another language. */
+  labels?: Partial<InputLabels>;
   /** Additional CSS class names applied to the outer wrapper div. */
   className?: string;
 }
+
+/** The skeleton is as tall as the field it stands for. */
+const skeletonHeights = {
+  xsmall: 'var(--size-control-xsmall)',
+  small: 'var(--size-control-small)',
+  medium: 'var(--size-control-medium)',
+  large: 'var(--size-control-large)',
+} as const;
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -75,28 +99,33 @@ export interface InputProps
 const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   {
     type = 'text',
-    size = 'md',
+    size = 'medium',
     leftElement,
     rightElement,
     clearable = false,
-    positive = false,
+    revealable = false,
+    positive: positiveProp = false,
     complete = false,
     incomplete = false,
     loading = false,
     preloading = false,
+    labels: labelsProp,
     disabled: disabledProp,
-    readOnly,
+    readOnly: readOnlyProp,
+    required: requiredProp,
     className,
     id: idProp,
     'aria-describedby': ariaDescribedByProp,
     'aria-invalid': ariaInvalidProp,
     value,
+    defaultValue,
     onChange,
     ...rest
   },
   ref
 ) {
   const internalRef = useRef<HTMLInputElement>(null);
+  useFieldFocus(internalRef);
 
   const setRef = useCallback(
     (node: HTMLInputElement | null) => {
@@ -109,95 +138,87 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     },
     [ref]
   );
-  const ctx = useFormControl();
-
-  /* Merge props with context — explicit props take priority */
-  const id = idProp ?? ctx.id ?? undefined;
-  const disabled = disabledProp ?? ctx.disabled;
-  const required = rest.required ?? ctx.required;
-  const invalid =
-    ariaInvalidProp !== undefined ? ariaInvalidProp : ctx.invalid || undefined;
-
-  /* Build aria-describedby from context ids when inside a FormControl */
-  const describedByParts: string[] = [];
-  if (ariaDescribedByProp) {
-    describedByParts.push(ariaDescribedByProp as string);
-  } else if (ctx.id) {
-    if (ctx.invalid) describedByParts.push(`${ctx.id}-error`);
-    // Always include helper id — screen readers skip it if the element is absent
-    describedByParts.push(`${ctx.id}-helper`);
-  }
+  const startRef = useSlotWidth('--superui-input-start-width');
+  const endRef = useSlotWidth('--superui-input-end-width');
+  const labels = useWords('input', DEFAULT_INPUT_LABELS, labelsProp);
+  const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
+    id: idProp,
+    disabled: disabledProp,
+    readOnly: readOnlyProp,
+    required: requiredProp,
+    positive: positiveProp,
+    invalid: ariaInvalidProp,
+    'aria-label': rest['aria-label'],
+    'aria-labelledby': rest['aria-labelledby'],
+    'aria-describedby': ariaDescribedByProp,
+  });
+  const loadingId = useId();
   const ariaDescribedBy =
-    describedByParts.length > 0 ? describedByParts.join(' ') : undefined;
+    [describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined;
+
+  const { text, setOwnText, startOver, textProps } = useOwnText(internalRef, value, defaultValue);
+  if (preloading) startOver();
+
+  const [isRevealed, setIsRevealed] = useState(false);
+  const canReveal = revealable && type === 'password' && !disabled;
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setOwnText(event.target.value);
+    onChange?.(event);
+  };
 
   /* ── Preloading: render skeleton instead of input ─────────────────────── */
   if (preloading) {
     return (
-      <div className={['arch-input-wrapper', className].filter(Boolean).join(' ')}>
-        <Skeleton width="100%" height="48px" />
+      <div className={['superui-input-wrapper superui-input-wrapper--preloading', className].filter(Boolean).join(' ')}>
+        <Skeleton width="100%" height={skeletonHeights[size]} />
       </div>
     );
   }
 
   /* ── State-driven right element (complete > incomplete > loading > rightElement) */
   const stateRightElement = loading ? (
-    <Spinner />
+    <Spinner size="xsmall" />
   ) : complete ? (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+    <CheckCircleIcon filled />
   ) : incomplete ? (
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z"/></svg>
+    <CancelIcon filled />
   ) : undefined;
 
   const resolvedRightElement = stateRightElement ?? rightElement;
 
-  const showClear = clearable && !disabled && !readOnly && value !== undefined && value !== '';
-  const hasRight = resolvedRightElement || showClear;
+  const showClear = clearable && !disabled && !readOnly && text !== '';
+  const buttonCount = Number(showClear) + Number(canReveal);
 
   const wrapperClasses = [
-    'arch-input-wrapper',
-    leftElement ? 'arch-input-wrapper--has-left' : '',
-    hasRight ? 'arch-input-wrapper--has-right' : '',
-    complete ? 'arch-input-wrapper--complete' : '',
-    incomplete ? 'arch-input-wrapper--incomplete' : '',
-    loading ? 'arch-input-wrapper--loading' : '',
+    'superui-input-wrapper',
+    leftElement ? 'superui-input-wrapper--has-left' : '',
+    clearable ? 'superui-input-wrapper--clearable' : '',
+    resolvedRightElement ? 'superui-input-wrapper--has-right' : '',
+    buttonCount === 1 ? 'superui-input-wrapper--has-button' : '',
+    buttonCount === 2 ? 'superui-input-wrapper--has-buttons' : '',
+    complete ? 'superui-input-wrapper--complete' : '',
+    incomplete ? 'superui-input-wrapper--incomplete' : '',
+    loading ? 'superui-input-wrapper--loading' : '',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const inputClasses = [
-    'arch-input',
-    `arch-input--${size}`,
-    positive && !invalid ? 'arch-input--positive' : '',
+    'superui-input',
+    `superui-input--${size}`,
+    positive ? 'superui-input--positive' : '',
   ]
     .filter(Boolean)
     .join(' ');
-
-  function handleClear() {
-    if (internalRef.current) {
-      const nativeInputValueSetter = Object.getOwnPropertyDescriptor(
-        window.HTMLInputElement.prototype,
-        'value'
-      )?.set;
-      nativeInputValueSetter?.call(internalRef.current, '');
-      const event = new Event('input', { bubbles: true });
-      internalRef.current.dispatchEvent(event);
-    }
-    if (onChange) {
-      const syntheticEvent = {
-        target: { ...internalRef.current, value: '' },
-        currentTarget: { ...internalRef.current, value: '' },
-      } as React.ChangeEvent<HTMLInputElement>;
-      onChange(syntheticEvent);
-    }
-    internalRef.current?.focus();
-  }
 
   return (
     <div className={wrapperClasses}>
       {leftElement && (
         <span
-          className="arch-input__element arch-input__element--left"
+          ref={startRef}
+          className="superui-input__element superui-input__element--left"
           aria-hidden="true"
         >
           {leftElement}
@@ -208,9 +229,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         {...rest}
         ref={setRef}
         id={id}
-        type={type}
-        value={value}
-        onChange={onChange}
+        type={canReveal && isRevealed ? 'text' : type}
+        /* A shown password is still not a word to correct. */
+        {...(canReveal && { spellCheck: false, autoCapitalize: 'none' })}
+        {...textProps}
+        onChange={handleChange}
         disabled={disabled}
         readOnly={readOnly}
         required={required}
@@ -221,25 +244,47 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         className={inputClasses}
       />
 
-      {showClear && !resolvedRightElement && (
-        <Button
-          kind="tertiary"
-          size="compact"
-          shape="square"
-          className="arch-input__clear"
-          onClick={handleClear}
-          aria-label="Clear input"
-          tabIndex={-1}
-          startEnhancer={<span aria-hidden="true">&times;</span>}
-        />
+      {buttonCount > 0 && (
+        <span className="superui-input__buttons">
+          {showClear && (
+            <Button
+              kind="tertiary"
+              size="small"
+              shape="square"
+              className="superui-input__clear"
+              onClick={() => clearField(internalRef.current)}
+              aria-label={labels.clear}
+              startEnhancer={<CloseIcon />}
+            />
+          )}
+          {canReveal && (
+            <Button
+              kind="tertiary"
+              size="small"
+              shape="square"
+              className="superui-input__reveal"
+              onClick={() => setIsRevealed(!isRevealed)}
+              isSelected={isRevealed}
+              aria-label={labels.showPassword}
+              startEnhancer={isRevealed ? <VisibilityOffIcon /> : <VisibilityIcon />}
+            />
+          )}
+        </span>
       )}
 
       {resolvedRightElement && (
         <span
-          className="arch-input__element arch-input__element--right"
+          ref={endRef}
+          className="superui-input__element superui-input__element--right"
           aria-hidden="true"
         >
           {resolvedRightElement}
+        </span>
+      )}
+
+      {loading && (
+        <span id={loadingId}>
+          <VisuallyHidden>{labels.loading}</VisuallyHidden>
         </span>
       )}
     </div>

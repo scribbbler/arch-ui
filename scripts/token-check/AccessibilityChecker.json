@@ -1,0 +1,11 @@
+{
+  "allow": {
+    "AccessibilityChecker.css | .superui-checker__panel | max-block-size | raw screen size | 60vh": "A share of the window, so the page stays in view above the list. No token can know the window.",
+    "AccessibilityChecker.css | .superui-checker__panel | max-block-size | raw screen size | 60dvh": "A share of the window, so the page stays in view above the list. No token can know the window.",
+    "AccessibilityChecker.css | .superui-checker__panel--showing | max-block-size | raw screen size | 40vh": "A share of the window, so the page stays in view above the list. No token can know the window.",
+    "AccessibilityChecker.css | .superui-checker__panel--showing | max-block-size | raw screen size | 40dvh": "A share of the window, so the page stays in view above the list. No token can know the window.",
+    "check.ts |  | token name | unknown token | color-contrast": "The id of a rule in axe-core. It is not a token.",
+    "watchPage.ts |  | timeout | raw time in code | 1000": "How long the browser may put off a check. It is not motion.",
+    "words.ts |  | token name | unknown token | color-contrast": "The id of a rule in axe-core. It is not a token."
+  }
+}

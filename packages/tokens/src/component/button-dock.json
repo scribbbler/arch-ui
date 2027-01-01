@@ -1,0 +1,12 @@
+{
+  "button-dock": {
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    }
+  }
+}

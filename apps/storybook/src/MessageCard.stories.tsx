@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { MessageCard } from '@arch-ui/components';
+import { photo } from './photo';
+import { MessageCard } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/MessageCard',
@@ -27,9 +28,76 @@ export const Default: Story = {
 
 export const WithImage: Story = {
   args: {
-    image: 'https://placehold.co/600x200',
+    image: photo,
     heading: 'New feature available',
     paragraph: 'Check out the latest updates we have shipped this week.',
     buttonLabel: 'Learn more',
   },
+};
+
+const stack = { display: 'grid', gap: 'var(--spacing-component-large)' } as const;
+
+export const ImagePlacement: Story = {
+  render: () => (
+    <div style={stack}>
+      {(['top', 'start', 'end'] as const).map((placement) => (
+        <MessageCard
+          key={placement}
+          image={photo}
+          imagePlacement={placement}
+          heading="Your order is ready"
+          paragraph="It came in this morning. Pick it up before Friday."
+          buttonLabel="Plan a pickup"
+        />
+      ))}
+    </div>
+  ),
+};
+
+export const WholeCard: Story = {
+  render: () => (
+    <div style={stack}>
+      <MessageCard
+        clickable
+        href="#event"
+        image={photo}
+        imagePlacement="end"
+        heading="Open house"
+        paragraph="See what is new this week."
+      />
+      <MessageCard
+        clickable
+        heading="Two spots left"
+        paragraph="Team dinner, this Saturday."
+        buttonLabel="Book a spot"
+        buttonKind="primary"
+        onClick={() => {}}
+      />
+    </div>
+  ),
+};
+
+export const OwnColors: Story = {
+  render: () => (
+    <MessageCard
+      colors={{ background: '#7a2e1d', text: '#fff4ec' }}
+      image={photo}
+      imagePlacement="end"
+      focalPoint="30% 20%"
+      heading="Autumn sale"
+      paragraph="Blankets at half the price until Sunday."
+      buttonLabel="Shop blankets"
+      onClick={() => {}}
+    />
+  ),
+};
+
+export const Closable: Story = {
+  render: () => (
+    <div style={{ display: 'grid', gap: 'var(--spacing-component-large)' }}>
+      {(['top', 'start', 'end', undefined] as const).map((imagePlacement) => (
+        <MessageCard key={String(imagePlacement)} image={imagePlacement && photo} imagePlacement={imagePlacement} heading="Bring a friend" paragraph="Your friend's first month is free in March." buttonLabel="Send an invite" onClose={() => {}} />
+      ))}
+    </div>
+  ),
 };

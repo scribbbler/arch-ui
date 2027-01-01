@@ -1,0 +1,38 @@
+---
+title: Component status
+description: What works today, what may still change, and what we have checked.
+keywords: [status, stable, beta, draft, roadmap, production, accessibility test, wcag]
+eyebrow: Get started
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import ReadinessTable from '@site/src/components/ReadinessTable';
+import StatusBadge from '@site/src/components/StatusBadge';
+
+<PageHeader />
+
+You can read about every component here, and try it in Storybook. You can't install Super UI yet.
+
+## Status definitions
+
+| Status | What it means for you |
+|---|---|
+| <StatusBadge status="Draft" /> | We are still working on it. It can change a lot. |
+| <StatusBadge status="Beta" /> | It works. Its names or its look may still change. |
+| <StatusBadge status="Stable" /> | It works, and we won't break it without a new main version. |
+| <StatusBadge status="Deprecated" /> | It is going away. Its page says what to use instead. |
+
+Nothing is Stable before version 1, even when the component itself is finished.
+
+## Accessibility tests
+
+Most components have an accessibility test. It looks for mistakes a computer can find, such as a button without a name. It runs again each time we change something.
+
+A test like this can't tell if something is easy to use. It doesn't replace trying your product with a keyboard, a screen reader and real people.
+
+"Not yet" doesn't mean that something is wrong. It means that this test is missing.
+
+## Components
+
+<ReadinessTable />

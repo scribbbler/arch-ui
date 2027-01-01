@@ -1,0 +1,1342 @@
+{
+  "name": "Charts",
+  "version": "1.0.0",
+  "description": "Eleven charts drawn with our own SVG: BarChart, LineChart, AreaChart, PieChart, Sparkline, Histogram, ScatterChart, WaterfallChart, TreemapChart, SankeyChart and RankingChart. All take rows like a spreadsheet: `data`, then the names of the columns, such as `x` and `y`. Each has a title, a one-sentence summary, details on hover, tap and keys, and \"Show as table\".",
+  "status": "stable",
+  "accessibility": {
+    "role": "figure, with the picture as role=\"application\"",
+    "keyboardInteraction": [
+      "Tab — moves to the picture, which is one stop, and shows the details of the first point",
+      "ArrowRight / ArrowLeft — next or previous point, as you see them on the page",
+      "ArrowDown / ArrowUp — next or previous group. With one group: next or previous point",
+      "Home / End — first or last point",
+      "Escape — closes the details, and nothing else",
+      "Enter / Space on \"Show as table\" — swaps the picture for a table"
+    ],
+    "ariaAttributes": [
+      "aria-labelledby (the title)",
+      "aria-describedby (the summary, and how to use the keys)",
+      "aria-roledescription",
+      "aria-live",
+      "aria-busy"
+    ],
+    "notes": [
+      "Each point is spoken with its name, group and number, such as \"June, Lamps, 36 orders\".",
+      "The table has the same numbers as the picture. It is always one press away.",
+      "Color is never alone: fills have patterns, lines have shapes and names, and high contrast adds dashes.",
+      "Lines and shapes have at least 3:1 contrast with the page, in light and dark.",
+      "Sparkline is hidden from screen readers. Always write its number next to it.",
+      "Nothing in a chart moves on its own.",
+      "A tap shows the same details as the mouse. They stay until the next tap.",
+      "In SankeyChart, up and down move between steps, and left and right go through the bands that leave a step. Bands that go back to an earlier step are only in the table, and a line of text says so.",
+      "In a treemap, words sit on a clear background, so they are easy to read on any color. A box that is too small for its name says it in the details."
+    ]
+  },
+  "props": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "description": "What the chart shows, such as \"Orders by product\"."
+    },
+    "summary": {
+      "type": "string",
+      "required": true,
+      "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+    },
+    "headingLevel": {
+      "type": "2 | 3 | 4 | 5 | 6",
+      "default": "undefined",
+      "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+    },
+    "size": {
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+    },
+    "error": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Shows that something went wrong. Pass `true`, or your own message."
+    },
+    "view": {
+      "type": "'chart' | 'table'",
+      "default": "undefined",
+      "description": "'chart' or 'table'. Use with onViewChange to control it."
+    },
+    "defaultView": {
+      "type": "'chart' | 'table'",
+      "default": "chart",
+      "description": "What to show first. Defaults to 'chart'."
+    },
+    "onViewChange": {
+      "type": "(view: ChartView) => void",
+      "default": "undefined",
+      "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+    },
+    "hideTableButton": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+    },
+    "format": {
+      "type": "ChartNumberFormat",
+      "default": "undefined",
+      "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+    },
+    "unit": {
+      "type": "ChartUnit",
+      "default": "undefined",
+      "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+    },
+    "locale": {
+      "type": "string",
+      "default": "the page's, then the reader's",
+      "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+    },
+    "labels": {
+      "type": "Partial<ChartLabels>",
+      "default": "undefined",
+      "description": "Replaces the words in the chart."
+    }
+  },
+  "variants": {
+    "layout": "BarChart: grouped (default), stacked or percent. AreaChart: stacked (default), percent or overlap.",
+    "direction": "BarChart: upright (default) or sideways.",
+    "shape": "PieChart: donut (default) or pie.",
+    "kind": "Sparkline: line (default) or area.",
+    "order": "RankingChart: most-first (default), least-first or given. BarChart: data (default), most-first or least-first."
+  },
+  "subComponents": {
+    "BarChart": {
+      "description": "Compares amounts by the length of bars. Bars always start at zero.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each bar or group of bars."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the names under the bars."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call the names in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "ChartColumns",
+          "required": true,
+          "description": "The column with the numbers, or a list for more than one group."
+        },
+        "layout": {
+          "type": "'grouped' | 'stacked' | 'percent'",
+          "default": "grouped",
+          "description": "With more than one group: side by side, on top of each other, or as shares of 100%. Defaults to 'grouped'."
+        },
+        "direction": {
+          "type": "'upright' | 'sideways'",
+          "default": "upright",
+          "description": "'sideways' leaves room for long names. Defaults to 'upright'."
+        },
+        "order": {
+          "type": "'data' | 'most-first' | 'least-first'",
+          "default": "data",
+          "description": "Which bar comes first. Defaults to 'data': the order of your rows."
+        },
+        "colors": {
+          "type": "'category' | 'scale'",
+          "default": "category",
+          "description": "'scale' colors groups that have an order, up to 5, from light to dark. Defaults to 'category'."
+        },
+        "showValues": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Writes the number at the end of each bar. By default, when there is one group and every number fits."
+        },
+        "timeZone": {
+          "type": "string",
+          "default": "the reader's",
+          "description": "The time zone of dates with a time, such as 'Europe/Paris'. Defaults to the reader's."
+        }
+      }
+    },
+    "LineChart": {
+      "description": "Shows how numbers change over time. Rows with dates sit as far apart as their dates.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each point along the chart."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "ChartColumns",
+          "required": true,
+          "description": "The column with the numbers, or a list for more than one line."
+        },
+        "colors": {
+          "type": "'category' | 'scale'",
+          "default": "category",
+          "description": "'scale' colors groups that have an order, up to 5, from light to dark. Defaults to 'category'."
+        },
+        "timeZone": {
+          "type": "string",
+          "default": "the reader's",
+          "description": "The time zone of dates with a time, such as 'Europe/Paris'. Defaults to the reader's."
+        },
+        "startAtZero": {
+          "type": "boolean",
+          "default": true,
+          "description": "Starts the numbers at zero. Defaults to true. Turn it off to see small changes in large numbers."
+        }
+      }
+    },
+    "AreaChart": {
+      "description": "Shows how a total and its parts change over time.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each point along the chart."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "ChartColumns",
+          "required": true,
+          "description": "The column with the numbers, or a list for more than one line."
+        },
+        "colors": {
+          "type": "'category' | 'scale'",
+          "default": "category",
+          "description": "'scale' colors groups that have an order, up to 5, from light to dark. Defaults to 'category'."
+        },
+        "timeZone": {
+          "type": "string",
+          "default": "the reader's",
+          "description": "The time zone of dates with a time, such as 'Europe/Paris'. Defaults to the reader's."
+        },
+        "layout": {
+          "type": "'stacked' | 'percent' | 'overlap'",
+          "default": "stacked",
+          "description": "With more than one group: on top of each other, as shares of 100%, or each from zero. Defaults to 'stacked'."
+        }
+      }
+    },
+    "PieChart": {
+      "description": "Shows the parts of one whole, as a donut or a pie, with a list of names, numbers and shares.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each part. More than 6 parts: the smallest become \"Other\"."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the names of the parts."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "string | ChartSeries",
+          "required": true,
+          "description": "The column with the numbers."
+        },
+        "shape": {
+          "type": "'donut' | 'pie'",
+          "default": "donut",
+          "description": "'donut' has the total in the middle. Defaults to 'donut'."
+        }
+      }
+    },
+    "Sparkline": {
+      "description": "A tiny line that sits next to a number. Decoration only: hidden from screen readers.",
+      "element": "svg",
+      "props": {
+        "values": {
+          "type": "readonly (number | null)[]",
+          "required": true,
+          "description": "The numbers, first to last. `null` leaves a gap."
+        },
+        "kind": {
+          "type": "'line' | 'area'",
+          "default": "line",
+          "description": "'area' tints the space under the line. Defaults to 'line'."
+        }
+      }
+    },
+    "Histogram": {
+      "description": "Sorts measurements into ranges and shows how many are in each.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each thing you measured. The chart does the counting."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the numbers to sort into ranges."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "bins": {
+          "type": "number",
+          "default": "undefined",
+          "description": "About how many ranges to make. The chart picks the nearest number that gives round ends."
+        }
+      }
+    },
+    "ScatterChart": {
+      "description": "Shows how two measurements relate. `bubble` adds a third as the size of each dot.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each dot."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the numbers along the bottom."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What those numbers are. Shown on the chart. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the numbers up the side."
+        },
+        "yName": {
+          "type": "string",
+          "default": "y",
+          "description": "What those numbers are. Shown on the chart. Defaults to y, with a capital letter."
+        },
+        "bubble": {
+          "type": "string",
+          "default": "undefined",
+          "description": "Turns the dots into bubbles: the column whose numbers set their size."
+        },
+        "bubbleName": {
+          "type": "string",
+          "default": "bubble",
+          "description": "What those numbers are. Defaults to bubble, with a capital letter."
+        },
+        "group": {
+          "type": "string",
+          "default": "undefined",
+          "description": "The column that puts dots into groups, such as a type of file."
+        },
+        "name": {
+          "type": "string",
+          "default": "undefined",
+          "description": "The column with the name of each dot."
+        },
+        "xFormat": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write the numbers along the bottom."
+        },
+        "yFormat": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write the numbers up the side."
+        },
+        "bubbleFormat": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write the numbers behind the size of a bubble."
+        }
+      }
+    },
+    "WaterfallChart": {
+      "description": "Shows how a starting amount becomes an end amount, step by step.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each step, in order."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the names of the steps."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "string | ChartSeries",
+          "required": true,
+          "description": "The column with how much each step adds, or takes away if it is below zero."
+        },
+        "total": {
+          "type": "string",
+          "default": "total",
+          "description": "The column that marks a total with `true`. A total starts at zero. Without a number of its own it shows the sum so far. Defaults to 'total'."
+        },
+        "showValues": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Writes the number at each bar. By default, when every number fits."
+        }
+      }
+    },
+    "TreemapChart": {
+      "description": "Shows many parts of one whole as boxes. A bigger box is a bigger part. `group` keeps boxes that belong together in one color and place.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each box."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the names of the boxes."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "string | ChartSeries",
+          "required": true,
+          "description": "The column with the numbers that set the size of each box."
+        },
+        "group": {
+          "type": "string",
+          "default": "undefined",
+          "description": "The column that puts boxes into groups, such as a type of file. Boxes of a group sit together."
+        },
+        "groupName": {
+          "type": "string",
+          "default": "group",
+          "description": "What to call that column in the table. Defaults to group, with a capital letter."
+        }
+      }
+    },
+    "SankeyChart": {
+      "description": "A flow chart (Sankey): shows where amounts come from and where they go, as bands between steps.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each band: from where, to where, and how much."
+        },
+        "from": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the step where a band starts."
+        },
+        "fromName": {
+          "type": "string",
+          "default": "from",
+          "description": "What to call that column in the table. Defaults to from, with a capital letter."
+        },
+        "to": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the step where a band ends. The same name in both columns is the same step."
+        },
+        "toName": {
+          "type": "string",
+          "default": "to",
+          "description": "What to call that column in the table. Defaults to to, with a capital letter."
+        },
+        "y": {
+          "type": "string | ChartSeries",
+          "required": true,
+          "description": "The column with the numbers that set how thick each band is."
+        }
+      }
+    },
+    "RankingChart": {
+      "description": "Shows how places in a ranking change over time (a bump chart). Number 1 is at the top. It works out the places from your numbers.",
+      "element": "figure",
+      "props": {
+        "title": {
+          "type": "string",
+          "required": true,
+          "description": "What the chart shows, such as \"Orders by product\"."
+        },
+        "summary": {
+          "type": "string",
+          "required": true,
+          "description": "One sentence that says what people should notice, such as \"Bookings doubled from March to June\"."
+        },
+        "headingLevel": {
+          "type": "2 | 3 | 4 | 5 | 6",
+          "default": "undefined",
+          "description": "Makes the title a heading of this level, from 2 to 6. Without it, the title is plain text."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How tall the chart is. Defaults to 'medium'. Sideways bars grow with their rows instead."
+        },
+        "loading": {
+          "type": "boolean",
+          "default": "undefined",
+          "description": "Shows that the numbers are on their way. A chart that is already there stays, but fades."
+        },
+        "error": {
+          "type": "React.ReactNode",
+          "default": "undefined",
+          "description": "Shows that something went wrong. Pass `true`, or your own message."
+        },
+        "view": {
+          "type": "'chart' | 'table'",
+          "default": "undefined",
+          "description": "'chart' or 'table'. Use with onViewChange to control it."
+        },
+        "defaultView": {
+          "type": "'chart' | 'table'",
+          "default": "chart",
+          "description": "What to show first. Defaults to 'chart'."
+        },
+        "onViewChange": {
+          "type": "(view: ChartView) => void",
+          "default": "undefined",
+          "description": "Called when someone presses \"Show as table\" or \"Show as chart\"."
+        },
+        "hideTableButton": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Hides \"Show as table\", for a small chart in a card. Screen readers still get the table. Say the numbers near the chart too, for people who can't read them from the picture."
+        },
+        "format": {
+          "type": "ChartNumberFormat",
+          "default": "undefined",
+          "description": "How to write numbers, such as `{ style: 'currency', currency: 'EUR' }`, or a function."
+        },
+        "unit": {
+          "type": "ChartUnit",
+          "default": "undefined",
+          "description": "What is counted, such as \"bookings\", or a function that picks \"booking\" for 1. It follows the number in the details."
+        },
+        "locale": {
+          "type": "string",
+          "default": "the page's, then the reader's",
+          "description": "A language tag such as 'de-DE', for numbers and dates. Defaults to the page's, then the reader's."
+        },
+        "labels": {
+          "type": "Partial<ChartLabels>",
+          "default": "undefined",
+          "description": "Replaces the words in the chart."
+        },
+        "data": {
+          "type": "readonly ChartRow[]",
+          "required": true,
+          "description": "One object for each moment along the chart."
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "description": "The column with the dates or names along the bottom. Dates can be Date objects, or text such as '2026-03-14' or '2026-03'."
+        },
+        "xName": {
+          "type": "string",
+          "default": "x",
+          "description": "What to call that column in the table. Defaults to x, with a capital letter."
+        },
+        "y": {
+          "type": "ChartColumns",
+          "required": true,
+          "description": "The columns to rank against each other."
+        },
+        "order": {
+          "type": "'most-first' | 'least-first' | 'given'",
+          "default": "most-first",
+          "description": "Who is number 1: 'most-first' for the highest number, 'least-first' for the lowest, such as the fastest time. 'given' if your numbers are places already. Defaults to 'most-first'."
+        },
+        "timeZone": {
+          "type": "string",
+          "default": "the reader's",
+          "description": "The time zone of dates with a time, such as 'Europe/Paris'. Defaults to the reader's."
+        }
+      }
+    }
+  },
+  "usage": {
+    "do": [
+      "Use BarChart to compare, LineChart or AreaChart for change over time, PieChart for up to 5 parts of a whole, Histogram for how measurements spread, ScatterChart for how two relate, WaterfallChart for steps from one total to the next, TreemapChart for many parts of a whole, SankeyChart for where amounts go, RankingChart for who is first over time.",
+      "Write a title that says what is shown, and a summary that says what to notice.",
+      "Pass one object for each row, with plain numbers. Leave a missing number out, or pass null.",
+      "Pass dates as Date objects, or as text such as \"2026-03-14\" or \"2026-03\".",
+      "Pass `locale` and `timeZone` when the page is made on a server, so the first draw matches.",
+      "Use `unit` for a word such as \"bookings\", and `format` for money and percent."
+    ],
+    "dont": [
+      "Do not fill a missing number with 0. The chart shows a gap instead.",
+      "Do not show more than 5 lines or parts if you can help it. After 8, the rest turn gray or become \"Other\".",
+      "Do not use a pie to compare close numbers. Use bars.",
+      "Do not put a Sparkline on its own, without its number.",
+      "Do not write numbers as text such as \"€1,240\". Pass 1240 and set `format`.",
+      "Do not set your own colors with CSS. Pass `color` from 1 to 8 in `y` to keep a group in the same color.",
+      "Do not turn amounts into places yourself for RankingChart. Pass the amounts, or set `order=\"given\"`."
+    ]
+  },
+  "tokens": [
+    "chart-single",
+    "color-chart-category-1",
+    "color-chart-category-2",
+    "color-chart-category-3",
+    "color-chart-category-4",
+    "color-chart-category-5",
+    "color-chart-category-6",
+    "color-chart-category-7",
+    "color-chart-category-8",
+    "color-chart-scale-1",
+    "color-chart-scale-2",
+    "color-chart-scale-3",
+    "color-chart-scale-4",
+    "color-chart-scale-5",
+    "color-chart-above",
+    "color-chart-below",
+    "color-chart-rest",
+    "spacing-component-medium",
+    "color-text-default",
+    "typography-family-body",
+    "spacing-component-xsmall",
+    "spacing-component-large",
+    "size-column-small",
+    "typography-scale-label-large-font-size",
+    "typography-emphasis-strong",
+    "typography-scale-label-large-line-height",
+    "color-text-subtle",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "chart-loading-opacity",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "spacing-component-small",
+    "size-icon-xsmall",
+    "size-icon-large",
+    "radius-component-small",
+    "typography-scale-label-xsmall-font-size",
+    "border-width-focus",
+    "color-border-focus",
+    "spacing-focus-offset",
+    "chart-text",
+    "chart-value-text",
+    "chart-surface",
+    "chart-halo-width",
+    "typography-emphasis-medium",
+    "border-width-divider",
+    "chart-grid",
+    "chart-baseline",
+    "chart-pointer-line",
+    "chart-pattern-width",
+    "chart-pattern-opacity",
+    "chart-pattern-dot-size",
+    "chart-line-width",
+    "chart-area-opacity",
+    "chart-gap",
+    "chart-bubble-opacity",
+    "chart-layer-hover",
+    "chart-empty",
+    "typography-scale-heading-small-font-size",
+    "spacing-component-xlarge",
+    "chart-pie-size-medium",
+    "chart-pie-size-small",
+    "chart-pie-size-large",
+    "size-column-medium",
+    "size-icon-xlarge",
+    "z-semantic-raised",
+    "chart-details-max-width",
+    "border-width-default",
+    "color-border-divider",
+    "chart-details-radius",
+    "chart-details-bg",
+    "chart-details-shadow",
+    "chart-table-max-height",
+    "typography-emphasis-regular",
+    "size-container-xxsmall",
+    "chart-height-medium",
+    "chart-height-small",
+    "chart-height-large",
+    "radius-component-medium",
+    "color-background-subtle",
+    "chart-sparkline-width",
+    "chart-sparkline-height",
+    "chart-bar-radius",
+    "chart-bar-max-size",
+    "chart-row-size",
+    "chart-dot-size",
+    "chart-step",
+    "chart-step-size",
+    "chart-flow",
+    "chart-flow-active",
+    "chart-flow-edge",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "spacing-control-padding-x-xsmall"
+  ]
+}

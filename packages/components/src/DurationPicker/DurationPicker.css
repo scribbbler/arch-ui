@@ -1,0 +1,193 @@
+/* DurationPicker — Super UI component styles
+   The box looks the same as Input, and holds a number for each unit. */
+
+.superui-duration-picker {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+}
+
+/* ─── Box ────────────────────────────────────────────────────────────────────── */
+
+.superui-duration-picker__box {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--spacing-component-medium);
+  inline-size: 100%;
+  padding-inline: var(--spacing-field-padding-x);
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  cursor: text;
+  outline: none;
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-duration-picker__part {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-control-gap-small);
+}
+
+.superui-duration-picker__unit {
+  color: var(--color-text-subtle);
+  white-space: nowrap;
+}
+
+/* ─── Numbers ────────────────────────────────────────────────────────────────── */
+
+.superui-duration-picker__input {
+  box-sizing: content-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-component-small);
+  background-color: transparent;
+  color: inherit;
+  caret-color: var(--color-field-text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  outline: none;
+}
+
+.superui-duration-picker__input::placeholder {
+  color: var(--color-field-placeholder);
+  opacity: 1;
+}
+
+/* Shows which number is next, as there are several in one box. */
+.superui-duration-picker__input:focus {
+  background-color: var(--color-background-hover);
+}
+
+/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
+
+.superui-duration-picker--small .superui-duration-picker__box {
+  min-block-size: var(--size-control-small);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-duration-picker--medium .superui-duration-picker__box {
+  min-block-size: var(--size-control-medium);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.superui-duration-picker--large .superui-duration-picker__box {
+  min-block-size: var(--size-control-large);
+  font-size: var(--typography-scale-paragraph-large-font-size);
+  line-height: var(--typography-scale-paragraph-large-line-height);
+}
+
+/* ─── Outline ────────────────────────────────────────────────────────────────── */
+/* useFieldFocus sets data-typing. Reached with Tab, the box keeps its own outline and gets the
+   same ring as a button. Clicked into or typing, it has a thick outline over the thin one. */
+
+.superui-duration-picker--positive .superui-duration-picker__box {
+  border-color: var(--color-field-border-success);
+}
+
+.superui-duration-picker--invalid .superui-duration-picker__box {
+  border-color: var(--color-field-border-danger);
+}
+
+.superui-duration-picker__box:has(.superui-duration-picker__input:focus:not([data-typing])) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-duration-picker__box:has(.superui-duration-picker__input[data-typing]:focus:not(:read-only)) {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-duration-picker--positive
+  .superui-duration-picker__box:has(.superui-duration-picker__input[data-typing]:focus:not(:read-only)) {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-duration-picker--invalid
+  .superui-duration-picker__box:has(.superui-duration-picker__input[data-typing]:focus:not(:read-only)) {
+  outline-color: var(--color-field-border-danger);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-duration-picker__box {
+    transition: none;
+  }
+}
+
+/* ─── Button and icon at the end ─────────────────────────────────────────────── */
+
+.superui-duration-picker__end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-control-gap-small);
+  margin-inline-start: auto;
+}
+
+.superui-duration-picker__end svg,
+.superui-duration-picker__end .superui-spinner {
+  display: block;
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-duration-picker--complete .superui-duration-picker__status {
+  color: var(--color-icon-success);
+}
+
+.superui-duration-picker--incomplete .superui-duration-picker__status {
+  color: var(--color-icon-danger);
+}
+
+/* ─── Read-only and disabled ─────────────────────────────────────────────────── */
+
+.superui-duration-picker--readonly .superui-duration-picker__box {
+  background-color: var(--color-field-bg-readonly);
+  cursor: default;
+}
+
+.superui-duration-picker--readonly:not(.superui-duration-picker--positive, .superui-duration-picker--invalid)
+  .superui-duration-picker__box {
+  border-color: var(--color-field-border-readonly);
+}
+
+/* Keep this last. It wins over every state above. */
+.superui-duration-picker.superui-duration-picker--disabled .superui-duration-picker__box {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  color: var(--color-field-text-disabled);
+  cursor: not-allowed;
+}
+
+.superui-duration-picker--disabled .superui-duration-picker__unit {
+  color: inherit;
+}
+
+.superui-duration-picker__input:disabled {
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.superui-duration-picker__input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-duration-picker.superui-duration-picker--disabled .superui-duration-picker__box {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

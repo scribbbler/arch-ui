@@ -1,8 +1,9 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
+import { createStyleResolver } from '../test-utils/cascade';
 import { Input } from './Input';
 import {
   FormControl,
@@ -24,21 +25,21 @@ describe('Input — rendering', () => {
     expect(screen.getByRole('textbox').tagName).toBe('INPUT');
   });
 
-  it('applies arch-input class', () => {
+  it('applies superui-input class', () => {
     render(<Input aria-label="field" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-input');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-input');
   });
 
-  it('applies the default size class arch-input--md', () => {
+  it('applies the default size class superui-input--medium', () => {
     render(<Input aria-label="field" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-input--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-input--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['small', 'medium', 'large'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Input aria-label="field" size={size} />);
-      expect(screen.getByRole('textbox')).toHaveClass(`arch-input--${size}`);
+      expect(screen.getByRole('textbox')).toHaveClass(`superui-input--${size}`);
       unmount();
     });
   });
@@ -151,14 +152,14 @@ describe('Input — element slots', () => {
     const { container } = render(
       <Input aria-label="field" leftElement={<span />} />
     );
-    expect(container.firstChild).toHaveClass('arch-input-wrapper--has-left');
+    expect(container.firstChild).toHaveClass('superui-input-wrapper--has-left');
   });
 
   it('applies has-right class when rightElement is present', () => {
     const { container } = render(
       <Input aria-label="field" rightElement={<span />} />
     );
-    expect(container.firstChild).toHaveClass('arch-input-wrapper--has-right');
+    expect(container.firstChild).toHaveClass('superui-input-wrapper--has-right');
   });
 });
 
@@ -301,5 +302,107 @@ describe('Input — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Clear, show password, loading ──────────────────────────────────────────── */
+
+describe('Input — buttons', () => {
+  function Search({ onChange, ...rest }: Partial<React.ComponentProps<typeof Input>>) {
+    const [value, setValue] = React.useState('report');
+    return (
+      <Input
+        aria-label="Search"
+        clearable
+        value={value}
+        onChange={(e) => {
+          setValue(e.target.value);
+          onChange?.(e);
+        }}
+        {...rest}
+      />
+    );
+  }
+
+  it('clears with one change, and keeps the focus in the field', async () => {
+    const onChange = vi.fn((e: React.ChangeEvent<HTMLInputElement>) => e.target.value);
+    render(<Search onChange={onChange} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear input' }));
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveReturnedWith('');
+    expect(screen.getByRole('textbox')).toHaveFocus();
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('can be cleared with the keyboard, next to a status icon', async () => {
+    render(<Search loading labels={{ clear: 'Start over' }} />);
+    await userEvent.tab();
+    await userEvent.tab();
+    expect(screen.getByRole('button', { name: 'Start over' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    expect(screen.getByRole('textbox')).toHaveValue('');
+  });
+
+  it('clears a field that keeps its own text', async () => {
+    render(<Input aria-label="Search" clearable defaultValue="report" />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear input' }));
+    expect(screen.getByRole('textbox')).toHaveValue('');
+    await userEvent.type(screen.getByRole('textbox'), 'a');
+    expect(screen.getByRole('button', { name: 'Clear input' })).toBeInTheDocument();
+  });
+
+  it.each(['disabled', 'readOnly'])('has no clear button when %s', (state) => {
+    render(<Search {...{ [state]: true }} />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('shows and hides the password', async () => {
+    render(<Input aria-label="Password" type="password" revealable defaultValue="sunny-day" />);
+    const field = screen.getByLabelText('Password');
+    const button = screen.getByRole('button', { name: 'Show password' });
+    expect(field).toHaveAttribute('type', 'password');
+    expect(field).toHaveAttribute('spellcheck', 'false');
+    await userEvent.click(button);
+    expect(field).toHaveAttribute('type', 'text');
+    expect(button).toHaveAttribute('aria-pressed', 'true');
+    await userEvent.click(button);
+    expect(field).toHaveAttribute('type', 'password');
+  });
+
+  it('shows no password button on other fields', () => {
+    render(<Input aria-label="Name" revealable />);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+  });
+
+  it('says that it is loading, and can still be typed in', async () => {
+    render(<Input aria-label="Name" loading />);
+    const field = screen.getByRole('textbox');
+    expect(field).toHaveAccessibleDescription('Loading');
+    await userEvent.type(field, 'a');
+    expect(field).toHaveValue('a');
+  });
+});
+
+/* ─── A word at the end ──────────────────────────────────────────────────────── */
+
+describe('Input — a word at an end', () => {
+  afterEach(() => { vi.restoreAllMocks(); });
+
+  it('makes room for as much as it needs', () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(31);
+    const { container, rerender } = render(<Input aria-label="Price" leftElement="about" rightElement="EUR" />);
+    const field = container.firstElementChild as HTMLElement;
+    expect(field.style.getPropertyValue('--superui-input-start-width')).toBe('31px');
+    expect(field.style.getPropertyValue('--superui-input-end-width')).toBe('31px');
+    rerender(<Input aria-label="Price" />);
+    const resolve = createStyleResolver(['Input/Input.css']);
+    expect(resolve(screen.getByRole('textbox'), 'padding-inline')).not.toContain('--superui-input');
+  });
+
+  it('keeps the Clear button beside it', () => {
+    render(<Input aria-label="Price" clearable defaultValue="24" rightElement="EUR" />);
+    const resolve = createStyleResolver(['Input/Input.css']);
+    expect(resolve(screen.getByRole('button').parentElement as Element, 'inset-inline-end')).toContain('--superui-input-end-width');
+    expect(resolve(screen.getByRole('textbox'), 'padding-inline-end')).toContain('--superui-input-end-width');
   });
 });

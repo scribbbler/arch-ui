@@ -25,17 +25,17 @@ describe('PageControl — rendering', () => {
 
   it('applies the base class', () => {
     render(<PageControl {...defaultProps} />);
-    expect(screen.getByRole('tablist')).toHaveClass('arch-page-control');
+    expect(screen.getByRole('tablist')).toHaveClass('superui-page-control');
   });
 
   it('applies a custom className', () => {
     render(<PageControl {...defaultProps} className="my-control" />);
-    expect(screen.getByRole('tablist')).toHaveClass('arch-page-control', 'my-control');
+    expect(screen.getByRole('tablist')).toHaveClass('superui-page-control', 'my-control');
   });
 
-  it('applies sm size class', () => {
-    render(<PageControl {...defaultProps} size="sm" />);
-    expect(screen.getByRole('tablist')).toHaveClass('arch-page-control--sm');
+  it('applies small size class', () => {
+    render(<PageControl {...defaultProps} size="small" />);
+    expect(screen.getByRole('tablist')).toHaveClass('superui-page-control--small');
   });
 });
 
@@ -59,7 +59,7 @@ describe('PageControl — active dot', () => {
   it('applies active class to the current page dot', () => {
     render(<PageControl {...defaultProps} currentPage={1} />);
     const tabs = screen.getAllByRole('tab');
-    expect(tabs[1]).toHaveClass('arch-page-control__dot--active');
+    expect(tabs[1]).toHaveClass('superui-page-control__dot--active');
   });
 
   it('sets tabIndex=0 on active dot and -1 on others', () => {

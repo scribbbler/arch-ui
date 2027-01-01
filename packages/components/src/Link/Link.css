@@ -1,91 +1,117 @@
-/* Link — arch-ui component styles
+/* Link — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-.arch-link {
+.superui-link {
   color: var(--link-color);
   font-size: inherit;
   line-height: inherit;
   text-decoration: underline;
+  text-decoration-thickness: var(--link-underline-width);
   text-underline-position: under;
   cursor: pointer;
   transition: color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-link:hover {
-  color: var(--link-color-hover);
-}
-
-.arch-link:visited {
+/* These are equally strong, so the order decides: a visited link still reacts. */
+.superui-link:visited {
   color: var(--link-color-visited);
 }
 
-.arch-link:active {
+.superui-link:hover {
+  color: var(--link-color-hover);
+}
+
+.superui-link:active {
   color: var(--link-color-active);
 }
 
-.arch-link:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-1);
+.superui-link:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
   text-decoration: none;
-  border-radius: var(--radius-xs);
+  border-radius: var(--radius-component-small);
+}
+
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-link:not(.superui-link--animate-underline)) {
+  text-decoration: underline;
+  text-decoration-thickness: var(--link-underline-width);
+}
+
+a:hover:not(html):where(.superui-link--animate-underline) {
+  text-decoration: none;
 }
 
 /* Default variant */
-.arch-link--default {
+.superui-link--default {
   --link-color: var(--color-text-link);
   --link-color-hover: var(--color-text-link-hover);
   --link-color-visited: var(--color-text-link-visited);
-  --link-color-active: var(--color-text-link-hover);
+  --link-color-active: var(--color-accent-text-active);
 }
 
 /* Subtle variant */
-.arch-link--subtle {
+.superui-link--subtle {
   --link-color: var(--color-text-subtle);
   --link-color-hover: var(--color-text-link-hover);
   --link-color-visited: var(--color-text-link-visited);
-  --link-color-active: var(--color-text-link-hover);
+  --link-color-active: var(--color-accent-text-active);
 }
 
 /* Inverse variant */
-.arch-link--inverse {
+.superui-link--inverse {
   --link-color: var(--color-text-inverse);
   --link-color-hover: var(--color-text-inverse);
   --link-color-visited: var(--color-text-inverse);
   --link-color-active: var(--color-text-inverse);
 }
 
-.arch-link--inverse:visited {
-  color: var(--color-text-inverse);
-}
-
-/* Animated underline variant */
-.arch-link--animate-underline {
+/* Animated underline. The line is a background, because an underline can't grow. */
+.superui-link--animate-underline {
   text-decoration: none;
-  position: relative;
-  will-change: background-size;
+  background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
-  background-size: 0% 100%, 100% 100%;
+  background-position: left bottom;
+  background-size: 0% var(--link-underline-width);
   transition:
     background-size var(--motion-semantic-duration-slower) var(--motion-semantic-easing-default),
     color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-.arch-link--animate-underline:hover {
-  background-size: 100% 100%, 100% 100%;
+.superui-link--animate-underline:dir(rtl) {
+  background-position: right bottom;
+}
+
+.superui-link--animate-underline:hover {
+  background-size: 100% var(--link-underline-width);
+}
+
+/* Without a mouse the line would never appear. */
+@media (hover: none) {
+  .superui-link--animate-underline {
+    background-size: 100% var(--link-underline-width);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-link,
-  .arch-link--animate-underline {
+  .superui-link,
+  .superui-link--animate-underline {
     transition: none;
   }
 }
 
+@media (forced-colors: active) {
+  .superui-link--animate-underline {
+    background-image: none;
+    text-decoration: underline;
+  }
+}
+
 /* External indicator */
-.arch-link__external-icon {
+.superui-link__external-icon {
   display: inline-block;
-  margin-inline-start: var(--spacing-4);
+  margin-inline-start: var(--spacing-component-xsmall);
   vertical-align: middle;
-  width: 0.85em;
-  height: 0.85em;
+  width: var(--size-text-height);
+  height: var(--size-text-height);
 }

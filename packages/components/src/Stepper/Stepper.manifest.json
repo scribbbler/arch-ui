@@ -5,30 +5,45 @@
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter/Space on buttons"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter/Space on buttons",
+      "ArrowUp",
+      "ArrowDown",
+      "PageUp",
+      "PageDown",
+      "Home",
+      "End",
+      "Escape (with isEditable)"
+    ],
     "ariaAttributes": [
       "aria-label (on container)",
       "aria-label (on buttons)",
-      "aria-live (on value display)"
+      "aria-live (on value display)",
+      "aria-valuenow, aria-valuemin, aria-valuemax, aria-valuetext, aria-invalid (with isEditable)",
+      "aria-describedby"
     ],
     "notes": [
-      "Container has role='group' with aria-label='Stepper'.",
       "Minus button is disabled when value <= min, plus button is disabled when value >= max.",
       "Value display uses aria-live='polite' so screen readers announce changes.",
       "Each button has a descriptive aria-label ('Decrease value', 'Increase value').",
-      "Focus indicator uses box-shadow with var(--color-border-focus) via the Button component."
+      "The focus ring uses var(--color-border-focus) and sits inside the outline, so it is never cut off.",
+      "The container has role='group'. Name it with aria-label or aria-labelledby.",
+      "With isEditable, the value is a field with role='spinbutton'. When a number is changed to fit, screen readers hear why.",
+      "In a FormControl, it takes the label, the messages and every state. Its own props win."
     ]
   },
   "props": {
     "value": {
       "type": "number",
-      "required": true,
-      "description": "Current numeric value."
+      "description": "Current numeric value.",
+      "default": "undefined"
     },
     "onChange": {
       "type": "(value: number) => void",
-      "required": true,
-      "description": "Called when the value changes."
+      "description": "Called when the value changes.",
+      "default": "undefined"
     },
     "min": {
       "type": "number",
@@ -46,52 +61,98 @@
       "description": "Step increment/decrement amount."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "default",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Size variant controlling height and font size."
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": "false",
+      "description": "As wide as the space around it, with the number in the middle. Without it, the stepper is as wide as its content."
     },
     "disabled": {
       "type": "boolean",
       "default": false,
       "description": "Disables both increment and decrement buttons."
     },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the number, but nobody can change it."
+    },
+    "isEditable": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets people type a number between the buttons. A number that is too high or too low becomes the nearest one that is allowed."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "How the value is written, such as \"1 h 30 min\" for 90. While people type, they see the number."
+    },
+    "labels": {
+      "type": "Partial<StepperLabels>",
+      "description": "Replaces the built-in words: group, decrease, increase, value, tooLow, tooHigh."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "What the number is for, such as \"Copies\"."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outer wrapper."
+    },
+    "defaultValue": {
+      "type": "number",
+      "default": "min",
+      "description": "The value at the start, for a stepper that keeps its own."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the number, also with formatValue."
     }
   },
   "usage": {
     "do": [
       "Use for numeric values that change in fixed increments (quantity selectors, settings).",
       "Provide min and max constraints when the value has logical bounds.",
-      "Use a visible label adjacent to the Stepper to clarify what the value represents."
+      "Put it in a FormControl, so the visible label names it.",
+      "Turn on isEditable when people may want a number far from the start."
     ],
     "dont": [
-      "Do not use for free-form numeric input — use Input with type='number' instead.",
       "Do not use for very large ranges — consider Slider for continuous ranges.",
       "Do not omit a label — if a visible label is not possible, provide aria-label on the container."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-border-default",
+    "border-width-control",
+    "border-width-focus",
+    "border-width-strong",
+    "color-border-focus",
+    "color-field-border-danger",
+    "color-field-border-typing",
+    "color-field-text-disabled",
     "color-text-default",
-    "border-width-default",
-    "radius-component-md",
-    "spacing-28",
-    "spacing-36",
-    "spacing-40",
-    "spacing-48",
-    "spacing-56",
-    "spacing-64",
-    "typography-scale-paragraph-xsmall-font-size",
-    "typography-scale-paragraph-xsmall-line-height",
-    "typography-scale-paragraph-small-font-size",
-    "typography-scale-paragraph-small-line-height",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-slot-large",
+    "size-slot-medium",
+    "size-slot-small",
+    "size-slot-xsmall",
+    "spacing-component-small",
+    "stepper-border",
+    "stepper-radius",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
     "typography-scale-paragraph-medium-font-size",
     "typography-scale-paragraph-medium-line-height",
-    "typography-scale-paragraph-large-font-size",
-    "typography-scale-paragraph-large-line-height"
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

@@ -1,0 +1,56 @@
+{
+  "name": "Announcer",
+  "version": "1.0.0",
+  "description": "Says a short update to people who use a screen reader, from anywhere in an app, when something changes that they can't see. Shows nothing on screen. Call the announce function; there is no element to render.",
+  "category": "utility",
+  "status": "stable",
+  "anatomy": {
+    "description": "Two hidden regions at the end of the page, or inside the open modal dialog. They are added when they are first needed.",
+    "parts": [
+      { "name": "polite region", "description": "Waits until the screen reader has finished speaking.", "required": true },
+      { "name": "urgent region", "description": "Interrupts what the screen reader is saying.", "required": true }
+    ]
+  },
+  "accessibility": {
+    "ariaAttributes": ["aria-live"],
+    "notes": [
+      "Follows WCAG 4.1.3 Status Messages: the update is spoken without moving focus.",
+      "Messages in the same region are spoken in the order they were sent. The same message twice is spoken twice.",
+      "While a modal dialog is open, screen readers may ignore the rest of the page, so the message goes inside the dialog.",
+      "A message stays in the page for 5 seconds, then it is removed, so nobody finds old updates while reading the page.",
+      "Announce only what people can't tell another way. Text that is already in a role=\"status\" or role=\"alert\" element is spoken by itself."
+    ]
+  },
+  "props": {
+    "message": {
+      "type": "string",
+      "required": true,
+      "description": "First argument of announce. What to say, in the language of the page. Empty text does nothing."
+    },
+    "isUrgent": {
+      "type": "boolean",
+      "default": "false",
+      "description": "In the second argument of announce, an object. Interrupts what is being said. Only for problems people must know about now."
+    }
+  },
+  "usage": {
+    "do": [
+      "Announce results that show up away from where people are, such as '2 files added' or 'Moved to place 3'.",
+      "Call useAnnouncer in a component that announces, so the regions are ready before its first message.",
+      "Keep a message to one short sentence."
+    ],
+    "doNot": [
+      "Do not announce what focus already says, such as the name of the button that was just pressed.",
+      "Do not use it instead of a visible message. Everyone needs to know that a save failed.",
+      "Do not announce every step of something that changes all the time, such as each percent of an upload.",
+      "Do not make a message urgent only because it matters. Urgent messages cut off what people are listening to."
+    ]
+  },
+  "examples": [
+    { "title": "From anywhere", "code": "announce('2 files added')" },
+    { "title": "In a component", "code": "const announce = useAnnouncer();\nannounce('Moved to place 3');" },
+    { "title": "Urgent", "code": "announce('Connection lost. Your changes are not saved.', { isUrgent: true })" }
+  ],
+  "relatedComponents": ["VisuallyHidden", "Toast", "Snackbar", "Alert"],
+  "tokens": ["border-width-default"]
+}

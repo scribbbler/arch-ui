@@ -1,0 +1,12 @@
+{
+  "system-banner": {
+    "padding-x": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "padding-y": {
+      "$value": "{spacing.container.padding-small}",
+      "$type": "dimension"
+    }
+  }
+}

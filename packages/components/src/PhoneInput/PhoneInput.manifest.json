@@ -1,28 +1,56 @@
 {
   "name": "PhoneInput",
   "version": "1.0.0",
-  "description": "A phone number input with a country code selector button. Displays the dial code for common countries and accepts digits-only input with inputMode='tel'.",
+  "description": "A phone number input with a country code button. The button shows the dial code and opens a list of 243 countries and territories to search by name or dial code. The number accepts digits only, with inputMode='tel'.",
   "status": "stable",
   "accessibility": {
     "role": "group",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter",
+      "Space",
+      "ArrowDown",
+      "ArrowUp",
+      "Home",
+      "End",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-invalid",
-      "aria-disabled"
+      "aria-disabled",
+      "aria-haspopup",
+      "aria-expanded",
+      "aria-controls",
+      "aria-autocomplete",
+      "aria-activedescendant",
+      "aria-selected"
     ],
     "notes": [
       "The container has role='group' with aria-label='Phone number input'.",
       "The phone input has aria-label='Phone number' for screen readers.",
-      "The country button has an aria-label describing the selected country and dial code.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset."
+      "The country button has an aria-label describing the selected country and dial code. It opens a dialog with a search field (role='combobox') and a list (role='listbox').",
+      "Enter, Space, ArrowDown or ArrowUp on the country button opens the menu on the chosen country, with focus in the search field. Typing searches by any part of the name, by a two-letter code or a short name such as UK, or by the start of the dial code. For a dial code, the chosen country comes first, then the main country for that code.",
+      "In the menu, ArrowUp, ArrowDown, Home and End move through the countries and Enter chooses one. Focus stays in the search field, which points to the country with aria-activedescendant.",
+      "Choosing a country, or Escape, closes the menu and returns focus to the country button. Escape doesn't close a dialog around the field. Tab closes the menu and goes to the number, Shift+Tab to the country button.",
+      "When nothing matches, a message says so and is announced with role='status'.",
+      "The menu shows above everything else, so a Dialog, Drawer, Modal or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. Browsers without CSS anchor positioning keep it inside the element around the field.",
+      "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit. The country code button shows the same ring.",
+      "Inside a FormControl, the label names the number field and the group, and the messages describe it.",
+      "With one country in countries, the dial code is only text in front of the number. The button is disabled and has no arrow."
     ]
   },
   "props": {
     "value": {
       "type": "string",
+      "default": "undefined",
+      "description": "Phone number value (digits only). Leave it out to let the field keep the number itself. Going back to undefined clears the field."
+    },
+    "defaultValue": {
+      "type": "string",
       "default": "''",
-      "description": "Phone number value (digits only)."
+      "description": "The number to start with, when you don't pass value."
     },
     "onChange": {
       "type": "(value: string) => void",
@@ -31,13 +59,18 @@
     },
     "country": {
       "type": "string",
-      "default": "'US'",
-      "description": "ISO 2-letter country code. Determines the dial code shown."
+      "default": "undefined",
+      "description": "ISO 2-letter country code. Determines the dial code shown. Leave it out to let the field keep the country itself. Going back to undefined shows defaultCountry."
+    },
+    "defaultCountry": {
+      "type": "string",
+      "default": "'US', or the first of countries",
+      "description": "The country to start with, when you don't pass country."
     },
     "onCountryChange": {
       "type": "(country: string) => void",
       "default": "undefined",
-      "description": "Called when the country code changes."
+      "description": "Called with the ISO 2-letter code when someone chooses another country. The number stays."
     },
     "disabled": {
       "type": "boolean",
@@ -45,8 +78,8 @@
       "description": "Disables both the country button and the phone input."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "'default'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
       "description": "Controls the input height, padding, and font size."
     },
     "error": {
@@ -57,7 +90,7 @@
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "placeholder": {
       "type": "string",
@@ -68,13 +101,85 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outer wrapper div."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "labels": {
+      "type": "Partial<PhoneInputLabels>",
+      "default": "DEFAULT_LABELS",
+      "description": "Words to translate or change: countryMenu, searchCountries, countryList, noCountries, countryCode, phoneNumber, phoneNumberInput."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Makes the number and the country read-only. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the number as required. Also inherited from FormControl."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the number field. Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "Phone number",
+      "description": "Names the number field when there is no visible label."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of a text that names the number field."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains the number field."
+    },
+    "locale": {
+      "type": "string",
+      "default": "The lang of the page, or 'en-US'",
+      "description": "The language of the country names, such as 'fr'. The names come from the browser. A search also finds the English name."
+    },
+    "countries": {
+      "type": "string[]",
+      "default": "undefined",
+      "description": "Only these countries, as ISO 2-letter codes, in the order of their names. With one, there is nothing to open."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the number in a form. Sends the digits, without the country."
+    },
+    "countryName": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the country in a form. Sends its ISO 2-letter code, such as US."
     }
   },
   "usage": {
     "do": [
       "Use with a FormLabel to provide an accessible name for the group.",
       "Use the onChange callback to receive digits-only values.",
-      "Pair with onCountryChange to allow users to switch country codes."
+      "When you pass country, also pass onCountryChange and update country. Without it the chosen country doesn't change."
     ],
     "dont": [
       "Do not use inline styles to adjust appearance — add a token and use var(--token-name) in the CSS.",
@@ -82,28 +187,73 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-disabled",
+    "border-width-control",
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
+    "color-background-hover",
+    "color-background-selected",
     "color-border-default",
+    "color-border-floating",
     "color-border-focus",
-    "color-border-danger",
-    "color-border-success",
-    "color-border-strong",
-    "color-border-disabled",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-disabled",
+    "color-icon-success",
+    "color-surface-overlay",
     "color-text-default",
-    "color-text-placeholder",
-    "color-text-disabled",
-    "radius-none",
-    "radius-component-md",
-    "spacing-6",
-    "spacing-8",
-    "spacing-12",
-    "spacing-14",
-    "spacing-16",
-    "spacing-28",
-    "spacing-36",
-    "spacing-48",
-    "spacing-56",
-    "border-width-default"
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "phone-input-max-height",
+    "radius-component-large",
+    "radius-component-medium",
+    "shadow-component-large",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-emphasis",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-icon-xlarge",
+    "size-slot-large",
+    "size-slot-medium",
+    "size-slot-small",
+    "size-slot-xlarge",
+    "size-target-minimum",
+    "spacing-component-large",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-field-icon-gap",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "z-semantic-dropdown",
+    "z-semantic-raised"
   ]
 }

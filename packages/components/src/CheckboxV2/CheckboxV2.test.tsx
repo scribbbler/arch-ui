@@ -24,12 +24,12 @@ describe('CheckboxV2 — rendering', () => {
 
   it('does not render description when not provided', () => {
     const { container } = render(<CheckboxV2 label="Accept" />);
-    expect(container.querySelector('.arch-checkbox-v2__description')).not.toBeInTheDocument();
+    expect(container.querySelector('.superui-checkbox-v2__description')).not.toBeInTheDocument();
   });
 
   it('applies a custom className', () => {
     const { container } = render(<CheckboxV2 label="Accept" className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-checkbox-v2', 'custom');
+    expect(container.firstChild).toHaveClass('superui-checkbox-v2', 'custom');
   });
 
   it('forwards a ref to the input element', () => {
@@ -55,7 +55,7 @@ describe('CheckboxV2 — states', () => {
 
   it('applies checked class when checked', () => {
     const { container } = render(<CheckboxV2 label="Accept" checked />);
-    expect(container.firstChild).toHaveClass('arch-checkbox-v2--checked');
+    expect(container.firstChild).toHaveClass('superui-checkbox-v2--checked');
   });
 
   it('sets aria-checked="mixed" when indeterminate', () => {
@@ -65,7 +65,7 @@ describe('CheckboxV2 — states', () => {
 
   it('applies indeterminate class', () => {
     const { container } = render(<CheckboxV2 label="Accept" indeterminate />);
-    expect(container.firstChild).toHaveClass('arch-checkbox-v2--indeterminate');
+    expect(container.firstChild).toHaveClass('superui-checkbox-v2--indeterminate');
   });
 
   it('disables the checkbox when disabled is true', () => {
@@ -75,12 +75,12 @@ describe('CheckboxV2 — states', () => {
 
   it('applies disabled class when disabled', () => {
     const { container } = render(<CheckboxV2 label="Accept" disabled />);
-    expect(container.firstChild).toHaveClass('arch-checkbox-v2--disabled');
+    expect(container.firstChild).toHaveClass('superui-checkbox-v2--disabled');
   });
 
   it('applies error class when error is true', () => {
     const { container } = render(<CheckboxV2 label="Accept" error />);
-    expect(container.firstChild).toHaveClass('arch-checkbox-v2--error');
+    expect(container.firstChild).toHaveClass('superui-checkbox-v2--error');
   });
 
   it('sets aria-invalid when error is true', () => {

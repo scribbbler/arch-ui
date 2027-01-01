@@ -1,6 +1,6 @@
 {
   "name": "Paragraph",
-  "description": "Body text for content paragraphs, descriptions, and long-form reading. Regular weight by default. Optimized for readability.",
+  "description": "Body text for content paragraphs, descriptions, and long-form reading. Regular weight. Optimized for readability.",
   "category": "typography",
   "status": "stable",
   "version": "0.1.0",
@@ -11,11 +11,11 @@
       "required": false,
       "default": "medium"
     },
-    "weight": {
-      "type": "'regular' | 'medium'",
-      "description": "Font weight. Default: 'regular'.",
+    "isMono": {
+      "type": "boolean",
+      "description": "Makes every letter and digit equally wide, so amounts line up under each other.",
       "required": false,
-      "default": "regular"
+      "default": false
     },
     "color": {
       "type": "string",
@@ -35,37 +35,42 @@
       "required": false,
       "default": "p"
     },
-    "children": { "type": "React.ReactNode", "required": true }
+    "children": {
+      "type": "React.ReactNode",
+      "required": true
+    }
   },
   "usage": {
     "do": [
       "Use Paragraph for body text, descriptions, and content blocks",
       "Use size='small' for secondary text and captions",
-      "Use color='color-text-subtle' for secondary content"
+      "Use color='color-text-subtle' for secondary content",
+      "Use isMono for amounts, times and codes that people compare in a column."
     ],
     "doNot": [
       "Do not use Paragraph for UI labels — use Label",
       "Do not use Paragraph for headings — use Heading or Display"
     ]
   },
-  "tokens": {
-    "used": [
-      "typography-scale-paragraph-large-font-size",
-      "typography-scale-paragraph-large-line-height",
-      "typography-scale-paragraph-large-letter-spacing",
-      "typography-scale-paragraph-medium-font-size",
-      "typography-scale-paragraph-medium-line-height",
-      "typography-scale-paragraph-medium-letter-spacing",
-      "typography-scale-paragraph-small-font-size",
-      "typography-scale-paragraph-small-line-height",
-      "typography-scale-paragraph-small-letter-spacing",
-      "typography-scale-paragraph-xsmall-font-size",
-      "typography-scale-paragraph-xsmall-line-height",
-      "typography-scale-paragraph-xsmall-letter-spacing",
-      "typography-weight-regular",
-      "typography-weight-medium",
-      "color-text-default",
-      "typography-family-sans"
-    ]
-  }
+  "tokens": [
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-large-letter-spacing",
+    "typography-scale-paragraph-large-font-weight",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-medium-letter-spacing",
+    "typography-scale-paragraph-medium-font-weight",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-small-letter-spacing",
+    "typography-scale-paragraph-small-font-weight",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "typography-scale-paragraph-xsmall-letter-spacing",
+    "typography-scale-paragraph-xsmall-font-weight",
+    "color-text-default",
+    "typography-family-body",
+    "typography-family-code"
+  ]
 }

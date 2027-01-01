@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Toast, ToastProvider, useToast } from '@arch-ui/components';
+import { Button, Toast, ToastProvider, useToast } from '@superuikit/components';
 
 /* --- Standalone Toast stories --- */
 
@@ -33,6 +33,10 @@ export const Danger: Story = {
   args: { variant: 'danger', title: 'Upload failed', description: 'File size exceeds the limit.' },
 };
 
+export const NoIcon: Story = {
+  args: { variant: 'success', title: 'Saved', description: 'This toast has its icon hidden.', icon: null },
+};
+
 export const TitleOnly: Story = {
   args: { variant: 'success', title: 'Copied to clipboard' },
 };
@@ -43,21 +47,21 @@ function ToastTriggerDemo() {
   const { toast } = useToast();
   return (
     <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-      <button type="button" onClick={() => toast({ title: 'Default toast', variant: 'default' })}>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Default toast', variant: 'default' })}>
         Default
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Success', description: 'Operation completed.', variant: 'success' })}>
+      </Button>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Success', description: 'Operation completed.', variant: 'success' })}>
         Success
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Warning', description: 'Check your input.', variant: 'warning' })}>
+      </Button>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Warning', description: 'Check your input.', variant: 'warning' })}>
         Warning
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Error', description: 'Something went wrong.', variant: 'danger' })}>
+      </Button>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Error', description: 'Something went wrong.', variant: 'danger' })}>
         Danger
-      </button>
-      <button type="button" onClick={() => toast({ title: 'Persistent', description: 'This will not auto-dismiss.', duration: 0 })}>
+      </Button>
+      <Button kind="secondary" size="small" onClick={() => toast({ title: 'Persistent', description: 'This will not auto-dismiss.', duration: 0 })}>
         Persistent
-      </button>
+      </Button>
     </div>
   );
 }
@@ -85,4 +89,18 @@ export const Accessibility: Story = {
     description: 'Danger toasts use role="alert" with aria-live="assertive". Others use role="status" with aria-live="polite". aria-atomic="true" ensures full announcement. The dismiss button is focusable via Tab.',
     duration: 0,
   },
+};
+
+function SavingDemo() {
+  const { toast } = useToast();
+  const save = () => {
+    const saving = toast({ title: 'Saving', isLoading: true });
+    setTimeout(() => saving.update({ title: 'Saved', variant: 'success', isLoading: false }), 1500);
+  };
+  return <Button kind="secondary" size="small" onClick={save}>Save</Button>;
+}
+
+export const SavingToSaved: Story = {
+  args: { title: 'Saving', onClose: () => {} },
+  render: () => <ToastProvider><SavingDemo /></ToastProvider>,
 };

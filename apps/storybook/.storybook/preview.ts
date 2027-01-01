@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Preview } from '@storybook/react';
 import '../../../packages/tokens/build/css/tokens.css';
+import './inter.css';
 import './overrides.css';
 
 const preview: Preview = {
@@ -13,6 +14,34 @@ const preview: Preview = {
         items: [
           { value: 'light', title: 'Light', icon: 'sun' },
           { value: 'dark', title: 'Dark', icon: 'moon' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    accent: {
+      description: 'Accent color',
+      toolbar: {
+        title: 'Accent',
+        icon: 'paintbrush',
+        items: [
+          { value: 'black', title: 'Black accent' },
+          { value: 'blue', title: 'Blue accent' },
+          { value: 'purple', title: 'Purple accent' },
+          { value: 'magenta', title: 'Magenta accent' },
+          { value: 'teal', title: 'Teal accent' },
+          { value: 'green', title: 'Green accent' },
+        ],
+        dynamicTitle: true,
+      },
+    },
+    density: {
+      description: 'Density',
+      toolbar: {
+        title: 'Density',
+        icon: 'component',
+        items: [
+          { value: 'comfortable', title: 'Comfortable' },
+          { value: 'compact', title: 'Compact' },
         ],
         dynamicTitle: true,
       },
@@ -44,6 +73,8 @@ const preview: Preview = {
   },
   initialGlobals: {
     theme: 'light',
+    accent: 'black',
+    density: 'comfortable',
     direction: 'ltr',
     reducedMotion: 'no-preference',
   },
@@ -53,7 +84,9 @@ const preview: Preview = {
       const direction = context.globals.direction || 'ltr';
       const reducedMotion = context.globals.reducedMotion || 'no-preference';
 
-      document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : '');
+      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-accent', context.globals.accent || 'black');
+      document.documentElement.setAttribute('data-density', context.globals.density || 'comfortable');
       document.documentElement.dir = direction;
       document.documentElement.classList.toggle('reduce-motion', reducedMotion === 'reduce');
       document.body.style.backgroundColor = 'var(--color-background-default)';
@@ -61,7 +94,7 @@ const preview: Preview = {
 
       return React.createElement(
         'div',
-        { className: 'arch-storybook-container' },
+        { className: 'superui-storybook-container' },
         Story()
       );
     },

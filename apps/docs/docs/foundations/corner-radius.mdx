@@ -1,248 +1,139 @@
 ---
 sidebar_label: Corner radius
-title: Corner radius
-description: Arch UI allows for rounded corners to a variety of components. For simple reference, the metric values for corner radius are 16, 12, 8, and 4. These radius metrics are dependent on the size of the component that it is applied to.
-eyebrow: Styles
-status: Draft
+title: "Corner radius"
+description: "Round corners make components look soft and easy to press. Bigger ones get rounder corners."
+instead: "Looking for the line around something? Go to [Border](/foundations/border)."
+keywords: [rounded corners, border radius, round, pill, square, shape]
+eyebrow: "Styles"
+status: "Draft"
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import Preview from '@site/src/components/PreviewCard';
-import { Card, CardBody } from '../../../../packages/components/src/Card';
-import { Banner } from '../../../../packages/components/src/Banner';
-import { Heading } from '../../../../packages/components/src/Heading';
-import { Paragraph } from '../../../../packages/components/src/Paragraph';
-import { Label } from '../../../../packages/components/src/Label';
 import PageHeader from '@site/src/components/PageHeader';
+import { Corners, RoundAndSquare } from '@site/src/samples/corner-radius';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', height: '360px', display: 'flex', justifyContent: 'center', gap: '24px', alignItems: 'center'}}>
-  <div style={{width: '120px', height: '120px', background: '#fff', borderRadius: '16px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
-  <div style={{width: '100px', height: '100px', background: '#fff', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
-  <div style={{width: '80px', height: '80px', background: '#fff', borderRadius: '8px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
-  <div style={{width: '60px', height: '60px', background: '#fff', borderRadius: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.08)'}} />
-</div>
+<Corners />
 
 **Common alternative names**
 
-Border radius, bevel, rounded corners
-
----
+Border radius, rounded corners, roundness
 
 ## Usage
 
-### Radius values
+You rarely choose a corner yourself. Every component already has the right one.
 
-The footprint of a component determines its radius values. Larger components that contain other components can have a greater corner radius. Each Arch UI component comes with the appropriate corner radius already applied. This guide provides insight into how radius values are applied in the Arch UI library.
+### Customization
 
-| Corner radius value | Used for |
-|---|---|
-| 16px | Large container components like sheets and dialogs |
-| 12px (default) | Medium components like cards, snack bars, banners |
-| 8px | Medium or small components that often live inside others, like buttons or nested components |
-| 4px | Small components like tags |
+Corners say something about your product. Round feels friendly, and straight feels strict. Change them in one place.
 
-#### 16px
+<RoundAndSquare />
 
-A 16px corner radius is used on large vessel-like containers, such as sheets and dialogs.
+People's pictures stay round in this example, because only the first three corners changed.
 
-<Preview.Grid columns={1}>
-  <Preview.Card bare>
-    <div style={{position: 'relative', display: 'flex', justifyContent: 'center', padding: '24px 0'}}>
-      {/* Annotation: "16 corner radius" label + line + red circle marker */}
-      <div style={{position: 'absolute', top: '12px', left: 'calc(50% - 168px)', display: 'flex', alignItems: 'center', color: '#DE1135', fontFamily: "'Menlo', 'Monaco', 'Courier New', monospace", fontSize: '13px', whiteSpace: 'nowrap', pointerEvents: 'none'}}>
-        <span>16 corner radius</span>
-        <span style={{display: 'inline-block', width: '56px', height: '1px', background: '#DE1135', margin: '0 8px'}} />
-        <span style={{display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', fontSize: '12px', fontWeight: 500}}>16</span>
-      </div>
-      {/* Sheet */}
-      <div style={{background: '#fff', borderRadius: '16px', width: '340px', boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)', overflow: 'hidden'}}>
-        <div style={{width: '40px', height: '4px', background: '#D6D6D6', borderRadius: '2px', margin: '12px auto 8px'}} />
-        <div style={{fontSize: '18px', fontWeight: 700, textAlign: 'center', padding: '16px 24px 20px'}}>My commute preference</div>
-        <div style={{height: '1px', background: '#E8E8E8'}} />
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px'}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: '16px'}}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 5.5c1.09 0 2-.91 2-2s-.91-2-2-2-2 .91-2 2 .91 2 2 2zm-3.6 13.9l1-4.4 2.1 2v6h2v-7.5l-2.1-2 .6-3c1.3 1.5 3.3 2.5 5.5 2.5v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7-1.6 8.1-4.9-1-.4 2 7 1.4z"/></svg>
-            <span style={{fontSize: '16px'}}>Walk to pickup</span>
-          </div>
-          <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          </div>
-        </div>
-        <div style={{height: '1px', background: '#E8E8E8', margin: '0 24px'}} />
-        <div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '18px 24px'}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: '16px'}}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20.5A3.5 3.5 0 0 1 1.5 17 3.5 3.5 0 0 1 5 13.5 3.5 3.5 0 0 1 8.5 17 3.5 3.5 0 0 1 5 20.5M5 12a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5m14.8-2H19V8.2h-3.2l-1.94-3.27c-.29-.5-.86-.83-1.46-.83-.47 0-.9.19-1.2.5L7.5 8.29c-.31.31-.5.71-.5 1.21 0 .63.33 1.16.85 1.47L11.2 13v5H13v-6.5l-2.25-1.65 2.32-2.35L14.8 10M19 20.5a3.5 3.5 0 0 1-3.5-3.5 3.5 3.5 0 0 1 3.5-3.5 3.5 3.5 0 0 1 3.5 3.5 3.5 3.5 0 0 1-3.5 3.5m0-8.5a5 5 0 0 0-5 5 5 5 0 0 0 5 5 5 5 0 0 0 5-5 5 5 0 0 0-5-5z"/></svg>
-            <span style={{fontSize: '16px'}}>Bike rack</span>
-          </div>
-          <div style={{width: '22px', height: '22px', background: '#000', borderRadius: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          </div>
-        </div>
-        <div style={{padding: '20px 24px 16px'}}>
-          <div style={{background: '#000', color: '#fff', borderRadius: '8px', padding: '18px', textAlign: 'center', fontSize: '16px', fontWeight: 600}}>Save</div>
-        </div>
-        <div style={{width: '120px', height: '4px', background: '#000', borderRadius: '2px', margin: '0 auto 14px'}} />
-      </div>
-    </div>
-  </Preview.Card>
-</Preview.Grid>
+## Scale
 
-#### 12px
+| Size | When to use |
+|------|-------------|
+| **Small** | Small things, like a checkbox or a tag |
+| **Medium** | Things people press or fill in, like buttons and fields. Not sure which to pick? Start here. |
+| **Large** | Things that hold other things, like cards and dialogs |
+| **Full** | Round things, like a person's picture or a count |
 
-The number used most of the time for corner radii is 12px. Medium-sized components like cards, message cards, snack bars, and banners default to this value.
+## Best practices
 
-<Preview.Grid columns={1}>
-  <Preview.Card bare>
-    <div style={{position: 'relative', padding: '48px 24px 24px'}}>
-      {/* Annotation label + vertical drop line */}
-      <div style={{position: 'absolute', top: '12px', left: '32px', color: '#DE1135', fontFamily: "'Menlo', 'Monaco', 'Courier New', monospace", fontSize: '13px', whiteSpace: 'nowrap', pointerEvents: 'none'}}>
-        12 corner radius
-      </div>
-      <div style={{position: 'absolute', top: '30px', left: '72px', width: '1px', height: '34px', background: '#DE1135', pointerEvents: 'none'}} />
-      {/* Two-column demo: pink card on the left, stacked banners on the right */}
-      <div style={{display: 'flex', gap: '24px', justifyContent: 'center', flexWrap: 'wrap', alignItems: 'flex-start'}}>
-        {/* Pink rose card */}
-        <div style={{position: 'relative', width: '340px', minHeight: '200px', background: '#FCE6E0', borderRadius: '12px', padding: '28px', overflow: 'hidden'}}>
-          <span style={{position: 'absolute', top: '-14px', left: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>12</span>
-          <div style={{fontSize: '24px', fontWeight: 700, marginBottom: '8px'}}>Heading</div>
-          <div style={{fontSize: '14px', color: '#555', marginBottom: '20px', maxWidth: '200px', lineHeight: 1.4}}>Consilio difficultates superare potest esse, immo</div>
-          <div style={{display: 'inline-block', background: '#fff', borderRadius: '9999px', padding: '8px 22px', fontSize: '14px', fontWeight: 500}}>Label</div>
-          <div style={{position: 'absolute', right: '-10px', bottom: '-20px', fontSize: '160px', lineHeight: 1, pointerEvents: 'none'}} aria-hidden="true">🌹</div>
-        </div>
-        {/* Right column: two stacked banners */}
-        <div style={{display: 'flex', flexDirection: 'column', gap: '14px', width: '340px'}}>
-          {/* Blue info banner */}
-          <div style={{position: 'relative', background: '#266EF1', color: '#fff', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'flex-start', gap: '14px'}}>
-            <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>12</span>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style={{flexShrink: 0, marginTop: '1px'}}><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-            <div style={{flex: 1, fontSize: '14px', lineHeight: 1.5}}>Message that takes 2 lines to explain and goes on</div>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style={{flexShrink: 0, marginTop: '2px'}}><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-          </div>
-          {/* Dark snack bar */}
-          <div style={{position: 'relative', background: '#282828', color: '#fff', borderRadius: '12px', padding: '18px 20px', fontSize: '14px'}}>
-            <span style={{position: 'absolute', top: '-14px', right: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>12</span>
-            A thing happened
-          </div>
-        </div>
-      </div>
-    </div>
-  </Preview.Card>
-</Preview.Grid>
+- **Go one step smaller inside.** Something in a card gets a smaller corner than the card.
+- **Cut the corners of a photo that fills a card.** Our card does this for you.
 
-#### 8px
+## Accessibility
 
-An 8px radius is used for elements often nested inside others, like buttons.
-
-<Preview.Grid columns={1}>
-  <Preview.Card bare>
-    <div style={{position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '48px 24px', minHeight: '140px'}}>
-      {/* Annotation label + horizontal line */}
-      <div style={{position: 'absolute', top: '50%', left: 'calc(50% - 260px)', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', color: '#DE1135', fontFamily: "'Menlo', 'Monaco', 'Courier New', monospace", fontSize: '13px', whiteSpace: 'nowrap', pointerEvents: 'none'}}>
-        <span>8 corner radius</span>
-        <span style={{display: 'inline-block', width: '56px', height: '1px', background: '#DE1135', margin: '0 10px'}} />
-      </div>
-      {/* Black Label button */}
-      <div style={{position: 'relative', background: '#000', color: '#fff', borderRadius: '8px', padding: '22px 96px', fontSize: '18px', fontWeight: 600}}>
-        <span style={{position: 'absolute', top: '-14px', left: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>8</span>
-        Label
-      </div>
-    </div>
-  </Preview.Card>
-</Preview.Grid>
-
-#### 4px
-
-A 4px radius is used on small components like tags and badges.
-
-<Preview.Grid columns={1}>
-  <Preview.Card bare>
-    <div style={{position: 'relative', display: 'flex', justifyContent: 'center', alignItems: 'center', padding: '48px 24px', minHeight: '140px'}}>
-      {/* Annotation label + horizontal line */}
-      <div style={{position: 'absolute', top: '50%', left: 'calc(50% - 240px)', transform: 'translateY(-50%)', display: 'flex', alignItems: 'center', color: '#DE1135', fontFamily: "'Menlo', 'Monaco', 'Courier New', monospace", fontSize: '13px', whiteSpace: 'nowrap', pointerEvents: 'none'}}>
-        <span>4 corner radius</span>
-        <span style={{display: 'inline-block', width: '56px', height: '1px', background: '#DE1135', margin: '0 10px'}} />
-      </div>
-      {/* Row of tags */}
-      <div style={{display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center'}}>
-        <div style={{position: 'relative', background: '#F3F3F3', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>
-          <span style={{position: 'absolute', top: '-14px', left: '-14px', width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #DE1135', background: 'rgba(222, 17, 53, 0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#DE1135', fontFamily: "'Menlo', monospace", fontSize: '11px'}}>4</span>
-          20-25 min
-        </div>
-        <div style={{background: '#F3F3F3', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>4.4 (104)</div>
-        <div style={{background: '#F3F3F3', borderRadius: '4px', padding: '8px 14px', fontSize: '13px', fontWeight: 500}}>$0 fee</div>
-      </div>
-    </div>
-  </Preview.Card>
-</Preview.Grid>
-
-##### Nested components
-
-For components with a default corner radius of 12px, their corner radius can be set to 8px when nested inside another component. This subtly creates balance with the parent component.
-
-<Preview.Grid columns={2}>
-  <Preview.Card label="Default 12px corner radius" description="A standalone card keeps its default 12px radius.">
-    <Card style={{width: '240px'}}>
-      <CardBody>
-        <Label size="small" style={{color: '#727272', marginBottom: '8px', display: 'block'}}>Documents</Label>
-        <div style={{marginBottom: '12px'}}>
-          <Banner variant="warning">You have 2 expiring documents</Banner>
-        </div>
-        <Heading level={6} size="xsmall" style={{margin: '0 0 4px'}}>Drivers License</Heading>
-        <Paragraph size="small" style={{color: '#727272', margin: 0}}>
-          Expires 8/12/2025
-        </Paragraph>
-      </CardBody>
-    </Card>
-  </Preview.Card>
-  <Preview.Card label="Nested 8px corner radius" description="When nested inside a parent, the inner card steps down to 8px.">
-    <Card style={{width: '240px'}}>
-      <CardBody>
-        <Heading level={6} size="small" style={{margin: '0 0 4px'}}>Vehicle Insurance</Heading>
-        <Paragraph size="small" style={{color: '#727272', margin: '0 0 12px'}}>
-          Progressive gold plan
-        </Paragraph>
-        <Banner variant="warning">Expired. Update your plan to drive</Banner>
-      </CardBody>
-    </Card>
-  </Preview.Card>
-</Preview.Grid>
+A corner has no meaning for people who don't see it. Never use a different shape as the only sign.
 
 </TabItem>
 <TabItem value="tokens" label="Tokens">
 
-<h2>Primitives</h2>
+## Semantic tokens
 
-| Name / Value | CSS variable | Resolved |
-|---|---|---|
-| 0 (none) | `--radius-none` | 0px |
-| 2 (xs) | `--radius-xs` | 2px |
-| 4 (sm) | `--radius-sm` | 4px |
-| 8 (md) | `--radius-md` | 8px |
-| 12 (lg) | `--radius-lg` | 12px |
-| 16 (xl) | `--radius-xl` | 16px |
-| 24 (2xl) | `--radius-2xl` | 24px |
-| 9999 (full) | `--radius-full` | 9999px |
+<TokenTable
+  tokens={{
+    'radius-component-small': 'Checkbox, small buttons, tag, tabs, skeleton',
+    'radius-component-medium': 'Button, fields, alert, toast, tooltip, large tags, table',
+    'radius-component-large': 'Card, menu, popover, dialog, modal, sheet, tile, file upload',
+    'radius-component-full': 'Avatar, badge, radio, toggle, progress bar',
+  }}
+/>
 
-<h2>Semantic</h2>
+## Component tokens
 
-| CSS variable | Alias | Resolved |
-|---|---|---|
-| `--radius-component-sm` | `--radius-sm` | 4px |
-| `--radius-component-md` | `--radius-md` | 8px |
-| `--radius-component-lg` | `--radius-lg` | 12px |
-| `--radius-component-full` | `--radius-full` | 9999px |
+Most components also have a token of their own. Set it to change one kind of component. Here are a few, and each component page has its own under Code.
+
+<TokenTable
+  tokens={{
+    'button-radius': 'Button',
+    'tag-radius': 'Tag',
+    'card-radius': 'Card',
+    'dialog-radius': 'Dialog',
+    'avatar-radius': 'Avatar',
+  }}
+/>
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { AppProvider, Button, createTheme } from '@superuikit/components';
+
+const rounder = createTheme({
+  name: 'Rounder',
+  colorScheme: 'light',
+  overrides: {
+    'radius-component-small': '8px',
+    'radius-component-medium': '12px',
+    'radius-component-large': '20px',
+  },
+});
+
+export function App() {
+  return (
+    <AppProvider theme={rounder}>
+      <Button>Add to calendar</Button>
+    </AppProvider>
+  );
+}
+```
+
+### Rules
+
+- Use `radius-component-*`. Never use a primitive step such as `radius-xlarge` in your own components.
+- Use `overrides` to set each corner. `baseRadius` gives small and medium the same one, and leaves large as it is.
+- Always write a unit, also for zero: `0px`.
+
+## Known limits
+
+- `Box` takes one corner for all four sides.
+- Corners don't change with the density or the screen size.
 
 </TabItem>
 <TabItem value="changelog" label="Status & changelog">
 
-Status & changelog coming soon.
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="radius-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
 
 </TabItem>
 </Tabs>

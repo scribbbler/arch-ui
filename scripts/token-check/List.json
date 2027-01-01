@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "List.css | .superui-list-item__text-placeholder .superui-list-item__description-placeholder | inline-size | raw share | 60%": "Shorter than the line above it, so the two look like text.",
+    "List.css | .superui-list-heading__start | min-inline-size | raw share | 40%": "Long words at the end take at most 60% of the row, so the heading always has room."
+  }
+}

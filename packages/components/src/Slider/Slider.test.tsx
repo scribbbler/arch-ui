@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Slider } from './Slider';
 
@@ -19,9 +19,9 @@ describe('Slider — rendering', () => {
     expect(input).toHaveAttribute('type', 'range');
   });
 
-  it('applies the arch-slider class', () => {
+  it('applies the superui-slider class', () => {
     render(<Slider aria-label="Volume" />);
-    expect(screen.getByRole('slider')).toHaveClass('arch-slider');
+    expect(screen.getByRole('slider')).toHaveClass('superui-slider');
   });
 
   it('applies custom className to the wrapper div', () => {
@@ -40,6 +40,54 @@ describe('Slider — rendering', () => {
 });
 
 /* ─── Value, min, max, step ──────────────────────────────────────────────────── */
+
+describe('Slider — fill', () => {
+  const progress = () => Number(screen.getByRole('slider').style.getPropertyValue('--superui-slider-progress'));
+
+  it.each([
+    ['the value', { value: 25 }, 0.25],
+    ['the default value', { defaultValue: 40 }, 0.4],
+    ['the middle when there is no value', {}, 0.5],
+    ['the range', { value: 3, min: 1, max: 5 }, 0.5],
+    ['the nearest step', { value: 30, step: 50 }, 0.5],
+    ['steps with decimals', { value: 0.3, max: 1, step: 0.1 }, 0.3],
+    ['the start when the value is too low', { value: -5 }, 0],
+    ['the end when the value is too high', { value: 500 }, 1],
+  ])('follows %s', (_name, props, expected) => {
+    render(<Slider aria-label="Volume" onChange={() => {}} {...props} />);
+    expect(progress()).toBeCloseTo(expected);
+  });
+
+  it('follows the handle when the parent does not control the value', () => {
+    render(<Slider aria-label="Volume" defaultValue={10} />);
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '80' } });
+    expect(progress()).toBeCloseTo(0.8);
+  });
+
+  it('stays put when the parent keeps the old value', () => {
+    render(<Slider aria-label="Volume" value={10} onChange={() => {}} />);
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '80' } });
+    expect(progress()).toBeCloseTo(0.1);
+  });
+
+  it('goes back when its form is reset', async () => {
+    const { container } = render(
+      <form>
+        <Slider aria-label="Volume" defaultValue={10} />
+      </form>
+    );
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '80' } });
+    container.querySelector('form')?.reset();
+    await waitFor(() => expect(progress()).toBeCloseTo(0.1));
+  });
+
+  it('keeps a style passed by the parent', () => {
+    const style = { opacity: 0.5 };
+    render(<Slider aria-label="Volume" value={25} onChange={() => {}} style={style} />);
+    expect(screen.getByRole('slider').style.opacity).toBe('0.5');
+    expect(progress()).toBeCloseTo(0.25);
+  });
+});
 
 describe('Slider — value and range props', () => {
   it('sets default min=0 when not provided', () => {
@@ -101,9 +149,9 @@ describe('Slider — disabled state', () => {
     expect(screen.getByRole('slider')).toHaveAttribute('aria-disabled', 'true');
   });
 
-  it('applies arch-slider--disabled class when disabled', () => {
+  it('applies superui-slider--disabled class when disabled', () => {
     render(<Slider aria-label="Volume" disabled />);
-    expect(screen.getByRole('slider')).toHaveClass('arch-slider--disabled');
+    expect(screen.getByRole('slider')).toHaveClass('superui-slider--disabled');
   });
 });
 

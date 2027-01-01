@@ -7,17 +7,25 @@
     "FormControl",
     "FormLabel",
     "FormHelperText",
-    "FormErrorMessage"
+    "FormErrorMessage",
+    "FormSuccessMessage",
+    "FormCounter",
+    "FieldGroup"
   ],
   "accessibility": {
     "notes": [
       "FormControl generates a stable id via useId when none is provided; all child components derive their own ids from this root id.",
       "FormLabel renders a <label> with htmlFor pointing to the root id, creating a native accessible name relationship.",
       "FormHelperText renders with id='{id}-helper'; inputs should include this in aria-describedby.",
-      "FormErrorMessage renders with id='{id}-error' and role='alert'; only mounts when invalid is true so the alert fires at the right moment.",
+      "FormErrorMessage renders with id='{id}-error' and role='alert'; only mounts when invalid is true so the alert fires at the right moment. It starts with a warning triangle, which screen readers skip.",
       "aria-required is reflected by the Input when required=true is set on the FormControl.",
       "aria-invalid is reflected by the Input when invalid=true is set on the FormControl.",
-      "aria-disabled is reflected by the Input when disabled=true is set on the FormControl."
+      "aria-disabled is reflected by the Input when disabled=true is set on the FormControl.",
+      "Input, Textarea, Select, Combobox, Slider, RangeSlider, PhoneInput, PaymentCard, PinCode, FileUpload and Toggle take their id, name, description and state from it. A field's own prop wins.",
+      "Checkbox, CheckboxV2, Radio, RadioV2 and their groups take only disabled and invalid from it, because they have a label of their own.",
+      "FormSuccessMessage is announced when it appears, but not when the page starts with it.",
+      "FormCounter describes the field. It is announced only near the limit, one second after the last letter.",
+      "In a FieldGroup, FormLabel names the field that has no aria-label, and the group."
     ]
   },
   "props": {
@@ -50,6 +58,25 @@
         "type": "string",
         "default": "undefined",
         "description": "Additional CSS class names to apply to the wrapper div."
+      },
+      "readOnly": {
+        "type": "boolean",
+        "default": false,
+        "description": "People can read, focus and copy the field, but not change it. The label says so in words."
+      },
+      "optional": {
+        "type": "boolean",
+        "default": false,
+        "description": "Adds \"(optional)\" to the label. Ignored when required."
+      },
+      "positive": {
+        "type": "boolean",
+        "default": false,
+        "description": "What was typed is right. Shows FormSuccessMessage and a green outline. invalid wins."
+      },
+      "labels": {
+        "type": "Partial<FormControlLabels>",
+        "description": "The words optional and readOnly add to the label."
       }
     },
     "FormLabel": {
@@ -61,6 +88,10 @@
         "type": "string",
         "default": "undefined",
         "description": "Additional CSS class names."
+      },
+      "endContent": {
+        "type": "ReactNode",
+        "description": "Shown at the other end of the line, such as a FormCounter or a link. Not part of the name of the field."
       }
     },
     "FormHelperText": {
@@ -84,35 +115,115 @@
         "default": "undefined",
         "description": "Additional CSS class names."
       }
+    },
+    "FormSuccessMessage": {
+      "children": {
+        "type": "ReactNode",
+        "description": "Shown only when the FormControl is positive."
+      },
+      "className": {
+        "type": "string",
+        "default": "undefined",
+        "description": "Additional CSS class names."
+      }
+    },
+    "FormCounter": {
+      "count": {
+        "type": "number",
+        "description": "How many characters there are now.",
+        "required": true
+      },
+      "max": {
+        "type": "number",
+        "description": "How many fit. People can type more.",
+        "required": true
+      },
+      "announceFrom": {
+        "type": "number",
+        "default": "a tenth of max",
+        "description": "How many may be left before a screen reader says the number."
+      },
+      "labels": {
+        "type": "Partial<FormCounterLabels>",
+        "description": "left(count) and over(count), for people who use a screen reader."
+      },
+      "className": {
+        "type": "string",
+        "default": "undefined",
+        "description": "Additional CSS class names."
+      }
+    },
+    "FieldGroup": {
+      "children": {
+        "type": "ReactNode",
+        "description": "Input, Select, Combobox, PaymentCard fields and Button, in a row."
+      },
+      "aria-label": {
+        "type": "string",
+        "description": "Names the group when there is no FormLabel."
+      },
+      "className": {
+        "type": "string",
+        "default": "undefined",
+        "description": "Additional CSS class names."
+      }
     }
   },
   "context": {
     "id": "string — the root field id",
     "required": "boolean",
     "disabled": "boolean",
-    "invalid": "boolean"
+    "invalid": "boolean",
+    "readOnly": "boolean",
+    "optional": "boolean",
+    "positive": "boolean",
+    "messageIds": "string[] — ids of messages that a field adds to its description",
+    "hasLabel": "boolean — whether there is a FormLabel, with the id {id}-label"
   },
   "usage": {
     "do": [
       "Always place FormLabel as a direct or nested child of FormControl so it picks up the correct id.",
       "Use FormHelperText for persistent guidance and FormErrorMessage for validation feedback — not both with overlapping content.",
       "Supply a meaningful id prop when server-rendering to avoid hydration mismatches from auto-generated ids.",
-      "Keep FormErrorMessage content concise and actionable."
+      "Keep FormErrorMessage content concise and actionable.",
+      "Mark the smaller number of fields: required ones, or optional ones. Not both.",
+      "In a FieldGroup, give every field an aria-label except the main one.",
+      "Set invalid too when FormCounter is over the limit, with a message that says what to do."
     ],
     "dont": [
       "Do not use FormLabel outside a FormControl — it will have no htmlFor target.",
       "Do not render FormErrorMessage when the form has not yet been submitted or touched, to avoid prematurely alarming users.",
-      "Do not nest FormControl instances — context will be overwritten by the innermost provider."
+      "Do not nest FormControl instances — context will be overwritten by the innermost provider.",
+      "Do not put maxLength on a field with a FormCounter. It cuts off pasted text without a word."
     ]
   },
   "tokens": [
-    "color-text-default",
-    "color-text-subtle",
+    "border-width-control",
+    "color-field-border",
+    "color-field-label",
     "color-text-danger",
     "color-text-disabled",
-    "typography-scale-text-sm-font-size",
-    "typography-scale-text-sm-line-height",
-    "typography-weight-medium",
-    "spacing-component-xs"
+    "color-text-subtle",
+    "color-text-success",
+    "form-control-gap",
+    "form-control-label-gap",
+    "form-control-label-weight",
+    "radius-component-medium",
+    "size-icon-small",
+    "size-target-minimum",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "spacing-field-label-gap",
+    "spacing-field-message-gap",
+    "typography-emphasis-regular",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-base",
+    "z-semantic-raised"
   ]
 }

@@ -1,95 +1,91 @@
-/* Toast — arch-ui component styles
+/* Toast — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Container (portal region) ─────────────────────────────────────────────── */
 
-.arch-toast-container {
+.superui-toast-container {
   position: fixed;
   z-index: var(--z-semantic-toast);
   display: flex;
   pointer-events: none;
   inset-inline: 0;
-  margin-block: var(--spacing-8);
-  margin-inline: var(--spacing-16);
+  margin-block: var(--spacing-component-small);
+  margin-inline: var(--spacing-component-large);
 }
 
 /* ─── Position variants ──────────────────────────────────────────────────────── */
 
-.arch-toast-container--top-left {
+.superui-toast-container--top-left {
   inset-block-start: 0;
   align-items: flex-start;
   justify-content: flex-start;
   flex-direction: column;
 }
 
-.arch-toast-container--top-center {
+.superui-toast-container--top-center {
   inset-block-start: 0;
   align-items: center;
   justify-content: flex-start;
   flex-direction: column;
 }
 
-.arch-toast-container--top-right {
+.superui-toast-container--top-right {
   inset-block-start: 0;
   align-items: flex-end;
   justify-content: flex-start;
   flex-direction: column;
 }
 
-.arch-toast-container--bottom-left {
+.superui-toast-container--bottom-left {
   inset-block-end: 0;
   align-items: flex-start;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-.arch-toast-container--bottom-center {
+.superui-toast-container--bottom-center {
   inset-block-end: 0;
   align-items: center;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-.arch-toast-container--bottom-right {
+.superui-toast-container--bottom-right {
   inset-block-end: 0;
   align-items: flex-end;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-/* ─── Individual Toast ───────────────────────────────────────────────────────── */
+/* ─── Individual Toast ────────────────────────────────────────────────────────── */
 
-.arch-toast {
+.superui-toast {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  padding: var(--spacing-16);
-  background-color: var(--color-surface-raised);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-lg);
-  pointer-events: all;
-  inline-size: 18rem;
-  margin-block: var(--spacing-8);
+  gap: var(--spacing-component-large);
+  box-sizing: border-box;
+  inline-size: var(--toast-width);
+  max-inline-size: 100%;
+  margin-block: var(--spacing-component-small);
+  padding: var(--toast-padding);
+  border-radius: var(--toast-radius);
+  background-color: var(--toast-bg);
+  box-shadow: var(--toast-shadow);
+  color: var(--toast-text);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
-  color: var(--color-text-default);
-  opacity: 0;
-  transition:
-    opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
-    transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
-
-  /* Entry animation */
-  animation: arch-toast-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
+  pointer-events: all;
+  animation: superui-toast-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
 }
 
-.arch-toast--exiting {
-  animation: arch-toast-exit var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
+.superui-toast--exiting {
+  animation: superui-toast-exit var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
 }
 
-@keyframes arch-toast-enter {
+@keyframes superui-toast-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-8));
+    transform: translateY(var(--spacing-component-small));
   }
   to {
     opacity: 1;
@@ -97,110 +93,163 @@
   }
 }
 
-@keyframes arch-toast-exit {
+@keyframes superui-toast-exit {
   from {
     opacity: 1;
     transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(var(--spacing-8));
+    transform: translateY(var(--spacing-component-small));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-toast {
+  .superui-toast {
     animation: none;
   }
 
-  .arch-toast--exiting {
+  .superui-toast--exiting {
     animation: none;
     opacity: 0;
   }
 }
 
-/* ─── Body ───────────────────────────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
-.arch-toast__body {
-  flex: 1;
-  min-inline-size: 0;
-}
-
-.arch-toast__title {
-  display: block;
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-weight-semibold);
-  color: var(--color-text-default);
-}
-
-.arch-toast__description {
-  display: block;
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-subtle);
-  margin-block-start: var(--spacing-4);
-}
-
-/* ─── Close button ───────────────────────────────────────────────────────────── */
-
-.arch-toast__close {
+/* The hidden character makes this as tall as a line of text, so the icon sits in
+   the middle of the first line. */
+.superui-toast__icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
-  color: var(--color-text-subtle);
   flex-shrink: 0;
-  inline-size: var(--spacing-16);
 }
 
-.arch-toast__close:hover {
+.superui-toast__icon::before {
+  content: '\200b';
+}
+
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-toast__status-icon {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+/* ─── Body ────────────────────────────────────────────────────────────────────── */
+
+.superui-toast__body {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-toast__title {
+  display: block;
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-toast__description {
+  display: block;
+  margin-block-start: var(--spacing-component-xsmall);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+/* ─── Close button ────────────────────────────────────────────────────────────── */
+
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-toast .superui-toast__close.superui-toast__close {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+.superui-toast .superui-toast__close {
+  flex-shrink: 0;
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+}
+
+/* A larger area to press than the button you see. It ends before anything beside it. */
+.superui-toast .superui-toast__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  transform: translate(-50%, -50%);
+}
+
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-toast .superui-toast__close:hover {
+    background-color: var(--color-background-active);
+  }
+}
+
+.superui-toast .superui-toast__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* The default toast is dark on a light page and light on a dark one, so the usual hover
+   layers would not show. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-toast--default .superui-toast__close:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-toast--default .superui-toast__close:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on both backgrounds. */
+.superui-toast--default .superui-toast__close:focus-visible {
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
+}
+
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
+
+.superui-toast--success {
+  background-color: var(--color-feedback-success-bg);
   color: var(--color-text-default);
 }
 
-.arch-toast__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-toast--success .superui-toast__icon {
+  color: var(--color-icon-success);
 }
 
-/* ─── Variant: info ─────────────────────────────────────────────────────────── */
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
-.arch-toast--info {
-  background-color: var(--color-feedback-info-bg);
-}
-
-.arch-toast--info .arch-toast__title {
-  color: var(--color-feedback-info-text);
-}
-
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
-
-.arch-toast--success {
-  background-color: var(--color-feedback-success-bg);
-}
-
-.arch-toast--success .arch-toast__title {
-  color: var(--color-feedback-success-text);
-}
-
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
-
-.arch-toast--warning {
+.superui-toast--warning {
   background-color: var(--color-feedback-warning-bg);
+  color: var(--color-text-default);
 }
 
-.arch-toast--warning .arch-toast__title {
-  color: var(--color-feedback-warning-text);
+.superui-toast--warning .superui-toast__icon {
+  color: var(--color-icon-warning);
 }
 
-/* ─── Variant: danger ────────────────────────────────────────────────────────── */
+/* ─── Variant: danger ─────────────────────────────────────────────────────────── */
 
-.arch-toast--danger {
+.superui-toast--danger {
   background-color: var(--color-feedback-danger-bg);
+  color: var(--color-text-default);
 }
 
-.arch-toast--danger .arch-toast__title {
-  color: var(--color-feedback-danger-text);
+.superui-toast--danger .superui-toast__icon {
+  color: var(--color-icon-danger);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill and shadow, so the toast needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-toast {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

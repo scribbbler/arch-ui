@@ -1,0 +1,12 @@
+{
+  "allow": {
+    "usePlotSize.ts |  | width | raw size in code | 640": "A server can't measure. The first draw uses the width of a normal column, and the browser measures it right after.",
+    "usePlotSize.ts |  | height | raw size in code | 240": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself.",
+    "usePlotSize.ts |  | fontSize | raw size in code | 12": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself.",
+    "usePlotSize.ts |  | gap | raw size in code | 2": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself.",
+    "usePlotSize.ts |  | barRadius | raw size in code | 4": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself.",
+    "usePlotSize.ts |  | GUESSED_HEIGHTS.small | raw size in code | 160": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself.",
+    "usePlotSize.ts |  | GUESSED_HEIGHTS.medium | raw size in code | 240": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself.",
+    "usePlotSize.ts |  | GUESSED_HEIGHTS.large | raw size in code | 320": "A server can't measure. The first draw uses the value of the token, and the browser reads the token itself."
+  }
+}

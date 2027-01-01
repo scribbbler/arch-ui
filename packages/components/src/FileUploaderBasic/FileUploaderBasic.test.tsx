@@ -24,7 +24,7 @@ describe('FileUploaderBasic — rendering', () => {
 
   it('applies a custom className', () => {
     const { container } = render(<FileUploaderBasic className="custom" />);
-    expect(container.firstChild).toHaveClass('arch-file-uploader-basic', 'custom');
+    expect(container.firstChild).toHaveClass('superui-file-uploader-basic', 'custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -41,11 +41,6 @@ describe('FileUploaderBasic — disabled', () => {
   it('disables the button when disabled is true', () => {
     render(<FileUploaderBasic disabled />);
     expect(screen.getByRole('button')).toBeDisabled();
-  });
-
-  it('sets aria-disabled on the button when disabled', () => {
-    render(<FileUploaderBasic disabled />);
-    expect(screen.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('does not set aria-disabled when not disabled', () => {

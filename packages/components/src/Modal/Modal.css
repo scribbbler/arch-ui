@@ -1,6 +1,6 @@
 /* ─── Modal — wrapper ────────────────────────────────────────────────────────── */
 
-.arch-modal-wrapper {
+.superui-modal-wrapper {
   position: fixed;
   inset: 0;
   z-index: var(--z-semantic-modal);
@@ -9,75 +9,142 @@
   justify-content: center;
 }
 
+/* Lets presses through to the page. */
+.superui-modal-wrapper--beside {
+  pointer-events: none;
+}
+
+.superui-modal-wrapper--beside .superui-modal {
+  pointer-events: auto;
+}
+
+/* ─── Modal — focus trap ─────────────────────────────────────────────────────── */
+
+/* Fills the wrapper, so the panel's size is measured against the screen. */
+.superui-modal__trap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* A corner. On a phone the panel is as wide as the window anyway. */
+.superui-modal__trap.superui-modal__trap--top-start {
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.superui-modal__trap.superui-modal__trap--top-end {
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+
+.superui-modal__trap.superui-modal__trap--bottom-start {
+  align-items: flex-end;
+  justify-content: flex-start;
+}
+
+.superui-modal__trap.superui-modal__trap--bottom-end {
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+/* The trap has focus when nothing inside can take it. Outline the panel then,
+   not the whole window. */
+.superui-modal__trap:focus-visible {
+  outline: none;
+}
+
 /* ─── Modal — backdrop ──────────────────────────────────────────────────────── */
 
-.arch-modal-backdrop {
+.superui-modal-backdrop {
   position: fixed;
   inset: 0;
   background-color: var(--color-background-overlay);
   -webkit-tap-highlight-color: transparent;
   user-select: none;
-  opacity: 0;
   transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-modal-backdrop--visible {
-  opacity: 1;
+/* One rule, not a hidden one and a visible one. A minifier can change their order. */
+.superui-modal-backdrop:not(.superui-modal-backdrop--visible) {
+  opacity: 0;
 }
 
 /* ─── Modal — panel ──────────────────────────────────────────────────────────── */
 
-.arch-modal {
+.superui-modal {
   position: relative;
   z-index: var(--z-semantic-modal);
-  background-color: var(--color-background-default);
-  border-radius: var(--radius-component-lg);
-  margin: var(--spacing-16);
+  background-color: var(--modal-bg);
+  border-radius: var(--modal-radius);
+  box-shadow: var(--modal-shadow);
+  margin: var(--spacing-component-large);
   inline-size: 100%;
+  max-block-size: calc(100% - 2 * var(--spacing-component-large));
+  overflow-y: auto; /* For content that isn't directly in a ModalBody */
   display: flex;
   flex-direction: column;
   outline: none;
   user-select: text;
-  opacity: 0;
-  transform: translateY(var(--spacing-20));
   transition:
     opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter),
     transform var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
 }
 
-.arch-modal--visible {
-  opacity: 1;
-  transform: translateY(0);
+.superui-modal:not(.superui-modal--visible) {
+  opacity: 0;
+  transform: translateY(var(--spacing-component-xlarge));
 }
 
-.arch-modal:focus {
+.superui-modal:focus {
   outline: none;
 }
 
-.arch-modal:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-modal:focus-visible,
+.superui-modal__trap:focus-visible > .superui-modal {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* A full screen reaches the edge of the window, so its ring is inside. It lies on top, because the
+   footer would cover an outline. */
+.superui-modal.superui-modal--full:focus-visible,
+.superui-modal__trap:focus-visible > .superui-modal.superui-modal--full {
+  outline: none;
+}
+
+.superui-modal__trap:has(> .superui-modal--full:focus-visible)::after,
+.superui-modal__trap:focus-visible:has(> .superui-modal--full)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-semantic-modal);
+  border: var(--border-width-focus) solid var(--color-border-focus);
+  pointer-events: none;
 }
 
 /* ─── Modal — sizes ──────────────────────────────────────────────────────────── */
 
-.arch-modal--sm  { max-inline-size: 24rem; }
-.arch-modal--md  { max-inline-size: 36rem; }
-.arch-modal--lg  { max-inline-size: 48rem; }
-.arch-modal--xl  { max-inline-size: 64rem; }
-.arch-modal--full {
+.superui-modal--small  { max-inline-size: var(--modal-width-small); }
+.superui-modal--medium  { max-inline-size: var(--modal-width-medium); }
+.superui-modal--large  { max-inline-size: var(--modal-width-large); }
+.superui-modal--xlarge  { max-inline-size: var(--modal-width-xlarge); }
+.superui-modal--full {
   max-inline-size: 100%;
+  max-block-size: 100%;
   block-size: 100%;
-  align-self: stretch;
+  margin: 0;
   border-radius: 0;
 }
 
 /* ─── Modal — enter animation ────────────────────────────────────────────────── */
 
-@keyframes arch-modal-enter {
+@keyframes superui-modal-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-20));
+    transform: translateY(var(--spacing-component-xlarge));
   }
   to {
     opacity: 1;
@@ -85,39 +152,41 @@
   }
 }
 
-.arch-modal--animate {
-  animation: arch-modal-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
+.superui-modal--animate {
+  animation: superui-modal-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-modal--animate {
+  .superui-modal--animate {
     animation: none;
   }
 
-  .arch-modal {
+  .superui-modal {
     transition: none;
   }
 
-  .arch-modal-backdrop {
+  .superui-modal-backdrop {
     transition: none;
   }
 }
 
 /* ─── Modal — header ─────────────────────────────────────────────────────────── */
 
-.arch-modal__header {
+.superui-modal__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-block-start: var(--spacing-28);
-  padding-block-end: var(--spacing-16);
-  padding-inline-start: var(--spacing-24);
-  padding-inline-end: var(--spacing-28);
+  padding-block-start: var(--modal-padding);
+  padding-inline-start: var(--modal-padding);
+  /* Room for the close button, so a long title does not run under it. */
+  padding-inline-end: calc(var(--size-control-small) + var(--spacing-component-large) + var(--spacing-component-small));
   flex-shrink: 0;
   color: var(--color-text-default);
 }
 
-.arch-modal__title {
+.superui-modal__title {
+  overflow-wrap: anywhere;
+  font-family: var(--typography-family-heading);
   font-size: var(--typography-scale-heading-small-font-size);
   font-weight: var(--typography-scale-heading-small-font-weight);
   line-height: var(--typography-scale-heading-small-line-height);
@@ -125,57 +194,103 @@
   margin: 0;
 }
 
-.arch-modal__close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  inset-block-start: var(--spacing-12);
-  inset-inline-end: var(--spacing-12);
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  padding: 0;
-  background: transparent;
-  border: var(--border-width-default) solid transparent;
-  border-radius: var(--radius-component-sm);
-  color: var(--color-text-subtle);
-  cursor: pointer;
-  line-height: 1;
-  transition: color var(--motion-semantic-duration-normal);
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-modal .superui-modal__close.superui-modal__close {
+  inline-size: var(--size-control-small);
+  block-size: var(--size-control-small);
 }
 
-.arch-modal__close:hover {
+.superui-modal .superui-modal__close {
+  position: absolute;
+  /* Level with the first line of the title, with its cross on the edge of the text. */
+  inset-block-start: calc(var(--spacing-component-xlarge) - var(--spacing-inline-xsmall));
+  inset-inline-end: var(--spacing-component-large);
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
+  border-radius: var(--radius-component-medium);
   color: var(--color-text-default);
 }
 
-.arch-modal__close:focus-visible {
-  outline: 2px solid var(--color-border-focus);
-  outline-offset: 2px;
+/* A larger area to press than the button you see. It ends before anything beside it. */
+.superui-modal .superui-modal__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  transform: translate(-50%, -50%);
+}
+
+.superui-modal .superui-modal__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-modal__close-icon {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
 /* ─── Modal — body ───────────────────────────────────────────────────────────── */
 
-.arch-modal__body {
-  padding-block-start: var(--spacing-16);
-  padding-block-end: var(--spacing-20);
-  padding-inline: var(--spacing-24);
+.superui-modal__body {
+  padding-block-start: var(--spacing-component-large);
+  padding-block-end: var(--modal-padding);
+  padding-inline: var(--modal-padding);
   overflow-y: auto;
   flex: 1;
-  color: var(--color-text-subtle);
+  color: var(--color-text-default);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
+.superui-modal__body:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-modal__header + .superui-modal__body {
+  padding-block-start: var(--spacing-component-small);
+}
+
 /* ─── Modal — footer ─────────────────────────────────────────────────────────── */
 
-.arch-modal__footer {
+.superui-modal__footer {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: var(--spacing-12);
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-24);
+  gap: var(--spacing-control-gap);
+  padding-block: var(--spacing-component-large) var(--modal-padding);
+  padding-inline: var(--modal-padding);
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+/* On a full screen the main action stays in reach, also when a form holds the body and the
+   footer together and scrolls as one. */
+.superui-modal--full .superui-modal__footer {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--z-semantic-raised);
+  padding-block-end: max(var(--modal-padding), env(safe-area-inset-bottom));
+  background-color: var(--modal-bg);
+}
+
+.superui-modal__body:has(+ .superui-modal__footer) {
+  padding-block-end: var(--spacing-component-small);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the shadow, so the edge of the panel needs a line. */
+
+@media (forced-colors: active) {
+  /* A full screen has no edge to show. As weak as before, so the focus ring still wins. */
+  .superui-modal:where(:not(.superui-modal--full)),
+  .superui-modal:where(:not(.superui-modal--full)):focus:not(:focus-visible) {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

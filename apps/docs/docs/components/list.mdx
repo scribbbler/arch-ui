@@ -1,421 +1,302 @@
 ---
 sidebar_label: List
 title: "List"
-description: "A semantic list component for rendering structured rows of content with support for headings, descriptions, and artwork."
-eyebrow: "CONTENT DISPLAY"
-status: "Draft"
+description: "A list shows things of the same kind, one under the other."
+keywords: [rows, bullets, numbered list, description list]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { List, ListItem, ListItemLabel } from '../../../../packages/components/src/List';
-import { Avatar } from '../../../../packages/components/src/Avatar';
-import { Badge } from '../../../../packages/components/src/Badge';
-import { Checkbox } from '../../../../packages/components/src/Checkbox';
-import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
-import { Radio } from '../../../../packages/components/src/Radio';
-import { Toggle } from '../../../../packages/components/src/Toggle';
-import { Stepper } from '../../../../packages/components/src/Stepper';
-import { Button } from '../../../../packages/components/src/Button';
-import { StarIcon } from '../../../../packages/icons/src';
-import { ChevronRightIcon } from '../../../../packages/icons/src';
-import { PencilOutlineIcon } from '../../../../packages/icons/src';
-import { DeleteOutlineIcon } from '../../../../packages/icons/src';
+import { List, ListItem, DescriptionList, DescriptionTerm, DescriptionDetail } from '../../../../packages/components/src/List';
+import { Box } from '../../../../packages/components/src/Box';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { LoadingList, Meetings, Order, Recipe } from '@site/src/samples/list';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', background: '#fff', borderRadius: '8px', overflow: 'hidden'}}>
-    <List>
-      <ListItem>
-        <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
-      </ListItem>
-      <ListItem>
-        <ListItemLabel description="Product Designer">Alex Kim</ListItemLabel>
-      </ListItem>
-      <ListItem>
-        <ListItemLabel description="Engineering Manager">Sam Lee</ListItemLabel>
-      </ListItem>
-      <ListItem>
-        <ListItemLabel description="Data Scientist">Pat Chen</ListItemLabel>
-      </ListItem>
-    </List>
-  </div>
-</div>
+<Sample><Meetings /></Sample>
 
 **Common alternative names**
 
-Collection, Item list
-
----
+Rows, bulleted list, numbered list, description list
 
 ## Anatomy
 
-A list item supports a wide range of leading and trailing content configurations. The diagram below shows every possible slot combination available to list items.
+Rows, one under the other. A heading above them is optional.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 24px', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'stretch'}}>
-    <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', paddingTop: '8px'}}>
-      <div style={{fontSize: '14px', fontWeight: 700, color: '#DE1135', marginBottom: '16px', textAlign: 'right', borderBottom: '2px solid #DE1135', paddingBottom: '4px'}}>Leading content</div>
-    </div>
-    <div></div>
-    <div style={{display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', paddingTop: '8px'}}>
-      <div style={{fontSize: '14px', fontWeight: 700, color: '#DE1135', marginBottom: '16px', textAlign: 'left', borderBottom: '2px solid #DE1135', paddingBottom: '4px'}}>Trailing content</div>
-    </div>
-  </div>
-  <div style={{display: 'flex', flexDirection: 'column', gap: '0'}}>
-    {/* Row 1: Avatar + Radio */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Avatar / Image</span>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            artwork={<Avatar name="Label text" size="small" />}
-            artworkSize="small"
-            endEnhancer={
-              <RadioGroup legend="" name="anatomy-radio" value="selected" onChange={() => {}}>
-                <Radio value="selected" />
-              </RadioGroup>
-            }
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Radio</span>
-      </div>
-    </div>
-    {/* Row 2: Badge + Checkbox */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Badge</span>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            artwork={<Badge variant="info" size="sm">3</Badge>}
-            artworkSize="small"
-            endEnhancer={<Checkbox checked onChange={() => {}} aria-label="Select item" />}
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Checkbox</span>
-      </div>
-    </div>
-    {/* Row 3: Large icon + Toggle */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Large icon</span>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            artwork={<StarIcon size={24} />}
-            artworkSize="large"
-            shape="round"
-            endEnhancer={<Toggle checked onChange={() => {}} aria-label="Toggle setting" />}
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Toggle</span>
-      </div>
-    </div>
-    {/* Row 4: Medium icon + Stepper */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Medium icon</span>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            artwork={<StarIcon size={20} />}
-            artworkSize="medium"
-            endEnhancer={<Stepper value={1} onChange={() => {}} min={0} max={10} />}
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Stepper</span>
-      </div>
-    </div>
-    {/* Row 5: Small icon + Icon buttons */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Small icon</span>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            artwork={<StarIcon size={16} />}
-            artworkSize="small"
-            endEnhancer={
-              <div style={{display: 'flex', gap: '4px'}}>
-                <Button kind="tertiary" size="compact" shape="circle" aria-label="Edit"><PencilOutlineIcon size={16} /></Button>
-                <Button kind="tertiary" size="compact" shape="circle" aria-label="Delete"><DeleteOutlineIcon size={16} /></Button>
-              </div>
-            }
-          >
-            <ListItemLabel>Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Icon buttons</span>
-      </div>
-    </div>
-    {/* Row 6: Multi-line text + Text button */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div style={{display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '6px'}}>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700, textAlign: 'right'}}>Up to 3 lines<br/>of text</span>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            endEnhancer={<Button kind="tertiary" size="compact">Button</Button>}
-          >
-            <ListItemLabel description={<>Description line one<br/>Description line two</>}>Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Text button</span>
-      </div>
-    </div>
-    {/* Row 7: No leading + Chevron */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div></div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            endEnhancer={<ChevronRightIcon size={20} />}
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Chevron</span>
-      </div>
-    </div>
-    {/* Row 8: No leading + Text lines */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', borderBottom: '1px solid #E2E2E2', padding: '8px 0'}}>
-      <div></div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            endEnhancer={<div style={{textAlign: 'right'}}><div style={{fontSize: '14px', color: '#282828'}}>Value</div><div style={{fontSize: '12px', color: '#727272'}}>Subtext</div></div>}
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Text lines</span>
-      </div>
-    </div>
-    {/* Row 9: No leading + Badge */}
-    <div style={{display: 'grid', gridTemplateColumns: '120px 1fr 120px', gap: '0', alignItems: 'center', padding: '8px 0'}}>
-      <div></div>
-      <div style={{background: '#fff', borderRadius: '8px', margin: '0 8px', overflow: 'hidden'}}>
-        <List>
-          <ListItem
-            endEnhancer={<Badge variant="info">New</Badge>}
-          >
-            <ListItemLabel description="Description">Label text</ListItemLabel>
-          </ListItem>
-        </List>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '6px'}}>
-        <div style={{width: '12px', borderTop: '1px solid #DE1135'}}></div>
-        <span style={{fontSize: '11px', color: '#DE1135', fontWeight: 700}}>Badge</span>
-      </div>
-    </div>
-  </div>
+### Iconography
+
+Icons are optional, and each row has its own. Give one to all rows or to none.
+
+### Shape
+
+A list has no edge and no corners of its own. Thin lines separate the rows.
+
+## Usage
+
+Rows of the same kind of thing, one under the other. Easy to run your eyes down.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Rows** | <ExamplePicture label="A list with two rows"><List><ListItem>Project review</ListItem><ListItem>Customer call</ListItem></List></ExamplePicture> | Each thing has a name and maybe a picture, a detail or a button. See [List item](/components/list-item). |
+| **Bullets** | <ExamplePicture label="A list with bullets"><Box paddingX="spacing-component-xsmall"><List variant="bullet"><li>Passport</li><li>Tickets</li></List></Box></ExamplePicture> | Short points in a text, in any order. |
+| **Numbers** | <ExamplePicture label="A list with numbers"><Box paddingX="spacing-component-xsmall"><List variant="number"><li>Choose a file</li><li>Press Upload</li></List></Box></ExamplePicture> | The order matters, like steps to follow. |
+| **Names and values** | <ExamplePicture label="A list with names and values"><DescriptionList><DescriptionTerm>Height</DescriptionTerm><DescriptionDetail>12 cm</DescriptionDetail></DescriptionList></ExamplePicture> | Facts about one thing, like size and price. |
+
 </div>
 
-Usage guidelines coming soon.
+### When to use
+
+- You have several things of the same kind, like meetings, files or people.
+- People look for one of them by its name.
+- There is little room, like on a phone.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Compare things in columns | [Table](/components/table) |
+| Look at pictures first | [Cards](/components/card) |
+| Change the order | [Draggable list](/components/draggable-list) |
+
+## Behavior
+
+### States
+
+The states of a row, such as hover and disabled, are on the page of [List item](/components/list-item).
+
+### Loading
+
+Show as many gray rows as you expect. The page then doesn't jump when the real ones arrive.
+
+<Sample><LoadingList /></Sample>
+
+### Width
+
+A list is as wide as the room it gets. Its rows fill it.
+
+### Wrapping and truncation
+
+The heading stays on one line, and is cut off when it is too long. It can also take two lines. Rows grow with their words.
+
+### Empty state
+
+Say why, and what to do next. Use an [Empty state](/components/empty-state) instead of a blank space.
+
+## Best practices
+
+- **Keep the picture, the name and the detail in the same place** in every row.
+
+## Accessibility
+
+Screen readers say how many rows there are, so use a real list and not a stack of boxes. A loading list says "Loading" once.
+
+## Examples
+
+### Narrow
+
+An order on a phone. The rows have what people bought, and the facts stand below.
+
+<Sample isPhone><Order /></Sample>
+
+### Wide
+
+Bullets for what people need, and numbers for what they do.
+
+<Sample><Recipe /></Sample>
+
+## Related components
+
+- [List item](/components/list-item): one row with a picture and a detail
+- [Table](/components/table): rows and columns people read
+- [Draggable list](/components/draggable-list): a list people put in their own order
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The height of a row is on the page of [List item](/components/list-item). A heading is at least 64px high.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Rows: '.superui-list',
+    Bullets: '.superui-list.superui-list--bullet',
+    Numbers: '.superui-list.superui-list--number',
+  }}
+  columns={{
+    'Before the text': 'padding-inline-start ?? None',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Plain list': '.superui-list',
+    'Names and values': '.superui-description-list',
+    Heading: '.superui-list-heading .superui-list-heading__heading',
+    'Line under it': '.superui-list-heading .superui-list-heading__subheading',
+    'Words at the end': '.superui-list-heading .superui-list-heading__end',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height ?? From the page',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color ?? From the page',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Role** | A list, and how many rows it has |
+| **Row** | Its words, and its place in the list |
+| **Heading** | The first row of the list |
+| **Names and values** | The name, then the value |
+| **Loading** | "Loading", once |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Headings
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Give the list a heading** that says what is in it, like "Your orders".
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Items | Your orders |
+
+## Row text
+
+- **Write all rows the same way:** the name first, then the detail.
+
+## Empty lists
+
+- **Say why a list is empty,** and what to do next.
+
+| Instead of | Write |
+|------------|-------|
+| Nothing to display | No orders yet |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+### List
 
-### Basic list
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `variant` | `'bullet' \| 'number' \| 'none'` | `'none'` | List marker style. 'bullet' uses disc markers, 'number' uses decimal markers, 'none' hides markers. |
+| `as` | `'ul' \| 'ol'` | `auto` | Override the root element. Auto-selects ul for bullet/none, ol for number when not specified. |
+| `children` | `ReactNode` |  | List items. Use ListItem sub-component. |
+| `isLoading` | `boolean` | `false` | Shows placeholder rows instead of the content. Screen readers hear "Loading" once. |
+| `loadingRows` | `number` | `3` | How many placeholder rows to show. Match the number of rows you expect. |
+| `labels` | `Partial<ListLabels>` |  | Replaces the built-in word: loading. |
+| `className` | `string` |  | Additional CSS class names. |
 
-```jsx
-import { List, ListItem, ListItemLabel } from '@arch-ui/components';
+### ListHeading
 
-<List>
-  <ListItem>
-    <ListItemLabel description="Software Engineer">Jane Doe</ListItemLabel>
-  </ListItem>
-  <ListItem>
-    <ListItemLabel description="Product Designer">Alex Kim</ListItemLabel>
-  </ListItem>
-</List>
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `heading` | `ReactNode` | Required | The heading. |
+| `subHeading` | `ReactNode` |  | A line under it. |
+| `endEnhancer` | `ReactNode` |  | Something at the end, such as a link to all rows. |
+| `endEnhancerDescription` | `ReactNode` |  | A line under what is at the end. |
+| `maxLines` | `1 \| 2` | `1` | How many lines the heading can take before it is cut. |
+| `className` | `string` |  | Extra class names. |
+
+`DescriptionList`, `DescriptionTerm` and `DescriptionDetail` take `children` and `className`. The props of a row are on [List item](/components/list-item).
+
+## Basic usage
+
+A list of meetings with a heading. Each row opens one.
+
+```tsx
+import '@superuikit/tokens/css';
+import { List, ListHeading, ListItem, ListItemLabel } from '@superuikit/components';
+
+export function Meetings({ meetings, isLoading }: { meetings: { id: string; name: string; time: string }[]; isLoading: boolean }) {
+  return (
+    <List isLoading={isLoading} loadingRows={4}>
+      <ListHeading heading="This week" />
+      {meetings.map((item) => (
+        <ListItem key={item.id} href={`/meetings/${item.id}`}>
+          <ListItemLabel description={item.time}>{item.name}</ListItemLabel>
+        </ListItem>
+      ))}
+    </List>
+  );
+}
 ```
 
----
+### Rules
 
-### With artwork and end enhancer
+- Put `ListItem` and `ListHeading` in a `List`. Bullets and numbers work with `ListItem` and with plain `<li>`. Don't mix the two in one numbered list.
+- Use `variant="number"` only when the order matters.
+- Use `DescriptionList` for names and values.
 
-```jsx
-<List>
-  <ListItem
-    artwork={<Avatar name="Jane Doe" size="small" />}
-    artworkSize="small"
-    endEnhancer={<span>3m ago</span>}
-  >
-    <ListItemLabel description="Sent you a message">Jane Doe</ListItemLabel>
-  </ListItem>
-</List>
-```
+## Variants
 
----
-
-### List variants
-
-Control the list marker style with `variant`.
-
-```jsx
-<List variant="bullet">
-  <li>Unordered item one</li>
-  <li>Unordered item two</li>
-</List>
-
-<List variant="number">
-  <li>First step</li>
-  <li>Second step</li>
-</List>
-
-<List variant="none">
-  <ListItem>No markers</ListItem>
-</List>
-```
-
----
-
-### Section headings
-
-Use ListHeading to label groups within a list.
-
-```jsx
-<List>
-  <ListHeading heading="Team members" subHeading="3 people" />
-  <ListItem><ListItemLabel>Jane</ListItemLabel></ListItem>
-  <ListItem><ListItemLabel>Alex</ListItemLabel></ListItem>
-  <ListItem><ListItemLabel>Sam</ListItemLabel></ListItem>
-</List>
-```
-
----
+| Name | Code |
+|------|------|
+| Rows | Nothing extra, with `ListItem` in it |
+| Bullets | `variant="bullet"`, with `<li>` in it |
+| Numbers | `variant="number"`, with `<li>` in it |
+| Names and values | `DescriptionList` |
 
 ### Description list
 
-For key-value pairs, use the DescriptionList components.
-
-```jsx
-import { DescriptionList, DescriptionTerm, DescriptionDetail } from '@arch-ui/components';
-
+```tsx
 <DescriptionList>
-  <DescriptionTerm>Name</DescriptionTerm>
-  <DescriptionDetail>Jane Doe</DescriptionDetail>
-  <DescriptionTerm>Role</DescriptionTerm>
-  <DescriptionDetail>Engineer</DescriptionDetail>
+  <DescriptionTerm>Height</DescriptionTerm>
+  <DescriptionDetail>12 cm</DescriptionDetail>
 </DescriptionList>
 ```
 
----
+## Accessibility implementation
 
-## Props
+- A `ul` by default, an `ol` with `variant="number"`, a `dl` for `DescriptionList`.
+- While loading, the list has `aria-busy`. Only the first row is read.
+- The list can't take focus. The keys of a row with something to press are on the page of [List item](/components/list-item).
 
-### ListProps
+## Related tokens
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'bullet' \| 'number' \| 'none'` | `'none'` | Visual style of list markers. |
-| `as` | `'ul' \| 'ol'` | auto | Override the rendered element. Auto-selects `<ol>` for `number`, `<ul>` otherwise. |
-| `children` | `ReactNode` | -- | List content. |
-| `className` | `string` | -- | Additional CSS class names. |
+<TokenTable />
 
----
+## Known limits
 
-### ListHeadingProps
+- `ListHeading` is a row with large text, not a heading element. Add a real heading above the list if people should find it by headings.
+- Every row is in the page. For hundreds of rows, load a few at a time.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `heading` | `ReactNode` | **required** | Heading text. |
-| `subHeading` | `ReactNode` | -- | Sub-heading text. |
-| `endEnhancer` | `ReactNode` | -- | Content on the right side. |
-| `endEnhancerDescription` | `ReactNode` | -- | Description below the end enhancer. |
-| `maxLines` | `1 \| 2` | `1` | Max lines for heading text. `1` enables ellipsis truncation. |
-| `className` | `string` | -- | Additional CSS class names. |
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
----
+## Status
 
-## Sub-components
+<ComponentStatus />
 
-List exports several companion components:
+## Changelog
 
-- **ListItem** -- Rich list row with artwork, content, and end enhancer slots. See [List Item](./list-item.mdx).
-- **ListItemLabel** -- Structured content block with primary label and description.
-- **ListHeading** -- Section heading row for grouping items.
-- **DescriptionList / DescriptionTerm / DescriptionDetail** -- Semantic `<dl>` pattern rendered as a two-column grid.
-
----
-
-## Accessibility
-
-- Renders semantic `<ul>` or `<ol>` elements based on the variant.
-- DescriptionList uses a native `<dl>` with `<dt>` and `<dd>` elements for proper semantics.
-- Interactive ListItems receive `role="button"` and keyboard focus support.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

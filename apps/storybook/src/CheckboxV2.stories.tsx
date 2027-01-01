@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { CheckboxV2 } from '@arch-ui/components';
+import { CheckboxV2, Stack } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/CheckboxV2',
@@ -57,4 +57,19 @@ export const Error: Story = {
     label: 'Accept terms',
     error: true,
   },
+};
+
+export const KeepsItsOwnValue: Story = {
+  args: { checked: undefined, defaultChecked: true, label: 'Send me a copy' },
+};
+
+/** Rows without a group and without space. A press on a row always picks that row. */
+export const WithoutSpace: Story = {
+  render: () => (
+    <Stack>
+      <CheckboxV2 label="Email" />
+      <CheckboxV2 label="Phone" />
+      <CheckboxV2 label="Post" />
+    </Stack>
+  ),
 };

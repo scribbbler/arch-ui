@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ButtonTimed } from '@arch-ui/components';
+import { ButtonTimed } from '@superuikit/components';
 
 const meta = {
   title: 'Buttons/ButtonTimed',
@@ -10,7 +10,7 @@ const meta = {
       control: 'select',
       options: ['primary', 'secondary', 'tertiary', 'dangerPrimary', 'dangerSecondary', 'dangerTertiary'],
     },
-    size: { control: 'select', options: ['mini', 'compact', 'default', 'large'] },
+    size: { control: 'select', options: ['xsmall', 'small', 'medium', 'large'] },
     initialTime: { control: 'number' },
     disabled: { control: 'boolean' },
   },
@@ -34,4 +34,12 @@ export const DangerPrimary: Story = {
     onTimeout: () => console.log('Timed out'),
     children: 'Delete',
   },
+};
+
+export const Paused: Story = {
+  args: { initialTime: 30, isPaused: true, onTimeout: () => undefined, children: 'Hold my seat' },
+};
+
+export const MoreTime: Story = {
+  args: { initialTime: 20, moreTime: 30, onTimeout: () => undefined, children: 'Confirm my seat' },
 };

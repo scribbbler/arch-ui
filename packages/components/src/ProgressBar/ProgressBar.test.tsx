@@ -12,9 +12,9 @@ describe('ProgressBar — rendering', () => {
     expect(screen.getByRole('progressbar')).toBeInTheDocument();
   });
 
-  it('applies the arch-progressbar base class', () => {
+  it('applies the superui-progressbar base class', () => {
     render(<ProgressBar label="Progress" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar');
   });
 
   it('applies a custom className', () => {
@@ -30,13 +30,27 @@ describe('ProgressBar — rendering', () => {
   });
 });
 
+describe('ProgressBar — name', () => {
+  it('takes aria-label as its name, and label wins', () => {
+    const { rerender } = render(<ProgressBar aria-label="Upload" />);
+    expect(screen.getByRole('progressbar', { name: 'Upload' })).toBeInTheDocument();
+    rerender(<ProgressBar aria-label="Upload" label="Photos" />);
+    expect(screen.getByRole('progressbar', { name: 'Photos' })).toBeInTheDocument();
+  });
+
+  it('can take its name from a visible heading', () => {
+    render(<><h2 id="title">Storage</h2><ProgressBar aria-labelledby="title" /></>);
+    expect(screen.getByRole('progressbar', { name: 'Storage' })).not.toHaveAttribute('aria-label');
+  });
+});
+
 /* ─── Value and width ────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — value', () => {
-  it('sets --arch-progress-value CSS custom property from value prop', () => {
+  it('sets --superui-progress-value CSS custom property from value prop', () => {
     render(<ProgressBar value={60} label="Progress" />);
     const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveStyle({ '--arch-progress-value': '60%' });
+    expect(bar).toHaveStyle({ '--superui-progress-value': '60%' });
   });
 
   it('sets aria-valuenow to the provided value', () => {
@@ -63,14 +77,14 @@ describe('ProgressBar — value', () => {
 /* ─── Indeterminate ──────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — indeterminate', () => {
-  it('applies arch-progressbar--indeterminate class when indeterminate=true', () => {
+  it('applies superui-progressbar--indeterminate class when indeterminate=true', () => {
     render(<ProgressBar indeterminate label="Loading" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar--indeterminate');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar--indeterminate');
   });
 
   it('does NOT apply indeterminate class when indeterminate=false', () => {
     render(<ProgressBar label="Progress" />);
-    expect(screen.getByRole('progressbar')).not.toHaveClass('arch-progressbar--indeterminate');
+    expect(screen.getByRole('progressbar')).not.toHaveClass('superui-progressbar--indeterminate');
   });
 
   it('omits aria-valuenow when indeterminate=true', () => {
@@ -82,14 +96,14 @@ describe('ProgressBar — indeterminate', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('ProgressBar — sizes', () => {
-  it('applies arch-progressbar--md class by default', () => {
+  it('applies superui-progressbar--medium class by default', () => {
     render(<ProgressBar label="Progress" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar--md');
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar--medium');
   });
 
-  it('applies arch-progressbar--sm class when size="sm"', () => {
-    render(<ProgressBar size="sm" label="Progress" />);
-    expect(screen.getByRole('progressbar')).toHaveClass('arch-progressbar--sm');
+  it('applies superui-progressbar--small class when size="small"', () => {
+    render(<ProgressBar size="small" label="Progress" />);
+    expect(screen.getByRole('progressbar')).toHaveClass('superui-progressbar--small');
   });
 });
 
@@ -128,8 +142,8 @@ describe('ProgressBar — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('passes axe for sm size', async () => {
-    const { container } = render(<ProgressBar size="sm" value={30} label="Download" />);
+  it('passes axe for small size', async () => {
+    const { container } = render(<ProgressBar size="small" value={30} label="Download" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

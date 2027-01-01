@@ -1,0 +1,100 @@
+---
+sidebar_label: Alternative text
+title: "Alternative text"
+description: "A few words that take the place of a picture for people who can't see it."
+instead: "Naming a button or a field? Go to [Writing](/foundations/writing)."
+keywords: [alt text, alt, image description, picture, photo, blind, decorative]
+eyebrow: "Accessibility"
+status: "Draft"
+hide_title: true
+---
+
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { CrackedPhone } from '@site/src/samples/alternative-text';
+
+<PageHeader />
+
+<Sample>
+  <CrackedPhone label="A phone with a crack from the top corner to the middle of the screen" />
+  <Paragraph>What people hear: "A phone with a crack from the top corner to the middle of the screen."</Paragraph>
+</Sample>
+
+Think of a phone call. How would you tell the other person what the picture shows?
+
+## Image types
+
+| The picture | What to write |
+|-------------|---------------|
+| **Tells something** | What people need to know from it |
+| **Is a link or a button** | Where it goes or what it does |
+| **Shows a person** | Their name |
+| **Holds words** | The same words |
+| **Is a chart** | The main point. Put the numbers in a table. |
+| **Is only there to look nice** | Nothing. Leave it empty on purpose. |
+
+## Guidelines
+
+### Context
+
+The same photo needs other words in another place. In a shop, a phone is "Blue phone, 15 cm tall". In a repair request, it is the text above.
+
+### Length
+
+One sentence is enough most of the time. If you need more, put it on the page, where it helps everyone.
+
+### Repeated text
+
+If a photo stands next to a name, you don't have to say the name twice.
+
+## Content guidelines
+
+| Instead of | Write |
+|------------|-------|
+| Image of a phone | A blue phone, seen from the back |
+| IMG_2041.jpg | Six people around a meeting table |
+| Chart | Orders doubled between March and June |
+
+## Best practices
+
+- **Always decide what to write, even if it is nothing.** Otherwise some screen readers read the name of the file, letter by letter.
+- **Say what people do.** Don't guess their age or where they are from.
+
+## Code
+
+### Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Card, CardBody, CardMedia, Paragraph } from '@superuikit/components';
+
+export function RepairGuide() {
+  return (
+    <Card>
+      <CardMedia src="/cracked-phone.jpg" alt="A phone with a crack from the top corner to the middle of the screen" />
+      <CardBody>
+        <Paragraph>Does your screen look like this? We can replace it.</Paragraph>
+      </CardBody>
+    </Card>
+  );
+}
+```
+
+### Rules
+
+- Always set `alt` on an `<img>`. For a picture that is only nice, write `alt=""`. Never leave `alt` out.
+- Never put `alt` text and the same text next to it. For a photo beside its name, set `aria-hidden` on `Avatar`.
+- Never write "image of". Screen readers say that already.
+- Give an `<svg>` that means something `role="img"` and `aria-label`. Give any other `aria-hidden="true"`.
+
+### Components
+
+| Component | How it gets its text |
+|-----------|----------------------|
+| `Avatar` | From `name` |
+| `CardMedia` | From `alt` |
+| Icons | Silent, until you set `aria-label` |
+| Charts | From `title` and `summary` |
+| `Banner` | From the `alt` of the `<img>` in `picture`. A badge is silent, like in an alert. |
+| `EmptyState`, `Alert`, `Dialog` | From their words. A badge is silent, unless it has an `alt` or `aria-label`. |

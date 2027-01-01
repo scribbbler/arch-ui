@@ -5,8 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "keyboardInteraction": ["Tab", "Enter", "Space"],
-    "ariaAttributes": ["aria-label", "aria-current", "aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current",
+      "aria-disabled"
+    ],
     "notes": [
       "Wraps all controls in a <nav> element with aria-label=\"Pagination\".",
       "The current page button has aria-current=\"page\".",
@@ -18,15 +26,31 @@
   "props": {
     "totalPages": {
       "type": "number",
+      "required": true,
       "description": "Total number of pages."
     },
     "currentPage": {
       "type": "number",
-      "description": "The currently active page (1-indexed)."
+      "description": "The page now, from 1, if your app keeps it."
+    },
+    "defaultPage": {
+      "type": "number",
+      "default": "1",
+      "description": "The page at the start, from 1, if the component keeps it itself."
     },
     "onChange": {
       "type": "(page: number) => void",
       "description": "Called when the user navigates to a new page. Receives the target page number."
+    },
+    "size": {
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "small",
+      "description": "Size of the page buttons."
+    },
+    "shape": {
+      "type": "'circle' | 'square'",
+      "default": "square",
+      "description": "Shape of the page buttons."
     },
     "showFirstLast": {
       "type": "boolean",
@@ -36,12 +60,38 @@
     "siblingCount": {
       "type": "number",
       "default": 1,
-      "description": "Number of page buttons to show on each side of the current page before showing an ellipsis."
+      "description": "Number of page buttons to show on each side of the current page before showing an ellipsis. When the row doesn't fit on one line, it shows fewer."
+    },
+    "hasPagePicker": {
+      "type": "boolean",
+      "default": "false",
+      "description": "People pick the page from a list instead of numbers in a row. When that doesn't fit on one line, the buttons to the first and last page go away, then the number of pages, and then the list itself: only the current page is left."
+    },
+    "pageSizes": {
+      "type": "number[]",
+      "description": "How many rows a page can have. Shows a list to pick from."
+    },
+    "pageSize": {
+      "type": "number",
+      "description": "How many rows a page has now."
+    },
+    "defaultPageSize": {
+      "type": "number",
+      "description": "How many rows a page has at the start, if the component keeps it. Defaults to the first of pageSizes."
+    },
+    "onPageSizeChange": {
+      "type": "(pageSize: number) => void",
+      "description": "Called when people pick another number of rows."
     },
     "labels": {
       "type": "Partial<PaginationLabels>",
       "default": "{ pagination: 'Pagination', firstPage: 'Go to first page', previousPage: 'Go to previous page', nextPage: 'Go to next page', lastPage: 'Go to last page', goToPage: (page) => `Go to page ${page}` }",
-      "description": "Override default labels for internationalisation. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
+      "description": "Your own words, for example in another language. PaginationLabels: { pagination, firstPage, previousPage, nextPage, lastPage: string; goToPage: (page: number) => string }."
+    },
+    "aria-label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Names these pages, such as \"Pages of orders\", when a page has more than one. Wins over `labels`."
     },
     "className": {
       "type": "string",
@@ -52,8 +102,9 @@
   "usage": {
     "do": [
       "Keep siblingCount at 1 for compact layouts and increase to 2 for wide layouts.",
-      "Always provide an onChange handler — this is a controlled component.",
-      "Show the total number of results adjacent to the pagination control when possible."
+      "Give defaultPage when it keeps the page itself, or currentPage with onChange when your app does. Load the rows in onChange.",
+      "Show the total number of results adjacent to the pagination control when possible.",
+      "Go to a page that exists when the number of rows changes. Page 1 is always right."
     ],
     "dont": [
       "Do not use pagination for fewer than 2 pages.",
@@ -62,29 +113,25 @@
     ]
   },
   "tokens": [
+    "border-width-focus",
     "color-text-default",
     "color-text-subtle",
-    "color-action-primary",
-    "color-action-primary-text",
-    "color-action-ghost",
-    "color-action-ghost-hover",
-    "color-action-ghost-text",
-    "color-background-default",
-    "color-border-default",
-    "color-border-focus",
-    "color-border-subtle",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-xs",
-    "spacing-inline-sm",
-    "radius-component-sm",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "typography-weight-medium",
-    "border-width-default",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-icon-xlarge",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-label-xsmall-font-size"
   ]
 }

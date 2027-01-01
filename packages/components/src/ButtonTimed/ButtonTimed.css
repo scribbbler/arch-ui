@@ -1,206 +1,133 @@
-/* ButtonTimed — arch-ui component styles
+/* ButtonTimed — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Extends .arch-button base styles. Matches Base Web ButtonTimed overlay pattern. */
+   Renders a Button, so base, size, kind, focus, and disabled styles come from
+   Button.css. This file adds the countdown overlay and the timer text. */
 
-/* ─── Base — inherits from .arch-button, adds relative positioning ─────────── */
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-button-timed {
-  position: relative;
-  overflow: hidden;
+/* Keeps the overlay above the button background and below the text. */
+.superui-button-timed {
+  isolation: isolate;
 }
 
-/* ─── Timer progress overlay — Base Web uses ::after pseudo-element ─────────── */
+/* ─── With a button for more time ───────────────────────────────────────────── */
 
-.arch-button-timed::after {
-  content: "";
-  display: inline-block;
+.superui-button-timed-row {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+}
+
+/* ─── Progress overlay ──────────────────────────────────────────────────────── */
+/* ::before is the overlay, which shrinks toward the inline-start edge. */
+
+.superui-button-timed__progress {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  z-index: 1;
-  background-color: var(--color-background-overlay);
+  inset: 0;
+  z-index: var(--z-semantic-behind);
+  overflow: hidden;
+  border-radius: var(--button-radius);
+  pointer-events: none;
+}
+
+/* Same corners as Button, so the overlay and focus ring follow its shape. */
+.superui-button-timed--xsmall .superui-button-timed__progress {
+  border-radius: var(--button-radius-small);
+}
+
+/* Disabled text is already faint. The paused animation keeps its place. */
+.superui-button-timed--disabled .superui-button-timed__progress {
+  visibility: hidden;
+}
+
+.superui-button-timed__progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--color-background-progress);
   transform-origin: left;
-  animation-timing-function: linear;
-  pointer-events: none;
+  animation-name: superui-button-timed-countdown;
+  animation-duration: var(--superui-button-timed-duration, 0s);
+  animation-timing-function: var(--motion-semantic-easing-linear);
+  animation-fill-mode: both;
+  animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .arch-button-timed::after {
-    animation: none;
-  }
+.superui-button-timed__progress--running::before {
+  animation-play-state: running;
 }
 
-/* ─── Kind: Primary ─────────────────────────────────────────────────────────── */
-
-.arch-button-timed--primary {
-  background-color: var(--color-action-primary);
-  color: var(--color-action-primary-text);
+.superui-button-timed__progress:dir(rtl)::before {
+  transform-origin: right;
 }
 
-@media (hover: hover) {
-  .arch-button-timed--primary:hover:not(:disabled) {
-    box-shadow: inset 999px 999px 0 var(--color-action-primary-hover);
-  }
+/* A solid step of its own color, so the bar shows on black and on light gray. */
+.superui-button-timed--primary .superui-button-timed__progress::before {
+  background-color: var(--color-accent-control-active);
 }
 
-.arch-button-timed--primary:active:not(:disabled) {
-  box-shadow: inset 999px 999px 0 var(--color-action-primary-active);
+/* Shows on light and dark gray, and leaves the label easy to read. */
+.superui-button-timed--secondary .superui-button-timed__progress::before,
+.superui-button-timed--tertiary .superui-button-timed__progress::before {
+  background-color: var(--color-background-track);
 }
 
-/* ─── Kind: Secondary ───────────────────────────────────────────────────────── */
-
-.arch-button-timed--secondary {
-  background-color: var(--color-action-secondary);
-  color: var(--color-action-secondary-text);
-}
-
-@media (hover: hover) {
-  .arch-button-timed--secondary:hover:not(:disabled) {
-    box-shadow: inset 999px 999px 0 var(--color-action-secondary-hover);
-  }
-}
-
-.arch-button-timed--secondary:active:not(:disabled) {
-  box-shadow: inset 999px 999px 0 var(--color-action-secondary-active);
-}
-
-/* ─── Kind: Tertiary ────────────────────────────────────────────────────────── */
-
-.arch-button-timed--tertiary {
-  background-color: transparent;
-  color: var(--color-action-ghost-text);
-}
-
-@media (hover: hover) {
-  .arch-button-timed--tertiary:hover:not(:disabled) {
-    box-shadow: inset 999px 999px 0 var(--color-action-ghost-hover);
-  }
-}
-
-.arch-button-timed--tertiary:active:not(:disabled) {
-  box-shadow: inset 999px 999px 0 var(--color-action-ghost-active);
-}
-
-/* ─── Kind: Danger Primary ──────────────────────────────────────────────────── */
-
-.arch-button-timed--danger-primary {
-  background-color: var(--color-action-destructive);
-  color: var(--color-action-destructive-text);
-}
-
-@media (hover: hover) {
-  .arch-button-timed--danger-primary:hover:not(:disabled) {
-    box-shadow: inset 999px 999px 0 var(--color-action-destructive-hover);
-  }
-}
-
-.arch-button-timed--danger-primary:active:not(:disabled) {
-  box-shadow: inset 999px 999px 0 var(--color-action-destructive-active);
-}
-
-/* ─── Kind: Danger Secondary ────────────────────────────────────────────────── */
-
-.arch-button-timed--danger-secondary {
+/* Red text can't be read over the bar and the pressed layer together. This red
+   tint keeps it above 4.5:1. */
+.superui-button-timed--danger-secondary .superui-button-timed__progress::before,
+.superui-button-timed--danger-tertiary .superui-button-timed__progress::before {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
 }
 
+/* These solid bars cover the button's hover and pressed layer, so they get one too.
+   A stronger layer for pressed would make the label too hard to read, except on
+   the main button. */
 @media (hover: hover) {
-  .arch-button-timed--danger-secondary:hover:not(:disabled) {
-    box-shadow: inset 999px 999px 0 var(--color-action-destructive);
-    color: var(--color-action-destructive-text);
+  .superui-button-timed--primary:hover:not(:disabled) .superui-button-timed__progress::before {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+
+  .superui-button-timed--secondary:hover:not(:disabled) .superui-button-timed__progress::before,
+  .superui-button-timed--tertiary:hover:not(:disabled) .superui-button-timed__progress::before,
+  .superui-button-timed--danger-secondary:hover:not(:disabled) .superui-button-timed__progress::before,
+  .superui-button-timed--danger-tertiary:hover:not(:disabled) .superui-button-timed__progress::before {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
   }
 }
 
-.arch-button-timed--danger-secondary:active:not(:disabled) {
-  box-shadow: inset 999px 999px 0 var(--color-action-destructive-active);
-  color: var(--color-action-destructive-text);
+.superui-button-timed--primary:active:not(:disabled) .superui-button-timed__progress::before {
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
 }
 
-/* ─── Kind: Danger Tertiary ─────────────────────────────────────────────────── */
-
-.arch-button-timed--danger-tertiary {
-  background-color: transparent;
-  color: var(--color-feedback-danger-text);
+@keyframes superui-button-timed-countdown {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
 
-@media (hover: hover) {
-  .arch-button-timed--danger-tertiary:hover:not(:disabled) {
-    box-shadow: inset 999px 999px 0 var(--color-feedback-danger-bg);
+/* Reduced motion: step once per second, with the number. */
+@media (prefers-reduced-motion: reduce) {
+  .superui-button-timed__progress::before {
+    animation: none;
+    transform: scaleX(var(--superui-button-timed-progress, 1));
   }
-}
-
-.arch-button-timed--danger-tertiary:active:not(:disabled) {
-  box-shadow: inset 999px 999px 0 var(--color-action-destructive);
-  color: var(--color-action-destructive-text);
-}
-
-/* ─── Sizes — matches Base Web button sizes ────────────────────────────────── */
-
-.arch-button-timed--mini {
-  padding-block: var(--spacing-6);
-  padding-inline: var(--spacing-8);
-  font-size: var(--typography-scale-label-xsmall-font-size);
-  line-height: var(--typography-scale-label-xsmall-line-height);
-  min-block-size: var(--spacing-28);
-}
-
-.arch-button-timed--compact {
-  padding-block: var(--spacing-10);
-  padding-inline: var(--spacing-12);
-  font-size: var(--typography-scale-label-small-font-size);
-  line-height: var(--typography-scale-label-small-line-height);
-  min-block-size: var(--spacing-36);
-}
-
-.arch-button-timed--default {
-  padding-block: var(--spacing-14);
-  padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-label-medium-font-size);
-  line-height: var(--typography-scale-label-medium-line-height);
-  min-block-size: var(--spacing-48);
-}
-
-.arch-button-timed--large {
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-20);
-  font-size: var(--typography-scale-label-large-font-size);
-  line-height: var(--typography-scale-label-large-line-height);
-  min-block-size: var(--spacing-56);
-}
-
-/* ─── Disabled ──────────────────────────────────────────────────────────────── */
-
-.arch-button-timed--disabled,
-.arch-button-timed:disabled {
-  cursor: not-allowed;
-  pointer-events: none;
-  background-color: var(--color-background-disabled);
-  color: var(--color-text-disabled);
-  box-shadow: none;
-}
-
-.arch-button-timed--disabled::after,
-.arch-button-timed:disabled::after {
-  display: none;
 }
 
 /* ─── Timer text ────────────────────────────────────────────────────────────── */
 
-.arch-button-timed__timer {
-  font-weight: var(--typography-weight-regular);
+.superui-button-timed__timer {
+  font-weight: var(--typography-emphasis-regular);
   font-variant-numeric: tabular-nums;
-  color: inherit;
-  opacity: 0.75;
-  min-inline-size: var(--spacing-48);
 }
 
 /* ─── Focus visible ─────────────────────────────────────────────────────────── */
+/* The overlay covers the gap inside Button's focus ring, so draw the gap again
+   above the overlay. */
 
-.arch-button-timed:focus-visible {
-  box-shadow:
-    inset 0 0 0 var(--spacing-2) var(--color-border-focus),
-    0 0 0 var(--spacing-2) var(--color-border-focus);
+.superui-button-timed:focus-visible .superui-button-timed__progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 var(--button-ring-width) var(--button-ring-inner);
 }

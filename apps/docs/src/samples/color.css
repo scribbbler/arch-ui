@@ -1,0 +1,39 @@
+/* The examples on the page of Color, and its do and don't pairs. */
+
+.docs-color-role {
+  inline-size: var(--size-80);
+  block-size: var(--size-48);
+}
+
+.docs-color-note {
+  margin: 0;
+  padding: var(--spacing-component-large);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-feedback-danger-bg);
+  color: var(--color-feedback-danger-text);
+}
+
+/* Rows of a list, one of them chosen in different ways. */
+.docs-color-row--chosen {
+  background: var(--color-background-selected);
+}
+
+.docs-color-row--faint {
+  background: var(--color-background-hover);
+}
+
+.docs-color-row--loud {
+  border: var(--border-width-strong) solid var(--color-border-selected);
+  font-weight: var(--typography-weight-bold);
+}
+
+/* The mistake: one gray for both themes. */
+.superui-paragraph.docs-color-fixed {
+  color: var(--color-gray-700);
+}
+
+/* The mistake: pink and blue for women and men. */
+.docs-color-pink-and-blue {
+  --color-chart-category-1: var(--color-magenta-300);
+  --color-chart-category-2: var(--color-blue-400);
+}

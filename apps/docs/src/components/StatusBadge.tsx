@@ -1,30 +1,14 @@
 import React from 'react';
-import './StatusBadge.css';
+import { Badge, type BadgeVariant } from '../../../../packages/components/src/Badge';
 
-/**
- * Docs-only status badge rendered next to page titles and (optionally)
- * inside component/foundation listings. The status vocabulary is fixed —
- * anything outside the union falls back to the `draft` visual so unknown
- * values are visible but never mis-styled.
- */
-
-export type StatusBadgeStatus = 'Draft' | 'Beta' | 'Stable' | 'Deprecated';
-
-type StatusBadgeProps = {
-  status: StatusBadgeStatus | string;
-  className?: string;
+/** How ready something is. The words are explained on /get-started/how-ready. */
+const VARIANTS: Record<string, BadgeVariant> = {
+  Draft: 'neutral',
+  Beta: 'info',
+  Stable: 'success',
+  Deprecated: 'danger',
 };
 
-const KNOWN: Record<StatusBadgeStatus, string> = {
-  Draft: 'draft',
-  Beta: 'beta',
-  Stable: 'stable',
-  Deprecated: 'deprecated',
-};
-
-export default function StatusBadge({ status, className }: StatusBadgeProps): React.ReactElement {
-  const variant = KNOWN[status as StatusBadgeStatus] ?? 'draft';
-  const classes = ['arch-status-badge', `arch-status-badge--${variant}`];
-  if (className) classes.push(className);
-  return <span className={classes.join(' ')}>{status}</span>;
+export default function StatusBadge({ status }: { status: string }): React.ReactElement {
+  return <Badge variant={VARIANTS[status] ?? 'neutral'}>{status}</Badge>;
 }

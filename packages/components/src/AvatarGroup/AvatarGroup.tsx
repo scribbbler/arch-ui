@@ -1,4 +1,6 @@
 import React, { forwardRef, Children } from 'react';
+import { useWords } from '../Locale/useWords';
+import { AVATAR_GROUP_WORDS } from './AvatarGroup.labels';
 import './AvatarGroup.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -28,11 +30,11 @@ export interface AvatarGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  * to limit visible avatars and show an overflow count badge for the rest.
  *
  * @example
- * <AvatarGroup max={3} size="md">
- *   <Avatar name="Alice Smith" src="/alice.jpg" size="md" />
- *   <Avatar name="Bob Jones" size="md" />
- *   <Avatar name="Carol White" size="md" />
- *   <Avatar name="Dan Brown" size="md" />
+ * <AvatarGroup max={3} size="medium">
+ *   <Avatar name="Alice Smith" src="/alice.jpg" size="medium" />
+ *   <Avatar name="Bob Jones" size="medium" />
+ *   <Avatar name="Carol White" size="medium" />
+ *   <Avatar name="Dan Brown" size="medium" />
  * </AvatarGroup>
  */
 const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
@@ -46,14 +48,15 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
     },
     ref
   ) {
+    const { more } = useWords('avatarGroup', AVATAR_GROUP_WORDS);
     const allChildren = Children.toArray(children);
     const hasMax = typeof max === 'number' && max > 0;
     const visibleChildren = hasMax ? allChildren.slice(0, max) : allChildren;
     const overflowCount = hasMax ? allChildren.length - (max ?? 0) : 0;
 
     const classes = [
-      'arch-avatar-group',
-      `arch-avatar-group--${size}`,
+      'superui-avatar-group',
+      `superui-avatar-group--${size}`,
       className,
     ]
       .filter(Boolean)
@@ -67,14 +70,14 @@ const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
         {...rest}
       >
         {visibleChildren.map((child, index) => (
-          <span key={index} className="arch-avatar-group__item">
+          <span key={index} className="superui-avatar-group__item">
             {child}
           </span>
         ))}
         {overflowCount > 0 && (
           <span
-            className="arch-avatar-group__overflow"
-            aria-label={`${overflowCount} more`}
+            className="superui-avatar-group__overflow"
+            aria-label={more(overflowCount)}
             role="img"
           >
             +{overflowCount}

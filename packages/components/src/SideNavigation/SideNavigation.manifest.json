@@ -5,19 +5,26 @@
   "status": "stable",
   "accessibility": {
     "role": "navigation",
-    "ariaAttributes": ["aria-label", "aria-current", "aria-expanded"],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-current",
+      "aria-expanded"
+    ],
     "notes": [
       "Renders as a <nav> element with aria-label for landmark identification.",
       "Active item is marked with aria-current='page'.",
+      "While a group hides the current page, because the group is closed or the navigation is collapsed, the group is marked with aria-current='true'.",
       "Parent items with sub-navigation use aria-expanded to communicate state.",
-      "All items are keyboard navigable with visible focus indicators."
+      "All enabled items are keyboard navigable with visible focus indicators.",
+      "A disabled item with an href is exposed as a disabled link. It has no href, so it can't be focused or followed.",
+      "A branch opens when its page becomes the current one, and a long menu scrolls to it."
     ]
   },
   "props": {
     "items": {
       "type": "SideNavItem[]",
       "default": "[]",
-      "description": "Array of navigation items, each optionally containing nested sub-navigation items."
+      "description": "The items: { itemId, title, content?, icon?, activeIcon?, href?, badge?, disabled?, subNav? }. subNav holds the items under it. activeIcon replaces icon for the current item, such as the filled one, and for a group while it hides the current page."
     },
     "activeItemId": {
       "type": "string",
@@ -29,6 +36,26 @@
       "default": "undefined",
       "description": "Callback fired when a navigation item is selected."
     },
+    "collapsed": {
+      "type": "boolean",
+      "default": false,
+      "description": "When true, only icons are shown and labels are hidden."
+    },
+    "linkComponent": {
+      "type": "ElementType",
+      "default": "'a'",
+      "description": "The link of your router, for items with an href."
+    },
+    "header": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Content rendered above the navigation list."
+    },
+    "footer": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "Content rendered below the navigation list, pushed to the bottom. Put a name in <strong> to make it stronger than the text around it."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -39,28 +66,55 @@
     "do": [
       "Use SideNavigation for primary vertical navigation in dashboard or admin layouts.",
       "Provide a meaningful aria-label to distinguish this navigation from others.",
-      "Keep nesting to a maximum of two levels for usability."
+      "Keep nesting to a maximum of two levels for usability.",
+      "Use an item's content for a name with more than plain text. Keep the title, which the collapsed look uses.",
+      "Use outlined icons, and pass the filled one as activeIcon."
     ],
     "dont": [
       "Do not use SideNavigation for horizontal or mobile bottom navigation.",
       "Do not nest more than two levels of sub-navigation.",
-      "Do not use SideNavigation without an onChange handler for interactive items."
+      "Do not use SideNavigation without an onChange handler for interactive items.",
+      "Do not put links or buttons in an item's content."
     ]
   },
   "tokens": [
+    "border-width-divider",
+    "border-width-focus",
     "color-background-default",
+    "color-background-hover",
     "color-background-muted",
-    "color-background-primary",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-inverse",
-    "color-border-subtle",
+    "color-border-divider",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "typography-scale-text-sm"
+    "color-surface-base",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-full",
+    "side-navigation-bg-current",
+    "side-navigation-indent",
+    "side-navigation-indicator",
+    "side-navigation-indicator-width",
+    "side-navigation-text",
+    "side-navigation-text-current",
+    "size-control-medium",
+    "size-icon-medium",
+    "size-tag-xsmall",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "typography-emphasis-medium",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

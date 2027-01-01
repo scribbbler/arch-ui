@@ -6,9 +6,9 @@ import './AppShell.css';
 export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
   /** Sidebar content, typically a SideNavigation component. */
   sidebar: React.ReactNode;
-  /** Width of the expanded sidebar. Defaults to '240px'. */
+  /** Width of the expanded sidebar. Defaults to the `--app-shell-sidebar-width` token, 240px. */
   sidebarWidth?: string;
-  /** Width of the collapsed sidebar. Defaults to '60px'. */
+  /** Width of the collapsed sidebar. Defaults to the `--app-shell-sidebar-width-collapsed` token, 64px. */
   collapsedWidth?: string;
   /** Whether the sidebar is in collapsed mode. */
   collapsed?: boolean;
@@ -40,8 +40,8 @@ export interface AppShellProps extends React.HTMLAttributes<HTMLDivElement> {
 const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
   {
     sidebar,
-    sidebarWidth = '240px',
-    collapsedWidth = '60px',
+    sidebarWidth = 'var(--app-shell-sidebar-width)',
+    collapsedWidth = 'var(--app-shell-sidebar-width-collapsed)',
     collapsed = false,
     children,
     className,
@@ -50,21 +50,21 @@ const AppShell = forwardRef<HTMLDivElement, AppShellProps>(function AppShell(
   ref
 ) {
   const classes = [
-    'arch-app-shell',
-    collapsed && 'arch-app-shell--collapsed',
+    'superui-app-shell',
+    collapsed && 'superui-app-shell--collapsed',
     className,
   ]
     .filter(Boolean)
     .join(' ');
 
   const cssVars = {
-    '--arch-app-shell-sidebar-width': collapsed ? collapsedWidth : sidebarWidth,
+    '--superui-app-shell-sidebar-width': collapsed ? collapsedWidth : sidebarWidth,
   } as React.CSSProperties;
 
   return (
     <div ref={ref} className={classes} style={cssVars} {...rest}>
-      <aside className="arch-app-shell__sidebar">{sidebar}</aside>
-      <div className="arch-app-shell__content">{children}</div>
+      <aside className="superui-app-shell__sidebar">{sidebar}</aside>
+      <div className="superui-app-shell__content">{children}</div>
     </div>
   );
 });

@@ -7,20 +7,19 @@
   "props": {
     "level": {
       "type": "1 | 2 | 3 | 4 | 5 | 6",
-      "description": "Semantic heading level. Controls the rendered HTML element (h1-h6). Does not control visual size.",
-      "required": false,
-      "default": 1
+      "default": "1",
+      "description": "Semantic heading level. Controls the HTML element. Without it: 1, and one more for every HeadingSection around it."
     },
     "size": {
       "type": "'xxlarge' | 'xlarge' | 'large' | 'medium' | 'small' | 'xsmall'",
       "description": "Visual typography scale size. Independent of level. Defaults follow convention: level 1 → xxlarge, 2 → xlarge, 3 → large, 4 → medium, 5 → small, 6 → xsmall.",
       "required": false
     },
-    "weight": {
-      "type": "'semibold' | 'bold' | 'extrabold'",
-      "description": "Font weight. Maps to typography-weight-* tokens.",
+    "isMono": {
+      "type": "boolean",
+      "description": "Makes every letter and digit equally wide, so amounts line up under each other.",
       "required": false,
-      "default": "bold"
+      "default": false
     },
     "color": {
       "type": "string",
@@ -33,6 +32,10 @@
       "description": "Heading content.",
       "required": false
     },
+    "id": {
+      "type": "string",
+      "description": "For links to this heading, and for aria-labelledby. Other HTML attributes are passed on too."
+    },
     "className": {
       "type": "string",
       "description": "Additional CSS class names.",
@@ -44,7 +47,9 @@
       "Use Heading for page and section titles",
       "Always choose a level that reflects document outline order — do not skip heading levels",
       "Use the size prop to achieve the desired visual scale independently of document structure",
-      "Pass semantic token names as the color prop value"
+      "Pass semantic token names as the color prop value",
+      "Use HeadingSection around parts that move between pages, so their headings always get the right level.",
+      "Use isMono for amounts, times and codes that people compare in a column."
     ],
     "doNot": [
       "Do not use Heading for body text — use the Text component instead",
@@ -53,33 +58,43 @@
     ]
   },
   "accessibility": {
-    "notes": "Heading level directly controls the h1-h6 element. Ensure headings follow a logical document outline. Do not skip levels (e.g. h1 → h3) as this confuses screen reader users navigating by heading."
+    "notes": [
+      "Heading level directly controls the h1-h6 element. Ensure headings follow a logical document outline. Do not skip levels (e.g. h1 → h3) as this confuses screen reader users navigating by heading."
+    ],
+    "keyboardInteraction": [],
+    "ariaAttributes": []
   },
-  "tokens": {
-    "used": [
-      "typography-scale-heading-xxlarge-font-size",
-      "typography-scale-heading-xxlarge-line-height",
-      "typography-scale-heading-xxlarge-letter-spacing",
-      "typography-scale-heading-xlarge-font-size",
-      "typography-scale-heading-xlarge-line-height",
-      "typography-scale-heading-xlarge-letter-spacing",
-      "typography-scale-heading-large-font-size",
-      "typography-scale-heading-large-line-height",
-      "typography-scale-heading-large-letter-spacing",
-      "typography-scale-heading-medium-font-size",
-      "typography-scale-heading-medium-line-height",
-      "typography-scale-heading-medium-letter-spacing",
-      "typography-scale-heading-small-font-size",
-      "typography-scale-heading-small-line-height",
-      "typography-scale-heading-small-letter-spacing",
-      "typography-scale-heading-xsmall-font-size",
-      "typography-scale-heading-xsmall-line-height",
-      "typography-scale-heading-xsmall-letter-spacing",
-      "typography-weight-semibold",
-      "typography-weight-bold",
-      "typography-weight-extrabold",
-      "color-text-default",
-      "typography-family-sans"
-    ]
+  "tokens": [
+    "typography-scale-heading-xxlarge-font-size",
+    "typography-scale-heading-xxlarge-line-height",
+    "typography-scale-heading-xxlarge-letter-spacing",
+    "typography-scale-heading-xxlarge-font-weight",
+    "typography-scale-heading-xlarge-font-size",
+    "typography-scale-heading-xlarge-line-height",
+    "typography-scale-heading-xlarge-letter-spacing",
+    "typography-scale-heading-xlarge-font-weight",
+    "typography-scale-heading-large-font-size",
+    "typography-scale-heading-large-line-height",
+    "typography-scale-heading-large-letter-spacing",
+    "typography-scale-heading-large-font-weight",
+    "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-line-height",
+    "typography-scale-heading-medium-letter-spacing",
+    "typography-scale-heading-medium-font-weight",
+    "typography-scale-heading-small-font-size",
+    "typography-scale-heading-small-line-height",
+    "typography-scale-heading-small-letter-spacing",
+    "typography-scale-heading-small-font-weight",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-heading-xsmall-letter-spacing",
+    "typography-scale-heading-xsmall-font-weight",
+    "color-text-default",
+    "heading-family",
+    "typography-family-code",
+    "typography-scale-paragraph-medium-letter-spacing"
+  ],
+  "subcomponents": {
+    "HeadingSection": "Headings inside it are one level lower. It adds no element of its own. Props: children."
   }
 }

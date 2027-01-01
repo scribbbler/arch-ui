@@ -1,0 +1,18 @@
+{
+  "form-control": {
+    "label-weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "gap": {
+      "$value": "{spacing.component.large}",
+      "$type": "dimension",
+      "$description": "Below a field"
+    },
+    "label-gap": {
+      "$value": "{spacing.component.small}",
+      "$type": "dimension",
+      "$description": "Added to the gap when another field follows, so its label is not too close"
+    }
+  }
+}

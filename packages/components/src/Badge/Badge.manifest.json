@@ -5,12 +5,16 @@
   "status": "stable",
   "accessibility": {
     "role": "generic",
-    "ariaAttributes": ["aria-label"],
+    "ariaAttributes": [
+      "aria-label"
+    ],
     "notes": [
       "When dot=true and no children are provided, aria-label is required to convey meaning to screen readers.",
       "The dot element is aria-hidden when children are present alongside it.",
-      "Badge is a presentational element — do not rely on colour alone to convey information."
-    ]
+      "Badge is a presentational element — do not rely on colour alone to convey information.",
+      "A number alone says little. Give it words with label."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "variant": {
@@ -19,9 +23,9 @@
       "description": "Controls the colour palette of the badge. Maps to feedback colour tokens, except neutral which uses muted background."
     },
     "size": {
-      "type": "'sm' | 'md'",
-      "default": "md",
-      "description": "Controls the padding and font size of the badge."
+      "type": "'small' | 'medium'",
+      "default": "medium",
+      "description": "Controls the height and the font size of the badge: small is 16px high, medium 20px."
     },
     "dot": {
       "type": "boolean",
@@ -29,28 +33,55 @@
       "description": "When true, renders a small circular indicator instead of text content. Requires aria-label when children are absent."
     },
     "placement": {
-      "type": "'topRight' | 'topLeft' | 'bottomRight' | 'bottomLeft'",
+      "type": "'topRight' | 'topLeft' | 'bottomRight' | 'bottomLeft' | 'top' | 'bottom' | 'left' | 'right'",
       "default": "undefined",
-      "description": "Positions the badge as an overlay at the specified corner of a parent element. The parent must have position: relative."
+      "description": "Puts the badge over a corner, or the middle of an edge, of the element around it. That element must have position: relative. Left and right swap from right to left."
+    },
+    "isInside": {
+      "type": "boolean",
+      "default": "false",
+      "description": "With placement, keeps the whole badge inside, such as on a photo."
     },
     "content": {
       "type": "ReactNode",
       "default": "undefined",
-      "description": "Content to display inside the badge. Alternative to children (Base Web pattern). When both content and children are provided, content takes precedence."
+      "description": "Content to display inside the badge. Alternative to children. When both content and children are provided, content takes precedence."
     },
     "children": {
       "type": "ReactNode",
       "description": "Label content displayed inside the badge."
     },
-    "className": {
-      "type": "string",
-      "default": "undefined",
-      "description": "Additional CSS class names to apply to the root element."
-    },
     "aria-label": {
       "type": "string",
       "default": "undefined",
       "description": "Required when dot=true and no children are provided, to give screen readers a textual description."
+    },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'soft' is a light fill, 'strong' a dark one that stands out."
+    },
+    "max": {
+      "type": "number",
+      "description": "The highest number to show. With 99, 120 becomes \"99+\"."
+    },
+    "label": {
+      "type": "string",
+      "description": "What screen readers hear instead of the number, such as \"3 unread messages\". It should say the whole number, also when max cuts it."
+    },
+    "anchorShape": {
+      "type": "'square' | 'circle'",
+      "default": "square",
+      "description": "What the badge sits on, with placement. On a 'circle', such as an Avatar, a corner badge moves in to touch its edge."
+    },
+    "offset": {
+      "type": "[number, number]",
+      "description": "Moves a placed badge by this many pixels: outward, then down. Negative numbers move it the other way."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names to apply to the root element."
     }
   },
   "variants": {
@@ -64,7 +95,8 @@
     "do": [
       "Use badge to communicate status inline with related content.",
       "Provide aria-label when using dot=true without children.",
-      "Pair badge with adjacent text so colour is not the only information carrier."
+      "Pair badge with adjacent text so colour is not the only information carrier.",
+      "Use label for every number, such as \"3 unread messages\"."
     ],
     "dont": [
       "Do not use badge as a standalone interactive element.",
@@ -73,22 +105,43 @@
     ]
   },
   "tokens": [
+    "badge-bg-danger-strong",
+    "badge-bg-info-strong",
+    "badge-bg-neutral-strong",
+    "badge-bg-success-strong",
+    "badge-bg-warning-strong",
+    "badge-height",
+    "badge-height-small",
+    "badge-padding-x",
+    "badge-radius",
+    "badge-text-danger-strong",
+    "badge-text-info-strong",
+    "badge-text-neutral-strong",
+    "badge-text-success-strong",
+    "badge-text-warning-strong",
+    "badge-weight",
+    "border-width-default",
     "color-background-muted",
-    "color-text-default",
+    "color-feedback-danger-bg",
+    "color-feedback-danger-text",
     "color-feedback-info-bg",
     "color-feedback-info-text",
     "color-feedback-success-bg",
     "color-feedback-success-text",
     "color-feedback-warning-bg",
     "color-feedback-warning-text",
-    "color-feedback-danger-bg",
-    "color-feedback-danger-text",
-    "spacing-component-xs",
-    "spacing-inline-xs",
+    "color-text-default",
     "radius-component-full",
-    "typography-scale-text-xs",
-    "typography-scale-text-sm",
-    "typography-weight-medium",
-    "z-raised"
+    "size-mark-small",
+    "size-mark-xsmall",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "typography-line-height-single",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight",
+    "z-semantic-raised"
   ]
 }

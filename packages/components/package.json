@@ -1,7 +1,7 @@
 {
-  "name": "@arch-ui/components",
+  "name": "@superuikit/components",
   "version": "0.0.0",
-  "description": "React component library for the Arch Design System",
+  "description": "React component library for the Super UI Design System",
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
@@ -15,6 +15,13 @@
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
-  "sideEffects": false,
-  "license": "ISC"
+  "dependencies": {
+    "@superuikit/icons": "workspace:*",
+    "@superuikit/tokens": "workspace:*",
+    "axe-core": "^4.11.2"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "license": "MIT"
 }

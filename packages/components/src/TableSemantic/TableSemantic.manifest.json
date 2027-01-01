@@ -1,17 +1,23 @@
 {
   "name": "TableSemantic",
-  "version": "1.0.0",
-  "description": "A simple semantic HTML table wrapper with consistent styling. Supports striped rows, hoverable rows, and three size presets (compact, default, spacious).",
+  "version": "1.1.0",
+  "description": "A simple semantic HTML table wrapper with consistent styling. The header stays in view. Supports line styles, striped rows, hoverable rows, and three sizes (small, medium, large).",
   "status": "stable",
   "accessibility": {
     "role": "table",
-    "keyboardInteraction": [],
-    "ariaAttributes": [],
+    "keyboardInteraction": [
+      "Arrow keys scroll a table that has focus"
+    ],
+    "ariaAttributes": [
+      "role=region with the name of the table, only while the table scrolls"
+    ],
     "notes": [
       "Uses native HTML table elements for full semantic accessibility.",
       "Wrap content in standard thead, tbody, tr, th, td elements.",
       "Ensure th elements have appropriate scope attributes.",
-      "The component provides styling only — semantic structure is the consumer's responsibility."
+      "The component provides styling only — semantic structure is the consumer's responsibility.",
+      "Name the table with a <caption>, aria-label or aria-labelledby.",
+      "For a header people can sort by, put TableSortButton in your <th> and set aria-sort on the <th>."
     ]
   },
   "props": {
@@ -30,9 +36,19 @@
       "description": "When true, rows highlight on hover."
     },
     "size": {
-      "type": "'compact' | 'default' | 'spacious'",
-      "default": "default",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
       "description": "Controls cell padding density."
+    },
+    "lines": {
+      "type": "'horizontal' | 'vertical' | 'grid' | 'none'",
+      "default": "horizontal",
+      "description": "Which lines to draw between cells."
+    },
+    "maxHeight": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The tallest the table gets, such as '320px'. After that it scrolls, and the header stays in view."
     },
     "className": {
       "type": "string",
@@ -44,27 +60,35 @@
     "do": [
       "Use striped for long tables to improve row scanning.",
       "Use hoverable when rows represent selectable or navigable items.",
-      "Use size='compact' for dense data displays.",
-      "Use size='spacious' for tables with fewer rows that benefit from breathing room."
+      "Use size='small' for dense data displays.",
+      "Use size='large' for tables with fewer rows that benefit from breathing room."
     ],
     "dont": [
       "Do not use TableSemantic for layout — it is strictly for tabular data.",
       "Do not nest interactive components inside cells without testing keyboard accessibility.",
-      "Do not omit scope attributes on th elements."
+      "Do not omit scope attributes on th elements.",
+      "Do not put a table inside a cell of this one. Its styles reach the inner table. Use Table for that."
     ]
   },
   "tokens": [
+    "border-width-divider",
+    "border-width-focus",
     "color-background-default",
-    "color-background-subtle",
     "color-background-muted",
+    "color-border-focus",
     "color-text-default",
     "color-text-subtle",
-    "color-border-default",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "spacing-component-xlarge",
+    "spacing-focus-offset",
+    "table-divider",
+    "table-header-weight",
+    "table-padding-x",
+    "table-padding-y-medium",
+    "table-row-layer-active",
+    "table-row-layer-hover",
+    "table-row-striped",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised"
   ]
 }

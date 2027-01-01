@@ -1,119 +1,907 @@
-/* Card — arch-ui component styles
+/* Card — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web card. */
+   Visual design for card. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-card {
+.superui-card {
+  /* The space at the start and end of the words. A feed changes it for its own cards. */
+  --superui-card-inline: var(--superui-card-padding, var(--card-padding));
+  --superui-card-layer-hover: var(--card-layer-hover);
+  --superui-card-layer-active: var(--card-layer-active);
+  /* Where the lines for focus and selected go, and their corners. */
+  --superui-card-line-inset: 0px;
+  --superui-card-line-radius: calc(var(--card-radius) - var(--card-border-width));
+  --superui-card-line-gap: 0px;
+  --superui-card-line-focus: var(--color-border-focus);
+  --superui-card-line-selected: var(--card-border-selected);
+  --superui-card-line-sides: transparent;
+  --superui-card-edge-focus: var(--color-border-focus);
+  --superui-card-edge-selected: var(--card-border-selected);
+  --superui-carousel-gutter: 0px;
+
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
-  background-color: var(--color-background-default);
-  border: var(--border-width-strong) solid var(--color-border-default);
-  border-radius: var(--radius-xl);
+  box-sizing: border-box;
   overflow: hidden;
-  position: relative;
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: var(--card-radius);
+  background-color: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  color: var(--color-text-default);
 }
 
-/* ─── Clickable ──────────────────────────────────────────────────────────────── */
+/* ─── Pressing the whole card ────────────────────────────────────────────────── */
 
-.arch-card--clickable {
-  cursor: pointer;
-  text-decoration: none;
+.superui-card__press {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: none;
   color: inherit;
-  appearance: none;
   font: inherit;
-  transition:
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  text-align: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
 }
 
-.arch-card--clickable:hover {
-  box-shadow: var(--shadow-component-md);
-  background-color: var(--color-background-subtle);
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-card__press) {
+  color: inherit;
+  text-decoration: none;
 }
 
-.arch-card--clickable:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+/* A button stands on the line as one block. At the top, a cut title leaves no gap below it. */
+button.superui-card__press {
+  vertical-align: top;
 }
 
-.arch-card--clickable:active {
-  box-shadow: var(--shadow-component-sm);
+/* The area of the link or the button: the whole card. Hover and pressed lie over everything in it. */
+.superui-card__press::after {
+  content: '';
+  position: absolute;
+  inset: var(--superui-card-line-inset);
+  /* Over the parts, and one lower than the buttons, so also those before the heading stay on top. */
+  z-index: calc(var(--z-semantic-raised) - 1);
+  border-radius: var(--superui-card-line-radius);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .arch-card--clickable {
-    transition: none;
+@media (hover: hover) {
+  .superui-card__press:hover::after {
+    background-color: var(--superui-card-layer-hover);
   }
 }
 
-/* ─── Header image ───────────────────────────────────────────────────────────── */
+.superui-card__press:active::after {
+  background-color: var(--superui-card-layer-active);
+}
 
-.arch-card__header-image {
+/* Everything else that can be pressed lies above that area. No weight, so a component keeps its own place. */
+:where(.superui-card--clickable) :where(a, button, input, select, textarea, label, summary, audio, video, iframe, [tabindex='0']):where(:not(.superui-card__press)) {
+  position: relative;
+  z-index: var(--z-semantic-raised);
+}
+
+/* The thin edge of the card and a line inside it make one thick line. */
+.superui-card:has(> .superui-card__press:focus-visible, > .superui-card__header .superui-card__press:focus-visible, > .superui-card__on-photo > .superui-card__header .superui-card__press:focus-visible) {
+  border-color: var(--superui-card-edge-focus);
+}
+
+.superui-card__press:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--superui-card-line-focus);
+  outline-offset: calc(-1 * (var(--border-width-focus) + var(--superui-card-line-gap)));
+  box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus) + var(--superui-card-line-gap)) var(--superui-card-line-sides);
+}
+
+/* ─── Selected ───────────────────────────────────────────────────────────────── */
+
+.superui-card.superui-card--selected:not(:has(> .superui-card__press:focus-visible, > .superui-card__header .superui-card__press:focus-visible, > .superui-card__on-photo > .superui-card__header .superui-card__press:focus-visible)) {
+  border-color: var(--superui-card-edge-selected);
+}
+
+.superui-card--selected::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--superui-card-line-inset) + var(--superui-card-line-gap));
+  z-index: var(--z-semantic-raised);
+  border: var(--border-width-strong) solid var(--superui-card-line-selected);
+  border-radius: calc(var(--superui-card-line-radius) - var(--superui-card-line-gap));
+  box-shadow:
+    0 0 0 var(--superui-card-line-gap) var(--superui-card-line-sides),
+    inset 0 0 0 var(--border-width-strong) var(--superui-card-line-sides);
+  pointer-events: none;
+}
+
+/* Both show: the focus on the edge, and selected inside it. */
+.superui-card--selected:has(> .superui-card__press:focus-visible, > .superui-card__header .superui-card__press:focus-visible, > .superui-card__on-photo > .superui-card__header .superui-card__press:focus-visible)::after {
+  inset: calc(var(--superui-card-line-inset) + var(--superui-card-line-gap) + var(--border-width-focus));
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--superui-card-line-sides);
+}
+
+/* ─── Own colors ─────────────────────────────────────────────────────────────── */
+/* The colors reach the parts of this card, and what lies directly in them. Anything deeper can have a
+   background of its own, so it keeps the theme. So never set a token on the card or on a part: all
+   that is inside would inherit it. A part knows its card from React, so the parts of a card inside
+   this one don't get the class. See decision 0069. */
+
+.superui-card--own-colors {
+  --superui-card-layer-hover: color-mix(in srgb, var(--superui-own-text) 8%, transparent);
+  --superui-card-layer-active: color-mix(in srgb, var(--superui-own-text) 16%, transparent);
+  /* Inside the card, because the color of the words can be the color of the page. With the background
+     on both sides, because there can be a picture under it. */
+  --superui-card-line-gap: var(--spacing-component-xsmall);
+  --superui-card-line-focus: var(--superui-own-text);
+  --superui-card-line-selected: var(--superui-own-text);
+  --superui-card-line-sides: var(--superui-own-background);
+  --superui-card-edge-focus: transparent;
+  --superui-card-edge-selected: transparent;
+
+  border-color: transparent;
+}
+
+.superui-card__own-colors > .superui-card__first-line {
+  color: inherit;
+}
+
+/* Nothing but shapes is in a part that loads. */
+.superui-card__own-colors--loading,
+.superui-card__own-colors > .superui-skeleton {
+  --skeleton-bg: color-mix(in srgb, var(--superui-own-text) 16%, transparent);
+  --skeleton-bg-highlight: color-mix(in srgb, var(--superui-own-text) 8%, transparent);
+}
+
+/* ─── Own colors: what lies directly in a part ───────────────────────────────── */
+/* These places are lists on purpose. A shorter selector would also reach what is deeper. The places
+   are the parts, the layers of the header, and the rows of a list that lies directly in a part.
+   --superui-card-words is the color around a word, so a row with colors of its own keeps them. */
+
+.superui-card__own-colors {
+  --superui-card-words: currentcolor;
+  --superui-card-theme-text: var(--color-text-default);
+  --superui-card-theme-text-subtle: var(--color-text-subtle);
+  --superui-card-theme-text-disabled: var(--color-text-disabled);
+}
+
+/* The gray of the theme can be too faint on the card. A row with colors of its own still keeps them. */
+.superui-card__own-colors > .superui-list > .superui-list-item--disabled {
+  --color-text-disabled: color-mix(in srgb, var(--superui-own-text) 80%, transparent);
+}
+
+.superui-card__own-colors > .superui-list > .superui-list-item--disabled > * {
+  --color-text-disabled: var(--superui-card-theme-text-disabled);
+}
+
+.superui-card__own-colors > :is(.superui-list, .superui-description-list) {
+  color: var(--superui-own-text);
+}
+
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__artwork,
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer,
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__end-enhancer > svg,
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+.superui-card__own-colors > .superui-list > .superui-list-heading > * > *,
+.superui-card__own-colors > .superui-description-list > * {
+  color: inherit;
+}
+
+/* A box with a background, but without a color for its words, keeps the text color of the theme, at any
+   depth. The places are those that take the color of the card. Not all of a row or a part: a dark box
+   deeper in it can need the light words of the card. The value comes down to the box, and stops at
+   anything with a text color of its own. */
+.superui-card__own-colors > .superui-list > :not(.superui-list-item, .superui-list-heading),
+.superui-card__own-colors > .superui-list > .superui-list-item--disabled,
+.superui-card__own-colors.superui-card__text > .superui-list,
+:is(
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-box:not(.superui-box--colored),
+:is(
+  .superui-card__own-colors.superui-card__media,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display),
+:is(
+  .superui-card__own-colors.superui-card__media,
+  .superui-card__own-colors > :is(strong, b, em, i),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > .superui-list-item__content,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-link, .superui-button--tertiary, .superui-button--minimal) {
+  --superui-card-box-words: var(--superui-card-theme-text);
+}
+
+.superui-card__own-colors :is(.superui-card, .superui-box--colored, .superui-alert--strong, .superui-banner--strong, [style^="color:"], [style*=" color:"]) {
+  --superui-card-box-words: initial;
+}
+
+/* It counts for nothing, so a color from a class or a style on the box still wins. */
+:where(.superui-card__own-colors .superui-box--filled:not(.superui-box--colored, a, button)) {
+  color: var(--superui-card-box-words, inherit);
+}
+
+/* A text takes the color, and what is in it gets the theme back. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) {
+  --color-text-default: var(--superui-card-words);
+  --color-text-subtle: var(--superui-card-words);
+}
+
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > * {
+  --color-text-default: var(--superui-card-theme-text);
+  --color-text-subtle: var(--superui-card-theme-text-subtle);
+}
+
+/* A link, also in a text there, and in bold or slanted words. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-link:not(.superui-link--inverse),
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > .superui-link:not(.superui-link--inverse),
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(strong, b, em, i) > .superui-link:not(.superui-link--inverse),
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > :is(.superui-card__heading, .superui-card__amount, .superui-card__paragraph),
+  .superui-card__own-colors > .superui-card__first-line > .superui-card__eyebrow,
+  .superui-card__own-colors > .superui-list > :not([class]),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > * > .superui-list-item-label > *,
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-heading, .superui-paragraph, .superui-label, .superui-display) > :is(strong, b, em, i) > .superui-link:not(.superui-link--inverse) {
+  --link-color: var(--superui-card-words);
+  --link-color-hover: var(--superui-card-words);
+  --link-color-visited: var(--superui-card-words);
+  --link-color-active: var(--superui-card-words);
+  --color-border-focus: var(--superui-card-words);
+}
+
+/* Any button gets the ring, but not the one on a picture. Only one without a background gets the words. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button:not(.superui-card__play) {
+  --color-border-focus: var(--superui-own-text);
+}
+
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > :is(.superui-button--tertiary, .superui-button--minimal) {
+  --color-action-ghost-text: var(--superui-card-words);
+  --color-text-subtle: var(--superui-card-words);
+  --color-border-selected: var(--superui-card-words);
+  --color-background-hover: color-mix(in srgb, currentcolor 8%, transparent);
+  --color-background-active: color-mix(in srgb, currentcolor 16%, transparent);
+  --button-spinner-tertiary: var(--superui-card-words);
+}
+
+/* The main button has the two colors the other way around. */
+:is(
+  .superui-card__own-colors,
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button--primary:not(.superui-button--accent) {
+  --color-action-primary: var(--superui-own-text);
+  --color-action-primary-text: var(--superui-own-background);
+  --color-accent-layer-hover: color-mix(in srgb, var(--superui-own-background) 8%, transparent);
+  --color-accent-layer-active: color-mix(in srgb, var(--superui-own-background) 16%, transparent);
+  --button-spinner-primary: var(--superui-own-background);
+}
+
+/* A row can have a background of its own, and the colors of the card can disappear on it. An edge in
+   the background of the card always shows there, and nowhere else. */
+:is(
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button--primary:not(.superui-button--accent, .superui-button--selected) {
+  box-shadow: 0 0 0 var(--border-width-default) var(--superui-own-background);
+}
+
+:is(
+  .superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__body > :is(.superui-list-item__content, .superui-list-item__end-enhancer),
+  .superui-card__own-colors > .superui-list > .superui-list-heading > * > *
+) > .superui-button:focus-visible {
+  box-shadow:
+    inset 0 0 0 var(--button-ring-width) var(--button-ring-inner),
+    0 0 0 calc(2 * var(--button-ring-width)) var(--superui-own-background);
+}
+
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__action:focus-visible {
+  box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) var(--superui-own-background);
+}
+
+/* Not the token of the line, or a list deeper in the row would get it too. */
+.superui-card__own-colors > .superui-list > .superui-list-item > :is(.superui-list-item__body, .superui-list-item__control) {
+  border-block-end-color: color-mix(in srgb, var(--superui-own-text) 24%, transparent);
+}
+
+.superui-card__own-colors > .superui-list > .superui-list-item > .superui-list-item__action {
+  --color-border-focus: var(--superui-own-text);
+}
+
+@media (hover: hover) {
+  .superui-card__own-colors > .superui-list > .superui-list-item--interactive:not(.superui-list-item--disabled):hover {
+    background-color: var(--superui-card-layer-hover);
+  }
+}
+
+.superui-card__own-colors > .superui-list > .superui-list-item--interactive:not(.superui-list-item--disabled):active {
+  background-color: var(--superui-card-layer-active);
+}
+
+.superui-card__own-colors > .superui-divider {
+  --divider-color: color-mix(in srgb, var(--superui-own-text) 24%, transparent);
+}
+
+.superui-card__own-colors > .superui-divider > .superui-divider__label,
+.superui-card__own-colors > :not(.superui-progressbar__wrapper--on-photo) > .superui-progressbar__label {
+  color: var(--superui-own-text);
+}
+
+.superui-card__own-colors > :not(.superui-progressbar__wrapper--on-photo) > .superui-progressbar:not([data-own-accent]) {
+  --progress-bar-track: color-mix(in srgb, var(--superui-own-text) 24%, transparent);
+  --progress-bar-fill: var(--superui-own-text);
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────────── */
+
+.superui-card__header {
+  padding-block: var(--superui-card-padding, var(--card-padding)) 0;
+  padding-inline: var(--superui-card-inline);
+  font-family: var(--typography-family-heading);
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
+}
+
+/* Nothing below it brings its own space. */
+.superui-card__header:is(:last-child, :has(+ .superui-card__media, + :is(.superui-card__body, .superui-card__footer):empty:last-child)) {
+  padding-block-end: var(--superui-card-padding, var(--card-padding));
+}
+
+/* Two columns: the words, and at the end the close button with the badge under it. */
+.superui-card__header--layers {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: var(--spacing-container-padding-medium);
+}
+
+.superui-card__first-line {
+  display: flex;
+  grid-row: 1;
+  grid-column: 1;
+  gap: var(--spacing-component-xsmall);
+  align-items: center;
+  align-self: center;
+  margin-block-end: var(--card-layer-gap);
+  color: var(--color-text-subtle);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-scale-paragraph-small-font-weight);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-card__eyebrow {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-card__eyebrow-icon,
+.superui-card__eyebrow-icon > svg {
   display: block;
-  object-fit: contain;
-  max-width: 100%;
-  border-top-left-radius: var(--radius-xl);
-  border-top-right-radius: var(--radius-xl);
+  flex: none;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
 }
 
-/* ─── Thumbnail ──────────────────────────────────────────────────────────────── */
-
-.arch-card__thumbnail {
-  float: right;
-  inline-size: var(--spacing-96);
-  block-size: var(--spacing-96);
-  object-fit: cover;
-  border-radius: var(--radius-xl);
-  margin-block-end: var(--spacing-12);
-  margin-inline-start: var(--spacing-12);
+/* Without a small line, the words start at the top, beside the close button. */
+.superui-card__text {
+  display: flex;
+  flex-direction: column;
+  grid-row: 1 / span 2;
+  grid-column: 1;
+  gap: var(--card-layer-gap);
+  min-inline-size: 0;
 }
 
-/* ─── Contents ───────────────────────────────────────────────────────────────── */
-
-.arch-card__contents {
-  padding: var(--spacing-16);
+.superui-card__first-line + .superui-card__text {
+  grid-row: 2;
 }
 
-/* ─── Title ──────────────────────────────────────────────────────────────────── */
+.superui-card__illustration {
+  grid-row: 2;
+  grid-column: 2;
+}
 
-.arch-card__title {
+/* The button is larger than its line, so its space goes over the padding of the card. */
+.superui-card .superui-card__close {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  margin: calc((var(--size-icon-large) - var(--size-control-small)) / 2);
+  /* Its icon ends where the badge ends. */
+  margin-inline-end: calc((var(--size-icon-small) - var(--size-control-small)) / 2);
+}
+
+.superui-card__illustration:has(+ .superui-card__close) {
+  margin-block-start: var(--spacing-component-small);
+}
+
+.superui-card__logo {
+  margin-block-end: var(--card-layer-gap);
+}
+
+.superui-card__logo > * {
+  display: block;
+  max-inline-size: 100%;
+}
+
+.superui-card__heading {
   margin: 0;
-  padding: 0;
-  margin-block-end: var(--spacing-12);
-  font-size: var(--typography-scale-heading-small-font-size);
-  font-weight: var(--typography-scale-heading-small-font-weight);
-  line-height: var(--typography-scale-heading-small-line-height);
-  color: var(--color-text-default);
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+
+/* A shape of its own, so the numbers of two cards line up. */
+.superui-card__amount {
+  font-size: var(--typography-scale-heading-large-font-size);
+  font-weight: var(--typography-scale-heading-large-font-weight);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--typography-scale-heading-large-line-height);
+  overflow-wrap: anywhere;
+}
+
+.superui-card__paragraph {
+  margin: 0;
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-scale-paragraph-medium-font-weight);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  overflow-wrap: anywhere;
+}
+
+.superui-card__clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--superui-card-lines);
+  line-clamp: var(--superui-card-lines);
 }
 
 /* ─── Body ───────────────────────────────────────────────────────────────────── */
 
-.arch-card__body {
-  flex: 1;
-  margin-block-end: var(--spacing-16);
-  color: var(--color-text-default);
+/* It scrolls sideways, so it clips. There is always room for the focus ring of a full-width field. */
+.superui-card__body {
+  --superui-card-ring-room: calc(var(--border-width-focus) + var(--spacing-focus-offset));
+
+  flex: 1 0 auto;
+  /* The card cuts off what is wider than it. Here people can scroll to it. Never up and down. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: max(
+    var(--superui-card-padding, var(--card-padding)),
+    var(--superui-card-ring-room)
+  );
+  padding-inline: max(var(--superui-card-inline), var(--superui-card-ring-room));
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-/* ─── Actions ────────────────────────────────────────────────────────────────── */
-
-.arch-card__actions {
-  font-size: var(--typography-scale-label-medium-font-size);
-  font-weight: var(--typography-scale-label-medium-font-weight);
+.superui-card__body:focus-visible {
+  outline: var(--border-width-focus) solid var(--superui-card-line-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-/* ─── Legacy sub-components (backwards compat) ───────────────────────────────── */
-
-.arch-card__header {
-  padding-inline: var(--spacing-16);
-  padding-block: var(--spacing-12);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+/* The text belongs to its title. */
+.superui-card__header + .superui-card__body {
+  padding-block-start: max(var(--spacing-component-xsmall), var(--superui-card-ring-room));
 }
 
-.arch-card__footer {
-  padding-inline: var(--spacing-16);
-  padding-block: var(--spacing-12);
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+/* After a header with layers there can be anything, so it gets the usual space. */
+.superui-card__header--layers + .superui-card__body {
+  padding-block-start: max(var(--superui-card-padding, var(--card-padding)), var(--superui-card-ring-room));
+}
+
+.superui-card__body:empty {
+  display: none;
+}
+
+/* For content with space of its own, such as the rows of a list, which then line up with the words. */
+.superui-card__body--no-padding {
+  padding-inline: 0;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.superui-card__footer {
+  /* At the bottom, also when the cards beside it are higher. */
+  margin-block-start: auto;
+  padding: var(--superui-card-padding, var(--card-padding));
+  padding-inline: var(--superui-card-inline);
+}
+
+.superui-card__footer:has(> .superui-button),
+.superui-card__footer--center,
+.superui-card__footer--full {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-small);
+}
+
+.superui-card__footer--center {
+  justify-content: center;
+}
+
+.superui-card__footer--full > * {
+  flex: 1 1 var(--size-container-xxsmall);
+}
+
+/* Its children can turn out to show nothing. */
+.superui-card__footer.superui-card__footer:empty {
+  display: none;
+}
+
+/* A wide button has square sides, also if it asks for round ones. */
+.superui-card__footer--full > .superui-button {
+  border-radius: var(--card-button-radius);
+}
+
+/* The part above brings the space. A picture that goes from edge to edge, or stands beside the text, doesn't. */
+:is(.superui-card__body:not(:empty), .superui-card__footer, :is(.superui-card__media--inset, .superui-card__media--own:not(.superui-card__media--small, .superui-card__media--large, :has(> :is(img, svg, video, picture, iframe)))):not(.superui-card__media--start, .superui-card__media--end)) + :is(.superui-card__header, .superui-card__footer) {
+  padding-block-start: 0;
+}
+
+:is(.superui-card__body:not(:empty), .superui-card__footer, :is(.superui-card__media--inset, .superui-card__media--own:not(.superui-card__media--small, .superui-card__media--large, :has(> :is(img, svg, video, picture, iframe)))):not(.superui-card__media--start, .superui-card__media--end)) + .superui-card__body {
+  margin-block-start: calc(-1 * var(--superui-card-ring-room));
+  padding-block-start: var(--superui-card-ring-room);
+}
+
+/* ─── Media ──────────────────────────────────────────────────────────────────── */
+
+.superui-card__media {
+  position: relative;
+  flex: none;
+}
+
+.superui-card__media--small {
+  block-size: var(--card-picture-height-small);
+}
+
+.superui-card__media--large {
+  block-size: var(--card-picture-height-large);
+}
+
+.superui-card__media > :is(.superui-card__picture, img, svg, video, picture, iframe) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: var(--superui-card-focal-point, center);
+}
+
+.superui-card__media > iframe {
+  border: none;
+}
+
+.superui-card__media > img {
+  background-color: var(--color-background-subtle);
+}
+
+/* Anything in a box with a height is as high as the box. */
+.superui-card__media:is(.superui-card__media--small, .superui-card__media--large) > :first-child {
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+
+.superui-card__media--inset {
+  margin: var(--superui-card-padding, var(--card-padding));
+  margin-inline: var(--superui-card-inline);
+  border-radius: var(--radius-component-medium);
+  overflow: hidden;
+}
+
+/* The part above brings the space. */
+:is(.superui-card__header, .superui-card__body, .superui-card__footer, .superui-card__media--inset, .superui-card__media--own:not(.superui-card__media--small, .superui-card__media--large, :has(> :is(img, svg, video, picture, iframe)))) + .superui-card__media--inset {
+  margin-block-start: 0;
+}
+
+/* Your own content can be anything, so it gets the space of a text. A Carousel lines up with the words. */
+.superui-card__media--own {
+  --superui-carousel-gutter: var(--superui-card-inline);
+}
+
+.superui-card__media--own:not(.superui-card__media--inset, .superui-card__media--small, .superui-card__media--large, :has(> :is(img, svg, video, picture, iframe))) {
+  padding-block: var(--superui-card-padding, var(--card-padding));
+}
+
+:is(.superui-card__header, .superui-card__body, .superui-card__footer) + .superui-card__media--own:not(.superui-card__media--inset, .superui-card__media--small, .superui-card__media--large, :has(> :is(img, svg, video, picture, iframe))) {
+  padding-block-start: 0;
+}
+
+/* In the middle, on any picture. */
+.superui-card__media .superui-card__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-card__action {
+  position: absolute;
+  inset-block-start: var(--spacing-component-small);
+  inset-inline-end: var(--spacing-component-small);
+}
+
+/* ─── Media beside the text ──────────────────────────────────────────────────── */
+
+/* The text is one column, and the picture is as tall as all of it. */
+.superui-card:has(> .superui-card__media--start) {
+  display: grid;
+  grid-template-rows: repeat(3, auto) 1fr;
+  grid-template-columns: var(--card-media-size) minmax(0, 1fr);
+}
+
+.superui-card:has(> .superui-card__media--end) {
+  display: grid;
+  grid-template-rows: repeat(3, auto) 1fr;
+  grid-template-columns: minmax(0, 1fr) var(--card-media-size);
+}
+
+.superui-card__media--start,
+.superui-card__media--end {
+  grid-row: 1 / span 4;
+}
+
+/* Out of the flow, so it doesn't make the card taller than its text. */
+.superui-card__media:is(.superui-card__media--start, .superui-card__media--end) > :first-child {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+
+.superui-card__media--start ~ * {
+  grid-column: 2;
+}
+
+.superui-card__media--end {
+  grid-column: 2;
+}
+
+.superui-card__media--end ~ * {
+  grid-column: 1;
+}
+
+/* ─── Picture behind the text ────────────────────────────────────────────────── */
+
+.superui-card--photo {
+  justify-content: flex-end;
+  min-block-size: var(--card-photo-height);
+  background-color: var(--color-background-inverse);
+  background-clip: padding-box;
+}
+
+.superui-card__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--superui-card-focal-point, center);
+}
+
+/* The layer is at full strength before the first line of text starts. */
+.superui-card__on-photo {
+  display: flex;
+  flex-direction: column;
+  padding-block-start: var(--spacing-layout-edge);
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--color-background-overlay) var(--spacing-layout-edge)
+  );
+  color: var(--color-text-default);
+}
+
+.superui-card__on-photo--loading {
+  background-image: none;
+}
+
+/* The shapes of the words lie on it, so it is lighter than they are. */
+.superui-card--photo:has(> .superui-card__background--loading),
+.superui-card__background--loading {
+  background-color: var(--color-background-subtle);
+}
+
+/* The picture hides the usual layer. */
+.superui-card--photo {
+  --superui-card-layer-hover: var(--color-background-inverse-hover);
+  --superui-card-layer-active: var(--color-background-inverse-active);
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────────── */
+/* An empty line of text sets the height of each shape. Two classes, to win over the sizes of Skeleton. */
+
+.superui-card .superui-card__line {
+  block-size: auto;
+  border-radius: var(--radius-component-small);
+}
+
+.superui-card .superui-card__line::before {
+  content: '\200b';
+}
+
+/* A little lower than the line, so two shapes don't touch. */
+.superui-card .superui-card__line:not(.superui-card__line--logo) {
+  clip-path: inset(calc(var(--spacing-component-xsmall) / 2) 0 round var(--radius-component-small));
+}
+
+.superui-card .superui-card__picture {
+  border-radius: 0;
+}
+
+.superui-card .superui-card__line:is(.superui-card__line--eyebrow, .superui-card__line--logo) {
+  inline-size: 40%;
+}
+
+.superui-card .superui-card__line:is(.superui-card__line--heading, .superui-card__line--last) {
+  inline-size: 75%;
+}
+
+.superui-card .superui-card__line--amount {
+  inline-size: 50%;
+}
+
+.superui-card__paragraph > .superui-card__line + .superui-card__line {
+  margin-block-start: var(--card-layer-gap);
+}
+
+.superui-card .superui-card__button-shape {
+  inline-size: var(--size-container-xxsmall);
+  max-inline-size: 100%;
+  block-size: var(--card-button-height);
+  border-radius: var(--card-button-radius);
+}
+
+.superui-card .superui-card__footer--full > .superui-card__button-shape {
+  inline-size: 100%;
+}
+
+.superui-card__footer--center > .superui-card__button-shape {
+  flex: none;
+}
+
+/* ─── Feed ───────────────────────────────────────────────────────────────────── */
+
+.superui-card-feed {
+  container-type: inline-size;
+  inline-size: 100%;
+}
+
+.superui-card-feed__item {
+  display: grid;
+}
+
+/* A card with colors of its own or a picture behind it needs its background, or people can't read it. */
+.superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo) {
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.superui-card-feed__item + .superui-card-feed__item {
+  border-block-start: var(--card-feed-line-width) solid var(--card-feed-line);
+}
+
+/* From edge to edge. In the grid it is a card with round corners, like outside a feed. */
+@container (width < 600px) {
+  .superui-card-feed__item > .superui-card:is(.superui-card--own-colors, .superui-card--photo) {
+    --superui-card-line-radius: 0px;
+
+    border: none;
+    border-radius: 0;
+  }
+}
+
+@container (width >= 600px) {
+  .superui-card-feed__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--size-container-xsmall), 100%), 1fr));
+    align-items: start;
+    gap: var(--card-feed-gap);
+  }
+
+  .superui-card-feed__item + .superui-card-feed__item {
+    border-block-start: none;
+  }
+
+  .superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo) {
+    --superui-card-inline: 0px;
+    /* The lines go around the words, not over them. */
+    --superui-card-line-inset: calc(-1 * var(--spacing-component-small));
+
+    overflow: visible;
+  }
+
+  .superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo):has(> :is(.superui-card__media--start, .superui-card__media--end)) {
+    column-gap: var(--superui-card-padding, var(--card-padding));
+  }
+
+  /* No edge, so words and pictures all start at the top and at the start. */
+  .superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo) > :is(.superui-card__header, .superui-card__body):first-child {
+    padding-block-start: 0;
+  }
+
+  .superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo) > .superui-card__body {
+    margin-inline: calc(-1 * var(--superui-card-ring-room));
+  }
+
+  .superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo) > .superui-card__body--no-padding {
+    margin-inline: calc(-1 * var(--superui-card-padding, var(--card-padding)));
+  }
+
+  /* There is no edge that the picture could reach, so it gets round corners. */
+  .superui-card-feed__item > .superui-card:not(.superui-card--own-colors, .superui-card--photo) > .superui-card__media {
+    border-radius: var(--card-radius);
+    overflow: hidden;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser puts the page's color behind words on a picture, but not in the gaps. */
+
+@media (forced-colors: active) {
+  .superui-card__on-photo {
+    background: Canvas;
+  }
 }

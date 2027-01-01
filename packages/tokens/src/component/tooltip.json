@@ -1,0 +1,32 @@
+{
+  "tooltip": {
+    "bg": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
+    },
+    "padding-x": {
+      "$value": "{spacing.component.medium}",
+      "$type": "dimension"
+    },
+    "padding-y": {
+      "$value": "{spacing.component.small}",
+      "$type": "dimension"
+    },
+    "max-width": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
+    "arrow-size": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    }
+  }
+}

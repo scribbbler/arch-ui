@@ -1,0 +1,131 @@
+---
+sidebar_label: Writing
+title: "Writing"
+description: "Clear words help people do what they came for. Here is how to write them."
+instead: "Writing words for people who can't see a picture? Go to [Alternative text](/foundations/alternative-text)."
+keywords: [words, copy, text, tone of voice, microcopy, button text, labels, capital letters, dates]
+eyebrow: "Content"
+status: "Draft"
+hide_title: true
+---
+
+import { Button } from '../../../../packages/components/src/Button';
+import { EmptyState } from '../../../../packages/components/src/EmptyState';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+<Sample>
+  <EmptyState kind="firstUse" title="No projects yet" description="Create one to keep your files and tasks together." action={<Button>Create project</Button>} />
+</Sample>
+
+The title says what is going on. The text says why it is worth it. The button says what happens next.
+
+## Voice and tone
+
+- **Short.** One idea in a sentence.
+- **To the person.** Say "you" and "your".
+- **Most important first.** Many people read three words and move on.
+- **Friendly, and calm when it is serious.** Say what people can do, not only what they can't.
+
+## Common phrases
+
+| Instead of | Write |
+|------------|-------|
+| Submit | Send message |
+| Invalid input | Write the date like this: May 24, 2027 |
+| Are you sure? | Delete this file? |
+| Your request has been processed successfully | Order placed |
+| No data available | No meetings this week |
+| Click here | See all orders |
+
+## Word choice
+
+Use everyday words: "use", not "utilize", and "sign in", not "authenticate". Give one thing one name, on every page.
+
+"Don't", "it's" and "you're" are fine. Say what other short forms mean the first time, or leave them out.
+
+## Grammar
+
+Say who does what, and write about now.
+
+## Capitalization
+
+Start with one capital letter, and write the rest small. Names keep theirs.
+
+## Punctuation
+
+Leave out "&" and the slash, and never write an exclamation mark. In a message to one person, an emoji at the end is fine.
+
+## Numbers and dates
+
+### Numbers
+
+Write numbers as digits, and large ones in full. In a chart, a short number beside a line is fine.
+
+### Dates and times
+
+- Write the month as a word. In some countries 05/06 is May, and in others it is June.
+- Say "today" or "tomorrow" when it is that close.
+
+## Buttons
+
+Start with a verb and name the thing. People should know what happens without reading the rest. [Button](/components/button?tab=content) has more about its words.
+
+## Error messages
+
+Say what happened and what people can do. Don't blame them, and don't joke. More about this in [Error handling](/patterns/errors).
+
+## Localization
+
+The same words can be much longer in German or Finnish, so let buttons and tags grow. Skip sayings, because most don't work in another language.
+
+Building a page in another language? [RTL](/get-started/right-to-left) also shows how to change our built-in words.
+
+## Inclusive language
+
+Don't guess who people are, how they live or what they can do. Never use somebody's culture as a joke or a decoration.
+
+## Accessibility
+
+- Write a link so that it makes sense alone. Some people jump from link to link and hear nothing in between.
+- Don't point with a place or a color. Use the name.
+- Avoid short forms like "e.g.". They are read out in odd ways.
+
+## Code
+
+### Basic usage
+
+Let the browser write dates and numbers. It knows how each language does it.
+
+```tsx
+export function Opening({ date, price, locale }: { date: Date; price: number; locale: string }) {
+  const day = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' });
+  const money = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
+  return (
+    <p>
+      <time dateTime={date.toISOString()}>{day.format(date)}</time>, {money.format(price)}
+    </p>
+  );
+}
+```
+
+### Rules
+
+- Write the words as they should appear. Never use CSS to make capitals.
+- Keep a whole sentence in one string, with places for names and numbers. The order of words differs per language.
+- Use `Intl.PluralRules` for one and many. Some languages have more than two forms.
+- Never set a fixed width on something that holds words.
+- Set `lang` on `html`, so words are read out the right way.
+
+### Built-in text
+
+Some components bring words of their own, such as "Close". They are in English until you change them.
+
+| Where | How |
+|-------|-----|
+| In the whole app | `locale` on `AppProvider`. What you leave out stays in English. |
+| In one component | Its `labels`. They win over `locale`. |
+
+[RTL](/get-started/right-to-left?tab=code#translations) has more. Only `AccessibilityChecker` stays in English, because it is for the people who build the page.

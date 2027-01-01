@@ -1,11 +1,14 @@
 {
   "name": "Input",
   "version": "1.0.0",
-  "description": "A single-line text input component. Integrates with FormControl context to receive id, required, disabled, and invalid state automatically. Supports optional leading and trailing element slots (icon, button, adornment) and three sizes.",
+  "description": "A single-line text input component. Integrates with FormControl context to receive id, required, disabled, and invalid state automatically. Supports optional leading and trailing element slots (an icon, a unit) and four sizes.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-required",
       "aria-disabled",
@@ -17,9 +20,12 @@
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-required is set when the FormControl is required.",
       "aria-invalid is set when the FormControl is invalid.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
-      "Minimum touch target for md and lg sizes meets the 44x44px requirement.",
-      "leftElement and rightElement are aria-hidden so decorative icons do not pollute the accessible name."
+      "Clicked into or typed in, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field until the first edit. Read-only fields never get the thick outline.",
+      "Minimum touch target for medium and large sizes meets the 44x44px requirement.",
+      "leftElement and rightElement are aria-hidden so decorative icons do not pollute the accessible name.",
+      "The clear and show password buttons are in the tab order, after the field.",
+      "The show password button keeps its name and says whether it is pressed.",
+      "While loading, the description of the field ends with \"Loading\"."
     ]
   },
   "props": {
@@ -29,9 +35,9 @@
       "description": "The HTML input type."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Controls the input height, padding, and font size. xs is a compact size for dense UIs. md and lg meet the 44px minimum touch target."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Controls the input height, padding, and font size. xsmall is a compact size for dense UIs. medium and large meet the 44px minimum touch target."
     },
     "leftElement": {
       "type": "ReactNode",
@@ -46,12 +52,12 @@
     "clearable": {
       "type": "boolean",
       "default": false,
-      "description": "When true, shows a clear button (×) when the input has a value. Fires onChange with an empty value on clear."
+      "description": "Shows a clear button while there is text. It empties the field with one normal change event and keeps the focus in it."
     },
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "disabled": {
       "type": "boolean",
@@ -67,52 +73,96 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outer wrapper div."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon. People can keep typing."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "revealable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that shows and hides the password. Only for type password."
+    },
+    "labels": {
+      "type": "Partial<InputLabels>",
+      "description": "clear, showPassword and loading."
     }
   },
   "sizes": {
-    "xs": "min-block-size 24px — very compact, for dense UIs like data tables. Does not meet touch target.",
-    "sm": "min-block-size 32px — suitable for dense UIs. Does not meet 44px touch target; avoid on touch-primary interfaces.",
-    "md": "min-block-size 40px — default. Meets 44px touch target via min-inline-size and padding.",
-    "lg": "min-block-size 48px — for prominent or standalone fields."
+    "xsmall": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
+    "small": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
+    "medium": "48px high. The default.",
+    "large": "56px high, for prominent fields."
   },
   "usage": {
     "do": [
       "Always pair with a FormLabel (via FormControl) to provide an accessible name.",
       "Use leftElement for leading icons that visually clarify the input purpose (e.g., search icon, currency symbol).",
-      "Use rightElement for trailing actions like show/hide password or clear buttons.",
-      "Use size='sm' only in dense UI contexts like data tables where 44px targets are not achievable."
+      "Use rightElement for an icon or a unit, such as EUR. For buttons, use clearable and revealable: screen readers can't reach rightElement.",
+      "Use size='small' only in dense UI contexts like data tables where 44px targets are not achievable.",
+      "Set autoComplete, so browsers and password managers can fill in the field."
     ],
     "dont": [
-      "Do not place interactive elements in leftElement or rightElement without making them keyboard-accessible separately.",
+      "Do not place buttons or links in leftElement or rightElement. They are hidden from screen readers.",
       "Do not use inline styles to adjust input appearance — add a token and use var(--token-name) in the CSS.",
       "Do not omit a label — if a visible label is not possible, provide aria-label directly on the Input."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-disabled",
-    "color-border-default",
+    "border-width-control",
+    "border-width-focus",
+    "border-width-strong",
     "color-border-focus",
-    "color-border-danger",
-    "color-border-success",
-    "color-border-disabled",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-placeholder",
-    "color-text-disabled",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "radius-component-sm",
-    "radius-component-md",
-    "typography-scale-text-xs-font-size",
-    "typography-scale-text-xs-line-height",
-    "typography-scale-text-sm-font-size",
-    "typography-scale-text-sm-line-height",
-    "typography-scale-text-md-font-size",
-    "typography-scale-text-md-line-height",
-    "typography-scale-text-lg-font-size",
-    "typography-scale-text-lg-line-height",
-    "border-width-default"
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-success",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-medium",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "spacing-control-gap-small",
+    "spacing-field-icon-gap",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

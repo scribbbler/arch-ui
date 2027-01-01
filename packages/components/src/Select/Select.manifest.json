@@ -1,13 +1,21 @@
 {
   "name": "Select",
   "version": "1.0.0",
-  "description": "A native <select> element styled consistently with the Input component. Uses a custom chevron via CSS background-image to replace the browser default arrow. Integrates with FormControl context to receive id, disabled, required, and invalid state automatically.",
+  "description": "A native <select> element styled consistently with the Input component. Its arrow points up while the list is open. Integrates with FormControl context to receive id, disabled, required, and invalid state automatically.",
   "status": "stable",
   "accessibility": {
     "role": "combobox",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Space", "Enter"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Space",
+      "Enter"
+    ],
     "ariaAttributes": [
       "aria-required",
+      "aria-readonly",
       "aria-disabled",
       "aria-invalid",
       "aria-describedby"
@@ -17,20 +25,21 @@
       "When used inside a FormControl, the select id is set to the context id so the FormLabel htmlFor links correctly.",
       "aria-describedby is automatically built from '{id}-helper' and/or '{id}-error' when inside a FormControl.",
       "aria-invalid is set when the FormControl is invalid or isError prop is true.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
-      "Minimum touch target for md and lg sizes meets the 44x44px requirement."
+      "While its list is open, it has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the field.",
+      "Minimum touch target for medium and large sizes meets the 44x44px requirement.",
+      "A native select has no read-only state, so the keys and the pointer are stopped and aria-readonly says why."
     ]
   },
   "props": {
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg'",
-      "default": "md",
-      "description": "Controls the select height, padding, and font size. xs is a compact size for dense UIs. md and lg meet the 44px minimum touch target."
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Controls the select height, padding, and font size. xsmall is a compact size for dense UIs. medium and large meet the 44px minimum touch target."
     },
     "placeholder": {
       "type": "string",
       "default": "undefined",
-      "description": "Inserts a disabled, empty-value <option> as the first item to act as a placeholder prompt."
+      "description": "Inserts a disabled, empty-value <option> as the first item to act as a placeholder prompt. It is selected until the user chooses, unless value or defaultValue is set, so a form submits nothing for the field and required validation fails. Ignored as the initial selection when multiple is true."
     },
     "multiple": {
       "type": "boolean",
@@ -50,7 +59,7 @@
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "children": {
       "type": "ReactNode",
@@ -61,13 +70,43 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the wrapper div."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can reach and read the select, but not change it. Also inherited from FormControl."
+    },
+    "loadingLabel": {
+      "type": "string",
+      "default": "Loading",
+      "description": "Said to people who use a screen reader, while the field is loading."
     }
   },
   "sizes": {
-    "xs": "min-block-size 24px — very compact, for dense UIs. Does not meet touch target.",
-    "sm": "min-block-size 32px — suitable for dense UIs. Does not meet 44px touch target; avoid on touch-primary interfaces.",
-    "md": "min-block-size 40px — default. Meets 44px touch target.",
-    "lg": "min-block-size 48px — for prominent or standalone fields."
+    "xsmall": "28px high, for dense layouts such as data tables. Smaller than a 44px touch target.",
+    "small": "36px high, for dense layouts. Smaller than a 44px touch target, so avoid it on touch screens.",
+    "medium": "48px high. The default.",
+    "large": "56px high, for prominent fields."
   },
   "usage": {
     "do": [
@@ -76,30 +115,52 @@
       "Use isError or FormControl invalid prop to signal validation failures."
     ],
     "dont": [
-      "Do not use for more than ~10 options without considering a searchable combobox instead.",
+      "Do not use for more than about 15 options without considering a searchable combobox instead.",
       "Do not use multiple unless the interface clearly communicates that multi-selection is available.",
       "Do not omit a label — if a visible label is not possible, provide aria-label directly on the Select."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-disabled",
-    "color-background-subtle",
-    "color-border-default",
+    "border-width-control",
+    "border-width-focus",
+    "border-width-strong",
     "color-border-focus",
-    "color-border-danger",
-    "color-border-success",
-    "color-border-disabled",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-disabled",
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "radius-component-sm",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "border-width-default"
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-disabled",
+    "color-icon-success",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "radius-component-medium",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "spacing-field-icon-gap",
+    "spacing-field-padding-x",
+    "spacing-field-padding-y",
+    "spacing-focus-offset",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
   ]
 }

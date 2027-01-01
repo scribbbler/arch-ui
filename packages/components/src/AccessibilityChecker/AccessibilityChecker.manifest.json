@@ -1,0 +1,96 @@
+{
+  "name": "AccessibilityChecker",
+  "version": "1.0.0",
+  "description": "A tool for the people who build an app, only in development. While they work, it checks the page with axe-core and lists each problem in plain words: what is wrong, who it affects, how to fix it, and where. Automatic checks find only some problems.",
+  "category": "utility",
+  "status": "beta",
+  "accessibility": {
+    "role": "region",
+    "keyboardInteraction": [
+      "Tab — reaches the button, and the list when it is open. The focus is never kept inside",
+      "Enter, Space — opens the list or a problem, moves the list, or shows an element on the page",
+      "Escape — closes the list, and nothing else"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-expanded",
+      "aria-controls"
+    ],
+    "notes": [
+      "It leaves itself out of the check.",
+      "It speaks only after people press \"Check again\", not while they work.",
+      "Its position is fixed, so the page keeps its layout. People can move it to another corner, and it stays there until they close the tab. The frame around an element lies on top of the page and changes nothing in it.",
+      "An empty list does not mean that a page is accessible. Also test with a keyboard, a screen reader and zoom.",
+      "While it shows an element, the list gets lower, and goes to another corner if it would cover the element.",
+      "Its words are English and marked so, on any page."
+    ]
+  },
+  "props": {
+    "corner": {
+      "type": "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
+      "default": "bottom-start",
+      "description": "The corner of the window it starts in. People can move it."
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the list right away, not only the button."
+    },
+    "ignore": {
+      "type": "readonly string[]",
+      "description": "The ids of rules to leave out, such as ['region']. The list shows the name of each rule."
+    }
+  },
+  "usage": {
+    "do": [
+      "Render it once, at the end of the app.",
+      "Fix the problems at the top of the list first. They keep the most people out.",
+      "Also test by hand."
+    ],
+    "doNot": [
+      "Do not say that a page is accessible because the list is empty.",
+      "Do not use ignore to make the list shorter. Use it for a rule that does not fit your app, and write down why.",
+      "Do not use it in place of tests that run by themselves."
+    ]
+  },
+  "examples": [
+    {
+      "title": "In an app",
+      "code": "<App />\n<AccessibilityChecker />"
+    }
+  ],
+  "relatedComponents": [
+    "AppProvider",
+    "Announcer"
+  ],
+  "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "color-background-default",
+    "color-background-subtle",
+    "color-border-default",
+    "color-border-focus",
+    "color-surface-overlay",
+    "color-text-default",
+    "color-text-subtle",
+    "radius-component-large",
+    "radius-component-medium",
+    "shadow-component-large",
+    "shadow-component-medium",
+    "size-container-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
+    "typography-family-body",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "z-semantic-tooltip"
+  ]
+}

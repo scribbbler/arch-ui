@@ -1,118 +1,280 @@
 ---
 sidebar_label: Page controls
 title: "Page controls"
-description: "A set of indicator dots representing pages or steps in a carousel, onboarding flow, or slideshow."
-eyebrow: "NAVIGATION"
-status: "Draft"
+description: "Page controls are dots that show how many pages there are, and which one people see now."
+keywords: [page dots, carousel dots, page indicator]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { PageControl } from '../../../../packages/components/src/PageControl';
+import { Box } from '../../../../packages/components/src/Box';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { PhotoSample, Sample } from '@site/src/components/Samples';
+import { Dots, DotStates, Introduction, OnDark } from '@site/src/samples/page-controls';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100px'}}>
-    <PageControl numPages={5} currentPage={1} onChange={() => {}} />
-  </div>
-</div>
+<Sample><Dots /></Sample>
 
 **Common alternative names**
 
 Page dots, page indicator, carousel dots
 
-Usage guidelines coming soon.
+## Anatomy
+
+A dot for each page. The one people are on has a stronger color and is a little larger.
+
+## Usage
+
+A row of dots shows how many pages there are, and which one people see. It suits a few things that people look at one by one.
+
+### Types
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **All dots** | <ExamplePicture label="Five dots"><PageControl numPages={5} defaultPage={1} /></ExamplePicture> | There are up to seven pages |
+| **Shorter row** | <ExamplePicture label="A shorter row, with small dots at both ends"><PageControl numPages={20} defaultPage={9} maxDots={5} /></ExamplePicture> | There are more. Small dots at the ends say that the row goes on |
+| **With a background** | <ExamplePicture label="Dots with a fill behind them"><Box padding="spacing-component-small" background="color-background-muted" radius="radius-component-medium"><PageControl numPages={5} defaultPage={1} hasBackground /></Box></ExamplePicture> | The dots are on top of a photo |
+| **Fixed colors** | <ExamplePicture label="Dots for a dark background"><OnDark><PageControl numPages={5} defaultPage={1} theme="dark" /></OnDark></ExamplePicture> | What is behind them has one color, in the light and the dark theme |
+
+</div>
+
+Twenty pages in a shorter row, dots on a photo, and large dots on a dark surface:
+
+<Sample><Dots name="Photos of the garden" pages={20} start={9} maxDots={7} /></Sample>
+
+<PhotoSample><Dots name="Photos of the lake" hasBackground /></PhotoSample>
+
+<Sample><OnDark><Dots name="Photos at night" theme="dark" size="large" /></OnDark></Sample>
+
+### When to use
+
+- People look at a few photos or cards, one at a time.
+- An introduction has a few pages that people swipe through.
+- How many there are matters more than what each one is called.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Photos or cards that slide | [Carousel](/components/carousel), which has its own dots |
+| Pages of results | [Pagination](/components/pagination) |
+| Steps to finish | [Progress steps](/components/progress-steps) |
+
+## Behavior
+
+### States
+
+<DotStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A gray dot. |
+| **Hover** | A stronger dot, when people use a mouse. |
+| **Focus** | A blue ring around the dot. It shows where the keyboard is. |
+| **Current page** | The strongest dot, and a little larger. |
+| **Disabled** | All dots are faded, and nothing happens. |
+
+### Wrapping and truncation
+
+The dots stay on one line. A shorter row moves along with the page, and the current dot stays in the middle.
+
+### Touch targets
+
+The space around a dot can be pressed too. Even so, a dot is much smaller than a finger.
+
+### Motion
+
+A dot changes its color and its size gently. If someone has asked their device to reduce motion, it changes at once.
+
+## Best practices
+
+- **Offer another way too.** Let people swipe, or add buttons.
+- **One sign is enough.** When a piece of the next card is in view, leave the dots out. See [Carousel](/components/carousel).
+
+## Accessibility
+
+- Give the row a name, such as "Photos of the house".
+- The arrow keys go from dot to dot.
+
+## Examples
+
+A short introduction to a calendar. Press an arrow or a dot to see the next page.
+
+### Narrow
+
+<Sample isPhone>
+  <Introduction name="Introduction, on a phone" />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Introduction name="Introduction" />
+</Sample>
+
+## Related components
+
+- [Carousel](/components/carousel): a row of items people move through
+- [Pagination](/components/pagination): splits a long list into pages
+- [Progress steps](/components/progress-steps): the steps of a longer task
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The space around a dot can be pressed too, halfway to the next one. The active dot is also drawn a little larger. In Small, the dots at the ends are as large as the others. In Medium they are 4px, and in Large 8px.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **A dot changes its color and size** | 100ms |
+
+## Type and color
+
+### Colors by state
+
+<SpecTable
+  label="Row"
+  rows={{
+    Dots: '.superui-page-control',
+  }}
+  columns={{
+    'Active dot': '.superui-page-control__dot.superui-page-control__dot--active => background-color',
+    'Other dots': '.superui-page-control__dot => background-color',
+    'Disabled dots': '.superui-page-control__dot.superui-page-control__dot--disabled => background-color',
+  }}
+/>
+
+With fixed colors, the dots have the colors of one theme everywhere.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name of the row** | "Page navigation", or the name you give it |
+| **Name of a dot** | "Page 3", or your own words, such as "Photo 3 of 5" |
+| **Role** | A tab, in a list of tabs |
+| **State** | Which one is selected |
+| **Place** | Its place among all pages, also in a shorter row |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Names
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+People only hear these words.
 
-Status & changelog coming soon.
+- Name the row after what people look at.
+- Say what each page is, together with its number.
+
+| Instead of | Write |
+|------------|-------|
+| Slide indicator | Photos of the house |
+| 3 | Photo 3 of 5 |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `numPages` | `number` | Required |  |
+| `currentPage` | `number` |  | The page now, kept by your app. The first page is 0. |
+| `defaultPage` | `number` | `0` | The page at the start, kept by the dots |
+| `onChange` | `(page: number) => void` |  |  |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | Dots of 4, 8 or 12 pixels |
+| `maxDots` | `number` | All pages | The most dots to show |
+| `theme` | `'light' \| 'dark'` | The page's theme | Keeps the dots the same in both themes: `'light'` for a light background, `'dark'` for a dark one |
+| `hasBackground` | `boolean` | `false` | A fill behind the dots |
+| `disabled` | `boolean` | `false` |  |
+| `labels` | `Partial<PageControlLabels>` |  | `pages`, and `page(number, count)` |
+| `className`, `ref` |  |  | Go to the root |
 
-```jsx
-import { PageControls } from '@arch-ui/components';
+## Basic usage
 
-function ImageCarousel({ images }) {
-  const [current, setCurrent] = useState(0);
+Dots for twelve photos, in a shorter row.
 
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { PageControl } from '@superuikit/components';
+
+export function PhotoDots() {
+  const [page, setPage] = useState(0);
   return (
-    <div>
-      <img src={images[current]} alt="" />
-      <PageControls
-        total={images.length}
-        current={current}
-        onChange={setCurrent}
-      />
-    </div>
+    <PageControl
+      numPages={12}
+      currentPage={page}
+      onChange={setPage}
+      maxDots={7}
+      labels={{ pages: 'Photos of the house', page: (number, count) => `Photo ${number} of ${count}` }}
+    />
   );
 }
 ```
 
----
+### Rules
 
-## Expected props
+- Always count from 0 in `currentPage` and `onChange`. The label counts from 1.
+- Always set `labels.pages`.
+- Use `theme` on one flat color. On a photo, use `hasBackground`.
+- Set `maxDots` to an odd number, so the current dot can be in the middle.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `total` | `number` | -- | Total number of pages or steps. |
-| `current` | `number` | -- | Zero-indexed active page. |
-| `onChange` | `(index: number) => void` | -- | Called when the user taps a dot to navigate directly. |
-| `size` | `'sm' \| 'md'` | `'md'` | Dot size. |
-| `className` | `string` | -- | Additional class names. |
+## Variants
 
----
+| Name | Code |
+|------|------|
+| Shorter row | `maxDots` |
+| With a background | `hasBackground` |
+| Fixed colors | `theme="light"` or `theme="dark"` |
 
-## States
+## Keyboard interaction
 
-- **Active** -- the current dot is filled with the primary accent colour and may be slightly larger than inactive dots.
-- **Inactive** -- remaining dots use a muted fill to indicate available pages.
-- **Interactive** -- each dot is a tappable target that navigates to the corresponding page.
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the current dot |
+| `Left arrow`, `Right arrow` | The page before or after. Goes around at the ends. |
+| `Home`, `End` | The first and the last page |
 
----
+## Accessibility implementation
 
-## When to use
+- A `tablist` with one `tab` for each dot. Arrow keys, Home and End change the page.
+- In a right-to-left page, the arrow keys swap.
+- In a shorter row, every dot still says its place among all pages.
 
-- Carousels and slideshows where the total page count is small (typically fewer than eight).
-- Onboarding flows to show step progress.
-- Content pagers where thumbnails would take too much space.
+## Related tokens
 
----
+<TokenTable />
 
-## When not to use
+## Known limits
 
-- Large data sets with many pages. Use Pagination instead.
-- Flows where the user must complete steps in order. Use a stepper or progress indicator.
+- The dots don't slide when the row moves along.
+- It does not show or move the pages. That is up to you.
 
----
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-## Accessibility
+## Status
 
-- Renders as a `<nav>` or list with `aria-label="Page controls"`.
-- Each dot should be a focusable button with an `aria-label` such as "Go to page 3".
-- The active dot should carry `aria-current="true"`.
-- Ensure the tap target for each dot meets the minimum 44x44 px touch target guideline, even if the visual dot is smaller.
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

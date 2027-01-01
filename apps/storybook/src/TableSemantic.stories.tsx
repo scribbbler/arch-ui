@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { TableSemantic } from '@arch-ui/components';
+import { TableSemantic } from '@superuikit/components';
 
 const meta = {
   title: 'Data and Tables/TableSemantic',
@@ -10,7 +10,7 @@ const meta = {
     hoverable: { control: 'boolean' },
     size: {
       control: 'select',
-      options: ['compact', 'default', 'spacious'],
+      options: ['small', 'medium', 'large'],
     },
   },
 } satisfies Meta<typeof TableSemantic>;
@@ -83,12 +83,30 @@ export const Hoverable: Story = {
   ),
 };
 
-export const Compact: Story = {
+export const Small: Story = {
   args: {
-    size: 'compact',
+    size: 'small',
     striped: true,
     hoverable: true,
   },
+  render: (args) => (
+    <TableSemantic {...args}>
+      <TableContent />
+    </TableSemantic>
+  ),
+};
+
+export const GridLines: Story = {
+  args: { lines: 'grid', size: 'small' },
+  render: (args) => (
+    <TableSemantic {...args}>
+      <TableContent />
+    </TableSemantic>
+  ),
+};
+
+export const LimitedHeight: Story = {
+  args: { maxHeight: '160px' },
   render: (args) => (
     <TableSemantic {...args}>
       <TableContent />

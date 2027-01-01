@@ -5,33 +5,75 @@
   "status": "stable",
   "accessibility": {
     "role": "tablist",
-    "keyboardInteraction": ["ArrowLeft", "ArrowRight", "Home", "End"],
-    "ariaAttributes": ["aria-label", "aria-selected", "aria-controls"],
+    "keyboardInteraction": [
+      "ArrowLeft",
+      "ArrowRight",
+      "Home",
+      "End"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-selected",
+      "aria-disabled",
+      "aria-setsize",
+      "aria-posinset"
+    ],
     "notes": [
       "Each dot is rendered as a button with role='tab' for screen reader compatibility.",
       "Arrow keys navigate between dots. Home and End jump to first and last dot.",
       "Focus indicator uses var(--color-border-focus) via :focus-visible.",
       "The active dot is visually distinguished via background colour and scale.",
-      "Minimum touch target of 44px is maintained on each dot via padding."
+      "The arrow keys swap in a right-to-left page.",
+      "With maxDots, each dot still says its place among all pages."
     ]
   },
   "props": {
     "numPages": {
       "type": "number",
+      "required": true,
       "description": "Total number of pages (dots) to render."
     },
     "currentPage": {
       "type": "number",
-      "description": "Zero-based index of the currently active page."
+      "description": "The page now, from 0, if your app keeps it."
+    },
+    "defaultPage": {
+      "type": "number",
+      "default": "0",
+      "description": "The page to start with, from 0, if the dots keep it themselves."
     },
     "onChange": {
       "type": "(page: number) => void",
       "description": "Called when the user selects a different page dot."
     },
     "size": {
-      "type": "'sm' | 'md'",
-      "default": "md",
-      "description": "Size of the dots. 'sm' renders smaller dots; 'md' renders the default size."
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "Size of the dots: 4, 8 or 12 pixels."
+    },
+    "maxDots": {
+      "type": "number",
+      "default": "numPages",
+      "description": "The most dots to show. The dots move along, and small ones at the ends say that there are more."
+    },
+    "theme": {
+      "type": "'light' | 'dark'",
+      "description": "Keeps the dots the same in both themes, for a background that doesn't change with them: 'light' for a light one, 'dark' for a dark one. Follows the theme of the page without it."
+    },
+    "hasBackground": {
+      "type": "boolean",
+      "default": "false",
+      "description": "A fill behind the dots, for use on a photo."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": "false",
+      "description": "When true, people can't change the page."
+    },
+    "labels": {
+      "type": "Partial<PageControlLabels>",
+      "default": "DEFAULT_PAGE_CONTROL_LABELS",
+      "description": "Words to translate or change: pages, page."
     },
     "className": {
       "type": "string",
@@ -42,8 +84,8 @@
   "usage": {
     "do": [
       "Use for carousel or onboarding step indicators.",
-      "Always provide an accessible label via aria-label on the root.",
-      "Keep numPages reasonable (under 10) for usability."
+      "Name the row with labels.pages, such as \"Photos of the product\".",
+      "Set maxDots when there are more than about seven pages."
     ],
     "dont": [
       "Do not use as a replacement for Pagination with numbered pages.",
@@ -51,14 +93,25 @@
     ]
   },
   "tokens": [
-    "color-background-primary",
-    "color-background-muted",
+    "border-width-focus",
+    "color-accent-control-hover",
+    "color-background-default",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "radius-component-md",
-    "motion-duration-fast",
+    "color-icon-disabled",
+    "motion-semantic-duration-fast",
     "motion-semantic-easing-default",
-    "border-width-medium"
+    "page-control-dot",
+    "page-control-dot-active",
+    "page-control-dot-size",
+    "page-control-dot-size-large",
+    "page-control-gap",
+    "radius-component-full",
+    "radius-component-large",
+    "size-mark-xsmall",
+    "size-scale-selected",
+    "spacing-component-medium",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-focus-offset"
   ]
 }

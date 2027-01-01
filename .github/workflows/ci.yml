@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -30,15 +30,48 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Check for the old name
+        run: node scripts/rename-check.mjs
+
+      - name: Check the names of sizes
+        run: |
+          node --test scripts/check-size-names.test.mjs
+          node scripts/check-size-names.mjs
+
+      - name: Check that examples are plain
+        run: |
+          node --test scripts/check-examples.test.mjs
+          node scripts/check-examples.mjs
+
+      - name: Check that components use tokens
+        run: |
+          node --test scripts/check-tokens.test.mjs
+          node scripts/check-tokens.mjs
+
+      - name: Check that private badges stay out
+        run: |
+          node --test scripts/check-private-badges.test.mjs scripts/badges-archive.test.mjs
+          node scripts/check-private-badges.mjs
+
+      - name: Check that styles survive minifying and bundling
+        run: |
+          node --test scripts/check-minified-css.test.mjs
+          node scripts/check-minified-css.mjs
+
       - name: Test
         run: pnpm test
 
       - name: Build
         run: pnpm build
 
-  visual-regression:
+  # Has to pass, and waits for no other job: GitHub counts a job that is left out as passed.
+  contrast:
     runs-on: ubuntu-latest
-    needs: ci
+    timeout-minutes: 15
+    # Has the browser. Keep the tag equal to the one in visual-regression.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v4
 
@@ -46,7 +79,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
@@ -56,18 +89,66 @@ jobs:
         run: pnpm tokens:build
 
       - name: Build Storybook
-        run: pnpm --filter @arch-ui/storybook build
+        run: pnpm --filter @superuikit/storybook build
 
-      - name: Install Playwright
-        run: npx playwright install --with-deps chromium
+      - name: Build the website
+        run: pnpm --filter @superuikit/docs build
+
+      - name: Measure the contrast in cards with their own colors, and in do and don't pairs
+        run: pnpm test:contrast
+
+  visual-regression:
+    runs-on: ubuntu-latest
+    needs: ci
+    timeout-minutes: 30
+    # Advisory until Linux baselines are committed and stable. Then delete this line.
+    continue-on-error: true
+    # Fixes the browser, fonts and OS. Keep the tag equal to the
+    # @playwright/test version in apps/storybook/package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build tokens
+        run: pnpm tokens:build
+
+      - name: Build Storybook
+        run: pnpm --filter @superuikit/storybook build
 
       - name: Run visual regression tests
-        run: npx playwright test --config=apps/storybook/playwright.config.ts
+        id: visual
+        run: pnpm test:visual
 
-      - name: Upload visual diff artifacts
-        if: failure()
+      - name: Upload visual diff report
+        if: failure() && steps.visual.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
-          name: visual-regression-diffs
-          path: apps/storybook/test-results/
+          name: visual-regression-report
+          path: apps/storybook/playwright-report/
+          retention-days: 30
+
+      # Nothing is committed here. A person downloads, reviews and commits these.
+      - name: Generate candidate baselines
+        if: failure() && steps.visual.outcome == 'failure'
+        run: pnpm test:visual --update-snapshots
+
+      - name: Upload candidate baselines
+        if: failure() && steps.visual.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-baselines
+          path: apps/storybook/visual-tests/__snapshots__/
+          if-no-files-found: error
           retention-days: 30

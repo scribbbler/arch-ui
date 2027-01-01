@@ -1,0 +1,5 @@
+/* The mistake in a pair on the page of When to use AI: a button that looks like magic. */
+.superui-button.docs-ai-when-to-use-magic {
+  background: linear-gradient(90deg, var(--color-purple-600), var(--color-magenta-600), var(--color-orange-600));
+  color: var(--color-white);
+}

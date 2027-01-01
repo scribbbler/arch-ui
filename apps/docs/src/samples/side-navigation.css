@@ -1,0 +1,6 @@
+/* The live examples on the page of Side navigation. */
+
+/* The menu keeps its width beside a page with long text. */
+.docs-side-menu {
+  flex-shrink: 0;
+}

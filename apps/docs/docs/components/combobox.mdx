@@ -1,200 +1,401 @@
 ---
 sidebar_label: Combobox
 title: "Combobox"
-description: "A searchable dropdown select supporting single and multi-select, creatable options, and keyboard navigation."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+description: "A combobox is a field for long lists, where people type a few letters and pick an answer."
+keywords: [autocomplete, typeahead, multi-select, tags, searchable select]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Combobox } from '../../../../packages/components/src/Combobox';
 import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  CityField,
+  comboboxLoading,
+  comboboxStates,
+  LabelField,
+  LabelsField,
+  LongChoice,
+  NarrowTrip,
+  SkillsField,
+  WideTrip,
+} from '@site/src/samples/combobox';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <Combobox
-      options={[
-        { id: 'us', label: 'United States' },
-        { id: 'ca', label: 'Canada' },
-        { id: 'gb', label: 'United Kingdom' },
-      ]}
-      placeholder="Search..."
-    />
-  </div>
-</div>
+<Sample isNarrow>
+  <CityField />
+</Sample>
 
 **Common alternative names**
 
-Autocomplete, typeahead, searchable select
+Autocomplete, typeahead, searchable select, multi-select
 
-Usage guidelines coming soon.
+## Anatomy
+
+A field to type in, with an arrow at the end and a Clear button once something is chosen.
+
+## Usage
+
+A combobox is a field with a search in it. People type a few letters, and the list gets shorter.
+
+### When to use
+
+- The list is longer than about 15, and people know what they want.
+- People pick several things from a list.
+- A picture or a second line helps people choose.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| 2 to 4 answers | [Radio](/components/radio) or [checkboxes](/components/checkbox) |
+| 5 to 15 short answers | [Select](/components/select) |
+
+### Use cases
+
+#### Groups, pictures and second lines
+
+Add a group, a picture or a second line.
+
+<Sample isNarrow>
+  <LabelField />
+</Sample>
+
+#### Multiple selection
+
+What people pick goes into the field. Each choice has a cross that takes it out again.
+
+<Sample isNarrow>
+  <LabelsField />
+</Sample>
+
+#### Custom options
+
+Type a skill that isn't in the list, then press Enter.
+
+<Sample isNarrow>
+  <SkillsField />
+</Sample>
+
+## Behavior
+
+A check marks what people chose. A gray background shows where the pointer or the keyboard is.
+
+### States
+
+<NamedSamples columns={2} items={comboboxStates} />
+
+The states look the same as those of an [input](/components/input). While the list is open, the field has a thick outline.
+
+### Loading
+
+A spinner shows that the list is on its way. After people choose, a check mark says that it worked, and a cross that it didn't.
+
+<NamedSamples columns={2} items={comboboxLoading} />
+
+### Width
+
+A combobox is as wide as the space it is in. The list is as wide as the field.
+
+### Wrapping and truncation
+
+With several choices, the field gets taller. A long answer stays on one line, and its end is cut off.
+
+<Sample isPhone>
+  <LongChoice />
+</Sample>
+
+### Motion
+
+The arrow turns around when the list opens. If someone has asked their device to reduce motion, it changes at once.
+
+### Breakpoints
+
+A long list is easier to use when it fills the screen. It opens in a sheet or a dialog, and the choice counts when people press Done. If they close it, nothing changes. Try this one in a narrow window.
+
+<Sample isNarrow>
+  <CityField opensInSheet />
+</Sample>
+
+## Best practices
+
+- **Use groups when people may not know the word.** They can then look around.
+- **Show more than about 10 choices in a list below the field.** Otherwise the field gets tall.
+- **Give a way on when nothing fits.** [Empty state](/components/empty-state) has more about that.
+
+## Accessibility
+
+- **Give it a name people can see.**
+- **Don't rely on the picture.** Say the same thing in words.
+- **Everything works with a keyboard.** Arrow keys move, Enter picks, Escape closes, Backspace removes.
+
+## Examples
+
+The same search on two screens. On a phone, the lists open in a sheet.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowTrip />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideTrip />
+</Sample>
+
+## Related components
+
+- [Select](/components/select): one choice from a list
+- [Search field](/components/search-field): a field for searching
+- [Menu](/components/menu): a short list of actions
+- [Country picker](/components/country-picker): a list of countries
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+With several choices, the field gets taller than this. The options in the open list follow the size of the field:
+
+<SpecTable
+  label="Options, by size"
+  rows={{
+    XSmall: '.superui-combobox__listbox.superui-combobox__listbox--xsmall',
+    Small: '.superui-combobox__listbox.superui-combobox__listbox--small',
+    Medium: '.superui-combobox__listbox.superui-combobox__listbox--medium',
+    Large: '.superui-combobox__listbox.superui-combobox__listbox--large',
+  }}
+  columns={{
+    'Above and below': '.superui-combobox__option => padding-block',
+    'Font size': '.superui-combobox__option => font-size',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Arrow turning around** | 200ms |
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    List: '.superui-combobox__listbox',
+    Option: '.superui-combobox__option',
+    'Hover or keys': '.superui-combobox__option.superui-combobox__option--focused',
+    Description: '.superui-combobox__option .superui-combobox__description',
+    'Group name': '.superui-combobox__group-name',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label. In a sheet or a dialog, the search has the same name. |
+| **Role** | A field with a list, and whether the list is open |
+| **Value** | The answer, or what people typed |
+| **Description** | The error, then the hint |
+| **Option** | Its name, its second line, and whether it is chosen. The picture is not read. |
+| **Number of options** | Shortly after typing |
+| **Several choices** | All that is chosen, when people add or remove one |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Hints
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Say in the empty field what people can search for.
 
-Status & changelog coming soon.
+## Nothing found
+
+When nothing fits, say so and offer a way on.
+
+| Instead of | Write |
+|------------|-------|
+| No options | No city with that name |
+
+## Error messages
+
+Say what went wrong, and what people can do.
+
+| Instead of | Write |
+|------------|-------|
+| An error occurred | We couldn't load the cities. Type again to retry. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `options` | `ComboboxOption[]` | Required | See below |
+| `value` | `string \| string[]` | | Chosen ids |
+| `defaultValue` | `string \| string[]` | | Chosen at first, without `value` |
+| `onChange` | `(value: string \| string[]) => void` | | |
+| `inputValue` | `string` | | Typed text, kept by your app |
+| `onInputChange` | `(text: string) => void` | | |
+| `filterOptions` | `boolean` | `true` | Hides options that don't fit the text |
+| `multi` | `boolean` | `false` | Several choices |
+| `creatable` | `boolean` | `false` | Lets people add something new |
+| `onCreate` | `(text: string) => void` | | |
+| `searchable` | `boolean` | `true` | Without it, letters jump to an option |
+| `clearable` | `boolean` | `true` | |
+| `phoneLayout` | `'list' \| 'sheet' \| 'dialog'` | `'list'` | How it opens in a window narrower than 600px |
+| `loading` | `boolean` | `false` | |
+| `loadError` | `string` | | Shown in the list |
+| `placeholder` | `string` | `'Select...'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | 28, 36, 48 or 56px high |
+| `name` | `string` | | Sends each id with the form |
+| `error`, `positive`, `readOnly`, `disabled`, `required` | `boolean` | From `FormControl` | |
+| `complete`, `incomplete`, `preloading` | `boolean` | `false` | As in `Input` |
+| `labels` | `Partial<ComboboxLabels>` | | `noOptions`, `create`, `loading`, `clear`, `results`, `chosen`, `list`, `done`, `cancel` |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | | On the input |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the root `div` |
 
-```jsx
-import { Combobox } from '@arch-ui/components';
+### ComboboxOption
 
-function Example() {
-  const [selected, setSelected] = React.useState('');
-  const [search, setSearch] = React.useState('');
+| Name | Type | Description |
+|------|------|-------------|
+| `id` | `string` | Must be unique |
+| `label` | `string` | |
+| `description` | `string` | Second line. Not searched. |
+| `media` | `ReactNode` | An svg or image, shown at 20px |
+| `group` | `string` | Options with the same name go together |
+| `disabled` | `boolean` | |
+
+## Basic usage
+
+A field for one city. The options come in groups.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Combobox, FormControl, FormLabel } from '@superuikit/components';
+
+const cities = [
+  { id: 'berlin', label: 'Berlin', group: 'Europe' },
+  { id: 'lisbon', label: 'Lisbon', group: 'Europe' },
+  { id: 'osaka', label: 'Osaka', group: 'Asia' },
+];
+
+export function CityField() {
+  const [city, setCity] = useState<string | string[]>('');
 
   return (
-    <Combobox
-      options={[
-        { id: 'us', label: 'United States' },
-        { id: 'ca', label: 'Canada' },
-        { id: 'gb', label: 'United Kingdom' },
-      ]}
-      value={selected}
-      onChange={setSelected}
-      inputValue={search}
-      onInputChange={setSearch}
-    />
+    <FormControl>
+      <FormLabel>City</FormLabel>
+      <Combobox options={cities} value={city} onChange={setCity} />
+    </FormControl>
   );
 }
 ```
 
-### Multi-select
+### Rules
 
-In multi-select mode, selected options appear as removable tags inside the control.
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- The value is an `id`, or a list of them with `multi`. An empty value is `''` or `[]`.
+- With a `name`, a form receives the `id` of each choice, not its label.
+- Set `filterOptions={false}` when the server searches. Pause a little before each request.
+- Never leave out the option of a value you start with. Its label comes from `options`.
+- Keep `media` decorative. It is hidden from screen readers.
 
-```jsx
+## Variants
+
+### Server search
+
+```tsx
 <Combobox
-  multi
-  options={options}
-  value={selectedIds}
-  onChange={setSelectedIds}
-  inputValue={search}
-  onInputChange={setSearch}
-  placeholder="Select countries..."
+  filterOptions={false}
+  options={results}
+  loading={isSearching}
+  loadError={hasFailed ? "We couldn't load the people. Type again to retry." : undefined}
+  onInputChange={searchSoon}
 />
 ```
 
----
+### Multiple and custom options
 
-### Creatable
+```tsx
+<Combobox multi creatable options={skills} value={chosen} onChange={setChosen} />
+```
 
-Allow users to create new options that don't exist in the list.
+Without `onCreate`, the text itself is the value. With it, add the option and choose it yourself:
 
-```jsx
+```tsx
 <Combobox
   creatable
-  options={options}
-  value={selected}
-  onChange={setSelected}
-  onCreate={(newLabel) => addOption(newLabel)}
-  inputValue={search}
-  onInputChange={setSearch}
+  options={skills}
+  value={skill}
+  onChange={setSkill}
+  onCreate={async (label) => {
+    const added = await saveSkill(label);
+    setSkills((all) => [...all, added]);
+    setSkill(added.id);
+  }}
 />
 ```
 
----
+## Keyboard interaction
 
-## Sizes
+| Key | Action |
+|-----|--------|
+| `Down arrow`, `Up arrow` | Opens the list, then moves |
+| `Page Up`, `Page Down` | Moves 10 options |
+| `Home`, `End` | First or last option, without a search field |
+| `Enter` | Picks the option, or adds the new one |
+| `Escape` | Closes the list, then empties the search |
+| `Backspace` | In an empty search, removes the last choice |
 
-| Size | Min height | Font scale |
-|---|---|---|
-| `mini` | 28px | Paragraph XSmall |
-| `compact` | 36px | Paragraph Small |
-| `default` | 48px | Paragraph Medium |
-| `large` | 56px | Paragraph Large |
+## Accessibility implementation
 
----
+- The field is a `combobox` with a `listbox`. Focus stays in the field.
+- In a sheet or dialog, the field on the page opens it and has `aria-haspopup="dialog"`. The search inside has the same name. Without a label, the title is `labels.list`.
+- On a touch screen, focus starts on the sheet and not in the search, so the keyboard doesn't cover the list.
+- The number of options is announced shortly after typing. Accents don't matter in a search.
 
-## Props
+## Related tokens
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `options` | `{ id: string; label: string; disabled?: boolean }[]` | required | The list of selectable options. |
-| `value` | `string \| string[]` | `undefined` | The currently selected option id(s). |
-| `onChange` | `(value: string \| string[]) => void` | `undefined` | Called when the selection changes. |
-| `inputValue` | `string` | `''` | Controlled search text value. |
-| `onInputChange` | `(value: string) => void` | `undefined` | Called when the search input text changes. |
-| `multi` | `boolean` | `false` | Enables multi-select mode with tag display. |
-| `creatable` | `boolean` | `false` | Allows creating new options from the search text. |
-| `onCreate` | `(value: string) => void` | `undefined` | Called when a new option is created. |
-| `clearable` | `boolean` | `true` | Shows a clear button when a selection exists. |
-| `searchable` | `boolean` | `true` | Allows typing to filter options. |
-| `disabled` | `boolean` | `false` | Disables the combobox. |
-| `placeholder` | `string` | `'Select...'` | Placeholder text when no value is selected. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant. |
-| `positive` | `boolean` | `false` | Shows a positive (success) border style. |
-| `error` | `boolean` | `false` | Shows an error border style. |
-| `className` | `string` | `undefined` | Additional CSS class names. |
+<TokenTable />
 
----
+## Known limits
 
-## Accessibility
+- **Long lists:** 100 options are added to the page at a time, as people scroll. A list of 5,000 works. Past that, search on the server.
+- **Load more:** there is no event for the end of the list. Ask people to type more letters.
+- **Leaving the field:** a search without a choice is forgotten, except with your own `inputValue`.
+- **Sheet or dialog:** `onChange` comes once, with Done. `onInputChange` and `onCreate` come right away.
+- **Older browsers:** without CSS anchor positioning, the list always goes below the field.
 
-- The input uses `role="combobox"` with `aria-expanded`, `aria-autocomplete="list"`, and `aria-controls` pointing to the listbox.
-- The dropdown uses `role="listbox"` with `role="option"` for each item.
-- `aria-activedescendant` tracks the currently focused option for screen readers.
-- In multi-select mode, the listbox uses `aria-multiselectable`.
-- Arrow keys navigate options, Enter selects, Escape closes the dropdown.
-- Backspace in multi-select mode removes the last selected tag when the input is empty.
-- Disabled options are marked with `aria-disabled` and skipped during keyboard navigation.
-- The clear button uses `aria-label="Clear selection"`.
-- The dropdown is rendered via Portal to avoid clipping.
-- The component is `forwardRef` compatible.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
----
+## Status
 
-## Best practices
+<ComponentStatus />
 
-**Do:**
-- Use Combobox when the option list is long enough to benefit from search filtering.
-- Use `multi` for tag-style multi-selection (e.g., categories, skills).
-- Use `creatable` when users should be able to add new values not in the predefined list.
-- Provide controlled `inputValue` and `onInputChange` for server-side filtering.
+## Changelog
 
-**Don't:**
-- Do not use Combobox for short lists of 3-5 options -- use Select or Radio instead.
-- Do not use Combobox when the options are static and short -- native Select is simpler and more accessible.
-
----
-
-## Design tokens
-
-| Token | Role |
-|---|---|
-| `color-background-default` | Control background |
-| `color-border-default` | Default border |
-| `color-border-focus` | Focus border and outline |
-| `color-border-danger` | Error state border |
-| `color-border-success` | Positive state border |
-| `color-background-disabled` | Disabled control background |
-| `color-surface-base` | Dropdown background |
-| `color-background-muted` | Focused option highlight |
-| `shadow-shallow-above` | Dropdown shadow |
-| `z-semantic-dropdown` | Dropdown z-index |
-| `radius-component-md` | Control and dropdown corner radius |
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

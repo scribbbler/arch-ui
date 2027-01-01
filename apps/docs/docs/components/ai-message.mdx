@@ -1,0 +1,448 @@
+---
+sidebar_label: AI message
+title: "AI message"
+description: "An AI message is one question or one answer in a chat with AI."
+keywords: [answer, response, streaming, thinking, failed, unsure]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { AiLabel, AiMessage } from '../../../../packages/components/src/AiMessage';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import {
+  BrokenAnswer,
+  CannotHelp,
+  FailedMessages,
+  OnTheWay,
+  QuestionAndAnswer,
+  UnsureAnswer,
+} from '@site/src/samples/ai-message';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <QuestionAndAnswer />
+</Sample>
+
+**Common alternative names**
+
+Chat message, chat bubble, assistant message, AI response
+
+## Anatomy
+
+A name with an "AI" label, and the content. Below it, an answer can have a note, sources and a row of actions.
+
+## Usage
+
+A question sits in a bubble. An answer has the full width and the word "AI", so nobody has to guess who wrote it.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Person** | <ExamplePicture label="A question in a bubble"><AiMessage from="person">Where is my file?</AiMessage></ExamplePicture> | Someone asked something. |
+| **AI** | <ExamplePicture label="An answer with the word AI"><AiMessage name="Help assistant" isAnnounced={false}>In the folder “Shared”.</AiMessage></ExamplePicture> | The AI answers. |
+| **AI label** | <AiLabel /> | AI made something outside a chat, such as a title. |
+
+</div>
+
+#### AI label
+
+Put it in front of the words that AI made.
+
+<Sample>
+  <div><AiLabel /> Suggested title: Orders per month, January to June</div>
+</Sample>
+
+### When to use
+
+- People ask AI something, and read the answer.
+- People need to see how an answer is going, and what to do when it fails.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| News from you, not an answer from AI | [Message card](/components/message-card) |
+| The whole conversation, with a box to write in | [AI chat](/components/ai-chat) |
+| Messages between people | Your normal messages |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Thinking** | "Working on it" |
+| **Streaming** | The words so far, and "Writing" |
+| **Done** | The answer, its sources, and what to do next |
+| **Stopped** | The words so far, and "Stopped" |
+| **Failed** | What happened, and Try again |
+| **Unsure** | The answer, with a warning |
+| **Can't help** | Who can help instead |
+
+A person's message can also be Sending or Failed.
+
+#### Failed
+
+Say what happened, and let people try again without typing.
+
+<Sample>
+  <FailedMessages />
+</Sample>
+
+#### Unsure
+
+<Sample>
+  <UnsureAnswer />
+</Sample>
+
+Read [Uncertain answers](/patterns/ai-unsure-answers).
+
+#### Can't help
+
+<Sample>
+  <CannotHelp />
+</Sample>
+
+Read [Refusals](/patterns/ai-cannot-help).
+
+### Loading
+
+First it says "Working on it". Then the words come in, with "Writing" below them. Sources and actions wait until the answer is finished.
+
+<Sample>
+  <OnTheWay />
+</Sample>
+
+### Width
+
+An answer is as wide as the space it gets. A question is only as wide as its words, and leaves some space free at the other side.
+
+### Wrapping and truncation
+
+Nothing is cut off. Long words break, and a wide table or a long line of code scrolls sideways on its own.
+
+### Motion
+
+Three dots pulse while people wait. They stand still for people who ask for less motion.
+
+## Best practices
+
+- **Show only links and pictures you trust.** Those that AI wrote can lead anywhere.
+- **Keep tables and code narrow.** Wide ones scroll sideways on their own, which is hard on a phone.
+
+## Accessibility
+
+- Every answer says "AI" in words. An icon alone is easy to miss.
+- Screen readers say the whole answer once, not each word as it comes in.
+- Arabic and Hebrew read from the right, also in an English page.
+
+## Examples
+
+An answer broke off on the way. Press "Try again" to see the rest.
+
+### Narrow
+
+<Sample isPhone>
+  <BrokenAnswer />
+</Sample>
+
+### Wide
+
+<Sample>
+  <BrokenAnswer />
+</Sample>
+
+## Related components
+
+- [AI chat](/components/ai-chat): the whole conversation
+- [AI source](/components/ai-source): shows where an answer comes from
+- [AI feedback](/components/ai-feedback): asks if an answer helped
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+A message is as wide as the space around it. A question leaves at least 40px free at the start.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Message: '.superui-ai-message',
+    Name: '.superui-ai-message .superui-ai-message__name',
+    Note: '.superui-ai-message .superui-ai-message__note',
+  }}
+  columns={{
+    'Space between parts': 'gap ?? None',
+  }}
+/>
+
+### Bubble
+
+Only a person's message has a bubble.
+
+<SpecTable
+  label="Type"
+  rows={{
+    Person: '.superui-ai-message.superui-ai-message--person',
+    AI: '.superui-ai-message.superui-ai-message--ai',
+  }}
+  columns={{
+    Padding: '.superui-ai-message__content => padding ?? None',
+    Corners: '.superui-ai-message__content => border-radius ?? None',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **One pulse of a dot** | 1600ms |
+| **Between two dots** | 200ms |
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Message: '.superui-ai-message',
+    Name: '.superui-ai-message .superui-ai-message__name',
+    Note: '.superui-ai-message .superui-ai-message__note',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+<SpecTable
+  label="Type"
+  rows={{
+    Person: '.superui-ai-message.superui-ai-message--person',
+    AI: '.superui-ai-message.superui-ai-message--ai',
+  }}
+  columns={{
+    Text: 'color',
+    Background: '.superui-ai-message__content => background-color ?? None',
+  }}
+/>
+
+### Colors by state
+
+A note has a color of its own when something went wrong or needs a check.
+
+<SpecTable
+  label="State"
+  rows={{
+    Failed: '.superui-ai-message.superui-ai-message--ai.superui-ai-message--failed',
+    'Failed, from a person': '.superui-ai-message.superui-ai-message--person.superui-ai-message--failed',
+    Unsure: '.superui-ai-message.superui-ai-message--ai.superui-ai-message--unsure',
+  }}
+  columns={{
+    Words: '.superui-ai-message__note => color',
+    Icon: '.superui-ai-message__note-icon => color',
+    Edge: '.superui-ai-message__note => border ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Role** | An article, so people can jump from one message to the next |
+| **Name** | "AI" and the name of the assistant, or the name of the person |
+| **Sending** | Nothing |
+| **Thinking** | "Working on it" |
+| **Streaming** | Nothing new |
+| **Done** | The whole answer, once |
+| **Stopped** | "Stopped" |
+| **Failed** | The error. Without your own words: "Something went wrong, so there is no full answer." |
+| **Unsure** | The answer and the warning |
+| **Can't help** | Your words, or a short sentence |
+
+Names of sources in the text are left out of the announcement. They are still in the page.
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Answers
+
+Let the helper say "I" and stay plain. It doesn't need jokes or big promises.
+
+When it can't help, it says what people can do instead.
+
+| Instead of | Write |
+|------------|-------|
+| Request denied | I can't change an order. You can do that in your orders. |
+
+## Warnings
+
+Say what isn't sure, in the voice of the helper.
+
+| Instead of | Write |
+|------------|-------|
+| Low confidence | I'm not sure about this |
+
+## Error messages
+
+Say what happened first, then what people can do now. The built-in words are "Something went wrong, so there is no full answer".
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+### AiMessage
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `from` | `'person' \| 'ai'` | `'ai'` | Who wrote it |
+| `name` | `string` | "Answer", or a hidden "You" | Name of the assistant, or of a person |
+| `status` | `AiMessageStatus` | `'done'` | See States |
+| `children` | `ReactNode` | | The message. A string keeps its line breaks. |
+| `note` | `ReactNode` | From `labels` | Words under `stopped`, `failed`, `unsure` and `cannotHelp` |
+| `sources` | `ReactNode` | | Shows when the answer is finished |
+| `actions` | `ReactNode` | | Shows when the answer is finished |
+| `onRetry` | `(event) => void` | | Shows Try again under `stopped` and `failed` |
+| `isAnnounced` | `boolean` | `true` | Says it to screen readers |
+| `labels` | `Partial<AiMessageLabels>` | | `ai`, `answer`, `you`, `sending`, `working`, `writing`, `stopped`, `failed`, `notSent`, `unsure`, `cannotHelp`, `retry`, `finished(text)` |
+
+### AiLabel
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `children` | `ReactNode` | `'AI'` | Another word, such as a translation |
+
+Both take `className`, `ref` and other HTML attributes. They go to the root element.
+
+## Basic usage
+
+A question, and the answer with a rating below it.
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiFeedback, AiMessage, type AiMessageStatus } from '@superuikit/components';
+
+interface Props {
+  question: string;
+  answer: string;
+  status: AiMessageStatus;
+  onRetry: () => void;
+}
+
+export function QuestionAndAnswer({ question, answer, status, onRetry }: Props) {
+  return (
+    <>
+      <AiMessage from="person">{question}</AiMessage>
+      <AiMessage name="Help assistant" status={status} onRetry={onRetry} actions={<AiFeedback />}>
+        {answer}
+      </AiMessage>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Use one `AiMessage` from `thinking` to `done`, with the same `key`. Change its `status` and `children`.
+- Always pass text, or React content that your app made. Never turn HTML from a model into content.
+- Use `isSafeAiLink` before you show a link that a model wrote.
+- Never load a picture from an address that a model wrote, unless you trust the site. The address can carry private words with it.
+- Set `isAnnounced={false}` only on examples and on messages that people don't wait for.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Sending | `status="sending"` |
+| Thinking | `status="thinking"` |
+| Streaming | `status="streaming"` |
+| Done | `status="done"` |
+| Stopped | `status="stopped"` |
+| Failed | `status="failed"` |
+| Unsure | `status="unsure"` |
+| Can't help | `status="cannotHelp"` |
+
+### Formatted answers
+
+Plain elements get the right style: paragraphs, headings, lists, tables, quotes and code. If your answers are Markdown, choose a library that makes React elements and leaves HTML out. You can also ask for answers in parts, and build them yourself:
+
+```tsx
+import { AiMessage, Link, isSafeAiLink } from '@superuikit/components';
+
+type Part =
+  | { type: 'text'; text: string }
+  | { type: 'steps'; items: string[] }
+  | { type: 'link'; text: string; href: string };
+
+export function Answer({ parts }: { parts: Part[] }) {
+  return (
+    <AiMessage name="Help assistant">
+      {parts.map((part, index) => {
+        if (part.type === 'steps') {
+          return <ol key={index}>{part.items.map((item) => <li key={item}>{item}</li>)}</ol>;
+        }
+        if (part.type === 'link' && isSafeAiLink(part.href)) {
+          return <p key={index}><Link href={part.href}>{part.text}</Link></p>;
+        }
+        return <p key={index}>{part.text}</p>;
+      })}
+    </AiMessage>
+  );
+}
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves through the links, the sources and the buttons of a message |
+| `Enter` | Opens a link, or presses a button |
+| `Space` | Presses a button |
+
+## Accessibility implementation
+
+- Each message is an `article` named by "AI" and the assistant, or by the person.
+- It speaks when `status` changes. New words in `children` say nothing.
+- A message that is finished when it first shows says nothing, so an old conversation stays quiet.
+- When Try again disappears, focus goes to the message box of [`AiChat`](/components/ai-chat). Without one, it goes to the message.
+- Each paragraph finds its own direction. Code reads from left to right in every language.
+- The dots stand still with reduced motion.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- An answer that arrives as a new, finished message isn't announced. Start it as `thinking`.
+- A wide table or code block needs `tabIndex={0}` from you, so people can scroll it with the keyboard in Safari.
+- There is no Copy button yet. Put your own in `actions`.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

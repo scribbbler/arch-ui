@@ -1,0 +1,56 @@
+---
+sidebar_label: Uncertain answers
+title: "Uncertain answers"
+description: "Help people see how much they can trust an answer."
+instead: "No answer at all? Go to [Refusals](/patterns/ai-cannot-help)."
+keywords: [AI, when an answer may be wrong, unsure, wrong answer, mistake, trust, sources, hallucination, confidence]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import { AiMessage } from '../../../../packages/components/src/AiMessage';
+import { AiSource, AiSourceList } from '../../../../packages/components/src/AiSource';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+<Sample>
+  <AiMessage name="Help assistant" status="unsure" isAnnounced={false} note="I'm not sure about this. Ask the shop before you order." sources={<AiSourceList items={[{title: 'Charger test results', href: '#charger-tests', detail: 'Tested in March', excerpt: 'Charger A works with Model 4. Model 7 has not been tested.'}]} />}>Charger A probably works with your phone, but I found no test for Model 7.</AiMessage>
+</Sample>
+
+AI sounds just as sure when it is wrong. So the page has to show the difference.
+
+## Confidence levels
+
+| How sure | What to show |
+|----------|--------------|
+| **It found the answer in your own pages** | The answer and its [sources](/components/ai-source). |
+| **It found only some of it, or old pages** | The answer, its sources, and a warning that says what is missing. |
+| **It found nothing** | No answer. Say so, and offer another way. |
+
+Your app decides which one it is. For example, count an answer as sure only if it rests on a page you own. Don't ask the AI how sure it is. It doesn't know.
+
+## Content guidelines
+
+Say what is uncertain, then what to do. People can act on that. "Please verify" says neither. "Ask the shop before you order" does.
+
+## Warning placement
+
+The warning stands under the answer. Some people stop reading before that. Start with "Probably" or "I found no test for this" in the first sentence.
+
+## Sources
+
+<Sample>
+  <p>Charger A works with Model 4. <AiSource number={1} title="Charger test results" href="#charger-tests" /></p>
+</Sample>
+
+Put the source right after the fact. Show the passage, so checking takes seconds.
+
+## Best practices
+
+- **Save the warning for real doubt.** People learn to skip one that is always there. Keep one short reminder under the message box.
+- **Leave AI out when a mistake could hurt someone.** A warning isn't enough then.
+- **Show the date of a source**, such as "Tested in March".
+- **Read the thumbs-down answers.** Then fix the page they came from.

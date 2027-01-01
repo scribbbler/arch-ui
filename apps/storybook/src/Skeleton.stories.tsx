@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Skeleton } from '@arch-ui/components';
+import { useState } from 'react';
+import { Button, Skeleton, SkeletonGroup } from '@superuikit/components';
 
 const meta = {
   title: 'Indicators and Status/Skeleton',
@@ -50,3 +51,39 @@ export const Accessibility: Story = {
     },
   },
 };
+
+/* ─── Rows, filling the space and a group ────────────────────────────────────── */
+
+export const Rows: Story = { args: { rows: 4 } };
+
+export const FillSpace: Story = {
+  render: () => (
+    <div style={{ inlineSize: '100%', aspectRatio: '16 / 9', maxInlineSize: '320px' }}>
+      <Skeleton variant="rectangular" fillSpace />
+    </div>
+  ),
+};
+
+function ClassCard() {
+  const [isLoading, setIsLoading] = useState(true);
+  return (
+    <div style={{ display: 'grid', gap: '16px', maxInlineSize: '320px' }}>
+      <SkeletonGroup
+        isLoading={isLoading}
+        placeholder={
+          <div style={{ display: 'grid', gap: '16px' }}>
+            <Skeleton variant="rectangular" height="120px" />
+            <Skeleton rows={3} />
+          </div>
+        }
+      >
+        <p>Team meeting, Tuesday at 6. Two places left.</p>
+      </SkeletonGroup>
+      <Button size="small" kind="secondary" onClick={() => setIsLoading(!isLoading)}>
+        {isLoading ? 'Finish loading' : 'Load again'}
+      </Button>
+    </div>
+  );
+}
+
+export const Group: Story = { render: () => <ClassCard /> };

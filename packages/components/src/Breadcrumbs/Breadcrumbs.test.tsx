@@ -2,6 +2,7 @@ import React from 'react';
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
+import { AppProvider } from '../AppProvider';
 import { Breadcrumbs } from './Breadcrumbs';
 
 /* ─── Fixtures ───────────────────────────────────────────────────────────────── */
@@ -18,6 +19,17 @@ describe('Breadcrumbs — rendering', () => {
   it('renders a nav element with aria-label="Breadcrumbs navigation"', () => {
     render(<Breadcrumbs items={defaultItems} />);
     expect(screen.getByRole('navigation', { name: 'Breadcrumbs navigation' })).toBeInTheDocument();
+  });
+
+  it('can have its own name, which wins over the words of the app', () => {
+    render(
+      <AppProvider locale={{ breadcrumbs: { ariaLabel: 'Path' } }}>
+        <Breadcrumbs items={defaultItems} />
+        <Breadcrumbs items={defaultItems} aria-label="Folders" />
+      </AppProvider>
+    );
+    expect(screen.getByRole('navigation', { name: 'Path' })).toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Folders' })).toBeInTheDocument();
   });
 
   it('renders all item labels', () => {
@@ -92,17 +104,17 @@ describe('Breadcrumbs — current page item', () => {
 /* ─── Separator ──────────────────────────────────────────────────────────────── */
 
 describe('Breadcrumbs — separator', () => {
-  it('renders the default "/" separator between items', () => {
+  it('renders a small arrow between items', () => {
     render(<Breadcrumbs items={defaultItems} />);
-    const separators = document.querySelectorAll('.arch-breadcrumbs__separator');
+    const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     // n-1 separators for n items
     expect(separators).toHaveLength(defaultItems.length - 1);
-    separators.forEach((sep) => expect(sep.textContent).toBe('/'));
+    separators.forEach((sep) => expect(sep.querySelector('svg.superui-breadcrumbs__arrow')).toBeInTheDocument());
   });
 
   it('renders a custom separator', () => {
     render(<Breadcrumbs items={defaultItems} separator=">" />);
-    const separators = document.querySelectorAll('.arch-breadcrumbs__separator');
+    const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     separators.forEach((sep) => expect(sep.textContent).toBe('>'));
   });
 
@@ -119,7 +131,7 @@ describe('Breadcrumbs — separator', () => {
 
   it('separators are aria-hidden', () => {
     render(<Breadcrumbs items={defaultItems} />);
-    const separators = document.querySelectorAll('.arch-breadcrumbs__separator');
+    const separators = document.querySelectorAll('.superui-breadcrumbs__separator');
     separators.forEach((sep) =>
       expect(sep).toHaveAttribute('aria-hidden', 'true')
     );
@@ -127,10 +139,10 @@ describe('Breadcrumbs — separator', () => {
 
   it('does not render a separator before the first item', () => {
     render(<Breadcrumbs items={defaultItems} />);
-    const listItems = document.querySelectorAll('.arch-breadcrumbs__item');
+    const listItems = document.querySelectorAll('.superui-breadcrumbs__item');
     // First list item should not contain a separator
     expect(
-      listItems[0].querySelector('.arch-breadcrumbs__separator')
+      listItems[0].querySelector('.superui-breadcrumbs__separator')
     ).not.toBeInTheDocument();
   });
 });
@@ -158,5 +170,23 @@ describe('Breadcrumbs — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+describe('Breadcrumbs — plain steps and the last separator', () => {
+  const items = [{ label: 'Home', href: '/' }, { label: 'Reports' }, { label: 'Sales', href: '/sales' }];
+
+  it('shows a step without an address as text', () => {
+    render(<Breadcrumbs items={items} />);
+    expect(screen.getAllByRole('link').map((link) => link.textContent)).toEqual(['Home']);
+    expect(screen.getByText('Reports').tagName).toBe('SPAN');
+    expect(screen.getByText('Reports')).not.toHaveAttribute('aria-current');
+  });
+
+  it('can end with a separator', () => {
+    const { container, rerender } = render(<Breadcrumbs items={items} />);
+    expect(container.querySelectorAll('.superui-breadcrumbs__separator')).toHaveLength(2);
+    rerender(<Breadcrumbs items={items} hasLastSeparator />);
+    expect(container.querySelectorAll('.superui-breadcrumbs__separator')).toHaveLength(3);
   });
 });

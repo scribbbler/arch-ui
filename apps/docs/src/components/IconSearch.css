@@ -1,0 +1,65 @@
+.icon-search__label {
+  display: block;
+  margin-block-end: var(--spacing-8);
+  font-weight: var(--typography-weight-semibold);
+}
+
+.icon-search__input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: var(--spacing-12);
+  padding-inline: var(--spacing-16);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-background-default);
+  color: var(--color-text-default);
+  font: inherit;
+}
+
+.icon-search__input:focus-visible {
+  outline: var(--border-width-medium) solid var(--color-border-focus);
+  outline-offset: var(--spacing-2);
+}
+
+.icon-search__status {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+}
+
+/* The line is always there, so that screen readers hear a change. Without words it takes no room. */
+.icon-search__status:not(:empty) {
+  margin-block-start: var(--spacing-8);
+}
+
+.icon-search__results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-column-medium)), 1fr));
+  gap: var(--spacing-8);
+  margin: var(--spacing-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon-search__results .icon-search__result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-12);
+  margin: 0;
+  padding: var(--spacing-16);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+}
+
+.icon-search__drawings {
+  display: flex;
+  gap: var(--spacing-16);
+}
+
+.icon-search__name {
+  max-inline-size: 100%;
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  overflow-wrap: anywhere;
+  text-align: center;
+}

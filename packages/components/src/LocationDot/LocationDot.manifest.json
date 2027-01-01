@@ -1,0 +1,90 @@
+{
+  "name": "LocationDot",
+  "version": "1.0.0",
+  "description": "Shows where someone is on a map, how sure that is, and which way they face.",
+  "status": "stable",
+  "accessibility": {
+    "role": "img",
+    "keyboardInteraction": [],
+    "ariaAttributes": [
+      "aria-label"
+    ],
+    "notes": [
+      "The name says how sure the place is, and which way someone faces: \"You are near here, facing east\".",
+      "It changes silently. Announce important changes yourself.",
+      "Without a signal the dot is hollow, not only paler.",
+      "The dot can't be pressed, and lets presses through to the map.",
+      "The part carries its own contrast: a fill and an edge in the opposite color, so one of the two reaches 3:1 on a light or a dark map."
+    ]
+  },
+  "props": {
+    "position": {
+      "type": "MapPosition",
+      "default": "undefined",
+      "description": "Where someone is, in pixels, { x, y }, from the top left corner of the box that holds the parts. Leave it out if the map places the element."
+    },
+    "kind": {
+      "type": "'dot' | 'arrow'",
+      "default": "dot",
+      "description": "'arrow' is for finding the way, when the direction matters most."
+    },
+    "size": {
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "How large the drawing is."
+    },
+    "heading": {
+      "type": "number",
+      "default": "undefined",
+      "description": "Which way someone faces, in degrees clockwise from the top of the map."
+    },
+    "accuracyRadius": {
+      "type": "number",
+      "default": 0,
+      "description": "How far off the place can be, in pixels. Draws a circle."
+    },
+    "isLost": {
+      "type": "boolean",
+      "default": false,
+      "description": "There is no signal, so this is the last known place. Hides the circle and the direction."
+    },
+    "labels": {
+      "type": "Partial<LocationDotLabels>",
+      "default": "{ here: 'You are here', near: 'You are near here', lost: 'Your last known place', facing: (degrees) => 'facing north' }",
+      "description": "Your own words, for example in another language."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Turn meters into pixels for accuracyRadius, again after each zoom.",
+      "Subtract the turn of the map from heading if people can turn the map.",
+      "Set isLost when the last place is old."
+    ],
+    "dont": [
+      "Do not use it for other people or things that move. Use MapMarker.",
+      "Do not show it before someone agreed to share where they are."
+    ]
+  },
+  "tokens": [
+    "border-width-default",
+    "location-dot-accuracy",
+    "location-dot-accuracy-border",
+    "location-dot-casing",
+    "location-dot-fill",
+    "location-dot-fill-lost",
+    "location-dot-size",
+    "location-dot-size-large",
+    "location-dot-size-small",
+    "radius-component-full",
+    "size-track-medium"
+  ],
+  "relatedComponents": [
+    "MapControls",
+    "MapRoute"
+  ]
+}

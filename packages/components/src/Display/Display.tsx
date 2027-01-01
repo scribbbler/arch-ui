@@ -1,11 +1,14 @@
 import { forwardRef, type CSSProperties, type ElementType, type ReactNode } from "react";
 import "./Display.css";
+import '../page-styles/pageStyles.css';
 
 type DisplaySize = "large" | "medium" | "small" | "xsmall";
 
 export interface DisplayProps {
   /** Typography scale size. Default: 'large'. */
   size?: DisplaySize;
+  /** Makes every letter and digit equally wide, so amounts line up under each other. */
+  isMono?: boolean;
   /** Semantic text color token name. Default: 'color-text-default'. */
   color?: string;
   /** HTML element to render. Default: 'p'. */
@@ -28,6 +31,7 @@ const Display = forwardRef<HTMLElement, DisplayProps>(
     {
       size = "large",
       color = "color-text-default",
+      isMono = false,
       as: Component = "p",
       className,
       children,
@@ -48,7 +52,7 @@ const Display = forwardRef<HTMLElement, DisplayProps>(
     return (
       <Component
         ref={ref}
-        className={`arch-display${className ? ` ${className}` : ""}`}
+        className={["superui-display", isMono && "superui-display--mono", className].filter(Boolean).join(" ")}
         style={cssVars}
         {...rest}
       >

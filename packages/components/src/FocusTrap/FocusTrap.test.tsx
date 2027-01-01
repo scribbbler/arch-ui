@@ -170,3 +170,96 @@ describe('FocusTrap — initial focus', () => {
     });
   });
 });
+
+/* ─── FocusTrap — unmounting ─────────────────────────────────────────────────── */
+
+function UnmountFixture({ restoreFocus = true }: { restoreFocus?: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setOpen(true)}>Open</button>
+      <button>Elsewhere</button>
+      {open && (
+        <FocusTrap active restoreFocus={restoreFocus}>
+          <button onClick={() => setOpen(false)}>Close</button>
+          <button
+            onClick={() => {
+              screen.getByRole('button', { name: 'Elsewhere' }).focus();
+              setOpen(false);
+            }}
+          >
+            Go elsewhere
+          </button>
+        </FocusTrap>
+      )}
+    </div>
+  );
+}
+
+const button = (name: string) => screen.getByRole('button', { name });
+
+describe('FocusTrap — unmounting', () => {
+  const openTrap = async () => {
+    const user = userEvent.setup();
+    await user.click(button('Open'));
+    await waitFor(() => expect(button('Close')).toHaveFocus());
+    return user;
+  };
+
+  it('returns focus to the trigger when it unmounts', async () => {
+    render(<UnmountFixture />);
+    const user = await openTrap();
+    await user.click(button('Close'));
+    expect(button('Open')).toHaveFocus();
+  });
+
+  it('returns focus to the trigger in StrictMode', async () => {
+    render(
+      <React.StrictMode>
+        <UnmountFixture />
+      </React.StrictMode>
+    );
+    const user = await openTrap();
+    await user.click(button('Close'));
+    expect(button('Open')).toHaveFocus();
+  });
+
+  it('leaves focus on the body when restoreFocus is false', async () => {
+    render(<UnmountFixture restoreFocus={false} />);
+    const user = await openTrap();
+    await user.click(button('Close'));
+    expect(document.body).toHaveFocus();
+  });
+
+  it('does not take focus back when it has already moved elsewhere', async () => {
+    render(<UnmountFixture />);
+    const user = await openTrap();
+    await user.click(button('Go elsewhere'));
+    expect(button('Elsewhere')).toHaveFocus();
+  });
+});
+
+/* ─── Hidden controls ────────────────────────────────────────────────────────── */
+
+describe('FocusTrap — hidden controls', () => {
+  it.each([
+    ['display: none', { style: { display: 'none' } }],
+    ['visibility: hidden', { style: { visibility: 'hidden' as const } }],
+    ['inert', { inert: true }],
+  ])('skips a control in something with %s, at both ends', async (_, props) => {
+    const user = userEvent.setup();
+    render(
+      <FocusTrap active>
+        <div {...props}><button>Before</button></div>
+        <button>First</button>
+        <button>Last</button>
+        <div {...props}><button>After</button></div>
+      </FocusTrap>
+    );
+    await waitFor(() => expect(screen.getByText('First')).toHaveFocus());
+    await user.tab({ shift: true });
+    expect(screen.getByText('Last')).toHaveFocus();
+    await user.tab();
+    expect(screen.getByText('First')).toHaveFocus();
+  });
+});

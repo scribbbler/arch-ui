@@ -1,0 +1,155 @@
+{
+  "name": "AiChat",
+  "version": "1.0.0",
+  "description": "A conversation with AI: the messages, the message box, and calm scrolling. Also a start screen, a first-time introduction, and ways in.",
+  "category": "ai",
+  "status": "stable",
+  "anatomy": {
+    "description": "Fills the height of the area around it. The messages scroll, and the message box stays at the bottom.",
+    "parts": [
+      { "name": "log", "description": "The messages, or the start screen while there are none.", "required": true },
+      { "name": "jump", "description": "A Jump to latest button, when there is more below.", "required": false },
+      { "name": "prompt", "description": "The message box.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "log",
+    "ariaAttributes": [
+      "aria-label",
+      "aria-live"
+    ],
+    "keyboardInteraction": [
+      "Tab: reaches the conversation while part of it is cut off, so the arrow keys can scroll it"
+    ],
+    "notes": [
+      "The conversation is a log that says nothing by itself. AiMessage announces when an answer starts and when it is finished.",
+      "Follows a new answer until the question reaches the top, then stands still. Never moves while people read further up.",
+      "Jump to latest goes to the end, follows from there, and moves focus to the conversation.",
+      "All jumps are instant, so there is no motion to reduce.",
+      "AiStart and AiIntro have real headings. Set level to match the outline of the page."
+    ]
+  },
+  "props": {
+    "label": { "type": "string", "required": true, "description": "The name of the conversation for screen readers, such as \"Help assistant\"." },
+    "children": { "type": "React.ReactNode", "default": "undefined", "description": "The messages, oldest first." },
+    "start": { "type": "React.ReactNode", "default": "undefined", "description": "What shows while there are no messages, usually AiStart." },
+    "prompt": { "type": "React.ReactNode", "default": "undefined", "description": "The message box, usually AiPrompt." },
+    "labels": { "type": "Partial<AiChatLabels>", "default": "undefined", "description": "Replaces the built-in words: jumpToLatest ('Jump to latest')." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLDivElement>", "default": "undefined", "description": "Points to the root element." }
+  },
+  "subComponents": {
+    "AiStart": {
+      "description": "The start screen: a title, a sentence, and questions to start with.",
+      "props": { "title": { "type": "React.ReactNode", "required": true, "description": "What people can do here, such as \"Ask the help assistant\"." },
+        "description": { "type": "React.ReactNode", "default": "undefined", "description": "One or two sentences more." },
+        "suggestions": { "type": "string[]", "default": "undefined", "description": "Questions to start with." },
+        "onSelect": { "type": "(question: string) => void", "default": "undefined", "description": "Called with the question that people pressed." },
+        "level": { "type": "1 | 2 | 3 | 4 | 5 | 6", "default": "2", "description": "The heading level in the page outline." },
+        "children": { "type": "React.ReactNode", "default": "undefined", "description": "Anything else, such as AiIntro. Shows above the questions." },
+        "labels": { "type": "Partial<AiStartLabels>", "default": "undefined", "description": "Replaces the built-in words: ai ('AI'), suggestions ('Suggested questions')." },
+        "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+        "ref": { "type": "Ref<HTMLDivElement>", "default": "undefined", "description": "Points to the root element." }
+      }
+    },
+    "AiIntro": {
+      "description": "Tells people the first time what AI can and cannot do here.",
+      "props": { "title": { "type": "React.ReactNode", "required": true, "description": "A short welcome." },
+        "can": { "type": "string[]", "required": true, "description": "What it can do." },
+        "cannot": { "type": "string[]", "required": true, "description": "What it cannot do." },
+        "children": { "type": "React.ReactNode", "default": "undefined", "description": "What happens with people's words, or a link to more." },
+        "onDone": { "type": "() => void", "default": "undefined", "description": "Shows a Got it button. Hide the introduction when it is called, and remember that." },
+        "level": { "type": "1 | 2 | 3 | 4 | 5 | 6", "default": "3", "description": "The heading level of the title. The two lists are one level lower." },
+        "labels": { "type": "Partial<AiIntroLabels>", "default": "undefined", "description": "Replaces the built-in words: ai ('AI'), can ('It can'), cannot (\"It can't\"), done ('Got it')." },
+        "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+        "ref": { "type": "Ref<HTMLElement>", "default": "undefined", "description": "Points to the root element." }
+      }
+    },
+    "AiLauncher": {
+      "description": "A way in: a button, or a field that opens the conversation.",
+      "props": {
+        "children": { "type": "React.ReactNode", "required": true, "description": "What people can do, such as \"Ask about this order\"." },
+        "kind": { "type": "'button' | 'field'", "default": "button", "description": "button for next to other actions, field for a wide place where people would start typing." },
+        "onClick": { "type": "React.MouseEventHandler", "default": "undefined", "description": "Opens the conversation." },
+        "labels": { "type": "Partial<AiLauncherLabels>", "default": "undefined", "description": "Replaces the built-in words: ai ('AI')." },
+        "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+        "ref": { "type": "Ref<HTMLButtonElement>", "default": "undefined", "description": "Points to the root element." }
+      }
+    }
+  },
+  "states": {
+    "empty": "Shows start.",
+    "following": "New words come into view.",
+    "reading": "Stands still, with Jump to latest.",
+    "narrow": "Works from 320px wide.",
+    "short": "Under 400px high, such as with an on-screen keyboard, the note under the message box is hidden and the box grows less."
+  },
+  "usage": {
+    "do": [
+      "Give the area around it a height, such as 100dvh or a panel.",
+      "Set interactive-widget=resizes-content in the viewport meta tag, so an on-screen keyboard makes the page shorter in browsers that support it.",
+      "Give each message a key that stays the same.",
+      "Show AiIntro once, and remember in your app that people have seen it."
+    ],
+    "doNot": [
+      "Do not put the message box anywhere else on the page.",
+      "Do not scroll the conversation yourself.",
+      "Do not open it without being asked."
+    ]
+  },
+  "examples": [
+    { "title": "Conversation", "code": "<AiChat label=\"Help assistant\" start={<AiStart title=\"Ask the help assistant\" suggestions={questions} onSelect={ask} />} prompt={<AiPrompt label=\"Ask about orders or invoices\" onSend={ask} />}>\n  {messages.map((message) => <AiMessage key={message.id} {...message} />)}\n</AiChat>" },
+    { "title": "Way in", "code": "<AiLauncher kind=\"field\" onClick={open}>Ask about orders, invoices or your account</AiLauncher>" }
+  ],
+  "relatedComponents": [
+    "AiMessage",
+    "AiPrompt",
+    "AiSource",
+    "AiFeedback",
+    "EmptyState"
+  ],
+  "tokens": [
+    "ai-chat-intro-bg",
+    "ai-chat-width",
+    "border-width-control",
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "color-background-active",
+    "color-background-default",
+    "color-background-disabled",
+    "color-background-hover",
+    "color-border-control",
+    "color-border-disabled",
+    "color-border-divider",
+    "color-border-focus",
+    "color-field-bg",
+    "color-surface-overlay",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "radius-component-large",
+    "shadow-component-medium",
+    "size-container-medium",
+    "size-container-xsmall",
+    "size-control-large",
+    "size-icon-medium",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "spacing-container-gap-large",
+    "spacing-container-padding-large",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "spacing-layout-page-gutter",
+    "typography-emphasis-medium",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}

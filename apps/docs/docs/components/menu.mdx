@@ -1,284 +1,408 @@
 ---
 sidebar_label: Menu
 title: "Menu"
-description: "A dropdown list of actions or options triggered by a button for overflow actions and context menus."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+description: "A menu keeps extra actions behind one button, so a page stays calm."
+keywords: [menu button, dropdown menu, action menu, overflow menu, submenu]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Menu } from '../../../../packages/components/src/Menu';
-import { Divider } from '../../../../packages/components/src/Divider';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { AccountMenu, EventMenus, FileList, ProjectMenu, SettingsMenu, SortedMenu, ViewMenu, WithExtras } from '@site/src/samples/menu';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '280px', width: '100%', background: '#fff', borderRadius: '12px', boxShadow: '0 4px 16px rgba(0,0,0,0.12)'}}>
-    <Menu
-      items={[
-        { label: 'Edit' },
-        { label: 'Duplicate' },
-        { label: 'Share' },
-        { label: '', divider: true },
-        { label: 'Delete' },
-      ]}
-      onItemSelect={() => {}}
-    />
-  </div>
-</div>
+<Sample isRow>
+  <EventMenus />
+</Sample>
 
 **Common alternative names**
 
-Dropdown menu, context menu, action menu, popover menu
-
----
+Menu button, dropdown menu, action menu, overflow menu
 
 ## Anatomy
 
-A menu is composed of a dropdown container with rounded corners and a drop shadow, holding a scrollable list of menu item types. Each item type serves a different purpose within the menu.
+A list on a floating panel. An item can have an icon and a description. Dividers and headings split long lists.
 
-### Container
+### Iconography
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'start'}}>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '40px', paddingTop: '20px'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Menu items</div>
-        <div style={{width: '24px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{textAlign: 'right', fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Scroll indicator</div>
-        <div style={{width: '24px', borderTop: '1px solid #DE1135'}}></div>
-      </div>
-    </div>
-    <div style={{background: '#fff', borderRadius: '12px', boxShadow: '0 4px 16px rgba(0,0,0,0.12)', padding: '8px 0', minWidth: '220px', position: 'relative'}}>
-      <div style={{padding: '8px 16px', fontSize: '12px', color: '#727272', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em'}}>Section</div>
-      <div style={{padding: '10px 16px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{fontSize: '16px'}}>&#9733;</span> Standard item
-      </div>
-      <div style={{padding: '10px 16px', fontSize: '14px', color: '#282828', background: '#F3F3F3', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        More options <span style={{fontSize: '12px'}}>&#9654;</span>
-      </div>
-      <div style={{margin: '0 16px'}}><Divider /></div>
-      <div style={{padding: '10px 16px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{fontSize: '16px'}}>&#9776;</span> Reorder item
-      </div>
-      <div style={{padding: '10px 16px', fontSize: '14px', color: '#DE1135'}}>Delete item</div>
-      <div style={{position: 'absolute', bottom: '4px', left: '50%', transform: 'translateX(-50%)', width: '40px', height: '3px', background: '#CCCCCC', borderRadius: '2px'}}></div>
-    </div>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '40px', paddingTop: '8px', paddingLeft: '8px'}}>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{width: '24px', borderTop: '1px solid #DE1135'}}></div>
-        <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Drop shadow</div>
-      </div>
-      <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <div style={{width: '24px', borderTop: '1px solid #DE1135'}}></div>
-        <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>12 Round corner</div>
-      </div>
-    </div>
-  </div>
-</div>
+An item can have an icon, a second line, a shortcut or a badge. Pick one or two. If you use icons, give every item one.
 
----
+<Sample isRow>
+  <WithExtras />
+</Sample>
 
-### Item types
+## Usage
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '0', margin: '24px 0'}}>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '8px 12px', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{color: '#727272', fontSize: '14px'}}>&#128269;</span>
-        <span style={{fontSize: '14px', color: '#999'}}>Search...</span>
-      </div>
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Search</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>An input field at the top of the menu for filtering items. Used when the menu contains many options.</div>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <div style={{padding: '6px 0', fontSize: '12px', color: '#727272', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em'}}>Section heading</div>
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Header</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>A non-interactive label that groups related items into sections. Headers are not focusable.</div>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', gap: '8px'}}>
-        <span style={{fontSize: '16px'}}>&#9733;</span> Standard option
-      </div>
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Standard</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>The default menu item. Displays a label with an optional leading icon. Fires an action on click.</div>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <span>More options</span>
-        <span style={{fontSize: '12px', color: '#727272'}}>&#9654;</span>
-      </div>
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Chevron</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>A menu item with a trailing chevron indicating a drill-down into a sub-menu or nested content.</div>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px', fontSize: '14px', color: '#282828', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: '8px'}}>
-          <span style={{fontSize: '16px', color: '#999'}}>&#9776;</span> Reorder item
-        </div>
-        <span style={{fontSize: '14px', color: '#999'}}>&#8942;</span>
-      </div>
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Grabber</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>A draggable menu item with a grab handle icon. Used in reorderable lists where items can be rearranged by dragging.</div>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0', borderBottom: '1px solid #E2E2E2'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <div style={{background: '#fff', borderRadius: '8px', padding: '10px 12px'}}>
-        <div style={{fontSize: '14px', color: '#282828', fontWeight: 600}}>Title text</div>
-        <div style={{fontSize: '12px', color: '#727272', marginTop: '2px'}}>Supporting description text that wraps to multiple lines if needed.</div>
-      </div>
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Paragraph</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>A menu item with a title and multi-line description text. Used when additional context is needed beyond a simple label.</div>
-    </div>
-  </div>
-  <div style={{display: 'grid', gridTemplateColumns: '260px 1fr', gap: '24px', alignItems: 'center', padding: '16px 0'}}>
-    <div style={{background: '#f3f3f3', borderRadius: '12px', padding: '12px 16px'}}>
-      <Divider />
-    </div>
-    <div>
-      <div style={{fontSize: '14px', fontWeight: 700, marginBottom: '4px'}}>Divider</div>
-      <div style={{fontSize: '13px', color: '#5E5E5E'}}>A thin horizontal line separating groups of menu items. Not interactive or focusable.</div>
-    </div>
-  </div>
-</div>
+A menu is a short list of things people can do. It opens from a button and closes after a choice.
 
-Usage guidelines coming soon.
+### When to use
+
+- There are more actions than the page has room for.
+- The actions are about one thing, such as one event in a list.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| There is only one action | [Button](/components/button) |
+| People choose a value in a form | [Select](/components/select) |
+| People search in a long list | [Combobox](/components/combobox) |
+| People move around your app | [Side navigation](/components/side-navigation) |
+| The panel holds text or fields | [Popover](/components/popover) |
+
+### Use cases
+
+#### Checkbox and radio items
+
+A check mark shows what is on. For a setting, a small switch can do that too. The menu stays open for things people turn on or off, and closes when they choose one of several.
+
+<Sample isRow>
+  <ViewMenu />
+  <SettingsMenu />
+</Sample>
+
+## Behavior
+
+### States
+
+The item under the pointer turns gray. Something that is on has a check mark. An item that can't be used now is faded, and the arrow keys skip it.
+
+### Wrapping and truncation
+
+A long name goes on in the next line. A long menu scrolls.
+
+### Breakpoints
+
+On a phone, a submenu takes the place of the menu, with a way back.
+
+### Groups
+
+Use a line between groups. Add a heading if the group needs a name.
+
+### Danger items
+
+Give an action that removes something the danger style, at the end, after a line. If it can't be undone, ask first. [Confirm and undo](/patterns/confirm-and-undo) says how.
+
+### Links
+
+An item can be a link. It opens in a new tab the usual way, and people can copy its address. In an account menu, start with the person.
+
+<Sample isRow>
+  <AccountMenu />
+</Sample>
+
+### Search
+
+People can start typing as soon as it opens. Groups keep their headings.
+
+<Sample isRow>
+  <ProjectMenu />
+</Sample>
+
+### Reordering
+
+Useful for favorites or pages. People drag the handles, or press a handle and then the new place.
+
+<Sample isRow>
+  <SortedMenu />
+</Sample>
+
+### Submenus
+
+One level is fine. Deeper menus are hard to follow.
+
+## Best practices
+
+- **Leave an item out** if people can never use it. Show it in gray only when they can use it later.
+- **Keep menus short.** Long ones scroll. With more than about ten items, add a search or pick something else.
+
+### Purpose
+
+### Hierarchy
+
+### Icons
+
+### Feedback
+
+## Accessibility
+
+- **Name icon buttons.** "More" isn't enough in a list. "More for Team meeting" is.
+- **The arrow keys** move through the menu. **Typing** a letter jumps to an item.
+- **Escape** closes the menu and goes back to the button. In a search it first clears the words. **Tab** closes it and moves on.
+- **Check marks, not color,** show what is on.
+
+## Examples
+
+### Files
+
+Each file has the same menu. Copy a link, move a file to the top, or delete one, and the list shows it.
+
+<Sample isNarrow>
+  <FileList />
+</Sample>
+
+## Related components
+
+- [Select](/components/select): one choice from a list
+- [Combobox](/components/combobox): a list people can search by typing
+- [Popover](/components/popover): a small panel beside a button
+- [Button group](/components/button-group): a few buttons side by side
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+A menu is 240 to 320px wide and at most 480px tall. An item with a second line is higher than the lowest height.
+
+<SpecTable
+  label="Density"
+  rows={{
+    Default: '.superui-menu',
+    Compact: '.superui-menu.superui-menu--compact',
+  }}
+  columns={{
+    'Item, above and below': '.superui-menu__item => padding-block',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Submenu, for the mouse** | Opens and closes after 200ms |
+
+## Type and color
+
+### Colors by state
+
+<SpecTable
+  label="Item"
+  rows={{
+    Enabled: '.superui-menu__item',
+    'Hover or keys': '.superui-menu__item:hover',
+    Danger: '.superui-menu__item.superui-menu__item--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+| State | Look |
+|-------|------|
+| Open | The arrow points up |
+| Hover, or submenu open | Gray background |
+| Focus with keys | Blue ring inside the item |
+| On or chosen | Check mark. Other items keep room for one. |
+| Danger | Red text and icon |
+| Disabled | Gray text. Keys skip it. |
+| Long | Scrolls |
+| Empty | "Nothing here" |
+| Nothing fits the search | "Nothing found" |
+
+### Headings and extras
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Heading of a group': '.superui-menu .superui-menu__group-header',
+    Description: '.superui-menu__item .superui-menu__item-description',
+    'Detail at the end': '.superui-menu__item .superui-menu__item-detail',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Button** | Its name, and that it opens a menu |
+| **Menu** | The name of the button |
+| **Second line, shortcut and badge** | After the name of the item, as its description |
+| **Link that opens a new tab** | That it does |
+| **Search** | How many results there are |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Item labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Keep it to one, two or three words. Use the same word as the page the action leads to.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Event cancellation | Cancel event |
+| Are you sure you want to copy? | Copy event |
+
+## Verbs
+
+Start with a verb.
+
+## Button labels
+
+Name the button after what is in the menu, unless a well-known icon says it.
+
+| Instead of | Write |
+|------------|-------|
+| Options | Actions, or Sort by |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+- `MenuButton` is the button with its menu. Use this one.
+- `Menu` is only the list, for when your app opens it in another way. Give it an `aria-label`.
 
-Menu renders a trigger button and a popover list of menu items. Clicking the trigger toggles the menu open. Selecting an item closes the menu and fires the item's action.
+### MenuButton
 
-```jsx
-import { Menu, MenuItem } from '@arch-ui/components';
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `items` | `MenuItem[]` | Required | What is in the menu |
+| `children` | `ReactNode` | | The words on the button |
+| `onItemSelect` | `(item) => void` | | Called after the menu has closed |
+| `isOpen` | `boolean` | | Open or not, kept by your app |
+| `defaultIsOpen` | `boolean` | `false` | Open at the start |
+| `onOpenChange` | `(isOpen) => void` | | Called when it wants to open or close |
+| `position` | `'bottom' \| 'top'` | `'bottom'` | Used if there is room |
+| `align` | `'start' \| 'end'` | `'start'` | The end of the button to line up with |
+| `showArrow` | `boolean` | `true` | The small arrow on the button |
+| `searchable` | `boolean` | `false` | A search above the items |
+| `density` | `'default' \| 'compact'` | `'default'` | Rows are at least 48px high, or 36px when compact |
+| `onReorder` | `(items) => void` | | Lets people change the order. Called with all items. |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for items with an `href` |
+| `labels` | `Partial<MenuLabels>` | | `back`, `empty`, `search`, `clearSearch`, `noResults`, `results`, `newTab`, `reorder`, `pickedUp`, `moved` |
+| `ref` | `Ref` | | Points to the button |
 
-<Menu trigger={<Button kind="secondary">Actions</Button>}>
-  <MenuItem onClick={() => handleEdit()}>Edit</MenuItem>
-  <MenuItem onClick={() => handleDuplicate()}>Duplicate</MenuItem>
-  <MenuItem onClick={() => handleDelete()} destructive>Delete</MenuItem>
-</Menu>
-```
-
-### With groups
-
-Organise related items into labelled groups with dividers.
-
-```jsx
-<Menu trigger={<Button>Options</Button>}>
-  <MenuGroup label="File">
-    <MenuItem>New</MenuItem>
-    <MenuItem>Open</MenuItem>
-    <MenuItem>Save</MenuItem>
-  </MenuGroup>
-  <MenuGroup label="Edit">
-    <MenuItem>Undo</MenuItem>
-    <MenuItem>Redo</MenuItem>
-  </MenuGroup>
-</Menu>
-```
-
----
-
-### Disabled items
-
-```jsx
-<MenuItem disabled>Cannot delete</MenuItem>
-```
-
----
-
-## Expected props
+It also takes the props of [Button](/components/button). `kind` is `'secondary'` unless you change it.
 
 ### Menu
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `trigger` | `ReactNode` | required | The element that opens the menu when clicked. |
-| `placement` | `'bottom-start' \| 'bottom-end' \| 'top-start' \| 'top-end'` | `'bottom-start'` | Popover placement relative to the trigger. |
-| `children` | `ReactNode` | required | MenuItem and MenuGroup elements. |
-
----
+|------|------|---------|-------------|
+| `items` | `MenuItem[]` | `[]` | What is in the menu |
+| `onItemSelect` | `(item) => void` | | Called for items in submenus too |
+| `searchable` | `boolean` | `false` | A search above the items |
+| `density`, `onReorder` | | | As above |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router |
+| `labels` | `Partial<MenuLabels>` | | The same words as above. An empty menu shows words only if you set them. |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the list. With `searchable`, `ref`, `className` and `id` go to the box around the search and the list. |
 
 ### MenuItem
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `onClick` | `() => void` | `undefined` | Called when the item is selected. |
-| `disabled` | `boolean` | `false` | Disables the item. |
-| `destructive` | `boolean` | `false` | Styles the item as a destructive/danger action. |
-| `children` | `ReactNode` | required | Item label content. |
+| Field | Type | Description |
+|-------|------|-------------|
+| `label` | `string` | Required. The heading, for a group |
+| `icon` | `ReactNode` | Before the label |
+| `disabled` | `boolean` | Can't be chosen |
+| `divider` | `boolean` | A line in place of an item |
+| `id` | `string` | Tells items with the same label apart |
+| `type` | `'action' \| 'checkbox' \| 'radio' \| 'group'` | `'action'` unless you set it |
+| `checked` | `boolean` | For `checkbox` and `radio` |
+| `mark` | `'tick' \| 'switch'` | How a `checkbox` shows that it is on. `'tick'` unless you set it |
+| `danger` | `boolean` | For something that can't be undone |
+| `href` | `string` | Makes it a link. Not for a submenu, `checkbox` or `radio` |
+| `target` | `string` | `'_blank'` opens a new tab, shows an icon and says so |
+| `picture` | `ReactNode` | In place of the icon, such as an `Avatar` |
+| `description` | `ReactNode` | A second line |
+| `detail` | `ReactNode` | Short text at the end |
+| `badge` | `ReactNode` | A small mark at the end |
+| `items` | `MenuItem[]` | A submenu, or the items of a group |
+| `onSelect` | `() => void` | Called when people choose it |
+| `keepOpen` | `boolean` | `true` for a `checkbox` unless you set it |
 
----
+## Basic usage
 
-## Accessibility
+Three actions, and a submenu for sharing.
 
-- The trigger button should have `aria-haspopup="menu"` and `aria-expanded` reflecting the open state.
-- The menu list uses `role="menu"` with each item using `role="menuitem"`.
-- Arrow keys navigate between items. Home and End jump to the first and last item.
-- Escape closes the menu and returns focus to the trigger.
-- Disabled items are focusable but not activatable, with `aria-disabled="true"`.
+```tsx
+import '@superuikit/tokens/css';
+import { MenuButton } from '@superuikit/components';
 
----
+export function EventActions({ onEdit, onCopyLink, onCancel }: { onEdit: () => void; onCopyLink: () => void; onCancel: () => void }) {
+  return (
+    <MenuButton
+      items={[
+        { label: 'Edit event', onSelect: onEdit },
+        { label: 'Share', items: [{ label: 'Copy link', onSelect: onCopyLink }] },
+        { label: '', divider: true },
+        { label: 'Cancel event', danger: true, onSelect: onCancel },
+      ]}
+    >
+      Actions
+    </MenuButton>
+  );
+}
+```
 
-## Best practices
+### Rules
 
-**Do:**
-- Keep menu items concise -- use verb-first labels like "Edit", "Delete", "Share".
-- Use `destructive` styling for irreversible actions.
-- Place the most common action first in the list.
+- Always give a button with only an icon an `aria-label` and `showArrow={false}`.
+- Keep `checked` in your app, and change it in `onSelect`. The menu doesn't remember it.
+- Give items an `id` if two of them can have the same label.
+- With `onReorder`, save the new order in your app. Use compact rows only where people have a mouse.
+- Always make a link with `href`. Never open a page in `onSelect`, because people then can't open it in a new tab.
+- Set `searchable` for a search. Never put a field in an item. Screen readers expect only menu items there.
 
-**Don't:**
-- Do not use Menu for navigation between pages -- use a navigation component instead.
-- Do not nest menus more than one level deep.
-- Do not use Menu as a replacement for Select when the user needs to choose a form value.
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter`, `Space`, `Down arrow` on the button | Opens the menu on the first item |
+| `Up arrow` on the button | Opens it on the last item |
+| `Up arrow`, `Down arrow` | The item before, or the next one |
+| `Home`, `End` | The first and the last item |
+| A letter | Jumps to an item that starts with it |
+| `Right arrow`, `Left arrow` | Opens a submenu, and closes it. They swap in right-to-left pages. |
+| `Alt` + `Up arrow` or `Down arrow` | With `onReorder`, moves an item |
+| `Escape` | Closes it, and goes back to the button. In a search it first clears the words. |
+| `Tab` | Closes it and moves on |
+
+## Accessibility implementation
+
+- The button has `aria-haspopup="menu"` and `aria-expanded`. It names the menu.
+- The second line, the shortcut and the badge describe the item. They aren't part of its name.
+- A link is an `a` with `role="menuitem"`. Ctrl, Command, Shift and the middle button work as on any link, and the menu then stays open without `onSelect`.
+- With `onReorder`, the new place of an item is announced.
+- With `searchable`, the button has `aria-haspopup="dialog"`, and focus starts in the search. Down or Enter goes to the items. Up on the first item goes back.
+- The number of results is said after a short pause.
+- A menu in a dialog closes first. The dialog stays open.
+
+## Related tokens
+
+<TokenTable components="Menu, MenuButton" />
+
+## Known limits
+
+- Submenus have no triangle for the mouse. A short wait lets people cut the corner.
+- There is no right-click menu.
+- `onReorder` works for the items at the top level. Dividers and groups stay where they are. During a search there are no handles.
+- A search looks in `label`, and in `description` and `detail` if they are plain text.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Menu, MenuButton" />
 
 </TabItem>
 </Tabs>

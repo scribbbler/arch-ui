@@ -1,170 +1,430 @@
 ---
 sidebar_label: Radio
 title: "Radio"
-description: "A single option within a mutually exclusive group, rendered as a native radio input with a custom visual."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+description: "A radio is a set of options where people pick exactly one."
+keywords: [radio button, option button, single choice]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
 import { Radio } from '../../../../packages/components/src/Radio';
+import { RadioGroup } from '../../../../packages/components/src/RadioGroup';
+import { RadioV2 } from '../../../../packages/components/src/RadioV2';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { BoxSize, NarrowDelivery, RadioStates, WideDelivery } from '@site/src/samples/radio';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <RadioGroup legend="Size" name="size-preview" value="md" onChange={() => {}}>
-    <Radio value="sm">Small</Radio>
-    <Radio value="md">Medium</Radio>
-    <Radio value="lg">Large</Radio>
-  </RadioGroup>
-</div>
+<Sample>
+  <BoxSize name="size" start="m" />
+</Sample>
 
 **Common alternative names**
 
-Radio button, option button, radio group
-
----
+Radio button, option button, single choice
 
 ## Anatomy
 
-A radio consists of a circular container and an inner filled circle that appears when selected. The filled circle is optional because it is only visible in the selected state.
+A circle with a dot, and a label beside it. The options are always in a group, with a label of its own above them.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '64px', alignItems: 'center'}}>
+## Usage
 
-<div style={{textAlign: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <RadioGroup legend="Demo" name="anatomy-demo" value="selected" onChange={() => {}}>
-      <Radio value="selected">Label</Radio>
-    </RadioGroup>
-    <div style={{position: 'absolute', top: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Filled circle<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-    <div style={{position: 'absolute', bottom: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Circular container<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  </div>
-  <div style={{marginTop: '44px', fontSize: '14px', fontWeight: 600}}>Selected</div>
-</div>
+People see all the options, and pick one. Picking another one takes the first one away.
 
-<div style={{textAlign: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <RadioGroup legend="Demo" name="anatomy-demo2" value="" onChange={() => {}}>
-      <Radio value="unselected">Label</Radio>
-    </RadioGroup>
-    <div style={{position: 'absolute', bottom: '-32px', left: '50%', transform: 'translateX(-50%)', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'center', whiteSpace: 'nowrap'}}>Circular container<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  </div>
-  <div style={{marginTop: '44px', fontSize: '14px', fontWeight: 600}}>Unselected</div>
-</div>
+### When to use
 
-</div>
-</div>
+- People pick exactly one of 2 to 4 options.
+- It helps to see all options at once.
 
-Usage guidelines coming soon.
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| More than one can be picked | [Checkbox](/components/checkbox) |
+| Many options | [Select](/components/select) |
+| Options that need a picture or more text | [Tile](/components/tile) |
+
+### Use cases
+
+#### Description
+
+An option can have a second line. Use it for what makes this option different.
+
+<Sample>
+  <RadioGroup legend="Delivery" name="delivery" defaultValue="standard">
+    <RadioV2 value="standard" label="Standard" description="In 3 to 5 days. Free." />
+    <RadioV2 value="express" label="Express" description="Tomorrow, for €9." />
+  </RadioGroup>
+</Sample>
+
+#### Short options in a row
+
+Two or three very short options can go side by side, such as sizes.
+
+<Sample>
+  <RadioGroup legend="Paper" name="paper" direction="horizontal" defaultValue="a4">
+    <Radio value="a3">A3</Radio>
+    <Radio value="a4">A4</Radio>
+    <Radio value="a5">A5</Radio>
+  </RadioGroup>
+</Sample>
+
+## Behavior
+
+### States
+
+<RadioStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | An empty circle with a gray outline. |
+| **Selected** | A filled circle with a dot. |
+| **Hover** | The color of the circle changes a little, when people use a mouse. |
+| **Pressed** | The color changes a bit more. |
+| **Focus** | A blue ring around the circle. It shows where the keyboard is. |
+| **Error** | Red circles, with a message below the group. |
+| **Disabled** | A gray circle and faded words. The dot stays in view. |
+
+Pick a size below. The message goes away when people pick one.
+
+<Sample>
+  <BoxSize name="size-error" required errorMessage="Pick a size." />
+</Sample>
+
+### Wrapping and truncation
+
+A long label goes on in the next line, and isn't cut off. Options side by side go on in the next row when they don't fit.
+
+### Touch targets
+
+People can press the circle and its label. In a group that goes down the page, the space between two rows works too.
+
+### Motion
+
+The dot grows quickly. If someone has asked their device to reduce motion, it is there at once.
+
+## Best practices
+
+- **Don't pick for people** if the choice costs money. [Forms](/patterns/forms) says when a choice can be made for them.
+
+### Purpose
+
+### Placement
+
+## Accessibility
+
+- **The arrow keys move between options,** and Tab goes past the whole set.
+- **Give the set a label.** Screen readers say it before the options.
+
+## Examples
+
+The same choice on two screens. The page only goes on when people press the button.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowDelivery />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideDelivery />
+</Sample>
+
+## Related components
+
+- [Checkbox](/components/checkbox): any number of choices
+- [Segmented control](/components/segmented-control): switches between a few views
+- [Select](/components/select): one choice from a list
+- [Tile](/components/tile): a big choice with a picture
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+A radio comes in one size.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Dot: '.superui-radio__circle::after',
+    'Row people can press': '.superui-radio',
+  }}
+  columns={{
+    Height: 'block-size ?? Fits the label',
+    'Lowest height': 'min-block-size ?? None',
+  }}
+/>
+
+### Spacing
+
+<SpecTable
+  components="RadioGroup"
+  label="Options in a group"
+  rows={{
+    'Below each other': '.superui-radio-group__items',
+    'Beside each other': '.superui-radio-group__items.superui-radio-group__items--horizontal',
+  }}
+  columns={{
+    'Between rows': 'row-gap',
+    'Between columns': 'column-gap',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Dot growing, and the circle from one color to another** | 100ms |
+
+## Type and color
+
+<SpecTable
+  components="Radio, RadioV2, RadioGroup"
+  label="Text"
+  rows={{
+    Label: '.superui-radio .superui-radio__label',
+    'Group label': '.superui-radio-group .superui-radio-group__legend',
+    'Second line': '.superui-radio-v2 .superui-radio-v2__description',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height ?? From the page',
+    Weight: 'font-weight ?? Regular',
+    Color: 'color',
+  }}
+/>
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Circle, not chosen': '.superui-radio__circle',
+    Dot: '.superui-radio__circle::after',
+  }}
+  columns={{
+    Background: 'background-color',
+    Border: 'border-color ?? None',
+  }}
+/>
+
+When it's chosen, the circle takes the control color of the accent. With an error it's red.
+
+### Colors by state
+
+<SpecTable
+  label="Circle, not chosen"
+  rows={{
+    Enabled: '.superui-radio .superui-radio__circle',
+    Hover: '.superui-radio:hover .superui-radio__circle',
+    Pressed: '.superui-radio:active .superui-radio__circle',
+  }}
+  columns={{
+    Background: 'background-color',
+    Border: 'border-color',
+  }}
+/>
+
+| State | Circle |
+|-------|--------|
+| **Selected** | Filled with `radio-bg-checked`. It is `radio-bg-checked-hover` under a mouse, and `color-accent-control-active` while people press. |
+| **Error** | The outline has `color-border-danger`. A chosen circle is filled with `color-action-destructive`. |
+| **Focus** | A ring of `color-border-focus` outside the circle, with a small gap. |
+| **Disabled** | The outline has `color-border-disabled`, and the fill `color-background-disabled`. The label has `color-text-disabled`. |
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A radio button |
+| **State** | If it is chosen, and often which one of how many it is |
+| **Description** | The second line, if there is one |
+| **Group** | Its label, before the first option |
+| **Error** | The group says that something is wrong. The message is read aloud when it appears. |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Keep options alike, so the difference is easy to see.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| N/A | No preference |
+
+## Group labels
+
+Write the group label as a question or a short name, like "Size".
+
+## Error messages
+
+Say what to do, in the same words as the group label.
+
+| Instead of | Write |
+|------------|-------|
+| Selection required | Pick a size. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+### RadioGroup
 
-Radio must always be used inside a RadioGroup. The group manages selection state and keyboard navigation.
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `legend`, `name` | `string` | Required | |
+| `value` | `string` | | Kept by your app. Pass an empty one for no choice. |
+| `defaultValue` | `string` | `''` | Picked at the start, for a group that keeps track itself |
+| `onChange` | `(value: string) => void` | | |
+| `errorMessage` | `ReactNode` | | Also turns the radios red |
+| `required` | `boolean` | From `FormControl` | A form can't be sent without a choice |
+| `direction` | `'vertical' \| 'horizontal'` | `'vertical'` | |
+| `disabled` | `boolean` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<fieldset>` |
 
-```jsx
-import { RadioGroup, Radio } from '@arch-ui/components';
+### Radio
 
-function Example() {
-  const [size, setSize] = React.useState('md');
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | Required | |
+| `children` | `ReactNode` | | Label |
+| `checked`, `defaultChecked` | `boolean` | | Without a group |
+| `labelPlacement` | `'end' \| 'start' \| 'top' \| 'bottom'` | `'end'` | Where the label goes |
+| `onChange` | `(event) => void` | | Without a group |
+| `name` | `string` | | Without a group |
+| `error` | `boolean` | From the group or `FormControl` | |
+| `disabled` | `boolean` | From the group or `FormControl` | |
+| `id`, `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<input>` |
+
+### RadioV2
+
+It takes a `label` and a `description` as text, and `onChange` gets `true`. It has no `children` and no `id`, and `value` is optional outside a group. The other props are the same.
+
+## Basic usage
+
+A set of three sizes. Your app keeps the one that is picked.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Radio, RadioGroup } from '@superuikit/components';
+
+export function SizePicker() {
+  const [size, setSize] = useState('m');
 
   return (
-    <RadioGroup legend="Size" name="size" value={size} onChange={setSize}>
-      <Radio value="sm">Small</Radio>
-      <Radio value="md">Medium</Radio>
-      <Radio value="lg">Large</Radio>
+    <RadioGroup legend="Size of the box" name="size" value={size} onChange={setSize}>
+      <Radio value="s">Small</Radio>
+      <Radio value="m">Medium</Radio>
+      <Radio value="l">Large</Radio>
     </RadioGroup>
   );
 }
 ```
 
-### Disabled individual option
+### Rules
 
-```jsx
-<RadioGroup legend="Plan" name="plan" value={plan} onChange={setPlan}>
-  <Radio value="free">Free</Radio>
-  <Radio value="pro">Pro</Radio>
-  <Radio value="enterprise" disabled>Enterprise (coming soon)</Radio>
+- Use a `name` that no other set on the page has.
+- Put radios in a `RadioGroup`. A `Radio` has no space around it, so without a group you add the space yourself.
+- In a `RadioGroup`, the group decides what is picked. Don't pass `checked`.
+- Always give each radio its own `value`.
+- Use `RadioV2` for a second line below the label.
+- Never put a group in another group.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| With a label | `<Radio>` |
+| With a second line | `<RadioV2 description="…">` |
+| Side by side | `direction="horizontal"` on the group |
+
+### Radio with a second line
+
+```tsx
+<RadioGroup legend="Delivery" name="delivery" value={delivery} onChange={setDelivery}>
+  <RadioV2 value="standard" label="Standard" description="In 3 to 5 days. Free." />
+  <RadioV2 value="express" label="Express" description="Tomorrow, for €9." />
 </RadioGroup>
 ```
 
----
+### Group with an error
 
-## Props
+Start with an empty `value`, so nothing is picked.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `string` | required | The value this radio represents. Compared against the RadioGroup's selected value. |
-| `disabled` | `boolean` | `false` | Disables this radio. Also disabled if the parent RadioGroup is disabled. |
-| `children` | `ReactNode` | `undefined` | Label content rendered next to the radio circle. |
-| `className` | `string` | `undefined` | Additional CSS class names for the wrapper. |
-| `id` | `string` | auto-generated | Forwarded to the native input element. |
+```tsx
+<RadioGroup
+  legend="Size of the box"
+  name="size"
+  required
+  value={size}
+  onChange={setSize}
+  errorMessage={hasError ? 'Pick a size.' : undefined}
+>
+  <Radio value="s">Small</Radio>
+  <Radio value="m">Medium</Radio>
+</RadioGroup>
+```
 
----
+### Whole row
 
-## Accessibility
+In a list, the whole row picks the option, and the row's text is its label.
 
-- Renders a real `<input type="radio">` that is visually hidden but accessible to screen readers.
-- Follows the ARIA radio group pattern: only the selected radio (or the first in the group) is tabbable (`tabIndex=0`), while others use `tabIndex=-1`. Arrow keys move selection within the group.
-- `aria-checked` reflects the selected state.
-- Focus is indicated with a visible outline using `color-border-focus`.
-- Minimum touch target of 44px is enforced.
-- The component is `forwardRef` compatible.
+```tsx
+<RadioGroup legend="Delivery" name="delivery" value={delivery} onChange={setDelivery}>
+  <List>
+    <ListItem control={<Radio value="shop" />}>Pick up in the shop</ListItem>
+    <ListItem control={<Radio value="home" />}>Send it to me</ListItem>
+  </List>
+</RadioGroup>
+```
 
----
+## Keyboard interaction
 
-## Best practices
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the picked option, or to the first one when nothing is picked. Again, and it leaves the set. |
+| Arrow keys | Pick the next or previous option at once, and start again at the end. They skip disabled ones. |
+| `Space` | Picks the option that has focus |
 
-**Do:**
-- Always use Radio inside a RadioGroup with a descriptive `legend`.
-- Use Radio when only one option can be selected from a group.
-- Keep the number of options manageable (2-7 is ideal).
+## Accessibility implementation
 
-**Don't:**
-- Do not use Radio outside of a RadioGroup -- it depends on group context.
-- Do not use Radio for multi-select -- use Checkbox instead.
-- Do not use Radio for binary on/off toggles -- use Toggle instead.
+- Each option is a native radio, in a `<fieldset>` with a `<legend>`.
+- The group has the role `radiogroup`, with `aria-required` and `aria-invalid` when they apply.
+- An error message belongs to the group with `aria-describedby`, and is announced.
+- Without a `RadioGroup`, give the radios the same `name`, and put them in a `<fieldset>` with a `<legend>`. The browser then handles the arrow keys.
+- The rows are at least 24px high, so a press never reaches the one above or below.
 
----
+## Related tokens
 
-## Design tokens
+<TokenTable components="Radio, RadioV2, RadioGroup" />
 
-| Token | Role |
-|---|---|
-| `color-border-default` | Unselected circle border |
-| `color-action-primary` | Selected circle background and border |
-| `color-action-primary-text` | Inner dot colour |
-| `color-background-disabled` | Disabled circle background |
-| `color-border-focus` | Focus outline |
-| `spacing-4` | Gap between radio and label |
-| `spacing-18` | Radio circle size |
+## Known limits
+
+- There is no read-only state. Show the answer as text instead.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Radio, RadioV2, RadioGroup" />
 
 </TabItem>
 </Tabs>

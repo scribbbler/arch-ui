@@ -1,0 +1,388 @@
+{
+  "name": "ProgressCircle",
+  "version": "1.0.0",
+  "description": "Shows how far one task has got, or how much time is left, in a small space. Three components share the look: ProgressCircle, ProgressPill and Countdown.",
+  "category": "feedback",
+  "status": "stable",
+  "anatomy": {
+    "description": "A ring, or a pill, that fills up.",
+    "parts": [
+      {
+        "name": "track",
+        "description": "The whole, in gray.",
+        "required": true
+      },
+      {
+        "name": "fill",
+        "description": "The part that is done, in the accent color.",
+        "required": true
+      },
+      {
+        "name": "middle",
+        "description": "A number, a status icon, or your own content.",
+        "required": false
+      },
+      {
+        "name": "label",
+        "description": "Words under the circle or in the pill.",
+        "required": false
+      }
+    ]
+  },
+  "accessibility": {
+    "role": "progressbar",
+    "ariaAttributes": [
+      "aria-label",
+      "aria-valuemin",
+      "aria-valuemax",
+      "aria-valuenow",
+      "aria-valuetext"
+    ],
+    "notes": [
+      "The value is also given in words, such as '40%, paused' or '1 minute 5 seconds left'.",
+      "Spoken updates: halfway, done and failed. A countdown says when 60, 30 and 10 seconds are left, and when the time is up. isAnnounced={false} turns them off.",
+      "With indeterminate there is no value, so screen readers say that it is busy.",
+      "Done, failed and paused each have an icon as well as a color.",
+      "WCAG 2.2.1: give people a way to stop or extend a countdown, unless the time limit can't be changed, such as in an auction. Keep the time in your app with timeLeft, and add to it.",
+      "Everything in the middle is hidden from screen readers. Say it in label or labels.",
+      "With reduced motion, the arc of an unknown length stands still, and the fill changes at once.",
+      "The circle fills like a clock in right-to-left pages too. The pill fills from the right there."
+    ]
+  },
+  "props": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "description": "What is in progress. The name for screen readers."
+    },
+    "value": {
+      "type": "number",
+      "default": "0",
+      "description": "How far it is, from 0 to 100. Kept in that range."
+    },
+    "status": {
+      "type": "'active' | 'paused' | 'done' | 'failed'",
+      "default": "undefined",
+      "description": "How it is going. Without it, a value of 100 is 'done' and anything less is 'active'."
+    },
+    "tone": {
+      "type": "'default' | 'warning'",
+      "default": "default",
+      "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+    },
+    "accent": {
+      "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+      "description": "An accent color for this one alone. Without it, it has the accent of the theme."
+    },
+    "size": {
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "How big it is."
+    },
+    "showValue": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the value as a number. A small circle has no room for it."
+    },
+    "isAnnounced": {
+      "type": "boolean",
+      "default": "true",
+      "description": "Tells people who use a screen reader when it is halfway, done or failed. Turn it off when several run at once."
+    },
+    "indeterminate": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows a turning arc, for a task of unknown length."
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows the label under the circle."
+    },
+    "hasBackground": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Puts a solid background behind the circle, for use on a photo or a map."
+    },
+    "children": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Something else in the middle, such as an icon. Replaces the number and the status icon."
+    },
+    "labels": {
+      "type": "Partial<ProgressLabels>",
+      "default": "undefined",
+      "description": "Replaces the built-in words: value(percent), paused(value), done, failed, doneMessage(label), failedMessage(label)."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional class names for the root element."
+    },
+    "ref": {
+      "type": "Ref<HTMLDivElement>",
+      "default": "undefined",
+      "description": "Points to the root element."
+    }
+  },
+  "subComponents": {
+    "ProgressPill": {
+      "description": "A pill that fills up, with words inside.",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "What is in progress. The name for screen readers."
+        },
+        "value": {
+          "type": "number",
+          "default": "0",
+          "description": "How far it is, from 0 to 100. Kept in that range."
+        },
+        "status": {
+          "type": "'active' | 'paused' | 'done' | 'failed'",
+          "default": "undefined",
+          "description": "How it is going. Without it, a value of 100 is 'done' and anything less is 'active'."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How big it is."
+        },
+        "showValue": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Shows the value as a number. A small circle has no room for it."
+        },
+        "isAnnounced": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Tells people who use a screen reader when it is halfway, done or failed. Turn it off when several run at once."
+        },
+        "showLabel": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Shows the label in the pill."
+        },
+        "labels": {
+          "type": "Partial<ProgressLabels>",
+          "default": "undefined",
+          "description": "Replaces the built-in words: value(percent), paused(value), done, failed, doneMessage(label), failedMessage(label)."
+        },
+        "className": {
+          "type": "string",
+          "default": "undefined",
+          "description": "Additional class names for the root element."
+        },
+        "ref": {
+          "type": "Ref<HTMLDivElement>",
+          "default": "undefined",
+          "description": "Points to the root element."
+        },
+        "tone": {
+          "type": "'default' | 'warning'",
+          "default": "default",
+          "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+        },
+        "accent": {
+          "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+          "description": "An accent color for this one alone. Without it, it has the accent of the theme."
+        }
+      }
+    },
+    "Countdown": {
+      "description": "Shows how much time is left, as a circle or pill that empties.",
+      "props": {
+        "label": {
+          "type": "string",
+          "required": true,
+          "description": "What the time is for. The name for screen readers."
+        },
+        "duration": {
+          "type": "number",
+          "required": true,
+          "description": "The whole time, in seconds. This is a full circle."
+        },
+        "timeLeft": {
+          "type": "number",
+          "default": "undefined",
+          "description": "Seconds left, if your app keeps them. Change it at any time, such as to add a minute."
+        },
+        "defaultTimeLeft": {
+          "type": "number",
+          "default": "duration",
+          "description": "Seconds left at the start, if the countdown keeps them itself."
+        },
+        "onTimeLeftChange": {
+          "type": "(seconds: number) => void",
+          "default": "undefined",
+          "description": "Called every second. With timeLeft, store the new value, or the clock stops."
+        },
+        "onTimeout": {
+          "type": "() => void",
+          "default": "undefined",
+          "description": "Called once when the time runs out."
+        },
+        "isPaused": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Stops the clock. It goes on from the same moment."
+        },
+        "shape": {
+          "type": "'circle' | 'pill'",
+          "default": "circle",
+          "description": "What it looks like."
+        },
+        "size": {
+          "type": "'small' | 'medium' | 'large'",
+          "default": "medium",
+          "description": "How big it is."
+        },
+        "showLabel": {
+          "type": "boolean",
+          "default": "true in a pill, otherwise false",
+          "description": "Shows the label, under the circle or in the pill."
+        },
+        "hasBackground": {
+          "type": "boolean",
+          "default": "false",
+          "description": "Puts a solid background behind a circle."
+        },
+        "isAnnounced": {
+          "type": "boolean",
+          "default": "true",
+          "description": "Says when 60, 30 and 10 seconds are left, and when the time is up."
+        },
+        "labels": {
+          "type": "Partial<CountdownLabels>",
+          "default": "undefined",
+          "description": "Replaces the built-in words: time(seconds), timeLeft(seconds), paused(timeLeft), timeUp."
+        },
+        "className": {
+          "type": "string",
+          "default": "undefined",
+          "description": "Additional class names for the root element."
+        },
+        "ref": {
+          "type": "Ref<HTMLDivElement>",
+          "default": "undefined",
+          "description": "Points to the root element."
+        },
+        "tone": {
+          "type": "'default' | 'warning'",
+          "default": "default",
+          "description": "'warning' turns the filled part yellow while it is going, such as for storage that is almost full. Say why in words too. The states keep their own colors."
+        },
+        "accent": {
+          "type": "'black' | 'blue' | 'green' | 'magenta' | 'purple' | 'teal'",
+          "description": "An accent color for this one alone. Without it, it has the accent of the theme."
+        }
+      }
+    }
+  },
+  "sizes": {
+    "small": "24px circle, no number. Pill 28px high.",
+    "medium": "48px circle, 12px number. Pill 36px high.",
+    "large": "80px circle, 18px number. Pill 48px high."
+  },
+  "states": {
+    "active": "Accent color.",
+    "unknown": "A quarter of the ring turns. Circle only.",
+    "paused": "Gray ring and a pause icon.",
+    "done": "Green, with a check mark.",
+    "failed": "Red, with an exclamation mark."
+  },
+  "usage": {
+    "do": [
+      "Say what is in progress in label, such as 'Uploading photos'.",
+      "Use a Spinner when nobody knows how long it takes and it is short.",
+      "Let people add time to a countdown.",
+      "Use hasBackground on photos and maps."
+    ],
+    "doNot": [
+      "Do not use it for the steps of a flow. Use ProgressSteps.",
+      "Do not start a countdown only to hurry people.",
+      "Do not show many circles next to each other. Use a ProgressBar for each row."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Upload",
+      "code": "<ProgressCircle label=\"Uploading photos\" value={40} showValue />"
+    },
+    {
+      "title": "Pill",
+      "code": "<ProgressPill label=\"Uploading\" value={40} showValue />"
+    },
+    {
+      "title": "Countdown that people can extend",
+      "code": "<Countdown label=\"We hold your seat\" duration={120} timeLeft={timeLeft} onTimeLeftChange={setTimeLeft} onTimeout={releaseSeat} />"
+    }
+  ],
+  "relatedComponents": [
+    "ProgressBar",
+    "Spinner",
+    "ProgressSteps",
+    "ButtonTimed"
+  ],
+  "tokens": [
+    "border-width-default",
+    "color-feedback-danger-bg",
+    "color-feedback-danger-text",
+    "color-feedback-success-bg",
+    "color-feedback-success-text",
+    "color-text-default",
+    "motion-semantic-duration-loop",
+    "motion-semantic-duration-slow",
+    "motion-semantic-easing-default",
+    "motion-semantic-easing-linear",
+    "progress-circle-bg",
+    "progress-circle-fill",
+    "progress-circle-fill-done",
+    "progress-circle-fill-failed",
+    "progress-circle-fill-paused",
+    "progress-circle-fill-warning",
+    "progress-circle-line-large",
+    "progress-circle-line-medium",
+    "progress-circle-line-small",
+    "progress-circle-pill-fill",
+    "progress-circle-pill-fill-text",
+    "progress-circle-pill-fill-warning",
+    "progress-circle-pill-fill-warning-text",
+    "progress-circle-pill-radius",
+    "progress-circle-size-large",
+    "progress-circle-size-medium",
+    "progress-circle-size-small",
+    "progress-circle-track",
+    "radius-component-full",
+    "radius-component-large",
+    "shadow-component-small",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-icon-small",
+    "size-icon-xlarge",
+    "size-media-xlarge",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-control-padding-x-large",
+    "spacing-control-padding-x-medium",
+    "spacing-control-padding-x-small",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-font-weight",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight",
+    "typography-scale-label-xsmall-line-height"
+  ]
+}

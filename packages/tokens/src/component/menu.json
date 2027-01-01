@@ -1,0 +1,48 @@
+{
+  "menu": {
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "shadow": {
+      "$value": "{shadow.component.large}",
+      "$type": "shadow"
+    },
+    "padding-x": {
+      "$value": "{spacing.cell.padding-x}",
+      "$type": "dimension"
+    },
+    "width-min": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    },
+    "width-max": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
+    "height-max": {
+      "$value": "{size.container.medium}",
+      "$type": "dimension"
+    },
+    "bg-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
+    },
+    "border": {
+      "$value": "{color.border.floating}",
+      "$type": "color"
+    },
+    "item-height": {
+      "$value": "{size.control.medium}",
+      "$type": "dimension"
+    },
+    "item-height-compact": {
+      "$value": "{size.control.small}",
+      "$type": "dimension"
+    }
+  }
+}

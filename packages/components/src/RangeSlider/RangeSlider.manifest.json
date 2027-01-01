@@ -1,0 +1,158 @@
+{
+  "name": "RangeSlider",
+  "version": "1.0.0",
+  "description": "A slider with two handles, for a lowest and a highest value. Each handle is a native range input. Shows what Slider can show around the line.",
+  "category": "form",
+  "status": "stable",
+  "accessibility": {
+    "role": "group",
+    "keyboardInteraction": [
+      "Arrow keys — move the handle one step",
+      "Page Up, Page Down — a bigger step, set by the browser",
+      "Home, End — to the end of the line, or up to the other handle",
+      "Tab — to the next handle"
+    ],
+    "notes": [
+      "The group has the name of the field, from FormLabel or aria-label. The handles are called \"Lowest\" and \"Highest\".",
+      "A press moves the nearest handle. If both are in one place, the direction of the drag decides.",
+      "The handles can meet, but not cross.",
+      "Moved with a mouse or a finger, a handle has no focus ring until a key is used.",
+      "A read-only slider can be reached with Tab. Its handles are hollow.",
+      "marks and showValue are hidden from screen readers. formatValue sets aria-valuetext.",
+      "The area to press is at least 44px high."
+    ]
+  },
+  "props": {
+    "value": {
+      "type": "[number, number]",
+      "description": "The lowest and the highest value. Use with onChange."
+    },
+    "defaultValue": {
+      "type": "[number, number]",
+      "default": "[min, max]",
+      "description": "The values to start with."
+    },
+    "min": {
+      "type": "number",
+      "default": 0,
+      "description": "Minimum allowed value."
+    },
+    "max": {
+      "type": "number",
+      "default": 100,
+      "description": "Maximum allowed value."
+    },
+    "step": {
+      "type": "number",
+      "default": 1,
+      "description": "Increment size for each step."
+    },
+    "onChange": {
+      "type": "(value: [number, number]) => void",
+      "description": "Called with both values while people move a handle."
+    },
+    "onChangeEnd": {
+      "type": "(value: [number, number]) => void",
+      "description": "Called with both values when people let go, or after a key."
+    },
+    "startName": {
+      "type": "string",
+      "description": "Name of the lowest value in a form."
+    },
+    "endName": {
+      "type": "string",
+      "description": "Name of the highest value in a form."
+    },
+    "labels": {
+      "type": "Partial<RangeSliderLabels>",
+      "description": "start (\"Lowest\") and end (\"Highest\") name the handles."
+    },
+    "marks": {
+      "type": "{ value: number; label?: string }[]",
+      "description": "Places on the line that matter. Hidden from screen readers."
+    },
+    "showValue": {
+      "type": "'drag' | 'always'",
+      "description": "Shows the value above the handle: while people move it, or always."
+    },
+    "formatValue": {
+      "type": "(value: number) => string",
+      "description": "Turns a value into words, such as \"€20\". Also sets aria-valuetext."
+    },
+    "startContent": {
+      "type": "ReactNode",
+      "description": "A word or an icon before the line."
+    },
+    "endContent": {
+      "type": "ReactNode",
+      "description": "A word or an icon after the line."
+    },
+    "isError": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the error color. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read the value, but not change it. Also inherited from FormControl."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Disables the slider. Also inherited from FormControl."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the first handle. Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the pair when there is no visible label."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of a text that names the pair."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains the pair."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names applied to the wrapper div."
+    }
+  },
+  "usage": {
+    "do": [
+      "Use onChangeEnd for slow work, such as a request.",
+      "Set formatValue when the number has a unit.",
+      "Show the values with showValue, or next to the label."
+    ],
+    "dont": [
+      "Do not use it for exact numbers. Use two Inputs.",
+      "Do not use it for one value. Use Slider."
+    ]
+  },
+  "examples": [
+    {
+      "title": "Price",
+      "code": "<RangeSlider aria-label=\"Price\" value={price} onChange={setPrice} step={5} showValue=\"always\" formatValue={(v) => `€${v}`} />"
+    }
+  ],
+  "relatedComponents": ["Slider", "Input"],
+  "tokens": [
+    "border-width-default",
+    "color-background-disabled",
+    "color-field-border-danger",
+    "color-icon-disabled",
+    "radius-component-full",
+    "size-control-medium",
+    "size-target-minimum",
+    "slider-fill-bg",
+    "slider-thumb-size",
+    "slider-track-bg",
+    "slider-track-size"
+  ]
+}

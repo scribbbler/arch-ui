@@ -55,7 +55,7 @@ const LayerManager = forwardRef<HTMLDivElement, LayerManagerProps>(
 
     return (
       <LayerContext.Provider value={value}>
-        <div ref={ref} className="arch-layer-manager">
+        <div ref={ref} className="superui-layer-manager">
           {children}
         </div>
       </LayerContext.Provider>
@@ -84,10 +84,10 @@ LayerManager.displayName = 'LayerManager';
  */
 const Layer = forwardRef<HTMLDivElement, LayerProps>(
   function Layer({ children, zIndex = 0, className }, ref) {
-    const classes = ['arch-layer', className].filter(Boolean).join(' ');
+    const classes = ['superui-layer', className].filter(Boolean).join(' ');
 
     const style = {
-      '--arch-layer-z-index': String(zIndex),
+      '--superui-layer-z-index': String(zIndex),
     } as React.CSSProperties;
 
     const value = useMemo<LayerContextValue>(

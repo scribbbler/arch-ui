@@ -1,37 +1,136 @@
-/* TableGrid — arch-ui component styles
+/* TableGrid — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Grid Container ────────────────────────────────────────────────────────── */
 
-.arch-table-grid {
+.superui-table-grid {
   display: grid;
-  grid-template-columns: var(--arch-table-grid-columns);
+  grid-template-columns: var(--superui-table-grid-columns);
   inline-size: 100%;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  overflow: hidden;
+  border: var(--border-width-default) solid var(--table-border);
+  border-radius: var(--table-radius);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.superui-table-grid--limited {
+  max-block-size: var(--superui-table-grid-max-height);
+  overflow-y: auto;
+}
+
+/* Inside, because the table cuts off what goes over its edge. */
+.superui-table-grid:focus-visible,
+.superui-table-grid__header:focus-visible,
+.superui-table-grid__cell:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* A row is only there for screen readers. Its cells sit in the grid themselves. */
+.superui-table-grid__row {
+  display: contents;
 }
 
 /* ─── Header Cell ───────────────────────────────────────────────────────────── */
 
-.arch-table-grid__header {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-  background-color: var(--color-background-muted);
-  font-weight: var(--typography-weight-semibold);
-  font-size: var(--typography-scale-text-sm);
-  color: var(--color-text-subtle);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+.superui-table-grid__header {
+  padding-block: var(--table-padding-y-small);
+  padding-inline: var(--table-padding-x);
+  font-weight: var(--table-header-weight);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  color: var(--table-header-text);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+.superui-table-grid--pinned-header .superui-table-grid__header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-semantic-raised);
+  background-color: var(--color-background-default);
+}
+
+/* So a cell that gets focus isn't left under the header. */
+.superui-table-grid--pinned-header {
+  scroll-padding-block-start: var(--size-control-large);
+}
+
+/* Around the frame, because the pinned header would cover a ring inside it. */
+.superui-table-grid--pinned-header:focus-visible {
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Data Cell ─────────────────────────────────────────────────────────────── */
 
-.arch-table-grid__cell {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-text-sm);
+.superui-table-grid__cell {
+  /* Tucks the line under the last row away, where the frame has one. */
+  margin-block-end: calc(-1 * var(--border-width-divider));
+  padding-block: var(--table-padding-y-small);
+  padding-inline: var(--table-padding-x);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-default);
-  border-block-end: var(--border-width-default) solid var(--color-border-subtle);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+/* The words in a small field line up with the words beside it. The field reaches into the space of the cell. */
+.superui-table-grid__cell > .superui-input-wrapper:has(> .superui-input--xsmall) {
+  margin-block: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-control-xsmall)) / 2);
+}
+
+.superui-table-grid__cell > .superui-input-wrapper:has(> .superui-input--small) {
+  margin-block: max(
+    -1 * var(--table-padding-y-small),
+    (var(--typography-scale-paragraph-small-line-height) - var(--size-control-small)) / 2
+  );
+}
+
+.superui-table-grid__cell--span {
+  grid-column: span var(--superui-table-grid-col-span);
+  grid-row: span var(--superui-table-grid-row-span);
+}
+
+/* ─── Sizes ─────────────────────────────────────────────────────────────────── */
+
+:is(.superui-table-grid--medium, .superui-table-grid--medium > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
+.superui-table-grid--medium .superui-table-sort {
+  padding-block: var(--table-padding-y-medium);
+}
+
+:is(.superui-table-grid--large, .superui-table-grid--large > .superui-table-grid__row) > :is(.superui-table-grid__header, .superui-table-grid__cell),
+.superui-table-grid--large .superui-table-sort {
+  padding-block: var(--table-padding-y-large);
+}
+
+.superui-table-grid--small .superui-table-sort {
+  padding-block: var(--table-padding-y-small);
+}
+
+/* The button fills the header, so all of it can be pressed. */
+.superui-table-grid .superui-table-grid__header.superui-table-grid__header--sortable {
+  padding: 0;
+}
+
+/* ─── Lines between cells ───────────────────────────────────────────────────── */
+/* The first line of each row is tucked away under the frame. */
+
+:is(.superui-table-grid--lines-vertical, .superui-table-grid--lines-grid) :is(.superui-table-grid__header, .superui-table-grid__cell) {
+  margin-inline-start: calc(-1 * var(--border-width-divider));
+  border-inline-start: var(--border-width-divider) solid var(--table-divider);
+}
+
+:is(.superui-table-grid--lines-vertical, .superui-table-grid--lines-none) .superui-table-grid__cell,
+.superui-table-grid--lines-none .superui-table-grid__header {
+  border-block-end: none;
+}
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
+
+/* Paper doesn't scroll, so nothing may be hidden. */
+@media print {
+  .superui-table-grid--limited {
+    max-block-size: none;
+    overflow: visible;
+  }
 }

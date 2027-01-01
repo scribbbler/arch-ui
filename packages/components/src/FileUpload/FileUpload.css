@@ -1,47 +1,44 @@
-/* FileUpload — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web file-uploader/styled-components visual design.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+/* FileUpload — Super UI component styles */
 
 /* ─── Parent root ────────────────────────────────────────────────────────────── */
 
-.arch-file-upload {
+.superui-file-upload {
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* ─── Label — LabelSmall, contentPrimary, marginBottom=8px ───────────────────── */
 
-.arch-file-upload__label {
+.superui-file-upload__label {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   width: 100%;
   color: var(--color-text-default);
   display: block;
-  margin-block-end: var(--spacing-8);
+  margin-block-end: var(--spacing-component-small);
 }
 
-.arch-file-upload__label--disabled {
+.superui-file-upload__label--disabled {
   color: var(--color-text-disabled);
 }
 
 /* ─── Drop zone (label) ──────────────────────────────────────────────────────── */
 
-.arch-file-upload__zone {
+.superui-file-upload__zone {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-component-sm);
-  padding-block: var(--spacing-component-lg);
-  padding-inline: var(--spacing-component-md);
-  min-block-size: var(--spacing-128);
+  gap: var(--spacing-component-small);
+  padding: var(--spacing-component-large);
+  min-block-size: var(--file-upload-min-height);
 
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-default) dashed var(--color-border-default);
-  border-radius: var(--radius-component-lg);
+  background-color: var(--file-upload-bg);
+  border: var(--border-width-default) dashed var(--file-upload-border);
+  border-radius: var(--file-upload-radius);
   cursor: pointer;
   text-align: center;
   color: var(--color-text-subtle);
@@ -49,37 +46,49 @@
   line-height: var(--typography-scale-paragraph-medium-line-height);
 
   transition:
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+/* Lines of text belong together. The gap keeps them apart, not the browser's own margins. */
+.superui-file-upload__zone :where(p) {
+  margin: 0;
 }
 
 /* ─── Hover state ────────────────────────────────────────────────────────────── */
 
-.arch-file-upload__zone:hover:not(.arch-file-upload__zone--disabled) {
-  border-color: var(--color-border-strong);
-  background-color: var(--color-background-muted);
+@media (hover: hover) {
+  .superui-file-upload__zone:hover:not(.superui-file-upload__zone--disabled) {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
 }
 
-/* ─── Dragover state ─────────────────────────────────────────────────────────── */
-
-.arch-file-upload__zone--dragover {
-  background-color: var(--color-background-muted);
-  border-style: solid;
-  border-color: var(--color-border-focus);
+.superui-file-upload__zone:active:not(.superui-file-upload__zone--disabled) {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
 }
 
 /* ─── Error state ────────────────────────────────────────────────────────────── */
 
-.arch-file-upload__zone--error {
+.superui-file-upload__zone--error {
   background-color: var(--color-feedback-danger-bg);
   border-style: solid;
   border-color: var(--color-border-danger);
-  color: var(--color-text-danger);
+  /* The darker red. The usual one is too light on this pink. */
+  color: var(--color-feedback-danger-text);
+}
+
+/* ─── Dragover state ─────────────────────────────────────────────────────────── */
+
+.superui-file-upload__zone--dragover {
+  background-color: var(--file-upload-bg-active);
+  border-style: solid;
+  border-color: var(--color-accent-border);
+  color: var(--color-accent-subtle-text);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
-.arch-file-upload__zone--disabled {
+.superui-file-upload__zone--disabled {
   background-color: var(--color-background-disabled);
   border-color: var(--color-border-disabled);
   color: var(--color-text-disabled);
@@ -88,15 +97,14 @@
 
 /* ─── Focus — relay focus-visible from hidden input to the zone ──────────────── */
 
-.arch-file-upload__input:focus-visible ~ .arch-file-upload__zone,
-.arch-file-upload__zone:focus-within {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-file-upload__input:focus-visible ~ .superui-file-upload__zone {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Hidden file input ──────────────────────────────────────────────────────── */
 
-.arch-file-upload__input {
+.superui-file-upload__input {
   position: absolute;
   inline-size: 1px;
   block-size: 1px;
@@ -108,99 +116,197 @@
   border: 0;
 }
 
-/* ─── File rows container — border, border-radius, no top margin ─────────────── */
+/* ─── Files ──────────────────────────────────────────────────────────────────── */
 
-.arch-file-upload__rows {
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-lg);
-  list-style: none;
+.superui-file-upload__list {
+  margin: 0;
   padding: 0;
-  margin-block-start: 0;
-  margin-block-end: var(--spacing-8);
+  list-style: none;
 }
 
-/* ─── File row ───────────────────────────────────────────────────────────────── */
-
-.arch-file-upload__row {
+.superui-file-upload__item {
+  /* A site's own space between list items would push the pictures of a grid out of line. */
+  margin: 0;
   display: flex;
   align-items: center;
-  padding: var(--spacing-12);
-  gap: var(--spacing-12);
-  height: fit-content;
+  gap: var(--spacing-component-medium);
+  padding-block: var(--spacing-component-medium);
 }
 
-.arch-file-upload__row-column {
+.superui-file-upload__item:not(:last-child) {
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
+}
+
+.superui-file-upload__item-text {
   display: flex;
-  align-items: center;
+  flex: 1;
   flex-direction: column;
-  width: 100%;
-  height: 100%;
-  justify-content: space-between;
-  flex-grow: 1;
-  overflow: auto;
+  gap: var(--spacing-inline-xsmall);
+  min-width: 0;
 }
 
-.arch-file-upload__row-content {
-  display: flex;
-  align-items: center;
-  flex-direction: row;
-  gap: var(--spacing-12);
-  justify-content: space-between;
-  width: 100%;
-  height: var(--spacing-32);
+.superui-file-upload__item-name {
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-label-medium-line-height);
+  overflow-wrap: anywhere;
 }
 
-.arch-file-upload__row-filename {
+/* Less room for each file, so smaller text. */
+:is(.superui-file-upload__list--compact, .superui-file-upload__list--grid) .superui-file-upload__item-name {
   font-size: var(--typography-scale-label-small-font-size);
   line-height: var(--typography-scale-label-small-line-height);
-  font-weight: var(--typography-weight-medium);
-  color: var(--color-text-default);
-  width: 100%;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: nowrap;
 }
 
-.arch-file-upload__row-text {
+/* On a narrow screen, "Try again" goes below the problem. */
+.superui-file-upload__item-row {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  width: 100%;
-  gap: var(--spacing-2);
-  flex-grow: 1;
-  overflow: auto;
-}
-
-.arch-file-upload__row-message {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-4);
-  flex-direction: row;
+  justify-content: space-between;
+  gap: var(--spacing-inline-xsmall) var(--spacing-component-medium);
 }
 
-/* ─── Item preview container — 36x36 ─────────────────────────────────────────── */
+.superui-file-upload__item-status {
+  display: flex;
+  gap: var(--spacing-control-gap-small);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
 
-.arch-file-upload__preview {
+/* Lines up with the first line of text. */
+.superui-file-upload__item-status svg {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  margin-block-start: calc(
+    (var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2
+  );
+}
+
+.superui-file-upload__item--done .superui-file-upload__item-status svg {
+  color: var(--color-icon-success);
+}
+
+.superui-file-upload__item--failed .superui-file-upload__item-status {
+  color: var(--color-text-danger);
+}
+
+.superui-file-upload__item > .superui-button {
+  flex-shrink: 0;
+}
+
+/* ─── Picture of a file ──────────────────────────────────────────────────────── */
+
+.superui-file-upload__preview {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: var(--spacing-36);
-  height: var(--spacing-36);
+  inline-size: var(--size-media-medium);
+  block-size: var(--size-media-medium);
+  overflow: hidden;
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-background-subtle);
+  color: var(--color-icon-default);
 }
 
-.arch-file-upload__preview-img {
-  border-radius: var(--radius-component-md);
-  width: 100%;
-  height: 100%;
+.superui-file-upload__preview svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-file-upload__preview-img {
+  inline-size: 100%;
+  block-size: 100%;
   object-fit: cover;
+}
+
+/* ─── Compact rows ───────────────────────────────────────────────────────────── */
+
+.superui-file-upload__list--compact .superui-file-upload__item {
+  gap: var(--spacing-component-small);
+  min-block-size: var(--size-control-small);
+  padding-block: var(--spacing-component-xsmall);
+}
+
+.superui-file-upload__list--compact .superui-file-upload__preview {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  background-color: transparent;
+}
+
+/* The name and the status share a line, until there is no room. */
+.superui-file-upload__list--compact .superui-file-upload__item-text {
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-inline-xsmall) var(--spacing-component-medium);
+}
+
+/* The progress bar gets a line of its own. */
+.superui-file-upload__list--compact .superui-file-upload__item-row ~ * {
+  flex-basis: 100%;
+}
+
+/* ─── Grid of pictures ───────────────────────────────────────────────────────── */
+
+.superui-file-upload__list--grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--file-upload-tile-width)), 1fr));
+  gap: var(--spacing-component-medium);
+}
+
+.superui-file-upload__list--grid .superui-file-upload__item {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--spacing-component-small);
+  padding: 0;
+  border: none;
+}
+
+.superui-file-upload__list--grid .superui-file-upload__item-text {
+  flex: none;
+}
+
+.superui-file-upload__list--grid .superui-file-upload__preview {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+}
+
+/* The words of "Try again" start where the other words do. */
+.superui-file-upload__list--grid .superui-file-upload__item-row > .superui-button {
+  margin-inline-start: calc(-1 * var(--spacing-control-padding-x-small));
+}
+
+/* Two classes win over the button's own place in the row. */
+.superui-file-upload__list--grid .superui-file-upload__remove {
+  position: absolute;
+  inset-block-start: var(--spacing-component-small);
+  inset-inline-end: var(--spacing-component-small);
+}
+
+/* ─── In place of the zone ───────────────────────────────────────────────────── */
+
+.superui-file-upload__list--in-place:not(.superui-file-upload__list--grid) .superui-file-upload__item {
+  padding: var(--spacing-component-medium);
+  border: var(--border-width-default) solid var(--file-upload-border);
+  border-radius: var(--file-upload-radius);
+}
+
+.superui-file-upload__list--in-place:not(.superui-file-upload__list--grid) .superui-file-upload__item + .superui-file-upload__item {
+  margin-block-start: var(--spacing-component-small);
 }
 
 /* ─── Hint text — ParagraphSmall, contentTertiary ────────────────────────────── */
 
-.arch-file-upload__hint {
+.superui-file-upload__hint {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-subtle);
@@ -208,16 +314,35 @@
 
 /* ─── Error message ──────────────────────────────────────────────────────────── */
 
-.arch-file-upload__error {
+.superui-file-upload__error {
+  display: flex;
+  gap: var(--spacing-control-gap-small);
   color: var(--color-text-danger);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
-  margin-block-start: var(--spacing-component-xs);
+  margin-block-start: var(--spacing-component-xsmall);
+}
+
+/* Lines up with the first line of text. */
+.superui-file-upload__error-icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  margin-block-start: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2);
+}
+
+.superui-file-upload__error-line {
+  display: block;
+}
+
+.superui-file-upload__zone ~ .superui-file-upload__list,
+.superui-file-upload__error ~ .superui-file-upload__list {
+  margin-block-start: var(--spacing-component-small);
 }
 
 /* ─── Progress message ───────────────────────────────────────────────────────── */
 
-.arch-file-upload__progress {
+.superui-file-upload__progress {
   color: var(--color-text-subtle);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
@@ -226,7 +351,17 @@
 /* ─── Reduce motion ──────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-file-upload__zone {
+  .superui-file-upload__zone {
     transition: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives disabled the same colors, so this uses the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-file-upload__zone--disabled {
+    border-color: GrayText;
+    color: GrayText;
   }
 }

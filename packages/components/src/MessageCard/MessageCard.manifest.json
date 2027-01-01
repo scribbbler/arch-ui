@@ -5,13 +5,17 @@
   "status": "stable",
   "accessibility": {
     "role": "article",
-    "keyboardInteraction": ["Enter", "Space"],
+    "keyboardInteraction": [
+      "Enter",
+      "Space"
+    ],
     "ariaAttributes": [],
     "notes": [
       "The root element uses role='article' to communicate a self-contained content block.",
-      "The image has an empty alt attribute when it is decorative — provide meaningful alt text via the image prop if the image conveys information.",
       "The button is keyboard accessible with Enter and Space activation.",
-      "Focus indicator uses var(--color-border-focus) on the button element."
+      "Focus indicator uses var(--color-border-focus) on the button element.",
+      "The picture has an empty alt unless you give imageAlt.",
+      "With clickable, the one button or link is stretched over the card. The focus ring is drawn around the card."
     ]
   },
   "props": {
@@ -38,6 +42,50 @@
       "default": "undefined",
       "description": "Click handler for the call-to-action button."
     },
+    "imageAlt": {
+      "type": "string",
+      "default": "''",
+      "description": "What the picture shows. Leave it out if the words of the card say it already."
+    },
+    "imagePlacement": {
+      "type": "'top' | 'start' | 'end'",
+      "description": "'top' puts the picture above the text, 'start' and 'end' put a narrow one beside it. Without it, the picture and the text share the width, and the picture goes on top in a narrow place."
+    },
+    "focalPoint": {
+      "type": "string",
+      "default": "'center'",
+      "description": "The part of the picture to keep in view, such as 'top' or '30% 20%'."
+    },
+    "level": {
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "default": "3",
+      "description": "The heading level in the page outline."
+    },
+    "buttonKind": {
+      "type": "'primary' | 'secondary' | 'tertiary' | 'minimal' | 'dangerPrimary' | 'dangerSecondary' | 'dangerTertiary'",
+      "description": "The look of the button: any kind of Button."
+    },
+    "href": {
+      "type": "string",
+      "description": "Makes the button, or the heading when there is no button, a link."
+    },
+    "clickable": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Lets people press anywhere on the card. It is still one button or link for a keyboard and a screen reader."
+    },
+    "onClose": {
+      "type": "() => void",
+      "description": "Adds a close button in the corner, and runs when people press it. Take the card away then, and move the focus to what comes next."
+    },
+    "labels": {
+      "type": "Partial<MessageCardLabels>",
+      "description": "Replaces the built-in words: close."
+    },
+    "colors": {
+      "type": "OwnColors",
+      "description": "Your own background and text color, as { background, text }. The button uses them the other way around. In development, a warning tells you when they are hard to read together."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -49,29 +97,47 @@
       "Provide a heading and paragraph for every MessageCard.",
       "Use buttonLabel and onClick together for actionable messages.",
       "Use meaningful image URLs or omit the image prop for text-only messages.",
-      "Keep paragraph text concise for scannability."
+      "Keep paragraph text concise for scannability.",
+      "Give clickable cards a heading or a buttonLabel. It is the name of what people press.",
+      "Set onClose when the message is an offer or a tip, so people can put it away. Remember that they did."
     ],
     "dont": [
       "Do not use MessageCard for complex form layouts — use Card with form components instead.",
-      "Do not nest interactive elements inside the heading or paragraph slots.",
-      "Do not use MessageCard for navigation — use a clickable Card with href instead."
+      "Do not nest interactive elements inside the heading or paragraph slots."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-primary",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-inverse",
-    "color-border-default",
+    "border-width-default",
+    "border-width-focus",
+    "color-action-secondary",
+    "color-action-secondary-text",
+    "color-background-active",
+    "color-background-hover",
     "color-border-focus",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "shadow-sm",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "color-icon-default",
+    "color-surface-overlay",
+    "color-surface-translucent-medium",
+    "color-text-default",
+    "message-card-bg",
+    "message-card-border",
+    "message-card-border-width",
+    "message-card-column-min",
+    "message-card-media-size",
+    "message-card-padding",
+    "message-card-radius",
+    "radius-component-medium",
+    "size-blur-surface",
+    "size-control-small",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised"
   ]
 }

@@ -1,90 +1,125 @@
-/* ButtonDock — arch-ui component styles
+/* ButtonDock — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web ButtonDock: column layout with container queries for wide viewports. */
+   ButtonDock: column layout with container queries for wide viewports. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-button-dock {
+.superui-button-dock {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--button-dock-gap);
   width: 100%;
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
+  padding-block: var(--button-dock-padding);
+  /* The phone's home bar needs its own room, if the page draws behind it. */
+  padding-block-end: max(var(--button-dock-padding), env(safe-area-inset-bottom));
+  padding-inline: var(--button-dock-padding);
   background-color: var(--color-background-default);
   box-sizing: border-box;
-  container: arch-button-dock / inline-size;
+  container: superui-button-dock / inline-size;
 }
 
 /* ─── Position variants ──────────────────────────────────────────────────────── */
 
-.arch-button-dock--fixed {
+.superui-button-dock--fixed {
   position: fixed;
   inset-inline: 0;
   inset-block-end: 0;
   z-index: var(--z-semantic-sticky);
 }
 
-.arch-button-dock--sticky {
+.superui-button-dock--sticky {
   position: sticky;
   inset-block-end: 0;
   z-index: var(--z-semantic-sticky);
 }
 
 /* ─── Action container — stacks vertically, goes row at wide widths ─────────── */
+/* The row is reversed so the primary action, which is first in tab order, sits
+   at the end. */
 
-.arch-button-dock__actions {
+.superui-button-dock__actions {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
 }
 
-@container arch-button-dock (inline-size > 600px) {
-  .arch-button-dock__actions {
-    flex-direction: row;
+@container superui-button-dock (width >= 600px) {
+  .superui-button-dock__actions {
+    flex-direction: row-reverse;
+    align-items: center;
     justify-content: space-between;
   }
 }
 
 /* ─── Action sub-container ──────────────────────────────────────────────────── */
 
-.arch-button-dock__action-group {
+.superui-button-dock__action-group {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
 }
 
-@container arch-button-dock (inline-size > 600px) {
-  .arch-button-dock__action-group {
+@container superui-button-dock (width >= 600px) {
+  .superui-button-dock__action-group {
     flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
   }
+}
 
-  .arch-button-dock__action-group--reverse {
-    flex-direction: row-reverse;
-  }
+/* ─── Note ──────────────────────────────────────────────────────────────────── */
+
+.superui-button-dock__note {
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  overflow-wrap: anywhere;
 }
 
 /* ─── Primary action slot ───────────────────────────────────────────────────── */
 
-.arch-button-dock__primary {
+.superui-button-dock__primary {
   display: flex;
   width: 100%;
 }
 
-.arch-button-dock__primary > * {
+.superui-button-dock__primary > * {
   flex: 1;
+}
+
+@container superui-button-dock (width >= 600px) {
+  .superui-button-dock__primary {
+    inline-size: auto;
+  }
 }
 
 /* ─── Secondary action slot ─────────────────────────────────────────────────── */
 
-.arch-button-dock__secondary {
+.superui-button-dock__secondary {
   display: flex;
   justify-content: center;
 }
 
+/* Its buttons share the space with the secondary one, so all gaps are the same. */
+
+.superui-button-dock__more {
+  display: contents;
+}
+
+.superui-button-dock__more > * {
+  align-self: center;
+}
+
+/* A button with full width fills the line on a phone. In the row, it is as wide as its words. */
+@container superui-button-dock (width >= 600px) {
+  .superui-button-dock .superui-button-dock__more > * {
+    inline-size: auto;
+  }
+}
+
 /* ─── Dismiss action slot ───────────────────────────────────────────────────── */
 
-.arch-button-dock__dismiss {
+.superui-button-dock__dismiss {
   display: flex;
   justify-content: center;
 }

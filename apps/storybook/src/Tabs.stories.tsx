@@ -1,6 +1,9 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Tabs } from '@arch-ui/components';
+import { Button, Tabs } from '@superuikit/components';
+import { DescriptionIcon } from '@superuikit/icons/DescriptionIcon';
+import { FolderIcon } from '@superuikit/icons/FolderIcon';
+import { GroupIcon } from '@superuikit/icons/GroupIcon';
 
 const sampleTabs = [
   { label: 'Overview', value: 'overview', content: <p>Overview panel content.</p> },
@@ -46,4 +49,41 @@ export const VerticalEnclosed: Story = {
 
 export const WithDisabledTab: Story = {
   args: { tabs: tabsWithDisabled, variant: 'line' },
+};
+
+export const RichTabs: Story = {
+  args: { tabs: sampleTabs, activeValue: sampleTabs[0].value, onChange: () => {} },
+  render: function RichTabsStory() {
+    const [value, setValue] = useState('projects');
+    return (
+      <Tabs
+        aria-label="Workspace"
+        isAnimated
+        activation="manual"
+        activeValue={value}
+        onChange={setValue}
+        endContent={<Button kind="secondary" size="small">Add</Button>}
+        tabs={[
+          { value: 'projects', label: 'Projects', description: '12 this week', content: 'Projects' },
+          { value: 'members', label: 'Members', description: '4 people', content: 'Members' },
+        ]}
+      />
+    );
+  },
+};
+
+/** The tabs keep the open one themselves. */
+export const KeepsItself: Story = {
+  args: { tabs: sampleTabs },
+  render: () => <Tabs aria-label="Account" tabs={sampleTabs} defaultActiveValue="settings" />,
+};
+
+export const WithIcons: Story = {
+  args: {
+    tabs: [
+      { label: 'Folders', value: 'folders', content: <p>24 folders</p>, artwork: <FolderIcon />, activeArtwork: <FolderIcon filled /> },
+      { label: 'Reports', value: 'reports', content: <p>8 reports</p>, artwork: <DescriptionIcon />, activeArtwork: <DescriptionIcon filled /> },
+      { label: 'People', value: 'people', content: <p>4 people</p>, artwork: <GroupIcon />, activeArtwork: <GroupIcon filled /> },
+    ],
+  },
 };

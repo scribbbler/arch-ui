@@ -1,0 +1,361 @@
+---
+sidebar_label: AI prompt
+title: "AI prompt"
+description: "An AI prompt is where people write a question to AI, and stop an answer they don't need."
+keywords: [message box, composer, input, suggestions, send, stop]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { OnePrompt, PromptWithStop, StaffQuestions, SuggestionList, SuggestionRow } from '@site/src/samples/ai-prompt';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <OnePrompt />
+</Sample>
+
+**Common alternative names**
+
+Message box, chat input, composer, prompt field
+
+## Anatomy
+
+A label, the box with the text and the Send button inside, and a small note below it.
+
+## Usage
+
+Enter sends. Shift and Enter together start a new line. The box grows with the text.
+
+### Types
+
+| Part | When to use |
+|------|-------------|
+| **Prompt** | People write their own question. |
+| **Suggestions as a list** | People have not asked anything yet. |
+| **Suggestions in a row** | An answer leads to a next question. |
+
+#### Suggestions as a list
+
+<Sample>
+  <SuggestionList />
+</Sample>
+
+Show three or four, and test that each gets a good answer.
+
+#### Suggestions in a row
+
+<Sample>
+  <SuggestionRow />
+</Sample>
+
+### When to use
+
+- People ask AI something in their own words.
+- An answer can take a moment, and people should be able to stop it.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Find something by its name | [Search field](/components/search-field) |
+| A normal comment, or a message to a person | [Textarea](/components/textarea) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Empty** | The Send button is gray. |
+| **Focus** | A ring around the box. It gets a thick edge when people click into it or write. |
+| **Written** | The Send button is on. |
+| **Working** | Stop takes the place of Send. |
+| **Waiting** | "Wait for the answer, or press Stop" below the box, when people press Enter too early. |
+| **Disabled** | A gray box and a gray button. |
+
+### Width
+
+It is as wide as the space it gets. Suggestions in a row go on in the next line.
+
+### Wrapping and truncation
+
+After about seven lines, the text scrolls inside the box. A long suggestion wraps, and nothing is cut off.
+
+### Touch targets
+
+Send, Stop and every suggestion are large enough for a finger.
+
+### Breakpoints
+
+In a very low window, such as above the keyboard of a phone, the box stops growing earlier. The note goes away, so more of the conversation shows.
+
+### Stop
+
+While an answer comes in, Stop takes the place of Send. People can already write the next question.
+
+<Sample>
+  <PromptWithStop />
+</Sample>
+
+## Best practices
+
+- **Help people start.** Say what they can ask, right above the empty box.
+
+## Accessibility
+
+- The label stays in view while people type.
+- Finishing a word in Japanese, Chinese or Korean doesn't send the message.
+- After sending, people can go on typing right away.
+
+## Examples
+
+New staff have questions. They press one, or write their own.
+
+### Narrow
+
+<Sample isPhone>
+  <StaffQuestions />
+</Sample>
+
+### Wide
+
+<Sample>
+  <StaffQuestions />
+</Sample>
+
+## Related components
+
+- [AI chat](/components/ai-chat): the whole conversation
+- [AI message](/components/ai-message): one question or answer
+- [Textarea](/components/textarea): several lines of text
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+- The box starts at 58px high and grows to about 208px. In a window under 400px high it stops at about 104px.
+- Send and Stop are 48px high. In compact density they are 40px.
+
+### Message box
+
+<SpecTable
+  label="Part"
+  rows={{
+    Box: '.superui-ai-prompt__box',
+    'Send button': '.superui-ai-prompt .superui-ai-prompt__send',
+  }}
+  columns={{
+    Corners: 'border-radius ?? None',
+    Padding: 'padding ?? None',
+  }}
+/>
+
+### Suggestions
+
+<SpecTable
+  label="Type"
+  rows={{
+    List: '.superui-ai-suggestions.superui-ai-suggestions--list',
+    'In a row': '.superui-ai-suggestions.superui-ai-suggestions--inline',
+  }}
+  columns={{
+    Padding: '.superui-ai-suggestions__button => padding',
+    Border: '.superui-ai-suggestions__button => border-width ?? None',
+    Corners: '.superui-ai-suggestions__button => border-radius ?? None',
+    'Lowest height': '.superui-ai-suggestions__button => min-block-size',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Label: '.superui-ai-prompt__label',
+    Text: '.superui-ai-prompt__input',
+    Note: '.superui-ai-prompt__note',
+    'Suggestion in a list': '.superui-ai-suggestions.superui-ai-suggestions--list .superui-ai-suggestions__button',
+    'Suggestion in a row': '.superui-ai-suggestions.superui-ai-suggestions--inline .superui-ai-suggestions__button',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-ai-prompt__box',
+    Disabled: '.superui-ai-prompt__box.superui-ai-prompt__box--disabled',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Edge: 'border-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, also when it is hidden on screen |
+| **Role** | A text field with several lines |
+| **Description** | The note below the box |
+| **Button** | "Send" or "Stop" |
+| **Enter while an answer comes in** | "Wait for the answer, or press Stop." |
+| **Suggestions** | A list named by its label, or "Suggested questions" |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Labels
+
+Name things people can ask about, so the empty box isn't a riddle.
+
+## Suggested questions
+
+Write suggestions as whole questions. People see them as their own words after a press.
+
+| Instead of | Write |
+|------------|-------|
+| Learn about sharing | How do I share a file? |
+
+## Note
+
+Say in a few words that people should check the answer.
+
+| Instead of | Write |
+|------------|-------|
+| AI-generated content may be inaccurate | AI can make mistakes. Check what matters. |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+### AiPrompt
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | What people can ask |
+| `isLabelHidden` | `boolean` | `false` | Hides the label on screen |
+| `onSend` | `(message: string) => void` | Required | Called with the message. Then the box is emptied. |
+| `value` | `string` | | The text, if your app keeps it |
+| `defaultValue` | `string` | `''` | The text at the start |
+| `onChange` | `(value: string) => void` | | Called on every change, and with `''` after sending |
+| `isWorking` | `boolean` | `false` | Shows Stop in place of Send |
+| `onStop` | `() => void` | | Called when people press Stop |
+| `note` | `ReactNode` | | A short reminder under the box |
+| `disabled` | `boolean` | `false` | Turns off the box and the button |
+| `labels` | `Partial<AiPromptLabels>` | | `send`, `stop`, `wait` |
+| `className` | `string` | | Extra class names for the root element |
+
+`ref` and other attributes, such as `maxLength`, go to the `<textarea>`.
+
+### AiSuggestions
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `items` | `string[]` | Required | The questions. Each must be different. |
+| `onSelect` | `(question: string) => void` | Required | Called with the question people pressed |
+| `label` | `string` | | Visible words above the questions |
+| `layout` | `'list' \| 'inline'` | `'list'` | Rows, or small buttons that wrap |
+| `labels` | `Partial<AiSuggestionsLabels>` | | `suggestions`: the name without a `label` |
+
+## Basic usage
+
+A box with one question to start with, and Stop while an answer comes in.
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiPrompt, AiSuggestions } from '@superuikit/components';
+
+interface Props {
+  onAsk: (question: string) => void;
+  onStop: () => void;
+  isWorking: boolean;
+}
+
+export function AskForHelp({ onAsk, onStop, isWorking }: Props) {
+  return (
+    <>
+      <AiSuggestions items={['How do I share a file?']} onSelect={onAsk} />
+      <AiPrompt
+        label="Ask about projects, files or your account"
+        note="AI can make mistakes. Check what matters."
+        onSend={onAsk}
+        onStop={onStop}
+        isWorking={isWorking}
+      />
+    </>
+  );
+}
+```
+
+### Rules
+
+- Set `isWorking` until the answer is done, stopped or failed.
+- Always pass `onStop` if you can stop the answer.
+- Never use `disabled` while an answer comes in. People can write the next question.
+- Set `isLabelHidden` only when a heading close by says the same.
+- Never put it inside a `<form>`.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Prompt | `<AiPrompt>` |
+| Suggestions as a list | `<AiSuggestions layout="list">` |
+| Suggestions in a row | `<AiSuggestions layout="inline">` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Enter` | Sends. While an answer comes in, it sends nothing. |
+| `Shift` + `Enter` | Starts a new line |
+| `Tab` | Goes to Send or Stop |
+
+## Accessibility implementation
+
+- Enter while an answer comes in sends nothing. "Wait for the answer, or press Stop." shows under the box and is said.
+- A double-click on Send doesn't press Stop.
+- If the answer ends while Stop has focus, focus goes to the box.
+- `aria-describedby` points at the note.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- No files, pictures or voice yet.
+- On a phone, the Enter key sends too. To start a new line there, people can paste text that has one.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

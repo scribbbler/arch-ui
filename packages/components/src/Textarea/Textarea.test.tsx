@@ -24,21 +24,21 @@ describe('Textarea — rendering', () => {
     expect(screen.getByRole('textbox').tagName).toBe('TEXTAREA');
   });
 
-  it('applies arch-textarea class', () => {
+  it('applies superui-textarea class', () => {
     render(<Textarea aria-label="notes" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea');
   });
 
-  it('applies default size class arch-textarea--md', () => {
+  it('applies default size class superui-textarea--medium', () => {
     render(<Textarea aria-label="notes" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea--md');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['small', 'medium', 'large'] as const;
     sizes.forEach((size) => {
       const { unmount } = render(<Textarea aria-label="notes" size={size} />);
-      expect(screen.getByRole('textbox')).toHaveClass(`arch-textarea--${size}`);
+      expect(screen.getByRole('textbox')).toHaveClass(`superui-textarea--${size}`);
       unmount();
     });
   });
@@ -72,27 +72,27 @@ describe('Textarea — resize prop', () => {
   it('applies resize-vertical class by default', () => {
     render(<Textarea aria-label="notes" />);
     expect(screen.getByRole('textbox')).toHaveClass(
-      'arch-textarea--resize-vertical'
+      'superui-textarea--resize-vertical'
     );
   });
 
   it('applies resize-none class when resize="none"', () => {
     render(<Textarea aria-label="notes" resize="none" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea--resize-none');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--resize-none');
   });
 
   it('applies resize-both class when resize="both"', () => {
     render(<Textarea aria-label="notes" resize="both" />);
-    expect(screen.getByRole('textbox')).toHaveClass('arch-textarea--resize-both');
+    expect(screen.getByRole('textbox')).toHaveClass('superui-textarea--resize-both');
   });
 
   it('applies auto-resize class and overrides resize when autoResize=true', () => {
     render(<Textarea aria-label="notes" autoResize />);
     const el = screen.getByRole('textbox');
-    expect(el).toHaveClass('arch-textarea--auto-resize');
-    expect(el).not.toHaveClass('arch-textarea--resize-vertical');
-    expect(el).not.toHaveClass('arch-textarea--resize-none');
-    expect(el).not.toHaveClass('arch-textarea--resize-both');
+    expect(el).toHaveClass('superui-textarea--auto-resize');
+    expect(el).not.toHaveClass('superui-textarea--resize-vertical');
+    expect(el).not.toHaveClass('superui-textarea--resize-none');
+    expect(el).not.toHaveClass('superui-textarea--resize-both');
   });
 });
 
@@ -288,5 +288,33 @@ describe('Textarea — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Clear button and height ────────────────────────────────────────────────── */
+
+describe('Textarea — clear button and height', () => {
+  it.each([
+    ['keeps its own text', { defaultValue: 'Draft' }],
+    ['is controlled', { value: 'Draft' }],
+  ])('clears with one change when it %s', async (_name, props) => {
+    const onChange = vi.fn((e: React.ChangeEvent<HTMLTextAreaElement>) => e.target.value);
+    render(<Textarea aria-label="Note" clearable onChange={onChange} {...props} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Clear textarea' }));
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveReturnedWith('');
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
+
+  it('fits text that was there from the start', () => {
+    const height = vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(240);
+    render(<Textarea aria-label="Note" autoResize defaultValue="Long" />);
+    expect(screen.getByRole('textbox').style.height).toBe('240px');
+    height.mockRestore();
+  });
+
+  it('says that it is loading', () => {
+    render(<Textarea aria-label="Note" loading labels={{ loading: 'Henter' }} />);
+    expect(screen.getByRole('textbox')).toHaveAccessibleDescription('Henter');
   });
 });

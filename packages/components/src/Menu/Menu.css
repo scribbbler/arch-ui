@@ -1,99 +1,294 @@
-/* Menu — arch-ui component styles
+/* Menu — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-menu {
+.superui-menu {
   position: relative;
   margin: 0;
-  padding-block: var(--spacing-8);
+  padding-block: var(--spacing-component-small);
   padding-inline: 0;
   list-style: none;
-  background-color: var(--color-background-default);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-lg);
+  background-color: var(--menu-bg);
+  border-radius: var(--menu-radius);
+  /* Shows in dark only, where a shadow doesn't. */
+  border: var(--border-width-default) solid var(--menu-border);
+  box-shadow: var(--menu-shadow);
   overflow: auto;
 }
 
-.arch-menu:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
+/* The popover already has the edge and the shadow. */
+.superui-popover .superui-menu {
+  border: none;
+  box-shadow: none;
+}
+
+/* A menu that a button or an item opens. useMenuPlace.ts sets where it goes and how much room it has. */
+.superui-menu--floating {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-semantic-dropdown);
+  box-sizing: border-box;
+  --superui-menu-room: 100dvh;
+  min-inline-size: min(var(--menu-width-min), 100dvw);
+  max-inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-small));
+  max-block-size: min(
+    var(--menu-height-max),
+    var(--superui-menu-room) - 2 * var(--spacing-component-small)
+  );
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  text-align: start;
+  overscroll-behavior: contain;
+}
+
+/* A submenu over its menu. The menu is hidden for everyone, and the submenu in it is not. */
+.superui-menu--covered {
+  visibility: hidden;
+}
+
+.superui-menu--covered .superui-menu--floating:not(.superui-menu--covered) {
+  visibility: visible;
+}
+
+.superui-menu:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+}
+
+/* ─── Search above the menu ────────────────────────────────────────────────── */
+/* The box has the edge and the shadow of a menu. The field stays in view while the items scroll. */
+
+.superui-menu-search {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* Always as wide, so that it doesn't jump while people search. */
+  inline-size: min(var(--menu-width-max), 100%);
+  background-color: var(--menu-bg);
+  border: var(--border-width-default) solid var(--menu-border);
+  border-radius: var(--menu-radius);
+  box-shadow: var(--menu-shadow);
+  padding: 0;
+  overflow: hidden;
+}
+
+.superui-menu-search.superui-menu--floating {
+  inline-size: min(var(--menu-width-max), 100dvw - 2 * var(--spacing-component-small));
+}
+
+.superui-menu-search__field {
+  flex-shrink: 0;
+  padding: var(--spacing-component-small);
+  border-block-end: var(--border-width-default) solid var(--color-border-divider);
+}
+
+.superui-menu-search > .superui-menu {
+  min-block-size: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* ─── Empty state ──────────────────────────────────────────────────────────── */
 
-.arch-menu__empty {
+.superui-menu__empty {
   display: block;
   position: relative;
-  color: var(--color-text-disabled);
+  color: var(--color-text-subtle);
   text-align: center;
-  cursor: not-allowed;
+  cursor: default;
+  outline: none;
   background-color: transparent;
   margin-block-end: 0;
-  padding: var(--spacing-24);
+  padding: var(--spacing-component-xlarge);
 }
 
 /* ─── Optgroup header ──────────────────────────────────────────────────────── */
 
-.arch-menu__group-header {
-  font-weight: var(--typography-weight-semibold);
-  color: var(--color-text-default);
-  padding-block: var(--spacing-6);
-  padding-inline: var(--spacing-8);
+.superui-menu__group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-menu__group-header {
+  display: block;
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  font-weight: var(--typography-emphasis-medium);
+  color: var(--color-text-subtle);
+  padding-block: var(--spacing-component-medium) var(--spacing-component-xsmall);
+  padding-inline: var(--menu-padding-x);
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */
 
-.arch-menu__item {
+.superui-menu__item {
   box-sizing: border-box;
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-medium);
+  min-block-size: var(--menu-item-height);
   color: var(--color-text-default);
   cursor: pointer;
   background-color: transparent;
   margin-block-end: 0;
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--menu-padding-x);
   transition:
-    color var(--motion-duration-normal) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-normal) var(--motion-semantic-easing-default);
+    color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-menu__item:focus {
+.superui-menu__item:focus {
   outline: none;
 }
 
-.arch-menu__item:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-menu__item:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  /* Inside the item, because the menu clips anything outside it. */
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
-/* ─── Compact size ─────────────────────────────────────────────────────────── */
+/* ─── Compact ──────────────────────────────────────────────────────────────── */
 
-.arch-menu--compact .arch-menu__item {
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-28);
+.superui-menu--compact .superui-menu__item {
+  min-block-size: var(--menu-item-height-compact);
+  padding-block: var(--spacing-component-xsmall);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Item: highlighted ────────────────────────────────────────────────────── */
 
-.arch-menu__item--highlighted {
+.superui-menu__item--highlighted {
+  background-color: var(--menu-bg-hover);
+}
+
+@media (hover: hover) {
+  .superui-menu__item:hover {
+    background-color: var(--menu-bg-hover);
+  }
+}
+
+/* The item whose submenu is open. */
+.superui-menu__item--open {
+  background-color: var(--menu-bg-hover);
+}
+
+/* ─── A new order ───────────────────────────────────────────────────────────── */
+
+.superui-menu__item-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Room for a finger, without moving the label far. */
+  align-self: stretch;
+  min-inline-size: var(--size-icon-medium);
+  margin-block: calc(-1 * var(--spacing-component-small));
+  margin-inline-start: calc(-1 * var(--spacing-component-small));
+  color: var(--color-icon-subtle);
+  cursor: grab;
+  touch-action: none;
+}
+
+.superui-menu__item--held {
+  background-color: var(--menu-bg-hover);
+}
+
+.superui-menu__item--held .superui-menu__item-handle {
+  color: var(--color-text-default);
+  cursor: grabbing;
+}
+
+/* A line where the item lands. */
+.superui-menu__item--drop-before::before,
+.superui-menu__item--drop-after::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 0;
+  border-block-start: var(--border-width-strong) solid var(--color-border-strong);
+}
+
+.superui-menu__item--drop-after::before {
+  inset-block: auto 0;
+}
+
+/* ─── A small switch ───────────────────────────────────────────────────────── */
+/* Looks like a Toggle. The item itself is what people turn on. */
+
+.superui-menu__item-switch {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  inline-size: var(--size-selection-track-x-xsmall);
+  block-size: var(--size-selection-track-y-xsmall);
+  padding: var(--spacing-inline-xsmall);
   background-color: var(--color-background-muted);
+  border: var(--border-width-strong) solid var(--color-border-control);
+  border-radius: var(--radius-component-full);
+}
+
+.superui-menu__item-switch--on {
+  justify-content: flex-end;
+  background-color: var(--color-accent-control);
+  border-color: transparent;
+}
+
+.superui-menu__item-switch-thumb {
+  inline-size: var(--size-selection-thumb-xsmall-off);
+  block-size: var(--size-selection-thumb-xsmall-off);
+  background-color: var(--color-icon-subtle);
+  border-radius: var(--radius-component-full);
+}
+
+.superui-menu__item-switch--on .superui-menu__item-switch-thumb {
+  inline-size: var(--size-selection-thumb-xsmall);
+  block-size: var(--size-selection-thumb-xsmall);
+  color: var(--color-accent-fill-text);
+  background-color: currentColor;
+}
+
+.superui-menu__item--disabled .superui-menu__item-switch {
+  background-color: var(--color-background-disabled);
+  border-color: var(--color-border-default);
+}
+
+.superui-menu__item--disabled .superui-menu__item-switch-thumb {
+  background-color: var(--color-icon-disabled);
+}
+
+/* ─── Item: danger ──────────────────────────────────────────────────────────── */
+
+.superui-menu__item--danger {
+  color: var(--color-text-danger);
+}
+
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-menu__item--danger) {
+  color: var(--color-text-danger);
+  text-decoration: none;
 }
 
 /* ─── Item: disabled ────────────────────────────────────────────────────────── */
 
-.arch-menu__item--disabled {
+.superui-menu__item--disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.arch-menu__item--disabled:hover {
+.superui-menu__item--disabled:hover {
   background-color: transparent;
 }
 
 /* ─── Item icon ────────────────────────────────────────────────────────────── */
 
-.arch-menu__item-icon {
+.superui-menu__item-icon {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
@@ -101,81 +296,184 @@
 
 /* ─── Item label ───────────────────────────────────────────────────────────── */
 
-.arch-menu__item-label {
+.superui-menu__item-label {
   flex: 1;
+}
+
+/* ─── Links and people ─────────────────────────────────────────────────────── */
+
+a.superui-menu__item {
+  text-decoration: none;
+}
+
+/* Stronger than `a:hover { … }` on the page. */
+a:hover:not(html):where(.superui-menu__item--disabled) {
+  color: var(--color-text-disabled);
+  text-decoration: none;
+}
+
+a:hover:not(html):where(.superui-menu__item:not(.superui-menu__item--danger, .superui-menu__item--disabled)) {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.superui-menu__item-tab {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-menu__item--person .superui-menu__item-label {
+  font-weight: var(--typography-emphasis-medium);
+}
+
+/* ─── Marks, extra text and arrows ─────────────────────────────────────────── */
+
+/* Every item in a menu with ticks keeps room for one, so the labels line up. */
+.superui-menu__item-mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-menu__item-mark svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.superui-menu__item-text {
+  flex: 1;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-inline-xsmall);
+}
+
+.superui-menu__item-description {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-menu__item-detail {
+  flex-shrink: 0;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+}
+
+.superui-menu__item:not(.superui-menu__item--disabled) :is(.superui-menu__item-description, .superui-menu__item-detail) {
+  color: var(--color-text-subtle);
+}
+
+.superui-menu__item-badge {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.superui-menu__item-chevron {
+  flex-shrink: 0;
 }
 
 /* ─── Profile item ─────────────────────────────────────────────────────────── */
 
-.arch-menu__item-profile {
+.superui-menu__item-profile {
   position: relative;
   display: flex;
   align-items: center;
   cursor: pointer;
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-24);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--menu-padding-x);
   transition:
-    color var(--motion-duration-normal) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-normal) var(--motion-semantic-easing-default);
+    color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-menu__item-profile:hover {
-  background-color: var(--color-background-muted);
+.superui-menu__item-profile:hover {
+  background-color: var(--menu-bg-hover);
 }
 
 /* ─── Profile image ────────────────────────────────────────────────────────── */
 
-.arch-menu__profile-img-container {
+.superui-menu__profile-img-container {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.arch-menu__profile-img {
+.superui-menu__profile-img {
   inline-size: 100%;
   block-size: 100%;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-component-full);
 }
 
 /* ─── Profile labels ───────────────────────────────────────────────────────── */
 
-.arch-menu__profile-labels {
+.superui-menu__profile-labels {
   display: flex;
   flex-direction: column;
   align-self: flex-start;
-  margin-inline-start: var(--spacing-16);
+  margin-inline-start: var(--spacing-component-large);
 }
 
-.arch-menu__profile-title {
-  font-weight: var(--typography-weight-semibold);
+.superui-menu__profile-title {
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   margin: 0;
 }
 
-.arch-menu__profile-subtitle {
-  color: var(--color-text-default);
-  margin: 0;
-}
-
-.arch-menu__profile-body {
-  color: var(--color-text-default);
+.superui-menu__profile-subtitle,
+.superui-menu__profile-body {
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   margin: 0;
 }
 
 /* ─── Divider ──────────────────────────────────────────────────────────────── */
 
-.arch-menu__divider {
+.superui-menu__divider {
   block-size: 0;
-  margin-block: var(--spacing-4);
-  margin-inline: var(--spacing-12);
+  margin-block: var(--spacing-component-small);
+  margin-inline: 0;
   border: none;
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
   list-style: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-menu__item,
-  .arch-menu__item-profile {
+  .superui-menu__item,
+  .superui-menu__item-profile {
     transition: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives disabled the same colors, so this uses the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-menu,
+  .superui-menu-search {
+    border-color: CanvasText;
+  }
+
+  .superui-menu__item--disabled {
+    color: GrayText;
+  }
+
+  /* The browser removes fills. */
+  .superui-menu__item-switch,
+  .superui-menu__item-switch-thumb {
+    border-color: currentColor;
+    background-color: Canvas;
+  }
+
+  .superui-menu__item .superui-menu__item-switch-thumb {
+    forced-color-adjust: none;
+    color: inherit;
+    background-color: currentColor;
+  }
+
+  .superui-menu__item--open,
+  .superui-menu__item.superui-menu__item--held {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
   }
 }

@@ -1,0 +1,8 @@
+{
+  "ai-feedback": {
+    "form-width": {
+      "$value": "{size.container.medium}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -5,16 +5,23 @@
   "status": "stable",
   "accessibility": {
     "role": "checkbox",
-    "keyboardInteraction": ["Space"],
-    "ariaAttributes": ["aria-checked", "aria-disabled", "aria-invalid", "aria-describedby"],
+    "keyboardInteraction": [
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-checked",
+      "aria-disabled",
+      "aria-invalid",
+      "aria-describedby"
+    ],
     "notes": [
       "A real <input type=\"checkbox\"> is rendered and visually hidden; the styled box is a presentation layer.",
       "The indeterminate state is set via the indeterminate DOM property and aria-checked=\"mixed\".",
       "Focus indicator appears on the visual checkbox via :focus-visible using var(--color-border-focus).",
-      "When error is true, the border uses var(--color-border-danger).",
+      "When error is true, the border uses var(--color-border-danger). When it is also checked, the box is filled with var(--color-action-destructive).",
       "The label is associated with the input via htmlFor/id pairing.",
       "The description is linked via aria-describedby for screen reader access.",
-      "Touch target is at minimum 44px via min-block-size on the wrapper."
+      "Only what you see can be pressed, at least 24px tall, so a press never reaches the choice above or below. In a group, the space between the choices belongs to them."
     ]
   },
   "props": {
@@ -29,6 +36,7 @@
     },
     "label": {
       "type": "string",
+      "required": true,
       "description": "Primary label text rendered next to the checkbox."
     },
     "description": {
@@ -55,6 +63,21 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the wrapper element."
+    },
+    "value": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Sent with a form. A CheckboxGroup uses it to tell which one is checked."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name in a form."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "default": "undefined",
+      "description": "Whether it starts out checked, for a checkbox that keeps track itself."
     }
   },
   "usage": {
@@ -71,26 +94,42 @@
     ]
   },
   "tokens": [
-    "color-action-primary",
-    "color-action-primary-hover",
-    "color-action-primary-text",
-    "color-background-default",
+    "border-width-focus",
+    "border-width-strong",
+    "checkbox-bg",
+    "checkbox-bg-active",
+    "checkbox-bg-checked",
+    "checkbox-bg-checked-active",
+    "checkbox-bg-checked-hover",
+    "checkbox-bg-hover",
+    "checkbox-border",
+    "checkbox-border-focus",
+    "checkbox-border-width",
+    "checkbox-gap",
+    "checkbox-mark",
+    "checkbox-radius",
+    "checkbox-size",
+    "color-action-destructive",
+    "color-action-destructive-text",
     "color-background-disabled",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-disabled",
-    "color-border-default",
-    "color-border-focus",
     "color-border-danger",
     "color-border-disabled",
-    "spacing-4",
-    "spacing-8",
-    "radius-component-sm",
-    "border-width-default",
-    "border-width-medium",
-    "typography-scale-text-sm",
-    "typography-weight-regular",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "color-border-focus",
+    "color-icon-disabled",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "size-control-xxsmall",
+    "size-icon-small",
+    "spacing-focus-offset",
+    "spacing-inline-xsmall",
+    "typography-emphasis-medium",
+    "typography-emphasis-regular",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "EmptyState.css | .superui-empty-state .superui-empty-state__title-placeholder | inline-size | raw share | 50%": "Stands for a title of a usual length, as a share of the room there is.",
+    "EmptyState.css | .superui-empty-state .superui-empty-state__description-placeholder | inline-size | raw share | 75%": "Longer than the title, so the two look like text."
+  }
+}

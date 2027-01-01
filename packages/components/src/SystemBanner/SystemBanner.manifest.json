@@ -1,25 +1,37 @@
 {
   "name": "SystemBanner",
   "version": "1.0.0",
-  "description": "A full-width system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts. More prominent than Banner, intended for system-level concerns.",
+  "description": "A system-level banner displayed at the top of the page for critical system messages, maintenance notices, or service degradation alerts. More prominent than Banner, intended for system-level concerns.",
   "status": "stable",
   "accessibility": {
     "role": "alert (error/warning) or status (info)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["role"],
+    "ariaAttributes": [
+      "role"
+    ],
     "notes": [
       "Error and warning banners use role='alert' (assertive).",
-      "Info banners use role='status' (polite).",
+      "Info and success banners use role='status' (polite).",
       "When onClose is provided, a dismiss button is rendered with an accessible label.",
       "Action button is keyboard accessible with focus-visible styling.",
-      "Should be placed at the very top of the page above all other content."
+      "Should be placed at the very top of the page above all other content.",
+      "With href or onClick, the message is a real link or button that covers the banner. The other buttons stay separate."
     ]
   },
   "props": {
     "variant": {
-      "type": "'info' | 'warning' | 'error'",
+      "type": "'info' | 'success' | 'warning' | 'error'",
       "default": "info",
       "description": "Semantic variant controlling color and urgency."
+    },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'strong' fills the message with its color, for one that people must not miss."
+    },
+    "icon": {
+      "type": "ReactNode | true",
+      "description": "An icon at the start. true gives the filled icon of the variant."
     },
     "children": {
       "type": "ReactNode",
@@ -35,10 +47,30 @@
       "default": "undefined",
       "description": "Callback fired when the action button is clicked."
     },
+    "secondaryActionLabel": {
+      "type": "string",
+      "description": "Text for a second action button."
+    },
+    "onSecondaryAction": {
+      "type": "() => void",
+      "description": "Callback fired when the second action button is clicked."
+    },
+    "href": {
+      "type": "string",
+      "description": "Makes the whole banner a link to this address."
+    },
+    "onClick": {
+      "type": "(event: MouseEvent) => void",
+      "description": "Makes the whole banner a button. With href, it is called when people follow the link."
+    },
     "onClose": {
       "type": "() => void",
       "default": "undefined",
       "description": "When provided, a dismiss button is rendered."
+    },
+    "labels": {
+      "type": "Partial<SystemBannerLabels>",
+      "description": "Words to translate or change: dismiss."
     },
     "className": {
       "type": "string",
@@ -61,24 +93,45 @@
     ]
   },
   "tokens": [
-    "color-feedback-info-bg",
-    "color-feedback-info-text",
-    "color-feedback-info-border",
-    "color-feedback-warning-bg",
-    "color-feedback-warning-text",
-    "color-feedback-warning-border",
-    "color-feedback-danger-bg",
-    "color-feedback-danger-text",
-    "color-feedback-danger-border",
-    "color-border-focus",
-    "color-background-subtle",
-    "spacing-4",
-    "spacing-8",
-    "spacing-16",
-    "radius-component-sm",
-    "typography-scale-paragraph-small-font-size",
-    "typography-weight-semibold",
     "border-width-default",
-    "border-width-medium"
+    "border-width-focus",
+    "color-background-active",
+    "color-background-hover",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
+    "color-border-focus",
+    "color-feedback-danger-bg",
+    "color-feedback-danger-strong",
+    "color-feedback-danger-strong-text",
+    "color-feedback-info-bg",
+    "color-feedback-info-strong",
+    "color-feedback-info-strong-text",
+    "color-feedback-success-bg",
+    "color-feedback-success-strong",
+    "color-feedback-success-strong-text",
+    "color-feedback-warning-bg",
+    "color-feedback-warning-strong",
+    "color-feedback-warning-strong-text",
+    "color-icon-danger",
+    "color-icon-info",
+    "color-icon-success",
+    "color-icon-warning",
+    "color-text-default",
+    "radius-component-medium",
+    "size-container-xsmall",
+    "size-icon-large",
+    "size-icon-medium",
+    "size-target-minimum",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-focus-offset",
+    "system-banner-padding-x",
+    "system-banner-padding-y",
+    "typography-emphasis-medium",
+    "typography-emphasis-strong",
+    "typography-scale-paragraph-small-font-size"
   ]
 }

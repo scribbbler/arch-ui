@@ -1,0 +1,304 @@
+/* ProgressCircle, ProgressPill and Countdown — Super UI component styles
+   The component sets how much is filled: --superui-progress-value from 0 to 100 in a circle,
+   --superui-progress-share as a percentage in a pill. */
+
+/* ─── Circle ─────────────────────────────────────────────────────────────────── */
+
+.superui-progress-circle {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  vertical-align: middle;
+  color: var(--color-text-default);
+}
+
+.superui-progress-circle__circle {
+  position: relative;
+  flex-shrink: 0;
+  inline-size: var(--superui-progress-size);
+  block-size: var(--superui-progress-size);
+}
+
+.superui-progress-circle--small {
+  --superui-progress-size: var(--progress-circle-size-small);
+  --superui-progress-line: var(--progress-circle-line-small);
+}
+
+.superui-progress-circle--medium {
+  --superui-progress-size: var(--progress-circle-size-medium);
+  --superui-progress-line: var(--progress-circle-line-medium);
+}
+
+.superui-progress-circle--large {
+  --superui-progress-size: var(--progress-circle-size-large);
+  --superui-progress-line: var(--progress-circle-line-large);
+}
+
+/* A turn to the left puts the start at the top. It fills like a clock, also in
+   right-to-left pages. */
+.superui-progress-circle__ring {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  transform: rotate(-90deg);
+}
+
+.superui-progress-circle__track,
+.superui-progress-circle__fill {
+  r: calc((var(--superui-progress-size) - var(--superui-progress-line)) / 2);
+  fill: none;
+  stroke: var(--progress-circle-track);
+  stroke-width: var(--superui-progress-line);
+}
+
+.superui-progress-circle__fill {
+  stroke: var(--progress-circle-fill);
+  stroke-linecap: round;
+  stroke-dasharray: var(--superui-progress-value) 100;
+  transition: stroke-dasharray var(--motion-semantic-duration-slow) var(--motion-semantic-easing-default);
+}
+
+.superui-progress-circle--warning .superui-progress-circle__fill {
+  stroke: var(--progress-circle-fill-warning);
+}
+
+.superui-progress-circle--paused .superui-progress-circle__fill {
+  stroke: var(--progress-circle-fill-paused);
+}
+
+.superui-progress-circle--done .superui-progress-circle__fill {
+  stroke: var(--progress-circle-fill-done);
+}
+
+.superui-progress-circle--failed .superui-progress-circle__fill {
+  stroke: var(--progress-circle-fill-failed);
+}
+
+.superui-progress-circle__fill--unknown {
+  transform-origin: center;
+  animation: superui-progress-circle-turn var(--motion-semantic-duration-loop) var(--motion-semantic-easing-linear) infinite;
+}
+
+.superui-progress-circle--paused .superui-progress-circle__fill--unknown {
+  animation-play-state: paused;
+}
+
+@keyframes superui-progress-circle-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── In the circle ──────────────────────────────────────────────────────────── */
+
+.superui-progress-circle__inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-scale-label-xsmall-font-weight);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-progress-circle--large .superui-progress-circle__inside {
+  font-size: var(--typography-scale-label-large-font-size);
+  font-weight: var(--typography-scale-label-large-font-weight);
+  line-height: var(--typography-scale-label-large-line-height);
+}
+
+.superui-progress-circle__inside > svg {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+.superui-progress-circle--small .superui-progress-circle__inside > svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-progress-circle--large .superui-progress-circle__inside > svg {
+  inline-size: var(--size-icon-xlarge);
+  block-size: var(--size-icon-xlarge);
+}
+
+/* Above the number. */
+.superui-progress-circle--large .superui-progress-circle__inside > svg:not(:only-child) {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-progress-circle--done .superui-progress-circle__inside > svg {
+  color: var(--progress-circle-fill-done);
+}
+
+.superui-progress-circle--failed .superui-progress-circle__inside > svg {
+  color: var(--progress-circle-fill-failed);
+}
+
+/* ─── Label and background ───────────────────────────────────────────────────── */
+
+.superui-progress-circle__label {
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-progress-circle--on-photo {
+  /* Stays round in a row that stretches its items. */
+  block-size: fit-content;
+  padding: var(--spacing-component-xsmall);
+  border-radius: var(--radius-component-full);
+  background-color: var(--progress-circle-bg);
+  box-shadow: var(--shadow-component-small);
+}
+
+.superui-progress-circle--on-photo.superui-progress-circle--labeled {
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-large);
+}
+
+/* ─── Pill ───────────────────────────────────────────────────────────────────── */
+
+.superui-progress-pill {
+  position: relative;
+  display: inline-block;
+  box-sizing: border-box;
+  block-size: fit-content;
+  min-inline-size: var(--size-media-xlarge);
+  max-inline-size: 100%;
+  overflow: hidden;
+  vertical-align: middle;
+  border-radius: var(--progress-circle-pill-radius);
+  background-color: var(--progress-circle-track);
+  color: var(--color-text-default);
+}
+
+.superui-progress-pill__words {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-control-gap);
+  box-sizing: border-box;
+  min-block-size: var(--size-control-small);
+  padding-inline: var(--spacing-control-padding-x-medium);
+  white-space: nowrap;
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-progress-pill--small .superui-progress-pill__words {
+  min-block-size: var(--size-control-xsmall);
+  padding-inline: var(--spacing-control-padding-x-small);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-scale-label-xsmall-font-weight);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+.superui-progress-pill--large .superui-progress-pill__words {
+  min-block-size: var(--size-control-medium);
+  padding-inline: var(--spacing-control-padding-x-large);
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
+}
+
+.superui-progress-pill__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.superui-progress-pill__value {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-progress-pill__words > svg {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+.superui-progress-pill--large .superui-progress-pill__words > svg {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-progress-pill__fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--progress-circle-pill-fill);
+  color: var(--progress-circle-pill-fill-text);
+  clip-path: inset(0 calc(100% - var(--superui-progress-share)) 0 0);
+  transition: clip-path var(--motion-semantic-duration-slow) var(--motion-semantic-easing-default);
+}
+
+.superui-progress-pill__fill:dir(rtl) {
+  clip-path: inset(0 0 0 calc(100% - var(--superui-progress-share)));
+}
+
+.superui-progress-pill--warning .superui-progress-pill__fill {
+  background-color: var(--progress-circle-pill-fill-warning);
+  color: var(--progress-circle-pill-fill-warning-text);
+}
+
+.superui-progress-pill--done {
+  background-color: var(--color-feedback-success-bg);
+  color: var(--color-feedback-success-text);
+}
+
+.superui-progress-pill--failed {
+  background-color: var(--color-feedback-danger-bg);
+  color: var(--color-feedback-danger-text);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-progress-circle__fill,
+  .superui-progress-pill__fill {
+    transition: none;
+  }
+
+  .superui-progress-circle__fill--unknown {
+    animation: none;
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  /* A thin line for the whole, so the filled part doesn't depend on color. */
+  .superui-progress-circle__track {
+    stroke: CanvasText;
+    stroke-width: var(--border-width-default);
+  }
+
+  .superui-progress-circle .superui-progress-circle__fill {
+    stroke: CanvasText;
+  }
+
+  .superui-progress-circle .superui-progress-circle__inside > svg {
+    color: CanvasText;
+  }
+
+  .superui-progress-circle--on-photo,
+  .superui-progress-pill {
+    border: var(--border-width-default) solid CanvasText;
+  }
+
+  .superui-progress-pill .superui-progress-pill__fill.superui-progress-pill__fill {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    color: Canvas;
+  }
+}

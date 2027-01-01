@@ -14,16 +14,17 @@
   "props": {
     "sidebar": {
       "type": "ReactNode",
+      "required": true,
       "description": "Sidebar content, typically a SideNavigation component."
     },
     "sidebarWidth": {
       "type": "string",
-      "default": "240px",
+      "default": "var(--app-shell-sidebar-width)",
       "description": "Width of the expanded sidebar."
     },
     "collapsedWidth": {
       "type": "string",
-      "default": "60px",
+      "default": "var(--app-shell-sidebar-width-collapsed)",
       "description": "Width of the collapsed sidebar."
     },
     "collapsed": {
@@ -53,8 +54,10 @@
     ]
   },
   "tokens": [
+    "app-shell-divider",
+    "border-width-divider",
     "color-background-default",
-    "color-border-subtle",
-    "border-width-thin"
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default"
   ]
 }

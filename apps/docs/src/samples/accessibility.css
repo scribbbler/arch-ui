@@ -1,0 +1,97 @@
+/* The examples on the page of Accessibility, and its do and don't pairs. */
+
+/* A mouse on top of a row */
+.docs-accessibility-mouse {
+  position: relative;
+}
+
+.docs-accessibility-mouse > svg {
+  position: absolute;
+  inset-block-start: var(--spacing-component-xlarge);
+  inset-inline-end: var(--spacing-component-small);
+  color: var(--color-text-default);
+}
+
+/* The mistake: two tiny words that touch each other. */
+.docs-accessibility-tiny {
+  display: flex;
+  gap: var(--spacing-component-xsmall);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+/* The mistake: a line that only looks like a title. */
+.superui-paragraph.docs-accessibility-bold {
+  font-size: var(--typography-scale-heading-xsmall-font-size);
+  font-weight: var(--typography-scale-heading-xsmall-font-weight);
+  line-height: var(--typography-scale-heading-xsmall-line-height);
+}
+
+/* A picture of four people */
+.docs-accessibility-people {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--radius-component-medium);
+  background: var(--color-blue-100);
+}
+
+.docs-accessibility-people__line {
+  fill: none;
+  stroke: var(--color-black);
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.docs-accessibility-people__chair {
+  fill: var(--color-gray-700);
+}
+
+.docs-accessibility-people__wheel {
+  fill: var(--color-gray-900);
+}
+
+.docs-accessibility-people__scarf {
+  fill: var(--color-teal-600);
+}
+
+.docs-accessibility-people__person--older {
+  --docs-people-skin: var(--color-amber-200);
+  --docs-people-hair: var(--color-gray-300);
+  --docs-people-body: var(--color-purple-500);
+}
+
+.docs-accessibility-people__person--wheelchair {
+  --docs-people-skin: var(--color-amber-600);
+  --docs-people-hair: var(--color-gray-900);
+  --docs-people-body: var(--color-yellow-300);
+}
+
+.docs-accessibility-people__person--headscarf {
+  --docs-people-skin: var(--color-orange-200);
+  --docs-people-body: var(--color-teal-800);
+}
+
+.docs-accessibility-people__person--curls {
+  --docs-people-skin: var(--color-amber-800);
+  --docs-people-hair: var(--color-gray-900);
+  --docs-people-body: var(--color-red-500);
+}
+
+.docs-accessibility-people__person--young {
+  --docs-people-skin: var(--color-orange-100);
+  --docs-people-hair: var(--color-yellow-300);
+  --docs-people-body: var(--color-blue-600);
+}
+
+.docs-accessibility-people__skin {
+  fill: var(--docs-people-skin);
+}
+
+.docs-accessibility-people__hair {
+  fill: var(--docs-people-hair);
+}
+
+.docs-accessibility-people__body {
+  fill: var(--docs-people-body);
+}

@@ -1,22 +1,24 @@
 {
-  "name": "arch-ui",
+  "name": "superuikit",
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Arch Design System — monorepo root",
+  "description": "Super UI Design System — monorepo root",
   "scripts": {
     "dev": "pnpm -r --parallel run dev",
     "build": "pnpm -r run build",
     "test": "pnpm -r run test",
+    "test:contrast": "pnpm --filter @superuikit/storybook run test:contrast",
+    "test:visual": "pnpm --filter @superuikit/storybook run test:visual",
     "lint": "eslint . && pnpm -r run lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "tokens:build": "pnpm --filter @arch-ui/tokens run build",
+    "tokens:build": "pnpm --filter @superuikit/tokens run build",
     "changeset": "changeset"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "engines": {
     "node": ">=20",
     "pnpm": ">=9"

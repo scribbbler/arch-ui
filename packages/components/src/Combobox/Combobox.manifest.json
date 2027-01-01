@@ -1,17 +1,19 @@
 {
   "name": "Combobox",
   "version": "1.0.0",
-  "description": "A searchable dropdown select that replaces the native select for complex use cases. Supports single and multi-select, creatable options, and keyboard navigation. Uses Portal for the dropdown to avoid overflow clipping.",
+  "description": "A field with a list to search and choose from, for long lists. Takes one choice or several, groups, pictures, and things that are not in the list.",
   "status": "stable",
   "accessibility": {
     "role": "combobox",
     "keyboardInteraction": [
-      "Tab — focus the input",
-      "ArrowDown — open listbox / move to next option",
-      "ArrowUp — move to previous option",
-      "Enter — select focused option / create new option",
-      "Escape — close the listbox",
-      "Backspace — remove last selected tag in multi mode when input is empty"
+      "Tab — focus the input, then the clear button",
+      "ArrowDown, ArrowUp — open the list, then move. The first move starts at the choice",
+      "PageDown, PageUp — move 10 options",
+      "Home, End — first or last option when searchable is false",
+      "Letters — jump to an option when searchable is false",
+      "Enter — choose the option, or add the typed text with creatable",
+      "Escape — close the list, then empty the search",
+      "Backspace — in an empty search, remove the last choice"
     ],
     "ariaAttributes": [
       "role=\"combobox\" on the input",
@@ -24,21 +26,29 @@
       "aria-selected on options"
     ],
     "notes": [
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset.",
+      "While typing or while the list is open, the box has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside the box until the first edit.",
       "Disabled options are not focusable via arrow keys.",
-      "Screen readers announce the focused option via aria-activedescendant."
+      "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning place it below the field, where it can run off the screen.",
+      "Screen readers announce the focused option via aria-activedescendant.",
+      "The name comes from FormLabel, or aria-label.",
+      "The number of options is announced 0.8 seconds after typing.",
+      "In multi mode, the choices are part of the description of the input.",
+      "A long list adds 100 options at a time. aria-setsize and aria-posinset tell the real length.",
+      "With phoneLayout 'sheet' or 'dialog', the field in a narrow window has aria-haspopup='dialog' and opens a panel with a search and the list. The label of the field is the title of the panel.",
+      "On a touch screen, focus starts on the panel and not in the search, so the keyboard does not cover the list."
     ]
   },
   "props": {
     "options": {
-      "type": "Array<{ id: string; label: string; disabled?: boolean }>",
+      "type": "ComboboxOption[]",
+      "required": true,
       "default": "[]",
-      "description": "The list of selectable options."
+      "description": "{ id, label, description?, media?, group?, disabled? }. media is hidden from screen readers. Options with the same group go together."
     },
     "value": {
       "type": "string | string[]",
       "default": "undefined",
-      "description": "The currently selected option id(s)."
+      "description": "The chosen id(s). Leave it out to let the field keep them."
     },
     "onChange": {
       "type": "(value: string | string[]) => void",
@@ -52,8 +62,8 @@
     },
     "inputValue": {
       "type": "string",
-      "default": "''",
-      "description": "Controlled search text value."
+      "default": "undefined",
+      "description": "Controlled search text. Leave it out to let the field keep it."
     },
     "multi": {
       "type": "boolean",
@@ -63,12 +73,12 @@
     "creatable": {
       "type": "boolean",
       "default": false,
-      "description": "Allows creating new options that are not in the list."
+      "description": "Lets people add something that is not in the list."
     },
     "onCreate": {
       "type": "(value: string) => void",
       "default": "undefined",
-      "description": "Called when a new option is created (creatable mode)."
+      "description": "Called with the new text. Without it, the text itself becomes the value."
     },
     "clearable": {
       "type": "boolean",
@@ -83,7 +93,7 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the combobox."
+      "description": "Disables the combobox. Also inherited from FormControl."
     },
     "placeholder": {
       "type": "string",
@@ -91,8 +101,8 @@
       "description": "Placeholder text shown when no value is selected."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "'default'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
       "description": "Controls the combobox height, padding, and font size."
     },
     "positive": {
@@ -109,45 +119,165 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root element."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, and \"Loading\" in the list while it is empty."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "defaultValue": {
+      "type": "string | string[]",
+      "default": "undefined",
+      "description": "Chosen at first, when value is not passed."
+    },
+    "filterOptions": {
+      "type": "boolean",
+      "default": true,
+      "description": "Hides options that do not fit the typed text. Set false when the server has already done that."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read and copy the choice, but not change it. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marks the field as required. Also inherited from FormControl."
+    },
+    "loadError": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Shown in the list when the options could not be loaded."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends the id of the choice, or of each one with multi."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the input. Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the field when there is no visible label."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of a text that names the field."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains the field. Inherited from FormControl."
+    },
+    "labels": {
+      "type": "Partial<ComboboxLabels>",
+      "description": "clear, noOptions, loading, create(text), results(count), chosen(labels) and list."
+    },
+    "phoneLayout": {
+      "type": "'list' | 'sheet' | 'dialog'",
+      "default": "\"list\"",
+      "description": "How it opens in a window narrower than 600px. In a sheet or dialog, the choice counts when people press Done, and closing it changes nothing."
     }
   },
   "usage": {
     "do": [
-      "Use for lists with more than ~10 options where search is helpful.",
+      "Use for lists with more than about 15 options where search is helpful.",
       "Use multi mode when users need to select multiple items.",
       "Use creatable when users should be able to add custom values.",
-      "Provide a meaningful placeholder to guide users."
+      "Provide a meaningful placeholder to guide users.",
+      "Set filterOptions to false when the server searches.",
+      "Use searchable={false} for a short list with pictures.",
+      "Include the option of a value you start with. Its label comes from options.",
+      "Use phoneLayout='sheet' for a long list or several choices on a phone."
     ],
     "dont": [
       "Do not use for simple lists with fewer than 5 options — use Select instead.",
       "Do not use without an accessible label.",
-      "Do not use creatable without an onCreate handler."
+      "Do not put information only in media. It is hidden from screen readers."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-muted",
-    "color-background-disabled",
-    "color-border-default",
-    "color-border-focus",
-    "color-border-danger",
-    "color-border-success",
-    "color-border-strong",
-    "color-border-disabled",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-disabled",
-    "color-surface-base",
+    "border-width-control",
     "border-width-default",
-    "radius-component-md",
-    "radius-component-sm",
-    "shadow-shallow-above",
-    "z-semantic-dropdown",
-    "spacing-4",
-    "spacing-6",
-    "spacing-8",
-    "spacing-12",
-    "spacing-14",
-    "spacing-16"
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
+    "color-background-hover",
+    "color-border-divider",
+    "color-border-focus",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-disabled",
+    "color-icon-success",
+    "color-surface-overlay",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "combobox-border",
+    "combobox-max-height",
+    "combobox-radius",
+    "motion-semantic-duration-fast",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-default",
+    "radius-component-medium",
+    "radius-component-small",
+    "shadow-component-large",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "size-slot-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "spacing-inline-xsmall",
+    "typography-emphasis-regular",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height",
+    "z-semantic-popover"
   ]
 }

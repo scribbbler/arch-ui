@@ -1,21 +1,25 @@
 {
   "name": "PaymentCard",
   "version": "1.0.0",
-  "description": "A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover) from the first digits. Displays a card type indicator label at the start of the input.",
+  "description": "A credit card number input that auto-formats with spaces and detects the card type (Visa, Mastercard, Amex, Discover, Diners Club, JCB, UnionPay, Maestro, Elo, UATP) from the first digits. Displays a card type indicator label at the start of the input.",
   "status": "stable",
   "accessibility": {
     "role": "textbox",
-    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-invalid",
       "aria-disabled"
     ],
     "notes": [
-      "The input has aria-label='Credit card number' for screen readers.",
+      "Without a FormLabel, the input is called 'Credit card number'.",
       "The card type indicator is aria-hidden so it does not pollute the accessible name.",
       "autocomplete='cc-number' is set for browser autofill support.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus) and a 2px offset."
+      "Clicked into or typed in, the number has a thick outline on its own edge, in the accent color or the color of its state. Reached with Tab, it has the focus ring outside until the first edit.",
+      "The full name of the card describes the field, and is announced when it changes while people type."
     ]
   },
   "props": {
@@ -35,8 +39,8 @@
       "description": "Disables the input."
     },
     "size": {
-      "type": "'mini' | 'compact' | 'default' | 'large'",
-      "default": "'default'",
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
       "description": "Controls the input height, padding, and font size."
     },
     "error": {
@@ -47,51 +51,152 @@
     "positive": {
       "type": "boolean",
       "default": false,
-      "description": "Shows a positive (success/valid) border style using color-border-success."
+      "description": "Shows a positive (success/valid) border style."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the outer wrapper div."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "The form can't be sent without it. Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read it, but not change it. Also inherited from FormControl."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The digits to start with, when you don't pass value."
+    },
+    "id": {
+      "type": "string",
+      "description": "Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the field without a FormLabel."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of the element that names it. Inherited from FormControl."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains it. Inherited from FormControl."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a button that empties the field."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "'Card number'",
+      "description": "Text in the empty field."
+    },
+    "onBlur": {
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "default": "undefined",
+      "description": "Called when people leave the field. A good time to check the number."
+    },
+    "labels": {
+      "type": "Partial<PaymentCardLabels>",
+      "description": "Words to translate or change: cardNumber, clear, loading, brands for the name in front of the number, and brandNames for the full names that screen readers say."
     }
   },
   "usage": {
     "do": [
+      "For real cards, use the fields of your payment provider. They keep card data off your site.",
+      "Join it with PaymentCardExpiry and PaymentCardCode in a FieldGroup, with PaymentCard first.",
+      "While sending, use readOnly with loading.",
       "Use with a FormLabel to provide an accessible name.",
       "Use the onChange callback to receive digits-only values.",
       "The component handles formatting — do not pre-format the value."
     ],
     "dont": [
+      "Do not store, log or send card data to analytics, addresses or error reports. Never keep the security code.",
       "Do not use inline styles to adjust appearance — add a token and use var(--token-name) in the CSS.",
       "Do not pass a pre-formatted value with spaces — pass digits only."
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-disabled",
-    "color-border-default",
+    "border-width-control",
+    "border-width-focus",
+    "border-width-strong",
     "color-border-focus",
-    "color-border-danger",
-    "color-border-success",
-    "color-border-strong",
-    "color-border-disabled",
-    "color-text-default",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-icon",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-disabled",
+    "color-icon-success",
     "color-text-subtle",
-    "color-text-placeholder",
-    "color-text-disabled",
-    "radius-sm",
-    "radius-component-md",
-    "spacing-4",
-    "spacing-6",
-    "spacing-8",
-    "spacing-12",
-    "spacing-14",
-    "spacing-16",
-    "spacing-28",
-    "spacing-32",
-    "spacing-36",
-    "spacing-48",
-    "spacing-56",
-    "border-width-default"
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-medium",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "size-slot-large",
+    "size-slot-small",
+    "size-slot-xlarge",
+    "size-slot-xxlarge",
+    "spacing-control-gap-small",
+    "spacing-field-icon-gap",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
+  ],
+  "helpers": {
+    "getCardType": "(digits: string) => 'visa' | 'mastercard' | 'amex' | 'discover' | 'diners' | 'jcb' | 'unionpay' | 'maestro' | 'elo' | 'uatp' | 'unknown'"
+  },
+  "relatedComponents": [
+    "PaymentCardExpiry",
+    "PaymentCardCode",
+    "FieldGroup"
   ]
 }

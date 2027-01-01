@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { SystemBanner } from '@arch-ui/components';
+import { SystemBanner } from '@superuikit/components';
 
 const meta = {
   title: 'Messaging/SystemBanner',
@@ -46,4 +46,24 @@ export const WithAction: Story = {
     children: 'A new version is available.',
     actionLabel: 'Update now',
   },
+};
+
+/** On a phone, the action goes under the message, and the close button stays at the top. */
+export const WithActionAndClose: Story = {
+  args: {
+    variant: 'warning',
+    icon: true,
+    children: 'We are updating the site on Saturday from 10 pm to 2 am. You can still read your messages, but you can\u2019t send new ones.',
+    actionLabel: 'Learn more',
+    onAction: () => {},
+    onClose: () => {},
+  },
+};
+
+export const Success: Story = {
+  args: { variant: 'success', icon: true, children: 'Online booking works again.' },
+};
+
+export const AsLink: Story = {
+  args: { variant: 'warning', emphasis: 'strong', icon: true, children: 'Online booking is slow right now.', href: '#status', onClose: () => {} },
 };

@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Select } from './Select';
@@ -24,22 +24,22 @@ describe('Select — rendering', () => {
     expect(screen.getByRole('combobox').tagName).toBe('SELECT');
   });
 
-  it('applies the arch-select class', () => {
+  it('applies the superui-select class', () => {
     render(<Select aria-label="pick one" />);
-    expect(screen.getByRole('combobox')).toHaveClass('arch-select');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select');
   });
 
-  it('applies the default md size class', () => {
+  it('applies the default medium size class', () => {
     render(<Select aria-label="pick one" />);
-    expect(screen.getByRole('combobox')).toHaveClass('arch-select--md');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select--medium');
   });
 
   it('applies the correct size class for each size', () => {
-    (['sm', 'md', 'lg'] as const).forEach((size) => {
+    (['small', 'medium', 'large'] as const).forEach((size) => {
       const { unmount } = render(
         <Select aria-label="pick one" size={size} />
       );
-      expect(screen.getByRole('combobox')).toHaveClass(`arch-select--${size}`);
+      expect(screen.getByRole('combobox')).toHaveClass(`superui-select--${size}`);
       unmount();
     });
   });
@@ -118,9 +118,9 @@ describe('Select — disabled state', () => {
 /* ─── Error state ─────────────────────────────────────────────────────────────── */
 
 describe('Select — error state', () => {
-  it('applies arch-select--error class when isError=true', () => {
+  it('applies superui-select--error class when isError=true', () => {
     render(<Select aria-label="pick one" isError />);
-    expect(screen.getByRole('combobox')).toHaveClass('arch-select--error');
+    expect(screen.getByRole('combobox')).toHaveClass('superui-select--error');
   });
 
   it('sets aria-invalid="true" when isError=true', () => {
@@ -130,13 +130,20 @@ describe('Select — error state', () => {
 
   it('does not have error class when isError=false', () => {
     render(<Select aria-label="pick one" isError={false} />);
-    expect(screen.getByRole('combobox')).not.toHaveClass('arch-select--error');
+    expect(screen.getByRole('combobox')).not.toHaveClass('superui-select--error');
   });
 });
 
 /* ─── Multiple ───────────────────────────────────────────────────────────────── */
 
 describe('Select — multiple', () => {
+  it('shows a chevron unless multiple=true', () => {
+    const { container, rerender } = render(<Select aria-label="Fruit" />);
+    expect(container.querySelector('.superui-select__chevron')).toHaveAttribute('aria-hidden', 'true');
+    rerender(<Select aria-label="Fruit" multiple />);
+    expect(container.querySelector('.superui-select__chevron')).toBeNull();
+  });
+
   it('renders as a listbox when multiple=true', () => {
     render(<Select aria-label="choose items" multiple />);
     expect(screen.getByRole('listbox')).toBeInTheDocument();
@@ -287,5 +294,67 @@ describe('Select — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Initial selection ──────────────────────────────────────────────────────── */
+
+describe('Select — initial selection', () => {
+  const renderSelect = (props: React.ComponentProps<typeof Select>) => {
+    const { container } = render(
+      <form>
+        <Select aria-label="Country" name="country" {...props}>
+          <option value="us">United States</option>
+          <option value="ca">Canada</option>
+        </Select>
+      </form>
+    );
+    const form = container.querySelector('form') as HTMLFormElement;
+    return { form, select: form.elements[0] as HTMLSelectElement };
+  };
+
+  it('starts on the placeholder and fails required validation', () => {
+    const { select } = renderSelect({ placeholder: 'Choose', required: true });
+    expect(select).toHaveDisplayValue('Choose');
+    expect(select).toHaveValue('');
+    expect(select.validity.valueMissing).toBe(true);
+  });
+
+  it('returns to the placeholder when the form is reset', async () => {
+    const { form, select } = renderSelect({ placeholder: 'Choose' });
+    await userEvent.selectOptions(select, 'ca');
+    expect(new FormData(form).get('country')).toBe('ca');
+    form.reset();
+    expect(select).toHaveDisplayValue('Choose');
+  });
+
+  it('keeps value and defaultValue', () => {
+    expect(renderSelect({ placeholder: 'Choose', defaultValue: 'ca' }).select).toHaveValue('ca');
+    expect(
+      renderSelect({ placeholder: 'Choose', value: 'ca', onChange: vi.fn() }).select
+    ).toHaveValue('ca');
+  });
+
+  it('starts with nothing chosen when multiple', () => {
+    expect(renderSelect({ placeholder: 'Choose', multiple: true }).select).toHaveValue([]);
+  });
+});
+
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+
+describe('Select — read-only', () => {
+  it('keeps the keys from changing it, and can still be reached', () => {
+    render(
+      <Select aria-label="Team" readOnly defaultValue="b" name="team">
+        <option value="a">Design</option>
+        <option value="b">Sales</option>
+      </Select>
+    );
+    const select = screen.getByRole('combobox');
+    expect(select).toBeEnabled();
+    expect(select).toHaveAttribute('aria-readonly', 'true');
+    expect(select).toHaveClass('superui-select--readonly');
+    for (const key of ['ArrowDown', ' ', 'S', 'Home']) expect(fireEvent.keyDown(select, { key })).toBe(false);
+    expect(fireEvent.keyDown(select, { key: 'Tab' })).toBe(true);
   });
 });

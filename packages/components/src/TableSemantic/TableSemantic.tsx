@@ -1,22 +1,37 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useRef } from 'react';
+import { useScrollRegion } from '../table-scroll/useScrollRegion';
 import './TableSemantic.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
-export type TableSemanticSize = 'compact' | 'default' | 'spacious';
+export type TableSemanticSize = 'small' | 'medium' | 'large';
 
-export interface TableSemanticProps {
+/** Which lines the table draws between its cells. */
+export type TableSemanticLines = 'horizontal' | 'vertical' | 'grid' | 'none';
+
+export interface TableSemanticProps extends Omit<React.TableHTMLAttributes<HTMLTableElement>, 'style'> {
   /** Table content using native HTML table elements (thead, tbody, tr, th, td). */
   children?: React.ReactNode;
   /** When true, alternating rows receive a subtle background. */
   striped?: boolean;
   /** When true, rows highlight on hover. */
   hoverable?: boolean;
-  /** Controls cell padding density. Defaults to 'default'. */
+  /** Controls cell padding density. Defaults to 'medium'. */
   size?: TableSemanticSize;
+  /** Which lines to draw between cells. Defaults to 'horizontal'. */
+  lines?: TableSemanticLines;
+  /** The tallest the table gets, such as '320px'. After that it scrolls, and the header stays in view. */
+  maxHeight?: string;
   /** Additional CSS class names. */
   className?: string;
 }
+
+const LINE_CLASSES: Record<TableSemanticLines, string | false> = {
+  horizontal: false,
+  vertical: 'superui-table-semantic--vertical',
+  grid: 'superui-table-semantic--grid',
+  none: 'superui-table-semantic--clean',
+};
 
 /* ─── TableSemantic ──────────────────────────────────────────────────────────── */
 
@@ -26,7 +41,7 @@ export interface TableSemanticProps {
  * A simple semantic HTML table wrapper with consistent styling.
  *
  * @example
- * <TableSemantic striped hoverable size="compact">
+ * <TableSemantic striped hoverable size="small">
  *   <thead>
  *     <tr>
  *       <th scope="col">Name</th>
@@ -43,22 +58,41 @@ export interface TableSemanticProps {
  */
 const TableSemantic = forwardRef<HTMLTableElement, TableSemanticProps>(
   function TableSemantic(
-    { children, striped = false, hoverable = false, size = 'default', className },
+    {
+      children,
+      striped = false,
+      hoverable = false,
+      size = 'medium',
+      lines = 'horizontal',
+      maxHeight,
+      className,
+      ...rest
+    },
     ref
   ) {
+    const frameRef = useRef<HTMLDivElement>(null);
+    const scrollRegion = useScrollRegion(frameRef);
     const classes = [
-      'arch-table-semantic',
-      `arch-table-semantic--${size}`,
-      striped && 'arch-table-semantic--striped',
-      hoverable && 'arch-table-semantic--hoverable',
+      'superui-table-semantic',
+      `superui-table-semantic--${size}`,
+      striped && 'superui-table-semantic--striped',
+      hoverable && 'superui-table-semantic--hoverable',
+      LINE_CLASSES[lines],
       className,
     ]
       .filter(Boolean)
       .join(' ');
 
+    const frameClasses = ['superui-table-semantic__wrapper', maxHeight && 'superui-table-semantic__wrapper--limited']
+      .filter(Boolean)
+      .join(' ');
+    const frameStyle = maxHeight
+      ? ({ '--superui-table-semantic-max-height': maxHeight } as React.CSSProperties)
+      : undefined;
+
     return (
-      <div className="arch-table-semantic__wrapper">
-        <table ref={ref} className={classes}>
+      <div ref={frameRef} className={frameClasses} style={frameStyle} {...scrollRegion}>
+        <table {...rest} ref={ref} className={classes}>
           {children}
         </table>
       </div>

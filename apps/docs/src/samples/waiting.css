@@ -1,0 +1,8 @@
+/* The do and don't pairs on the page of Loading states. */
+
+/* In the middle of an empty page */
+.docs-waiting-middle {
+  display: grid;
+  place-content: center;
+  block-size: 100%;
+}

@@ -1,0 +1,97 @@
+/* Shared by the parts that go on a map. See decision 0027.
+   All values must be var(--token-name). */
+
+/* ─── Place ──────────────────────────────────────────────────────────────────── */
+/* A map isn't mirrored in right-to-left pages, so this always counts from the top left. */
+
+.superui-map-placed {
+  position: absolute;
+  inset: 0 auto auto 0;
+  transform: translate(
+    calc(var(--superui-map-x) - var(--superui-map-anchor-x)),
+    calc(var(--superui-map-y) - var(--superui-map-anchor-y))
+  );
+}
+
+/* ─── Name beside a marker ───────────────────────────────────────────────────── */
+/* It hangs outside the marker, so it never moves the point that touches the map. The
+   plate keeps it readable on any map. */
+
+.superui-map-text {
+  position: absolute;
+  inline-size: max-content;
+  max-inline-size: var(--size-container-xxsmall);
+  color: var(--color-text-default);
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  /* Lines far enough apart that the plate of one doesn't cover the one above. */
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+/* It hugs each line, also when a long name takes two. */
+.superui-map-text__plate {
+  padding: var(--border-width-strong) var(--spacing-component-xsmall);
+  border-radius: var(--radius-component-small);
+  background-color: var(--color-background-default);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.superui-map-text--top,
+.superui-map-text--bottom {
+  inset-inline-start: 50%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+[dir='rtl'] .superui-map-text--top,
+[dir='rtl'] .superui-map-text--bottom {
+  transform: translateX(50%);
+}
+
+.superui-map-text--top {
+  inset-block-end: calc(100% + var(--spacing-component-xsmall));
+}
+
+.superui-map-text--bottom {
+  inset-block-start: calc(100% + var(--spacing-component-xsmall));
+}
+
+.superui-map-text--start,
+.superui-map-text--end {
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.superui-map-text--start {
+  inset-inline-end: calc(100% + var(--spacing-component-xsmall));
+  text-align: end;
+}
+
+.superui-map-text--end {
+  inset-inline-start: calc(100% + var(--spacing-component-xsmall));
+}
+
+/* A chosen marker is larger, so its name moves out. */
+:is(.superui-map-marker--selected, .superui-place-marker--selected) :is(.superui-map-text--start, .superui-map-text--end) {
+  margin-inline: var(--spacing-component-xsmall);
+}
+
+:is(.superui-map-marker--selected, .superui-place-marker--selected) :is(.superui-map-text--top, .superui-map-text--bottom) {
+  margin-block: var(--spacing-component-xsmall);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-map-text__plate {
+    /* The browser would add a square plate of its own. */
+    forced-color-adjust: none;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

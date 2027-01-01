@@ -1,146 +1,391 @@
 ---
 sidebar_label: Alert
 title: "Alert"
-description: "An inline feedback message for communicating status or important context within a page."
-eyebrow: "MESSAGING"
-status: "Draft"
+description: "An alert tells people something important, right where it matters."
+keywords: [message, error, inline message]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Alert } from '../../../../packages/components/src/Alert';
+import BadgeCredit from '@site/src/components/BadgeCredit';
 import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  Closing,
+  Danger,
+  Declined,
+  Info,
+  PayOrder,
+  SoftAndStrong,
+  StatusBadges,
+  Success,
+  Warning,
+  WithBadge,
+} from '@site/src/samples/alert';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '600px', width: '100%'}}>
-    <Alert variant="info" title="Information" description="This is an informational alert." />
-  </div>
-</div>
+<Sample>
+  <Declined />
+</Sample>
 
 **Common alternative names**
 
-Notification, Inline message, Callout
+Inline message, notice, callout, message bar
 
-Usage guidelines coming soon.
+## Anatomy
+
+A title says what happened, and a message says what to do. A status icon or a badge comes first. Up to two actions and a Close button are optional.
+
+### Iconography
+
+Each type has its own icon, so color is never the only sign. The icon has the color of the words. You can use another one, or none.
+
+A badge is a small drawing that takes the place of the icon. Each type has a badge for its status.
+
+- **Use the icon by default.** It is calm, and it fits everywhere.
+- **Use a badge when the alert stands alone** and people should notice it.
+- **Use only icons or only badges in one place.** Together, they look like a mistake.
+
+<NamedSamples columns={2} items={StatusBadges} />
+
+<BadgeCredit isCaption />
+
+On the strong look, a badge keeps its own colors. A thin edge in the color of the text sets it apart from the background.
+
+A badge can also show what the alert is about, such as a gift for a new feature.
+
+<Sample>
+  <WithBadge />
+</Sample>
+
+## Usage
+
+An alert stays on the page, right where it matters.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Info** | <Info /> | Something is good to know |
+| **Success** | <Success /> | Something worked |
+| **Warning** | <Warning /> | Something needs care soon |
+| **Danger** | <Danger /> | Something went wrong |
+
+</div>
+
+#### Emphasis
+
+Soft is the default. Use strong for one alert on a page at most.
+
+<Sample>
+  <SoftAndStrong />
+</Sample>
+
+### When to use
+
+- Something went wrong, and people can solve it right here.
+- People need to know something about one part of the page.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| News at the top of a page | [Banner](/components/banner) |
+| A short message that goes away by itself | [Toast](/components/toast) |
+| A question people must answer first | [Dialog](/components/dialog) |
+
+## Behavior
+
+### Width
+
+An alert is as wide as the space it is in.
+
+### Wrapping and truncation
+
+Long words go on in the next line. Nothing is cut off.
+
+### Touch targets
+
+The cross looks small, but the area that people can press is larger.
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | The actions are under the text. If you choose beside, they stay there only when the text is short. |
+| **Tablet and computer** | The actions are under the text, or beside it if you choose so. |
+
+### Actions
+
+A problem without a way out is only bad news. Add one action, or two when there's a real choice.
+
+### Close button
+
+Let people close news that they only have to read once. A problem has no cross: it goes away when it is solved.
+
+<Sample>
+  <Closing />
+</Sample>
+
+## Best practices
+
+Not sure how loud a message should be? See [Errors](/patterns/errors).
+
+### Purpose
+
+Is it always true? Then it needs no alert. Plain text is better.
+
+### Buttons
+
+### Placement
+
+Put the alert above the form or list it is about.
+
+### Icons
+
+### Color
+
+## Accessibility
+
+- A screen reader reads warnings and errors at once. It reads the others when it has a moment.
+- Only an alert that appears later is read out by itself. One that was there from the start is read like the rest of the page.
+
+## Examples
+
+Someone wants to pay, and the card doesn't work. Choose another card, and the alert goes away.
+
+### Narrow
+
+<Sample isPhone>
+  <PayOrder isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <PayOrder />
+</Sample>
+
+## Related components
+
+- [Banner](/components/banner): a message across the top of a page or section
+- [System banner](/components/system-banner): a message about the whole app
+- [Toast](/components/toast): a short message that goes away by itself
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The words have the same size in the title and in the message.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Alert: '.superui-alert',
+  }}
+  columns={{
+    'Font size': 'font-size ?? None',
+    'Line height': 'line-height ?? None',
+  }}
+/>
+
+A badge is 40px. It stands in the middle beside the text, with the same space on all sides.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Between two actions': '.superui-alert__actions',
+  }}
+  columns={{
+    Space: 'gap',
+  }}
+/>
+
+Actions beside the text go under it when a longer text would get narrower than 240px.
+
+## Type and color
+
+<SpecTable
+  label="Type"
+  rows={{
+    Info: '.superui-alert.superui-alert--info',
+    Success: '.superui-alert.superui-alert--success',
+    Warning: '.superui-alert.superui-alert--warning',
+    Danger: '.superui-alert.superui-alert--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color',
+    Icon: '.superui-alert__icon => color',
+  }}
+/>
+
+The words and the icon are black, and light in dark mode. The background shows the kind of news.
+
+### Strong
+
+The icon takes the color of the text, and there is no border. A badge keeps its own colors, and gets a thin edge in the color of the text.
+
+<SpecTable
+  label="Type"
+  rows={{
+    Info: '.superui-alert.superui-alert--strong.superui-alert--info',
+    Success: '.superui-alert.superui-alert--strong.superui-alert--success',
+    Warning: '.superui-alert.superui-alert--strong.superui-alert--warning',
+    Danger: '.superui-alert.superui-alert--strong.superui-alert--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Role** | An alert for a warning or an error, and a status for the others |
+| **Name** | None. The title and the message are read as text. |
+| **Icon** | Nothing |
+| **Badge** | Nothing, unless you give it a name |
+| **Actions** | Buttons with their words |
+| **Close button** | "Close" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Title and message
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Put what happened in the title, and what to do in the message.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Error 402 | Your card was declined |
+| Please try again later | Try again in a minute, or use another card |
+
+## Action labels
+
+Start the action with a verb, like "Use another card".
+
+| Instead of | Write |
+|------------|-------|
+| OK | Use another card |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Alert } from '@arch-ui/components';
-
-<Alert
-  variant="success"
-  title="Saved"
-  description="Your changes have been saved."
-/>
-```
-
-### Variants
-
-Four semantic variants control the colour and default icon.
-
-```jsx
-<Alert variant="info" title="Info" description="Your trial ends in 7 days." />
-<Alert variant="success" title="Success" description="Payment received." />
-<Alert variant="warning" title="Warning" description="Storage is almost full." />
-<Alert variant="danger" title="Error" description="Unable to save changes." />
-```
-
----
-
-### Dismissible alert
-
-Provide `onClose` to render a close button.
-
-```jsx
-const [visible, setVisible] = useState(true);
-
-{visible && (
-  <Alert
-    variant="info"
-    title="Tip"
-    description="You can customise your dashboard."
-    onClose={() => setVisible(false)}
-  />
-)}
-```
-
----
-
-### Custom icon
-
-Override the default variant icon, or pass `null` to remove it entirely.
-
-```jsx
-<Alert variant="info" icon={<CustomIcon />} title="Custom" description="With a custom icon." />
-<Alert variant="info" icon={null} title="No icon" description="Icon suppressed." />
-```
-
----
-
-### Internationalisation
-
-Override the dismiss button label for non-English locales.
-
-```jsx
-<Alert
-  variant="info"
-  title="Info"
-  description="Localised alert."
-  onClose={handleClose}
-  labels={{ dismiss: 'Fermer' }}
-/>
-```
-
----
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | Semantic variant controlling colour and default icon. |
-| `title` | `string` | -- | Bold heading text. |
-| `description` | `ReactNode` | -- | Body content. |
-| `onClose` | `() => void` | -- | Callback to dismiss. Renders a close button when provided. |
-| `closeable` | `boolean` | `true` | Set to `false` to hide the close button even when `onClose` is provided. |
-| `icon` | `ReactNode` | variant default | Override the default icon. Pass `null` to suppress it. |
-| `labels` | `Partial<AlertLabels>` | -- | Override default labels (e.g. `{ dismiss: 'Close' }`). |
-| `className` | `string` | -- | Additional CSS class names. |
+| `variant` | `'info' \| 'success' \| 'warning' \| 'danger'` | `'info'` | |
+| `emphasis` | `'soft' \| 'strong'` | `'soft'` | |
+| `title` | `string` | | Bold line |
+| `description` | `ReactNode` | | The text |
+| `icon` | `ReactNode \| null` | The variant's icon | `null` hides it |
+| `illustration` | `ReactNode` | | A badge instead of the icon, such as one for the status: an SVG or an image, 40px |
+| `actionText`, `onAction` | | | First action |
+| `secondaryActionText`, `onSecondaryAction` | | | Second action |
+| `actionPlacement` | `'below' \| 'beside'` | `'below'` | Beside the text, actions go below when it gets too narrow |
+| `onClose` | `() => void` | | Adds the close button |
+| `closeable` | `boolean` | `true` with `onClose` | `false` hides the button |
+| `labels` | `Partial<AlertLabels>` | `{ dismiss: 'Close' }` | |
+| `className`, `ref` | | | Go to the alert |
 
----
+## Basic usage
 
-## Accessibility
+```tsx
+import '@superuikit/tokens/css';
+import { Alert } from '@superuikit/components';
 
-- Uses `role="alert"` for `danger` and `warning` variants (assertive announcement) and `role="status"` for `info` and `success` (polite announcement).
-- The close button carries an `aria-label` (default: "Dismiss") so screen readers announce its purpose.
-- Icons are marked `aria-hidden="true"` since the variant role already communicates severity.
-- Focus-visible styling is applied to the close button for keyboard users.
+export const DeclinedAlert = ({ onChangeCard }: { onChangeCard: () => void }) => (
+  <Alert
+    variant="danger"
+    title="Your card was declined"
+    description="Use another card to finish your order."
+    actionText="Use another card"
+    onAction={onChangeCard}
+  />
+);
+```
+
+### Rules
+
+- Always set a `title` or a `description`.
+- Always give an action both its words and its function. Without one of them, it doesn't show.
+- Use the icon by default. Set `illustration` when the alert stands alone and people should notice it.
+- Never mix icons and badges in one place.
+- Use `alert.dismiss` in the `locale` of `AppProvider` to translate the close button, or `labels` for one alert.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Info, Success, Warning, Danger | `variant` |
+| Soft, Strong | `emphasis` |
+
+### Actions beside the text
+
+```tsx
+<Alert title="Your plan ends on Friday" actionText="Renew" onAction={renew} actionPlacement="beside" />
+```
+
+### Alert with a badge
+
+```tsx
+<Alert
+  variant="warning"
+  illustration={<img src="/badges/warning.svg" alt="" />}
+  title="Your plan ends soon"
+  description="Renew it by May 2."
+/>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the actions, then to the close button |
+| `Enter`, `Space` | Presses the one with focus |
+
+## Accessibility implementation
+
+- `warning` and `danger` have the role `alert`. The others have `status`.
+- The icon is hidden from screen readers, so say in words what is wrong. A badge is hidden too, unless it has an `alt` or `aria-label`.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Badges with holes:** on the strong look the background shows through, and the thin edge goes around each hole too. Fill the holes in your drawing.
+- **Closing:** it doesn't hide itself. Your app does, in `onClose`.
+- **Focus:** when an alert goes away, move focus yourself if it was inside.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

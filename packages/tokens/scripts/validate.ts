@@ -1,15 +1,15 @@
 /**
  * Token validation script.
  * Validates:
- * 1. All semantic tokens reference primitives (no hardcoded values in semantic layer)
+ * 1. Each layer only uses the layers it may use, and holds no raw values
  * 2. CSS and JSON outputs exist and are in sync
  * 3. Alias chains are valid
  *
  * Run as part of `tokens:build`.
  */
 
-import { readFileSync, existsSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { basename, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -17,66 +17,72 @@ const root = resolve(__dirname, "..");
 const errors: string[] = [];
 
 // ---------------------------------------------------------------------------
-// 1. Validate semantic tokens reference primitives (use $value references)
+// 1. Validate the layers
+//    primitive  raw values only
+//    semantic   one reference to a primitive or to another semantic token
+//    component  one reference to a semantic token
+//    A mode file (dark, accent, density, on a photo) may only override tokens that exist.
 // ---------------------------------------------------------------------------
 
-const semanticDir = resolve(root, "src/semantic");
-const semanticFiles = [
-  "color.json",
-  "spacing.json",
-  "radius.json",
-  "typography.json",
-  "shadow.json",
-  "motion.json",
-  "z-index.json",
-  "border-width.json",
-];
+type Layer = "primitive" | "semantic" | "component";
+interface Entry { name: string; value: string; file: string; layer: Layer }
 
-function findHardcodedValues(
-  obj: Record<string, unknown>,
-  path: string,
-  filePath: string,
-): void {
-  for (const [key, value] of Object.entries(obj)) {
-    const currentPath = path ? `${path}.${key}` : key;
-    if (
-      typeof value === "object" &&
-      value !== null &&
-      "$value" in (value as Record<string, unknown>)
-    ) {
-      const tokenValue = (value as Record<string, unknown>).$value as string;
-      // Semantic tokens should reference primitives via {token.path} syntax
-      // Exception: transparent, rgba, and currentColor are acceptable
-      if (
-        typeof tokenValue === "string" &&
-        !tokenValue.startsWith("{") &&
-        tokenValue !== "transparent" &&
-        !tokenValue.startsWith("rgba") &&
-        tokenValue !== "currentColor"
-      ) {
-        errors.push(
-          `[semantic] Hardcoded value "${tokenValue}" at ${currentPath} in ${filePath}. ` +
-            `Semantic tokens must reference primitives.`,
-        );
-      }
-    } else if (typeof value === "object" && value !== null) {
-      findHardcodedValues(
-        value as Record<string, unknown>,
-        currentPath,
-        filePath,
-      );
-    }
+function readLayer(layer: Layer): Entry[] {
+  const dir = resolve(root, "src", layer);
+  if (!existsSync(dir)) {
+    errors.push(`[missing] Token folder not found: src/${layer}`);
+    return [];
   }
+  return (readdirSync(dir, { recursive: true }) as string[])
+    .filter((file) => file.endsWith(".json") && !basename(file).startsWith("."))
+    .flatMap((file) => {
+      const walk = (node: Record<string, unknown>, path: string[]): Entry[] =>
+        "$value" in node
+          ? [{ name: path.join("."), value: String(node.$value), file: `${layer}/${file}`, layer }]
+          : Object.entries(node).flatMap(([key, child]) =>
+              typeof child === "object" && child !== null
+                ? walk(child as Record<string, unknown>, [...path, key])
+                : [],
+            );
+      return walk(JSON.parse(readFileSync(resolve(dir, file), "utf-8")), []);
+    });
 }
 
-for (const file of semanticFiles) {
-  const filePath = resolve(semanticDir, file);
-  if (!existsSync(filePath)) {
-    errors.push(`[missing] Semantic file not found: ${file}`);
+const isMode = (file: string) =>
+  /^semantic\/(accent\/|surface\/|color-dark|shadow-dark|density-)/.test(file);
+const entries = (["primitive", "semantic", "component"] as const).flatMap(readLayer);
+const base = new Map<string, Entry>();
+for (const entry of entries) {
+  if (isMode(entry.file)) continue;
+  const earlier = base.get(entry.name);
+  if (earlier) errors.push(`[duplicate] ${entry.name} is in ${earlier.file} and ${entry.file}`);
+  base.set(entry.name, entry);
+}
+
+const mayUse: Record<Layer, Layer[]> = {
+  primitive: [],
+  semantic: ["primitive", "semantic"],
+  component: ["semantic"],
+};
+for (const entry of entries) {
+  const link = entry.value.match(/^\{([^{}]+)\}$/)?.[1];
+  const where = `${entry.name} in ${entry.file}`;
+  if (isMode(entry.file) && !base.has(entry.name)) {
+    errors.push(`[mode] ${where} overrides a token that does not exist`);
+  }
+  if (entry.layer === "primitive") {
+    if (entry.value.includes("{")) errors.push(`[primitive] ${where} must hold a raw value`);
     continue;
   }
-  const content = JSON.parse(readFileSync(filePath, "utf-8"));
-  findHardcodedValues(content, "", file);
+  if (!link) {
+    errors.push(`[${entry.layer}] Raw value "${entry.value}" at ${where}. Point to a token instead.`);
+    continue;
+  }
+  const used = base.get(link);
+  if (!used) errors.push(`[broken] ${where} points to ${link}, which does not exist`);
+  else if (!mayUse[entry.layer].includes(used.layer)) {
+    errors.push(`[${entry.layer}] ${where} points to the ${used.layer} token ${link}`);
+  }
 }
 
 // ---------------------------------------------------------------------------

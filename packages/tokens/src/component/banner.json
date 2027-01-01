@@ -1,0 +1,20 @@
+{
+  "banner": {
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "padding": {
+      "$value": "{spacing.container.padding-medium}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.component.large}",
+      "$type": "dimension"
+    },
+    "picture-size": {
+      "$value": "{size.media.large}",
+      "$type": "dimension"
+    }
+  }
+}

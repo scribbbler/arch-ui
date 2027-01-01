@@ -1,0 +1,211 @@
+---
+sidebar_label: Announcer
+title: "Announcer"
+description: "An announcer tells people who can't see the screen that something just changed."
+keywords: [screen reader, live region, aria-live, status message]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { AddPhotos, SortTasks } from '@site/src/samples/announcer';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isRow>
+  <AddPhotos />
+</Sample>
+
+**Common alternative names**
+
+Live region, status message, screen reader message
+
+## Usage
+
+Many people hear a screen read aloud by a screen reader. It reads the place they are at, so they miss a change somewhere else. An announcement tells them.
+
+It shows nothing on screen. To hear the example, turn on your screen reader and press the button.
+
+### Types
+
+| Type | When to use |
+|------|-------------|
+| **Default** | Something finished or moved, like "Task moved to place 3". It waits until the screen reader stops talking. Not sure which to pick? Start here. |
+| **Urgent** | People must know right now, like "Connection lost". It cuts off whatever is being read. |
+
+### When to use
+
+- Something changed away from where people are.
+- Something moved, and only the eye can see where to.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show the message to everyone | [Toast](/components/toast) or [Alert](/components/alert). Both are read aloud already. |
+| Say that something is loading | [Spinner](/components/spinner) |
+| Point out a mistake in a form | An error beside the field, in a [form field](/components/form-field) |
+
+## Best practices
+
+- **Keep urgent for what can't wait.** "Connection lost" may cut in, and "Saved" may not. People lose what they were listening to.
+
+## Accessibility
+
+- An announcement never takes people away from what they are doing.
+- It is also heard while a dialog is open.
+
+## Examples
+
+People put their tasks in order. The new place is said, so nobody has to go back and look.
+
+### Narrow
+
+<Sample isPhone>
+  <SortTasks />
+</Sample>
+
+### Wide
+
+<Sample>
+  <SortTasks />
+</Sample>
+
+## Related components
+
+- [Toast](/components/toast): a short message that goes away by itself
+- [Alert](/components/alert): a message inside the page
+- [Long list](/components/long-list): keeps thousands of rows fast
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+An announcer shows nothing. It is hidden text that screen readers can reach, so there are no sizes or colors to choose.
+
+## Metrics
+
+### Timing
+
+A message is said a tenth of a second after the call. The hidden text goes away after 5 seconds.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **A default message** | Your words, once the screen reader stops talking |
+| **An urgent message** | Your words, right away |
+| **The same message twice** | Both times |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Results
+
+Write one short sentence. Say what changed and how much.
+
+| Instead of | Write |
+|------------|-------|
+| Success | 2 photos added |
+| Item reordered | Task moved to place 3 |
+
+## What to leave out
+
+Say only what people can't notice themselves. The name of a button was already read when they reached it. Say the result, and not each step on the way.
+
+| Instead of | Write |
+|------------|-------|
+| Add photos | 2 photos added |
+| 10%, 11%, 12% | Upload done, 12 photos |
+
+## Errors
+
+Say what happened, and what it means.
+
+| Instead of | Write |
+|------------|-------|
+| Error | Connection lost. Your changes aren't saved. |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+`announce(message, options)` returns nothing. `useAnnouncer()` returns `announce`.
+
+| Argument | Type | Default | Description |
+|------|------|---------|-------------|
+| `message` | `string` | | What to say. Empty text does nothing. |
+| `options.isUrgent` | `boolean` | `false` | Interrupts what is being read |
+
+## Basic usage
+
+A button that says how many photos were added.
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, useAnnouncer } from '@superuikit/components';
+
+export function AddPhoto({ onAdd }: { onAdd: () => number }) {
+  const announce = useAnnouncer();
+  const add = () => {
+    const count = onAdd();
+    announce(count === 1 ? '1 photo added' : `${count} photos added`);
+  };
+  return (
+    <Button kind="secondary" onClick={add}>
+      Add photo
+    </Button>
+  );
+}
+```
+
+### Rules
+
+- Use `useAnnouncer()` in a component. It adds the hidden regions before the first message.
+- Use `announce()` in code outside React, such as a store or a timer.
+- Set `isUrgent` only for problems people must know about now.
+- Never announce text that is already in an element with `role="status"` or `role="alert"`. It would be read twice.
+- Always pass text in the language of the page.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Default | `announce('2 photos added')` |
+| Urgent | `announce('Connection lost', { isUrgent: true })` |
+
+## Accessibility implementation
+
+- There is one region with `aria-live="polite"` and one with `aria-live="assertive"`, at the end of `<body>`.
+- While a modal dialog is open, the regions are inside it, because screen readers can ignore the rest of the page.
+- Each message is an element of its own. The same one twice is read twice.
+- Focus never moves.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- A message is added 100ms after the call and removed 5 seconds later.
+- An urgent message can cut off a calm one, which is then not read again.
+- On a server, `announce` does nothing.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,147 @@
+{
+  "name": "AiMessage",
+  "version": "1.0.0",
+  "description": "One message in a conversation with AI: a question from a person, or an answer from AI in any state, from thinking to done, stopped, failed, unsure or unable to help.",
+  "category": "ai",
+  "status": "stable",
+  "anatomy": {
+    "description": "A person's message is a bubble at the end side. An AI answer has the full width and a label in words.",
+    "parts": [
+      { "name": "label", "description": "The word AI, then the name of the assistant. AI messages only.", "required": true },
+      { "name": "content", "description": "The words, or any React content. A new answer can start empty.", "required": true },
+      { "name": "progress", "description": "Three dots with \"Working on it\" or \"Writing\".", "required": false },
+      { "name": "note", "description": "A warning, an error or \"Stopped\", with a Try again button if onRetry is set.", "required": false },
+      { "name": "sources", "description": "Where the answer comes from.", "required": false },
+      { "name": "actions", "description": "What people can do with a finished answer, such as rate it.", "required": false }
+    ]
+  },
+  "accessibility": {
+    "role": "article",
+    "ariaAttributes": [
+      "aria-labelledby"
+    ],
+    "notes": [
+      "Each message is an article named by who wrote it, so people can jump from one to the next.",
+      "AI content is labeled with the word AI, not only with an icon. Translate it with labels.ai.",
+      "Says \"Working on it\" once when an answer starts, and the whole answer once when it is finished. Pieces that arrive in between are not read. Keep the same key and change status, or it can't tell that an answer is finished.",
+      "A message that is finished when it first appears says nothing, so an old conversation stays quiet.",
+      "Each paragraph finds its own direction, so right-to-left text works in a left-to-right page and the other way around. Code is always left to right.",
+      "When Try again disappears, focus goes to the message box, or to the message if there is none."
+    ]
+  },
+  "props": {
+    "from": { "type": "'person' | 'ai'", "default": "ai", "description": "Who wrote it." },
+    "name": { "type": "string", "default": "labels.answer for AI, and labels.you, hidden, for a person", "description": "The name of the assistant, or of the person when several people take part." },
+    "status": { "type": "'sending' | 'thinking' | 'streaming' | 'done' | 'stopped' | 'failed' | 'unsure' | 'cannotHelp'", "default": "done", "description": "How it is going. sending, done and failed also work for a person." },
+    "children": { "type": "React.ReactNode", "default": "undefined", "description": "The message. A string keeps its line breaks. Pass React content for anything richer, never HTML from a model." },
+    "note": { "type": "React.ReactNode", "default": "undefined", "description": "Replaces the words of the note under stopped, failed, unsure and cannotHelp." },
+    "sources": { "type": "React.ReactNode", "default": "undefined", "description": "Where the answer comes from, usually an AiSourceList. Hidden while the answer is on its way." },
+    "actions": { "type": "React.ReactNode", "default": "undefined", "description": "What people can do with it, such as AiFeedback. Hidden while the answer is on its way." },
+    "onRetry": { "type": "(event: React.MouseEvent) => void", "default": "undefined", "description": "Shows a Try again button under stopped and failed." },
+    "isAnnounced": { "type": "boolean", "default": "true", "description": "Tells people who use a screen reader when an answer starts and when it is finished." },
+    "labels": { "type": "Partial<AiMessageLabels>", "default": "undefined", "description": "Replaces the built-in words: ai, answer, you, sending, working, writing, stopped, failed, notSent, unsure, cannotHelp, retry, finished(text)." },
+    "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+    "ref": { "type": "Ref<HTMLElement>", "default": "undefined", "description": "Points to the root element." }
+  },
+  "subComponents": {
+    "AiLabel": {
+      "description": "The word AI in a small black box. Use it next to anything that AI made, such as a suggested title.",
+      "props": {
+        "children": { "type": "React.ReactNode", "default": "AI", "description": "Another word, such as a translation." },
+        "className": { "type": "string", "default": "undefined", "description": "Additional class names for the root element." },
+        "ref": { "type": "Ref<HTMLSpanElement>", "default": "undefined", "description": "Points to the root element." }
+      }
+    }
+  },
+  "states": {
+    "sending": "A person's message is on its way.",
+    "thinking": "\"Working on it\", before the first word.",
+    "streaming": "The words so far, and \"Writing\".",
+    "done": "Finished. Sources and actions show.",
+    "stopped": "\"Stopped\", under the words so far.",
+    "failed": "An error, with Try again. For a person: \"Not sent\".",
+    "unsure": "Finished, with a warning to check it.",
+    "cannotHelp": "Finished, but it is not an answer. Your own words, or a short sentence."
+  },
+  "usage": {
+    "do": [
+      "Keep one message from thinking to done, and change its status and children.",
+      "Say in a few words what went wrong or what to check, with note.",
+      "Offer another way forward under cannotHelp, such as a link to a person.",
+      "Check links and pictures that a model wrote before you show them."
+    ],
+    "doNot": [
+      "Do not turn HTML from a model into content.",
+      "Do not use it for messages between people only.",
+      "Do not hide that an answer comes from AI."
+    ]
+  },
+  "examples": [
+    { "title": "Question and answer", "code": "<AiMessage from=\"person\">Which plan is best for a small team?</AiMessage>\n<AiMessage name=\"Help assistant\" status=\"done\" actions={<AiFeedback />}>The Team plan. It has shared folders and works for up to 10 people.</AiMessage>" },
+    { "title": "Failed", "code": "<AiMessage status=\"failed\" onRetry={askAgain} />" }
+  ],
+  "relatedComponents": [
+    "AiChat",
+    "AiPrompt",
+    "AiSource",
+    "AiFeedback"
+  ],
+  "tokens": [
+    "ai-message-bubble-bg",
+    "ai-message-bubble-radius",
+    "ai-message-code-bg",
+    "ai-message-label-bg",
+    "ai-message-label-text",
+    "border-width-default",
+    "border-width-divider",
+    "border-width-focus",
+    "border-width-strong",
+    "color-border-divider",
+    "color-border-focus",
+    "color-border-strong",
+    "color-icon-danger",
+    "color-icon-default",
+    "color-icon-warning",
+    "color-text-danger",
+    "color-text-default",
+    "color-text-link",
+    "color-text-subtle",
+    "motion-semantic-delay-short",
+    "motion-semantic-duration-loop",
+    "motion-semantic-easing-default",
+    "opacity-faint",
+    "radius-component-full",
+    "radius-component-medium",
+    "radius-component-small",
+    "size-container-xxsmall",
+    "size-icon-medium",
+    "size-mark-small",
+    "size-media-xsmall",
+    "size-tag-xsmall",
+    "spacing-cell-padding-x",
+    "spacing-cell-padding-y-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-xlarge",
+    "spacing-component-xsmall",
+    "spacing-container-gap-xlarge",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-focus-offset",
+    "typography-emphasis-medium",
+    "typography-emphasis-strong",
+    "typography-family-code",
+    "typography-scale-code-small-font-size",
+    "typography-scale-code-small-line-height",
+    "typography-scale-label-large-font-size",
+    "typography-scale-label-large-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
+  ]
+}

@@ -1,91 +1,159 @@
-/* FormControl — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web form-control/styled-components visual design.
+/* FormControl — Super UI component styles
+   Labels and messages, shared by every field.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── FormControl wrapper ────────────────────────────────────────────────────── */
 
-.arch-form-control {
+.superui-form-control {
   display: flex;
   flex-direction: column;
   width: 100%;
-  margin-block-end: var(--spacing-16);
+  margin-block-end: var(--form-control-gap);
 }
 
-/* ─── FormLabel — font250, contentPrimary ────────────────────────────────────── */
+/* A label needs more space above it than a button or a checkbox. The space is below the field before
+   it, so fields side by side stay level. */
+.superui-form-control:has(+ .superui-form-control) {
+  margin-block-end: calc(var(--form-control-gap) + var(--form-control-label-gap));
+}
 
-.arch-form-label {
+/* ─── FormLabel ───────────────────────────────────────────────────────────── */
+
+.superui-form-label {
   display: flex;
   width: 100%;
   align-items: center;
+  margin-block-end: var(--spacing-field-label-gap);
+  /* As large as the text in the field. */
   font-size: var(--typography-scale-label-medium-font-size);
   line-height: var(--typography-scale-label-medium-line-height);
-  font-weight: var(--typography-weight-medium);
-  color: var(--color-text-default);
+  font-weight: var(--form-control-label-weight);
+  color: var(--color-field-label);
   padding: 0;
 }
 
-/* ─── Label container — marginY = 8px (scale300) ────────────────────────────── */
+/* What the label adds, such as "(optional)". */
+.superui-form-label__note {
+  margin-inline-start: var(--spacing-component-xsmall);
+  font-weight: var(--typography-emphasis-regular);
+  color: var(--color-text-subtle);
+}
 
-.arch-form-label-container {
+/* ─── Label with something at the end ────────────────────────────────────────── */
+
+.superui-form-label-row {
   display: flex;
-  width: 100%;
-  margin-block: var(--spacing-8);
+  align-items: baseline;
+  gap: var(--spacing-component-small);
+  margin-block-end: var(--spacing-field-label-gap);
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
 }
 
-/* ─── Label end enhancer — font100, flex: 0, full width ──────────────────────── */
-
-.arch-form-label__end-enhancer {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  flex: 0;
-  width: 100%;
-  color: var(--color-text-default);
+/* The text of a small field is small, so its label is too. */
+.superui-form-control:has(
+  :is(.superui-input--small, .superui-input--xsmall, .superui-select--small, .superui-select--xsmall, .superui-textarea--small, .superui-textarea--xsmall)
+) :is(.superui-form-label, .superui-form-label-row) {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
 }
 
-.arch-form-label__end-enhancer--error {
+/* As tall as a label by itself, so fields side by side line up. */
+.superui-form-label-row__end .superui-form-counter {
+  line-height: inherit;
+}
+
+.superui-form-label-row .superui-form-label {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  margin-block-end: 0;
+}
+
+.superui-form-label-row__end {
+  flex-shrink: 0;
+}
+
+/* ─── FormCounter ────────────────────────────────────────────────────────────── */
+
+.superui-form-counter {
+  align-self: flex-end;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-subtle);
+}
+
+/* On a line of its own under the field */
+.superui-form-control > .superui-form-counter {
+  margin-block-start: var(--spacing-field-message-gap);
+}
+
+.superui-form-counter--over {
   color: var(--color-text-danger);
 }
 
-.arch-form-label__end-enhancer--disabled {
+/* ─── Label container ───────────────────────────────────────────────────────── */
+
+.superui-form-label-container {
+  display: flex;
+  width: 100%;
+  margin-block: var(--spacing-component-small);
+}
+
+/* ─── Label end enhancer ──────────────────────────────────────────────────── */
+
+.superui-form-label__end-enhancer {
+  font-size: var(--typography-scale-label-small-font-size);
+  line-height: var(--typography-scale-label-small-line-height);
+  flex: 0;
+  width: 100%;
+  color: var(--color-text-subtle);
+}
+
+.superui-form-label__end-enhancer--error {
+  color: var(--color-text-danger);
+}
+
+.superui-form-label__end-enhancer--disabled {
   color: var(--color-text-disabled);
 }
 
 /* Required asterisk injected via data attribute so it never enters the DOM as
    plain text (screen readers will read "asterisk" which is confusing). */
-.arch-form-label[data-required="true"]::after {
+.superui-form-label[data-required="true"]::after {
   content: " *";
   color: var(--color-text-danger);
 }
 
-/* Disabled label — contentSecondary */
-.arch-form-label[data-disabled="true"],
-.arch-form-label--disabled {
+/* Disabled label */
+.superui-form-label[data-disabled="true"],
+.superui-form-label.superui-form-label--disabled {
   color: var(--color-text-subtle);
 }
 
-/* ─── Caption — font100, marginY = 8px (scale300) ───────────────────────────── */
+/* ─── Caption ───────────────────────────────────────────────────────────────── */
 
-.arch-form-caption {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+.superui-form-caption {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-subtle);
   padding: 0;
-  margin-block: var(--spacing-8);
+  margin-block: var(--spacing-component-small);
   display: flex;
 }
 
-.arch-form-caption--error {
+.superui-form-caption--error {
   color: var(--color-text-danger);
 }
 
-.arch-form-caption--positive {
+.superui-form-caption--positive {
   color: var(--color-text-success);
 }
 
 /* ─── Caption message ────────────────────────────────────────────────────────── */
 
-.arch-form-caption__message {
+.superui-form-caption__message {
   font-family: inherit;
   font-size: inherit;
   font-weight: inherit;
@@ -95,37 +163,65 @@
 
 /* ─── Caption icon ───────────────────────────────────────────────────────────── */
 
-.arch-form-caption__icon {
+.superui-form-caption__icon {
   display: flex;
-  padding-block-start: var(--spacing-4);
-  padding-inline-end: var(--spacing-4);
+  padding-block-start: var(--spacing-component-xsmall);
+  padding-inline-end: var(--spacing-component-xsmall);
   flex-shrink: 0;
 }
 
-/* ─── FormHelperText (legacy compat) ─────────────────────────────────────────── */
+/* ─── FormHelperText, FormErrorMessage and FormSuccessMessage ───────────────────── */
 
-.arch-form-helper-text {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  color: var(--color-text-subtle);
-  margin-block: var(--spacing-8);
-  padding: 0;
+.superui-form-helper-text,
+.superui-form-error-message,
+.superui-form-success-message {
+  margin-block-start: var(--spacing-field-message-gap);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-/* ─── FormErrorMessage (legacy compat) ───────────────────────────────────────── */
+.superui-form-helper-text {
+  color: var(--color-text-subtle);
+}
 
-.arch-form-error-message {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  color: var(--color-text-danger);
-  margin-block: var(--spacing-8);
-  padding: 0;
+.superui-form-error-message {
   display: flex;
+  gap: var(--spacing-control-gap-small);
+  color: var(--color-text-danger);
+}
+
+.superui-form-success-message {
+  display: flex;
+  gap: var(--spacing-control-gap-small);
+  color: var(--color-text-success);
+}
+
+/* Lines up with the first line of text. */
+.superui-form-error-message__icon,
+.superui-form-success-message__icon {
+  flex-shrink: 0;
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+  margin-block-start: calc((var(--typography-scale-paragraph-small-line-height) - var(--size-icon-small)) / 2);
+}
+
+.superui-form-error-message__text,
+.superui-form-success-message__text {
+  min-width: 0;
 }
 
 /* ─── Control container ──────────────────────────────────────────────────────── */
 
-.arch-form-control__control {
+.superui-form-control__control {
   width: 100%;
-  margin-block-end: var(--spacing-0);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives disabled the same colors, so this uses the system's gray. */
+
+@media (forced-colors: active) {
+  .superui-form-label[data-disabled="true"],
+  .superui-form-label.superui-form-label--disabled {
+    color: GrayText;
+  }
 }

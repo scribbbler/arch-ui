@@ -34,17 +34,17 @@ export interface AspectRatioBoxProps {
  */
 const AspectRatioBox = forwardRef<HTMLDivElement, AspectRatioBoxProps>(
   function AspectRatioBox({ aspectRatio = 1, children, className }, ref) {
-    const classes = ['arch-aspect-ratio-box', className]
+    const classes = ['superui-aspect-ratio-box', className]
       .filter(Boolean)
       .join(' ');
 
     const style = {
-      '--arch-aspect-ratio': String(aspectRatio),
+      '--superui-aspect-ratio': String(aspectRatio),
     } as React.CSSProperties;
 
     return (
       <div ref={ref} className={classes} style={style}>
-        <div className="arch-aspect-ratio-box__inner">{children}</div>
+        <div className="superui-aspect-ratio-box__inner">{children}</div>
       </div>
     );
   },

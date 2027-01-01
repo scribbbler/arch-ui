@@ -1,0 +1,65 @@
+/* SectionHeading — Super UI component styles
+   Heading and Paragraph set the text. This file only lays them out. */
+
+/* The end moves to a line of its own when the text would get too narrow. */
+.superui-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  /* What is at the end stands on the line of the heading, also with a second line under it. */
+  align-items: baseline;
+  gap: var(--spacing-component-small) var(--spacing-component-large);
+}
+
+.superui-section-heading__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 var(--size-column-medium);
+  gap: var(--spacing-component-xsmall);
+  min-inline-size: 0;
+  /* A long web address or name breaks, so it stays on the page. */
+  overflow-wrap: anywhere;
+}
+
+.superui-section-heading__end {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+/* ─── Loading ────────────────────────────────────────────────────────────────── */
+/* As tall as the lines of text they stand for, so nothing moves when the text arrives.
+   An empty line of text sets the height. Two classes, to win over the sizes of Skeleton. */
+
+.superui-section-heading .superui-section-heading__title-placeholder::before,
+.superui-section-heading .superui-section-heading__description-placeholder::before {
+  content: '\200b';
+}
+
+.superui-section-heading .superui-section-heading__title-placeholder {
+  inline-size: 50%;
+  block-size: auto;
+  line-height: var(--typography-scale-heading-small-line-height);
+  border-radius: var(--radius-component-small);
+}
+
+.superui-section-heading--small .superui-section-heading__title-placeholder {
+  line-height: var(--typography-scale-heading-xsmall-line-height);
+}
+
+.superui-section-heading--large .superui-section-heading__title-placeholder {
+  line-height: var(--typography-scale-heading-medium-line-height);
+}
+
+.superui-section-heading .superui-section-heading__description-placeholder {
+  inline-size: 75%;
+  block-size: auto;
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  border-radius: var(--radius-component-small);
+}
+
+.superui-section-heading--small .superui-section-heading__description-placeholder {
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}

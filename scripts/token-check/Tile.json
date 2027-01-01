@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Tile.css | .superui-tile__end | block-size | wrong purpose | var(--typography-scale-label-medium-line-height)": "As high as one line of the label, so an arrow or a badge sits in the middle of it."
+  }
+}

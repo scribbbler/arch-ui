@@ -1,13 +1,13 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Code, Paragraph } from '@arch-ui/components';
+import { Code, Paragraph } from '@superuikit/components';
 
 const meta = {
   title: 'Typography/Code',
   component: Code,
   argTypes: {
     block: { control: 'boolean' },
-    size: { control: 'select', options: ['code-md', 'code-sm'] },
+    size: { control: 'select', options: ['small', 'xsmall'] },
   },
 } satisfies Meta<typeof Code>;
 
@@ -26,7 +26,7 @@ export const Inline: Story = {
 };
 
 export const InlineSmall: Story = {
-  args: { size: 'code-sm', children: 'npm install' },
+  args: { size: 'xsmall', children: 'npm install' },
 };
 
 export const Block: Story = {
@@ -47,7 +47,7 @@ export const BlockWithLanguage: Story = {
 export const BlockSmall: Story = {
   args: {
     block: true,
-    size: 'code-sm',
+    size: 'xsmall',
     children: `console.log("small code block");`,
   },
 };

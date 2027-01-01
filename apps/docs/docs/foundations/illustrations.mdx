@@ -1,0 +1,137 @@
+---
+sidebar_label: Illustrations
+title: "Illustrations"
+description: "Pictures that make a title easier to spot, and a page friendlier."
+instead: "Looking for the small label that says \"New\"? Go to [Badge](/components/badge)."
+keywords: [picture, drawing, artwork, badge illustration, spot illustration, image]
+eyebrow: "Styles"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import BadgeCredit from '@site/src/components/BadgeCredit';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { BadgeGallery, BadgeSizes, BothThemes, DarkBadges, SpotSizes, TwoBadges } from '@site/src/samples/illustrations';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<BothThemes />
+
+**Common alternative names**
+
+Artwork, drawings, pictures
+
+<BadgeCredit />
+
+## Usage
+
+The title says it. The picture helps people find it, and remember it.
+
+### Picture or icon
+
+| Need | Use |
+|------|-----|
+| Show what a benefit, a feature or a step is about | A badge illustration |
+| Mark a button, a menu or a setting | An [icon](/foundations/icons) |
+| Show a number or a short word, such as "New" | The [Badge](/components/badge) component |
+
+### Dark mode
+
+On a dark page, a badge sits on a white surface. Its black parts would get lost without it.
+
+<DarkBadges />
+
+## Types
+
+<div className="docs-variants">
+
+| Type | Sample | When to use |
+|------|--------|-------------|
+| **Badge** | <TwoBadges /> | A small picture of one thing. It goes next to a title, in a [list item](/components/list-item#badge), in a card or message, or in an empty state. |
+| **Spot** | Coming soon | A larger picture that stands alone, on a welcome screen or a page that says it worked |
+
+</div>
+
+### Gallery
+
+#### Badge
+
+Badges for things are blue. Those for messages have the color of what they say.
+
+<Sample><BadgeGallery /></Sample>
+
+#### Spot
+
+Coming soon.
+
+### Sizes
+
+A badge has one of six sizes: 40, 48, 56, 64, 80 or 96.
+
+<Sample><BadgeSizes /></Sample>
+
+A spot will be 128 or 200.
+
+<Sample><SpotSizes /></Sample>
+
+## Best practices
+
+- **Show a badge as it is.** Don't change its colors, cut it or turn it.
+- **Give every row of a list a badge, or none.** [List item](/components/list-item#size) shows why.
+- **Use Success, Warning and the like only in a message.** A red badge in a list of features looks like a problem.
+
+### Purpose
+
+### Placement
+
+### Size
+
+## Accessibility
+
+- People who listen to the page don't hear about a badge. The title next to it says the same.
+- Never let a picture say something alone. Put it in words too.
+- [Alternative text](/foundations/alternative-text) helps when a picture does need words of its own.
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Primitive tokens
+
+The colors are part of each drawing, so no token changes them. Only the surface on a dark page has a token.
+
+<TokenTable
+  tokens={{
+    'color-white': 'Surface behind a badge on a dark page',
+  }}
+/>
+
+## Semantic tokens
+
+<TokenTable
+  tokens={{
+    'radius-component-small': 'Corners of that surface',
+    'spacing-component-xsmall': 'How far it goes past the drawing',
+  }}
+/>
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+The badges are only on this website. They aren't in a package.
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
+
+</TabItem>
+</Tabs>

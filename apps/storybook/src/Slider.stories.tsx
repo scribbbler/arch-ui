@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Slider, FormControl, FormLabel } from '@arch-ui/components';
+import { RangeSlider, Slider, FormControl, FormLabel } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/Slider',
@@ -97,4 +97,46 @@ export const Accessibility: Story = {
       },
     },
   },
+};
+
+/* ─── Around the line ────────────────────────────────────────────────────────── */
+
+export const ValueAndMarks: Story = {
+  render: (args) => (
+    <FormControl>
+      <FormLabel>Rent</FormLabel>
+      <Slider {...args} />
+    </FormControl>
+  ),
+  args: {
+    min: 600,
+    max: 1300,
+    step: 10,
+    defaultValue: 1000,
+    showValue: 'always',
+    formatValue: (value: number) => `€${value}`,
+    marks: [
+      { value: 600, label: '€600' },
+      { value: 1000, label: 'Usual' },
+      { value: 1300, label: '€1300' },
+    ],
+  },
+};
+
+export const WordsAtTheEnds: Story = {
+  args: { defaultValue: 30, startContent: 'Quiet', endContent: 'Loud', showValue: 'drag' },
+};
+
+export const TwoHandles: Story = {
+  render: () => (
+    <FormControl>
+      <FormLabel>Price</FormLabel>
+      <RangeSlider
+        defaultValue={[20, 60]}
+        step={5}
+        showValue="always"
+        formatValue={(value) => `€${value}`}
+      />
+    </FormControl>
+  ),
 };

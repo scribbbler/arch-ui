@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { FileUploaderBasic } from '@arch-ui/components';
+import { FileUploaderBasic } from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/FileUploaderBasic',

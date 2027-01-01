@@ -1,0 +1,142 @@
+---
+sidebar_label: Accessibility
+title: "Accessibility"
+description: "Make things that everyone can use, whatever they can see, hear or press."
+instead: "Looking for one topic? See [Alternative text](/foundations/alternative-text), [Screen readers](/foundations/screen-readers) or [Text resizing](/foundations/text-resizing)."
+keywords: [a11y, disability, keyboard, contrast, WCAG, inclusive, blind, focus]
+eyebrow: "Accessibility"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { KeyboardForm } from '@site/src/samples/accessibility';
+
+<PageHeader />
+
+<Sample isNarrow><KeyboardForm /></Sample>
+
+Try this without your mouse. Press Tab to move, Space to check the box and Enter to press the button. A blue ring shows where you are.
+
+## Audience
+
+- Someone who is blind and listens to the page.
+- Someone who can't hold a mouse still.
+- Someone with wet hands, a baby on one arm or the sun on the screen.
+
+What helps the first two nearly always helps the third.
+
+## Built-in support
+
+- Everything is made to work with a keyboard.
+- Text is easy to read on its background, with a few [exceptions](/foundations/color).
+- Fields, buttons and messages say what they are.
+- Movement stops for people who asked for less of it.
+
+## Checklist
+
+These are up to you.
+
+| Check | Ask yourself |
+|-------|--------------|
+| **Words** | Does each button and field say what it is for? |
+| **Order** | Does it still make sense from top to bottom? |
+| **Headings** | Can you tell the story of the page from its titles? |
+| **Pictures** | Do they have a [description](/foundations/alternative-text)? |
+| **Color** | Is there also a word or a sign? |
+| **Time** | Can people take as long as they need? |
+
+## Testing
+
+1. Put your mouse away. Can you do everything?
+2. Can you always see where you are?
+3. Make the page twice as large. Does anything fall off?
+4. Take the color away. Can you still see what is wrong?
+5. Turn on a [screen reader](/foundations/screen-readers) and listen to one page.
+
+## Best practices
+
+- **Look at the whole page.** A perfect button with the word "OK" still doesn't help.
+- **Put a name above each field.** [Form field](/components/form-field) shows why.
+- **Start on the first day.** Fixing things at the end takes longer, and people can't wait.
+- **Ask people who need it.** Let someone who uses a screen reader try the first draft, not the last one.
+- **Follow the device.** Some people need [dark mode](/get-started/dark-mode) for their eyes, so don't make them search for it.
+
+### Navigation
+
+### Layout
+
+Make the main actions large enough for a thumb. Small things need space around them. [Standards](#standards) has the sizes.
+
+### Time
+
+### Pictures
+
+## Code
+
+### Basic usage
+
+A page that people can move through:
+
+```tsx
+import '@superuikit/tokens/css';
+import { Heading, HeaderNavigation, SkipNav } from '@superuikit/components';
+
+export function Page({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <SkipNav targetId="projects" />
+      <HeaderNavigation aria-label="Main">…</HeaderNavigation>
+      <main id="projects">
+        <Heading level={1}>Projects</Heading>
+        {children}
+      </main>
+    </>
+  );
+}
+```
+
+### Rules
+
+- Use a real `<button>` for actions and a real link for going somewhere. Our `Button` and `Link` are.
+- Never remove the focus ring.
+- Never use a `tabIndex` above `0`. Put things in the right order instead.
+- Put every field in a `FormControl` with a `FormLabel`.
+- When something goes away, move focus to a place that makes sense. Our dialogs do.
+- Add ARIA only when HTML can't say it. Wrong ARIA is worse than none.
+- Keep the [accessibility checker](/components/accessibility-checker) on the page while you build. It lists common mistakes.
+
+### Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| Tab, and Shift with Tab | Next or previous thing |
+| Enter | Presses a button or opens a link |
+| Space | Presses a button, checks a box or flips a switch |
+| Arrow keys | Move inside tabs, menus, lists and sliders |
+| Escape | Closes what is on top |
+
+### Standards
+
+WCAG 2.1, level AA.
+
+| Topic | Goal |
+|-------|------|
+| Text | 4.5:1 contrast |
+| Large text, icons and lines people need | 3:1 contrast |
+| Things to press | At least 24px for every control, and 44px or more for main actions on touch screens |
+
+### Test coverage
+
+- **Automatic checks:** most components have a test with axe, a tool that finds common mistakes.
+- **Keyboard:** tested in Chromium.
+- **Colors:** a script checks the contrast of the pairs we use.
+- **High contrast mode:** checked in Chromium, not on a Windows computer.
+
+### Known limits
+
+- We haven't tested with a real screen reader yet, nor in Safari, Firefox or on phones.
+- Automatic checks find only part of the problems. We don't claim that every page you make passes.
+- The line around an empty field is fainter than 3:1. See [Color](/foundations/color).
+- Tags, breadcrumbs, links in text and small buttons are lower than 44px.

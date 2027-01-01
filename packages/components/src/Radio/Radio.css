@@ -1,10 +1,9 @@
-/* Radio — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web radio/styled-components visual design. */
+/* Radio — Super UI component styles
+   Sizes and colors come from the radio tokens, which RadioV2 shares. */
 
 /* ─── Radio group root ───────────────────────────────────────────────────────── */
 
-.arch-radio-group {
+.superui-radio-group {
   display: flex;
   flex-wrap: wrap;
   flex-direction: column;
@@ -12,36 +11,63 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.arch-radio-group--horizontal {
+.superui-radio-group--horizontal {
   flex-direction: row;
   align-items: center;
 }
 
-.arch-radio-group--disabled {
+.superui-radio-group--disabled {
   cursor: not-allowed;
 }
 
 /* ─── Radio wrapper ──────────────────────────────────────────────────────────── */
 
-.arch-radio {
+/* Only what you see can be pressed. A larger area would cover the choice above.
+   In a group, the space between the choices belongs to them. See decision 0062. */
+.superui-radio {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
+  gap: var(--radio-gap);
   cursor: pointer;
-  margin-block: var(--spacing-6);
   position: relative;
+  min-block-size: var(--size-control-xxsmall);
 }
 
-.arch-radio-group--horizontal .arch-radio {
-  margin-inline-end: var(--spacing-6);
+.superui-radio--label-start {
+  flex-direction: row-reverse;
 }
 
-.arch-radio--disabled {
+.superui-radio--label-top {
+  flex-direction: column-reverse;
+  align-items: center;
+}
+
+.superui-radio--label-bottom {
+  flex-direction: column;
+  align-items: center;
+}
+
+.superui-radio--label-top .superui-radio__circle,
+.superui-radio--label-bottom .superui-radio__circle {
+  margin-block-start: 0;
+}
+
+.superui-radio--label-top .superui-radio__label,
+.superui-radio--label-bottom .superui-radio__label {
+  text-align: center;
+}
+
+.superui-radio-group--horizontal .superui-radio {
+  margin-inline-end: var(--spacing-component-small);
+}
+
+.superui-radio--disabled {
   cursor: not-allowed;
 }
 
 /* ─── Hidden native input ────────────────────────────────────────────────────── */
 
-.arch-radio__input {
+.superui-radio__input {
   width: 0;
   height: 0;
   margin: 0;
@@ -50,164 +76,176 @@
   position: absolute;
 }
 
-/* ─── Outer circle — 20px (scale700) ────────────────────────────────────────── */
+/* ─── Visual circle ──────────────────────────────────────────────────────────── */
 
-.arch-radio__circle {
-  display: flex;
+.superui-radio__circle {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-
-  inline-size: var(--spacing-20);
-  block-size: var(--spacing-20);
-
-  border-radius: var(--radius-component-full);
-  background-color: var(--color-border-default);
-  vertical-align: middle;
-
-  /* Margin matching Base Web: scale0 = 2px on all sides */
-  margin: var(--spacing-2);
+  box-sizing: border-box;
+  inline-size: var(--radio-size);
+  block-size: var(--radio-size);
+  /* Centers the circle on the first line of the label. */
+  margin-block-start: calc((var(--typography-scale-paragraph-medium-line-height) - var(--radio-size)) / 2);
+  border: var(--radio-border-width) solid var(--radio-border);
+  border-radius: var(--radio-radius);
+  background-color: var(--radio-bg);
 
   transition:
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
-
-  outline: none;
-  position: relative;
+    border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default),
+    background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-radio__circle {
+  .superui-radio__circle {
     transition: none;
   }
 }
 
-/* ─── Inner circle ───────────────────────────────────────────────────────────── */
+/* :checked and not a class, because a radio the browser keeps track of has no class that
+   says so. :where() keeps these rules as weak as one with a class would be. */
 
-.arch-radio__circle::after {
+/* ─── Dot ────────────────────────────────────────────────────────────────────── */
+
+.superui-radio__circle::after {
   content: '';
-  display: block;
-  border-radius: var(--radius-component-full);
-  background-color: var(--color-background-default);
-  width: 100%;
-  height: 100%;
-  transition:
-    transform var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
-  /* Unchecked: inner circle is 70% (fills most of the outer) */
-  transform: scale(0.7);
+  inline-size: var(--radio-dot-size);
+  block-size: var(--radio-dot-size);
+  border-radius: var(--radio-radius);
+  background-color: var(--radio-dot);
+  transform: scale(0);
+  transition: transform var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.superui-radio__input:where(:checked) + .superui-radio__circle::after {
+  transform: scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-radio__circle::after {
+  .superui-radio__circle::after {
     transition: none;
   }
 }
 
 /* ─── Selected state ─────────────────────────────────────────────────────────── */
 
-.arch-radio--selected .arch-radio__circle {
-  background-color: var(--color-action-primary);
+.superui-radio__input:where(:checked) + .superui-radio__circle {
+  border-color: var(--radio-bg-checked);
+  background-color: var(--radio-bg-checked);
 }
 
-.arch-radio--selected .arch-radio__circle::after {
-  /* Checked: inner dot shrinks to 30% revealing the colored outer ring */
-  background-color: var(--color-action-primary-text);
-  transform: scale(0.3);
+/* ─── Hover and pressed ──────────────────────────────────────────────────────── */
+/* An empty circle darkens a little. A selected one moves along its own color. */
+
+@media (hover: hover) {
+  .superui-radio:hover .superui-radio__circle {
+    background-color: var(--radio-bg-hover);
+  }
+
+  .superui-radio:hover .superui-radio__input:where(:checked) + .superui-radio__circle {
+    border-color: var(--radio-bg-checked-hover);
+    background-color: var(--radio-bg-checked-hover);
+  }
 }
 
-/* ─── Error state ────────────────────────────────────────────────────────────── */
-
-.arch-radio--error .arch-radio__circle {
-  background-color: var(--color-border-danger);
+.superui-radio:active .superui-radio__circle {
+  background-color: var(--radio-bg-active);
 }
 
-.arch-radio--error .arch-radio__circle::after {
-  background-color: var(--color-background-default);
-}
-
-.arch-radio--error.arch-radio--selected .arch-radio__circle {
-  background-color: var(--color-border-danger);
-}
-
-/* ─── Disabled state ─────────────────────────────────────────────────────────── */
-
-.arch-radio--disabled .arch-radio__circle {
-  background-color: var(--color-background-disabled);
-}
-
-.arch-radio--disabled .arch-radio__circle::after {
-  background-color: var(--color-text-disabled);
-}
-
-.arch-radio--disabled.arch-radio--selected .arch-radio__circle {
-  background-color: var(--color-background-disabled);
-}
-
-.arch-radio--disabled.arch-radio--selected .arch-radio__circle::after {
-  background-color: var(--color-text-disabled);
+.superui-radio:active .superui-radio__input:where(:checked) + .superui-radio__circle {
+  border-color: var(--color-accent-control-active);
+  background-color: var(--color-accent-control-active);
 }
 
 /* ─── Focus visible ──────────────────────────────────────────────────────────── */
 
-.arch-radio__input:focus-visible + .arch-radio__circle {
-  box-shadow: 0 0 0 var(--spacing-2) var(--color-border-focus);
+.superui-radio__input:focus-visible + .superui-radio__circle {
+  border-color: var(--radio-border-focus);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.arch-radio--selected .arch-radio__input:focus-visible + .arch-radio__circle {
-  box-shadow: 0 0 0 var(--spacing-2) var(--color-border-focus);
+/* ─── Error state ────────────────────────────────────────────────────────────── */
+/* Stays red with focus, hover and press. */
+
+.superui-radio--error .superui-radio__input + .superui-radio__circle {
+  border-color: var(--color-border-danger);
 }
 
-/* ─── Hover (non-disabled) ───────────────────────────────────────────────────── */
-
-.arch-radio:not(.arch-radio--disabled):hover .arch-radio__circle {
-  background-color: var(--color-action-primary-hover);
+.superui-radio--error .superui-radio__input:checked + .superui-radio__circle {
+  border-color: var(--color-action-destructive);
+  background-color: var(--color-action-destructive);
 }
 
-.arch-radio:not(.arch-radio--disabled):hover .arch-radio__circle::after {
-  background-color: var(--color-background-default);
+.superui-radio--error .superui-radio__circle::after {
+  color: var(--color-action-destructive-text);
+  background-color: currentColor;
 }
 
-.arch-radio:not(.arch-radio--disabled).arch-radio--selected:hover .arch-radio__circle {
-  background-color: var(--color-action-primary-hover);
+/* ─── Disabled state ─────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-radio.superui-radio--disabled .superui-radio__input + .superui-radio__circle {
+  border-color: var(--color-border-disabled);
+  background-color: var(--color-background-disabled);
 }
 
-/* ─── Active (non-disabled) ──────────────────────────────────────────────────── */
-
-.arch-radio:not(.arch-radio--disabled):active .arch-radio__circle {
-  background-color: var(--color-action-primary-active);
+.superui-radio.superui-radio--disabled .superui-radio__circle::after {
+  background-color: var(--color-icon-disabled);
 }
 
-.arch-radio:not(.arch-radio--disabled).arch-radio--selected:active .arch-radio__circle {
-  background-color: var(--color-action-primary-active);
-}
+/* ─── Label ────────────────────────────────────────────────────────────────── */
 
-/* ─── Label — LabelMedium ────────────────────────────────────────────────────── */
-
-.arch-radio__label {
-  vertical-align: middle;
-  padding-inline-start: var(--spacing-8);
-  font-size: var(--typography-scale-label-medium-font-size);
-  line-height: var(--typography-scale-label-medium-line-height);
-  font-weight: var(--typography-weight-medium);
+.superui-radio__label {
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-weight: var(--typography-emphasis-medium);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
   color: var(--color-text-default);
 }
 
-.arch-radio--disabled .arch-radio__label {
-  color: var(--color-text-subtle);
+.superui-radio--disabled .superui-radio__label {
+  color: var(--color-text-disabled);
 }
 
 /* ─── Description ────────────────────────────────────────────────────────────── */
 
-.arch-radio__description {
+.superui-radio__description {
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
   color: var(--color-text-subtle);
   cursor: auto;
-  margin-inline-start: var(--spacing-28);
-  max-width: var(--spacing-96);
+  margin-inline-start: calc(var(--radio-size) + var(--radio-gap));
 }
 
-.arch-radio-group--horizontal .arch-radio__description {
+.superui-radio-group--horizontal .superui-radio__description {
   margin-inline-start: 0;
-  margin-inline-end: var(--spacing-6);
+  margin-inline-end: var(--spacing-component-small);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, so the dot is drawn in the text color. */
+
+@media (forced-colors: active) {
+  /* Also inside something that keeps its own colors, such as a chosen row. */
+  .superui-radio__circle {
+    forced-color-adjust: auto;
+    color: CanvasText;
+  }
+
+  .superui-radio .superui-radio__circle.superui-radio__circle::after {
+    forced-color-adjust: preserve-parent-color;
+    color: inherit;
+    background-color: currentColor;
+  }
+
+  /* Disabled takes the system's gray. */
+  .superui-radio.superui-radio--disabled .superui-radio__input + .superui-radio__circle {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .superui-radio--disabled .superui-radio__label {
+    color: GrayText;
+  }
 }

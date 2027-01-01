@@ -1,4 +1,8 @@
 import React, { forwardRef, useRef, useCallback } from 'react';
+import { UploadIcon } from '@superuikit/icons/UploadIcon';
+import { Button } from '../Button';
+import { useWords } from '../Locale/useWords';
+import { FILE_UPLOADER_BASIC_WORDS } from './FileUploaderBasic.labels';
 import './FileUploaderBasic.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
@@ -14,18 +18,6 @@ export interface FileUploaderBasicProps {
   children?: React.ReactNode;
   /** Additional CSS class names applied to the root wrapper element. */
   className?: string;
-}
-
-/* ─── Icon ───────────────────────────────────────────────────────────────────── */
-
-function UploadIcon() {
-  return (
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-      <polyline points="17 8 12 3 7 8" />
-      <line x1="12" y1="3" x2="12" y2="15" />
-    </svg>
-  );
 }
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -50,15 +42,16 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
     accept,
     onChange,
     disabled = false,
-    children = 'Upload file',
+    children,
     className,
     ...rest
   },
   ref
 ) {
+  const { upload } = useWords('fileUploaderBasic', FILE_UPLOADER_BASIC_WORDS);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const wrapperClasses = ['arch-file-uploader-basic', className]
+  const wrapperClasses = ['superui-file-uploader-basic', className]
     .filter(Boolean)
     .join(' ');
 
@@ -85,25 +78,22 @@ const FileUploaderBasic = forwardRef<HTMLDivElement, FileUploaderBasicProps>(fun
       <input
         ref={inputRef}
         type="file"
-        className="arch-file-uploader-basic__input"
+        className="superui-file-uploader-basic__input"
         accept={accept}
         disabled={disabled}
         onChange={handleChange}
         tabIndex={-1}
         aria-hidden="true"
       />
-      <button
-        type="button"
-        className="arch-file-uploader-basic__button"
+      <Button
+        kind="secondary"
+        startEnhancer={<UploadIcon />}
+        className="superui-file-uploader-basic__button"
         disabled={disabled}
-        aria-disabled={disabled || undefined}
         onClick={handleClick}
       >
-        <span className="arch-file-uploader-basic__icon">
-          <UploadIcon />
-        </span>
-        {children}
-      </button>
+        {children === undefined ? upload : children}
+      </Button>
     </div>
   );
 });

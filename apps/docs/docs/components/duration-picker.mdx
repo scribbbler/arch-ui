@@ -1,0 +1,349 @@
+---
+sidebar_label: Duration picker
+title: "Duration picker"
+description: "A duration picker is a field for how long something takes, such as 1 hour and 30 minutes."
+keywords: [length of time, time span, hours and minutes, duration input]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { InFrench, LengthStates, LogTime, Meeting, Trip } from '@site/src/samples/duration-picker';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isNarrow>
+  <Meeting />
+</Sample>
+
+**Common alternative names**
+
+Duration input, length of time, time span, hours and minutes
+
+## Anatomy
+
+A label, and one box with a number field for each unit. The name of the unit stands after each number.
+
+## Usage
+
+People fill in hours and minutes in one field. If they type 90 minutes, it becomes 1 hour and 30 minutes.
+
+### When to use
+
+- You ask how long something takes: a meeting, a trip, a break.
+
+### When to use something else
+
+| Need | Use |
+|-----------|-----|
+| People choose a time of day | [Time picker](/components/time-picker) |
+| People choose when something ends | [Time picker](/components/time-picker), which can show the length too |
+| There are only a few lengths | [Radio](/components/radio) or [segmented control](/components/segmented-control) |
+| Most lengths are close to where you start | [Stepper](/components/stepper) |
+
+## Behavior
+
+### States
+
+<LengthStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A plain box with a thin outline. An empty number is a gray 0. |
+| **Hover** | The box stays the same. Only the mouse pointer changes. |
+| **Focus** | A blue ring outside the box. The number with focus has a soft gray background. |
+| **Typing** | A thick outline. |
+| **Error** | A red outline, with a warning icon and words below. |
+| **Success** | A green outline and a check mark. |
+| **Read-only** | A gray box. People can read the length, but not change it. |
+| **Disabled** | A gray box with gray text. Say why nearby. |
+
+### Loading
+
+A spinner in the box shows that it is busy. While the page around it still loads, a gray shape can hold its place.
+
+### Width
+
+The box is as wide as the space it is in. Each number is as wide as what people type.
+
+### Wrapping and truncation
+
+Nothing is cut off. If there are too many units for one line, the last ones go below, and the box gets taller.
+
+### Touch targets
+
+Use the medium size or larger on phones. The small size is for busy screens used with a mouse.
+
+### Units
+
+A trip takes days and hours. A break takes only minutes. Leave out what nobody needs.
+
+<Sample isNarrow>
+  <Trip />
+</Sample>
+
+### Language
+
+The names of the units follow the language of your page. You can also choose one.
+
+<Sample isNarrow>
+  <InFrench />
+</Sample>
+
+## Best practices
+
+- **Offer useful steps.** If you plan in half days, offer half days.
+
+## Accessibility
+
+- **Give it a label people can see.** Hours and minutes already have names of their own.
+- **The up and down arrows** change the length, so nobody has to type.
+- **Errors use words.** Screen readers hear them too.
+
+## Examples
+
+Someone writes down how long a task took. The button shows the result.
+
+### Narrow
+
+<Sample isPhone>
+  <LogTime isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <LogTime />
+</Sample>
+
+## Related components
+
+- [Time picker](/components/time-picker): a field for a time
+- [Date picker](/components/date-picker): a field for a date
+- [Stepper](/components/stepper): a number people raise or lower
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+The box gets taller when its units need two lines.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Between a number and its unit': '.superui-duration-picker__part',
+  }}
+  columns={{
+    Space: 'column-gap',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Gray background of a number': '.superui-duration-picker__input',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+| **Focus ring** | At once |
+
+## Type and color
+
+The names of the units are lighter than the numbers.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Number: '.superui-duration-picker__box',
+    Unit: '.superui-duration-picker__unit',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-duration-picker .superui-duration-picker__box',
+    Error: '.superui-duration-picker--invalid .superui-duration-picker__box',
+    Success: '.superui-duration-picker--positive .superui-duration-picker__box',
+    'Read-only': '.superui-duration-picker--readonly .superui-duration-picker__box',
+    Disabled: '.superui-duration-picker.superui-duration-picker--disabled .superui-duration-picker__box',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Outline: 'border-color',
+  }}
+/>
+
+The ring and the thick outline are the same as in an [input](/components/input).
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, then the unit of each number, such as "hours" |
+| **Role** | A group with a number field for each unit |
+| **Value** | The number |
+| **Description** | The hint below the field, or the error |
+| **Error** | It is read aloud when it appears |
+| **Loading** | "Loading", at the end of the description |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Labels
+
+Ask the question people can answer, like "How long is your meeting?"
+
+| Instead of | Write |
+|------------|-------|
+| Duration | How long is your meeting? |
+
+## Error messages
+
+In an error, say the shortest or the longest length.
+
+| Instead of | Write |
+|------------|-------|
+| Value out of range | Choose 30 min or more |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `number \| null` | | Minutes, kept by your app |
+| `defaultValue` | `number \| null` | `null` | Minutes at the start |
+| `onChange` | `(minutes: number \| null) => void` | | When people leave the field, press Enter or use the arrows |
+| `units` | `('days' \| 'hours' \| 'minutes')[]` | `['hours', 'minutes']` | |
+| `min`, `max` | `number` | `0`, `Infinity` | In minutes |
+| `step` | `number` | `5` | What the arrows add to the minutes. People can type the rest. |
+| `locale` | `string` | `lang` of the page | The language of the units |
+| `clearable` | `boolean` | `false` | A button that empties the field |
+| `size` | `'small' \| 'medium' \| 'large'` | `'medium'` | 36, 48 or 56px high |
+| `name` | `string` | | Sends the minutes with the form |
+| `disabled`, `readOnly`, `required`, `positive` | `boolean` | From `FormControl` | |
+| `complete`, `incomplete`, `loading`, `preloading` | `boolean` | `false` | As in [Input](/components/input) |
+| `labels` | `Partial<DurationPickerLabels>` | | `clear`, `tooShort`, `tooLong`, `notANumber`, `loading`, `units` |
+| `id` | `string` | From `FormControl` | On the first number |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the root `div` |
+
+Other HTML attributes go to the root element.
+
+### formatDuration
+
+`formatDuration(90)` gives `'1 hr 30 min'`. It takes `{ locale, units }` as a second argument, and leaves out parts that are zero.
+
+## Basic usage
+
+A field with limits. The text below it says the length in words.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { DurationPicker, FormControl, FormHelperText, FormLabel, formatDuration } from '@superuikit/components';
+
+export function MeetingLength() {
+  const [minutes, setMinutes] = useState<number | null>(90);
+
+  return (
+    <FormControl id="length">
+      <FormLabel>How long is your meeting?</FormLabel>
+      <DurationPicker value={minutes} onChange={setMinutes} min={30} max={480} step={15} />
+      <FormHelperText>{minutes === null ? '30 minutes to 8 hours' : `Your meeting takes ${formatDuration(minutes)}.`}</FormHelperText>
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Always give it whole minutes, or `null` when it is empty. 0 is a length too.
+- Use a `name` to send the minutes with a form, such as `90`.
+- Set `min={1}` if 0 makes no sense.
+- Set `locale` for `formatDuration` too, when the page isn't in English. The units follow the `lang` of the page.
+- Use `durationPicker` in the `locale` of `AppProvider` to translate the other words, or `labels` for one field.
+
+## Variants
+
+### Days and hours
+
+```tsx
+<DurationPicker aria-label="Length of the trip" units={['days', 'hours']} defaultValue={3000} />
+```
+
+### Only minutes
+
+```tsx
+<DurationPicker aria-label="Length of the break" units={['minutes']} defaultValue={15} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Goes to the next number |
+| Colon or `Space` | Also goes to the next number, as in 1:30 |
+| `Up arrow`, `Down arrow` | A longer or shorter length, within the limits |
+| `Enter` | Takes what was typed |
+| `Escape` | Goes back to the last length |
+
+## Accessibility implementation
+
+- The field is a `group`, and each number is a `spinbutton`, such as "hours".
+- An error is announced, and describes every number.
+- A length that is wrong keeps its text, so people can put it right. `Enter` then doesn't send the form.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- **Units:** it has no seconds, weeks or months.
+- **Parts:** the smallest part takes what is left. With `units={['hours']}`, 90 minutes show as 1.5.
+- **Short words:** they come from the browser. In some languages they are one letter. Set `labels.units` for others.
+- **Touch screens:** `small` is 36px tall, under the 44px target. Use `medium` or `large` there.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

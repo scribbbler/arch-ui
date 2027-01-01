@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
 import { Combobox } from './Combobox';
+import { createStyleResolver } from '../test-utils/cascade';
 
 const defaultOptions = [
   { id: 'us', label: 'United States' },
@@ -43,9 +44,9 @@ describe('Combobox — rendering', () => {
 
   it('applies size class', () => {
     const { container } = render(
-      <Combobox options={defaultOptions} size="compact" />
+      <Combobox options={defaultOptions} size="small" />
     );
-    expect(container.firstChild).toHaveClass('arch-combobox--compact');
+    expect(container.firstChild).toHaveClass('superui-combobox--small');
   });
 
   it('forwards a ref to the root element', () => {
@@ -66,12 +67,12 @@ describe('Combobox — states', () => {
 
   it('applies error class to control when error is true', () => {
     const { container } = render(<Combobox options={defaultOptions} error />);
-    expect(container.querySelector('.arch-combobox__control--error')).toBeInTheDocument();
+    expect(container.querySelector('.superui-combobox__control--error')).toBeInTheDocument();
   });
 
   it('applies positive class to control when positive is true', () => {
     const { container } = render(<Combobox options={defaultOptions} positive />);
-    expect(container.querySelector('.arch-combobox__control--positive')).toBeInTheDocument();
+    expect(container.querySelector('.superui-combobox__control--positive')).toBeInTheDocument();
   });
 });
 
@@ -117,5 +118,45 @@ describe('Combobox — accessibility', () => {
     const { container } = render(<Combobox options={defaultOptions} />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── List in the portal ─────────────────────────────────────────────────────── */
+
+describe('Combobox — list', () => {
+  it.each([
+    ['xsmall', 'var(--spacing-component-xsmall)', 'var(--size-control-xsmall)'],
+    ['small', 'var(--spacing-component-small)', 'var(--size-control-small)'],
+    ['medium', 'var(--spacing-component-medium)', 'var(--size-control-medium)'],
+    ['large', 'var(--spacing-component-large)', 'var(--size-control-large)'],
+  ] as const)('gives %s options their padding and height', async (size, padding, height) => {
+    render(<Combobox options={defaultOptions} size={size} />);
+    await userEvent.click(screen.getByRole('combobox'));
+    const getStyle = createStyleResolver(['Combobox/Combobox.css']);
+    const option = screen.getAllByRole('option')[0];
+    expect(getStyle(option, 'padding-block')).toBe(padding);
+    expect(getStyle(option, 'padding-inline')).toBe('var(--spacing-field-padding-x)');
+    expect(getStyle(option, 'min-block-size')).toBe(height);
+  });
+
+  it('moves the list down when chosen options make the control taller', async () => {
+    const user = userEvent.setup();
+    /* Each tag adds a 40px line to a 48px control. */
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (
+      this: HTMLElement
+    ) {
+      const tags = this.textContent?.includes('Canada') ? 1 : 0;
+      return new DOMRect(0, 0, 300, 48 + tags * 40);
+    });
+    function Field() {
+      const [value, setValue] = React.useState<string | string[]>([]);
+      return <Combobox options={defaultOptions} multi value={value} onChange={setValue} />;
+    }
+    render(<Field />);
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('listbox')).toHaveStyle({ top: '48px' });
+    await user.click(screen.getByRole('option', { name: 'Canada' }));
+    expect(screen.getByRole('listbox')).toHaveStyle({ top: '88px' });
+    vi.restoreAllMocks();
   });
 });

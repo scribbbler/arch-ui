@@ -1,20 +1,20 @@
 {
-  "name": "@arch-ui/mcp-server",
+  "name": "@superuikit/mcp-server",
   "version": "0.0.0",
-  "description": "MCP server for agent consumption of the Arch Design System",
+  "description": "MCP server for agent consumption of the Super UI Design System",
   "type": "module",
   "main": "src/index.ts",
   "bin": {
-    "arch-mcp-server": "./src/index.ts"
+    "superui-mcp-server": "./src/index.ts"
   },
   "scripts": {
     "start": "npx tsx src/index.ts",
     "build": "echo 'TODO: build'",
     "dev": "npx tsx --watch src/index.ts",
-    "test": "echo 'No tests yet'",
+    "test": "vitest run",
     "lint": "echo 'No lint yet'"
   },
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^4.3.6"

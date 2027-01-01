@@ -1,0 +1,163 @@
+---
+sidebar_label: Border
+title: "Border"
+description: "A line shows where something ends, what people can use and where the keyboard is."
+instead: "Splitting a list or a page in two? Use a [divider](/components/divider)."
+keywords: [line, outline, stroke, divider, focus ring, separator]
+eyebrow: "Styles"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Fields, Line, Lines } from '@site/src/samples/border';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Lines />
+
+**Common alternative names**
+
+Outline, stroke, line, edge
+
+## Usage
+
+Lines are quiet helpers. Try more space first, and add a line only if things still run together.
+
+### States
+
+<Fields />
+
+Click in a field, and its line turns thicker and stronger. Reach it with the Tab key, and a blue ring appears around it. An error turns the line red and adds words.
+
+### Borders and shadows
+
+A line suits things that lie on the page. A [shadow](/foundations/elevation) suits things that float above it.
+
+## Types
+
+<div className="docs-variants">
+
+| Type | Line | When to use |
+|------|------|-------------|
+| **Default** | <Line /> | Something needs an edge, like a card. Not sure which to pick? Start here. |
+| **Strong** | <Line kind="strong" /> | Something is chosen, or people are typing in it |
+| **Focus** | <Line kind="focus" /> | You don't choose this one. It appears when people use the keyboard. |
+
+</div>
+
+## Best practices
+
+- **Let space do its work too.** Lines are faint on purpose, and some people don't see them.
+
+## Accessibility
+
+- Never remove the blue ring. People without a mouse have no other way to see where they are.
+- A red line is not enough. Always say what is wrong.
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+A line needs one width and one color.
+
+### Widths
+
+<TokenTable
+  tokens={{
+    'border-width-default': 'Edges of things',
+    'border-width-divider': 'Dividers',
+    'border-width-control': 'Fields and controls',
+    'border-width-strong': 'Chosen things, and a field people type in',
+    'border-width-focus': 'The ring for the keyboard',
+  }}
+/>
+
+### Colors
+
+<TokenTable
+  tokens={{
+    'color-border-default': 'Edges of things',
+    'color-border-subtle': 'A softer edge',
+    'color-border-strong': 'An edge people need to see',
+    'color-border-control': 'The edge of a checkbox or radio',
+    'color-border-selected': 'A chosen thing',
+    'color-border-raised': 'A chosen part on gray, such as a segment',
+    'color-border-focus': 'The ring for the keyboard',
+    'color-border-danger': 'An error',
+    'color-border-warning': 'A warning',
+    'color-border-success': 'Something that worked',
+    'color-field-border': 'A field at rest',
+    'color-field-border-typing': 'A field people type in',
+  }}
+/>
+
+### Contrast
+
+This is the contrast with the page, `color-background-default`.
+
+<ContrastTable
+  on="color-background-default"
+  tokens={{
+    'color-border-focus': 3,
+    'color-border-selected': 3,
+    'color-border-control': 3,
+    'color-border-strong': 3,
+  }}
+/>
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Basic usage
+
+```css
+.file-row {
+  border-block-end: var(--border-width-default) solid var(--color-border-default);
+}
+
+.file-row a:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+```
+
+### Rules
+
+- Always combine a width and a color token. The strong line is `border-width-strong` with `color-border-selected`.
+- Use `outline` for the focus ring, never `border`. The page then doesn't move.
+- Use `:focus-visible`, so a mouse click doesn't show the ring.
+- Never write `outline: none` without another sign.
+- Use `border-block-end` and `border-inline-start`, not bottom and left. They follow the reading direction.
+
+## Accessibility implementation
+
+- The focus ring is 2px wide with a gap of 2px.
+- In high contrast mode, the browser uses its own line colors.
+
+## Known limits
+
+- `Box` draws a thin line on all four sides. For one side, or a thicker line, write CSS.
+- `color-border-default` has 1.4:1 contrast in light and 2:1 in dark. `color-field-border` has 1.7:1 and 2.8:1. Both are below 3:1. Use `color-border-control`, with 6.4:1 and 7.8:1, for a line people need to see.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="border-width-, color-border-, color-field-border" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
+
+</TabItem>
+</Tabs>

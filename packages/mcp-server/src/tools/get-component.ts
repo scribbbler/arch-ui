@@ -1,4 +1,4 @@
-import { getComponents, levenshtein } from '../data.js';
+import { getComponents, getParts, levenshtein, type ComponentManifest } from '../data.js';
 
 export const definition = {
   name: 'get_component',
@@ -35,12 +35,13 @@ export function handler({ name }: { name: string }): object {
   };
 }
 
-function generateExample(manifest: { name: string; props?: Record<string, { type: string; default?: string; description: string }> }): string {
-  const { name, props } = manifest;
+function generateExample(manifest: ComponentManifest): string {
+  const { name } = manifest;
+  const props = getParts(manifest)[name];
 
   const requiredProps = props
     ? Object.entries(props)
-        .filter(([, p]) => !p.default && p.type !== 'ReactNode')
+        .filter(([propName, p]) => p.required && propName !== 'children')
         .map(([propName, p]) => {
           if (p.type.includes('string')) return `${propName}="example"`;
           if (p.type.includes('number')) return `${propName}={1}`;

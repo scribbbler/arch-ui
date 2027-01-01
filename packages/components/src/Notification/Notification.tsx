@@ -1,6 +1,12 @@
 import React, { forwardRef } from 'react';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
+import { ErrorIcon } from '@superuikit/icons/ErrorIcon';
+import { InfoIcon } from '@superuikit/icons/InfoIcon';
+import { WarningIcon } from '@superuikit/icons/WarningIcon';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { useWords } from '../Locale/useWords';
+import { NOTIFICATION_WORDS } from './Notification.labels';
 import './Notification.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -24,57 +30,11 @@ export interface NotificationProps {
 
 /* ─── Default icons ──────────────────────────────────────────────────────────── */
 
-function InfoIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M8 7v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="8" cy="5" r="0.75" fill="currentColor" />
-    </svg>
-  );
-}
-
-function SuccessIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5 8.5l2 2 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function WarningIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M8 2L14.5 13.5H1.5L8 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M8 6.5v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="8" cy="11" r="0.75" fill="currentColor" />
-    </svg>
-  );
-}
-
-function ErrorIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="8" cy="8" r="7" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M10 6L6 10M6 6l4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M11 3L3 11M3 3l8 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
 const defaultIcons: Record<NotificationVariant, React.ReactNode> = {
-  info: <InfoIcon />,
-  success: <SuccessIcon />,
-  warning: <WarningIcon />,
-  error: <ErrorIcon />,
+  info: <InfoIcon filled className="superui-notification__status-icon" />,
+  success: <CheckCircleIcon filled className="superui-notification__status-icon" />,
+  warning: <WarningIcon filled className="superui-notification__status-icon" />,
+  error: <ErrorIcon filled className="superui-notification__status-icon" />,
 };
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
@@ -95,14 +55,14 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
   { variant = 'info', title, children, closeable = false, onClose, className },
   ref
 ) {
-  const locale = useLocale();
+  const words = useWords('notification', NOTIFICATION_WORDS);
   const showClose = closeable && onClose != null;
   const role =
     variant === 'error' || variant === 'warning' ? 'alert' : 'status';
 
   const classes = [
-    'arch-notification',
-    `arch-notification--${variant}`,
+    'superui-notification',
+    `superui-notification--${variant}`,
     className,
   ]
     .filter(Boolean)
@@ -110,24 +70,24 @@ const Notification = forwardRef<HTMLDivElement, NotificationProps>(function Noti
 
   return (
     <div ref={ref} role={role} className={classes}>
-      <span className="arch-notification__icon" aria-hidden="true">
+      <span className="superui-notification__icon" aria-hidden="true">
         {defaultIcons[variant]}
       </span>
-      <div className="arch-notification__body">
+      <div className="superui-notification__body">
         {title && (
-          <strong className="arch-notification__title">{title}</strong>
+          <strong className="superui-notification__title">{title}</strong>
         )}
         {children && (
-          <div className="arch-notification__content">{children}</div>
+          <div className="superui-notification__content">{children}</div>
         )}
       </div>
       {showClose && (
         <Button
           kind="tertiary"
-          size="compact"
+          size="small"
           shape="square"
-          className="arch-notification__close"
-          aria-label={locale.notification.close}
+          className="superui-notification__close"
+          aria-label={words.close}
           onClick={onClose}
           startEnhancer={<CloseIcon />}
         />

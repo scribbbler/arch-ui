@@ -12,7 +12,7 @@
       "LayoutHeader renders as a <header> element.",
       "LayoutFooter renders as a <footer> element.",
       "LayoutSidebar renders as a <aside> element.",
-      "LayoutContent renders as a <main> element.",
+      "LayoutContent renders as a <main> element. A page has one, so give a layout inside it as=\"div\".",
       "Ensure skip navigation is provided for keyboard users (use SkipNav)."
     ]
   },
@@ -20,6 +20,15 @@
     "children": {
       "type": "ReactNode",
       "description": "Layout sub-components: LayoutHeader, LayoutSidebar, LayoutContent, LayoutFooter."
+    },
+    "margins": {
+      "type": "'narrow' | 'fluid' | 'fixed'",
+      "default": "narrow",
+      "description": "The space on both sides. 'narrow' is always 16px. 'fluid' grows with the screen: 16, 24 and 40px. 'fixed' does too, and keeps the content in the middle, at most 1280px wide."
+    },
+    "stackBelow": {
+      "type": "'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'",
+      "description": "On screens narrower than this, the sidebar goes above the content."
     },
     "className": {
       "type": "string",
@@ -30,7 +39,7 @@
   "subcomponents": {
     "LayoutHeader": "Renders a <header> element for the top area of the page layout.",
     "LayoutSidebar": "Renders an <aside> element for the side navigation area.",
-    "LayoutContent": "Renders a <main> element for the primary content area.",
+    "LayoutContent": "Renders a <main> element for the primary content area. Prop: as ('main' | 'div' | 'section' | 'article').",
     "LayoutFooter": "Renders a <footer> element for the bottom area of the page layout."
   },
   "usage": {
@@ -38,7 +47,8 @@
       "Use Layout as the outermost structural wrapper for application pages.",
       "Use LayoutContent for the primary scrollable content region.",
       "Use LayoutSidebar for persistent navigation or secondary content.",
-      "Pair with SkipNav so keyboard users can bypass navigation."
+      "Pair with SkipNav so keyboard users can bypass navigation.",
+      "Set stackBelow when there is a sidebar, so the page fits on a phone."
     ],
     "dont": [
       "Do not nest Layout inside another Layout.",
@@ -47,10 +57,15 @@
     ]
   },
   "tokens": [
+    "border-width-default",
     "color-background-default",
     "color-background-muted",
     "color-border-subtle",
-    "spacing-16",
-    "spacing-8"
+    "layout-content-width",
+    "layout-margin-large",
+    "layout-margin-medium",
+    "layout-margin-small",
+    "spacing-component-small",
+    "spacing-layout-page-gutter"
   ]
 }

@@ -1,9 +1,9 @@
-/* CheckboxGroup — arch-ui component styles
+/* CheckboxGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Fieldset reset ─────────────────────────────────────────────────────────── */
 
-.arch-checkbox-group {
+.superui-checkbox-group {
   border: none;
   padding: 0;
   margin: 0;
@@ -12,11 +12,11 @@
 
 /* ─── Legend ─────────────────────────────────────────────────────────────────── */
 
-.arch-checkbox-group__legend {
+.superui-checkbox-group__legend {
   padding: 0;
-  margin-block-end: var(--spacing-component-sm);
+  margin-block-end: var(--spacing-component-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
-  font-weight: var(--typography-weight-medium);
+  font-weight: var(--typography-emphasis-medium);
   color: var(--color-text-default);
   float: none;
   /* Prevent legend from causing fieldset layout issues */
@@ -24,17 +24,60 @@
   inline-size: 100%;
 }
 
-/* ─── Items container ────────────────────────────────────────────────────────── */
-
-.arch-checkbox-group__items {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-component-sm);
+.superui-checkbox-group__legend[data-required="true"]::after {
+  content: " *";
+  color: var(--color-text-danger);
 }
 
-.arch-checkbox-group__items--horizontal {
+/* Over a List, in line with the text of its rows. */
+.superui-checkbox-group:has(.superui-list) > .superui-checkbox-group__legend {
+  padding-inline-start: var(--spacing-cell-padding-x);
+}
+
+/* ─── Items container ────────────────────────────────────────────────────────── */
+
+.superui-checkbox-group__items {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-component-medium);
+}
+
+.superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2) {
+  /* Keeps the area below behind the label, so a link in the label still works. */
+  isolation: isolate;
+}
+
+/* Half of the space above and below belongs to each choice, so there is no gap where a
+   press does nothing. It never covers the next choice, or what is around the group. */
+.superui-checkbox-group__items:not(.superui-checkbox-group__items--horizontal) > :is(.superui-checkbox, .superui-checkbox-v2)::before {
+  content: '';
+  position: absolute;
+  z-index: var(--z-semantic-behind);
+  inset: calc(var(--spacing-component-medium) / -2) 0;
+}
+
+.superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2):first-child::before {
+  inset-block-start: 0;
+}
+
+.superui-checkbox-group__items > :is(.superui-checkbox, .superui-checkbox-v2):last-child::before {
+  inset-block-end: 0;
+}
+
+.superui-checkbox-group__items--horizontal {
   flex-direction: row;
   flex-wrap: wrap;
-  gap: var(--spacing-component-md);
+  gap: var(--spacing-component-medium) var(--spacing-component-large);
   align-items: center;
+}
+
+/* ─── Select all ─────────────────────────────────────────────────────────────── */
+/* The others start below its label, so it looks like their parent. */
+
+.superui-checkbox-group__all {
+  margin-block-end: var(--spacing-component-medium);
+}
+
+.superui-checkbox-group__items--below {
+  padding-inline-start: calc(var(--checkbox-size) + var(--checkbox-gap));
 }

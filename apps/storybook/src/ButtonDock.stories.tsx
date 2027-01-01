@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { ButtonDock, Button, Link } from '@arch-ui/components';
+import { ButtonDock, Button, Link } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/ButtonDock',
@@ -83,4 +83,36 @@ export const Sticky: Story = {
       </div>
     </div>
   ),
+};
+
+/** The dock leaves room for itself, so the last line of the page can always be read. */
+export const AtTheEndOfAPage: Story = {
+  args: { position: 'sticky' },
+  render: (args) => (
+    <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column' }}>
+      <div style={{ flex: 1, padding: 'var(--spacing-component-large)' }}>
+        {Array.from({ length: 30 }, (_, index) => <p key={index}>Order {index + 1}</p>)}
+        <p>This is the last line of the page.</p>
+      </div>
+      <ButtonDock {...args} primaryAction={<Button>Place order</Button>} />
+    </div>
+  ),
+};
+
+export const WithNote: Story = {
+  args: {
+    position: 'sticky',
+    note: 'You can cancel for free until Friday.',
+    primaryAction: <Button fullWidth>Place order</Button>,
+    secondaryAction: <Button kind="secondary" fullWidth>Save for later</Button>,
+  },
+};
+
+export const FourActions: Story = {
+  args: {
+    position: 'sticky',
+    primaryAction: <Button>Send invoice</Button>,
+    secondaryAction: <Button kind="secondary">Save</Button>,
+    moreActions: [<Button key="print" kind="secondary">Print the label</Button>, <Button key="share" kind="secondary">Share</Button>],
+  },
 };

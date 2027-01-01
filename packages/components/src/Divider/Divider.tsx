@@ -8,6 +8,13 @@ export type DividerOrientation = 'horizontal' | 'vertical';
 export interface DividerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'label'> {
   /** Orientation of the separator. Defaults to 'horizontal'. */
   orientation?: DividerOrientation;
+  /** 'thin' (1px) between rows, 'thick' (4px) between big parts of a page. Defaults to 'thin'. */
+  weight?: 'thin' | 'thick';
+  /**
+   * Hides the line from screen readers. Use it when headings or space already show where a new
+   * part starts. A `label` is still read, as text. Defaults to false.
+   */
+  isDecorative?: boolean;
   /**
    * Optional label centred along the divider.
    * Only renders when orientation is 'horizontal'.
@@ -33,6 +40,8 @@ export interface DividerProps extends Omit<React.HTMLAttributes<HTMLElement>, 'l
 const Divider = forwardRef<HTMLElement, DividerProps>(function Divider(
   {
     orientation = 'horizontal',
+    weight = 'thin',
+    isDecorative = false,
     label,
     className,
     ...rest
@@ -43,9 +52,10 @@ const Divider = forwardRef<HTMLElement, DividerProps>(function Divider(
 
   if (hasLabel) {
     const classes = [
-      'arch-divider',
-      'arch-divider--horizontal',
-      'arch-divider--with-label',
+      'superui-divider',
+      'superui-divider--horizontal',
+      'superui-divider--with-label',
+      weight === 'thick' && 'superui-divider--module',
       className,
     ]
       .filter(Boolean)
@@ -55,20 +65,21 @@ const Divider = forwardRef<HTMLElement, DividerProps>(function Divider(
       <div
         ref={ref as any}
         className={classes}
-        role="separator"
-        aria-orientation="horizontal"
+        role={isDecorative ? undefined : 'separator'}
+        aria-orientation={isDecorative ? undefined : 'horizontal'}
         {...rest}
       >
-        <span className="arch-divider__line" aria-hidden="true" />
-        <span className="arch-divider__label">{label}</span>
-        <span className="arch-divider__line" aria-hidden="true" />
+        <span className="superui-divider__line" aria-hidden="true" />
+        <span className="superui-divider__label">{label}</span>
+        <span className="superui-divider__line" aria-hidden="true" />
       </div>
     );
   }
 
   const classes = [
-    'arch-divider',
-    `arch-divider--${orientation}`,
+    'superui-divider',
+    `superui-divider--${orientation}`,
+    weight === 'thick' && 'superui-divider--module',
     className,
   ]
     .filter(Boolean)
@@ -78,8 +89,8 @@ const Divider = forwardRef<HTMLElement, DividerProps>(function Divider(
     <hr
       ref={ref as any}
       className={classes}
-      role="separator"
-      aria-orientation={orientation}
+      role={isDecorative ? 'presentation' : 'separator'}
+      aria-orientation={isDecorative ? undefined : orientation}
       {...rest}
     />
   );

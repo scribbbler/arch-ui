@@ -1,0 +1,55 @@
+/* The do and don't pairs on the page of Icons. */
+
+/* The mistake: icons from three places. One is thin, one is thick, and one is in colors. */
+.docs-icons-mixed {
+  display: block;
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+  fill: none;
+  stroke: currentColor;
+}
+
+.docs-icons-mixed--thin {
+  stroke-width: 0.75;
+}
+
+.docs-icons-mixed--thick {
+  stroke-width: 4;
+}
+
+.docs-icons-mixed--colors {
+  stroke: none;
+}
+
+.docs-icons-mixed__blue {
+  fill: var(--color-blue-400);
+}
+
+.docs-icons-mixed__yellow {
+  fill: var(--color-yellow-300);
+}
+
+.docs-icons-mixed__red {
+  fill: var(--color-red-500);
+}
+
+/* The dark end of our photo, with something in the middle of it. */
+.docs-icons-photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  block-size: var(--size-column-small);
+  border-radius: var(--radius-component-medium);
+  color: var(--color-black);
+}
+
+.docs-icons-photo > img {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  z-index: var(--z-semantic-behind);
+  inline-size: 200%;
+  max-inline-size: none;
+}

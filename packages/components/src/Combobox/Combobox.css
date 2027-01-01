@@ -1,322 +1,509 @@
-/* Combobox — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web combobox/styled-components visual design.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+/* Combobox — Super UI component styles
+   The box looks the same as Input, and holds the tags, the text and the icons. */
 
-/* ─── Root container ─────────────────────────────────────────────────────────── */
+/* ─── Root ──────────────────────────────────────────────────────────────────────── */
 
-.arch-combobox {
+.superui-combobox {
   position: relative;
   display: inline-flex;
   flex-direction: column;
   width: 100%;
 }
 
-/* ─── Control (input area) ───────────────────────────────────────────────────── */
+/* ─── Box ───────────────────────────────────────────────────────────────────────── */
 
-.arch-combobox__control {
+.superui-combobox__control {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
+  padding-inline: var(--spacing-field-padding-x);
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-field-bg);
   cursor: pointer;
   outline: none;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-/* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
-
-.arch-combobox__control:hover:not(.arch-combobox__control--disabled):not(.arch-combobox__control--focused) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
+.superui-combobox__control--positive {
+  border-color: var(--color-field-border-success);
 }
 
-/* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
-
-.arch-combobox__control:active:not(.arch-combobox__control--disabled):not(.arch-combobox__control--focused) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
+.superui-combobox__control--error {
+  border-color: var(--color-field-border-danger);
 }
 
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
-
-.arch-combobox__control--focused {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
+/* One line, however narrow the field is. Only chosen options go on to a new line. */
+.superui-combobox__control:not(:has(> .superui-tag)) {
+  flex-wrap: nowrap;
 }
 
-/* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
-
-.arch-combobox__control--error {
-  border-color: var(--color-border-danger);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
+.superui-combobox__control:not(:has(> .superui-tag)) > .superui-combobox__input {
+  min-inline-size: 0;
 }
 
-.arch-combobox__control--error.arch-combobox__control--focused {
-  border-color: var(--color-border-danger);
+/* Room between the chosen options. */
+.superui-combobox__control:has(> .superui-tag) {
+  gap: var(--spacing-control-gap);
 }
 
-/* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
+/* ─── Focus ─────────────────────────────────────────────────────────────────────── */
 
-.arch-combobox__control--positive {
-  border-color: var(--color-border-success);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
+/* useFieldFocus sets data-typing on the input. Reached with Tab, the box keeps its own
+   outline and gets the same ring as a button. */
+
+.superui-combobox__control:has(.superui-combobox__input:focus:not([data-typing])) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.arch-combobox__control--positive.arch-combobox__control--focused {
-  border-color: var(--color-border-success);
+/* Clicked into, typing, or the list is open: a thick outline over the thin one, so
+   nothing moves. Without a search field there is no typing, only an open list. */
+.superui-combobox__control:has(.superui-combobox__input[data-typing]:focus:not(:read-only)),
+.superui-combobox__control.superui-combobox__control--open.superui-combobox__control--open {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
 }
 
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
-
-.arch-combobox__control--disabled {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
+.superui-combobox__control--positive:has(.superui-combobox__input[data-typing]:focus:not(:read-only)),
+.superui-combobox__control--positive.superui-combobox__control--open.superui-combobox__control--open {
+  outline-color: var(--color-field-border-success);
 }
 
-/* ─── Input ──────────────────────────────────────────────────────────────────── */
+.superui-combobox__control--error:has(.superui-combobox__input[data-typing]:focus:not(:read-only)),
+.superui-combobox__control--error.superui-combobox__control--open.superui-combobox__control--open {
+  outline-color: var(--color-field-border-danger);
+}
 
-.arch-combobox__input {
+/* ─── Text ──────────────────────────────────────────────────────────────────────── */
+
+.superui-combobox__input {
   flex: 1;
-  min-width: var(--spacing-48);
+  min-width: var(--size-slot-small);
   border: none;
   outline: none;
   background: transparent;
-  color: var(--color-text-default);
+  color: var(--color-field-text);
+  caret-color: var(--color-field-text);
   font-family: inherit;
   padding: 0;
   margin: 0;
+  text-overflow: ellipsis;
+  cursor: inherit;
 }
 
-.arch-combobox__input::placeholder {
-  color: var(--color-text-placeholder);
+.superui-combobox__input:not(:read-only) {
+  cursor: text;
 }
 
-.arch-combobox__input:disabled {
-  color: var(--color-text-disabled);
-  -webkit-text-fill-color: var(--color-text-disabled);
-  cursor: not-allowed;
+.superui-combobox__input::placeholder {
+  color: var(--color-field-placeholder);
+  opacity: 1;
 }
 
-/* ─── Icons area (clear + chevron) ───────────────────────────────────────────── */
+/* ─── Icons at the end ──────────────────────────────────────────────────────────── */
 
-.arch-combobox__icons {
+.superui-combobox__icons {
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap);
   margin-inline-start: auto;
+  /* As far from the edge as the arrow of a Select and the cross of an Input. */
+  margin-inline-end: calc(-1 * var(--border-width-control));
   flex-shrink: 0;
-  padding-inline-end: var(--spacing-12);
+  color: var(--color-field-icon);
 }
 
-.arch-combobox__clear-btn {
+.superui-combobox__icons svg,
+.superui-combobox__icons .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-combobox__trailing-icon {
+  display: inline-flex;
+}
+
+.superui-combobox--complete .superui-combobox__trailing-icon {
+  color: var(--color-icon-success);
+}
+
+.superui-combobox--incomplete .superui-combobox__trailing-icon {
+  color: var(--color-icon-danger);
+}
+
+.superui-combobox__clear-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   border: none;
-  background: transparent;
+  background-color: transparent;
   cursor: pointer;
-  padding: var(--spacing-2);
-  color: var(--color-text-default);
-  border-radius: var(--radius-component-sm);
+  padding: var(--spacing-inline-xsmall);
+  color: var(--color-field-icon);
+  border-radius: var(--radius-component-small);
 }
 
-.arch-combobox__clear-btn:hover {
-  color: var(--color-text-default);
+@media (hover: hover) {
+  .superui-combobox__clear-btn:hover {
+    background-color: var(--color-background-hover);
+  }
 }
 
-.arch-combobox__clear-btn:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-0);
+.superui-combobox__clear-btn:active {
+  background-color: var(--color-background-active);
 }
 
-.arch-combobox__chevron {
+.superui-combobox__clear-btn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: 0;
+}
+
+/* Points up while the list is open. */
+.superui-combobox__chevron {
   display: flex;
   align-items: center;
-  color: var(--color-text-default);
   pointer-events: none;
+  transition: rotate var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-combobox__chevron--disabled {
-  color: var(--color-text-disabled);
+.superui-combobox__control--open .superui-combobox__chevron {
+  rotate: 180deg;
 }
 
-/* ─── Dropdown (listbox) ─────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .superui-combobox__control,
+  .superui-combobox__chevron {
+    transition: none;
+  }
+}
 
-.arch-combobox__listbox {
+/* ─── Read-only ─────────────────────────────────────────────────────────────────── */
+
+.superui-combobox__control--readonly {
+  background-color: var(--color-field-bg-readonly);
+  cursor: default;
+}
+
+.superui-combobox__control--readonly:not(.superui-combobox__control--positive, .superui-combobox__control--error) {
+  border-color: var(--color-field-border-readonly);
+}
+
+/* ─── Disabled ──────────────────────────────────────────────────────────────────── */
+
+.superui-combobox__control.superui-combobox__control--disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  cursor: not-allowed;
+}
+
+.superui-combobox__input:disabled {
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+.superui-combobox__input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
+}
+
+.superui-combobox__control--disabled .superui-combobox__chevron {
+  color: var(--color-icon-disabled);
+}
+
+/* ─── List ──────────────────────────────────────────────────────────────────────── */
+
+/* The raised background keeps it apart from the page in dark too. */
+
+.superui-combobox__listbox {
   position: absolute;
-  z-index: var(--z-semantic-dropdown);
+  /* Without the top layer, the list is outside any dialog it opens from, so it needs
+     a higher layer. */
+  z-index: var(--z-semantic-popover);
   width: 100%;
   box-sizing: border-box;
-  max-height: var(--spacing-80);
+  max-block-size: var(--combobox-max-height);
   overflow-y: auto;
-  background-color: var(--color-background-default);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-shallow-above);
-  margin-block-start: var(--spacing-4);
-  padding-block: var(--spacing-0);
+  background-color: var(--color-surface-overlay);
+  /* Shows in dark only, where a shadow doesn't. */
+  border: var(--border-width-default) solid var(--combobox-border);
+  border-radius: var(--combobox-radius);
+  box-shadow: var(--shadow-component-large);
+  margin-block-start: var(--spacing-component-xsmall);
+  padding-block: var(--spacing-component-small);
+  padding-inline: 0;
   list-style: none;
   margin-inline: 0;
-  padding-inline: 0;
   outline: none;
 }
 
-/* ─── Option ─────────────────────────────────────────────────────────────────── */
-
-.arch-combobox__option {
+.superui-combobox__option {
+  box-sizing: border-box;
   display: flex;
   align-items: center;
-  cursor: default;
+  gap: var(--spacing-component-medium);
+  cursor: pointer;
   color: var(--color-text-default);
   font-family: inherit;
   list-style: none;
 }
 
-.arch-combobox__option--focused {
-  background-color: var(--color-background-muted);
+.superui-combobox__option--focused {
+  background-color: var(--color-background-active);
 }
 
-.arch-combobox__option:hover:not(.arch-combobox__option--focused) {
-  background-color: var(--color-background-subtle);
+/* The check alone says what is chosen, so a fill always means the pointer or the keys. */
+.superui-combobox__check {
+  flex-shrink: 0;
+  margin-inline-start: auto;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
-.arch-combobox__option--selected {
-  font-weight: var(--typography-weight-semibold);
+.superui-combobox__option--create {
+  color: var(--color-text-subtle);
 }
 
-.arch-combobox__option--disabled {
+.superui-combobox__option--disabled {
   color: var(--color-text-disabled);
   cursor: not-allowed;
 }
 
-.arch-combobox__option--create {
-  color: var(--color-text-subtle);
-}
+/* ─── Pictures, second lines and groups ─────────────────────────────────────────── */
 
-/* ─── Empty state ────────────────────────────────────────────────────────────── */
-
-.arch-combobox__empty {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-14);
-  color: var(--color-text-subtle);
-}
-
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
-   mini:    paddingBlock=4   paddingInline=16  font=ParagraphXSmall
-   compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
-   default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
-   large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
-   ──────────────────────────────────────────────────────────────────────────── */
-
-.arch-combobox--mini .arch-combobox__control {
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-28);
-}
-
-.arch-combobox--mini .arch-combobox__input {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-}
-
-.arch-combobox--mini .arch-combobox__option {
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-28);
-}
-
-.arch-combobox--compact .arch-combobox__control {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-36);
-}
-
-.arch-combobox--compact .arch-combobox__input {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
-}
-
-.arch-combobox--compact .arch-combobox__option {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-36);
-}
-
-.arch-combobox--default .arch-combobox__control {
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-48);
-}
-
-.arch-combobox--default .arch-combobox__input {
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-}
-
-.arch-combobox--default .arch-combobox__option {
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-48);
-}
-
-.arch-combobox--large .arch-combobox__control {
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-56);
-}
-
-.arch-combobox--large .arch-combobox__input {
-  font-size: var(--typography-scale-paragraph-large-font-size);
-  line-height: var(--typography-scale-paragraph-large-line-height);
-}
-
-.arch-combobox--large .arch-combobox__option {
-  font-size: var(--typography-scale-paragraph-large-font-size);
-  line-height: var(--typography-scale-paragraph-large-line-height);
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
-  min-block-size: var(--spacing-56);
-}
-
-/* ─── Trailing icon (field state) ───────────────────────────────────────────── */
-
-.arch-combobox__trailing-icon {
-  display: inline-flex;
+.superui-combobox__media {
+  display: flex;
   align-items: center;
   justify-content: center;
-  line-height: 1;
+  flex-shrink: 0;
+  color: var(--color-field-icon);
 }
 
-/* Complete — trailing icon color */
-.arch-combobox--complete .arch-combobox__trailing-icon {
-  color: var(--color-feedback-success-text);
+.superui-combobox__media > svg,
+.superui-combobox__media > img {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  border-radius: var(--radius-component-small);
+  object-fit: cover;
 }
 
-/* Incomplete — trailing icon color */
-.arch-combobox--incomplete .arch-combobox__trailing-icon {
-  color: var(--color-feedback-danger-text);
+.superui-combobox__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
-/* Loading — muted input text */
-.arch-combobox--loading .arch-combobox__input {
+.superui-combobox__description {
+  display: block;
+  margin-block-start: var(--spacing-inline-xsmall);
   color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-regular);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-combobox__option--disabled .superui-combobox__media,
+.superui-combobox__option--disabled .superui-combobox__description {
+  color: inherit;
+}
+
+.superui-combobox__group-options {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-combobox__group:not(:first-child) {
+  margin-block-start: var(--spacing-component-small);
+  border-block-start: var(--border-width-default) solid var(--color-border-divider);
+}
+
+.superui-combobox__group-name {
+  display: block;
+  padding-block: var(--spacing-component-medium) var(--spacing-component-xsmall);
+  padding-inline: var(--spacing-field-padding-x);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-label-small-font-size);
+  font-weight: var(--typography-scale-label-small-font-weight);
+  line-height: var(--typography-scale-label-small-line-height);
+}
+
+.superui-combobox__empty {
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-field-padding-x);
+  color: var(--color-text-subtle);
+}
+
+/* ─── Sizes ─────────────────────────────────────────────────────────────────────── */
+
+/* The list renders in a portal, so its options take their size from the list,
+   not from .superui-combobox--{size}. */
+
+.superui-combobox--xsmall .superui-combobox__control {
+  padding-block: var(--spacing-inline-xsmall);
+  min-block-size: var(--size-control-xsmall);
+}
+
+/* The part to press doesn't make the field higher. */
+.superui-combobox--xsmall .superui-combobox__clear-btn {
+  margin-block: calc(-1 * var(--spacing-inline-xsmall));
+}
+
+.superui-combobox--xsmall .superui-combobox__input {
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+}
+
+.superui-combobox__listbox--xsmall .superui-combobox__option {
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  padding-block: var(--spacing-component-xsmall);
+  padding-inline: var(--spacing-field-padding-x);
+  min-block-size: var(--size-control-xsmall);
+}
+
+.superui-combobox--small .superui-combobox__control {
+  padding-block: var(--spacing-component-xsmall);
+  min-block-size: var(--size-control-small);
+}
+
+.superui-combobox--small .superui-combobox__input {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-combobox__listbox--small .superui-combobox__option {
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-field-padding-x);
+  min-block-size: var(--size-control-small);
+}
+
+.superui-combobox--medium .superui-combobox__control {
+  padding-block: var(--spacing-component-small);
+  min-block-size: var(--size-control-medium);
+}
+
+.superui-combobox--medium .superui-combobox__input {
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.superui-combobox__listbox--medium .superui-combobox__option {
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+  padding-block: var(--spacing-component-medium);
+  padding-inline: var(--spacing-field-padding-x);
+  min-block-size: var(--size-control-medium);
+}
+
+.superui-combobox--large .superui-combobox__control {
+  padding-block: var(--spacing-component-medium);
+  min-block-size: var(--size-control-large);
+}
+
+.superui-combobox--large .superui-combobox__input {
+  font-size: var(--typography-scale-paragraph-large-font-size);
+  line-height: var(--typography-scale-paragraph-large-line-height);
+}
+
+.superui-combobox__listbox--large .superui-combobox__option {
+  font-size: var(--typography-scale-paragraph-large-font-size);
+  line-height: var(--typography-scale-paragraph-large-line-height);
+  padding-block: var(--spacing-component-large);
+  padding-inline: var(--spacing-field-padding-x);
+  min-block-size: var(--size-control-large);
+}
+
+/* ─── In a sheet or dialog on a phone ────────────────────────────────────────── */
+/* The list is part of the page there, right below the search. */
+
+.superui-combobox--inside {
+  gap: var(--spacing-component-small);
+}
+
+.superui-combobox__listbox--inside {
+  position: relative;
+  z-index: auto;
+  max-block-size: var(--combobox-max-height);
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.superui-combobox__listbox--tall {
+  block-size: var(--combobox-max-height);
+}
+
+/* Without a search, the choice shows in the list, and the field is only there for the keys. */
+.superui-combobox--only-list .superui-combobox__control {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.superui-combobox--only-list:has(.superui-combobox__input:focus:not([data-typing])) .superui-combobox__listbox {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* People press the field on the page, and type in the sheet. */
+.superui-combobox__control--panel .superui-combobox__input {
+  cursor: inherit;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. The chosen option takes the system's color for that, and the
+   option that the arrow keys are on gets an outline. */
+
+@media (forced-colors: active) {
+  .superui-combobox__listbox:not(.superui-combobox__listbox--inside) {
+    border-color: CanvasText;
+  }
+
+  .superui-combobox__option--focused {
+    outline: var(--border-width-focus) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-focus));
+  }
+
+  .superui-combobox__option--disabled {
+    color: GrayText;
+  }
+
+  .superui-combobox__option--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-combobox__option--selected.superui-combobox__option--focused {
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
+
+  .superui-combobox__option--selected.superui-combobox__option--disabled {
+    background-color: GrayText;
+    color: Canvas;
+  }
+
+  .superui-combobox__option--selected .superui-combobox__media,
+  .superui-combobox__option--selected .superui-combobox__description {
+    color: inherit;
+  }
+
+  .superui-combobox__control.superui-combobox__control--disabled {
+    border-color: GrayText;
+  }
+
+  .superui-combobox__control--disabled .superui-combobox__chevron {
+    color: GrayText;
+  }
 }

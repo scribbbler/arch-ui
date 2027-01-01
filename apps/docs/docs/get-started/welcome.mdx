@@ -1,0 +1,67 @@
+---
+sidebar_label: Welcome
+title: "Welcome"
+description: "Super UI gives you ready-made components for websites and apps. Free, for everyone."
+keywords: [start, introduction, about, overview, design system, open source, free]
+eyebrow: "Get started"
+status: "Draft"
+hide_title: true
+---
+
+import { Button } from '../../../../packages/components/src/Button';
+import { Card, CardBody } from '../../../../packages/components/src/Card';
+import { Heading } from '../../../../packages/components/src/Heading';
+import { Inline } from '../../../../packages/components/src/Inline';
+import { Paragraph } from '../../../../packages/components/src/Paragraph';
+import { Stack } from '../../../../packages/components/src/Stack';
+import { Tag } from '../../../../packages/components/src/Tag';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+
+<PageHeader />
+
+Looking for one component, like a button or a menu? Go straight to [Components](/components).
+
+<Sample>
+  <Stack gap="spacing-component-large">
+    <Inline gap="spacing-component-small"><Tag>Team plan</Tag><Tag variant="success">3 seats left</Tag></Inline>
+    <Stack gap="spacing-component-xsmall"><Heading level={2} size="small">Invite your team</Heading><Paragraph>They get an email, and can start right away.</Paragraph></Stack>
+    <Inline gap="spacing-component-small"><Button>Send invites</Button><Button kind="secondary">Do this later</Button></Inline>
+  </Stack>
+</Sample>
+
+Buttons, fields, menus and messages that look good together. You put them in place and add your own words.
+
+They also do the work you don't see. They fit on a phone, turn dark and work with a keyboard.
+
+## Starting points
+
+| You want to | Start here |
+|-------------|------------|
+| **Design or write** | [Color](/foundations/color) and [Writing](/foundations/writing) |
+| **Build a page** | [Installation](/get-started/set-it-up) |
+| **Use your own brand** | [Theming](/get-started/make-it-yours) |
+| **Work with an AI agent** | [Agent usage](/get-started/ai-agents) |
+| **Solve a whole problem**, like a form | [Forms](/patterns/forms) |
+
+## Page structure
+
+Every component has a page with five tabs.
+
+- **Usage** helps you choose. There is no code.
+- **Specs** has the sizes, spaces and colors.
+- **Content** helps you write the words.
+- **Code** has an example to copy, the rules and every setting.
+- **Status & changelog** says how ready it is and what changed.
+
+Most foundations and patterns have two of them: Usage and Code.
+
+## Principles
+
+- **Clear.** People should know what to do without help.
+- **Calm.** Black and white first. Color only when it means something.
+- **For everyone.** Also for people who listen to a page or can't use a mouse.
+
+## Status
+
+Not yet. You can look around and try every component here, but you can't install Super UI in your own project yet. We tested in Chromium only. [FAQs](/get-started/questions) has more.

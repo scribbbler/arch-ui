@@ -30,21 +30,21 @@ function getPatterns(): Pattern[] {
     patterns.push({
       name: 'form',
       description: 'A standard form layout with labelled inputs and validation.',
-      components: ['FormControl', 'Label', 'Input', 'Textarea', 'Select', 'Checkbox', 'Radio', 'Button'],
+      components: ['FormControl', 'FormLabel', 'Input', 'Textarea', 'Select', 'Checkbox', 'Radio', 'Button'],
       example: `<form>
   <FormControl>
-    <Label htmlFor="email">Email</Label>
-    <Input id="email" type="email" />
+    <FormLabel>Email</FormLabel>
+    <Input type="email" />
   </FormControl>
   <FormControl>
-    <Label htmlFor="message">Message</Label>
-    <Textarea id="message" />
+    <FormLabel>Message</FormLabel>
+    <Textarea />
   </FormControl>
-  <Button type="submit" variant="primary">Submit</Button>
+  <Button type="submit" kind="primary">Submit</Button>
 </form>`,
       guidance: [
         'Always use FormControl to associate labels with inputs.',
-        'Use aria-required and aria-invalid for validation states.',
+        'Set required and invalid on FormControl. It passes them to the field.',
         'Place the submit button outside FormControl elements.',
       ],
     });
@@ -58,38 +58,38 @@ function getPatterns(): Pattern[] {
       example: `const [isOpen, setIsOpen] = useState(false);
 
 <Button onClick={() => setIsOpen(true)}>Delete item</Button>
-<Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="sm">
+<Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="small">
   <ModalHeader onClose={() => setIsOpen(false)}>Confirm deletion</ModalHeader>
   <ModalBody>This action cannot be undone.</ModalBody>
   <ModalFooter>
     <Button onClick={() => setIsOpen(false)}>Cancel</Button>
-    <Button variant="danger" onClick={handleDelete}>Delete</Button>
+    <Button kind="dangerPrimary" onClick={handleDelete}>Delete</Button>
   </ModalFooter>
 </Modal>`,
       guidance: [
         'Always provide a close button in the header.',
         'Keep modal content focused on a single action.',
-        'Use size="sm" for simple confirmations.',
+        'Use size="small" for simple confirmations.',
       ],
     });
   }
 
-  if (has('Card') && has('Badge')) {
+  if (has('Card') && has('Badge') && has('Grid')) {
     patterns.push({
       name: 'card-list',
       description: 'A grid of cards displaying a list of items.',
-      components: ['Card', 'Badge', 'Heading', 'Paragraph', 'Button'],
-      example: `<div style={{ display: 'grid', gap: 'var(--spacing-layout-gap)', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+      components: ['Grid', 'Card', 'Heading', 'Badge', 'Paragraph'],
+      example: `<Grid columns="auto" gap="spacing-layout-content-gap">
   {items.map((item) => (
     <Card key={item.id}>
       <Heading level={3}>{item.title}</Heading>
-      <Badge variant={item.status}>{item.status}</Badge>
+      <Badge>{item.status}</Badge>
       <Paragraph>{item.description}</Paragraph>
     </Card>
   ))}
-</div>`,
+</Grid>`,
       guidance: [
-        'Use CSS Grid with auto-fill for responsive layouts.',
+        'Use Grid with columns="auto" to fit as many cards in a row as there is room for.',
         'Use semantic heading levels inside cards.',
         'Keep card content scannable — title, status, one description line.',
       ],

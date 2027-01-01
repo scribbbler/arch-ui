@@ -1,132 +1,145 @@
-/* DataTable — arch-ui component styles
+/* DataTable — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web data-table. */
+   Visual design for data-table. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-data-table {
+.superui-data-table {
   inline-size: 100%;
 }
 
 /* ─── Wrapper ───────────────────────────────────────────────────────────────── */
 
-.arch-data-table__wrapper {
+.superui-data-table__wrapper {
   position: relative;
   overflow-x: auto;
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border: var(--border-width-default) solid var(--table-border);
+  border-radius: var(--table-radius);
+}
+
+/* A table wider than its frame scrolls, and then takes focus. */
+.superui-data-table__wrapper:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Table ─────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__table {
+.superui-data-table__table {
   inline-size: 100%;
   border-collapse: collapse;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
 }
 
 /* ─── Header ────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__thead {
-  background-color: var(--color-background-default);
-}
-
-.arch-data-table__th {
+.superui-data-table__th {
   text-align: start;
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--table-header-weight);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-12);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
   white-space: nowrap;
 }
 
-.arch-data-table__th--sortable {
+.superui-data-table__th--sortable {
   padding: 0;
 }
 
-.arch-data-table__th[style] {
-  inline-size: var(--arch-data-table-col-width);
-}
-
-/* ─── Header cell hover ─────────────────────────────────────────────────────── */
-
-.arch-data-table__th:hover {
-  background-color: var(--color-background-muted);
+.superui-data-table__th--sized {
+  inline-size: var(--superui-data-table-col-width);
 }
 
 /* ─── Sort Button ───────────────────────────────────────────────────────────── */
 
-.arch-data-table__sort-button {
+.superui-data-table__sort-button {
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   inline-size: 100%;
   height: 100%;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-12);
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
   background: none;
   border: none;
   font: inherit;
-  font-weight: var(--typography-weight-semibold);
+  font-weight: var(--typography-emphasis-medium);
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
   cursor: pointer;
   text-align: start;
 }
 
-.arch-data-table__sort-button:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+@media (hover: hover) {
+  .superui-data-table__sort-button:hover {
+    background-color: var(--color-background-hover);
+  }
 }
 
-.arch-data-table__sort-indicator {
+.superui-data-table__sort-button:active {
+  background-color: var(--color-background-active);
+}
+
+.superui-data-table__sort-button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-data-table__sort-indicator {
+  display: inline-flex;
   flex-shrink: 0;
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-subtle);
 }
 
+.superui-data-table__sort-icon {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
 /* ─── Body ──────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__tbody .arch-data-table__tr:hover {
-  background-color: var(--color-background-subtle);
+@media (hover: hover) {
+  .superui-data-table__tbody .superui-data-table__tr:hover {
+    background-color: var(--table-row-layer-hover);
+  }
+}
+
+.superui-data-table__tbody .superui-data-table__tr:active {
+  background-color: var(--table-row-layer-active);
 }
 
 /* ─── Cells ─────────────────────────────────────────────────────────────────── */
 
-.arch-data-table__td {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-12);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
-  vertical-align: top;
+.superui-data-table__td {
+  padding-block: var(--table-padding-y-small);
+  padding-inline: var(--table-padding-x);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
+  /* Words line up with a tag or a button beside them, and long text still starts at the top. */
+  vertical-align: baseline;
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-data-table__tbody .arch-data-table__tr:last-child .arch-data-table__td {
+.superui-data-table__tbody .superui-data-table__tr:last-child .superui-data-table__td {
   border-block-end: none;
-}
-
-/* ─── Checkbox column ────────────────────────────────────────────────────────── */
-
-.arch-data-table__checkbox-cell {
-  padding-inline-end: var(--spacing-8);
 }
 
 /* ─── Empty State ───────────────────────────────────────────────────────────── */
 
-.arch-data-table__empty {
+.superui-data-table__empty {
   text-align: center;
   color: var(--color-text-default);
-  padding: var(--spacing-16);
+  padding: var(--table-padding-x);
   font-size: var(--typography-scale-paragraph-small-font-size);
 }
 
 /* ─── Loading Overlay ───────────────────────────────────────────────────────── */
 
-.arch-data-table__loading {
+.superui-data-table__loading {
   position: absolute;
   inset: 0;
   display: flex;
@@ -135,14 +148,570 @@
   background-color: var(--color-background-default);
 }
 
-.arch-data-table__loading-text {
+.superui-data-table__loading-text {
   font-size: var(--typography-scale-paragraph-small-font-size);
   color: var(--color-text-default);
 }
 
-/* ─── Resizable ─────────────────────────────────────────────────────────────── */
+.superui-data-table__td > .superui-empty-state {
+  white-space: normal;
+}
 
-.arch-data-table--resizable .arch-data-table__th {
-  resize: horizontal;
+/* ─── Caption ───────────────────────────────────────────────────────────────── */
+
+.superui-data-table__caption {
+  caption-side: top;
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  text-align: start;
+}
+
+/* ─── Cells: sizes and sides ────────────────────────────────────────────────── */
+
+.superui-data-table__tbody th.superui-data-table__td {
+  font-weight: var(--table-header-weight);
+  text-align: start;
+}
+
+.superui-data-table__tr > .superui-data-table__cell--end {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.superui-data-table__tr > .superui-data-table__cell--center {
+  text-align: center;
+}
+
+/* A date or a number on two lines is hard to read. */
+.superui-data-table:not(.superui-data-table--fixed) .superui-data-table__cell--one-line {
+  white-space: nowrap;
+}
+
+/* Dates and numbers don't break, so without this the name would be the one that gives way.
+   An unseen copy keeps room for it. A longer name still wraps when there is no more room. */
+.superui-data-table:not(.superui-data-table--fixed) .superui-data-table__name-room::before {
+  content: attr(data-name);
+  display: block;
+  inline-size: max-content;
+  max-inline-size: var(--table-name-width);
+  block-size: 0;
   overflow: hidden;
+  visibility: hidden;
+}
+
+.superui-data-table:not(.superui-data-table--fixed) .superui-data-table__th--floored {
+  min-inline-size: var(--superui-data-table-col-min-width);
+}
+
+/* The arrow goes on the inner side, so the words line up with the numbers. */
+.superui-data-table__cell--end > .superui-data-table__sort-button {
+  flex-direction: row-reverse;
+}
+
+.superui-data-table__cell--center > .superui-data-table__sort-button {
+  justify-content: center;
+}
+
+.superui-data-table--medium .superui-data-table__td {
+  padding-block: var(--table-padding-y-medium);
+}
+
+.superui-data-table--large :is(.superui-data-table__td, .superui-data-table__th:not(.superui-data-table__th--sortable), .superui-data-table__sort-button) {
+  padding-block: var(--table-padding-y-large);
+}
+
+.superui-data-table__match {
+  border-radius: var(--radius-component-small);
+  background-color: var(--table-match);
+  color: inherit;
+  font-weight: var(--table-header-weight);
+  text-decoration: underline;
+}
+
+/* ─── Rows: striped, selected and marked ────────────────────────────────────── */
+
+.superui-data-table--striped .superui-data-table__tr--even {
+  background-color: var(--table-row-striped);
+}
+
+.superui-data-table__tbody .superui-data-table__tr.superui-data-table__tr--selected {
+  background-color: var(--table-row-selected);
+}
+
+/* The bar is on the first cell, because a row can't be positioned in every browser. */
+.superui-data-table__tr--marked > :first-child {
+  box-shadow: inset var(--table-marker-width) 0 0 0 var(--table-marker);
+}
+
+.superui-data-table__tr--marked > :first-child:dir(rtl) {
+  box-shadow: inset calc(-1 * var(--table-marker-width)) 0 0 0 var(--table-marker);
+}
+
+/* These rows have a fill of their own, so the pointer adds a layer on top of it. */
+.superui-data-table--striped .superui-data-table__tr--even:active,
+.superui-data-table__tr--selected:active {
+  background-image: linear-gradient(var(--table-row-layer-active) 0 0);
+}
+
+@media (hover: hover) {
+  .superui-data-table--striped .superui-data-table__tbody .superui-data-table__tr--even:hover {
+    background-color: var(--table-row-striped);
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+
+  .superui-data-table__tr--selected:hover {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+
+  .superui-data-table__tbody .superui-data-table__tr--message:hover {
+    background-color: transparent;
+  }
+}
+
+.superui-data-table__tbody .superui-data-table__tr--message:active {
+  background-color: transparent;
+}
+
+.superui-data-table__gap > td {
+  block-size: var(--superui-data-table-gap);
+  padding: 0;
+}
+
+/* ─── Selection and actions ─────────────────────────────────────────────────── */
+
+.superui-data-table__tr > .superui-data-table__selection {
+  inline-size: 0;
+  white-space: nowrap;
+}
+
+/* The next column brings its own space. A line between them needs space on both sides. */
+.superui-data-table:not(.superui-data-table--lines-vertical, .superui-data-table--lines-grid) .superui-data-table__selection {
+  padding-inline-end: 0;
+}
+
+.superui-data-table:not(.superui-data-table--lines-vertical, .superui-data-table--lines-grid) .superui-data-table__actions {
+  padding-inline-start: 0;
+}
+
+/* In the middle of the first line of text, checked or not. The box has a taller line than the cells. */
+.superui-data-table__checkbox {
+  vertical-align: top;
+  margin-block: calc((var(--typography-scale-paragraph-small-line-height) - var(--typography-scale-paragraph-medium-line-height)) / 2);
+}
+
+/* The whole cell can be pressed. A pinned cell sets its own position. */
+:where(.superui-data-table__selection) {
+  position: relative;
+}
+
+.superui-checkbox.superui-data-table__checkbox {
+  position: static;
+  min-block-size: 0;
+}
+
+.superui-data-table__checkbox::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.superui-data-table--fixed .superui-data-table__tr > .superui-data-table__selection {
+  inline-size: auto;
+}
+
+.superui-data-table__tr > .superui-data-table__actions {
+  inline-size: 0;
+}
+
+.superui-data-table__tr > :is(.superui-data-table__selection, .superui-data-table__actions) {
+  vertical-align: top;
+}
+
+.superui-data-table__actions-content {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--spacing-component-xsmall);
+  /* In the middle of the first line of text. Small buttons reach into the space of the cell. */
+  min-block-size: calc(var(--typography-scale-paragraph-small-line-height) + 2 * var(--spacing-component-xsmall));
+  margin-block: calc(-1 * var(--spacing-component-xsmall));
+}
+
+/* Out of sight, but still there for the Tab key. On a touch screen they always show. */
+@media (hover: hover) and (pointer: fine) {
+  .superui-data-table--quiet-actions .superui-data-table__tr:not(:hover, :focus-within, .superui-data-table__tr--marked) .superui-data-table__actions-content:not(:has([aria-expanded='true'])) {
+    opacity: 0;
+  }
+}
+
+/* ─── Lines between cells ───────────────────────────────────────────────────── */
+
+:is(.superui-data-table--lines-vertical, .superui-data-table--lines-grid) .superui-data-table__tr > :not(:last-child) {
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+.superui-data-table--lines-vertical .superui-data-table__td,
+.superui-data-table--lines-none .superui-data-table__tr > * {
+  border-block-end: none;
+}
+
+/* ─── Height, pinned header and pinned columns ──────────────────────────────── */
+
+.superui-data-table__wrapper--limited {
+  max-block-size: var(--superui-data-table-max-height);
+  overflow-y: auto;
+}
+
+/* Layers stay inside the frame. */
+:is(.superui-data-table--pinned-header, .superui-data-table--pinned-columns) .superui-data-table__wrapper {
+  isolation: isolate;
+  scroll-padding-inline-start: var(--superui-data-table-pinned-width);
+}
+
+/* Around the frame, because the pinned parts would cover a ring inside it. */
+:is(.superui-data-table--pinned-header, .superui-data-table--pinned-columns) .superui-data-table__wrapper:focus-visible {
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* A shared line belongs to the table and would scroll away with it. */
+:is(.superui-data-table--pinned-header, .superui-data-table--pinned-columns) .superui-data-table__table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+/* So a row that gets focus isn't left under the header. */
+.superui-data-table--pinned-header .superui-data-table__wrapper {
+  scroll-padding-block-start: var(--size-control-large);
+}
+
+.superui-data-table--pinned-header .superui-data-table__thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-semantic-sticky);
+}
+
+.superui-data-table--pinned-header .superui-data-table__th {
+  background-color: var(--color-background-default);
+}
+
+/* Takes the color of its row, but nothing shows through it. */
+.superui-data-table__tr > .superui-data-table__cell--pinned {
+  position: sticky;
+  inset-inline-start: var(--superui-data-table-inset);
+  z-index: var(--z-semantic-raised);
+  background-color: var(--color-background-default);
+}
+
+/* Drawn on top, so the cell keeps the width that was measured. */
+.superui-data-table__tr > .superui-data-table__cell--pinned-last::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+.superui-data-table--striped .superui-data-table__tr--even > .superui-data-table__cell--pinned {
+  background-color: var(--table-row-striped);
+}
+
+.superui-data-table__tr.superui-data-table__tr--selected > .superui-data-table__cell--pinned.superui-data-table__cell--pinned {
+  background-color: var(--table-row-selected);
+}
+
+@media (hover: hover) {
+  .superui-data-table__tbody .superui-data-table__tr:hover > .superui-data-table__cell--pinned {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+}
+
+/* ─── Widths ────────────────────────────────────────────────────────────────── */
+
+.superui-data-table--fixed .superui-data-table__table {
+  table-layout: fixed;
+  min-inline-size: var(--superui-data-table-width);
+}
+
+.superui-data-table__col {
+  inline-size: var(--superui-data-table-col-width);
+}
+
+.superui-data-table--fixed .superui-data-table__td {
+  overflow-wrap: anywhere;
+}
+
+/* The words are cut off, never the arrow. */
+.superui-data-table--fixed .superui-data-table__title {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.superui-data-table--fixed .superui-data-table__th > .superui-data-table__title {
+  display: block;
+}
+
+/* The edge of a column. The line is thin, and the part people can grab is wider. */
+.superui-data-table--resizable .superui-data-table__th {
+  position: relative;
+}
+
+.superui-data-table--resizable .superui-data-table__thead .superui-data-table__cell--pinned {
+  position: sticky;
+}
+
+.superui-data-table__edge {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: calc(-1 * var(--spacing-component-small));
+  z-index: var(--z-semantic-raised);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inline-size: calc(2 * var(--spacing-component-small));
+  cursor: col-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.superui-data-table__edge::before {
+  content: '';
+  block-size: var(--size-icon-small);
+  border-inline-start: var(--border-width-divider) solid var(--color-border-strong);
+}
+
+.superui-data-table__edge:active::before {
+  block-size: 100%;
+  border-inline-start: var(--border-width-strong) solid var(--color-border-selected);
+}
+
+@media (hover: hover) {
+  .superui-data-table__edge:hover::before {
+    block-size: 100%;
+    border-inline-start: var(--border-width-strong) solid var(--color-border-selected);
+  }
+}
+
+.superui-data-table__edge:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* ─── Search, filters and tags ──────────────────────────────────────────────── */
+
+.superui-data-table__tools {
+  display: grid;
+  gap: var(--spacing-component-medium);
+  padding-block-end: var(--spacing-component-medium);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-data-table__toolbar,
+.superui-data-table__tags,
+.superui-data-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-component-medium);
+}
+
+.superui-data-table__search {
+  flex: 1 1 var(--size-container-xxsmall);
+  max-inline-size: var(--size-container-small);
+}
+
+.superui-data-table__filters {
+  display: grid;
+  gap: var(--spacing-component-large);
+  justify-items: start;
+  padding: var(--spacing-component-large);
+  border: var(--border-width-default) solid var(--table-border);
+  border-radius: var(--table-radius);
+}
+
+.superui-data-table__filter-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--size-container-xsmall)), 1fr));
+  gap: var(--spacing-component-large);
+  inline-size: 100%;
+}
+
+.superui-data-table__filter {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-field-label-gap);
+  min-inline-size: 0;
+}
+
+.superui-data-table__filter-title {
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-data-table__range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-component-small);
+}
+
+.superui-data-table__options {
+  display: grid;
+  gap: var(--spacing-component-small);
+}
+
+/* A long list scrolls, so it doesn't push the table off the screen. The shadow says there is more. */
+.superui-data-table__options--long {
+  max-block-size: var(--size-column-medium);
+  overflow-y: auto;
+  background:
+    linear-gradient(to bottom, var(--color-background-default) 50%, transparent) top / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to top, var(--color-background-default) 50%, transparent) bottom / 100% var(--table-scroll-cover) no-repeat local,
+    linear-gradient(to bottom, var(--table-scroll-shadow), transparent) top / 100% var(--table-scroll-width) no-repeat scroll,
+    linear-gradient(to top, var(--table-scroll-shadow), transparent) bottom / 100% var(--table-scroll-width) no-repeat scroll;
+}
+
+/* Under the choices, with a little more room, because it is about all of them. */
+.superui-data-table__except {
+  margin-block-start: var(--spacing-component-xsmall);
+}
+
+/* The bars stand on one line, with the lowest and highest number under them. */
+.superui-data-table__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--table-filter-bar-gap);
+  block-size: var(--table-filter-bars-height);
+  border-block-end: var(--border-width-default) solid var(--color-border-strong);
+}
+
+.superui-data-table__number-bar {
+  flex: 1;
+  box-sizing: border-box;
+  block-size: calc(100% * var(--superui-data-table-share));
+  background-color: var(--table-filter-bar);
+}
+
+.superui-data-table__number-bar--out {
+  background-color: var(--table-filter-bar-out);
+}
+
+.superui-data-table__ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ─── Bar above the table ───────────────────────────────────────────────────── */
+
+.superui-data-table__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  min-block-size: var(--size-control-medium);
+}
+
+.superui-data-table__count {
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+}
+
+.superui-data-table__bar--selection {
+  padding-inline: var(--table-padding-x);
+  border-radius: var(--table-radius);
+  background-color: var(--color-background-subtle);
+}
+
+.superui-data-table__bar--selection .superui-data-table__count {
+  color: var(--color-text-default);
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-data-table__bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-small);
+  margin-inline-start: auto;
+}
+
+/* ─── Below the table ───────────────────────────────────────────────────────── */
+
+.superui-data-table__footer {
+  gap: var(--spacing-component-medium);
+  padding-block-start: var(--spacing-component-medium);
+}
+
+.superui-data-table__footer--more {
+  justify-content: center;
+}
+
+.superui-data-table__page-size {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-small);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  white-space: nowrap;
+}
+
+.superui-data-table__pages {
+  margin-inline-start: auto;
+}
+
+/* ─── High contrast mode ────────────────────────────────────────────────────── */
+/* The browser takes the fills away. */
+
+@media (forced-colors: active) {
+  /* Shadows don't show here, so a line says where the list is cut. */
+  .superui-data-table__options--long {
+    border-block: var(--border-width-default) solid CanvasText;
+    background: none;
+  }
+
+  .superui-data-table__number-bar {
+    border: var(--border-width-default) solid CanvasText;
+    background-color: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .superui-data-table__number-bar--out {
+    background-color: Canvas;
+  }
+
+  .superui-data-table__tr--selected {
+    outline: var(--border-width-strong) solid Highlight;
+    outline-offset: calc(-1 * var(--border-width-strong));
+  }
+
+  .superui-data-table__tr.superui-data-table__tr--marked > :first-child:first-child {
+    box-shadow: none;
+    border-inline-start: var(--table-marker-width) solid Highlight;
+  }
+}
+
+/* ─── Print ─────────────────────────────────────────────────────────────────── */
+
+/* Paper doesn't scroll, and nobody can press a button on it. */
+@media print {
+  .superui-data-table__wrapper--limited {
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .superui-data-table__thead.superui-data-table__thead {
+    position: static;
+  }
+
+  .superui-data-table__toolbar,
+  .superui-data-table__filters,
+  .superui-data-table__edge,
+  .superui-data-table__footer {
+    display: none;
+  }
 }

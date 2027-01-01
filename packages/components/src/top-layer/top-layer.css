@@ -1,0 +1,46 @@
+/* Top layer — shared by fields that open a list or calendar. See useTopLayer.ts.
+   All values must be var(--token-name). No hex, pixel literals, or named colours.
+   Logical properties only: no left/right — use inline-start/inline-end. */
+
+.superui-popup-scope {
+  anchor-scope: --superui-popup-anchor;
+}
+
+.superui-popup-anchor {
+  anchor-name: --superui-popup-anchor;
+}
+
+/* ─── Popup — below the field, from its start ────────────────────────────────── */
+
+.superui-popup[popover] {
+  position: fixed;
+  position-anchor: --superui-popup-anchor;
+  position-area: self-block-end span-self-inline-end;
+  inset: auto;
+  margin: 0;
+  margin-block: var(--spacing-component-xsmall);
+}
+
+/* ─── List — as wide as the field ────────────────────────────────────────────────
+   Goes above the field if it doesn't fit below. If it fits on neither side, it gets
+   shorter and scrolls. Three rows still have to fit. In a window too short for that, it goes back
+   to its first place, and the browser moves it over the field to keep it in view. */
+
+.superui-popup--list[popover] {
+  box-sizing: border-box;
+  inline-size: anchor-size(inline);
+  padding-inline: 0;
+  position-try-fallbacks: flip-block, --superui-popup-short-below, --superui-popup-short-above;
+}
+
+@position-try --superui-popup-short-below {
+  position-area: self-block-end span-self-inline-end;
+  min-block-size: calc(3 * var(--size-control-medium));
+  max-block-size: calc(100% - 2 * var(--spacing-component-xsmall));
+}
+
+@position-try --superui-popup-short-above {
+  position-area: self-block-start span-self-inline-end;
+  min-block-size: calc(3 * var(--size-control-medium));
+  max-block-size: calc(100% - 2 * var(--spacing-component-xsmall));
+}

@@ -1,0 +1,16 @@
+{
+  "divider": {
+    "color": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "width": {
+      "$value": "{border.width.divider}",
+      "$type": "dimension"
+    },
+    "width-strong": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    }
+  }
+}

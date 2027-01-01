@@ -12,9 +12,9 @@ describe('Spinner — rendering', () => {
     expect(screen.getByRole('status')).toBeInTheDocument();
   });
 
-  it('applies the arch-spinner base class', () => {
+  it('applies the superui-spinner base class', () => {
     render(<Spinner />);
-    expect(screen.getByRole('status')).toHaveClass('arch-spinner');
+    expect(screen.getByRole('status')).toHaveClass('superui-spinner');
   });
 
   it('applies a custom className', () => {
@@ -33,24 +33,24 @@ describe('Spinner — rendering', () => {
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('Spinner — sizes', () => {
-  it('applies arch-spinner--md class by default', () => {
+  it('applies superui-spinner--medium class by default', () => {
     render(<Spinner />);
-    expect(screen.getByRole('status')).toHaveClass('arch-spinner--md');
+    expect(screen.getByRole('status')).toHaveClass('superui-spinner--medium');
   });
 
-  it('applies arch-spinner--xs class when size="xs"', () => {
-    render(<Spinner size="xs" />);
-    expect(screen.getByRole('status')).toHaveClass('arch-spinner--xs');
+  it('applies superui-spinner--xsmall class when size="xsmall"', () => {
+    render(<Spinner size="xsmall" />);
+    expect(screen.getByRole('status')).toHaveClass('superui-spinner--xsmall');
   });
 
-  it('applies arch-spinner--sm class when size="sm"', () => {
-    render(<Spinner size="sm" />);
-    expect(screen.getByRole('status')).toHaveClass('arch-spinner--sm');
+  it('applies superui-spinner--small class when size="small"', () => {
+    render(<Spinner size="small" />);
+    expect(screen.getByRole('status')).toHaveClass('superui-spinner--small');
   });
 
-  it('applies arch-spinner--lg class when size="lg"', () => {
-    render(<Spinner size="lg" />);
-    expect(screen.getByRole('status')).toHaveClass('arch-spinner--lg');
+  it('applies superui-spinner--large class when size="large"', () => {
+    render(<Spinner size="large" />);
+    expect(screen.getByRole('status')).toHaveClass('superui-spinner--large');
   });
 });
 
@@ -95,7 +95,7 @@ describe('Spinner — accessibility', () => {
   });
 
   it('passes axe for every size', async () => {
-    const sizes = ['xs', 'sm', 'md', 'lg'] as const;
+    const sizes = ['xsmall', 'small', 'medium', 'large'] as const;
     for (const size of sizes) {
       const { container, unmount } = render(<Spinner size={size} />);
       const results = await axe(container);

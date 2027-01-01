@@ -1,0 +1,55 @@
+/* The raw colors on the page of Color: a row for each, with ten steps from light to dark. */
+.docs-color-scales {
+  display: grid;
+  gap: var(--spacing-component-xlarge);
+  container-type: inline-size;
+}
+
+.docs-color-scales__scale {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--spacing-component-small);
+  margin: 0;
+}
+
+@container (width >= 640px) {
+  .docs-color-scales__scale {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+.docs-color-scales__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  grid-column: 1 / -1;
+  gap: var(--spacing-component-small);
+}
+
+.docs-color-scales__name dt {
+  font-weight: var(--typography-weight-bold);
+}
+
+.docs-color-scales :is(dt, dd) {
+  margin: 0;
+}
+
+.docs-color-scales__step {
+  display: flex;
+  flex-direction: column-reverse;
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+}
+
+.docs-color-scales__step dt {
+  color: var(--color-text-subtle);
+}
+
+.docs-color-scales__color {
+  display: block;
+  block-size: var(--size-40);
+  margin-block-end: var(--spacing-component-xsmall);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-small);
+  background: var(--docs-step);
+}

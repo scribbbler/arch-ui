@@ -1,0 +1,16 @@
+{
+  "name": "@superuikit/eslint-plugin",
+  "version": "0.0.0",
+  "description": "Custom ESLint rules for the Super UI Design System",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "echo 'TODO: build'",
+    "test": "echo 'No tests yet'",
+    "lint": "echo 'No lint yet'"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/eslint": "^9.6.1"
+  }
+}

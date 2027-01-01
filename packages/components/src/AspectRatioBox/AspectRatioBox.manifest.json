@@ -41,7 +41,6 @@
   },
   "tokens": [
     "color-background-default",
-    "spacing-4",
-    "radius-component-md"
+    "radius-component-medium"
   ]
 }

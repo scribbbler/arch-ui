@@ -1,146 +1,92 @@
-/* ButtonGroup — arch-ui component styles
+/* ButtonGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web ButtonGroup layout: flex with gap, optional wrap/padding. */
+   ButtonGroup layout: flex with gap, optional wrap/padding. */
 
 /* ─── Root ───────────────────────────────────────────────────────────────────── */
 
-.arch-button-group {
+.superui-button-group {
   display: flex;
-  column-gap: var(--spacing-8);
-  row-gap: var(--spacing-8);
+  column-gap: var(--button-group-gap);
+  row-gap: var(--button-group-gap);
 }
 
-/* ─── Size-specific row-gap — Base Web uses smaller gap for mini/xSmall ────── */
+/* ─── Size-specific row-gap — uses smaller gap for xsmall ────────────────────── */
 
-.arch-button-group--mini {
-  row-gap: var(--spacing-12);
+.superui-button-group--xsmall {
+  row-gap: var(--spacing-container-gap-medium);
 }
 
-.arch-button-group--compact,
-.arch-button-group--default,
-.arch-button-group--large {
-  row-gap: var(--spacing-8);
+.superui-button-group--small,
+.superui-button-group--medium,
+.superui-button-group--large {
+  row-gap: var(--button-group-gap);
 }
 
 /* ─── Wrap behaviour ────────────────────────────────────────────────────────── */
+/* Scrolling comes from scroll-row/scroll-row.css. */
 
-.arch-button-group--wrap {
+.superui-button-group--wrap {
   flex-wrap: wrap;
 }
 
-.arch-button-group--nowrap {
-  overflow-x: auto;
-  scrollbar-width: none;
+/* ─── Minimal ──────────────────────────────────────────────────────────────── */
+/* Buttons without padding of their own, so the words need more space between them. */
+.superui-button-group--no-padding {
+  column-gap: var(--spacing-component-large);
 }
 
-.arch-button-group--nowrap::-webkit-scrollbar {
-  display: none;
+/* ─── Outlined ──────────────────────────────────────────────────────────────── */
+/* A shadow inside takes no room. The ring of a focused button takes its place. */
+
+.superui-button-group--outlined .superui-button-group__item:not(.superui-button--selected, :disabled, :focus-visible) {
+  box-shadow: inset 0 0 0 var(--border-width-default) var(--color-border-control);
 }
 
-/* ─── Padding variants — Base Web PADDING.default uses scale600 (16px) ────── */
-
-.arch-button-group--padded {
-  padding-inline: var(--spacing-16);
-}
-
-.arch-button-group--no-padding {
-  padding-inline: 0;
+.superui-button-group--outlined .superui-button-group__item.superui-button--secondary:not(.superui-button--selected, :disabled) {
+  background-color: transparent;
 }
 
 /* ─── Item ──────────────────────────────────────────────────────────────────── */
 
-.arch-button-group__item {
+.superui-button-group__item {
   position: relative;
-}
-
-/* ─── Joined mode — flush buttons with no gap (original behaviour) ─────────── */
-
-.arch-button-group--joined {
-  column-gap: 0;
-  row-gap: 0;
-}
-
-.arch-button-group--joined .arch-button-group__item {
-  border-radius: 0;
-}
-
-.arch-button-group--joined .arch-button-group__item + .arch-button-group__item {
-  margin-inline-start: calc(-1 * var(--border-width-default));
-}
-
-/* First child — rounded on inline-start side */
-.arch-button-group--joined .arch-button-group__item:first-child {
-  border-start-start-radius: var(--radius-component-md);
-  border-end-start-radius: var(--radius-component-md);
-}
-
-/* Last child — rounded on inline-end side */
-.arch-button-group--joined .arch-button-group__item:last-child {
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
-}
-
-/* Middle children — no border-radius */
-.arch-button-group--joined .arch-button-group__item:not(:first-child):not(:last-child) {
-  border-radius: 0;
-}
-
-/* Single child — full border-radius */
-.arch-button-group--joined .arch-button-group__item:only-child {
-  border-start-start-radius: var(--radius-component-md);
-  border-end-start-radius: var(--radius-component-md);
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
-}
-
-/* ─── Pill shape override (joined mode) ─────────────────────────────────────── */
-
-.arch-button-group--pill.arch-button-group--joined .arch-button-group__item:first-child {
-  border-start-start-radius: var(--radius-full);
-  border-end-start-radius: var(--radius-full);
-}
-
-.arch-button-group--pill.arch-button-group--joined .arch-button-group__item:last-child {
-  border-start-end-radius: var(--radius-full);
-  border-end-end-radius: var(--radius-full);
-}
-
-.arch-button-group--pill.arch-button-group--joined .arch-button-group__item:only-child {
-  border-radius: var(--radius-full);
-}
-
-/* ─── Separator between items (joined mode) ─────────────────────────────────── */
-
-.arch-button-group--joined .arch-button-group__item + .arch-button-group__item::before {
-  content: "";
-  position: absolute;
-  inset-block-start: var(--spacing-4);
-  inset-block-end: var(--spacing-4);
-  inset-inline-start: 0;
-  inline-size: var(--border-width-default);
-  background-color: var(--color-border-subtle);
-  pointer-events: none;
-}
-
-/* Hide separator when the previous button is selected or the current one is */
-.arch-button-group--joined .arch-button-group__item.arch-button--selected + .arch-button-group__item::before,
-.arch-button-group--joined .arch-button-group__item.arch-button--selected::before {
-  display: none;
 }
 
 /* ─── Focus — raise selected item above neighbours ──────────────────────────── */
 
-.arch-button-group__item:focus-visible {
-  z-index: 1;
+.superui-button-group__item:focus-visible {
+  z-index: var(--z-semantic-raised);
 }
 
-.arch-button-group__item.arch-button--selected {
-  z-index: 1;
+.superui-button-group__item.superui-button--selected {
+  z-index: var(--z-semantic-raised);
 }
 
 /* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* The buttons are disabled too, and show it with their own colors. */
 
-.arch-button-group--disabled {
-  opacity: 0.5;
+.superui-button-group--disabled {
   pointer-events: none;
+}
+
+/* A row of disabled buttons can still be scrolled. */
+.superui-button-group--disabled.superui-button-group--scroll {
+  pointer-events: auto;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* Every button gets a frame there, so the words need room inside it. */
+
+@media (forced-colors: active) {
+  .superui-button-group--no-padding {
+    column-gap: var(--button-group-gap);
+  }
+
+  .superui-button-group--no-padding .superui-button-group__item.superui-button.superui-button {
+    padding-inline: var(--spacing-component-medium);
+  }
+
+  .superui-button-group--no-padding .superui-button-group__item.superui-button.superui-button.superui-button:not(.superui-button--selected, :focus-visible) {
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

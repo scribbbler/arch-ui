@@ -1,0 +1,297 @@
+---
+sidebar_label: AI feedback
+title: "AI feedback"
+description: "AI feedback lets people say if an answer helped, with one press."
+keywords: [thumbs up, thumbs down, rating, helpful]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { AiFeedback } from '../../../../packages/components/src/AiFeedback';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { FeedbackStates, RatedAnswer } from '@site/src/samples/ai-feedback';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample>
+  <AiFeedback onComment={() => {}} />
+</Sample>
+
+**Common alternative names**
+
+Thumbs up and down, answer rating, helpful or not
+
+## Anatomy
+
+A short question and two thumbs in a row.
+
+## Usage
+
+Try the one on top. One press is enough. The comment is up to people.
+
+### Types
+
+| Type | When to use |
+|------|-------------|
+| **Thumbs** | You want to see which answers work. |
+| **Thumbs with a comment** | Someone on your team reads the comments. |
+
+#### Thumbs
+
+<Sample>
+  <AiFeedback />
+</Sample>
+
+### When to use
+
+- An answer from AI is finished, and you want to know if it helped.
+- Someone looks at the ratings, and makes the answers better.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Stars on a product or a video | [Star rating](/components/star-rating) |
+| A longer opinion | [Textarea](/components/textarea) |
+
+## Behavior
+
+### States
+
+A chosen thumb is filled and has a background. Pressing it again takes the rating back.
+
+<FeedbackStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | Two thumbs with only an outline. |
+| **Hover** | A thin layer of color behind the thumb, when people use a mouse. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A ring around the thumb. |
+| **Selected** | A filled thumb with a background. |
+| **Disabled** | Gray thumbs. Nobody can press them. |
+| **Sent** | "Thank you" beside the thumbs. |
+
+### Width
+
+The row is as wide as its words, and goes on in the next line when there is no room. The comment box stops growing at its widest.
+
+### Touch targets
+
+Each thumb is a little lower than a finger needs. The space around the row helps, so keep other buttons away from it.
+
+### Motion
+
+The background of a thumb changes in a moment. It changes at once for people who ask for less motion.
+
+### Comment
+
+With comments turned on, a box opens after a press. Sending it, or pressing "No comment", closes it and says "Thank you".
+
+## Best practices
+
+- **Ask only if someone looks at the ratings.** If nobody does, leave it out.
+
+## Accessibility
+
+- Each thumb has a name in words, such as "Yes, it helped".
+- The comment box opens right after the thumbs and doesn't take over. People can ignore it.
+
+## Examples
+
+### Narrow
+
+<Sample isPhone>
+  <RatedAnswer />
+</Sample>
+
+### Wide
+
+Press a thumb, and the box says who reads the comment.
+
+<Sample>
+  <RatedAnswer />
+</Sample>
+
+## Related components
+
+- [AI message](/components/ai-message): one question or answer
+- [AI chat](/components/ai-chat): the whole conversation
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+The comment box stops growing at its widest.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Thumb: '.superui-ai-feedback__thumb',
+    'Icon in a thumb': '.superui-ai-feedback__thumb svg',
+    'Comment form': '.superui-ai-feedback__form',
+  }}
+  columns={{
+    Height: 'block-size ?? Fits the words',
+    Width: 'inline-size ?? Fits the words',
+    Widest: 'max-inline-size ?? No limit',
+  }}
+/>
+
+Each thumb is 36px to press. The comment box is at most 480px wide.
+
+## Type and color
+
+The question is 14px, in a softer color than the answer.
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-ai-feedback__thumb',
+    Selected: '.superui-ai-feedback__thumb[aria-pressed="true"]',
+    Focus: '.superui-ai-feedback__thumb:focus-visible',
+    Disabled: '.superui-ai-feedback__thumb:disabled',
+  }}
+  columns={{
+    Icon: 'color',
+    Background: 'background-color',
+    Ring: 'outline-color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **The two thumbs** | A group with the name of the question, "Did this help?" |
+| **Each thumb** | "Yes, it helped" or "No, it didn't help", as a button |
+| **State** | If a thumb is pressed |
+| **After a rating** | "You can add a comment after the thumbs", or "Thank you" when there is no comment box |
+| **After the comment** | "Thank you" |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Question
+
+Ask a question that yes or no can answer.
+
+| Instead of | Write |
+|------------|-------|
+| Rate this response | Did this help? |
+
+## Comments
+
+Say who reads the comments, close by. People may write private things.
+
+| Instead of | Write |
+|------------|-------|
+| Please provide feedback | What was wrong? (optional) Only our team reads this. |
+| Submit | Send comment |
+
+## Thanks
+
+Thank people in two or three words. They have done you a favor.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `'up' \| 'down' \| null` | | The rating, if your app keeps it |
+| `defaultValue` | `'up' \| 'down' \| null` | `null` | The rating at the start |
+| `onChange` | `(value) => void` | | Called with the new rating, or `null` when people take it back |
+| `onComment` | `(comment, value) => void` | | Called with the comment. Without it there is no comment box. |
+| `disabled` | `boolean` | `false` | Turns off both thumbs |
+| `labels` | `Partial<AiFeedbackLabels>` | | `question`, `up`, `down`, `commentUp`, `commentDown`, `commentPossible`, `send`, `cancel`, `thanks` |
+| `className` | `string` | | Extra class names for the root element |
+| `ref` | `Ref` | | Points to the root `<div>` |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+An answer with thumbs below it, and a box for a comment.
+
+```tsx
+import '@superuikit/tokens/css';
+import { AiFeedback, AiMessage, type AiFeedbackValue } from '@superuikit/components';
+
+interface Props {
+  answer: string;
+  onRate: (value: AiFeedbackValue | null) => void;
+  onComment: (comment: string, value: AiFeedbackValue) => void;
+}
+
+export function RatedAnswer({ answer, onRate, onComment }: Props) {
+  return (
+    <AiMessage name="Help assistant" actions={<AiFeedback onChange={onRate} onComment={onComment} />}>
+      {answer}
+    </AiMessage>
+  );
+}
+```
+
+### Rules
+
+- Use it in the `actions` of [AiMessage](/components/ai-message), so it waits for the end of the answer.
+- Set `value` from your own data when people can come back to an old conversation.
+- Always save the rating in `onChange`. `onComment` comes later, or never.
+- Never pass `onComment` if nobody reads the comments.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Thumbs | `<AiFeedback>` |
+| Thumbs with a comment | `<AiFeedback>` with `onComment` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to each thumb, then to the comment box and its buttons |
+| `Enter`, `Space` | Rates the answer. The same thumb again takes the rating back. |
+| `Escape` | Closes the comment box |
+
+## Accessibility implementation
+
+- The thumbs are two buttons with `aria-pressed`, in a group named by the question.
+- After a rating, focus stays on the thumb. Screen readers hear "You can add a comment after the thumbs."
+- Escape closes the comment box and leaves a dialog around it open. Focus goes back to the thumb.
+- After sending, focus goes back to the thumb too.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- After "Thank you", the comment box opens again only if people take back the rating first.
+- There are no ready-made reasons to pick from, such as "Out of date".
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

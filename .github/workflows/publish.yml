@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: 'Dry run (no actual publish)'
-        required: false
-        default: 'false'
+        description: 'Dry run (no actual publish). Untick it to publish for real.'
+        type: boolean
+        default: true
 
 concurrency:
   group: publish-${{ github.ref }}
@@ -44,7 +44,7 @@ jobs:
         run: pnpm test
 
       - name: Build packages
-        run: pnpm --filter @arch-ui/tokens --filter @arch-ui/components --filter @arch-ui/icons --filter @arch-ui/mcp-server build
+        run: pnpm --filter @superuikit/tokens --filter @superuikit/components --filter @superuikit/icons --filter @superuikit/mcp-server build
 
       - name: Version and publish
         if: ${{ github.event.inputs.dry_run != 'true' }}

@@ -1,10 +1,9 @@
-/* BottomNavigation — arch-ui component styles
+/* BottomNavigation — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Root ──────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation {
-  block-size: 100%;
+.superui-bottom-navigation {
   inline-size: 100%;
   display: flex;
   flex-direction: column;
@@ -12,53 +11,62 @@
 
 /* ─── Selector list ────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__list {
+.superui-bottom-navigation__list {
   box-sizing: border-box;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
-  gap: var(--spacing-8);
+  gap: var(--spacing-control-gap);
   inline-size: 100%;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-8);
-  border-block-start: var(--border-width-medium) solid var(--color-border-default);
-  background-color: var(--color-background-default);
+  /* Stays above the line at the bottom of some phones. */
+  padding-block: var(--spacing-component-medium) max(var(--spacing-component-medium), env(safe-area-inset-bottom));
+  padding-inline: var(--spacing-component-small);
+  border-block-start: var(--border-width-divider) solid var(--bottom-navigation-divider);
+  background-color: var(--bottom-navigation-bg);
 }
 
 /* ─── Item (selector button) ───────────────────────────────────────────────── */
 
-.arch-bottom-navigation__item {
+.superui-bottom-navigation__item {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  gap: var(--spacing-4);
+  gap: var(--spacing-control-gap-small);
   /* button reset */
-  border-radius: var(--radius-none);
+  border-radius: 0;
   text-align: inherit;
   background: none;
   box-shadow: none;
   padding: 0;
   cursor: pointer;
   border: none;
-  color: inherit;
+  color: var(--bottom-navigation-text);
   font: inherit;
+  text-decoration: none;
 }
 
-.arch-bottom-navigation__item:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-bottom-navigation__item:hover {
+  color: var(--color-text-default);
+  text-decoration: none;
+}
+
+.superui-bottom-navigation__item:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Item active ──────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__item--active {
-  color: var(--color-text-default);
+.superui-bottom-navigation__item--active,
+.superui-bottom-navigation__item--active:hover {
+  color: var(--bottom-navigation-text-current);
 }
 
 /* ─── Icon ──────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__icon {
+.superui-bottom-navigation__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -66,27 +74,116 @@
 
 /* ─── Label ────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__label {
+.superui-bottom-navigation__label {
   font-size: var(--typography-scale-label-xsmall-font-size);
   line-height: var(--typography-scale-label-xsmall-line-height);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
   white-space: nowrap;
 }
 
-/* ─── Panel ────────────────────────────────────────────────────────────────── */
+/* ─── Badge ────────────────────────────────────────────────────────────────── */
 
-.arch-bottom-navigation__panel {
-  flex: 1;
-  overflow: auto;
+.superui-bottom-navigation__badge {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  min-inline-size: var(--size-icon-small);
+  padding-inline: var(--spacing-component-xsmall);
+  border-radius: var(--radius-component-full);
+  background-color: var(--bottom-navigation-badge);
+  color: var(--bottom-navigation-badge-text);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  line-height: var(--typography-scale-label-xsmall-line-height);
+  text-align: center;
 }
 
-/* ─── Overflow panel ───────────────────────────────────────────────────────── */
-
-.arch-bottom-navigation__overflow-panel {
-  flex: 1;
-  overflow: auto;
+.superui-bottom-navigation .superui-bottom-navigation__badge--dot,
+.superui-bottom-navigation__rows .superui-bottom-navigation__badge--dot {
+  min-inline-size: 0;
+  inline-size: var(--size-mark-medium);
+  block-size: var(--size-mark-medium);
+  padding: 0;
 }
 
-.arch-bottom-navigation__overflow-panel-list {
-  padding-inline: 0;
+/* On the corner of the icon, with a thin edge that keeps the two apart. */
+.superui-bottom-navigation__item .superui-bottom-navigation__badge {
+  position: absolute;
+  inset-block-start: calc(-1 * var(--spacing-component-xsmall));
+  inset-inline-start: calc(50% + var(--spacing-component-xsmall));
+  box-shadow: 0 0 0 var(--border-width-strong) var(--bottom-navigation-bg);
+}
+
+.superui-bottom-navigation__item .superui-bottom-navigation__badge--dot {
+  inset-block-start: 0;
+  inset-inline-start: calc(50% + var(--spacing-component-small));
+}
+
+/* ─── The sheet with the other places ──────────────────────────────────────── */
+
+.superui-bottom-navigation__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.superui-bottom-navigation__row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-component-large);
+  box-sizing: border-box;
+  /* A little wider than the text, so the fill on hover has room around it. */
+  inline-size: calc(100% + 2 * var(--spacing-component-small));
+  margin-inline: calc(-1 * var(--spacing-component-small));
+  min-block-size: var(--size-control-xlarge);
+  padding-block: 0;
+  padding-inline: var(--spacing-component-small);
+  border: none;
+  border-radius: var(--radius-component-medium);
+  background: none;
+  color: var(--color-text-default);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.superui-bottom-navigation__row .superui-bottom-navigation__label {
+  flex: 1;
+  font-size: var(--typography-scale-label-medium-font-size);
+  line-height: var(--typography-scale-label-medium-line-height);
+  white-space: normal;
+}
+
+@media (hover: hover) {
+  .superui-bottom-navigation__row:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-bottom-navigation__row:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives every item the same color, so the current one takes the system's color
+   for what is chosen. */
+
+@media (forced-colors: active) {
+  .superui-bottom-navigation__item--active,
+  .superui-bottom-navigation__item--active:hover {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+  }
+
+  .superui-bottom-navigation__item--active:focus-visible {
+    outline-color: CanvasText;
+  }
+
+  .superui-bottom-navigation__badge {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+    color: Canvas;
+  }
 }

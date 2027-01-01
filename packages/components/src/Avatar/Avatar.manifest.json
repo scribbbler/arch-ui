@@ -5,12 +5,17 @@
   "status": "stable",
   "accessibility": {
     "role": "img",
-    "ariaAttributes": ["alt", "aria-label"],
+    "ariaAttributes": [
+      "alt",
+      "aria-label"
+    ],
     "notes": [
       "The img element uses the name prop as its alt text for screen reader identification.",
       "When rendering initials (no src or image error), the container has role=img and aria-label set to the name prop.",
-      "Image load errors are handled via onError to fall back to initials gracefully."
-    ]
+      "Image load errors are handled via onError to fall back to initials gracefully.",
+      "Without a name, screen readers hear \"Unknown person\"."
+    ],
+    "keyboardInteraction": []
   },
   "props": {
     "src": {
@@ -20,17 +25,26 @@
     },
     "name": {
       "type": "string",
-      "description": "Full name of the person. Used as alt text for the image and as the source for initials. Required."
+      "description": "Full name of the person. Drives the text for screen readers and the initials. Without it, an icon of a person shows."
     },
     "size": {
-      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'",
-      "default": "md",
+      "type": "'xsmall' | 'small' | 'medium' | 'large' | 'xlarge' | 'xxlarge'",
+      "default": "medium",
       "description": "Controls the rendered dimensions via CSS custom properties."
     },
     "shape": {
       "type": "'circle' | 'square'",
       "default": "circle",
-      "description": "Circle uses radius-component-full; square uses radius-component-md."
+      "description": "Circle uses radius-component-full; square uses radius-component-medium."
+    },
+    "isColored": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Gives each person one of six background colors, picked from the name. The same name always gets the same one. The color has no meaning."
+    },
+    "labels": {
+      "type": "Partial<AvatarLabels>",
+      "description": "Replaces the built-in word: noName."
     },
     "className": {
       "type": "string",
@@ -45,19 +59,43 @@
       "Use square shape for organisation or brand avatars."
     ],
     "dont": [
-      "Do not use avatar without the name prop.",
       "Do not rely on the image alone to identify a person — the initials fallback must be meaningful.",
-      "Do not scale avatars with inline styles — use the size prop."
+      "Do not scale avatars with inline styles — use the size prop.",
+      "Do not leave out the name when you know it.",
+      "Do not give the colors a meaning, such as a team."
     ]
   },
   "tokens": [
-    "color-background-muted",
-    "color-text-default",
-    "radius-component-full",
-    "radius-component-md",
-    "typography-scale-text-xs",
-    "typography-scale-text-sm",
-    "typography-scale-text-md",
-    "typography-weight-medium"
+    "avatar-bg-1",
+    "avatar-bg-2",
+    "avatar-bg-3",
+    "avatar-bg-4",
+    "avatar-bg-5",
+    "avatar-bg-6",
+    "avatar-radius",
+    "avatar-size-large",
+    "avatar-size-medium",
+    "avatar-size-small",
+    "avatar-size-xlarge",
+    "avatar-size-xsmall",
+    "avatar-size-xxlarge",
+    "avatar-text-colored",
+    "border-width-default",
+    "color-background-inverse",
+    "color-text-inverse",
+    "radius-component-medium",
+    "typography-line-height-single",
+    "typography-scale-display-medium-font-size",
+    "typography-scale-display-medium-font-weight",
+    "typography-scale-heading-medium-font-size",
+    "typography-scale-heading-medium-font-weight",
+    "typography-scale-heading-xlarge-font-size",
+    "typography-scale-heading-xlarge-font-weight",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-xsmall-font-size",
+    "typography-scale-label-xsmall-font-weight"
   ]
 }

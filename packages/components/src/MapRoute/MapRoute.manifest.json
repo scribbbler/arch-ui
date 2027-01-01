@@ -1,0 +1,73 @@
+{
+  "name": "MapRoute",
+  "version": "1.0.0",
+  "description": "A line on a map: the way people chose, another way, or the part that is done.",
+  "status": "stable",
+  "accessibility": {
+    "role": "img, or none without a label",
+    "keyboardInteraction": [],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-hidden"
+    ],
+    "notes": [
+      "With label the line is an image with that name. Without it, screen readers skip the line.",
+      "onClick is only for a pointer. Offer the same choice with a MapLabel or a list.",
+      "The chosen line is thicker, other lines are thin, and a done line is dotted, so color is never the only sign.",
+      "The part carries its own contrast: a fill and an edge in the opposite color, so one of the two reaches 3:1 on a light or a dark map."
+    ]
+  },
+  "props": {
+    "points": {
+      "type": "MapPosition[]",
+      "required": true,
+      "description": "The line, in pixels from the top left corner of the box that holds the parts."
+    },
+    "variant": {
+      "type": "'chosen' | 'other' | 'done'",
+      "default": "chosen",
+      "description": "'chosen' stands out, 'other' is a choice people didn't make, and 'done' is behind them."
+    },
+    "label": {
+      "type": "string",
+      "default": "undefined",
+      "description": "What the line shows, such as \"Walk by the river, 12 minutes\"."
+    },
+    "onClick": {
+      "type": "React.MouseEventHandler<SVGPathElement>",
+      "default": "undefined",
+      "description": "Lets people choose the line with a pointer. The area is 44 pixels wide."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Draw other routes first and the chosen one last, so it lies on top.",
+      "Give the steps of the route as text too.",
+      "For the part people have done, draw a second MapRoute with variant=\"done\"."
+    ],
+    "dont": [
+      "Do not tell routes apart by color alone. Label them.",
+      "Do not make a press on the line the only way to choose it."
+    ]
+  },
+  "tokens": [
+    "border-width-strong",
+    "map-route-casing",
+    "map-route-casing-width",
+    "map-route-stroke",
+    "map-route-stroke-other",
+    "map-route-width",
+    "map-route-width-other",
+    "size-target-minimum"
+  ],
+  "relatedComponents": [
+    "MapLabel",
+    "MapMarker",
+    "LocationDot"
+  ]
+}

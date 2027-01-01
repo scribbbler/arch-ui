@@ -1,14 +1,30 @@
-import React, { forwardRef, useEffect, useId } from 'react';
+import React, { forwardRef, useEffect, useId, useRef } from 'react';
 import { Portal } from '../Portal';
 import { Overlay } from '../Overlay';
-import { FocusTrap } from '../FocusTrap';
+import {
+  FocusTrap,
+  ScrollArea,
+  useBackdropClick,
+  useOverlayEscape,
+  useScrollLock,
+  type InitialFocus,
+  type OverlayPlacement,
+} from '../FocusTrap';
 import { Button } from '../Button';
-import { useLocale } from '../Locale';
+import { IllustrationSlot } from '../illustration-slot/IllustrationSlot';
+import { useWords } from '../Locale/useWords';
+import { DIALOG_WORDS } from './Dialog.labels';
+import '../page-styles/pageStyles.css';
 import './Dialog.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
 
 export type DialogVariant = 'default' | 'danger';
+export type DialogSize = 'xsmall' | 'small' | 'medium' | 'large';
+/** 'top' and 'bottom' are in the middle of that edge. */
+export type DialogPlacement = OverlayPlacement | 'top' | 'bottom';
+export type DialogIllustrationSize = 'medium' | 'large' | 'xlarge';
+export type DialogInitialFocus = InitialFocus | 'cancel' | 'confirm';
 
 export interface DialogProps {
   /** Controls dialog visibility. */
@@ -27,6 +43,43 @@ export interface DialogProps {
   cancelLabel?: string;
   /** Visual variant. Use 'danger' for destructive confirmations. Defaults to 'default'. */
   variant?: DialogVariant;
+  /** When false, there is only the confirm button. For news that people just have to see. Defaults to true. */
+  showCancel?: boolean;
+  /** Label for a third button, between cancel and confirm, such as "Don't save". */
+  alternativeLabel?: string;
+  /** Called when the third button is clicked. */
+  onAlternative?: () => void;
+  /** When true, the confirm button shows a spinner and can't be pressed again. Defaults to false. */
+  isConfirmLoading?: boolean;
+  /** An icon above the title. It is decorative, so say what matters in the title. */
+  icon?: React.ReactNode;
+  /**
+   * A badge illustration above the title, instead of the icon: any SVG or image. It is
+   * decorative, unless it has an `alt` or `aria-label`.
+   */
+  illustration?: React.ReactNode;
+  /** 'medium' is 56px, 'large' 64px and 'xlarge' 80px. Defaults to 'large'. */
+  illustrationSize?: DialogIllustrationSize;
+  /** A picture at the top, from edge to edge. Give it `alt` text, empty if it is decorative. */
+  picture?: React.ReactNode;
+  /** How wide it is. Defaults to 'medium'. */
+  size?: DialogSize;
+  /**
+   * Where it goes. A corner suits one that doesn't block the page. On a phone it is as wide as
+   * the screen, at the top or the bottom. Defaults to 'center'.
+   */
+  placement?: DialogPlacement;
+  /**
+   * When false, people can use the page while it is open: no backdrop, and Tab can leave.
+   * Defaults to true.
+   */
+  isBlocking?: boolean;
+  /**
+   * What gets focus first: 'cancel', 'confirm', the first control, the panel itself, or an
+   * element of your own. 'none' leaves focus on the page, with isBlocking={false} only.
+   * Defaults to 'first'.
+   */
+  initialFocus?: DialogInitialFocus;
   /** Additional CSS class names. */
   className?: string;
 }
@@ -38,6 +91,7 @@ export interface DialogProps {
  *
  * A lightweight confirmation dialog for simple confirm/cancel actions.
  * Simpler than Modal — use for quick decisions like deletions or confirmations.
+ * It has one, two or three buttons.
  *
  * @example
  * <Dialog isOpen={isOpen} onClose={onClose} onConfirm={handleDelete} title="Delete item?" variant="danger" confirmLabel="Delete">
@@ -54,47 +108,54 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
     confirmLabel: confirmLabelProp,
     cancelLabel: cancelLabelProp,
     variant = 'default',
+    showCancel = true,
+    alternativeLabel,
+    onAlternative,
+    isConfirmLoading = false,
+    icon,
+    illustration,
+    illustrationSize = 'large',
+    picture,
+    size = 'medium',
+    placement = 'center',
+    isBlocking = true,
+    initialFocus = 'first',
     className,
   },
   ref
 ) {
-  const locale = useLocale();
-  const confirmLabel = confirmLabelProp ?? locale.dialog.confirm;
-  const cancelLabel = cancelLabelProp ?? locale.dialog.cancel;
+  const words = useWords('dialog', DIALOG_WORDS);
+  const confirmLabel = confirmLabelProp ?? words.confirm;
+  const cancelLabel = cancelLabelProp ?? words.cancel;
   const titleId = useId();
   const bodyId = useId();
 
-  /* Body scroll lock. */
+  useScrollLock(isOpen && isBlocking);
+
+  const trapRef = useRef<HTMLDivElement>(null);
+  useOverlayEscape(trapRef, isOpen, onClose);
+  const backdropHandlers = useBackdropClick(trapRef, isBlocking ? onClose : undefined);
+
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLButtonElement>(null);
+  const buttonRefs = { cancel: cancelRef, confirm: confirmRef };
+  const firstFocus =
+    initialFocus === 'cancel' || initialFocus === 'confirm' ? buttonRefs[initialFocus] : initialFocus;
+
+  /* A button that starts to load can't keep focus, so it would fall out of the dialog. */
   useEffect(() => {
-    if (!isOpen) return undefined;
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isOpen]);
-
-  /* Escape key handler. */
-  useEffect(() => {
-    if (!isOpen) return undefined;
-
-    function handleKeyDown(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+    if (!isConfirmLoading || document.activeElement !== document.body) return;
+    trapRef.current?.querySelector<HTMLElement>('.superui-dialog')?.focus();
+  }, [isConfirmLoading]);
 
   if (!isOpen) return null;
 
   const classes = [
-    'arch-dialog',
-    variant !== 'default' && `arch-dialog--${variant}`,
+    'superui-dialog',
+    variant !== 'default' && `superui-dialog--${variant}`,
+    size !== 'medium' && `superui-dialog--${size}`,
+    placement !== 'center' &&
+      `superui-dialog--${placement === 'top' || placement === 'bottom' ? 'edge' : 'corner'} superui-dialog--${placement}`,
     className,
   ]
     .filter(Boolean)
@@ -102,40 +163,75 @@ const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
 
   return (
     <Portal>
-      <Overlay onClick={onClose} />
-      <div className="arch-dialog-wrapper">
-        <FocusTrap active={isOpen} restoreFocus>
+      {isBlocking && <Overlay className="superui-overlay--under-panel" onClick={onClose} />}
+      <div
+        className={`superui-dialog-wrapper${isBlocking ? '' : ' superui-dialog-wrapper--beside'}`}
+        {...backdropHandlers}
+      >
+        <FocusTrap
+          ref={trapRef}
+          active={isOpen}
+          restoreFocus
+          initialFocus={firstFocus}
+          trapsTab={isBlocking}
+        >
           <div
             ref={ref}
-            role="alertdialog"
-            aria-modal="true"
+            role={isBlocking ? 'alertdialog' : 'dialog'}
+            tabIndex={-1}
+            aria-modal={isBlocking || undefined}
             aria-labelledby={titleId}
-            aria-describedby={bodyId}
+            aria-describedby={children ? bodyId : undefined}
             className={classes}
           >
-            <h2 id={titleId} className="arch-dialog__title">
+            {picture && <div className="superui-dialog__picture">{picture}</div>}
+            {illustration && (
+              <IllustrationSlot size={illustrationSize} className="superui-dialog__illustration">
+                {illustration}
+              </IllustrationSlot>
+            )}
+            {icon && !illustration && (
+              <span className="superui-dialog__icon" aria-hidden="true">
+                {icon}
+              </span>
+            )}
+            <h2 id={titleId} className="superui-dialog__title">
               {title}
             </h2>
             {children && (
-              <div id={bodyId} className="arch-dialog__body">
+              <ScrollArea id={bodyId} className="superui-dialog__body">
                 {children}
-              </div>
+              </ScrollArea>
             )}
-            <footer className="arch-dialog__footer">
+            <footer className="superui-dialog__footer">
+              {showCancel && (
+                <Button
+                  ref={cancelRef}
+                  kind="tertiary"
+                  onClick={onClose}
+                  className="superui-dialog__cancel"
+                >
+                  {cancelLabel}
+                </Button>
+              )}
+              {alternativeLabel && (
+                <Button
+                  kind="secondary"
+                  onClick={onAlternative}
+                  className="superui-dialog__alternative"
+                >
+                  {alternativeLabel}
+                </Button>
+              )}
               <Button
-                kind="tertiary"
-                onClick={onClose}
-                className="arch-dialog__cancel"
-              >
-                {cancelLabel}
-              </Button>
-              <Button
-                kind={variant === 'danger' ? 'primary' : 'primary'}
+                ref={confirmRef}
+                isLoading={isConfirmLoading}
+                kind={variant === 'danger' ? 'dangerPrimary' : 'primary'}
                 onClick={onConfirm}
                 className={
                   variant === 'danger'
-                    ? 'arch-dialog__confirm arch-dialog__confirm--danger'
-                    : 'arch-dialog__confirm'
+                    ? 'superui-dialog__confirm superui-dialog__confirm--danger'
+                    : 'superui-dialog__confirm'
                 }
               >
                 {confirmLabel}

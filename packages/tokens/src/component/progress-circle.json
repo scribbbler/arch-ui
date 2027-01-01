@@ -1,0 +1,76 @@
+{
+  "progress-circle": {
+    "track": {
+      "$value": "{color.background.track}",
+      "$type": "color"
+    },
+    "fill": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "fill-warning": {
+      "$value": "{color.icon.warning}",
+      "$type": "color"
+    },
+    "pill-fill-warning": {
+      "$value": "{color.feedback.warning-strong}",
+      "$type": "color"
+    },
+    "pill-fill-warning-text": {
+      "$value": "{color.feedback.warning-strong-text}",
+      "$type": "color"
+    },
+    "fill-paused": {
+      "$value": "{color.icon.subtle}",
+      "$type": "color"
+    },
+    "fill-done": {
+      "$value": "{color.icon.success}",
+      "$type": "color"
+    },
+    "fill-failed": {
+      "$value": "{color.icon.danger}",
+      "$type": "color"
+    },
+    "bg": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "size-small": {
+      "$value": "{size.media.xsmall}",
+      "$type": "dimension"
+    },
+    "size-medium": {
+      "$value": "{size.media.medium}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.media.xlarge}",
+      "$type": "dimension"
+    },
+    "line-small": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension"
+    },
+    "line-medium": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "line-large": {
+      "$value": "{size.mark.small}",
+      "$type": "dimension"
+    },
+    "pill-fill": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "pill-fill-text": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    },
+    "pill-radius": {
+      "$value": "{radius.component.full}",
+      "$type": "dimension"
+    }
+  }
+}

@@ -1,111 +1,166 @@
-/* Stepper — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Base Web Stepper layout. */
+/* Stepper — Super UI component styles
+   One outline around two buttons and a value. The buttons are flush with the
+   outline, and only the outer corners are round. */
 
 /* ─── Container ─────────────────────────────────────────────────────────────── */
 
-.arch-stepper {
+.superui-stepper {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  align-items: stretch;
   box-sizing: border-box;
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  border: var(--border-width-control) solid var(--stepper-border);
+  border-radius: var(--stepper-radius);
   overflow: hidden;
-  padding: var(--spacing-14);
-  block-size: var(--spacing-48);
+  block-size: var(--size-control-medium);
+}
+
+/* Both classes, so it still wins after a minifier has moved the rules */
+.superui-stepper.superui-stepper--full-width {
+  inline-size: 100%;
 }
 
 /* ─── Sizes ────────────────────────────────────────────────────────────────── */
 
-.arch-stepper--mini {
-  padding: var(--spacing-6);
-  block-size: var(--spacing-28);
-}
-
-.arch-stepper--compact {
-  padding: var(--spacing-10);
-  block-size: var(--spacing-36);
-}
-
-.arch-stepper--default {
-  padding: var(--spacing-14);
-  block-size: var(--spacing-48);
-}
-
-.arch-stepper--large {
-  padding: var(--spacing-16);
-  block-size: var(--spacing-56);
-}
+.superui-stepper--xsmall { block-size: var(--size-control-xsmall); }
+.superui-stepper--small { block-size: var(--size-control-small); }
+.superui-stepper--medium { block-size: var(--size-control-medium); }
+.superui-stepper--large { block-size: var(--size-control-large); }
 
 /* ─── Buttons ───────────────────────────────────────────────────────────────── */
+/* As tall as the space inside the outline. The extra class outranks the fixed
+   size of a square Button. */
 
-.arch-stepper__button {
-  border-radius: 0;
-  border: none;
+.superui-stepper .superui-stepper__button.superui-stepper__button {
+  block-size: auto;
+}
+
+.superui-stepper .superui-stepper__button {
   flex-shrink: 0;
-  background: transparent;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  color: var(--color-text-default);
+  min-block-size: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
 }
 
-.arch-stepper__button:disabled {
-  cursor: not-allowed;
-  color: var(--color-text-disabled);
+.superui-stepper__button:not(:disabled) {
+  background-color: transparent;
 }
 
-.arch-stepper__button:focus-visible {
-  z-index: 1;
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
+/* The outline clips the buttons, so the ring goes inside and follows its corners. */
+.superui-stepper .superui-stepper__button:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+  box-shadow: none;
+}
+
+.superui-stepper .superui-stepper__button--minus {
+  border-start-start-radius: var(--stepper-radius);
+  border-end-start-radius: var(--stepper-radius);
+}
+
+.superui-stepper .superui-stepper__button--plus {
+  border-start-end-radius: var(--stepper-radius);
+  border-end-end-radius: var(--stepper-radius);
 }
 
 /* ─── Value display ─────────────────────────────────────────────────────────── */
 
-.arch-stepper__value {
+.superui-stepper__value {
+  flex: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   font-family: inherit;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-default);
-  background-color: var(--color-background-default);
-  border-inline-start: var(--border-width-default) solid var(--color-border-default);
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
+  font-weight: var(--typography-emphasis-medium);
   user-select: none;
-  padding-inline: var(--spacing-8);
+  padding-inline: var(--spacing-component-small);
+}
+
+/* Without typing there is no field to turn gray. */
+.superui-stepper--disabled .superui-stepper__value {
+  color: var(--color-field-text-disabled);
 }
 
 /* ─── Value sizes — match button sizes ────────────────────────────────────── */
 
-.arch-stepper--mini .arch-stepper__value {
-  min-inline-size: var(--spacing-40);
-  min-block-size: var(--spacing-28);
+.superui-stepper--xsmall .superui-stepper__value {
+  min-inline-size: var(--size-slot-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-stepper--compact .arch-stepper__value {
-  min-inline-size: var(--spacing-48);
-  min-block-size: var(--spacing-36);
+.superui-stepper--small .superui-stepper__value {
+  min-inline-size: var(--size-slot-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-stepper--default .arch-stepper__value {
-  min-inline-size: var(--spacing-56);
-  min-block-size: var(--spacing-48);
+.superui-stepper--medium .superui-stepper__value {
+  min-inline-size: var(--size-slot-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-stepper--large .arch-stepper__value {
-  min-inline-size: var(--spacing-64);
-  min-block-size: var(--spacing-56);
+.superui-stepper--large .superui-stepper__value {
+  min-inline-size: var(--size-slot-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
+}
+
+/* ─── Typing ─────────────────────────────────────────────────────────────────── */
+
+.superui-stepper__input {
+  min-inline-size: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  text-align: center;
+  text-overflow: ellipsis;
+  user-select: auto;
+  outline: none;
+  cursor: text;
+}
+
+.superui-stepper__input:disabled {
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Inside the value, because the Stepper clips what is outside. See useFieldFocus. */
+.superui-stepper__input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-stepper__input[data-typing]:focus {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-stepper--invalid {
+  border-color: var(--color-field-border-danger);
+}
+
+.superui-stepper--invalid .superui-stepper__input[data-typing]:focus {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The Stepper has its own outline and lines, so its buttons need no frame from Button. */
+
+@media (forced-colors: active) {
+  .superui-stepper .superui-stepper__button.superui-stepper__button.superui-stepper__button:where(:not(:focus-visible)) {
+    outline: none;
+  }
+
+  .superui-stepper--disabled .superui-stepper__value {
+    color: GrayText;
+  }
 }

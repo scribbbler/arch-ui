@@ -4,21 +4,38 @@
   "description": "A time selection dropdown that renders a scrollable list of time slots. Supports 12-hour and 24-hour formats, configurable step intervals, and multiple sizes.",
   "status": "stable",
   "accessibility": {
-    "role": "listbox (dropdown), option (time slots)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "ArrowUp", "ArrowDown", "Enter", "Space", "Escape"],
+    "role": "combobox (the field), textbox (the field with allowTyping or readOnly), listbox (dropdown), option (time slots)",
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "Home",
+      "End",
+      "Enter",
+      "Space",
+      "Escape"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-disabled",
       "aria-selected",
       "aria-expanded",
-      "aria-haspopup"
+      "aria-haspopup",
+      "aria-controls"
     ],
     "notes": [
-      "The input triggers a time slot dropdown on click or Enter/Space.",
-      "Arrow keys navigate through time options in the dropdown.",
-      "Escape closes the dropdown and returns focus to the input.",
-      "Selected time is announced via aria-selected on the active option.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "The input opens the list on click, Enter, Space, ArrowUp, or ArrowDown. Focus moves to the selected time, or the first.",
+      "ArrowUp and ArrowDown move through the times. Home and End go to the first and last. Enter or Space chooses one.",
+      "Escape or choosing a time closes the list and returns focus to the input. Tabbing or clicking out closes it without moving focus back.",
+      "The list shows above everything else, so a Dialog, Drawer, Modal, or Sheet can't cut it off. It goes below the field, or above it if it doesn't fit. If it fits on neither side, it gets shorter and scrolls. Browsers without CSS anchor positioning keep it inside the element around the field, which can cut it off.",
+      "Selected time is announced via aria-selected on its option.",
+      "Options show the focus ring inside their edge, because the list cuts off what sticks out.",
+      "The input has a thick outline on its own edge while the list is open, in the accent color, green when complete, or red with aria-invalid. Reached with Tab, it has the focus ring outside the field.",
+      "With allowTyping, a button in the field opens the list, and so do the up and down arrows. The time is read when people leave the field or press Enter. An error shows below the field, with a filled warning icon that screen readers skip, and is announced.",
+      "The field that opens on a click is a combobox and says whether it is open. With allowTyping, the button in the field says it.",
+      "In a FormControl, the field takes its id, label, messages and states.",
+      "With appearance=\"wheel\", each column is a listbox. The arrow keys move in it, Tab goes to the next column, and typed numbers go straight to a time."
     ]
   },
   "props": {
@@ -39,35 +56,114 @@
     },
     "format": {
       "type": "'12' | '24'",
-      "default": "\"12\"",
-      "description": "Whether to show time in 12-hour (AM/PM) or 24-hour format."
+      "default": "From the lang of the page",
+      "description": "Shows 12 or 24 hours, and gives the time to onChange that way. Without it, people see what is usual in the language of the page, and onChange always gets '09:30 AM'."
     },
     "placeholder": {
       "type": "string",
       "default": "\"Select time\"",
-      "description": "Placeholder text shown when no time is selected."
+      "description": "Shown in the empty field. With allowTyping it is an example, unless you set it."
+    },
+    "id": {
+      "type": "string",
+      "description": "The id of the input, so that a label can point at it. Also inherited from FormControl."
     },
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the timepicker input and prevents opening the dropdown."
+      "description": "Disables the timepicker input and prevents opening the dropdown. Also inherited from FormControl."
     },
     "size": {
-      "type": "'compact' | 'default' | 'large'",
-      "default": "\"default\"",
+      "type": "'small' | 'medium' | 'large'",
+      "default": "\"medium\"",
       "description": "Controls the input height, padding, and font size."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root wrapper element."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end of the field, in place of the complete or incomplete icon."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the component."
+    },
+    "minTime": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The earliest time, such as '09:00'."
+    },
+    "maxTime": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The latest time, such as '17:30'."
+    },
+    "startTime": {
+      "type": "string | null",
+      "default": "undefined",
+      "description": "For an end time: the time it starts. The list begins after it and shows how long each choice takes."
+    },
+    "allowTyping": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lets people type a time, such as 9, 9.30 or 21:30. The list opens from a button in the field."
+    },
+    "deviceControl": {
+      "type": "boolean",
+      "default": false,
+      "description": "Uses the time control of the device, such as the wheel on a phone. It replaces the list, typing and startTime lengths. The device decides between 12 and 24 hours."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a button that empties the field."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the time, but nobody can change it. Also inherited from FormControl."
+    },
+    "labels": {
+      "type": "Partial<TimepickerLabels>",
+      "default": "undefined",
+      "description": "Words to translate or change."
+    },
+    "defaultValue": {
+      "type": "string | null",
+      "default": "undefined",
+      "description": "The time at the start, for a field that keeps its own. Use null to start empty."
+    },
+    "appearance": {
+      "type": "'list' | 'wheel'",
+      "default": "\"list\"",
+      "description": "A wheel has columns for the hour and the minute that people spin, which is quick on a phone."
+    },
+    "name": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Name of the field in a form. Sends 24 hours, such as 21:30, however people see it."
     }
   },
   "usage": {
     "do": [
       "Always provide an accessible label via aria-label or a linked FormLabel.",
       "Use step to control granularity — 15 for quarter-hour, 30 for half-hour, 60 for hourly.",
-      "Pair with Datepicker for full date-time selection."
+      "For a date and a time together, use Datepicker with showTime, not both next to each other."
     ],
     "dont": [
       "Do not use for duration input — this is for time-of-day selection.",
@@ -76,24 +172,62 @@
     ]
   },
   "tokens": [
-    "color-background-default",
-    "color-background-muted",
-    "color-background-primary",
-    "color-background-disabled",
-    "color-border-default",
-    "color-border-subtle",
+    "border-width-control",
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-active",
+    "color-background-hover",
+    "color-background-selected",
+    "color-border-floating",
     "color-border-focus",
+    "color-field-bg",
+    "color-field-bg-disabled",
+    "color-field-bg-readonly",
+    "color-field-border",
+    "color-field-border-danger",
+    "color-field-border-disabled",
+    "color-field-border-readonly",
+    "color-field-border-success",
+    "color-field-border-typing",
+    "color-field-placeholder",
+    "color-field-text",
+    "color-field-text-disabled",
+    "color-icon-danger",
+    "color-icon-success",
+    "color-surface-overlay",
+    "color-text-danger",
     "color-text-default",
     "color-text-subtle",
-    "color-text-inverse",
-    "color-text-disabled",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "spacing-16",
-    "radius-component-md",
-    "shadow-sm",
-    "typography-scale-text-sm",
-    "border-width-default"
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-large",
+    "radius-component-medium",
+    "shadow-component-large",
+    "size-control-large",
+    "size-control-medium",
+    "size-control-small",
+    "size-control-xsmall",
+    "size-icon-medium",
+    "size-icon-small",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap",
+    "spacing-control-gap-small",
+    "spacing-field-icon-gap",
+    "spacing-field-message-gap",
+    "spacing-field-padding-x",
+    "spacing-focus-offset",
+    "timepicker-max-height",
+    "timepicker-wheel-width",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-large-font-size",
+    "typography-scale-paragraph-large-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-dropdown"
   ]
 }

@@ -1,271 +1,496 @@
-/* PhoneInput — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web phone-input/styled-components visual design.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+/* PhoneInput — Super UI component styles */
 
 /* ─── Wrapper — flex row layout ──────────────────────────────────────────────── */
 
-.arch-phone-input {
+.superui-phone-input {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: stretch;
   width: 100%;
 }
 
-/* ─── Country code button / select root ──────────────────────────────────────── */
+/* ─── Country code ───────────────────────────────────────────────────────────── */
+/* A Button that looks like the first part of the field. The line between the two is
+   the start edge of the number. */
 
-.arch-phone-input__country-btn {
-  display: inline-block;
-  border-start-end-radius: var(--radius-none);
-  border-end-end-radius: var(--radius-none);
+.superui-phone-input .superui-phone-input__country-btn {
   flex-shrink: 0;
+  padding-inline: var(--spacing-field-padding-x);
+  border: var(--border-width-control) solid var(--color-field-border);
   border-inline-end: none;
+  border-radius: var(--radius-component-medium);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
 }
 
-/* Size-based widths matching Base Web (50/60/70/80px) */
-.arch-phone-input--mini .arch-phone-input__country-btn {
-  width: var(--spacing-48);
-  min-block-size: var(--spacing-28);
+/* The same ring as the number has, shown above the number. */
+.superui-phone-input .superui-phone-input__country-btn:focus-visible {
+  outline-offset: var(--spacing-focus-offset);
+  box-shadow: none;
+  z-index: var(--z-semantic-raised);
 }
 
-.arch-phone-input--compact .arch-phone-input__country-btn {
-  width: var(--spacing-56);
-  min-block-size: var(--spacing-36);
+.superui-phone-input--positive .superui-phone-input__country-btn {
+  border-color: var(--color-field-border-success);
 }
 
-.arch-phone-input--default .arch-phone-input__country-btn {
-  width: var(--spacing-64);
-  min-block-size: var(--spacing-48);
+.superui-phone-input--error .superui-phone-input__country-btn {
+  border-color: var(--color-field-border-danger);
 }
 
-.arch-phone-input--large .arch-phone-input__country-btn {
-  width: var(--spacing-80);
-  min-block-size: var(--spacing-56);
+/* The class is written twice, so this wins over a disabled Button in any order of the stylesheets. */
+.superui-phone-input .superui-phone-input__country-btn.superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-disabled);
+  background-color: var(--color-field-bg-disabled);
+  color: var(--color-field-text-disabled);
+}
+
+.superui-phone-input--xsmall .superui-phone-input__country-btn {
+  min-inline-size: var(--size-slot-small);
+  block-size: var(--size-control-xsmall);
+}
+
+.superui-phone-input--small .superui-phone-input__country-btn {
+  min-inline-size: var(--size-slot-medium);
+  block-size: var(--size-control-small);
+}
+
+.superui-phone-input--medium .superui-phone-input__country-btn {
+  min-inline-size: var(--size-slot-large);
+  block-size: var(--size-control-medium);
+}
+
+.superui-phone-input--large .superui-phone-input__country-btn {
+  min-inline-size: var(--size-slot-xlarge);
+  block-size: var(--size-control-large);
 }
 
 /* ─── Flag container ─────────────────────────────────────────────────────────── */
 
-.arch-phone-input__flag {
+.superui-phone-input__flag {
   display: flex;
   align-items: center;
 }
 
-/* Size-based flag font sizes matching Base Web */
-.arch-phone-input--mini .arch-phone-input__flag {
-  font-size: var(--spacing-20);
+/* Size-based flag font sizes */
+.superui-phone-input--xsmall .superui-phone-input__flag {
+  font-size: var(--size-icon-medium);
 }
 
-.arch-phone-input--compact .arch-phone-input__flag {
-  font-size: var(--spacing-24);
+.superui-phone-input--small .superui-phone-input__flag {
+  font-size: var(--size-icon-large);
 }
 
-.arch-phone-input--default .arch-phone-input__flag {
-  font-size: var(--spacing-28);
+.superui-phone-input--medium .superui-phone-input__flag {
+  font-size: var(--size-icon-emphasis);
 }
 
-.arch-phone-input--large .arch-phone-input__flag {
-  font-size: var(--spacing-32);
+.superui-phone-input--large .superui-phone-input__flag {
+  font-size: var(--size-icon-xlarge);
 }
 
 /* ─── Dial code ──────────────────────────────────────────────────────────────── */
 
-.arch-phone-input__dial-code {
-  margin-inline-start: var(--spacing-4);
+.superui-phone-input__dial-code {
+  margin-inline-start: var(--spacing-component-xsmall);
   display: flex;
   align-items: center;
 }
 
 /* ─── Country select container ───────────────────────────────────────────────── */
 
-.arch-phone-input__country-container {
+.superui-phone-input__country-container {
   display: flex;
   align-items: center;
 }
 
-/* ─── Country dropdown ───────────────────────────────────────────────────────── */
+/* ─── Country menu ───────────────────────────────────────────────────────────── */
 
-.arch-phone-input__dropdown {
-  padding-block: 0;
+/* A thick outline while the menu is open, like a list that a field opens. */
+.superui-phone-input.superui-phone-input--open .superui-phone-input__country-btn {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
 }
 
-.arch-phone-input__dropdown-item {
-  display: flex;
-  align-items: center;
-  height: var(--spacing-40);
-  padding: 0;
+.superui-phone-input--open.superui-phone-input--positive .superui-phone-input__country-btn {
+  outline-color: var(--color-field-border-success);
 }
 
-.arch-phone-input__dropdown-flag {
-  display: flex;
-  align-items: center;
-  padding-inline-start: var(--spacing-16);
+.superui-phone-input--open.superui-phone-input--error .superui-phone-input__country-btn {
+  outline-color: var(--color-field-border-danger);
 }
 
-.arch-phone-input__dropdown-name {
-  padding-inline-start: var(--spacing-16);
+/* Points up while the menu is open. */
+.superui-phone-input__country-btn .superui-button__enhancer--end {
+  color: var(--color-field-icon);
+  transition: rotate var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
 }
 
-.arch-phone-input__dropdown-dialcode {
-  padding-inline-end: var(--spacing-16);
-  margin-inline-start: auto;
+.superui-phone-input--open .superui-phone-input__country-btn .superui-button__enhancer--end {
+  rotate: 180deg;
 }
 
-/* ─── Phone number input — mirrors Base Web Input root ───────────────────────── */
+.superui-phone-input__country-btn:disabled .superui-button__enhancer--end {
+  color: var(--color-icon-disabled);
+}
 
-.arch-phone-input__input {
-  /* Layout */
-  display: block;
-  width: 100%;
+@media (prefers-reduced-motion: reduce) {
+  .superui-phone-input__country-btn .superui-button__enhancer--end {
+    transition: none;
+  }
+}
+
+/* Without the top layer, the menu is only above what follows if the whole field is. */
+.superui-phone-input--open {
+  z-index: var(--z-semantic-dropdown);
+}
+
+.superui-phone-input__menu {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline: 0;
+  z-index: var(--z-semantic-dropdown);
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  margin-block-start: var(--spacing-component-xsmall);
+  /* Never taller than the window, such as a phone on its side. */
+  max-block-size: min(var(--phone-input-max-height), calc(100dvh - 2 * var(--spacing-component-xsmall)));
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-floating);
+  border-radius: var(--radius-component-large);
+  background-color: var(--color-surface-overlay);
+  color: var(--color-text-default);
+  box-shadow: var(--shadow-component-large);
+}
+
+/* The padding leaves room for the focus ring of the search field. */
+.superui-phone-input__search {
+  flex-shrink: 0;
+  padding: var(--spacing-component-small);
+}
+
+.superui-phone-input__countries {
+  min-block-size: 0;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  outline: none;
+}
+
+.superui-phone-input__country {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-control-gap);
+  min-block-size: var(--size-target-minimum);
+  padding-block: var(--spacing-component-small);
+  padding-inline: var(--spacing-field-padding-x);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  cursor: pointer;
+}
+
+.superui-phone-input__country-name {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.superui-phone-input__country-code {
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+}
+
+.superui-phone-input__country--selected {
+  background-color: var(--color-background-selected);
+  font-weight: var(--typography-emphasis-strong);
+}
+
+/* See-through layers, so they also show on the chosen country. */
+@media (hover: hover) {
+  .superui-phone-input__country:hover {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+}
+
+.superui-phone-input__country.superui-phone-input__country--active,
+.superui-phone-input__country:active {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
+}
+
+.superui-phone-input__no-countries {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.superui-phone-input__no-countries:not(:empty) {
+  padding-block: var(--spacing-component-small) var(--spacing-component-large);
+  padding-inline: var(--spacing-field-padding-x);
+}
+
+/* ─── Number — the same look as Input ────────────────────────────────────────── */
+
+.superui-phone-input__input {
+  display: block;
+  box-sizing: border-box;
+  position: relative;
   flex: 1;
   min-width: 0;
-
-  /* Appearance — transparent border, subtle background */
-  appearance: none;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-start-start-radius: var(--radius-none);
-  border-end-start-radius: var(--radius-none);
-  border-start-end-radius: var(--radius-component-md);
-  border-end-end-radius: var(--radius-component-md);
-  color: var(--color-text-default);
-  caret-color: var(--color-text-default);
-  font-family: inherit;
-
-  /* Reset */
+  max-width: 100%;
+  padding-block: 0;
+  padding-inline: var(--spacing-field-padding-x);
+  text-overflow: ellipsis;
   margin: 0;
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-inline-start-width: var(--border-width-divider);
+  border-radius: var(--radius-component-medium);
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  caret-color: var(--color-field-text);
+  font-family: inherit;
   outline: none;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-/* ─── Placeholder ────────────────────────────────────────────────────────────── */
-
-.arch-phone-input__input::placeholder {
-  color: var(--color-text-placeholder);
+.superui-phone-input__input::placeholder {
+  color: var(--color-field-placeholder);
+  opacity: 1;
 }
 
-/* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
-
-.arch-phone-input__input:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
+@media (prefers-reduced-motion: reduce) {
+  .superui-phone-input__input {
+    transition: none;
+  }
 }
 
-/* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
-
-.arch-phone-input__input:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
+.superui-phone-input--xsmall .superui-phone-input__input {
+  block-size: var(--size-control-xsmall);
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
+.superui-phone-input--small .superui-phone-input__input {
+  block-size: var(--size-control-small);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
 
-.arch-phone-input__input:focus-visible {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
+.superui-phone-input--medium .superui-phone-input__input {
+  block-size: var(--size-control-medium);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+.superui-phone-input--large .superui-phone-input__input {
+  block-size: var(--size-control-large);
+  font-size: var(--typography-scale-paragraph-large-font-size);
+  line-height: var(--typography-scale-paragraph-large-line-height);
+}
+
+.superui-phone-input--positive .superui-phone-input__input {
+  border-color: var(--color-field-border-success);
+  border-inline-start-color: var(--color-field-border);
+}
+
+.superui-phone-input--error .superui-phone-input__input {
+  border-color: var(--color-field-border-danger);
+  border-inline-start-color: var(--color-field-border);
+}
+
+/* ─── Focus ──────────────────────────────────────────────────────────────────── */
+/* useFieldFocus sets data-typing. Reached with Tab, the field keeps its own outline
+   and gets the same ring as a button. People also see this if the script has not run. */
+
+.superui-phone-input__input:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Clicked into or typing: a thick outline over the thin one, so nothing moves. */
+.superui-phone-input__input[data-typing]:focus {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-phone-input--positive .superui-phone-input__input[data-typing]:focus {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-phone-input--error .superui-phone-input__input[data-typing]:focus {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+/* The country can't be changed either, so it has no arrow. */
+
+.superui-phone-input--readonly .superui-phone-input__input {
+  background-color: var(--color-field-bg-readonly);
+}
+
+.superui-phone-input--readonly:not(.superui-phone-input--positive, .superui-phone-input--error)
+  .superui-phone-input__input {
+  border-color: var(--color-field-border-readonly);
+}
+
+.superui-phone-input--readonly .superui-phone-input__input[data-typing]:focus {
   outline: none;
 }
 
-/* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
-
-.arch-phone-input--error .arch-phone-input__input {
-  border-color: var(--color-border-danger);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
+/* One country: nothing to choose, so it is only text in front of the number. */
+.superui-phone-input.superui-phone-input--one-country .superui-phone-input__country-btn:disabled {
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  cursor: default;
 }
 
-.arch-phone-input--error .arch-phone-input__input:focus-visible {
-  border-color: var(--color-border-danger);
+.superui-phone-input--one-country:not(.superui-phone-input--positive, .superui-phone-input--error)
+  .superui-phone-input__country-btn.superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border);
 }
 
-/* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
-
-.arch-phone-input--positive .arch-phone-input__input {
-  border-color: var(--color-border-success);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
+.superui-phone-input--one-country.superui-phone-input--positive .superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-success);
 }
 
-.arch-phone-input--positive .arch-phone-input__input:focus-visible {
-  border-color: var(--color-border-success);
+.superui-phone-input--one-country.superui-phone-input--error .superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-danger);
 }
 
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
+.superui-phone-input--one-country .superui-phone-input__country-btn .superui-button__enhancer--end {
+  display: none;
+}
 
-.arch-phone-input--disabled .arch-phone-input__input {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  -webkit-text-fill-color: var(--color-text-disabled);
+.superui-phone-input.superui-phone-input--readonly .superui-phone-input__country-btn:disabled {
+  border-color: var(--color-field-border-readonly);
+  color: var(--color-field-text);
+  cursor: default;
+}
+
+.superui-phone-input--readonly .superui-phone-input__country-btn .superui-button__enhancer--end {
+  display: none;
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-phone-input .superui-phone-input__input:disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  border-inline-start-color: var(--color-border-default);
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
   cursor: not-allowed;
 }
 
-.arch-phone-input--disabled .arch-phone-input__input::placeholder {
-  color: var(--color-text-disabled);
+.superui-phone-input .superui-phone-input__input:disabled::placeholder {
+  color: var(--color-field-text-disabled);
 }
 
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
-   mini:    paddingBlock=4   paddingInline=16  font=ParagraphXSmall
-   compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
-   default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
-   large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
-   ──────────────────────────────────────────────────────────────────────────── */
+/* ─── Status icon ────────────────────────────────────────────────────────────── */
 
-.arch-phone-input__input--mini {
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-paragraph-xsmall-font-size);
-  line-height: var(--typography-scale-paragraph-xsmall-line-height);
-  min-block-size: var(--spacing-28);
-}
-
-.arch-phone-input__input--compact {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  line-height: var(--typography-scale-paragraph-small-line-height);
-  min-block-size: var(--spacing-36);
-}
-
-.arch-phone-input__input--default {
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-  min-block-size: var(--spacing-48);
-}
-
-.arch-phone-input__input--large {
-  padding-block: var(--spacing-16);
-  padding-inline: var(--spacing-16);
-  font-size: var(--typography-scale-paragraph-large-font-size);
-  line-height: var(--typography-scale-paragraph-large-line-height);
-  min-block-size: var(--spacing-56);
-}
-
-/* ─── Trailing icon (field state) ───────────────────────────────────────────── */
-
-.arch-phone-input__trailing-icon {
+.superui-phone-input__trailing-icon {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--spacing-field-padding-x);
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding-inline-end: var(--spacing-12);
-  line-height: 1;
+  pointer-events: none;
 }
 
-/* Complete — trailing icon color */
-.arch-phone-input--complete .arch-phone-input__trailing-icon {
-  color: var(--color-feedback-success-text);
+.superui-phone-input__trailing-icon svg,
+.superui-phone-input__trailing-icon .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
 }
 
-/* Incomplete — trailing icon color */
-.arch-phone-input--incomplete .arch-phone-input__trailing-icon {
-  color: var(--color-feedback-danger-text);
+.superui-phone-input--complete .superui-phone-input__trailing-icon {
+  color: var(--color-icon-success);
 }
 
-/* Loading — muted input text */
-.arch-phone-input--loading .arch-phone-input__input {
-  color: var(--color-text-subtle);
+.superui-phone-input--incomplete .superui-phone-input__trailing-icon {
+  color: var(--color-icon-danger);
+}
+
+/* Room for the icon, so text never runs under it. */
+.superui-phone-input--has-icon .superui-phone-input__input {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+}
+
+/* ─── Right-to-left pages ────────────────────────────────────────────────────── */
+/* The two parts and the icon change sides, but the number still reads left to right.
+   Start and end are swapped here because of that. The page's direction is read from the
+   wrapper, because browsers always call a phone field left to right. */
+
+.superui-phone-input:dir(rtl) .superui-phone-input__input {
+  direction: ltr;
+  text-align: end;
+  border-radius: var(--radius-component-medium);
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.superui-phone-input--has-icon:dir(rtl) .superui-phone-input__input {
+  padding-inline-start: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+  padding-inline-end: var(--spacing-field-padding-x);
+}
+
+.superui-phone-input--positive:dir(rtl) .superui-phone-input__input {
+  border-inline-start-color: var(--color-field-border-success);
+  border-inline-end-color: var(--color-field-border);
+}
+
+.superui-phone-input--error:dir(rtl) .superui-phone-input__input {
+  border-inline-start-color: var(--color-field-border-danger);
+  border-inline-end-color: var(--color-field-border);
+}
+
+.superui-phone-input:dir(rtl) .superui-phone-input__input:disabled {
+  border-inline-start-color: var(--color-field-border-disabled);
+  border-inline-end-color: var(--color-border-default);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. The chosen row takes the system's color for that, and the row
+   that the arrow keys are on gets an outline. */
+
+@media (forced-colors: active) {
+  /* The button has its own border, so it needs no second frame from Button. */
+  .superui-phone-input:not(.superui-phone-input--open) .superui-phone-input__country-btn.superui-phone-input__country-btn:where(:not(:focus-visible)) {
+    outline: none;
+  }
+
+  .superui-phone-input__country--active {
+    outline: var(--border-width-focus) solid currentColor;
+    outline-offset: calc(-1 * var(--border-width-focus));
+  }
+
+  .superui-phone-input__country.superui-phone-input__country--selected {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    background-image: none;
+    color: HighlightText;
+  }
+
+  .superui-phone-input__country--selected .superui-phone-input__country-code {
+    color: inherit;
+  }
+
+  /* An outline in the text color of the fill would look like a smaller fill. */
+  .superui-phone-input__country--selected.superui-phone-input__country--active {
+    background-image: none;
+    outline-color: CanvasText;
+    box-shadow: inset 0 0 0 calc(2 * var(--border-width-focus)) Canvas;
+  }
 }

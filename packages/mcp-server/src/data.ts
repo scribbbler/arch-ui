@@ -6,6 +6,7 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getShownStatus } from '../../components/status.mjs';
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 const REPO_ROOT = resolve(__dirname, '..', '..', '..');
@@ -19,6 +20,15 @@ export interface TokenEntry {
   original?: string;
 }
 
+export interface PropSpec {
+  type: string;
+  default?: unknown;
+  description: string;
+  required?: boolean;
+}
+
+export type PropSpecs = Record<string, PropSpec>;
+
 export interface ComponentManifest {
   name: string;
   version?: string;
@@ -31,12 +41,9 @@ export interface ComponentManifest {
     ariaAttributes?: string[];
     notes?: string[];
   };
-  props?: Record<string, {
-    type: string;
-    default?: string;
-    description: string;
-    required?: boolean;
-  }>;
+  /** The names of the parts, when props are listed for each part. */
+  components?: string[];
+  props?: PropSpecs | Record<string, PropSpecs>;
   subComponents?: Record<string, unknown>;
   subcomponents?: Record<string, unknown>;
   variants?: Record<string, string>;
@@ -65,6 +72,7 @@ function loadTokens(): void {
 
 function loadComponents(): void {
   const componentsDir = resolve(REPO_ROOT, 'packages/components/src');
+  const { version } = JSON.parse(readFileSync(resolve(componentsDir, '../package.json'), 'utf-8'));
   components = {};
 
   const dirs = readdirSync(componentsDir).filter((d) => {
@@ -77,6 +85,7 @@ function loadComponents(): void {
     try {
       const raw = readFileSync(manifestPath, 'utf-8');
       const manifest: ComponentManifest = JSON.parse(raw);
+      manifest.status = getShownStatus(manifest.status, version);
       components[manifest.name.toLowerCase()] = manifest;
     } catch {
       // No manifest for this component — skip
@@ -97,6 +106,24 @@ export function getTokens(): Record<string, TokenEntry> {
 
 export function getComponents(): Record<string, ComponentManifest> {
   return components;
+}
+
+/** Every part a manifest describes, and its props when the manifest lists them. */
+export function getParts(manifest: ComponentManifest): Record<string, PropSpecs | undefined> {
+  const { name, components: partNames, props = {} } = manifest;
+  /* A few manifests, such as FormControl, list the props of each part. */
+  if (partNames) {
+    return Object.fromEntries(
+      partNames.map((part) => [part, (props as Record<string, PropSpecs>)[part]]),
+    );
+  }
+  /* Some keys name several props: "sort, defaultSort, onSortChange". */
+  const own = Object.entries(props as PropSpecs).flatMap(([key, spec]) => key.split(', ').map((prop) => [prop, spec] as const));
+  const parts: Record<string, PropSpecs | undefined> = { [name]: Object.fromEntries(own) };
+  for (const [part, details] of Object.entries({ ...manifest.subComponents, ...manifest.subcomponents })) {
+    parts[part] = (details as { props?: PropSpecs } | undefined)?.props;
+  }
+  return parts;
 }
 
 /** Levenshtein distance for fuzzy matching. */

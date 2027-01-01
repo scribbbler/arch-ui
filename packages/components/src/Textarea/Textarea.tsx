@@ -1,14 +1,23 @@
-import React, { forwardRef, useCallback, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useId, useLayoutEffect, useRef } from 'react';
+import { CancelIcon } from '@superuikit/icons/CancelIcon';
+import { CheckCircleIcon } from '@superuikit/icons/CheckCircleIcon';
+import { CloseIcon } from '@superuikit/icons/CloseIcon';
 import { Button } from '../Button';
-import { useFormControl } from '../FormControl/index';
 import { Skeleton } from '../Skeleton';
 import { Spinner } from '../Spinner';
+import { VisuallyHidden } from '../VisuallyHidden';
+import { clearField } from '../field/clearField';
+import { useField } from '../field/useField';
+import { useOwnText } from '../field/useOwnText';
+import { useFieldFocus } from '../field-focus/fieldFocus';
+import { useWords } from '../Locale/useWords';
+import { DEFAULT_TEXTAREA_LABELS, type TextareaLabels } from './Textarea.labels';
 import './Textarea.css';
 
 /* ─── Types ───────────────────────────────────────────────────────────────────── */
 
 export type TextareaResize = 'none' | 'vertical' | 'both';
-export type TextareaSize = 'xs' | 'sm' | 'md' | 'lg';
+export type TextareaSize = 'xsmall' | 'small' | 'medium' | 'large';
 
 export interface TextareaProps
   extends Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'size'> {
@@ -28,7 +37,7 @@ export interface TextareaProps
   clearable?: boolean;
   /** Shows a positive (success/valid) border style. */
   positive?: boolean;
-  /** Size variant — controls padding and font size. Defaults to 'md'. */
+  /** Size variant — controls padding and font size. Defaults to 'medium'. */
   size?: TextareaSize;
   /** Disables the textarea. Also inherited from FormControl context. */
   disabled?: boolean;
@@ -44,7 +53,23 @@ export interface TextareaProps
   loading?: boolean;
   /** Renders a Skeleton placeholder instead of the component. */
   preloading?: boolean;
+  /** Your own words, for example in another language. */
+  labels?: Partial<TextareaLabels>;
 }
+
+/* The line height and padding of each size in Textarea.css. */
+const lines = {
+  xsmall: ['typography-scale-paragraph-xsmall-line-height', 'spacing-component-xsmall'],
+  small: ['typography-scale-paragraph-small-line-height', 'spacing-component-small'],
+  medium: ['typography-scale-paragraph-medium-line-height', 'spacing-field-padding-y'],
+  large: ['typography-scale-paragraph-large-line-height', 'spacing-component-large'],
+} as const;
+
+/** The skeleton is as tall as the field it stands for. */
+const getSkeletonHeight = (size: keyof typeof lines, rows: number) => {
+  const [line, padding] = lines[size];
+  return `calc(${rows} * var(--${line}) + 2 * var(--${padding}) + 2 * var(--border-width-control))`;
+};
 
 /* ─── Component ──────────────────────────────────────────────────────────────── */
 
@@ -73,10 +98,12 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       resize = 'vertical',
       autoResize = false,
       clearable = false,
-      positive = false,
-      size = 'md',
+      positive: positiveProp = false,
+      size = 'medium',
+      labels: labelsProp,
       disabled: disabledProp,
-      readOnly,
+      readOnly: readOnlyProp,
+      required: requiredProp,
       className,
       complete = false,
       incomplete = false,
@@ -85,38 +112,32 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       id: idProp,
       'aria-describedby': ariaDescribedByProp,
       'aria-invalid': ariaInvalidProp,
+      value,
+      defaultValue,
       onChange,
       ...rest
     },
     ref
   ) {
-    /* ── Preloading: render skeleton instead of component ──────────────── */
-    if (preloading) {
-      return <Skeleton width="100%" height="48px" />;
-    }
-
-    const ctx = useFormControl();
-
-    /* Merge props with context — explicit props take priority */
-    const id = idProp ?? ctx.id ?? undefined;
-    const disabled = disabledProp ?? ctx.disabled;
-    const required = rest.required ?? ctx.required;
-    const invalid =
-      ariaInvalidProp !== undefined ? ariaInvalidProp : ctx.invalid || undefined;
-
-    /* Build aria-describedby from context ids when inside a FormControl */
-    const describedByParts: string[] = [];
-    if (ariaDescribedByProp) {
-      describedByParts.push(ariaDescribedByProp as string);
-    } else if (ctx.id) {
-      if (ctx.invalid) describedByParts.push(`${ctx.id}-error`);
-      describedByParts.push(`${ctx.id}-helper`);
-    }
+    const labels = useWords('textarea', DEFAULT_TEXTAREA_LABELS, labelsProp);
+    const { id, disabled, readOnly, required, invalid, positive, describedBy } = useField({
+      id: idProp,
+      disabled: disabledProp,
+      readOnly: readOnlyProp,
+      required: requiredProp,
+      positive: positiveProp,
+      invalid: ariaInvalidProp,
+      'aria-label': rest['aria-label'],
+      'aria-labelledby': rest['aria-labelledby'],
+      'aria-describedby': ariaDescribedByProp,
+    });
+    const loadingId = useId();
     const ariaDescribedBy =
-      describedByParts.length > 0 ? describedByParts.join(' ') : undefined;
+      [describedBy, loading && loadingId].filter(Boolean).join(' ') || undefined;
 
     /* autoResize — grow the textarea to fit its content */
     const internalRef = useRef<HTMLTextAreaElement | null>(null);
+    useFieldFocus(internalRef);
 
     const setRef = useCallback(
       (node: HTMLTextAreaElement | null) => {
@@ -131,47 +152,44 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       [ref]
     );
 
-    /* Track value internally for clearable display */
-    const [internalValue, setInternalValue] = useState('');
-    const currentValue = rest.value !== undefined ? String(rest.value) : internalValue;
+    const { text, setOwnText, startOver, textProps } = useOwnText(internalRef, value, defaultValue);
+    /* The skeleton replaces the field, so what was typed in it is gone. */
+    if (preloading) startOver();
+
+    const fitHeight = useCallback(() => {
+      const el = internalRef.current;
+      if (!autoResize || !el) return;
+      /* Reset height first so scrollHeight reports the natural content height */
+      el.style.height = 'auto';
+      el.style.height = `${el.scrollHeight}px`;
+    }, [autoResize]);
+
+    /* Also for text that was there from the start, or that the parent changes. An empty field
+       that never grew keeps the height of its rows. */
+    useLayoutEffect(() => {
+      if (text !== '' || internalRef.current?.style.height) fitHeight();
+    }, [text, fitHeight]);
 
     const handleChange = useCallback(
       (event: React.ChangeEvent<HTMLTextAreaElement>) => {
-        setInternalValue(event.target.value);
-        if (autoResize && internalRef.current) {
-          const el = internalRef.current;
-          /* Reset height first so scrollHeight reports the natural content height */
-          el.style.height = 'auto';
-          el.style.height = `${el.scrollHeight}px`;
-        }
+        setOwnText(event.target.value);
+        fitHeight();
         onChange?.(event);
       },
-      [autoResize, onChange]
+      [fitHeight, onChange, setOwnText]
     );
 
-    const showClear = clearable && !disabled && !readOnly && currentValue !== '';
-
-    function handleClear() {
-      setInternalValue('');
-      if (onChange) {
-        const syntheticEvent = {
-          target: { ...internalRef.current, value: '' },
-          currentTarget: { ...internalRef.current, value: '' },
-        } as React.ChangeEvent<HTMLTextAreaElement>;
-        onChange(syntheticEvent);
-      }
-      internalRef.current?.focus();
-    }
+    const showClear = clearable && !disabled && !readOnly && text !== '';
 
     const effectiveResize = autoResize ? 'none' : resize;
 
     const classes = [
-      'arch-textarea',
-      `arch-textarea--${size}`,
-      positive && !invalid ? 'arch-textarea--positive' : '',
+      'superui-textarea',
+      `superui-textarea--${size}`,
+      positive ? 'superui-textarea--positive' : '',
       autoResize
-        ? 'arch-textarea--auto-resize'
-        : `arch-textarea--resize-${effectiveResize}`,
+        ? 'superui-textarea--auto-resize'
+        : `superui-textarea--resize-${effectiveResize}`,
       className,
     ]
       .filter(Boolean)
@@ -180,35 +198,39 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     /* Determine trailing icon: loading > complete > incomplete */
     let trailingIcon: React.ReactNode = null;
     if (loading) {
-      trailingIcon = <Spinner size="xs" />;
+      trailingIcon = <Spinner size="xsmall" />;
     } else if (complete) {
       trailingIcon = (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-        </svg>
+        <CheckCircleIcon filled />
       );
     } else if (incomplete) {
       trailingIcon = (
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12 2C6.47 2 2 6.47 2 12s4.47 10 10 10 10-4.47 10-10S17.53 2 12 2zm5 13.59L15.59 17 12 13.41 8.41 17 7 15.59 10.59 12 7 8.41 8.41 7 12 10.59 15.59 7 17 8.41 13.41 12 17 15.59z" />
-        </svg>
+        <CancelIcon filled />
       );
     }
 
     const wrapperClasses = [
-      'arch-textarea-wrapper',
-      showClear && 'arch-textarea-wrapper--clearable',
-      complete && 'arch-textarea-wrapper--complete',
-      incomplete && 'arch-textarea-wrapper--incomplete',
-      loading && 'arch-textarea-wrapper--loading',
+      'superui-textarea-wrapper',
+      `superui-textarea-wrapper--${size}`,
+      trailingIcon && 'superui-textarea-wrapper--has-icon',
+      showClear && 'superui-textarea-wrapper--clearable',
+      complete && 'superui-textarea-wrapper--complete',
+      incomplete && 'superui-textarea-wrapper--incomplete',
+      loading && 'superui-textarea-wrapper--loading',
     ]
       .filter(Boolean)
       .join(' ');
+
+    /* Preloading: render a skeleton instead. Must stay below every hook. */
+    if (preloading) {
+      return <Skeleton width="100%" height={getSkeletonHeight(size, rows)} />;
+    }
 
     return (
       <div className={wrapperClasses}>
         <textarea
           {...rest}
+          {...textProps}
           ref={setRef}
           id={id}
           rows={rows}
@@ -225,18 +247,22 @@ const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
         {showClear && (
           <Button
             kind="tertiary"
-            size="compact"
+            size="small"
             shape="square"
-            className="arch-textarea__clear"
-            onClick={handleClear}
-            aria-label="Clear textarea"
-            tabIndex={-1}
-            startEnhancer={<span aria-hidden="true">&times;</span>}
+            className="superui-textarea__clear"
+            onClick={() => clearField(internalRef.current)}
+            aria-label={labels.clear}
+            startEnhancer={<CloseIcon />}
           />
         )}
         {trailingIcon && (
-          <span className="arch-textarea__trailing-icon" aria-hidden="true">
+          <span className="superui-textarea__trailing-icon" aria-hidden="true">
             {trailingIcon}
+          </span>
+        )}
+        {loading && (
+          <span id={loadingId}>
+            <VisuallyHidden>{labels.loading}</VisuallyHidden>
           </span>
         )}
       </div>

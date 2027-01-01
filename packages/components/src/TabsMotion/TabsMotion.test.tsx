@@ -1,5 +1,5 @@
 import React from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
@@ -45,6 +45,19 @@ describe('TabsMotion — rendering', () => {
     expect(ref.current).not.toBeNull();
     expect(ref.current?.tagName).toBe('DIV');
   });
+
+  it('shows the other icon only while the tab is open', () => {
+    const icons = { artwork: <i data-testid="line" />, activeArtwork: <i data-testid="filled" /> };
+    render(
+      <TabsMotion
+        activeKey="one"
+        onChange={() => undefined}
+        tabs={[{ key: 'one', label: 'One', ...icons }, { key: 'two', label: 'Two', ...icons }]}
+      />
+    );
+    expect(screen.getByRole('tab', { name: 'One' })).toContainElement(screen.getByTestId('filled'));
+    expect(screen.getByRole('tab', { name: 'Two' })).toContainElement(screen.getByTestId('line'));
+  });
 });
 
 /* ─── Active tab ─────────────────────────────────────────────────────────────── */
@@ -60,7 +73,7 @@ describe('TabsMotion — active tab', () => {
   it('applies active class to the active tab', () => {
     render(<TabsMotion tabs={defaultTabs} activeKey="billing" onChange={vi.fn()} />);
     expect(screen.getByText('Billing').closest('button')).toHaveClass(
-      'arch-tabs-motion__tab--active'
+      'superui-tabs-motion__tab--active'
     );
   });
 
@@ -80,14 +93,14 @@ describe('TabsMotion — fill', () => {
     const { container } = render(
       <TabsMotion tabs={defaultTabs} activeKey="overview" onChange={vi.fn()} fill="fixed" />
     );
-    expect(container.firstChild).toHaveClass('arch-tabs-motion--fill-fixed');
+    expect(container.firstChild).toHaveClass('superui-tabs-motion--fill-fixed');
   });
 
   it('does not apply fixed fill class for intrinsic (default)', () => {
     const { container } = render(
       <TabsMotion tabs={defaultTabs} activeKey="overview" onChange={vi.fn()} />
     );
-    expect(container.firstChild).not.toHaveClass('arch-tabs-motion--fill-fixed');
+    expect(container.firstChild).not.toHaveClass('superui-tabs-motion--fill-fixed');
   });
 });
 
@@ -117,5 +130,43 @@ describe('TabsMotion — accessibility', () => {
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Indicator ──────────────────────────────────────────────────────────────── */
+
+describe('TabsMotion — indicator', () => {
+  /* A 300px list with a 100px tab whose left edge is 180px in. */
+  const mockLayout = () => {
+    vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockReturnValue(180);
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(100);
+    vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(300);
+  };
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    document.head.querySelector('[data-test-rtl]')?.remove();
+  });
+
+  const getIndicator = () => {
+    const { container } = render(
+      <TabsMotion tabs={defaultTabs} activeKey={defaultTabs[0].key} onChange={() => undefined} />
+    );
+    return container.querySelector('.superui-tabs-motion__indicator');
+  };
+
+  it('moves right from the left edge', () => {
+    mockLayout();
+    expect(getIndicator()).toHaveStyle({ transform: 'translateX(180px)', width: '100px' });
+  });
+
+  it('moves left from the right edge in right-to-left layouts', () => {
+    mockLayout();
+    /* jsdom doesn't pass direction down from an ancestor. */
+    const style = document.createElement('style');
+    style.dataset.testRtl = '';
+    style.textContent = '[role="tablist"] { direction: rtl; }';
+    document.head.append(style);
+    expect(getIndicator()).toHaveStyle({ transform: 'translateX(-20px)', width: '100px' });
   });
 });

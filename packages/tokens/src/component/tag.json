@@ -1,0 +1,132 @@
+{
+  "tag": {
+    "radius": {
+      "$value": "{radius.component.small}",
+      "$type": "dimension"
+    },
+    "radius-large": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap-small}",
+      "$type": "dimension"
+    },
+    "weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "height-xsmall": {
+      "$value": "{size.tag.xsmall}",
+      "$type": "dimension"
+    },
+    "height-small": {
+      "$value": "{size.tag.small}",
+      "$type": "dimension"
+    },
+    "height-medium": {
+      "$value": "{size.tag.medium}",
+      "$type": "dimension"
+    },
+    "height-large": {
+      "$value": "{size.tag.large}",
+      "$type": "dimension"
+    },
+    "padding-x-xsmall": {
+      "$value": "{spacing.component.xsmall}",
+      "$type": "dimension"
+    },
+    "padding-x-small": {
+      "$value": "{spacing.component.small}",
+      "$type": "dimension"
+    },
+    "padding-x-medium": {
+      "$value": "{spacing.component.medium}",
+      "$type": "dimension"
+    },
+    "padding-x-large": {
+      "$value": "{spacing.component.medium}",
+      "$type": "dimension"
+    },
+    "bg-neutral": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "text-neutral": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "border-neutral": {
+      "$value": "{color.border.subtle}",
+      "$type": "color"
+    },
+    "bg-primary": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "text-primary": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    },
+    "bg-on-photo": {
+      "$value": "{color.surface.overlay}",
+      "$type": "color"
+    },
+    "text-on-photo": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "edge-on-photo": {
+      "$value": "{color.border.on-surface}",
+      "$type": "color"
+    },
+    "edge-on-photo-strong": {
+      "$value": "{color.border.on-inverse}",
+      "$type": "color"
+    },
+    "bg-neutral-strong": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "text-neutral-strong": {
+      "$value": "{color.text.inverse}",
+      "$type": "color"
+    },
+    "bg-info-strong": {
+      "$value": "{color.feedback.info-text}",
+      "$type": "color"
+    },
+    "text-info-strong": {
+      "$value": "{color.feedback.info-bg}",
+      "$type": "color"
+    },
+    "bg-success-strong": {
+      "$value": "{color.feedback.success-text}",
+      "$type": "color"
+    },
+    "text-success-strong": {
+      "$value": "{color.feedback.success-bg}",
+      "$type": "color"
+    },
+    "bg-warning-strong": {
+      "$value": "{color.feedback.warning-text}",
+      "$type": "color"
+    },
+    "text-warning-strong": {
+      "$value": "{color.feedback.warning-bg}",
+      "$type": "color"
+    },
+    "bg-danger-strong": {
+      "$value": "{color.feedback.danger-text}",
+      "$type": "color"
+    },
+    "text-danger-strong": {
+      "$value": "{color.feedback.danger-bg}",
+      "$type": "color"
+    },
+    "gap-large": {
+      "$value": "{spacing.control.gap}",
+      "$type": "dimension"
+    }
+  }
+}

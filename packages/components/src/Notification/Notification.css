@@ -1,115 +1,134 @@
-/* Notification — arch-ui component styles
+/* Notification — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
-/* ─── Base ───────────────────────────────────────────────────────────────────── */
+/* ─── Base ────────────────────────────────────────────────────────────────────── */
 
-.arch-notification {
+.superui-notification {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  padding: var(--spacing-16);
-  border-radius: var(--radius-component-md);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-}
-
-/* ─── Icon ───────────────────────────────────────────────────────────────────── */
-
-.arch-notification__icon {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-  margin-inline-end: var(--spacing-16);
-}
-
-/* ─── Body ───────────────────────────────────────────────────────────────────── */
-
-.arch-notification__body {
-  flex: 1;
-  min-inline-size: 0;
-}
-
-/* ─── Title ──────────────────────────────────────────────────────────────────── */
-
-.arch-notification__title {
-  display: block;
-  font-weight: var(--typography-weight-semibold);
-  margin-block-end: var(--spacing-4);
-}
-
-/* ─── Content ────────────────────────────────────────────────────────────────── */
-
-.arch-notification__content {
-  display: block;
+  gap: var(--spacing-container-gap-medium);
+  padding: var(--notification-padding);
+  border: var(--border-width-default) solid transparent;
+  border-radius: var(--notification-radius);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-/* ─── Close button ───────────────────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
-.arch-notification__close {
+.superui-notification__icon {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
   flex-shrink: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4);
-  border-radius: var(--radius-component-sm);
+}
+
+.superui-notification__status-icon {
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+/* ─── Body ────────────────────────────────────────────────────────────────────── */
+
+.superui-notification__body {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.superui-notification__title {
+  display: block;
+  font-weight: var(--typography-emphasis-medium);
+}
+
+.superui-notification__title + .superui-notification__content {
+  margin-block-start: var(--spacing-component-xsmall);
+}
+
+.superui-notification__content {
+  display: block;
+}
+
+/* ─── Close button ────────────────────────────────────────────────────────────── */
+
+/* The class is written twice, so these sizes win over Button's in any order of the stylesheets. */
+.superui-notification .superui-notification__close.superui-notification__close {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+.superui-notification .superui-notification__close {
+  flex-shrink: 0;
+  min-block-size: 0;
+  padding: 0;
+  overflow: visible;
   color: inherit;
-  inline-size: var(--spacing-16);
 }
 
-.arch-notification__close:hover {
-  opacity: 0.8;
+/* A larger area to press than the button you see. It ends before anything beside it. */
+.superui-notification .superui-notification__close::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  inline-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  block-size: min(var(--size-target-minimum), calc(100% + 2 * var(--spacing-component-medium)));
+  transform: translate(-50%, -50%);
 }
 
-.arch-notification__close:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+/* A little stronger than Button's own hover, which adds to it. */
+@media (hover: hover) {
+  .superui-notification .superui-notification__close:hover {
+    background-color: var(--color-background-active);
+  }
 }
 
-/* ─── Variant: info ──────────────────────────────────────────────────────────── */
+.superui-notification .superui-notification__close:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
 
-.arch-notification--info {
+/* ─── Variant: info ───────────────────────────────────────────────────────────── */
+
+.superui-notification--info {
+  border-color: var(--color-feedback-info-border);
   background-color: var(--color-feedback-info-bg);
-  color: var(--color-feedback-info-text);
+  color: var(--color-text-default);
 }
 
-.arch-notification--info .arch-notification__icon {
+.superui-notification--info .superui-notification__icon {
   color: var(--color-icon-info);
 }
 
-/* ─── Variant: success ───────────────────────────────────────────────────────── */
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
 
-.arch-notification--success {
+.superui-notification--success {
+  border-color: var(--color-feedback-success-border);
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
-.arch-notification--success .arch-notification__icon {
+.superui-notification--success .superui-notification__icon {
   color: var(--color-icon-success);
 }
 
-/* ─── Variant: warning ───────────────────────────────────────────────────────── */
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
-.arch-notification--warning {
+.superui-notification--warning {
+  border-color: var(--color-feedback-warning-border);
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
-.arch-notification--warning .arch-notification__icon {
+.superui-notification--warning .superui-notification__icon {
   color: var(--color-icon-warning);
 }
 
-/* ─── Variant: error ─────────────────────────────────────────────────────────── */
+/* ─── Variant: error ──────────────────────────────────────────────────────────── */
 
-.arch-notification--error {
+.superui-notification--error {
+  border-color: var(--color-feedback-danger-border);
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
-.arch-notification--error .arch-notification__icon {
+.superui-notification--error .superui-notification__icon {
   color: var(--color-icon-danger);
 }

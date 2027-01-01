@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Grid, Box } from '@arch-ui/components';
+import { Grid, GridItem, Box } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Grid',
@@ -11,7 +11,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const Cell = ({ children }: { children: React.ReactNode }) => (
-  <Box padding="spacing-component-sm" background="color-surface-secondary" border="color-border-default" radius="border-radius-sm">
+  <Box padding="spacing-component-small" background="color-surface-secondary" border="color-border-default" radius="border-radius-small">
     {children}
   </Box>
 );
@@ -19,7 +19,7 @@ const Cell = ({ children }: { children: React.ReactNode }) => (
 export const TwoColumns: Story = {
   args: {
     columns: 2,
-    gap: 'spacing-component-md',
+    gap: 'spacing-component-medium',
     children: (
       <>
         <Cell>1</Cell>
@@ -34,7 +34,7 @@ export const TwoColumns: Story = {
 export const ThreeColumns: Story = {
   args: {
     columns: 3,
-    gap: 'spacing-component-md',
+    gap: 'spacing-component-medium',
     children: (
       <>
         {Array.from({ length: 6 }, (_, i) => (
@@ -48,7 +48,7 @@ export const ThreeColumns: Story = {
 export const FourColumns: Story = {
   args: {
     columns: 4,
-    gap: 'spacing-component-sm',
+    gap: 'spacing-component-small',
     children: (
       <>
         {Array.from({ length: 8 }, (_, i) => (
@@ -62,7 +62,7 @@ export const FourColumns: Story = {
 export const AutoFill: Story = {
   args: {
     columns: 'auto',
-    gap: 'spacing-component-md',
+    gap: 'spacing-component-medium',
     children: (
       <>
         {Array.from({ length: 6 }, (_, i) => (
@@ -75,8 +75,8 @@ export const AutoFill: Story = {
 
 export const Responsive: Story = {
   args: {
-    columns: { base: 1, sm: 2, md: 3, lg: 4 },
-    gap: 'spacing-component-md',
+    columns: { base: 1, small: 2, large: 3, xlarge: 4 },
+    gap: 'spacing-component-medium',
     children: (
       <>
         {Array.from({ length: 8 }, (_, i) => (
@@ -90,8 +90,8 @@ export const Responsive: Story = {
 export const DifferentRowAndColGap: Story = {
   args: {
     columns: 3,
-    rowGap: 'spacing-layout-md',
-    colGap: 'spacing-component-sm',
+    rowGap: 'spacing-component-medium',
+    colGap: 'spacing-component-small',
     children: (
       <>
         {Array.from({ length: 6 }, (_, i) => (
@@ -100,4 +100,50 @@ export const DifferentRowAndColGap: Story = {
       </>
     ),
   },
+};
+
+/* ─── Screen sizes and items ─────────────────────────────────────────────────── */
+
+export const ByScreenSize: Story = {
+  args: {
+    columns: { base: 1, small: 2, large: 3, xlarge: 4 },
+    gap: { base: 'spacing-component-small', large: 'spacing-layout-content-gap' },
+    children: Array.from({ length: 8 }, (_, i) => <Cell key={i}>{i + 1}</Cell>),
+  },
+};
+
+export const Items: Story = {
+  render: () => (
+    <Grid columns={{ base: 1, medium: 6, xlarge: 12 }} gap="spacing-component-medium">
+      <GridItem span={{ medium: 4, xlarge: 8 }}><Cell>Product</Cell></GridItem>
+      <GridItem span={{ medium: 2, xlarge: 3 }} skip={{ xlarge: 1 }}><Cell>Price</Cell></GridItem>
+      <GridItem span={3} skip={{ medium: 3 }}><Cell>Skips 3</Cell></GridItem>
+      <GridItem span="full"><Cell>The whole row</Cell></GridItem>
+      <GridItem span={3} hide={{ base: true, medium: false }}><Cell>Not on a phone</Cell></GridItem>
+      <GridItem span={3} order={{ medium: -1 }}><Cell>First from 600px</Cell></GridItem>
+    </Grid>
+  ),
+};
+
+export const InAContainer: Story = {
+  render: () => (
+    <div style={{ inlineSize: '520px', maxInlineSize: '100%' }}>
+      <Box isContainer>
+        <Grid columns={{ base: 1, small: 2, large: 4 }} gap="spacing-component-medium">
+          {Array.from({ length: 4 }, (_, i) => <Cell key={i}>{i + 1}</Cell>)}
+        </Grid>
+      </Box>
+    </div>
+  ),
+};
+
+export const LinedUp: Story = {
+  render: () => (
+    <Grid columns={4} gap="spacing-component-medium" align="center">
+      <Cell>High<br />thing<br />here</Cell>
+      <Cell>Middle</Cell>
+      <GridItem align="start"><Cell>Top</Cell></GridItem>
+      <GridItem align="end"><Cell>Bottom</Cell></GridItem>
+    </Grid>
+  ),
 };

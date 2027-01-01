@@ -1,0 +1,196 @@
+---
+sidebar_label: Spacing
+title: "Spacing"
+description: "Space shows what belongs together. The same few steps are used everywhere."
+instead: "Placing things in columns? Go to [Layout grids](/foundations/layout-grids)."
+keywords: [gap, padding, margin, whitespace, density, compact, distance]
+eyebrow: "Styles"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Anatomy from '@site/src/components/Anatomy';
+import { SpacingSteps, spacingParts } from '@site/src/components/Figures/SpacingFigures';
+import PageHeader from '@site/src/components/PageHeader';
+import { Densities, Meetings } from '@site/src/samples/spacing';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Anatomy title="Two cards" drawings={spacingParts} />
+
+**Common alternative names**
+
+White space, padding, margin, gap
+
+## Usage
+
+Things that belong together sit close. Things that don't are further apart. People see it before they read a word.
+
+### Grouping
+
+<Meetings />
+
+You see two groups, without a line or a box.
+
+### Density
+
+People who work with a tool all day may like tighter spacing. Compact makes fields, buttons and gaps smaller.
+
+<Densities />
+
+## Scale
+
+<TokenFigure name="SpacingSteps" tokens="spacing-component-* spacing-layout-section-gap" />
+
+| Size | When to use |
+|------|-------------|
+| **XSmall** | An icon and its word |
+| **Small** | A title and its text, or two buttons |
+| **Medium** | Items in a list |
+| **Large** | Fields in a form. Not sure which to pick? Start here. |
+| **XLarge** | The inside of a card or panel |
+| **Section** | Two sections of a page |
+
+## Best practices
+
+- **Use more than one size.** With the same space everywhere, nothing belongs together.
+
+## Accessibility
+
+- Leave room between things people press, so nobody hits the wrong one.
+- People who zoom in see only a small part of the page. Keep a name close to its field, not at the other side.
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+### Component spacing
+
+<TokenTable
+  isCompact
+  tokens={{
+    'spacing-component-xsmall': 'An icon and its word',
+    'spacing-component-small': 'A title and its text, or two buttons',
+    'spacing-component-medium': 'Items in a list',
+    'spacing-component-large': 'Fields in a form',
+    'spacing-component-xlarge': 'The inside of a card or panel',
+  }}
+/>
+
+### Layout spacing
+
+These stay the same in both densities.
+
+<TokenTable
+  tokens={{
+    'spacing-layout-page-gutter': 'Edges of a page on a phone',
+    'spacing-layout-content-gap': 'Columns, and groups in a section',
+    'spacing-layout-edge': 'Edges of a page on a wide screen',
+    'spacing-layout-section-gap': 'Between two sections of a page',
+  }}
+/>
+
+### Control heights
+
+<TokenTable
+  isCompact
+  tokens={{
+    'size-control-xsmall': 'XSmall',
+    'size-control-small': 'Small',
+    'size-control-medium': 'Medium',
+    'size-control-large': 'Large',
+  }}
+/>
+
+## Component tokens
+
+### Containers and tables
+
+<TokenTable
+  isCompact
+  tokens={{
+    'spacing-container-padding-small': 'Small boxes',
+    'spacing-container-padding-medium': 'Medium boxes',
+    'spacing-container-padding-large': 'Large boxes',
+    'spacing-cell-padding-x': 'Cells of a table',
+  }}
+/>
+
+### Fields
+
+<TokenTable
+  isCompact
+  tokens={{
+    'spacing-field-padding-x': 'The start and end of a field',
+    'spacing-field-label-gap': 'Between a field and its name or hint',
+    'form-control-gap': 'Below a form field',
+    'form-control-label-gap': 'A little extra below a form field',
+  }}
+/>
+
+Between two form fields, the last two are added up.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Heading, Paragraph, Stack } from '@superuikit/components';
+
+export function Meetings() {
+  return (
+    <Stack gap="spacing-layout-content-gap">
+      <Stack gap="spacing-component-xsmall">
+        <Heading level={3} size="xsmall">Project review</Heading>
+        <Paragraph>Tuesday, in the small room</Paragraph>
+      </Stack>
+      <Stack gap="spacing-component-xsmall">
+        <Heading level={3} size="xsmall">Team meeting</Heading>
+        <Paragraph>Friday, on a video call</Paragraph>
+      </Stack>
+    </Stack>
+  );
+}
+```
+
+### Rules
+
+- Use `Stack` for things under each other and `Inline` for things in a row.
+- Set the space on the parent with `gap`. Never put a margin on each child.
+- Always pass the name of a token, without `var()`.
+- Never use a primitive step such as `spacing-16`. It doesn't follow the density.
+- Set `density="compact"` on `AppProvider` for the whole app.
+- Set `as="ul"` on `Stack` or `Inline` for a list. Without it they have no meaning for screen readers.
+
+## Accessibility implementation
+
+A button has no hidden area around it, so what you see is what people press. See [the sizes we aim for](/foundations/accessibility#standards).
+
+## Known limits
+
+- Compact changes sizes and gaps, not text.
+- A step is one value. For less space on a phone, pass a value for each screen size: `gap={{ base: 'spacing-component-medium', medium: 'spacing-component-xlarge' }}`.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="spacing-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
+
+</TabItem>
+</Tabs>

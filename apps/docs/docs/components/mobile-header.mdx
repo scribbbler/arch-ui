@@ -1,0 +1,294 @@
+---
+sidebar_label: Mobile header
+title: "Mobile header"
+description: "A mobile header says where people are on a phone, with a way back and one or two actions."
+keywords: [app bar, page header, back button]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { Albums, LargeTitle, OverMap, SmallTitle, WithWord } from '@site/src/samples/mobile-header';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isPhone>
+  <SmallTitle />
+</Sample>
+
+**Common alternative names**
+
+App bar, page header, title bar
+
+## Anatomy
+
+A back button at the start, the title next to it, and one or two actions at the end. All of them are optional. The title can also be large, on its own line.
+
+## Usage
+
+It stays out of the way, and answers two questions. Where am I, and how do I get back?
+
+### Types
+
+| Type | When to use |
+|------|-------------|
+| **Small title** | Most pages |
+| **Large title** | The first page of a part of your app. The title shrinks when people scroll |
+| **Floating** | The page is a map or a photo |
+
+<Sample isRow>
+  <LargeTitle />
+  <OverMap />
+</Sample>
+
+### When to use
+
+- Your app fills a phone screen, and people go from page to page.
+- Each page has a name, and at most two important actions.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A bar on a wide screen | [Top navigation](/components/top-navigation) |
+| The main places of an app | [Bottom navigation](/components/bottom-navigation) |
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | An icon or a word, without a background. Over a photo it has one. |
+| **Hover** | A soft gray background behind the button, when people use a mouse. |
+| **Focus** | A blue ring around the button. It shows where the keyboard is. |
+| **Disabled** | An action that is faded. It can't be used now. |
+
+### Wrapping and truncation
+
+The title stays on one line. What doesn't fit is cut off.
+
+### Touch targets
+
+Every button is large enough for a thumb, also when its icon is small.
+
+### Motion
+
+When people scroll, the large title fades into the bar.
+
+### Actions
+
+An action can be an icon or a word. Use a word when an icon is not clear, such as Save.
+
+<Sample isPhone>
+  <WithWord />
+</Sample>
+
+## Best practices
+
+- **Leave the bar in the color of the page.** A bar with its own color cuts the screen in two.
+- **Put the rest in a [menu](/components/menu)** if there are more than two actions.
+
+## Accessibility
+
+- Every icon needs a name, so a screen reader can say what it does. The [button](/components/button) page says more.
+- Every button is large enough to press with a thumb.
+- Over a photo, each part has its own background, so people can always read it.
+
+## Examples
+
+### Albums
+
+Open an album. The first page has no arrow, and every album has one.
+
+<Sample isPhone>
+  <Albums />
+</Sample>
+
+## Related components
+
+- [Top navigation](/components/top-navigation): the main places, in a bar at the top
+- [Bottom navigation](/components/bottom-navigation): the main places of a phone app
+- [Navigation header](/components/navigation-header): a header you lay out yourself
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+## Metrics
+
+### Sizes
+
+The back arrow sits 12px from the edge.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Bar: '.superui-mobile-header__bar',
+    Title: '.superui-mobile-header .superui-mobile-header__title',
+    'Large title': '.superui-mobile-header .superui-mobile-header__title--expanded',
+    'Action with a word': '.superui-mobile-header .superui-mobile-header__action--word',
+  }}
+  columns={{
+    Height: 'grid-template-rows ?? Follows its parts',
+    'Font size': 'font-size ?? From its parts',
+    Weight: 'font-weight ?? Regular',
+  }}
+/>
+
+### Buttons
+
+Every button is at least 44 by 44px.
+
+<SpecTable
+  label="Button"
+  rows={{
+    Back: '.superui-mobile-header__back',
+    Action: '.superui-mobile-header__action',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size',
+    'Narrowest width': 'min-inline-size',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Large title into the bar** | 100ms |
+
+## Type and color
+
+<SpecTable
+  label="Type"
+  rows={{
+    Default: '.superui-mobile-header',
+    Floating: '.superui-mobile-header.superui-mobile-header--floating',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Title: '.superui-mobile-header__title => color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Title** | A heading, once |
+| **Back button** | "Back", or your own words |
+| **Action with an icon** | The name you give it |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Titles
+
+Use the name of the page as the title, in two or three words. Longer ones are cut off.
+
+| Instead of | Write |
+|------------|-------|
+| Edit product details page | Edit product |
+
+## Button labels
+
+Use one verb for an action in words.
+
+| Instead of | Write |
+|------------|-------|
+| Submit | Save |
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `string` |  | Shown as a heading |
+| `level` | `1` to `6` | `1` | The level of that heading. The look stays the same. |
+| `onBack` | `() => void` |  | Shows the back button |
+| `backLabel` | `string` | `'Back'` | Names the back button |
+| `actions` | `MobileHeaderAction[]` | `[]` | `{ label, icon, onClick, disabled }`. Without an icon, the label shows |
+| `actionIcon`, `onAction`, `actionLabel` |  |  | One action, the older way |
+| `titleSize` | `'small' \| 'large'` | `'small'` | `'large'` also keeps the bar at the top |
+| `isFloating` | `boolean` | `false` | Lies over a map or a photo |
+| `className`, `ref` |  |  | Go to the `<header>` |
+
+## Basic usage
+
+A way back, an icon and a word.
+
+```tsx
+import '@superuikit/tokens/css';
+import { MobileHeader } from '@superuikit/components';
+import { ShareIcon } from '@superuikit/icons/ShareIcon';
+
+export function AlbumHeader({ onBack, onShare, onSave }: { onBack: () => void; onShare: () => void; onSave: () => void }) {
+  return (
+    <MobileHeader
+      title="Summer photos"
+      onBack={onBack}
+      actions={[
+        { label: 'Share', icon: <ShareIcon />, onClick: onShare },
+        { label: 'Save', onClick: onSave },
+      ]}
+    />
+  );
+}
+```
+
+### Rules
+
+- Use `actions` for new code. If you use `actionIcon`, always set `actionLabel`.
+- Set `level={2}` when the page has an `<h1>` of its own.
+- Always put a floating header in a parent with `position: relative`, such as the one around the map.
+- Never set `overflow` on a box around a large header, unless that box is the one that scrolls.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Small title | Nothing extra |
+| Large title | `titleSize="large"` |
+| Floating | `isFloating` |
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | From the back button to the actions, and back |
+| `Enter`, `Space` | Presses the button |
+
+## Accessibility implementation
+
+- With a large title there is one heading. The copy in the bar is hidden from screen readers.
+- Presses between the parts of a floating header go to the map.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- A floating header always has a small title.
+- A small header doesn't stay at the top by itself.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

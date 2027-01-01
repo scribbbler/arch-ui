@@ -1,206 +1,313 @@
 ---
-sidebar_label: PIN code
-title: "PIN code"
-description: "A multi-digit code input with auto-advance between fields, paste distribution, and masked display."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+sidebar_label: Pin code
+title: "Pin code"
+description: "A pin code has a box for each digit of a short code, such as one from a text message."
+keywords: [one-time code, otp, verification code, two-factor]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { PinCode } from '../../../../packages/components/src/PinCode';
 import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  CheckingCode,
+  MessageCode,
+  NarrowSignIn,
+  pinStates,
+  WideSignIn,
+} from '@site/src/samples/pin-code';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <PinCode value="" onChange={() => {}} length={4} />
-</div>
+<Sample isNarrow>
+  <MessageCode />
+</Sample>
 
 **Common alternative names**
 
-OTP input, verification code, passcode input
-
----
+One-time code, verification code, OTP field, security code
 
 ## Anatomy
 
-A PIN code input is composed of an optional label, a row of individual digit slots, and an optional hint. Each slot accepts a single character.
+One box for each digit.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{position: 'relative', display: 'inline-block'}}>
-    <div style={{display: 'flex', flexDirection: 'column', gap: '8px'}}>
-      <div style={{fontSize: '14px', fontWeight: 600, color: '#282828'}}>Verification code</div>
-      <PinCode value="3" onChange={() => {}} length={4} />
-      <div style={{fontSize: '12px', color: '#727272'}}>Enter the code sent to your phone</div>
-    </div>
-    <div style={{position: 'absolute', top: '-6px', left: '-80px', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap'}}>Label<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-    <div style={{position: 'absolute', top: '36px', right: '-72px', fontSize: '13px', color: '#DE1135', fontWeight: 700, whiteSpace: 'nowrap'}}>Slot<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-    <div style={{position: 'absolute', bottom: '-4px', left: '-80px', fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', whiteSpace: 'nowrap'}}>Hint<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  </div>
-</div>
+## Usage
 
-### Slot ranges
+People type one digit after the other, and the next box is ready by itself. The right code in the example is 246810.
 
-PIN code supports between 4 and 8 digit slots.
+### When to use
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '48px'}}>
+- People copy a short code from a message or an app.
+- The code always has the same number of digits.
 
-<div style={{textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-  <PinCode value="" onChange={() => {}} length={4} />
-  <div style={{marginTop: '12px', fontSize: '14px', fontWeight: 600}}>4 (Minimum)</div>
-</div>
+### When to use something else
 
-<div style={{textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
-  <PinCode value="" onChange={() => {}} length={8} />
-  <div style={{marginTop: '12px', fontSize: '14px', fontWeight: 600}}>8 (Maximum)</div>
-</div>
+| Need | Use |
+|-----------|-----|
+| Letters in the code, or a changing length | [Input](/components/input) |
+| A password | [Input](/components/input), which can show the password |
+| A card number | [Payment card](/components/payment-card) |
 
-</div>
-</div>
+## Behavior
 
-Usage guidelines coming soon.
+### States
+
+<NamedSamples columns={2} items={pinStates} />
+
+| State | What people see |
+|-------|-----------------|
+| **Empty** | Plain boxes with a thin outline, and a small circle in each. |
+| **Filled** | A digit in each box. |
+| **Typing** | A thick outline around the box where the next digit goes. |
+| **Reached with a keyboard** | A blue ring outside one box. |
+| **Error** | All boxes have a red outline, with one message below. |
+| **Success** | All boxes have a green outline. |
+| **Read-only** | Gray boxes with a thin outline and normal digits. |
+| **Disabled** | Gray boxes with faded digits and no outline. |
+
+### Loading
+
+A spinner after the last box says that you are checking the code. People can't change it in the meantime.
+
+<Sample isNarrow>
+  <CheckingCode />
+</Sample>
+
+### Width
+
+Each box is as wide as it is high. When there isn't enough room, all boxes get narrower.
+
+### Motion
+
+The outline fades from one color to another. If someone has asked their device to reduce motion, it changes at once.
+
+### Automatic check
+
+People don't have to look for a button. Show that you're checking, then say how it went.
+
+### New code
+
+Say where you sent it, and offer to send another one.
+
+## Best practices
+
+- **Hide only a secret that people know by heart.** Leave a code from a message in sight.
+- **Don't empty the boxes without saying why.** Show a message too.
+
+## Accessibility
+
+- **Phones can fill in the code** from a message, and pasting works from any box.
+- **People can go back with the arrow keys** and fix one digit.
+- **Give people enough time,** and an easy way to get a new code.
+
+## Examples
+
+The same sign-in on two screens. On the narrow one, six boxes still fit in one row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowSignIn />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideSignIn />
+</Sample>
+
+## Related components
+
+- [Input](/components/input): one line of text
+- [Form field](/components/form-field): the label, hint and error around a field
+- [Input mask](/components/input-mask): adds spaces and dashes while people type
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+Many boxes get narrower on a narrow screen. Their height stays.
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-pincode',
+    Success: '.superui-pincode.superui-pincode--positive',
+    Error: '.superui-pincode.superui-pincode--error',
+  }}
+  columns={{
+    Outline: '.superui-pincode__input => border-color',
+    Text: '.superui-pincode__input => color',
+    Background: '.superui-pincode__input => background-color',
+  }}
+/>
+
+A read-only or disabled code has the colors of an [input](/components/input?tab=specs).
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, for all boxes together |
+| **Box** | Its place, such as "Digit 1 of 6" |
+| **Description** | The error, then the hint |
+| **Checking** | "Checking the code", when it starts |
+| **Wrong or right** | The message below. Without one, "The code is wrong" or "The code is right". |
+| **Spinner and circles** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+Say where the code is, and where you sent it.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Enter OTP | Code from your message |
+
+## Buttons
+
+Say what people get.
+
+| Instead of | Write |
+|------------|-------|
+| Resend | Send a new code |
+
+## Error messages
+
+When a code is wrong, say so and offer a new one.
+
+| Instead of | Write |
+|------------|-------|
+| Invalid code | That code doesn't match. Try again. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-```jsx
-import { PinCode } from '@arch-ui/components';
-
-function Example() {
-  const [pin, setPin] = React.useState('');
-
-  return <PinCode value={pin} onChange={setPin} />;
-}
-```
-
-### Six-digit code
-
-```jsx
-<PinCode value={code} onChange={setCode} length={6} />
-```
-
----
-
-### Masked (password) mode
-
-Hide entered digits for sensitive codes like PINs or passwords.
-
-```jsx
-<PinCode value={pin} onChange={setPin} mask />
-```
-
----
-
-### Error state
-
-```jsx
-<PinCode value={code} onChange={setCode} error />
-```
-
----
-
-## Sizes
-
-| Size | Input dimensions | Font scale |
-|---|---|---|
-| `mini` | 28 x 28 px | Paragraph XSmall |
-| `compact` | 36 x 36 px | Paragraph Small |
-| `default` | 48 x 48 px | Paragraph Medium |
-| `large` | 56 x 56 px | Paragraph Large |
-
----
-
 ## Props
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `length` | `number` | `4` | Number of digit fields to render. |
-| `value` | `string` | required | Current value string (e.g., `"1234"` or `"12"`). |
-| `onChange` | `(value: string) => void` | required | Called when the value changes. |
-| `error` | `boolean` | `false` | Shows error state with danger border on all inputs. |
-| `disabled` | `boolean` | `false` | Disables all inputs. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'default'` | Size variant controlling input dimensions. |
-| `mask` | `boolean` | `false` | Shows dots instead of digits (uses `type="password"`). |
-| `placeholder` | `string` | `'○'` | Placeholder character displayed in empty inputs. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the outer wrapper. |
+|------|------|---------|-------------|
+| `length` | `number` | `4` | |
+| `value`, `defaultValue` | `string` | | Digits only |
+| `onChange` | `(value: string) => void` | | |
+| `onComplete` | `(value: string) => void` | | The last empty box was filled |
+| `autoAdvance` | `boolean` | `true` | Goes to the next box after a digit |
+| `autoFocus` | `boolean` | `false` | |
+| `name` | `string` | | Sends the code with a form |
+| `mask` | `boolean` | `false` | Dots in place of digits |
+| `placeholder` | `string` | `'○'` | |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'medium'` | |
+| `error`, `positive` | `boolean` | From `FormControl` | Red or green outlines |
+| `loading` | `boolean` | `false` | Spinner after the last box |
+| `disabled`, `readOnly`, `required` | `boolean` | From `FormControl` | |
+| `preloading` | `boolean` | `false` | Gray shape while the page loads |
+| `labels` | `Partial<PinCodeLabels>` | | `code`, `digit`, `checking`, `wrong`, `right` |
+| `id`, `aria-label`, `aria-labelledby`, `aria-describedby` | `string` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the wrapper |
 
----
+## Basic usage
 
-## Keyboard behaviour
+The code is checked when the last digit is in. A wrong one empties the boxes, and the message says why.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { FormControl, FormErrorMessage, FormLabel, PinCode } from '@superuikit/components';
+
+export function CodeField({ check }: { check: (code: string) => Promise<boolean> }) {
+  const [code, setCode] = useState('');
+  const [state, setState] = useState<'typing' | 'checking' | 'right' | 'wrong'>('typing');
+
+  const handleComplete = async (complete: string) => {
+    setState('checking');
+    const isRight = await check(complete);
+    setState(isRight ? 'right' : 'wrong');
+    if (!isRight) setCode('');
+  };
+
+  return (
+    <FormControl id="code" invalid={state === 'wrong'}>
+      <FormLabel>Code from your message</FormLabel>
+      <PinCode
+        length={6}
+        value={code}
+        onChange={(next) => {
+          setCode(next);
+          setState('typing');
+        }}
+        onComplete={handleComplete}
+        loading={state === 'checking'}
+        readOnly={state === 'checking'}
+        positive={state === 'right'}
+      />
+      <FormErrorMessage>That code doesn't match. Try again.</FormErrorMessage>
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Use `readOnly` with `loading` while you check. `disabled` would take the focus away.
+- Empty the value after a wrong code. The cursor goes back to the first box.
+- Use `autoFocus` only on a page that is about the code.
+- Never write the code to a log or into an address.
+
+## Keyboard interaction
 
 | Key | Action |
-|---|---|
-| Digit (0-9) | Enters the digit and auto-advances to the next field |
-| Backspace | Clears the current field; if empty, moves to and clears the previous field |
-| Arrow Left | Moves focus to the previous field |
-| Arrow Right | Moves focus to the next field |
-| Paste | Distributes pasted digits across fields, non-digit characters are stripped |
+|-----|--------|
+| A digit | Fills the box and goes to the next one |
+| `Left arrow`, `Right arrow` | Goes to the box before or after |
+| `Backspace` | Empties the box. In an empty one, goes back and empties that. |
+| `Command V` or `Ctrl V` | Pastes the whole code, from any box |
 
----
+## Accessibility implementation
 
-## Accessibility
+- The boxes are a group with the name of the `FormLabel`. Each one is called "Digit 1 of 6", and so on.
+- Checking is announced. Wrong and right are announced too, unless a `FormControl` around it has a message for that.
+- The first box has `autocomplete="one-time-code"`, so phones can fill in the code.
 
-- The root element uses `role="group"` with `aria-label="Pin code input"`.
-- Each input has `aria-label="Digit N of M"` describing its position.
-- The first input uses `autoComplete="one-time-code"` to trigger browser autofill for OTP codes.
-- `inputMode="numeric"` ensures the numeric keyboard appears on mobile devices.
-- Error state sets `aria-invalid` on each input.
-- Focus is indicated with `color-border-focus` and a 2px outline.
-- The component is `forwardRef` compatible.
+## Related tokens
 
----
+<TokenTable />
 
-## Best practices
+## Known limits
 
-**Do:**
-- Use PinCode for verification codes, OTPs, and short numeric inputs.
-- Set `length` to match the expected code length (4 or 6 are most common).
-- Use `mask` for sensitive inputs like PINs.
+- Digits only.
+- When people empty a box in the middle, `value` is the other digits joined together.
+- Many boxes get narrower on a narrow screen.
 
-**Don't:**
-- Do not use PinCode for general numeric input -- use Input with `type="number"` or Stepper.
-- Do not set `length` above 8 -- long codes become hard to manage in individual fields.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
----
+## Status
 
-## Design tokens
+<ComponentStatus />
 
-| Token | Role |
-|---|---|
-| `color-background-default` | Input background |
-| `color-border-default` | Default border |
-| `color-border-focus` | Focus border and outline |
-| `color-border-danger` | Error state border |
-| `color-text-default` | Digit text colour |
-| `color-text-placeholder` | Placeholder text |
-| `color-background-disabled` | Disabled background |
-| `radius-component-md` | Border radius (default, large sizes) |
-| `radius-sm` | Border radius (mini, compact sizes) |
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

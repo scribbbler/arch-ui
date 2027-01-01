@@ -86,9 +86,9 @@ describe('Drawer — position classes', () => {
   const positions = ['start', 'end', 'top', 'bottom'] as const;
 
   positions.forEach((pos) => {
-    it(`applies arch-drawer--${pos} class for position="${pos}"`, () => {
+    it(`applies superui-drawer--${pos} class for position="${pos}"`, () => {
       render(<DrawerFixture initialOpen position={pos} />);
-      expect(screen.getByRole('dialog')).toHaveClass(`arch-drawer--${pos}`);
+      expect(screen.getByRole('dialog')).toHaveClass(`superui-drawer--${pos}`);
     });
   });
 
@@ -98,7 +98,7 @@ describe('Drawer — position classes', () => {
         <button>btn</button>
       </Drawer>
     );
-    expect(screen.getByRole('dialog')).toHaveClass('arch-drawer--end');
+    expect(screen.getByRole('dialog')).toHaveClass('superui-drawer--end');
   });
 });
 
@@ -133,7 +133,7 @@ describe('Drawer — open/close', () => {
     const user = userEvent.setup();
     render(<DrawerFixture initialOpen />);
 
-    const overlay = document.querySelector('.arch-overlay');
+    const overlay = document.querySelector('.superui-overlay');
     expect(overlay).toBeTruthy();
     await user.click(overlay as HTMLElement);
 
@@ -171,9 +171,7 @@ describe('Drawer — focus management', () => {
     });
   });
 
-  it.skip('returns focus to trigger after close', async () => {
-    /* requires real browser focus management — jsdom does not reliably restore
-       focus to the trigger element after a Portal-rendered drawer closes */
+  it('returns focus to trigger after close', async () => {
     const user = userEvent.setup();
     render(<DrawerFixture />);
 

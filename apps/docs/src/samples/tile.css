@@ -1,0 +1,28 @@
+/* What not to do with a picture in a tile. The component cuts pictures to fit. */
+.superui-tile .superui-tile__media > .docs-tile-stretched {
+  inline-size: 60%;
+  aspect-ratio: 16 / 15;
+  transform: scaleX(1.6667);
+  transform-origin: left;
+}
+
+/* A picture that is transformed would lie on top of the edge. */
+.superui-tile:has(.docs-tile-stretched)::before {
+  z-index: 1;
+}
+
+/* A row that goes on past its end. Half of the next tile shows, or nothing of it. */
+.docs-tile-row {
+  overflow: hidden;
+}
+
+.docs-tile-row > * {
+  display: grid;
+  grid-auto-columns: 62%;
+  grid-auto-flow: column;
+  gap: var(--spacing-component-medium);
+}
+
+.docs-tile-row--even > * {
+  grid-auto-columns: calc((100% - var(--spacing-component-medium)) / 2);
+}

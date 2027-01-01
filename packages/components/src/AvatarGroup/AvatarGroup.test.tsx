@@ -95,13 +95,13 @@ describe('AvatarGroup — sizes', () => {
       const { container } = render(
         <AvatarGroup size={size}>{makeAvatars(2)}</AvatarGroup>
       );
-      expect(container.firstChild).toHaveClass(`arch-avatar-group--${size}`);
+      expect(container.firstChild).toHaveClass(`superui-avatar-group--${size}`);
     });
   });
 
   it('defaults to size="medium"', () => {
     const { container } = render(<AvatarGroup>{makeAvatars(2)}</AvatarGroup>);
-    expect(container.firstChild).toHaveClass('arch-avatar-group--medium');
+    expect(container.firstChild).toHaveClass('superui-avatar-group--medium');
   });
 });
 

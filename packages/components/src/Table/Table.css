@@ -1,173 +1,315 @@
-/* Table — arch-ui component styles
+/* Table — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web table (custom flex-based table). */
+   Visual design for table. */
 
 /* ─── Wrapper ────────────────────────────────────────────────────────────────── */
 
-.arch-table-wrapper {
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  background-color: var(--color-background-default);
+/* It clips the rows at its corners. */
+.superui-table-wrapper {
   display: flex;
   flex-direction: column;
   height: 100%;
   overflow-x: auto;
+  border: var(--border-width-default) solid var(--table-border);
+  border-radius: var(--table-radius);
+}
+
+/* A shadow shows at an edge while there is more to scroll to: the first two layers move with the
+   table and hide it at the ends. They have the color of the page, so on a panel of another color
+   they would show. That is why only a table that scrolls has them. */
+.superui-table-wrapper[tabindex] {
+  background:
+    linear-gradient(to right, var(--color-background-default) 50%, transparent) left / var(--table-scroll-cover) 100% no-repeat local,
+    linear-gradient(to left, var(--color-background-default) 50%, transparent) right / var(--table-scroll-cover) 100% no-repeat local,
+    linear-gradient(to right, var(--table-scroll-shadow), transparent) left / var(--table-scroll-width) 100% no-repeat scroll,
+    linear-gradient(to left, var(--table-scroll-shadow), transparent) right / var(--table-scroll-width) 100% no-repeat scroll;
+}
+
+/* A table wider than its frame scrolls, and then takes focus. */
+.superui-table-wrapper:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
 }
 
 /* ─── Table ──────────────────────────────────────────────────────────────────── */
 
-.arch-table {
+.superui-table {
   inline-size: 100%;
   border-collapse: collapse;
-  background-color: var(--color-background-default);
   color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-medium-font-size);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
 /* ─── Caption ────────────────────────────────────────────────────────────────── */
 
-.arch-table__caption {
+.superui-table__caption {
   caption-side: top;
-  text-align: start;
-  padding-block-end: var(--spacing-4);
-  font-size: var(--typography-scale-paragraph-small-font-size);
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
   color: var(--color-text-subtle);
-  font-weight: var(--typography-weight-semibold);
-}
-
-/* ─── Sizes ──────────────────────────────────────────────────────────────────── */
-
-.arch-table--sm .arch-th,
-.arch-table--sm .arch-td {
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-}
-
-.arch-table--md .arch-th,
-.arch-table--md .arch-td {
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
-}
-
-/* ─── Header ─────────────────────────────────────────────────────────────────── */
-
-.arch-thead {
-  box-shadow: var(--shadow-sm);
-}
-
-.arch-th {
   text-align: start;
-  font-weight: var(--typography-weight-semibold);
-  color: var(--color-text-default);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
+}
+
+/* ─── Cells ──────────────────────────────────────────────────────────────────── */
+
+.superui-th,
+.superui-td {
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
+  border-block-end: var(--border-width-divider) solid var(--table-divider);
+  text-align: start;
+  /* Words line up with a tag, a button or a picture beside them, and long text still starts at the top. */
+  vertical-align: baseline;
+}
+
+/* Rules for the whole table reach its own cells, not those of a table inside a cell. */
+:is(.superui-table--small, .superui-table--small > *) > .superui-tr > :is(.superui-th, .superui-td) {
+  padding-block: var(--table-padding-y-small);
+}
+
+:is(.superui-table--large, .superui-table--large > *) > .superui-tr > :is(.superui-th, .superui-td) {
+  padding-block: var(--table-padding-y-large);
+}
+
+.superui-th {
+  color: var(--table-header-text);
+  font-weight: var(--table-header-weight);
   white-space: nowrap;
-  padding-block: var(--spacing-12);
-  padding-inline: var(--spacing-16);
 }
 
-/* ─── Head cell right border ─────────────────────────────────────────────────── */
-
-.arch-th:not(:last-child) {
-  border-inline-end: var(--border-width-default) solid var(--color-border-default);
-}
-
-/* ─── Sortable header ────────────────────────────────────────────────────────── */
-
-.arch-th--sortable {
-  cursor: pointer;
-  outline: none;
-}
-
-.arch-th--sortable:focus-visible {
-  outline: var(--spacing-2) solid var(--color-border-focus);
-  outline-offset: calc(-1 * var(--spacing-2));
-}
-
-.arch-th--sortable:hover {
-  background-color: var(--color-background-subtle);
-}
-
-/* ─── Sort icon container ────────────────────────────────────────────────────── */
-
-.arch-table__sort-icon {
-  display: flex;
-  align-items: center;
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: var(--spacing-12);
-  transform: translateY(-50%);
-}
-
-/* ─── Cell ───────────────────────────────────────────────────────────────────── */
-
-.arch-td {
-  vertical-align: top;
-  border-block-end: var(--border-width-default) solid var(--color-border-default);
-  color: var(--color-text-default);
-  padding-block: var(--spacing-8);
-  padding-inline: var(--spacing-16);
-}
-
-/* ─── Body row hover ─────────────────────────────────────────────────────────── */
-
-.arch-tbody .arch-tr:hover {
-  background-color: var(--color-background-subtle);
-}
-
-/* ─── Striped ────────────────────────────────────────────────────────────────── */
-
-.arch-table--striped .arch-tbody .arch-tr:nth-child(even) {
-  background-color: var(--color-background-subtle);
-}
-
-/* ─── Bordered ───────────────────────────────────────────────────────────────── */
-
-.arch-table--bordered .arch-th,
-.arch-table--bordered .arch-td {
-  border: var(--border-width-default) solid var(--color-border-default);
-}
-
-/* ─── Footer row ─────────────────────────────────────────────────────────────── */
-
-.arch-tfoot .arch-th,
-.arch-tfoot .arch-td {
-  font-weight: var(--typography-weight-semibold);
-  border-block-start: var(--border-width-default) solid var(--color-border-default);
+/* The wrapper draws the last line, so it follows the rounded corners. A cell that spans down
+   to the last row counts too, up to four rows. */
+.superui-table-wrapper > .superui-table > :is(.superui-tbody, .superui-tfoot):last-child > .superui-tr:last-child > *,
+.superui-table-wrapper > .superui-table > .superui-tbody:last-child > .superui-tr:nth-last-child(2) > [rowspan="2"],
+.superui-table-wrapper > .superui-table > .superui-tbody:last-child > .superui-tr:nth-last-child(3) > [rowspan="3"],
+.superui-table-wrapper > .superui-table > .superui-tbody:last-child > .superui-tr:nth-last-child(4) > [rowspan="4"] {
   border-block-end: none;
 }
 
-/* ─── Loading message ────────────────────────────────────────────────────────── */
+/* ─── Rows ───────────────────────────────────────────────────────────────────── */
 
-.arch-table__loading-message {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-default);
-  padding: var(--spacing-16);
+.superui-table--striped > .superui-tbody > .superui-tr:nth-child(even) {
+  background-color: var(--table-row-striped);
 }
 
-/* ─── Empty message ──────────────────────────────────────────────────────────── */
-
-.arch-table__empty-message {
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  color: var(--color-text-default);
-  padding: var(--spacing-16);
+.superui-table > .superui-tbody > .superui-tr.superui-tr--selected {
+  background-color: var(--table-row-selected);
 }
 
-/* ─── Filter button ──────────────────────────────────────────────────────────── */
+/* The bar is on the first cell, because a row can't be positioned in every browser. */
+.superui-tr--marked > :first-child {
+  box-shadow: inset var(--table-marker-width) 0 0 0 var(--table-marker);
+}
 
-.arch-table__filter-button {
-  background-color: transparent;
-  border: none;
-  color: var(--color-text-default);
-  cursor: pointer;
+.superui-tr--marked > :first-child:dir(rtl) {
+  box-shadow: inset calc(-1 * var(--table-marker-width)) 0 0 0 var(--table-marker);
+}
+
+@media (hover: hover) {
+  .superui-tbody .superui-tr:not(.superui-tr--placeholder):hover {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+}
+
+.superui-tbody .superui-tr:not(.superui-tr--placeholder):active {
+  background-image: linear-gradient(var(--table-row-layer-active) 0 0);
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────────── */
+
+.superui-tfoot .superui-th,
+.superui-tfoot .superui-td {
+  font-weight: var(--table-header-weight);
+}
+
+/* ─── Lines between cells ────────────────────────────────────────────────────── */
+
+:is(.superui-table--bordered, .superui-table--vertical) > * > .superui-tr > :not(:last-child) {
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
+}
+
+/* Both sides, because a cell that spans rows leaves its neighbors first or last. They
+   share one line. */
+:is(.superui-table--bordered, .superui-table--vertical):not(.superui-table--pinned-header, .superui-table--pinned-column) > * > .superui-tr > :not(:first-child) {
+  border-inline-start: var(--border-width-divider) solid var(--table-divider);
+}
+
+.superui-table--vertical > .superui-tbody > .superui-tr > *,
+.superui-table--no-lines > * > .superui-tr > * {
+  border-block-end: none;
+}
+
+/* ─── Header people can sort by ──────────────────────────────────────────────── */
+
+.superui-tr > .superui-th--sortable {
   padding: 0;
 }
 
-.arch-table__filter-button:hover {
-  color: var(--color-text-default);
+.superui-table-sort {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap-small);
+  box-sizing: border-box;
+  inline-size: 100%;
+  margin: 0;
+  padding-block: var(--table-padding-y-medium);
+  padding-inline: var(--table-padding-x);
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  white-space: inherit;
+  cursor: pointer;
 }
 
-.arch-table__filter-button:disabled {
-  color: var(--color-text-disabled);
-  cursor: default;
+.superui-table--small .superui-table-sort {
+  padding-block: var(--table-padding-y-small);
+}
+
+.superui-table--large .superui-table-sort {
+  padding-block: var(--table-padding-y-large);
+}
+
+@media (hover: hover) {
+  .superui-table-sort:hover {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-table-sort:active {
+  background-color: var(--color-background-active);
+}
+
+/* Inside the button, because the frame of the table would cut off a ring around it. */
+.superui-table-sort:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: calc(-1 * var(--border-width-focus));
+}
+
+.superui-table-sort__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--color-text-subtle);
+}
+
+.superui-table-sort__icon svg {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
+}
+
+[aria-sort] .superui-table-sort__icon {
+  color: inherit;
+}
+
+/* A control beside the words. */
+.superui-th__content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-control-gap-small);
+}
+
+.superui-th__action {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.superui-th--sortable .superui-th__action {
+  padding-inline-end: var(--spacing-component-small);
+}
+
+/* ─── Header and first column that stay in view ──────────────────────────────── */
+
+.superui-table-wrapper--limited {
+  block-size: auto;
+  max-block-size: var(--superui-table-max-height);
+}
+
+/* A shared line belongs to the table and would scroll away with it. */
+.superui-table--pinned-header,
+.superui-table--pinned-column {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.superui-table--pinned-header > .superui-thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-semantic-sticky);
+}
+
+.superui-table--pinned-header > .superui-thead > .superui-tr > .superui-th {
+  background-color: var(--color-background-default);
+}
+
+/* Layers stay inside the frame. */
+.superui-table-wrapper:has(> :is(.superui-table--pinned-header, .superui-table--pinned-column)) {
+  isolation: isolate;
+}
+
+/* So a row that gets focus isn't left under the header. */
+.superui-table-wrapper:has(> .superui-table--pinned-header) {
+  scroll-padding-block-start: var(--size-control-large);
+}
+
+/* Around the frame, because the pinned parts would cover a ring inside it. */
+.superui-table-wrapper:has(> :is(.superui-table--pinned-header, .superui-table--pinned-column)):focus-visible {
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* Takes the color of its row, but nothing shows through it. */
+.superui-table--pinned-column > * > .superui-tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--z-semantic-raised);
+  border-inline-end: var(--border-width-divider) solid var(--table-divider);
+  background-color: var(--color-background-default);
+}
+
+.superui-table--pinned-column.superui-table--striped > .superui-tbody > .superui-tr:nth-child(even) > :first-child {
+  background-color: var(--table-row-striped);
+}
+
+.superui-table--pinned-column > .superui-tbody > .superui-tr--selected.superui-tr--selected > :first-child {
+  background-color: var(--table-row-selected);
+}
+
+@media (hover: hover) {
+  .superui-table--pinned-column > .superui-tbody > .superui-tr:not(.superui-tr--placeholder):hover > :first-child {
+    background-image: linear-gradient(var(--table-row-layer-hover) 0 0);
+  }
+}
+
+/* ─── Loading and empty rows ─────────────────────────────────────────────────── */
+
+.superui-tr > .superui-table__empty-message {
+  padding: var(--table-padding-x);
+  color: var(--color-text-subtle);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser takes the fills away. */
+
+@media (forced-colors: active) {
+  .superui-tr--selected {
+    outline: var(--border-width-strong) solid Highlight;
+    outline-offset: calc(-1 * var(--border-width-strong));
+  }
+
+  .superui-tr.superui-tr--marked > :first-child:first-child {
+    box-shadow: none;
+    border-inline-start: var(--table-marker-width) solid Highlight;
+  }
+}
+
+/* ─── Print ──────────────────────────────────────────────────────────────── */
+
+/* Paper doesn't scroll, so nothing may be hidden. */
+@media print {
+  .superui-table-wrapper--limited {
+    max-block-size: none;
+    overflow: visible;
+  }
 }

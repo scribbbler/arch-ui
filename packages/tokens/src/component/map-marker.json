@@ -1,0 +1,100 @@
+{
+  "map-marker": {
+    "shadow": {
+      "$value": "{shadow.component.large}",
+      "$type": "shadow"
+    },
+    "stem-width": {
+      "$value": "{size.track.medium}",
+      "$type": "dimension"
+    },
+    "max-width": {
+      "$value": "{size.container.xxsmall}",
+      "$type": "dimension"
+    },
+    "size-medium": {
+      "$value": "{size.media.small}",
+      "$type": "dimension"
+    },
+    "size-large": {
+      "$value": "{size.media.medium}",
+      "$type": "dimension"
+    },
+    "size-small": {
+      "$value": "{size.media.xsmall}",
+      "$type": "dimension"
+    },
+    "stem-short": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
+    "stem-long": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "casing": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "ring-selected": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "lift": {
+      "$value": "{spacing.component.small}",
+      "$type": "dimension"
+    },
+    "ground": {
+      "$value": "{color.background.overlay}",
+      "$type": "color"
+    },
+    "badge-size": {
+      "$value": "{size.tag.xsmall}",
+      "$type": "dimension"
+    },
+    "badge-bg": {
+      "$value": "{color.background.default}",
+      "$type": "color"
+    },
+    "badge-text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "badge-border": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "casing-muted": {
+      "$value": "{color.border.control}",
+      "$type": "color"
+    },
+    "fill": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "fill-hover": {
+      "$value": "{color.background.inverse-hover}",
+      "$type": "color"
+    },
+    "fill-muted": {
+      "$value": "{color.background.muted}",
+      "$type": "color"
+    },
+    "fill-muted-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
+    },
+    "stem-medium": {
+      "$value": "{size.icon.medium}",
+      "$type": "dimension"
+    },
+    "size-xsmall": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    },
+    "size-xxsmall": {
+      "$value": "{size.mark.medium}",
+      "$type": "dimension"
+    }
+  }
+}

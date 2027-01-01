@@ -7,7 +7,10 @@ on:
 jobs:
   changeset:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
+      # Full history, so the check can compare this branch with origin/main.
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -16,15 +19,11 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: pnpm
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Check for changeset
-        uses: changesets/action@v1
-        with:
-          publish: echo "skip"
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm changeset status --since=origin/main

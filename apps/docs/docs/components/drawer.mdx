@@ -1,128 +1,301 @@
 ---
 sidebar_label: Drawer
 title: "Drawer"
-description: "A panel that slides in from one edge of the viewport, overlaying the main content."
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
+description: "A drawer is a panel at the side of the screen, for filters, details or a longer form."
+keywords: [side panel, side sheet, tray]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { EventsWithFilter, FilterEvents, Invoices, NextToPage } from '@site/src/samples/drawer';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px'}}>
-    <Button kind="secondary" onClick={() => alert('Drawer would open here')}>Open Drawer</Button>
-  </div>
-</div>
+<Sample isRow>
+  <FilterEvents />
+</Sample>
 
 **Common alternative names**
 
-Side panel, slide-out, off-canvas
+Side panel, side sheet, tray
 
-Usage guidelines coming soon.
+## Anatomy
+
+A panel at one edge of the window, with a header, a body and a footer. When people must finish first, an overlay makes the page behind it darker.
+
+## Usage
+
+Use a drawer when people need more room than a popover gives, and should still know where they are.
+
+### Types
+
+Press a button to see the drawer.
+
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Blocking** | <FilterEvents size="small" label="Filter" /> | People finish something first. The page behind it is dark. |
+| **Non-blocking** | <NextToPage size="small" label="Team meeting" /> | People read details while they go through a list. |
+
+</div>
+
+### When to use
+
+- People filter or change something, and then see it on the page.
+- They read about one thing from a list, and go on to the next.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A short question | [Dialog](/components/dialog) |
+| A task in the middle of the screen | [Modal](/components/modal) |
+| A panel people pull up on a phone | [Sheet](/components/sheet) |
+
+## Behavior
+
+### Width
+
+Keep the usual width for most things. Make it wider for a longer form or a table.
+
+### Wrapping and truncation
+
+A long title goes on in the next line. The title and the buttons stay in view while the rest scrolls.
+
+### Breakpoints
+
+A drawer covers most of the page on a phone, also a non-blocking one. Check it there.
+
+### Unsaved changes
+
+A drawer can hold on to a half-filled form while it's closed, or ask before it closes.
+
+## Best practices
+
+- **Put the main button last.** You set the order yourself, and a phone keeps it. [Button](/components/button#order-of-the-buttons) has the order for other places.
+- **Add your own way out if there is no title.** Without one, there is no cross.
+
+## Accessibility
+
+- Escape closes it, and people are back where they were.
+- On pages that read from right to left, the drawer is on the other side by itself.
+
+## Examples
+
+### Invoices
+
+Press an invoice, then the next one. The list stays free, so nobody has to close the drawer in between.
+
+<Sample isNarrow>
+  <Invoices />
+</Sample>
+
+### A list with a filter
+
+The button says how many events are left, before people press it.
+
+<Sample isNarrow>
+  <EventsWithFilter />
+</Sample>
+
+## Related components
+
+- [Sheet](/components/sheet): a panel that comes up from the bottom
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Side navigation](/components/side-navigation): the places of a bigger app, in a side bar
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+It is 320px wide. You can set your own width, or height at the top and the bottom.
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-drawer__header',
+    Title: '.superui-drawer__header .superui-drawer__title',
+    Body: '.superui-drawer__body',
+    Footer: '.superui-drawer__footer',
+  }}
+  columns={{
+    Above: 'padding-block-start ?? None',
+    Sides: 'padding-inline ?? None',
+    'Font size': 'font-size ?? From its parts',
+  }}
+/>
+
+### Corners
+
+Only the corners inside the window are round. The others touch its edge.
+
+### Each side of the window
+
+<SpecTable
+  label="Placement"
+  rows={{
+    Start: '.superui-drawer.superui-drawer--start',
+    End: '.superui-drawer.superui-drawer--end',
+    Top: '.superui-drawer.superui-drawer--top',
+    Bottom: '.superui-drawer.superui-drawer--bottom',
+  }}
+  columns={{
+    Width: 'inline-size ?? You set it',
+    Height: 'block-size ?? You set it',
+    Widest: 'max-inline-size ?? The window',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Part"
+  rows={{
+    Drawer: '.superui-drawer',
+    Body: '.superui-drawer .superui-drawer__body',
+  }}
+  columns={{
+    Background: 'background-color ?? None',
+    Text: 'color ?? None',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The title, or the name you give it |
+| **Role** | A dialog |
+| **Cross** | "Close" |
+| **Question about changes** | An alert dialog, "Discard your changes?" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Titles
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Title it after the task or the thing:** "Filter events", or the name of the event.
+- **Keep the title to a few words.** It stays in view while the rest scrolls.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Options | Filter events |
+
+## Button labels
+
+Start the main button with a verb that matches the title.
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Drawer } from '@arch-ui/components';
-
-function FiltersDrawer({ isOpen, onClose }) {
-  return (
-    <Drawer isOpen={isOpen} onClose={onClose} aria-label="Filters">
-      <div style={{ padding: 'var(--spacing-16)' }}>
-        <h2>Filters</h2>
-        <p>Filter controls go here.</p>
-        <button onClick={onClose}>Apply</button>
-      </div>
-    </Drawer>
-  );
-}
-```
-
----
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `isOpen` | `boolean` | -- | Controls drawer visibility. Required. |
-| `onClose` | `() => void` | -- | Called when the drawer should close (overlay click or Escape). Required. |
-| `position` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | Side from which the drawer slides in. Uses CSS logical properties for RTL support. |
-| `size` | `string` | `'20rem'` | Inline-size (for start/end) or block-size (for top/bottom) of the drawer panel. |
-| `animate` | `boolean` | `true` | When true, the drawer uses slide-in/out transitions. |
-| `children` | `ReactNode` | -- | Drawer content. |
-| `aria-label` | `string` | -- | Accessible label for the drawer dialog. |
+| `isOpen` | `boolean` | Required | Open or not |
+| `onClose` | `() => void` | Required | Called to close, after the question if there is one |
+| `title` | `ReactNode` | | Adds the header and the cross |
+| `footer` | `ReactNode` | | Buttons that stay in view |
+| `position` | `'start' \| 'end' \| 'top' \| 'bottom'` | `'end'` | Follows the reading direction |
+| `size` | `string` | `var(--drawer-width)`, 320px | Width, or height for `top` and `bottom` |
+| `isBlocking` | `boolean` | `true` | `false` lets people use the page while it is open |
+| `initialFocus` | `'first' \| 'panel' \| 'none' \| RefObject` | `'first'` | What gets focus first. `'none'` needs `isBlocking={false}`. |
+| `keepMounted` | `boolean` | `false` | Keeps the content in the page while closed, hidden |
+| `hasUnsavedChanges` | `boolean` | `false` | Asks before closing |
+| `unsavedChangesLabels` | `Partial<UnsavedChangesLabels>` | | `title`, `text`, `keepEditing`, `discard` |
+| `labels` | `Partial<DrawerLabels>` | | `close` |
+| `animate` | `boolean` | `true` | |
+| `aria-label` | `string` | | Names it without a `title` |
+| `ref` | `Ref` | | Points to the panel |
 
-Drawer supports `ref` forwarding to the panel `<div>`.
+## Basic usage
 
----
+Filters for a list. The button says how many events people get.
 
-## Position variants
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Button, Drawer } from '@superuikit/components';
 
-The `position` prop controls which edge the drawer slides in from. Values use CSS logical directions so `start` and `end` automatically flip in RTL layouts.
-
-```jsx
-// Slides from the right in LTR (default)
-<Drawer isOpen={isOpen} onClose={onClose} position="end">...</Drawer>
-
-// Slides from the left in LTR
-<Drawer isOpen={isOpen} onClose={onClose} position="start">...</Drawer>
-
-// Slides from the top
-<Drawer isOpen={isOpen} onClose={onClose} position="top" size="16rem">...</Drawer>
-
-// Slides from the bottom
-<Drawer isOpen={isOpen} onClose={onClose} position="bottom" size="16rem">...</Drawer>
+export function EventFilters({ count }: { count: number }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = () => setIsOpen(false);
+  return (
+    <>
+      <Button kind="secondary" onClick={() => setIsOpen(true)}>Filter</Button>
+      <Drawer
+        isOpen={isOpen}
+        onClose={close}
+        title="Filter events"
+        footer={<Button onClick={close}>Show {count} events</Button>}
+      >
+        Your filters
+      </Drawer>
+    </>
+  );
+}
 ```
 
----
+### Rules
 
-## Custom sizing
+- Always give it a `title`, or an `aria-label` and your own close button.
+- Use [`OverlayCloseButton`](/components/modal) for Cancel with `hasUnsavedChanges`.
+- With a `title` or `footer`, the content gets padding. Without them, add your own.
+- Never open one from a [Modal](/components/modal). Put the content in the modal instead.
 
-Pass any valid CSS length to `size`. For `start`/`end` drawers this sets the inline-size (width in LTR). For `top`/`bottom` drawers it sets the block-size (height).
+## Variants
 
-```jsx
-<Drawer isOpen={isOpen} onClose={onClose} size="400px">...</Drawer>
-```
+| Name | Code |
+|------|------|
+| Blocking | Nothing extra |
+| Non-blocking | `isBlocking={false}` |
 
----
+## Keyboard interaction
 
-## Accessibility
+| Key | Action |
+|-----|--------|
+| `Tab`, `Shift` + `Tab` | Moves through the drawer. With `isBlocking={false}` it can leave. |
+| `Escape` | Closes it, or asks first with `hasUnsavedChanges` |
+| Arrow keys | Scroll a long text, once it has focus |
 
-- Renders with `role="dialog"` and `aria-modal="true"`.
-- Focus is trapped inside the drawer while it is open using `FocusTrap`.
-- Pressing Escape closes the drawer.
-- Body scroll is locked while the drawer is visible.
-- Transitions respect `prefers-reduced-motion: reduce`.
-- Provide a descriptive `aria-label` so screen readers announce the drawer purpose.
+## Accessibility implementation
+
+- It is a `dialog`, with `aria-modal` only while it blocks the page.
+- Focus stays inside, and goes back when it closes. With `isBlocking={false}`, Tab can leave.
+- Long text without anything to press can be scrolled with the keyboard.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- It appears at once, without sliding in.
+- With `isBlocking={false}` it covers part of the page. It doesn't push the page aside.
+- In a window up to 400px high the whole drawer scrolls, with its title and buttons.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

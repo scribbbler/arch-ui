@@ -6,12 +6,15 @@
   "accessibility": {
     "role": "alert (danger/warning) or status (success/info)",
     "keyboardInteraction": [],
-    "ariaAttributes": ["role"],
+    "ariaAttributes": [
+      "role"
+    ],
     "notes": [
       "Danger and warning alerts use role='alert' (assertive, interrupts screen readers).",
       "Success and info alerts use role='status' (polite, waits for idle).",
       "When onClose is provided, a dismiss button is rendered with an accessible label.",
-      "The icon is aria-hidden — decorative only.",
+      "The icon is aria-hidden — decorative only. So is the illustration, unless it has an alt or aria-label of its own.",
+      "Default icons are filled Material Symbols with a different shape for each variant, so the variant does not depend on colour or fill alone.",
       "Title is bold and rendered as a strong element."
     ]
   },
@@ -20,6 +23,11 @@
       "type": "'info' | 'success' | 'warning' | 'danger'",
       "default": "info",
       "description": "Semantic variant controlling color and icon."
+    },
+    "emphasis": {
+      "type": "'soft' | 'strong'",
+      "default": "soft",
+      "description": "'strong' fills the message with its color, for one that people must not miss."
     },
     "title": {
       "type": "string",
@@ -30,6 +38,27 @@
       "type": "string | ReactNode",
       "default": "undefined",
       "description": "Body content of the alert."
+    },
+    "actionText": {
+      "type": "string",
+      "description": "Text for an action button."
+    },
+    "onAction": {
+      "type": "() => void",
+      "description": "Callback fired when the action button is clicked."
+    },
+    "secondaryActionText": {
+      "type": "string",
+      "description": "Text for a second action button."
+    },
+    "onSecondaryAction": {
+      "type": "() => void",
+      "description": "Callback fired when the second action button is clicked."
+    },
+    "actionPlacement": {
+      "type": "'beside' | 'below'",
+      "default": "below",
+      "description": "Where the actions go: under the text, or next to it. Next to it, they go under the text when it gets too narrow."
     },
     "onClose": {
       "type": "() => void",
@@ -44,12 +73,17 @@
     "icon": {
       "type": "ReactNode",
       "default": "variant default icon",
-      "description": "Override the default variant icon. Pass null to suppress."
+      "description": "Override the default variant icon. Pass null to suppress. An icon you pass in keeps its own size."
+    },
+    "illustration": {
+      "type": "ReactNode",
+      "default": "undefined",
+      "description": "A badge illustration instead of the icon, such as one for the status: any SVG or image, 40px, in the middle beside the text. On the strong look it keeps its own colors, and gets a thin edge in the color of the text."
     },
     "labels": {
       "type": "Partial<AlertLabels>",
-      "default": "{ dismiss: 'Dismiss alert' }",
-      "description": "Override default labels for internationalisation. AlertLabels: { dismiss: string }."
+      "default": "{ dismiss: 'Close' }",
+      "description": "Your own words, for example in another language. AlertLabels: { dismiss: string }."
     },
     "className": {
       "type": "string",
@@ -59,6 +93,7 @@
   },
   "usage": {
     "do": [
+      "Use the icon by default. Use a badge illustration when the alert stands alone and people should notice it.",
       "Use 'danger' for errors or destructive consequences.",
       "Use 'warning' for non-critical cautions that require attention.",
       "Use 'success' for confirmations of completed actions.",
@@ -66,37 +101,51 @@
       "Always include a title or description — never an empty alert."
     ],
     "dont": [
+      "Do not mix icons and badge illustrations in one place.",
       "Do not use Alert for transient notifications — use Toast instead.",
       "Do not use 'danger' for general information.",
       "Do not place multiple alerts on a page when one summary would suffice."
     ]
   },
   "tokens": [
-    "color-feedback-danger-bg",
-    "color-feedback-danger-text",
-    "color-feedback-danger-border",
-    "color-feedback-success-bg",
-    "color-feedback-success-text",
-    "color-feedback-success-border",
-    "color-feedback-warning-bg",
-    "color-feedback-warning-text",
-    "color-feedback-warning-border",
-    "color-feedback-info-bg",
-    "color-feedback-info-text",
-    "color-feedback-info-border",
-    "color-icon-danger",
-    "color-icon-success",
-    "color-icon-warning",
-    "color-icon-info",
+    "alert-border-width",
+    "alert-gap",
+    "alert-icon-size",
+    "alert-padding",
+    "alert-radius",
+    "alert-title-weight",
+    "border-width-focus",
+    "color-background-active",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
     "color-border-focus",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-sm",
-    "radius-component-sm",
-    "typography-scale-text-md",
-    "typography-scale-text-sm",
-    "typography-weight-semibold",
-    "border-width-default",
-    "color-background-subtle"
+    "color-feedback-danger-bg",
+    "color-feedback-danger-border",
+    "color-feedback-danger-strong",
+    "color-feedback-danger-strong-text",
+    "color-feedback-info-bg",
+    "color-feedback-info-border",
+    "color-feedback-info-strong",
+    "color-feedback-info-strong-text",
+    "color-feedback-success-bg",
+    "color-feedback-success-border",
+    "color-feedback-success-strong",
+    "color-feedback-success-strong-text",
+    "color-feedback-warning-bg",
+    "color-feedback-warning-border",
+    "color-feedback-warning-strong",
+    "color-feedback-warning-strong-text",
+    "color-icon-default",
+    "color-text-default",
+    "size-container-xsmall",
+    "size-icon-large",
+    "size-target-minimum",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "typography-emphasis-strong",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height"
   ]
 }

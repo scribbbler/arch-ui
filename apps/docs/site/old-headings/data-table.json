@@ -1,0 +1,22 @@
+{
+  "say-why-its-empty": "empty-state",
+  "pages-or-scrolling": "pagination",
+  "with-a-server": "server-data",
+  "turn-on-what-people-need": "use-cases",
+  "filter-in-more-ways": "filters",
+  "select-and-act": "selection-and-actions",
+  "wide-tables": "width",
+  "thousands-of-rows": "many-rows",
+  "dozens-of-columns": "many-columns",
+  "the-table": "table",
+  "find-rows": "search-and-filters",
+  "select-and-act-1": "rows-people-select",
+  "pages-and-loading": "pagination-and-loading",
+  "a-column": "column",
+  "features": "use-cases",
+  "code/features": "variants",
+  "selection-and-actions-1": "rows-people-select",
+  "column-width": "width",
+  "content-guidelines": "column-names",
+  "features-1": "variants"
+}

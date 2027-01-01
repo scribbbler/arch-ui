@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { describe, it, expect, afterEach } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
@@ -15,12 +15,12 @@ function ModalFixture({
   initialOpen = false,
   closeOnOverlayClick = true,
   closeOnEscape = true,
-  size = 'md' as const,
+  size = 'medium' as const,
 }: {
   initialOpen?: boolean;
   closeOnOverlayClick?: boolean;
   closeOnEscape?: boolean;
-  size?: 'sm' | 'md' | 'lg' | 'xl' | 'full';
+  size?: 'small' | 'medium' | 'large' | 'xlarge' | 'full';
 }) {
   const [isOpen, setIsOpen] = useState(initialOpen);
   return (
@@ -80,8 +80,8 @@ describe('Modal — rendering', () => {
   });
 
   it('applies size class', () => {
-    render(<ModalFixture initialOpen size="lg" />);
-    expect(screen.getByRole('dialog')).toHaveClass('arch-modal--lg');
+    render(<ModalFixture initialOpen size="large" />);
+    expect(screen.getByRole('dialog')).toHaveClass('superui-modal--large');
   });
 
   it('renders ModalHeader, ModalBody, and ModalFooter', () => {
@@ -108,7 +108,7 @@ describe('Modal — open/close', () => {
     render(<ModalFixture initialOpen />);
 
     // Use the header close button specifically (aria-label="Close" × glyph)
-    const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+    const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
     expect(closeBtn).toBeTruthy();
     await user.click(closeBtn);
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
@@ -134,7 +134,7 @@ describe('Modal — open/close', () => {
     const user = userEvent.setup();
     render(<ModalFixture initialOpen closeOnOverlayClick />);
 
-    const overlay = document.querySelector('.arch-overlay');
+    const overlay = document.querySelector('.superui-overlay');
     expect(overlay).toBeTruthy();
     await user.click(overlay as HTMLElement);
 
@@ -145,7 +145,7 @@ describe('Modal — open/close', () => {
     const user = userEvent.setup();
     render(<ModalFixture initialOpen closeOnOverlayClick={false} />);
 
-    const overlay = document.querySelector('.arch-overlay');
+    const overlay = document.querySelector('.superui-overlay');
     if (overlay) {
       await user.click(overlay as HTMLElement);
     }
@@ -184,14 +184,12 @@ describe('Modal — focus management', () => {
     render(<ModalFixture initialOpen />);
 
     await waitFor(() => {
-      const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+      const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
       expect(document.activeElement).toBe(closeBtn);
     });
   });
 
-  it.skip('returns focus to trigger after close', async () => {
-    /* requires real browser focus management — jsdom does not reliably restore
-       focus to the trigger element after a Portal-rendered modal closes */
+  it('returns focus to trigger after close', async () => {
     const user = userEvent.setup();
 
     render(<ModalFixture />);
@@ -212,7 +210,7 @@ describe('Modal — focus management', () => {
 describe('Modal — labels (i18n)', () => {
   it('uses default close label', () => {
     render(<ModalFixture initialOpen />);
-    const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+    const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
     expect(closeBtn).toHaveAttribute('aria-label', 'Close');
   });
 
@@ -225,7 +223,7 @@ describe('Modal — labels (i18n)', () => {
         </ModalHeader>
       </Modal>
     );
-    const closeBtn = document.querySelector('.arch-modal__close') as HTMLElement;
+    const closeBtn = document.querySelector('.superui-modal__close') as HTMLElement;
     expect(closeBtn).toHaveAttribute('aria-label', 'Fermer');
   });
 });
@@ -240,8 +238,8 @@ describe('Modal — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('passes axe for size=sm', async () => {
-    const { container } = render(<ModalFixture initialOpen size="sm" />);
+  it('passes axe for size=small', async () => {
+    const { container } = render(<ModalFixture initialOpen size="small" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
@@ -250,5 +248,26 @@ describe('Modal — accessibility', () => {
     const { container } = render(<ModalFixture initialOpen size="full" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Options ────────────────────────────────────────────────────────────────── */
+
+describe('Modal — next to the page', () => {
+  it('has no backdrop, can go in a corner, and closes on Escape', async () => {
+    const onClose = vi.fn();
+    render(
+      <Modal isOpen onClose={onClose} isBlocking={false} placement="bottom-end" initialFocus="panel">
+        <ModalHeader onClose={onClose}>Chat</ModalHeader>
+      </Modal>
+    );
+    const modal = screen.getByRole('dialog', { name: 'Chat' });
+    expect(modal).not.toHaveAttribute('aria-modal');
+    expect(document.querySelector('.superui-overlay')).toBeNull();
+    expect(document.querySelector('.superui-modal__trap--bottom-end')).not.toBeNull();
+    expect(document.body.style.overflow).not.toBe('hidden');
+    await waitFor(() => expect(modal).toHaveFocus());
+    await userEvent.setup().keyboard('{Escape}');
+    expect(onClose).toHaveBeenCalledOnce();
   });
 });

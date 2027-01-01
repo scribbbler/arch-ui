@@ -1,20 +1,20 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Modal, ModalHeader, ModalBody, ModalFooter } from '@arch-ui/components';
+import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from '@superuikit/components';
 
 function ModalDemo(props: React.ComponentProps<typeof Modal>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>Open Modal</button>
+      <Button size="small" onClick={() => setIsOpen(true)}>Open the modal</Button>
       <Modal {...props} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <ModalHeader onClose={() => setIsOpen(false)}>Modal Title</ModalHeader>
+        <ModalHeader onClose={() => setIsOpen(false)}>Edit your profile</ModalHeader>
         <ModalBody>
-          <p>This is the modal body content. It can contain any React nodes.</p>
+          Your team sees your name and photo next to everything you share.
         </ModalBody>
         <ModalFooter>
-          <button onClick={() => setIsOpen(false)}>Cancel</button>
-          <button onClick={() => setIsOpen(false)}>Confirm</button>
+          <Button kind="secondary" onClick={() => setIsOpen(false)}>Cancel</Button>
+          <Button onClick={() => setIsOpen(false)}>Save</Button>
         </ModalFooter>
       </Modal>
     </>
@@ -33,19 +33,19 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {};
 
 export const SmallSize: Story = {
-  args: { size: 'sm' },
+  args: { size: 'small' },
 };
 
 export const MediumSize: Story = {
-  args: { size: 'md' },
+  args: { size: 'medium' },
 };
 
 export const LargeSize: Story = {
-  args: { size: 'lg' },
+  args: { size: 'large' },
 };
 
 export const ExtraLargeSize: Story = {
-  args: { size: 'xl' },
+  args: { size: 'xlarge' },
 };
 
 export const FullSize: Story = {

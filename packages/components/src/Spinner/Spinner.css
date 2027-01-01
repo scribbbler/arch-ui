@@ -1,11 +1,11 @@
-/* Spinner — arch-ui component styles
-   Aligned with Uber Base Web spinner visual design.
+/* Spinner — Super UI component styles
+   Visual design for spinner.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
 /* ─── Keyframe ───────────────────────────────────────────────────────────────── */
 
-@keyframes arch-spinner-rotate {
+@keyframes superui-spinner-rotate {
   from {
     transform: rotate(0deg);
   }
@@ -16,43 +16,45 @@
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-spinner {
+.superui-spinner {
   display: block;
   flex-shrink: 0;
+  box-sizing: border-box;
+  border-width: var(--spinner-width);
   border-style: solid;
   border-radius: var(--radius-component-full);
-  border-color: var(--color-background-subtle);
-  border-block-start-color: var(--color-action-primary);
-  animation: arch-spinner-rotate var(--motion-duration-slow) linear infinite;
+  border-color: var(--spinner-track);
+  border-block-start-color: var(--spinner-color);
+  animation: superui-spinner-rotate var(--spinner-speed) var(--motion-semantic-easing-linear) infinite;
   cursor: wait;
 }
 
-/* ─── Sizes — Base Web: small=24px/2px, medium=28px/4px, large=32px/8px ─────── */
+/* ─── Sizes — xsmall=16px, small=24px, medium=28px, large=32px ─────────────── */
 
-.arch-spinner--sm {
-  inline-size: var(--spacing-24);
-  block-size: var(--spacing-24);
-  border-width: var(--spacing-2);
+.superui-spinner--xsmall {
+  inline-size: var(--size-icon-small);
+  block-size: var(--size-icon-small);
 }
 
-.arch-spinner--md {
-  inline-size: var(--spacing-28);
-  block-size: var(--spacing-28);
-  border-width: var(--spacing-4);
+.superui-spinner--small {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
 }
 
-.arch-spinner--lg {
-  inline-size: var(--spacing-32);
-  block-size: var(--spacing-32);
-  border-width: var(--spacing-8);
+.superui-spinner--medium {
+  inline-size: var(--size-icon-emphasis);
+  block-size: var(--size-icon-emphasis);
+}
+
+.superui-spinner--large {
+  inline-size: var(--size-icon-xlarge);
+  block-size: var(--size-icon-xlarge);
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-spinner {
+  .superui-spinner {
     animation: none;
-    border-color: var(--color-background-subtle);
-    border-block-start-color: var(--color-action-primary);
   }
 }

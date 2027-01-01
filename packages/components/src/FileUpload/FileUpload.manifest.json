@@ -1,11 +1,15 @@
 {
   "name": "FileUpload",
   "version": "1.0.0",
-  "description": "A file upload drop zone with drag-and-drop support. A visually styled <label> wraps a hidden <input type='file'>. Supports accept filtering, multiple files, max file size validation, and exposes drag states via CSS modifier classes.",
+  "description": "An area where people drop files or choose them, with an optional list that shows the progress, errors and a picture of each file. Checks kind, size and number. The app sends the files, for example with useFileUploads.",
   "status": "stable",
   "accessibility": {
     "role": "presentation (label wraps input)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Space / Enter — activate file dialog"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Space / Enter — activate file dialog"
+    ],
     "ariaAttributes": [
       "aria-disabled",
       "aria-label",
@@ -15,16 +19,20 @@
     "notes": [
       "The hidden <input type='file'> receives focus — screen readers announce it as a file upload button.",
       "The label's for/id association means clicking or activating the visible zone opens the file dialog.",
-      "Disabled state hides the input from keyboard navigation and reduces visual opacity.",
-      "Error state (file too large or wrong type) is communicated via role='alert' on the error message element.",
-      "Focus indicator is applied to the hidden input via :focus-visible, with a visible outline on the drop zone."
+      "Disabled state hides the input from keyboard navigation and shows the disabled colors.",
+      "The error message (file too large) has role='alert'. It starts with a warning triangle, which screen readers skip.",
+      "Focus indicator is applied to the hidden input via :focus-visible, with a visible outline on the drop zone.",
+      "Refused files are announced with role=\"alert\". Added, uploaded, failed and removed files are announced politely.",
+      "After a file is removed, focus goes to the next remove button, or to the input.",
+      "The remove and retry buttons have the name of the file in their name.",
+      "When a file takes the place of the zone, focus goes to its remove button. After it is removed, focus goes back to the input."
     ]
   },
   "props": {
     "accept": {
       "type": "string",
       "default": "undefined",
-      "description": "Comma-separated list of accepted file types (MIME types or extensions, e.g. 'image/*,.pdf'). Passed directly to the input's accept attribute."
+      "description": "Kinds of files, such as 'image/*,.pdf'. Dropped files that do not fit are refused."
     },
     "multiple": {
       "type": "boolean",
@@ -39,7 +47,7 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables the drop zone and prevents file selection."
+      "description": "Disables the drop zone and prevents file selection. Also inherited from FormControl."
     },
     "onDrop": {
       "type": "(files: File[]) => void",
@@ -48,8 +56,7 @@
     },
     "labels": {
       "type": "Partial<FileUploadLabels>",
-      "default": "{ fileSizeError: (count, limit) => `${count} file(s) exceed(s) the ${limit} limit.` }",
-      "description": "Override default labels for internationalisation. FileUploadLabels: { fileSizeError: (count: number, limit: string) => string }."
+      "description": "size(bytes) for file sizes and limits, fileSizeError, tooSmallError, typeError, tooManyError, folderError, files, waiting, uploading, done, failed, retry, retryFile, remove, added, removed."
     },
     "progressMessage": {
       "type": "string",
@@ -60,6 +67,73 @@
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names applied to the root wrapper div."
+    },
+    "minSize": {
+      "type": "number",
+      "default": "undefined",
+      "description": "Minimum size of a file in bytes. 1 keeps empty files out."
+    },
+    "maxFiles": {
+      "type": "number",
+      "default": "undefined",
+      "description": "How many files fit in all, together with items. Only with multiple."
+    },
+    "validate": {
+      "type": "(file: File) => string | undefined",
+      "default": "undefined",
+      "description": "Your own check. Return the message to show, or nothing when the file is fine."
+    },
+    "onReject": {
+      "type": "(rejections: FileRejection[]) => void",
+      "default": "undefined",
+      "description": "Called with the refused files: file, reason (type, too-large, too-small, too-many, folder, custom) and message."
+    },
+    "items": {
+      "type": "FileUploadItem[]",
+      "default": "undefined",
+      "description": "The files to list: { id, name, size?, status?, progress?, error?, file?, previewUrl? }. status is waiting, uploading, done or failed."
+    },
+    "onRemove": {
+      "type": "(item: FileUploadItem) => void",
+      "default": "undefined",
+      "description": "Adds a button to each file that removes it."
+    },
+    "onRetry": {
+      "type": "(item: FileUploadItem) => void",
+      "default": "undefined",
+      "description": "Adds a button to each failed file that sends it again."
+    },
+    "showPreviews": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows a small picture of each image."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows only the list. Also inherited from FormControl."
+    },
+    "id": {
+      "type": "string",
+      "description": "Id of the input. Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the input, together with the text in the zone."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains the input."
+    },
+    "layout": {
+      "type": "'list' | 'compact' | 'grid'",
+      "default": "\"list\"",
+      "description": "How the files look: a list, compact rows for many files, or a grid of large pictures."
+    },
+    "hideZoneWhenFull": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows the file in place of the zone, until people remove it. With multiple, the zone goes away at maxFiles."
     }
   },
   "states": {
@@ -67,41 +141,92 @@
     "hover": "Dashed border using color-border-strong, muted background.",
     "dragover": "Solid border using color-border-focus, muted background highlight.",
     "error": "Solid border using color-border-danger, danger background tint.",
-    "disabled": "Reduced opacity, cursor: not-allowed, drag events blocked."
+    "disabled": "Disabled colors, cursor: not-allowed, drag events blocked."
   },
   "usage": {
     "do": [
       "Provide descriptive children content explaining accepted file types and size limits.",
       "Show a file list after selection so users know what will be uploaded.",
-      "Use the error state with a role='alert' message to explain why files were rejected."
+      "Use the error state with a role='alert' message to explain why files were rejected.",
+      "Check the files on the server too.",
+      "Pass signal to the request, so a removed file stops.",
+      "Use useFileUploads, or keep items yourself.",
+      "Use layout=\"grid\" when people choose by looking, such as photos of a product."
     ],
     "dont": [
       "Do not suppress the native file dialog — some users rely on it exclusively.",
       "Do not silently reject files — always communicate why a file was not accepted.",
-      "Do not omit the accept prop if only specific file types are valid — it filters the OS file picker."
+      "Do not omit the accept prop if only specific file types are valid — it filters the OS file picker.",
+      "Don't use hideZoneWhenFull without onRemove. People couldn't choose another file."
     ]
   },
   "tokens": [
-    "color-background-subtle",
-    "color-background-muted",
-    "color-background-disabled",
-    "color-feedback-danger-bg",
-    "color-feedback-danger-border",
-    "color-border-default",
-    "color-border-strong",
-    "color-border-focus",
-    "color-border-danger",
-    "color-border-disabled",
-    "color-text-default",
-    "color-text-subtle",
-    "color-text-disabled",
-    "color-text-danger",
-    "spacing-component-md",
-    "spacing-component-lg",
-    "radius-component-md",
     "border-width-default",
-    "typography-scale-text-md",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "border-width-focus",
+    "color-accent-border",
+    "color-accent-subtle-text",
+    "color-background-active",
+    "color-background-disabled",
+    "color-background-hover",
+    "color-background-subtle",
+    "color-border-danger",
+    "color-border-default",
+    "color-border-disabled",
+    "color-border-focus",
+    "color-feedback-danger-bg",
+    "color-feedback-danger-text",
+    "color-icon-default",
+    "color-icon-success",
+    "color-text-danger",
+    "color-text-default",
+    "color-text-disabled",
+    "color-text-subtle",
+    "file-upload-bg",
+    "file-upload-bg-active",
+    "file-upload-border",
+    "file-upload-min-height",
+    "file-upload-radius",
+    "file-upload-tile-width",
+    "motion-semantic-duration-fast",
+    "motion-semantic-easing-default",
+    "radius-component-large",
+    "radius-component-medium",
+    "size-control-small",
+    "size-icon-medium",
+    "size-icon-small",
+    "size-icon-xlarge",
+    "size-media-medium",
+    "size-media-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-container-gap-medium",
+    "spacing-control-gap-small",
+    "spacing-control-padding-x-small",
+    "spacing-focus-offset",
+    "spacing-inline-xsmall",
+    "typography-emphasis-medium",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "typography-scale-paragraph-xsmall-font-size",
+    "typography-scale-paragraph-xsmall-line-height"
+  ],
+  "hooks": {
+    "useFileUploads": {
+      "options": "{ send(file, { onProgress, signal }), maxAtOnce = 3, replace = false, getErrorMessage }",
+      "returns": "{ field, items, isSettled, add, remove, retry }. Spread field on FileUpload."
+    }
+  },
+  "relatedComponents": [
+    "FileUploaderBasic",
+    "ProgressBar",
+    "FormControl"
   ]
 }

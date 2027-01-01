@@ -1,20 +1,61 @@
-/* FlexGrid — arch-ui component styles
+/* FlexGrid — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
+
+/* Custom properties reach everything inside. These start again here, so what is inside
+   another one doesn't take over its values.
+   Not straight inside one with even space: there it is an item, and its width needs the outer gap. */
+:where(.superui-flex-grid:not(.superui-flex-grid--even > *)) {
+  --superui-flex-grid-columns: initial;
+  --superui-flex-grid-gap: initial;
+}
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-flex-grid {
+.superui-flex-grid {
   display: flex;
   flex-wrap: wrap;
-  margin-inline: calc(var(--spacing-8) * -1);
+  margin-inline: calc(var(--spacing-component-small) * -1);
 }
 
 /* ─── Item ───────────────────────────────────────────────────────────────────── */
 
-.arch-flex-grid__item {
+.superui-flex-grid__item {
   box-sizing: border-box;
-  flex: 0 0 calc(var(--arch-flex-grid-item-span, 12) / 12 * 100%);
-  max-width: calc(var(--arch-flex-grid-item-span, 12) / 12 * 100%);
-  padding-inline: var(--spacing-8);
-  padding-block-end: var(--spacing-16);
+  flex: 0 0 calc(var(--superui-flex-grid-item-span, 12) / 12 * 100%);
+  max-width: calc(var(--superui-flex-grid-item-span, 12) / 12 * 100%);
+  padding-inline: var(--spacing-component-small);
+  padding-block-end: var(--spacing-component-large);
+}
+
+/* ─── Even space: only between items, never around them ──────────────────────── */
+
+.superui-flex-grid--even {
+  margin-inline: 0;
+  gap: var(--superui-flex-grid-gap, var(--spacing-component-large));
+}
+
+/* A share of the row, without the space that belongs to it. */
+.superui-flex-grid--even > .superui-flex-grid__item {
+  --superui-flex-grid-share: calc(var(--superui-flex-grid-item-span, 12) / 12);
+}
+
+.superui-flex-grid--even > .superui-flex-grid__item,
+.superui-flex-grid--columns > * {
+  box-sizing: border-box;
+  flex: 0 0 calc((100% + var(--superui-flex-grid-gap, var(--spacing-component-large))) * var(--superui-flex-grid-share) - var(--superui-flex-grid-gap, var(--spacing-component-large)));
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+
+.superui-flex-grid--even > .superui-flex-grid__item {
+  padding: 0;
+}
+
+.superui-flex-grid--columns > *,
+.superui-flex-grid--columns > .superui-flex-grid__item {
+  --superui-flex-grid-share: calc(1 / var(--superui-flex-grid-columns));
+}
+
+.superui-flex-grid--filled > * {
+  flex-grow: 1;
 }

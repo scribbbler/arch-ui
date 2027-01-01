@@ -1,120 +1,221 @@
 ---
-sidebar_label: Modal full screen
-title: "Modal full screen"
-description: "A full-viewport modal variant designed for immersive tasks that require the user's complete attention."
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
+sidebar_label: Full-screen modal
+title: "Full-screen modal"
+description: "A full-screen modal covers the whole window, for longer work without distraction."
+keywords: [takeover, full-screen dialog]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Button } from '../../../../packages/components/src/Button';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { EditArticle, YearlyReport } from '@site/src/samples/modal-full-screen';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '200px'}}>
-    <Button kind="secondary" onClick={() => alert('Full-screen modal would open here')}>Open Full Screen Modal</Button>
-  </div>
-</div>
+<Sample isRow>
+  <EditArticle />
+</Sample>
 
 **Common alternative names**
 
-Full-screen dialog, takeover
+Full-screen dialog, takeover, focus mode
 
-Usage guidelines coming soon.
+## Anatomy
+
+The same parts as a [modal](/components/modal): a title with a Close button, a body that scrolls, and a footer. The footer holds the main button.
+
+## Usage
+
+Use it for work that needs all the space, or on a phone, where a small panel would be cramped.
+
+### When to use
+
+- The task takes several minutes, such as writing an article.
+- There is something large to look at, such as a photo or a map.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A shorter task | [Modal](/components/modal) |
+| Keep the page in sight | [Drawer](/components/drawer) |
+
+## Behavior
+
+### Wrapping and truncation
+
+A long title goes on in the next line. The title and the main button stay in view while the rest scrolls.
+
+### Motion
+
+It fades in and moves up a little, like a [modal](/components/modal). With less motion on their device, people see it at once.
+
+### Unsaved changes
+
+Change the name in the example, then press the cross. It asks before work is lost.
+
+## Best practices
+
+- **Put the main button last.** You set the order yourself, and a phone keeps it. [Button](/components/button#order-of-the-buttons) has the order for other places.
+- **Expect people to press the back button of the browser.** They can think they are on a new page. That leaves the page behind it.
+
+## Accessibility
+
+- Escape works here too, and also asks first.
+- With large text, less fits between the title and the buttons. Keep the title short.
+
+## Examples
+
+### Yearly report
+
+A long text gets the whole screen. After saving, the page shows what is new.
+
+<Sample>
+  <YearlyReport />
+</Sample>
+
+## Related components
+
+- [Modal](/components/modal): a bigger task in a window of its own
+- [Drawer](/components/drawer): a panel at the edge of the window
+- [Sheet](/components/sheet): a panel that comes up from the bottom
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+It is a [Modal](/components/modal) that fills the window, so its text and colors are the same.
+
+## Metrics
+
+### Sizes
+
+It covers the whole window.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Window: '.superui-modal.superui-modal--full',
+    Title: '.superui-modal.superui-modal--full .superui-modal__title',
+    Body: '.superui-modal.superui-modal--full .superui-modal__body',
+    Footer: '.superui-modal.superui-modal--full .superui-modal__footer',
+  }}
+  columns={{
+    Widest: 'max-inline-size ?? Fills the window',
+    Height: 'block-size ?? Fits the words',
+    Corners: 'border-radius ?? None',
+    'Font size': 'font-size ?? From its parts',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Opening** | 200ms |
+| **Closing** | At once |
+
+## Screen readers
+
+The same as [Modal](/components/modal?tab=specs#screen-readers): the title names it, and it is a dialog.
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Titles
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Title it after the task:** "New article", "Photo of the house".
+- **Keep the title short.** With large text, less fits between it and the buttons.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Editor | New article |
+
+## Button labels
+
+Repeat the task in the main button.
+
+## Question before closing
+
+Say what is lost when you ask before closing. The built-in question does that already.
+
+| Instead of | Write |
+|------------|-------|
+| Are you sure? | Discard your changes? |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
+## Props
 
-## Usage
+It is [Modal](/components/modal) with `size="full"`. All its props work, except that `placement` changes nothing.
 
-Use the standard Modal component with `size="full"` to achieve full-screen behaviour.
+## Basic usage
 
-```jsx
-import { Modal, ModalHeader, ModalBody, ModalFooter } from '@arch-ui/components';
-import { Button } from '@arch-ui/components';
+An article that asks before it closes.
 
-function MediaViewer({ isOpen, onClose }) {
+```tsx
+import '@superuikit/tokens/css';
+import { Button, Modal, ModalBody, ModalFooter, ModalHeader, OverlayCloseButton } from '@superuikit/components';
+
+interface WriteArticleProps {
+  isOpen: boolean;
+  isChanged: boolean;
+  onClose: () => void;
+  onSave: () => void;
+}
+
+export function WriteArticle({ isOpen, isChanged, onClose, onSave }: WriteArticleProps) {
   return (
-    <Modal isOpen={isOpen} onClose={onClose} size="full">
-      <ModalHeader onClose={onClose}>Photo gallery</ModalHeader>
-      <ModalBody>
-        <img src="/photo.jpg" alt="Landscape photograph" />
-      </ModalBody>
+    <Modal size="full" isOpen={isOpen} onClose={onClose} hasUnsavedChanges={isChanged}>
+      <ModalHeader onClose={onClose}>New article</ModalHeader>
+      <ModalBody>Your form</ModalBody>
       <ModalFooter>
-        <Button onClick={onClose}>Close</Button>
+        <OverlayCloseButton />
+        <Button onClick={onSave}>Save article</Button>
       </ModalFooter>
     </Modal>
   );
 }
 ```
 
----
+### Rules
 
-## When to use
+- Always use `ModalHeader` with `onClose`, and `ModalFooter` for the main action.
+- A `<form>` can go around `ModalBody` and `ModalFooter`. The buttons still stay in view.
 
-- **Multi-step flows** -- wizards or onboarding sequences that benefit from a distraction-free environment.
-- **Media viewing** -- image galleries, video players, or document previews where content should fill the viewport.
-- **Complex editors** -- rich text editors, code editors, or form builders that need maximum workspace.
-- **Mobile contexts** -- on small screens, full-screen modals often provide a better experience than constrained dialogs.
+## Keyboard interaction
 
----
+The keys are the same as in [Modal](/components/modal?tab=code#keyboard-interaction).
 
-## When not to use
+| Key | Action |
+|-----|--------|
+| `Escape` | Closes it, or asks first with `hasUnsavedChanges` |
 
-- Simple confirmations or alerts. Use a standard `size="sm"` or `size="md"` Modal instead.
-- Inline information that does not require focus takeover. Consider Drawer or Popover.
+## Accessibility implementation
 
----
+The same as [Modal](/components/modal?tab=code#accessibility-implementation).
 
-## Anatomy
+## Related tokens
 
-Modal Full Screen uses the same sub-components as Modal:
+It uses the tokens of [Modal](/components/modal?tab=code#related-tokens).
 
-- **ModalHeader** -- a persistent top bar with the title and close button. Stays fixed at the top of the viewport.
-- **ModalBody** -- scrollable content area that fills the remaining vertical space.
-- **ModalFooter** -- optional action bar pinned to the bottom.
+<TokenTable />
 
----
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
 
-## Navigation pattern
+## Status
 
-Because the full-screen modal replaces the visible UI, always provide a clear exit path:
+<ComponentStatus />
 
-1. A close button in ModalHeader (pass `onClose` to ModalHeader).
-2. Escape key dismissal (enabled by default on Modal).
-3. Optionally, a "Back" or "Cancel" button in the footer.
+## Changelog
 
----
-
-## Accessibility
-
-- Inherits all Modal accessibility features: `role="dialog"`, `aria-modal="true"`, focus trapping, scroll lock, and Escape key handling.
-- Provide a descriptive title in ModalHeader so assistive technology can announce the modal purpose.
-- Consider disabling `closeOnOverlayClick` since there is no visible backdrop in a full-screen layout.
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

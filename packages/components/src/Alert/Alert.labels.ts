@@ -4,5 +4,5 @@ export interface AlertLabels {
 }
 
 export const DEFAULT_LABELS: AlertLabels = {
-  dismiss: 'Dismiss alert',
+  dismiss: 'Close',
 };

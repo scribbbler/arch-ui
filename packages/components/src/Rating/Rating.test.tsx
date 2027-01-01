@@ -31,8 +31,8 @@ describe('Rating — rendering', () => {
   });
 
   it('applies size class', () => {
-    render(<Rating aria-label="Rating" size="lg" />);
-    expect(screen.getByRole('radiogroup')).toHaveClass('arch-rating--lg');
+    render(<Rating aria-label="Rating" size="large" />);
+    expect(screen.getByRole('radiogroup')).toHaveClass('superui-rating--large');
   });
 
   it('forwards a ref to the root element', () => {
@@ -52,9 +52,26 @@ describe('Rating — value', () => {
     expect(stars[2]).toHaveAttribute('aria-checked', 'true');
   });
 
-  it('exposes value via aria-valuenow', () => {
+  it('fills selected stars and outlines the rest', () => {
+    render(<Rating aria-label="Rating" value={2} count={3} />);
+    const [first, second, third] = screen
+      .getAllByRole('radio')
+      .map((star) => star.querySelector('path')?.getAttribute('d'));
+    expect(first).toBe(second);
+    expect(third).not.toBe(second);
+  });
+
+  it('gives the value as the chosen star, not as a number a radio group can not have', () => {
     render(<Rating aria-label="Rating" value={4} />);
-    expect(screen.getByRole('radiogroup')).toHaveAttribute('aria-valuenow', '4');
+    expect(screen.getByRole('radio', { checked: true })).toHaveAccessibleName('4 stars');
+    const names = screen.getByRole('radiogroup').getAttributeNames();
+    expect(names.filter((name) => name.startsWith('aria-value'))).toEqual([]);
+  });
+
+  it.each([[3.5, '3.5 stars'], [3.4, '3.4 stars'], [4.8, '4.8 stars'], [9, '5 stars'], [3, '3 stars']])('says %s exactly when it is read-only', async (value, name) => {
+    const { container } = render(<Rating aria-label="Average" value={value} readOnly />);
+    expect(screen.getByRole('radio', { checked: true })).toHaveAccessibleName(name);
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 
@@ -109,12 +126,36 @@ describe('Rating — accessibility', () => {
 
   it('passes axe with default props', async () => {
     const { container } = render(<Rating aria-label="Rating" />);
-    // Disable aria-allowed-attr rule: the component uses aria-valuenow/min/max
-    // on role="radiogroup" which is flagged by axe but is intentional for
-    // conveying the current rating value to assistive technology.
-    const results = await axe(container, {
-      rules: { 'aria-allowed-attr': { enabled: false } },
-    });
-    expect(results).toHaveNoViolations();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+/* ─── Arrow keys ─────────────────────────────────────────────────────────────── */
+
+describe('Rating — arrow keys', () => {
+  it('moves focus with the value, so repeated presses keep going', async () => {
+    function Controlled() {
+      const [value, setValue] = React.useState(1);
+      return <Rating aria-label="Rating" value={value} onChange={setValue} />;
+    }
+    const user = userEvent.setup();
+    render(<Controlled />);
+    await user.tab();
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(screen.getByRole('radio', { name: '3 stars' })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: '3 stars' })).toBeChecked();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('radio', { name: '2 stars' })).toHaveFocus();
+  });
+
+  it('can be reached when the value is above the count', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<Rating aria-label="Rating" value={9} count={5} onChange={onChange} />);
+    await user.tab();
+    expect(screen.getByRole('radio', { name: '5 stars' })).toHaveFocus();
+    expect(screen.getByRole('radio', { name: '5 stars' })).toBeChecked();
+    await user.keyboard('{ArrowLeft}');
+    expect(onChange).toHaveBeenCalledExactlyOnceWith(4);
   });
 });

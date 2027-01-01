@@ -1,0 +1,143 @@
+{
+  "name": "PaymentCardExpiry",
+  "version": "1.0.0",
+  "description": "The month and year on a payment card. Adds the slash and a missing zero.",
+  "status": "stable",
+  "accessibility": {
+    "role": "textbox",
+    "keyboardInteraction": ["Tab", "Shift+Tab"],
+    "ariaAttributes": ["aria-label", "aria-invalid", "aria-describedby"],
+    "notes": [
+      "Without a FormLabel, or in a FieldGroup, it is called 'Expiry date'. Use aria-label for another language.",
+      "autocomplete='cc-exp' lets the browser fill it in."
+    ]
+  },
+  "props": {
+    "value": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Four digits, month and year, such as 0528."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "undefined",
+      "description": "The digits to start with, when you don't pass value."
+    },
+    "onChange": {
+      "type": "(value: string) => void",
+      "default": "undefined",
+      "description": "Called with the digits only."
+    },
+    "size": {
+      "type": "'xsmall' | 'small' | 'medium' | 'large'",
+      "default": "'medium'",
+      "description": "Height and text size."
+    },
+    "error": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a red outline."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "'MM/YY'",
+      "description": "Text in the empty field."
+    },
+    "clearable": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a button that empties the field."
+    },
+    "positive": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a green outline."
+    },
+    "complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a checkmark icon at the end of the field."
+    },
+    "incomplete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a cross icon at the end of the field."
+    },
+    "loading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Spinner at the end."
+    },
+    "preloading": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a Skeleton in place of the field."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Also inherited from FormControl."
+    },
+    "readOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "People can read it, but not change it. Also inherited from FormControl."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "The form can't be sent without it. Also inherited from FormControl."
+    },
+    "id": {
+      "type": "string",
+      "description": "The id of the input, so that a label can point at it. Inherited from FormControl."
+    },
+    "aria-label": {
+      "type": "string",
+      "description": "Names the field without a FormLabel."
+    },
+    "aria-labelledby": {
+      "type": "string",
+      "description": "Id of the element that names it. Inherited from FormControl."
+    },
+    "aria-describedby": {
+      "type": "string",
+      "description": "Id of a text that explains it. Inherited from FormControl."
+    },
+    "leftElement": {
+      "type": "ReactNode",
+      "description": "An icon at the start."
+    },
+    "rightElement": {
+      "type": "ReactNode",
+      "description": "An icon or a button at the end."
+    },
+    "onBlur": {
+      "type": "(event: FocusEvent<HTMLInputElement>) => void",
+      "description": "Called when people leave the field. A good time to check it."
+    },
+    "labels": {
+      "type": "Partial<InputLabels>",
+      "description": "Words to translate: clear, loading."
+    },
+    "className": {
+      "type": "string",
+      "description": "Class for the wrapper."
+    },
+    "ref": {
+      "type": "Ref<HTMLInputElement>",
+      "description": "Points to the input. Every other Input prop works too."
+    }
+  },
+  "usage": {
+    "do": [
+      "For real cards, use the fields of your payment provider. They keep card data off your site.",
+      "Put it after PaymentCard in a FieldGroup."
+    ],
+    "dont": [
+      "Do not store, log or send card data to analytics, addresses or error reports. Never keep the security code."
+    ]
+  },
+  "tokens": [],
+  "relatedComponents": ["PaymentCard", "FieldGroup", "Input"]
+}

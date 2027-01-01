@@ -5,26 +5,41 @@
   "status": "stable",
   "accessibility": {
     "role": "list",
-    "keyboardInteraction": [],
-    "ariaAttributes": [],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-labelledby",
+      "aria-hidden",
+      "aria-busy",
+      "aria-disabled"
+    ],
     "notes": [
       "List renders as <ul> for bullet and none variants, <ol> for number variant.",
-      "ListItem renders as <li>.",
+      "ListItem renders as <li>. With onClick, the row contains a button named by the item's content, so it works with Tab, Enter, and Space and keeps its list semantics.",
+      "A button or link inside a clickable row also triggers the row's onClick. To avoid that, call stopPropagation in its own click handler, or leave onClick off the row.",
+      "Artwork is hidden from assistive technology.",
       "DescriptionList renders as <dl>.",
       "DescriptionTerm renders as <dt>.",
-      "DescriptionDetail renders as <dd>."
+      "DescriptionDetail renders as <dd>.",
+      "With href, a row holds one link that covers it, named by the content of the row. Buttons and links at the end of the row are separate, and don't follow the link.",
+      "With control, the content of the row is the <label> of a real checkbox, radio or switch.",
+      "A disabled link row has no address and has aria-disabled. It can still be reached with Tab. A disabled button or control can't.",
+      "A loading list has aria-busy. Only its first row is read, as \"Loading\"."
     ]
   },
   "props": {
     "variant": {
       "type": "'bullet' | 'number' | 'none'",
-      "default": "bullet",
-      "description": "List marker style. 'bullet' uses disc markers, 'number' uses decimal markers, 'none' hides markers."
+      "default": "none",
+      "description": "List marker style. 'bullet' uses disc markers, 'number' uses decimal markers, 'none' hides markers. Works with ListItem and with plain <li> elements. Don't mix the two in one numbered list, because they count apart."
     },
-    "spacing": {
+    "aria-label": {
       "type": "string",
-      "default": "spacing-component-xs",
-      "description": "CSS custom property name (without --) for the gap between list items."
+      "description": "The name of the list for screen readers. Other HTML attributes, such as id and aria-labelledby, go to the list too."
     },
     "as": {
       "type": "'ul' | 'ol'",
@@ -35,6 +50,20 @@
       "type": "ReactNode",
       "description": "List items. Use ListItem sub-component."
     },
+    "isLoading": {
+      "type": "boolean",
+      "default": "false",
+      "description": "Shows placeholder rows instead of the content. Screen readers hear \"Loading\" once."
+    },
+    "loadingRows": {
+      "type": "number",
+      "default": "3",
+      "description": "How many placeholder rows to show. Match the number of rows you expect."
+    },
+    "labels": {
+      "type": "Partial<ListLabels>",
+      "description": "Replaces the built-in word: loading."
+    },
     "className": {
       "type": "string",
       "default": "undefined",
@@ -42,7 +71,9 @@
     }
   },
   "subcomponents": {
-    "ListItem": "Renders a single <li> list item.",
+    "ListItem": "Renders a single <li> row. Props: artwork, artworkSize ('small' 16px | 'medium' 24px | 'large' 36px; sizes an icon, which keeps its own size without it), shape ('default' | 'round'), endEnhancer (text, a control or a ListItemLabel), sublist (a lower row of 48px, for rows under another), onClick (makes the row a button), href (makes the row a link), target, linkComponent (the link of your router, 'a' by default), linkAs (deprecated, the old name of linkComponent), control (a Checkbox, Radio or Toggle without words of its own), controlPlacement ('end', the default | 'start'), disabled, isLoading, labels, children, className.",
+    "ListItemLabel": "Renders a label in a ListItem. Props: children, description, sublist, className.",
+    "ListHeading": "Renders a heading row as an <li>. Props: heading, subHeading, endEnhancer, endEnhancerDescription, maxLines (1, the default | 2), className.",
     "DescriptionList": "Renders a <dl> description list for term-definition content.",
     "DescriptionTerm": "Renders a <dt> term within a DescriptionList.",
     "DescriptionDetail": "Renders a <dd> detail/definition within a DescriptionList."
@@ -52,23 +83,60 @@
       "Use 'bullet' for unordered collections of items.",
       "Use 'number' for ordered or sequential items.",
       "Use 'none' for styled lists without visual markers.",
-      "Use DescriptionList for metadata, key-value pairs, or glossary content."
+      "Use DescriptionList for metadata, key-value pairs, or glossary content.",
+      "Use href for a row that opens a page, and onClick for a row that does something.",
+      "Use control for a row people turn on or off.",
+      "Use a ListItemLabel as endEnhancer for two lines at the end, such as a price and how it was paid.",
+      "Use at most two buttons at the end. Two with words go below the text when the row is narrow. Two with only an icon stay beside it."
     ],
     "dont": [
       "Do not place block-level elements (headings, dividers) directly inside ListItem.",
       "Do not use a numbered list when order does not matter.",
-      "Do not nest DescriptionList items inside a regular List."
+      "Do not nest DescriptionList items inside a regular List.",
+      "Do not put more than three things to press in one row.",
+      "Do not combine control with href or onClick."
     ]
   },
   "tokens": [
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
-    "spacing-inline-sm",
-    "spacing-inline-md",
+    "border-width-default",
+    "border-width-focus",
+    "color-background-active",
+    "color-background-hover",
+    "color-border-focus",
+    "color-icon-subtle",
     "color-text-default",
+    "color-text-disabled",
     "color-text-subtle",
-    "typography-scale-text-md",
-    "typography-weight-medium"
+    "list-divider",
+    "list-padding-x",
+    "list-padding-y",
+    "list-picture-width",
+    "list-row-height",
+    "list-row-height-compact",
+    "list-text-width-min",
+    "list-text-width-min-actions",
+    "radius-component-full",
+    "size-icon-large",
+    "size-icon-small",
+    "size-icon-xlarge",
+    "size-media-small",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "spacing-control-gap-small",
+    "spacing-inline-xsmall",
+    "typography-emphasis-medium",
+    "typography-scale-heading-xsmall-font-size",
+    "typography-scale-heading-xsmall-font-weight",
+    "typography-scale-heading-xsmall-line-height",
+    "typography-scale-label-medium-font-size",
+    "typography-scale-label-medium-font-weight",
+    "typography-scale-label-medium-line-height",
+    "typography-scale-paragraph-medium-font-size",
+    "typography-scale-paragraph-medium-line-height",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised"
   ]
 }

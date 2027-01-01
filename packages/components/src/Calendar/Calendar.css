@@ -1,0 +1,485 @@
+/* Calendar — Super UI component styles
+   All values must be var(--token-name). No hex, pixel literals, or named colours.
+   Also the calendar in Datepicker, which it was part of first. So its parts are named
+   superui-datepicker__*. See decisions/0031-build-dates-on-the-browser.md. */
+
+/* ─── On the page ────────────────────────────────────────────────────────────── */
+
+.superui-calendar {
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  text-align: center;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  color: var(--color-text-default);
+}
+
+/* Wide enough for seven days, but not wider than the space there is. */
+.superui-datepicker__view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-component-medium);
+}
+
+/* ─── Quick choices ──────────────────────────────────────────────────────────── */
+
+.superui-datepicker__choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-control-gap);
+  /* Takes the width of the calendar, and doesn't make it wider. */
+  contain: inline-size;
+}
+
+/* ─── Lists of months and years ──────────────────────────────────────────────── */
+
+.superui-datepicker__month-lists {
+  display: flex;
+  /* The year goes below the month when there is no room next to it. */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-control-gap);
+  min-inline-size: 0;
+}
+
+/* Wide enough for the longest month in every language, so no word is cut off. */
+.superui-datepicker__month-lists > .superui-select-wrapper {
+  flex: 1 0 auto;
+  inline-size: auto;
+}
+
+.superui-datepicker__month-lists .superui-select {
+  inline-size: 100%;
+  min-inline-size: max-content;
+}
+
+/* Less space than in a form, so the month and the year fit beside each other on a phone. */
+.superui-datepicker__month-lists .superui-select {
+  padding-inline: var(--spacing-component-small) calc(var(--spacing-component-small) + var(--size-icon-medium) + var(--spacing-component-xsmall));
+}
+
+.superui-datepicker__month-lists .superui-select__chevron {
+  inset-inline-end: var(--spacing-component-small);
+}
+
+.superui-datepicker__nav-space {
+  inline-size: var(--size-control-medium);
+}
+
+/* ─── Month container — horizontal or vertical orientation ──────────────────── */
+
+.superui-datepicker__month-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-component-large);
+}
+
+.superui-datepicker__month {
+  min-inline-size: 0;
+}
+
+/* As tall as the lists of months and years, so the weeks of all months line up. */
+.superui-datepicker__month-container .superui-datepicker__header-label {
+  block-size: auto;
+  padding-block: 0;
+}
+
+.superui-datepicker__month-container--vertical {
+  flex-direction: column;
+}
+
+/* Calendar header */
+
+.superui-datepicker__header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  box-sizing: border-box;
+  font-size: var(--typography-scale-label-large-font-size);
+  font-weight: var(--typography-scale-label-large-font-weight);
+  line-height: var(--typography-scale-label-large-line-height);
+  color: var(--color-text-default);
+  min-block-size: var(--size-control-large);
+}
+
+.superui-datepicker__header--small {
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  line-height: var(--typography-scale-label-medium-line-height);
+  min-block-size: var(--size-control-xsmall);
+}
+
+/* Month/year select button */
+
+.superui-datepicker__header-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: none;
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-label-large-font-size);
+  font-weight: var(--typography-scale-label-large-font-weight);
+  line-height: var(--typography-scale-label-large-line-height);
+  block-size: var(--size-control-large);
+  padding-block: var(--spacing-component-medium);
+  padding-inline: var(--datepicker-padding);
+  outline: none;
+}
+
+.superui-datepicker__header-label:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-datepicker__header-icon {
+  display: flex;
+  align-items: center;
+  margin-inline-start: var(--spacing-component-medium);
+}
+
+/* Nav buttons */
+
+.superui-datepicker__nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: transparent;
+  border: none;
+  border-radius: var(--radius-component-medium);
+  color: var(--color-text-default);
+  cursor: pointer;
+  block-size: var(--size-control-medium);
+  inline-size: var(--size-control-medium);
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+@media (hover: hover) {
+  .superui-datepicker__nav-btn:hover:not(:disabled) {
+    background-color: var(--color-background-hover);
+  }
+}
+
+.superui-datepicker__nav-btn:active:not(:disabled) {
+  background-color: var(--color-background-active);
+}
+
+.superui-datepicker__nav-btn:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+.superui-datepicker__nav-btn:disabled {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+.superui-datepicker__nav-btn--trailing {
+  justify-self: end;
+}
+
+.superui-datepicker__nav-btn--leading {
+  justify-self: start;
+}
+
+/* Month header */
+
+.superui-datepicker__weekdays {
+  color: var(--color-text-subtle);
+}
+
+/* Weekday header */
+
+.superui-datepicker__weekday {
+  box-sizing: border-box;
+  position: relative;
+  cursor: default;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--size-control-small);
+  text-align: center;
+  line-height: var(--typography-scale-paragraph-large-line-height);
+  padding: 0;
+  margin: 0;
+  background-color: transparent;
+  font-size: var(--typography-scale-label-medium-font-size);
+  font-weight: var(--typography-scale-label-medium-font-weight);
+  color: var(--color-text-subtle);
+}
+
+/* ─── Week row ───────────────────────────────────────────────────────────────── */
+
+.superui-datepicker__week {
+  margin-block-end: var(--spacing-inline-xsmall);
+}
+
+/* ─── Day grid ───────────────────────────────────────────────────────────────── */
+
+/* The weekday row and every week use the same seven columns, so a date is always
+   under its weekday. */
+
+.superui-datepicker__weekdays,
+.superui-datepicker__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, var(--size-control-large)));
+  justify-content: center;
+}
+
+.superui-datepicker__cell {
+  display: flex;
+}
+
+/* Day cell */
+
+.superui-datepicker__day {
+  box-sizing: border-box;
+  position: relative;
+  cursor: pointer;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--size-control-large);
+  text-align: center;
+  padding: var(--spacing-component-small);
+  margin: 0;
+  outline: none;
+  background-color: transparent;
+  transform: scale(1);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-large-line-height);
+  border: none;
+  font-family: inherit;
+}
+
+.superui-datepicker__view--small :is(.superui-datepicker__weekdays, .superui-datepicker__week) {
+  grid-template-columns: repeat(7, minmax(0, var(--size-control-small)));
+}
+
+.superui-datepicker__day--small {
+  block-size: var(--size-control-small);
+  padding: 0;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
+}
+
+/* Day circle pseudo-element — ::after for selected/highlighted circle */
+.superui-datepicker__day::after {
+  content: '';
+  box-sizing: border-box;
+  display: inline-block;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  aspect-ratio: 1;
+  inline-size: var(--datepicker-cell-size);
+  max-inline-size: 100%;
+  border-radius: var(--datepicker-cell-radius);
+  border: var(--border-width-strong) solid transparent;
+  z-index: var(--z-semantic-behind);
+}
+
+.superui-datepicker__day--small::after {
+  inline-size: var(--datepicker-cell-size-small);
+}
+
+/* The chosen day is filled with the accent. Today has an accent outline and bold text. */
+.superui-datepicker__day--today {
+  font-weight: var(--typography-emphasis-strong);
+}
+
+.superui-datepicker__day--today::after {
+  border-color: var(--datepicker-cell-border-today);
+}
+
+.superui-datepicker__day--in-range {
+  color: var(--color-accent-subtle-text);
+}
+
+.superui-datepicker__day--selected {
+  color: var(--datepicker-cell-text-selected);
+}
+
+.superui-datepicker__day--selected::after {
+  border-color: transparent;
+  background-color: var(--datepicker-cell-bg-selected);
+  background-origin: border-box;
+}
+
+/* See-through layers, so they also show on the chosen day and in a range. */
+.superui-datepicker__day--highlighted::after {
+  background-image: linear-gradient(var(--color-background-hover) 0 0);
+}
+
+@media (hover: hover) {
+  .superui-datepicker__day:hover:not(:disabled, [aria-disabled="true"])::after {
+    background-image: linear-gradient(var(--color-background-hover) 0 0);
+  }
+
+  .superui-datepicker__day--selected:hover:not(:disabled, [aria-disabled="true"])::after {
+    background-image: linear-gradient(var(--color-accent-layer-hover) 0 0);
+  }
+}
+
+.superui-datepicker__day:active:not(:disabled, [aria-disabled="true"])::after {
+  background-image: linear-gradient(var(--color-background-active) 0 0);
+}
+
+.superui-datepicker__day--selected:active:not(:disabled, [aria-disabled="true"])::after {
+  background-image: linear-gradient(var(--color-accent-layer-active) 0 0);
+}
+
+.superui-datepicker__day:focus-visible::after {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* A pressed day is a little gray, so its number then gets the main text color. */
+.superui-datepicker__day--outside:where(:not(:active)) {
+  color: var(--datepicker-cell-text-outside);
+}
+
+.superui-datepicker__day:disabled {
+  color: var(--color-text-disabled);
+  cursor: default;
+}
+
+/* A blocked day. The line shows it without color. */
+.superui-datepicker__day--blocked {
+  color: var(--color-text-disabled);
+  cursor: default;
+  text-decoration: line-through;
+}
+
+.superui-datepicker__day--selected:disabled::after {
+  background-color: var(--color-background-disabled);
+}
+
+/* ─── A mark under the number ────────────────────────────────────────────────── */
+/* A border, because the browser removes fills in high contrast mode. */
+
+.superui-datepicker__day-mark {
+  position: absolute;
+  inset-block-end: var(--spacing-component-small);
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 0;
+  border: var(--border-width-strong) solid currentColor;
+  border-radius: var(--radius-component-full);
+}
+
+.superui-datepicker__day--small .superui-datepicker__day-mark {
+  inset-block-end: var(--spacing-component-xsmall);
+}
+
+/* ─── Day label (sub-label below date number) ────────────────────────────────── */
+
+.superui-datepicker__day-label {
+  font-size: var(--typography-scale-paragraph-xsmall-font-size);
+  line-height: var(--typography-scale-paragraph-xsmall-line-height);
+  color: var(--color-text-subtle);
+}
+
+.superui-datepicker__day--selected .superui-datepicker__day-label {
+  color: inherit;
+}
+
+/* ─── Range pseudo-element — extends the selection background through range ─── */
+
+.superui-datepicker__day--in-range::before {
+  content: '';
+  box-sizing: border-box;
+  display: inline-block;
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  margin-block: auto;
+  /* As high as the circle, which gets smaller with its column. */
+  aspect-ratio: 1;
+  max-block-size: var(--datepicker-cell-size);
+  inline-size: 100%;
+  background-color: var(--datepicker-cell-bg-range);
+  /* The band alone is too light for some people. */
+  border-block: var(--border-width-default) solid var(--datepicker-cell-border-today);
+  z-index: var(--z-semantic-behind);
+}
+
+.superui-datepicker__day--range-start::before {
+  inset-inline-start: 50%;
+  inline-size: 50%;
+  aspect-ratio: 1 / 2;
+}
+
+.superui-datepicker__day--range-end::before {
+  inset-inline-start: 0;
+  inset-inline-end: 50%;
+  inline-size: 50%;
+  aspect-ratio: 1 / 2;
+}
+
+.superui-datepicker__day--small.superui-datepicker__day--in-range::before {
+  max-block-size: var(--datepicker-cell-size-small);
+}
+
+/* Not chosen yet: the end moves with the mouse or the arrow keys. */
+.superui-datepicker__day--preview::before {
+  border-block-style: dashed;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills, and shows see-through outlines. Only today keeps its outline,
+   and the chosen day takes the system's color for that. */
+
+@media (forced-colors: active) {
+  .superui-datepicker__day:not(.superui-datepicker__day--today)::after {
+    border-color: Canvas;
+  }
+
+  .superui-datepicker__day--selected {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .superui-datepicker__day.superui-datepicker__day--selected::after {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+
+  .superui-datepicker__day--selected:focus-visible::after {
+    outline-color: CanvasText;
+  }
+
+  .superui-datepicker__day--selected:disabled {
+    color: Canvas;
+  }
+
+  .superui-datepicker__day.superui-datepicker__day--selected:disabled::after {
+    border-color: GrayText;
+    background-color: GrayText;
+  }
+
+  /* The band is gone too, so lines above and below join up the range. */
+  .superui-datepicker__day--in-range::before {
+    border-color: Highlight;
+  }
+
+  /* The chosen days keep their own colors, so the browser leaves their half of the band. */
+  .superui-datepicker__day--selected.superui-datepicker__day--in-range::before {
+    background-color: transparent;
+  }
+
+  /* The empty outline would cut through those lines. */
+  .superui-datepicker__day.superui-datepicker__day--in-range:not(.superui-datepicker__day--today, .superui-datepicker__day--selected)::after {
+    border: none;
+  }
+
+  .superui-datepicker__day--blocked,
+  .superui-datepicker__day:disabled {
+    color: GrayText;
+  }
+}

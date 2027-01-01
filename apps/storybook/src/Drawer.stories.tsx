@@ -1,18 +1,21 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Drawer } from '@arch-ui/components';
+import { Button, Drawer, Paragraph } from '@superuikit/components';
 
 function DrawerDemo(props: React.ComponentProps<typeof Drawer>) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <button onClick={() => setIsOpen(true)}>Open Drawer</button>
+      <Button size="small" onClick={() => setIsOpen(true)}>Open the drawer</Button>
       <Drawer {...props} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        <div style={{ padding: '1rem' }}>
-          <h2>Drawer Content</h2>
-          <p>This is the drawer panel content.</p>
-          <button onClick={() => setIsOpen(false)}>Close</button>
-        </div>
+        {props.title ? (
+          <Paragraph>12 orders are waiting for a delivery day.</Paragraph>
+        ) : (
+          <div style={{ display: 'grid', gap: 'var(--spacing-component-large)', justifyItems: 'start', padding: 'var(--spacing-component-xlarge)' }}>
+            <Paragraph>12 orders are waiting for a delivery day.</Paragraph>
+            <Button kind="secondary" size="small" onClick={() => setIsOpen(false)}>Close</Button>
+          </div>
+        )}
       </Drawer>
     </>
   );
@@ -45,4 +48,16 @@ export const Bottom: Story = {
 
 export const CustomSize: Story = {
   args: { position: 'end', size: '30rem', 'aria-label': 'Wide drawer' },
+};
+
+export const HeaderAndFooter: Story = {
+  args: { isOpen: false, onClose: () => {}, title: 'Filter orders', footer: <Button>Show 12 orders</Button> },
+};
+
+export const NextToThePage: Story = {
+  args: { isOpen: false, onClose: () => {}, title: 'Filter orders', isBlocking: false },
+};
+
+export const UnsavedChanges: Story = {
+  args: { isOpen: false, onClose: () => {}, title: 'Edit report', hasUnsavedChanges: true },
 };

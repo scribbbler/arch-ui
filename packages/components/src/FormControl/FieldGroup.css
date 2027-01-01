@@ -1,0 +1,105 @@
+/* FieldGroup — Super UI component styles
+   Joins fields into one. Each keeps its own look, without the corners in between. */
+
+.superui-field-group {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* The thin outlines overlap, so there is one line between two fields. */
+.superui-field-group > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.superui-field-group > :not(:first-child) {
+  margin-inline-start: calc(-1 * var(--border-width-control));
+}
+
+/* Typed answers take the room. A list or a button is as wide as its text. */
+.superui-field-group > .superui-select-wrapper {
+  flex: 0 1 auto;
+  width: auto;
+}
+
+.superui-field-group > .superui-button {
+  flex: 0 0 auto;
+  border: var(--border-width-control) solid var(--color-field-border);
+}
+
+/* The ring, and a red or green outline, stay complete. */
+.superui-field-group > :has([aria-invalid="true"]) {
+  position: relative;
+}
+
+.superui-field-group > :focus-within,
+.superui-field-group > :focus {
+  position: relative;
+  z-index: var(--z-semantic-raised);
+}
+
+.superui-field-group > :not(:last-child):is(.superui-button),
+.superui-field-group
+  > :not(:last-child)
+  :is(
+    .superui-input,
+    .superui-select,
+    .superui-combobox__control,
+    .superui-payment-card__input
+  ) {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.superui-field-group > :not(:first-child):is(.superui-button),
+.superui-field-group
+  > :not(:first-child)
+  :is(
+    .superui-input,
+    .superui-select,
+    .superui-combobox__control,
+    .superui-payment-card__input
+  ) {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+/* ─── A payment card ─────────────────────────────────────────────────────────── */
+/* The number needs a whole row. What comes after it, such as the expiry date and the code,
+   shares the row below. */
+
+.superui-field-group:has(> .superui-payment-card:first-child:not(:last-child)) {
+  flex-wrap: wrap;
+}
+
+.superui-field-group > .superui-payment-card:first-child:not(:last-child) {
+  flex-basis: 100%;
+}
+
+.superui-field-group > .superui-payment-card:first-child ~ * {
+  /* More than nothing, so it goes to the next row. */
+  flex-basis: var(--size-target-minimum);
+  margin-block-start: calc(-1 * var(--border-width-control));
+}
+
+.superui-field-group > .superui-payment-card:first-child + * {
+  margin-inline-start: 0;
+}
+
+.superui-field-group > .superui-payment-card:first-child:not(:last-child) .superui-payment-card__input {
+  border-start-start-radius: var(--radius-component-medium);
+  border-start-end-radius: var(--radius-component-medium);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.superui-field-group > .superui-payment-card:first-child ~ * :is(.superui-input, .superui-select) {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.superui-field-group > .superui-payment-card:first-child + * :is(.superui-input, .superui-select) {
+  border-end-start-radius: var(--radius-component-medium);
+}

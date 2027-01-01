@@ -1,0 +1,168 @@
+---
+sidebar_label: Motion
+title: "Motion"
+description: "Short movements show people what changed, and where it went."
+instead: "Showing that something takes time? Go to [Loading states](/patterns/waiting)."
+keywords: [animation, transition, speed, duration, easing, reduced motion]
+eyebrow: "Styles"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { EasingCurves, Speeds } from '@site/src/components/Figures/MotionFigures';
+import PageHeader from '@site/src/components/PageHeader';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<TokenFigure name="Speeds" tokens="motion-semantic-duration-* motion-semantic-easing-default" />
+
+**Common alternative names**
+
+Animation, transition, movement
+
+## Usage
+
+All of our movements are quick. People should notice what changed, not the movement.
+
+### Speed
+
+In the picture above, there is a mark for every 50 milliseconds. More marks mean that it takes longer. Where they are close together, the movement is slow.
+
+If nothing slides when you press the button, your device may be set to show less motion. We follow that.
+
+### Purpose
+
+A good movement answers a question. Where did my message come from? Which tab am I on now?
+
+## Types
+
+### Durations
+
+| Duration | When to use |
+|----------|-------------|
+| **Fast** | A small change of color, like a button under the mouse |
+| **Normal** | Something that appears, like a menu. Not sure which to pick? Start here. |
+| **Slow** | Something that travels, like a line that moves to another tab |
+| **Slower** | A quiet movement in the background while people wait |
+
+Our components already move at the right speed. You only choose for components you make yourself.
+
+### Easing
+
+<TokenFigure name="EasingCurves" tokens="motion-semantic-easing-*" />
+
+Each curve goes from the start of a movement to its end. Where it is steep, the movement is fast.
+
+## Best practices
+
+- **Never make people wait for a movement.** Something that opens fifty times a day should be almost instant.
+- **Keep endless movement for real waiting.** It pulls the eye away from reading.
+- **Keep movements small.** Big things that fly in make some people feel sick.
+
+In the pictures below, blue things move and gray things stand still.
+
+### Direction
+
+### One at a time
+
+### The end
+
+## Accessibility
+
+- Many devices have a setting for less motion. Our movements then happen at once.
+- Never let movement be the only sign. If someone misses it, the page should still make sense.
+- Nothing should flash more than three times a second. It can cause a seizure.
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+### Duration
+
+<TokenTable
+  tokens={{
+    'motion-semantic-duration-instant': 'No movement',
+    'motion-semantic-duration-fast': 'Buttons, fields, checkboxes and links',
+    'motion-semantic-duration-normal': 'Menu, dialog, sheet, toast, tooltip and accordion',
+    'motion-semantic-duration-slow': 'Progress circle, and the line under a tab',
+    'motion-semantic-duration-slower': 'The shine on a skeleton',
+    'motion-semantic-duration-loop': 'One turn of a spinner',
+  }}
+/>
+
+### Easing curves
+
+<TokenTable
+  tokens={{
+    'motion-semantic-easing-default': 'Changes that start and end in view',
+    'motion-semantic-easing-enter': 'Things that appear',
+    'motion-semantic-easing-exit': 'Things that go away',
+    'motion-semantic-easing-linear': 'Turning, and progress',
+    'motion-semantic-easing-settle': 'Very fast at first, then a soft stop. The toggle uses it.',
+  }}
+/>
+
+### Delay
+
+<TokenTable
+  tokens={{
+    'motion-semantic-delay-short': 'Between the dots while AI is busy',
+    'motion-semantic-delay-long': 'Before a tooltip opens',
+    'motion-semantic-delay-hold': 'How long to hold a finger on something to see its tooltip',
+  }}
+/>
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Basic usage
+
+```css
+.file-row {
+  transition: background-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
+}
+
+.file-panel {
+  transition: opacity var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter);
+}
+```
+
+### Rules
+
+- Use a duration token for every movement. With reduced motion they become `0ms`, so you write nothing extra.
+- Move `opacity` and `transform`. Moving `width`, `height` or `top` makes the page do more work.
+- Never delay what people can press.
+- Check `prefers-reduced-motion` yourself when JavaScript moves something.
+
+## Accessibility implementation
+
+- All durations are `0ms` when people ask for less motion, also the loop. This is done with `prefers-reduced-motion`.
+- Movement that starts by itself and lasts more than five seconds needs a way to stop it (WCAG 2.2.2).
+
+## Known limits
+
+- With reduced motion, a spinner stands still. Put words next to it.
+- Delays stay the same with reduced motion.
+- A drawer appears at once, without sliding.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="motion-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,40 @@
+{
+  "progress-steps": {
+    "marker-size": {
+      "$value": "{size.media.small}",
+      "$type": "dimension"
+    },
+    "marker-bg-active": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "marker-text-active": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    },
+    "line": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "line-complete": {
+      "$value": "{color.accent.border}",
+      "$type": "color"
+    },
+    "line-width": {
+      "$value": "{size.track.small}",
+      "$type": "dimension"
+    },
+    "marker-bg-error": {
+      "$value": "{color.feedback.danger-text}",
+      "$type": "color"
+    },
+    "marker-text-error": {
+      "$value": "{color.feedback.danger-bg}",
+      "$type": "color"
+    },
+    "dot-size": {
+      "$value": "{size.mark.large}",
+      "$type": "dimension"
+    }
+  }
+}

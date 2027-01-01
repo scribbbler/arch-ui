@@ -1,53 +1,72 @@
-/* AvatarGroup — arch-ui component styles
+/* AvatarGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web avatar group.
+   Visual design for avatar group.
    Sizes match Avatar: xsmall=24, small=36, medium=48, large=64, xlarge=80, xxlarge=112 */
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
 
-.arch-avatar-group {
+.superui-avatar-group {
   display: inline-flex;
   align-items: center;
   flex-direction: row;
-  --arch-avatar-group-size: var(--spacing-48);
+  --superui-avatar-group-size: var(--size-media-medium);
+  --superui-avatar-group-overlap: var(--spacing-component-small);
 }
 
 /* ─── Size variants ──────────────────────────────────────────────────────────── */
 
-.arch-avatar-group--xsmall { --arch-avatar-group-size: var(--spacing-24); }
-.arch-avatar-group--small { --arch-avatar-group-size: var(--spacing-36); }
-.arch-avatar-group--medium { --arch-avatar-group-size: var(--spacing-48); }
-.arch-avatar-group--large { --arch-avatar-group-size: var(--spacing-64); }
-.arch-avatar-group--xlarge { --arch-avatar-group-size: var(--spacing-80); }
-.arch-avatar-group--xxlarge { --arch-avatar-group-size: var(--spacing-112); }
+.superui-avatar-group--xsmall {
+  --superui-avatar-group-size: var(--size-media-xsmall);
+  --superui-avatar-group-overlap: var(--spacing-component-xsmall);
+}
+.superui-avatar-group--small {
+  --superui-avatar-group-size: var(--size-media-small);
+  --superui-avatar-group-overlap: var(--spacing-component-small);
+}
+.superui-avatar-group--medium {
+  --superui-avatar-group-size: var(--size-media-medium);
+  --superui-avatar-group-overlap: var(--spacing-component-small);
+}
+.superui-avatar-group--large {
+  --superui-avatar-group-size: var(--size-media-large);
+  --superui-avatar-group-overlap: var(--spacing-component-medium);
+}
+.superui-avatar-group--xlarge {
+  --superui-avatar-group-size: var(--size-media-xlarge);
+  --superui-avatar-group-overlap: var(--spacing-component-large);
+}
+.superui-avatar-group--xxlarge {
+  --superui-avatar-group-size: var(--size-media-xxlarge);
+  --superui-avatar-group-overlap: var(--spacing-component-xlarge);
+}
 
 /* ─── Individual items ───────────────────────────────────────────────────────── */
 
-.arch-avatar-group__item {
+.superui-avatar-group__item {
   display: inline-flex;
-  margin-inline-start: calc(var(--arch-avatar-group-size) * -0.2);
-  border-radius: var(--radius-full);
-  box-shadow: 0 0 0 var(--spacing-2) var(--color-background-default);
+  margin-inline-start: calc(-1 * var(--superui-avatar-group-overlap));
+  border-radius: var(--radius-component-full);
+  box-shadow: 0 0 0 var(--border-width-strong) var(--color-background-default);
 }
 
-.arch-avatar-group__item:first-child {
+.superui-avatar-group__item:first-child {
   margin-inline-start: 0;
 }
 
 /* ─── Overflow badge ─────────────────────────────────────────────────────────── */
 
-.arch-avatar-group__overflow {
+.superui-avatar-group__overflow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 
-  inline-size: var(--arch-avatar-group-size);
-  block-size: var(--arch-avatar-group-size);
-  margin-inline-start: calc(var(--arch-avatar-group-size) * -0.2);
-  box-shadow: 0 0 0 var(--spacing-2) var(--color-background-default);
+  inline-size: var(--superui-avatar-group-size);
+  block-size: var(--superui-avatar-group-size);
+  margin-inline-start: calc(-1 * var(--superui-avatar-group-overlap));
+  box-shadow: 0 0 0 var(--border-width-strong) var(--color-background-default);
 
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-component-full);
   background-color: var(--color-background-muted);
   color: var(--color-text-default);
 
@@ -57,32 +76,32 @@
 
 /* ─── Overflow badge font per size ───────────────────────────────────────────── */
 
-.arch-avatar-group--xsmall .arch-avatar-group__overflow {
+.superui-avatar-group--xsmall .superui-avatar-group__overflow {
   font-size: var(--typography-scale-label-xsmall-font-size);
   font-weight: var(--typography-scale-label-xsmall-font-weight);
 }
 
-.arch-avatar-group--small .arch-avatar-group__overflow {
+.superui-avatar-group--small .superui-avatar-group__overflow {
   font-size: var(--typography-scale-label-medium-font-size);
   font-weight: var(--typography-scale-label-medium-font-weight);
 }
 
-.arch-avatar-group--medium .arch-avatar-group__overflow {
+.superui-avatar-group--medium .superui-avatar-group__overflow {
   font-size: var(--typography-scale-heading-xsmall-font-size);
   font-weight: var(--typography-scale-heading-xsmall-font-weight);
 }
 
-.arch-avatar-group--large .arch-avatar-group__overflow {
+.superui-avatar-group--large .superui-avatar-group__overflow {
   font-size: var(--typography-scale-heading-medium-font-size);
   font-weight: var(--typography-scale-heading-medium-font-weight);
 }
 
-.arch-avatar-group--xlarge .arch-avatar-group__overflow {
+.superui-avatar-group--xlarge .superui-avatar-group__overflow {
   font-size: var(--typography-scale-heading-xlarge-font-size);
   font-weight: var(--typography-scale-heading-xlarge-font-weight);
 }
 
-.arch-avatar-group--xxlarge .arch-avatar-group__overflow {
+.superui-avatar-group--xxlarge .superui-avatar-group__overflow {
   font-size: var(--typography-scale-display-medium-font-size);
   font-weight: var(--typography-scale-display-medium-font-weight);
 }

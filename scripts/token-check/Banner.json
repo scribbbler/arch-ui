@@ -1,0 +1,5 @@
+{
+  "allow": {
+    "Banner.css | .superui-banner | grid-template-columns | raw share | 65%": "The action takes at most 65% of the banner, so the text always has room."
+  }
+}

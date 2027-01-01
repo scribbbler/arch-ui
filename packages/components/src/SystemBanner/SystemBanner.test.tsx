@@ -20,7 +20,7 @@ describe('SystemBanner — rendering', () => {
 
   it('applies a custom className', () => {
     render(<SystemBanner className="custom">Message</SystemBanner>);
-    expect(screen.getByText('Message').closest('.arch-system-banner')).toHaveClass('custom');
+    expect(screen.getByText('Message').closest('.superui-system-banner')).toHaveClass('custom');
   });
 
   it('forwards a ref to the root element', () => {
@@ -41,13 +41,13 @@ describe('SystemBanner — variants', () => {
       const { container } = render(
         <SystemBanner variant={variant}>Message</SystemBanner>
       );
-      expect(container.firstChild).toHaveClass(`arch-system-banner--${variant}`);
+      expect(container.firstChild).toHaveClass(`superui-system-banner--${variant}`);
     });
   });
 
   it('defaults to variant="info"', () => {
     const { container } = render(<SystemBanner>Message</SystemBanner>);
-    expect(container.firstChild).toHaveClass('arch-system-banner--info');
+    expect(container.firstChild).toHaveClass('superui-system-banner--info');
   });
 
   it('uses role="alert" for warning variant', () => {
@@ -80,7 +80,7 @@ describe('SystemBanner — action button', () => {
 
   it('does not render action button when actionLabel is absent', () => {
     const { container } = render(<SystemBanner>Message</SystemBanner>);
-    expect(container.querySelector('.arch-system-banner__action')).toBeNull();
+    expect(container.querySelector('.superui-system-banner__action')).toBeNull();
   });
 
   it('calls onAction when action button is clicked', async () => {

@@ -1,0 +1,135 @@
+---
+sidebar_label: Loading states
+title: "Loading states"
+description: "Show that something is happening, and make waiting feel short."
+instead: "Is it taking so long because it failed? Go to [Error handling](/patterns/errors)."
+keywords: [waiting, while people wait, loading, spinner, skeleton, progress, slow, busy, please wait]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import { PhotoUpload, Projects } from '@site/src/samples/waiting';
+
+<PageHeader />
+
+<Sample><Projects /></Sample>
+
+Press the button. Gray shapes hold the place of the list, so the page doesn't jump.
+
+## Steps
+
+1. **Measure how long it takes,** on a slow phone too.
+2. **Show what you have.** The title and the menu can be there right away.
+3. **Choose a sign** for what is missing.
+4. **Say what is going on** if it takes more than a few seconds.
+5. **Say when it is done,** or when it failed.
+
+## Loading indicators
+
+| Need | Use |
+|------|-----|
+| A wait of less than a second | Nothing. A flash is worse. |
+| A longer wait, and you know what it will look like | [Skeleton](/components/skeleton) |
+| A longer wait, after people pressed a button | The button itself shows it |
+| A longer wait, and you know how far it is | [Progress bar](/components/progress-bar) |
+| A longer wait in a small place, and you know nothing | [Spinner](/components/spinner) |
+| A wait of minutes or more | A [toast](/components/toast). Let people go on with something else. |
+
+<Sample><PhotoUpload /></Sample>
+
+## Perceived performance
+
+- **Show small changes at once.** Add the task to the list, and save it after. If saving fails, put it back and say so.
+- **Load the next thing early,** while people read this one.
+- **Never add waiting time** to look busy.
+
+## Content guidelines
+
+| Instead of | Write |
+|------------|-------|
+| Please wait | Saving your changes |
+| Processing | Uploading 8 photos |
+| 99% for a long time | Almost done, checking the photos |
+
+In a button, end with three dots: "Saving…".
+
+## Best practices
+
+- **Keep the place with a skeleton.** The page then doesn't jump when the content comes.
+- **Offer "Try again" after a while,** and say that it takes long.
+- **Block a second press.** A button that is busy should not work again. Ours doesn't.
+
+## Accessibility
+
+- Say it in words. A turning circle says nothing to someone who listens.
+- Some people turn movement off. The spinner then stands still, so the words have to do it.
+
+## Code
+
+### Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { List, ListItem, Skeleton, SkeletonGroup, Stack } from '@superuikit/components';
+
+const shapes = (
+  <Stack gap="spacing-component-large">
+    <Skeleton />
+    <Skeleton />
+    <Skeleton />
+  </Stack>
+);
+
+export function Projects({ projects }: { projects?: string[] }) {
+  return (
+    <SkeletonGroup isLoading={!projects} placeholder={shapes}>
+      <List>
+        {projects?.map((name) => <ListItem key={name}>{name}</ListItem>)}
+      </List>
+    </SkeletonGroup>
+  );
+}
+```
+
+### Rules
+
+- Put one `SkeletonGroup` around a section. It tells screen readers when loading starts and ends.
+- Use `isLoading` and `loadingText` on `Button`. Don't put a `Spinner` in it yourself.
+- Give `ProgressBar` a `label`, and set `indeterminate` when you don't know how far it is.
+- Give a `Spinner` its own `aria-label` when "Loading" isn't clear enough.
+
+### Variants
+
+#### Loading button
+
+```tsx
+<Button isLoading={isSaving} loadingText="Saving…" onClick={save}>Save changes</Button>
+```
+
+#### Loading toast
+
+```tsx
+const { toast } = useToast();
+
+const upload = async () => {
+  const message = toast({ title: 'Uploading 8 photos', isLoading: true });
+  try {
+    await sendPhotos();
+    message.update({ title: '8 photos uploaded', variant: 'success', isLoading: false });
+  } catch {
+    message.update({ title: "We couldn't upload the photos", variant: 'danger', isLoading: false, duration: 0 });
+  }
+};
+```
+
+#### Loading table
+
+`DataTable` has `loading` and `loadingRows`, so it needs no skeleton of yours.
+
+### Known limits
+
+- Nothing waits a second before it shows. If your page is often quick, set `isLoading` a little later.
+- With reduced motion, spinners and skeletons stand still.

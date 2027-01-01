@@ -1,0 +1,28 @@
+{
+  "bottom-navigation": {
+    "bg": {
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "text-current": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "badge": {
+      "$value": "{color.accent.fill}",
+      "$type": "color"
+    },
+    "badge-text": {
+      "$value": "{color.accent.fill-text}",
+      "$type": "color"
+    }
+  }
+}

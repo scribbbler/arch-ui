@@ -1,0 +1,79 @@
+/* The examples on the page of Screen readers. The pages about accessibility use `Heard` too. */
+
+.docs-screen-readers-heard {
+  display: grid;
+  gap: var(--spacing-component-small);
+  margin: 0;
+  padding: var(--spacing-component-medium);
+  border-radius: var(--radius-component-medium);
+  background: var(--color-background-subtle);
+}
+
+.docs-screen-readers-heard__line {
+  display: flex;
+  align-items: start;
+  gap: var(--spacing-component-small);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+}
+
+.docs-screen-readers-heard__line > svg {
+  flex-shrink: 0;
+}
+
+/* Each stop of a screen reader has a line around it. */
+.docs-screen-readers-stop {
+  position: relative;
+  padding: var(--spacing-component-small);
+  border-radius: var(--radius-component-small);
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+}
+
+/* A row that people have to swipe away. */
+.docs-screen-readers-swipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-medium);
+}
+
+.docs-screen-readers-swipe__row {
+  overflow: hidden;
+  padding: var(--spacing-component-medium);
+}
+
+.docs-screen-readers-swipe__row > * {
+  translate: calc(-1 * var(--spacing-component-xlarge));
+}
+
+.docs-screen-readers-swipe__end {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--spacing-component-large);
+  background: var(--color-action-destructive);
+  color: var(--color-action-destructive-text);
+}
+
+/* Photos in an album, one of them with the ring of the keyboard. */
+.docs-screen-readers-album {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--spacing-component-small);
+}
+
+.docs-screen-readers-photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: var(--radius-component-small);
+  background: var(--color-background-subtle);
+  color: var(--color-text-default);
+  font-size: var(--typography-scale-label-small-font-size);
+}
+
+.docs-screen-readers-photo--here {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}

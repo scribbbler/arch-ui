@@ -1,9 +1,15 @@
-.arch-heading {
-  font-family: var(--typography-family-sans);
+.superui-heading {
+  font-family: var(--heading-family);
   font-size: var(--heading-font-size);
   line-height: var(--heading-line-height);
   letter-spacing: var(--heading-letter-spacing);
   font-weight: var(--heading-font-weight);
   color: var(--heading-color);
   margin: 0;
+}
+
+/* Every letter takes the same room already, so none are pulled together. */
+.superui-heading.superui-heading--mono {
+  font-family: var(--typography-family-code);
+  letter-spacing: var(--typography-scale-paragraph-medium-letter-spacing);
 }

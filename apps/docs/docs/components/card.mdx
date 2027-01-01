@@ -1,144 +1,756 @@
 ---
 sidebar_label: Card
 title: "Card"
-description: "A surface container for grouping related content and actions with optional header, body, and footer regions."
-eyebrow: "CONTAINERS AND LAYOUT"
-status: "Draft"
+description: "A card keeps the picture, words and buttons about one subject together."
+keywords: [panel, picture card, image card, feed, card list, promo card]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
-import { Card, CardHeader, CardBody } from '../../../../packages/components/src/Card';
+import BadgeCredit from '@site/src/components/BadgeCredit';
 import PageHeader from '@site/src/components/PageHeader';
+import { Sample } from '@site/src/components/Samples';
+import {
+  BackgroundPicture,
+  Cropping,
+  LoadingCards,
+  LongWords,
+  OwnColors,
+  PlainCard,
+  PressableCard,
+  ReadCard,
+  SelectableCard,
+  SidePictures,
+  SmallFeed,
+  TenCards,
+  TopPicture,
+  Topics,
+  Trips,
+  TwoCards,
+  Week,
+} from '@site/src/samples/card';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <Card>
-      <CardHeader>Product details</CardHeader>
-      <CardBody>Lightweight running shoe with responsive cushioning and breathable mesh upper.</CardBody>
-    </Card>
-  </div>
-</div>
+<Sample>
+  <TwoCards />
+</Sample>
+
+<BadgeCredit isCaption />
 
 **Common alternative names**
 
-Container, panel, surface
+Panel, content box, summary card, promo card, feed item
 
-Usage guidelines coming soon.
+## Anatomy
+
+A card has up to four parts: a header, media, a body and a footer. Put them in the order that people should read them. The buttons usually come last.
+
+The header has layers of its own. Use the ones you need. They always show in the same order.
+
+### Iconography
+
+The badge at the end of the header is a small, simple drawing. It helps people recognize the subject. The words say the same, so nobody misses anything without it.
+
+## Usage
+
+The subject can be a project, an article or a product.
+
+### Types
+
+There are two kinds. Both use the same cards.
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Box** | <PlainCard /> | A few cards stand between other things on a page. |
+| **Feed** | <SmallFeed /> | The cards are the page, such as the start screen of an app. |
+
+</div>
+
+#### What people can do
+
+<div className="docs-variants docs-variants--wide">
+
+| Card | Component variant | When to use |
+|------|-------------------|-------------|
+| **Read** | <ReadCard /> | It shows something, and maybe has a button inside. |
+| **Press** | <PressableCard /> | The whole card leads to one place. |
+| **Select** | <SelectableCard /> | People turn cards on and off, as many as they like. |
+
+</div>
+
+#### Picture placement
+
+<div className="docs-variants docs-variants--wide">
+
+| Place | Component variant | When to use |
+|-------|-------------------|-------------|
+| **Top** | <TopPicture /> | The picture helps people choose. |
+| **Start or end** | <SidePictures /> | The words matter more, or there is little height. |
+| **Background** | <BackgroundPicture /> | One card should stand out, with few words. |
+
+</div>
+
+A picture can also stand between the words and the button, or under everything else.
+
+### When to use
+
+- A few things, each with a picture, some text or a button.
+- People look around, and then choose one to open.
+- A page collects news about different subjects.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Scan many short things | [List](/components/list) |
+| Pick exactly one option | [Tile](/components/tile) |
+| Read a message and answer it | [Message card](/components/message-card) |
+| Compare numbers side by side | [Table](/components/table) |
+
+#### Card or list item
+
+Both can have a picture, a title and a detail.
+
+| Need | Use |
+|------|-----|
+| Everything has the same few details, in one or two lines | List item |
+| People look for one name they know | List item |
+| The picture matters, or there is more to read | Card |
+| Each one has a button or content of its own | Card |
+
+### Use cases
+
+Here are ten cards from the same four parts. None of them has a style of its own.
+
+<TenCards />
+
+#### Cards to select
+
+People can turn both on, or none.
+
+<Sample>
+  <Topics />
+</Sample>
+
+#### Feed of five cards
+
+<Sample>
+  <Week />
+</Sample>
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A box with a thin edge. In a feed, only a card with its own colors or a picture behind it has a box. |
+| **Hover** | A thin layer of color over a card that people can press |
+| **Focus** | A ring around the card |
+| **Pressed** | A slightly stronger layer |
+| **Selected** | A thick line on the edge. With custom colors, the line is just inside the edge. |
+
+Cards that people can't press don't change. Only the buttons in them do.
+
+### Loading
+
+Gray shapes stand where the words and pictures go. Show only the parts that will come, so nothing jumps.
+
+<Sample>
+  <LoadingCards />
+</Sample>
+
+### Width
+
+A card is as wide as the space it gets. Cards in one row have the same height, and their buttons line up at the bottom.
+
+Something wide in the body, such as a table, moves sideways inside the card.
+
+### Wrapping and truncation
+
+- **Small line on top:** one line. The rest is cut off.
+- **Title:** four lines at most.
+- **Amount:** never cut. A long one goes on in the next line.
+- **Text:** as long as you write it.
+
+<Sample>
+  <LongWords />
+</Sample>
+
+### Breakpoints
+
+| Screen | What people see |
+|--------|-----------------|
+| **Phone** | A feed runs from edge to edge, with a thick gray line between two cards. A picture beside the text stays beside it. |
+| **Tablet and computer** | A feed is a grid without lines, and each card starts at the top. |
+
+A feed looks at its own width. In a narrow column on a computer, it looks like on a phone.
+
+### Pressing
+
+When the whole card leads somewhere, people can press it anywhere. A heart, a cross or a button in it still does its own thing.
+
+People can't select the text of such a card with the mouse. Leave the card plain if they need to copy something.
+
+### Selecting
+
+Press once to select a card, and once more to take that back. Each card is on its own. For a choice of exactly one, use a group of [tiles](/components/tile).
+
+### Carousel
+
+Small cards can stand in a row that moves sideways, inside a larger card. The next one is cut off, so people see that there is more. See [Carousel](/components/carousel).
+
+### Picture cropping
+
+Pictures are cut to fit. If the subject isn't in the middle, say where it is.
+
+<Sample>
+  <Cropping />
+</Sample>
+
+### Custom colors
+
+One card can have colors of its own, like the one for a sale. Words, links, lists and quiet buttons you put straight into the header, body or footer follow the color you choose. So does the cross. The main button has the two colors the other way around.
+
+Anything else keeps its normal colors. Put fields, tables, tabs and calendars in a plain card.
+
+<Sample>
+  <OwnColors />
+</Sample>
+
+## Best practices
+
+- **Leave room for the last card.** A row that moves sideways follows the same rules as a [carousel](/components/carousel).
+- **Keep a card shorter than the screen.** People should see where it ends.
+
+### Purpose
+
+### Order
+
+### Height
+
+### Pictures
+
+### Buttons
+
+### Color
+
+## Accessibility
+
+- Give every card a title. When people can press the card, a screen reader reads the title as the name of the link or button.
+- Describe a picture only if it says something the words don't. A picture behind the text is always skipped. So is a badge, unless it has a name.
+- When someone closes a card, move them to what comes next.
+
+## Examples
+
+Three trips. Each card opens one.
+
+### Narrow
+
+<Sample isPhone>
+  <Trips isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <Trips />
+</Sample>
+
+## Related components
+
+- [Tile](/components/tile): a big choice with a picture
+- [List item](/components/list-item): one row with a picture and a detail
+- [Box](/components/box): one container with its own padding and color
+- [Message card](/components/message-card): news with a picture and a button
+- [Carousel](/components/carousel): things in a row that moves sideways
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+- A picture is 16 by 9, 160px high or 240px high. Beside the text it is 112px wide and as tall as the text.
+- The badge is 56px. The icon in the small line is 16px.
+- A card with a picture behind it is at least 240px tall.
+- A feed becomes a grid when it is 600px wide. Its columns are at least 240px.
+
+<BadgeCredit isCaption />
+
+### Spacing
+
+{/* The picture and the table come from src/measurements/card.tsx. */}
+
+<SpecTable
+  label="Part"
+  rows={{
+    Header: '.superui-card .superui-card__header',
+    Footer: '.superui-card .superui-card__footer',
+  }}
+  columns={{
+    Above: 'padding-block-start',
+    Sides: 'padding-inline-start',
+    Below: 'padding-block-end',
+  }}
+/>
+
+- The body has the same sides as the footer. A list goes from edge to edge, and its rows line up with the words.
+- After a part with space below it, the next part adds none above.
+- A picture with space around it has 16px on every side.
+- In a feed that is a grid, cards without a box have no space at the sides. The space between two cards is 24px. A picture beside the text is 16px away from it.
+- In a narrow feed, the line between two cards is 8px.
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-card',
+    'Picture with space around it': '.superui-card .superui-card__media--inset',
+    'Button as wide as the card': '.superui-card .superui-card__footer--full .superui-button',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+## Type and color
+
+<SpecTable
+  label="Layer"
+  rows={{
+    'Small line': '.superui-card .superui-card__header .superui-card__first-line',
+    Title: '.superui-card .superui-card__header',
+    Amount: '.superui-card .superui-card__header .superui-card__amount',
+    Text: '.superui-card .superui-card__header .superui-card__paragraph',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Weight: 'font-weight',
+    Color: 'color',
+  }}
+/>
+
+All digits of an amount are equally wide, so numbers in two cards line up.
+
+<SpecTable
+  label="Part"
+  rows={{
+    Card: '.superui-card',
+  }}
+  columns={{
+    Background: 'background-color',
+    Border: 'border-color',
+    'Border width': 'border-width',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="State"
+  rows={{
+    Enabled: '.superui-card .superui-card__press::after',
+    Hover: '.superui-card .superui-card__press:hover::after',
+    Focus: '.superui-card .superui-card__press:focus-visible::after',
+    Pressed: '.superui-card .superui-card__press:active::after',
+    Selected: '.superui-card.superui-card--selected::after',
+  }}
+  columns={{
+    Layer: 'background-color ?? None',
+    Ring: 'outline-color ?? None',
+    Line: 'border-color ?? None',
+  }}
+/>
+
+### Card with a picture behind it
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Card with a picture behind it': '.superui-card.superui-card--photo',
+  }}
+  columns={{
+    Background: 'background-color',
+  }}
+/>
+
+Words on that picture use the dark theme, so they are light.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Title** | A heading. In a card that people can press, the heading holds a link or a button. |
+| **Selected card** | A button that is pressed or not. A link is the current one. |
+| **Badge** | Nothing, unless you give it a name |
+| **Icon** | Nothing |
+| **Picture** | What you wrote about it, or nothing |
+| **Picture behind the text** | Nothing |
+| **Play button** | "Play video", with the description of the picture |
+| **Close button** | "Close" |
+| **Feed** | A list with its name and the number of cards |
+| **While it loads** | "Loading", once |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Titles
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Put the subject in the title:** the name of the project, article or product.
+- **Keep the title to one or two lines** and the text to two or three.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Product details | Desk lamp, green |
+
+## Small line
+
+Say what kind of card it is, such as "Reminder" or "New this week". Use one to three words. It must make sense without the title, and the title without it.
+
+## Amounts
+
+Write the sign of the currency and all the digits. Say in the title what the amount is.
+
+| Instead of | Write |
+|------------|-------|
+| 1.2K | $1,248.00 |
+
+## Text
+
+- **Say what differs first.** In a row of cards, people compare the same line.
+
+| Instead of | Write |
+|------------|-------|
+| Price information: €45 per person | €45 per person |
+
+## Buttons and pictures
+
+Say what a button does, like in every [button](/components/button?tab=content). Read how to describe a picture in [Alternative text](/foundations/alternative-text).
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Card, CardHeader, CardBody, CardFooter } from '@arch-ui/components';
-
-function ProductCard() {
-  return (
-    <Card>
-      <CardHeader>Product details</CardHeader>
-      <CardBody>
-        <p>Lightweight running shoe with responsive cushioning.</p>
-      </CardBody>
-      <CardFooter>$129.00</CardFooter>
-    </Card>
-  );
-}
-```
-
----
 
 ## Props
 
 ### Card
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `clickable` | `boolean` | `false` | When true, the card becomes interactive (renders as a link or button). |
-| `href` | `string` | -- | When provided alongside `clickable`, renders the card as an `<a>` element. |
-| `onClick` | `MouseEventHandler` | -- | Click handler for cards that trigger actions without navigation. |
-| `padding` | `string` | `'spacing-component-md'` | CSS custom property name (without `--`) for the card padding. Must be a valid spacing token. |
-| `children` | `ReactNode` | -- | Card content. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `clickable` | `boolean` | `false` | People can press anywhere on the card. Other buttons in it keep working. |
+| `href` | `string` | | With `clickable`: the address. Without it, there is a button. |
+| `linkComponent` | `ElementType` | `'a'` | The link of your router, for a card with `clickable` and `href` |
+| `onClick` | `(event) => void` | | With `clickable`: runs when people press the card |
+| `isSelected` | `boolean` | | A thick line on the edge. Set `true` or `false` on a card that people choose. |
+| `isLoading` | `boolean` | `false` | Shows a shape for every part |
+| `padding` | `string` | `'card-padding'` | A spacing token, without `--`. The header, body and footer use it. |
+| `colors` | `OwnColors` | | Your own background and text color, as \{ background, text \}. Not with `backgroundImage`. Only what is straight in the header, body or footer follows them. See the known limits. In development, a warning tells you when they are hard to read together. |
+| `backgroundImage` | `string` | | The address of a picture behind the content. The words go on a dark layer, and are white. |
+| `focalPoint` | `string` | `'center'` | The part of the background picture to keep in view, such as `'top'` or `'30% 20%'` |
+| `children` | `ReactNode` | | The four parts, in any order |
+| `className`, `ref` | | | Go to the card, never to the link in it |
 
----
+### CardHeader
 
-### CardHeader / CardBody / CardFooter
+The layers show in this order, whatever order you write them in.
 
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | -- | Section content. |
-| `className` | `string` | -- | Additional CSS class names. |
+|------|------|---------|-------------|
+| `eyebrow` | `ReactNode` | | The small line on top |
+| `eyebrowIcon` | `ReactNode` | | A decorative icon before the small line |
+| `logo` | `ReactNode` | | An SVG, or an image with `alt` |
+| `heading` | `ReactNode` | | The title. With `clickable`, it holds the link or button. |
+| `level` | `1` to `6` | `3` | Heading level in the page outline |
+| `amount` | `ReactNode` | | A large number |
+| `paragraph` | `ReactNode` | | The text |
+| `illustration` | `ReactNode` | | A badge at the end, 56px. Decorative, unless it has an `alt` or `aria-label`. |
+| `maxLines` | `CardMaxLines` | `{ eyebrow: 1, heading: 4 }` | Lines of `eyebrow`, `heading`, `amount` and `paragraph`. `false` takes a limit away. |
+| `onClose` | `() => void` | | Adds the close button |
+| `labels` | `Partial<CardLabels>` | `{ close: 'Close' }` | Words of the close button |
+| `children` | `ReactNode` | | Your own title instead of the layers, or more under them |
+| `className`, `ref` | | | Go to the header |
 
-All sub-components and Card itself support `ref` forwarding.
+### CardMedia
 
----
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `src` | `string` | | The address of the picture |
+| `alt` | `string` | Required with `src` | What it shows. Use an empty text if the words say it already. |
+| `children` | `ReactNode` | | Your own content instead of `src`: a video, a map or a `Carousel` |
+| `placement` | `'top' \| 'start' \| 'end'` | `'top'` | `'top'` fills the width, wherever it stands. The others put it beside the text. |
+| `size` | `'small' \| 'large'` | 16 by 9 | 160px or 240px high |
+| `isInset` | `boolean` | `false` | Space around it, and round corners |
+| `focalPoint` | `string` | `'center'` | The part to keep in view, such as `'top'` or `'30% 20%'` |
+| `onPlay` | `() => void` | | Shows a play button in the middle, named after `alt` |
+| `action` | `ReactNode` | | One button in the top corner. It needs `src` or `children`. |
+| `labels` | `Partial<CardLabels>` | ``{ play: (name) => `Play video: ${name}` }`` | Words of the play button |
+| `className` | `string` | | Goes to the box around the picture |
+| `ref` | `Ref` | | With `src`, points to the picture. Otherwise to the box. |
 
-## Clickable link card
+### CardBody
 
-When the card should navigate to a new page, pass both `clickable` and `href`. The card renders as an anchor element with hover elevation and focus-visible styling.
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `hasPadding` | `boolean` | `true` | `false` for a `List` or a `Table`, which has space of its own |
+| `placeholder` | `ReactNode` | Two lines | What shows while the card loads |
+| `children` | `ReactNode` | | Anything |
+| `className`, `ref` | | | Go to the body |
 
-```jsx
-<Card clickable href="/products/shoe-123">
-  <CardBody>View product details</CardBody>
+### CardFooter
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `align` | `'start' \| 'center' \| 'full'` | `'start'` | `'full'` makes the buttons as wide as the card |
+| `children` | `ReactNode` | | One button, or two |
+| `className`, `ref` | | | Go to the footer |
+
+### CardFeed
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `label` | `string` | Required | What the cards are, for screen readers |
+| `isLoading` | `boolean` | `false` | All cards in it load, and it says so once |
+| `children` | `ReactNode` | | The cards. Each one is an item of the list, also in a fragment. |
+| `className`, `ref` | | | Go to the feed |
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Button, Card, CardFooter, CardHeader, CardMedia } from '@superuikit/components';
+
+export function AlbumCard({ photo, onShare }: { photo: string; onShare: () => void }) {
+  return (
+    <Card clickable href="/albums/lake">
+      <CardMedia src={photo} alt="" />
+      <CardHeader eyebrow="New" heading="A weekend at the lake" paragraph="12 photos" />
+      <CardFooter>
+        <Button kind="secondary" size="small" onClick={onShare}>Share</Button>
+      </CardFooter>
+    </Card>
+  );
+}
+```
+
+### Rules
+
+- Set `heading` on every `clickable` card. Without it, a screen reader reads all words of the card twice.
+- Set `level` to fit the outline of the page.
+- Always give `CardMedia` an `alt`. Use `alt=""` when the words say it already.
+- Put `CardMedia` first when its `placement` is `'start'` or `'end'`.
+- Use one button in a card. Two are possible.
+- Never put a `Carousel` in a `clickable` card. People couldn't swipe it.
+- Never use `isSelected` for a choice of exactly one. Use a `TileGroup`.
+- Never set `maxLines` for an `amount`. People need the whole number.
+- Set `linkComponent` to the link of your router, so the page doesn't load again.
+- Put text in `CardHeader`, `CardBody` or `CardFooter`. The card itself has no padding.
+- Always move focus yourself in `onClose`, to the next card or to a heading.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Box | `<Card>` |
+| Feed | `<CardFeed label="Your week">` around the cards |
+| Press | `clickable`, with `href` or `onClick` |
+| Select | `clickable`, `onClick` and `isSelected` |
+| Picture between or under other parts | `<CardMedia>` in that place |
+
+### Badge and close button
+
+```tsx
+<Card>
+  <CardHeader
+    eyebrow="Reminder"
+    eyebrowIcon={<NotificationsIcon />}
+    heading="Your library books are due on Friday"
+    paragraph="Renew all three at once, or bring them back."
+    illustration={<img src="/badges/calendar.svg" alt="" />}
+    onClose={hide}
+  />
+  <CardFooter>
+    <Button>Renew</Button>
+  </CardFooter>
 </Card>
 ```
 
----
+### Amount and rows
 
-## Clickable action card
-
-When the card triggers an action without navigation, pass `clickable` and `onClick`. The card renders as a `div` with `role="button"` and keyboard support for Enter and Space.
-
-```jsx
-<Card clickable onClick={() => setSelected('option-a')}>
-  <CardBody>Select this option</CardBody>
+```tsx
+<Card>
+  <CardHeader heading="Your share for June" amount="$321.00" paragraph="A quarter of all costs." />
+  <CardBody hasPadding={false}>
+    <List>
+      <ListItem sublist endEnhancer="$1,100.00">Rent</ListItem>
+      <ListItem sublist endEnhancer="$184.00">Power, water and internet</ListItem>
+    </List>
+  </CardBody>
+  <CardFooter align="full">
+    <Button>Pay my share</Button>
+  </CardFooter>
 </Card>
 ```
 
----
+### Cards that people turn on
 
-## Anatomy
+```tsx
+<Card clickable isSelected={isOn} onClick={() => setIsOn(!isOn)}>
+  <CardHeader heading="Weather" paragraph="Every morning at 7 AM" />
+</Card>
+```
 
-- **CardHeader** -- top region separated from the body by a border. Suited for titles, icons, or metadata.
-- **CardBody** -- primary content area. Fills available vertical space (`flex: 1`).
-- **CardFooter** -- bottom region separated from the body by a border. Suited for actions, prices, or timestamps.
+### Card while it loads
 
-All three sub-components are optional; you can use any combination.
+Write a layer as `true` when you don't have its content yet. Each part you write gets its shape.
 
----
+```tsx
+<Card isLoading={!order}>
+  <CardHeader eyebrow heading={order?.name ?? true} amount={order?.total ?? true} illustration />
+</Card>
+```
 
-## Accessibility
+### Feed
 
-- Static cards render as a plain `<div>`.
-- Clickable cards with `href` render as `<a>`, inheriting native link semantics.
-- Clickable cards without `href` render as `<div role="button" tabIndex={0}>` with Enter and Space key handling.
-- Focus is indicated with a `var(--color-border-focus)` outline via `:focus-visible`.
-- Transitions respect `prefers-reduced-motion`.
+```tsx
+<CardFeed label="Your week" isLoading={isLoading}>
+  <Card>…</Card>
+  <Card>…</Card>
+</CardFeed>
+```
+
+For cards with a box in a grid, use a `Grid`.
+
+### Video or carousel
+
+```tsx
+<Card>
+  <CardMedia src={still} alt="How to fold a paper boat" onPlay={play} />
+  <CardHeader eyebrow="4 minutes" heading="How to fold a paper boat" />
+</Card>
+
+<Card>
+  <CardHeader heading="Collect a badge for every walk" />
+  <CardMedia>
+    <Carousel label="Badges to collect">{walks}</Carousel>
+  </CardMedia>
+</Card>
+```
+
+### Other limits for long text
+
+```tsx
+<CardHeader heading={title} paragraph={text} maxLines={{ heading: 2, paragraph: 3 }} />
+```
+
+### Link of your router
+
+```tsx
+import NextLink from 'next/link';
+
+<Card clickable href="/orders/1042" linkComponent={NextLink}>
+  <CardHeader heading="Order 1042" />
+</Card>
+```
+
+It gets the `href`. If your router uses another name, such as `to`, pass a small component that turns one into the other.
+
+### Background picture
+
+```tsx
+<Card backgroundImage={photo} focalPoint="30% 20%">
+  <CardHeader heading="Mountains in spring" />
+</Card>
+```
+
+### Card colors
+
+```tsx
+<Card colors={{ background: '#7a2e1d', text: '#fff4ec' }}>
+  <CardHeader heading="Autumn sale" paragraph="All desk lamps at half the price." />
+</Card>
+```
+
+### Buttons across the card
+
+```tsx
+<CardFooter align="full">
+  <Button>Book this room</Button>
+</CardFooter>
+```
+
+### One line in a color
+
+```tsx
+<CardBody>
+  <Paragraph>€12 a month</Paragraph>
+  <Paragraph color="color-text-success">2 months free</Paragraph>
+</CardBody>
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the card if people can press it, then to each button in it |
+| `Enter` | Opens or presses it |
+| `Space` | Presses a card without `href` |
+| Arrow keys | Move wide content in the body, once it has focus |
+
+## Accessibility implementation
+
+- The card is a `<div>`. With `clickable`, its heading holds an `<a>` or a `<button>`, and its area covers the card. Nothing is nested.
+- `isSelected` sets `aria-pressed` on the button, or `aria-current` on the link.
+- `backgroundImage` always has an empty `alt`. Say what matters in words.
+- While loading, the card has `aria-busy="true"` and says so once. In a feed that loads, only the feed does.
+- `CardFeed` is a list with your `label`.
+- A body with something wider than the card is a tab stop, unless there is one in it already.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- The dark layer keeps text readable on a white picture. Text you color yourself isn't checked there.
+- People can't select text on a `clickable` card with the mouse.
+- With `placement` `'start'` or `'end'`, there is room for four other parts beside the picture. It ends above a fifth one.
+- In a wide `CardFeed`, a `CardBody` with `hasPadding={false}` goes 16px past the words on both sides, so its rows line up with them.
+- With `colors`, these follow your text color:
+  - Texts, links, lists, lines, a `ProgressBar` and quiet buttons straight in a `CardHeader`, `CardBody` or `CardFooter`.
+  - Texts, links and quiet buttons in the rows of such a list.
+  - The same things straight in a `CardMedia` without a picture or a video.
+- In a `Stack`, a `ButtonGroup` or a component of your own, everything keeps the colors of the theme.
+- On a dark color of your own, other components keep the colors of the theme too, and can be hard to read. Some of them are:
+  - Form fields with a label, `Checkbox`, `Radio`, `Toggle`, `Stepper` and `Rating`, also in a row.
+  - `Tabs`, `Accordion`, `Breadcrumbs`, `Calendar`, charts and tables.
+  - `ProgressCircle`, the count of a `Carousel`, danger buttons and text for a status.
+  - The titles of a `CardFeed`.
+- In a card with `colors`, give a list row with a background a text color too. Without one, its words have the text color of the card, and can disappear. The same goes for a `Box` in a row if its background comes from a `className` or `style`. With a dark `background`, or in a row with colors of its own, give the `Box` a `color` too. Do the same for a `Box` with a background straight in the header, body or footer.
+- When a `clickable` card starts to load, its link or button goes away, and so does the focus. Move the focus yourself if people were on it.
+- Use one `CardHeader` with a `heading` in a `clickable` card. With two, each heading gets its own link or button over the whole card.
+- In a `clickable` card, a `CardBody` that scrolls sideways lies above the card. A press on it doesn't open the card.
+- In high contrast mode, some shapes of a loading card show only their sides.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

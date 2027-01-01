@@ -32,13 +32,13 @@ describe('VisuallyHidden — rendering', () => {
 
   it('applies the visually-hidden class', () => {
     render(<VisuallyHidden>Text</VisuallyHidden>);
-    expect(screen.getByText('Text')).toHaveClass('arch-visually-hidden');
+    expect(screen.getByText('Text')).toHaveClass('superui-visually-hidden');
   });
 
   it('applies a custom className alongside the base class', () => {
     render(<VisuallyHidden className="extra">Text</VisuallyHidden>);
     const el = screen.getByText('Text');
-    expect(el).toHaveClass('arch-visually-hidden');
+    expect(el).toHaveClass('superui-visually-hidden');
     expect(el).toHaveClass('extra');
   });
 });

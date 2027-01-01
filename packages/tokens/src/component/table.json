@@ -1,0 +1,100 @@
+{
+  "table": {
+    "scroll-shadow": {
+      "$value": "{color.border.default}",
+      "$type": "color"
+    },
+    "scroll-width": {
+      "$value": "{size.icon.xsmall}",
+      "$type": "dimension"
+    },
+    "scroll-cover": {
+      "$value": "{size.icon.xlarge}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "divider": {
+      "$value": "{color.border.divider}",
+      "$type": "color"
+    },
+    "header-text": {
+      "$value": "{color.text.default}",
+      "$type": "color"
+    },
+    "header-weight": {
+      "$value": "{typography.emphasis.medium}",
+      "$type": "fontWeight"
+    },
+    "row-layer-hover": {
+      "$value": "{color.background.hover}",
+      "$type": "color"
+    },
+    "row-layer-active": {
+      "$value": "{color.background.active}",
+      "$type": "color"
+    },
+    "row-striped": {
+      "$value": "{color.background.subtle}",
+      "$type": "color"
+    },
+    "padding-x": {
+      "$value": "{spacing.cell.padding-x}",
+      "$type": "dimension"
+    },
+    "padding-y-small": {
+      "$value": "{spacing.cell.padding-y-small}",
+      "$type": "dimension"
+    },
+    "padding-y-medium": {
+      "$value": "{spacing.cell.padding-y-medium}",
+      "$type": "dimension"
+    },
+    "row-selected": {
+      "$value": "{color.background.selected}",
+      "$type": "color"
+    },
+    "marker": {
+      "$value": "{color.border.selected}",
+      "$type": "color"
+    },
+    "marker-width": {
+      "$value": "{size.mark.xsmall}",
+      "$type": "dimension"
+    },
+    "padding-y-large": {
+      "$value": "{spacing.cell.padding-y-large}",
+      "$type": "dimension"
+    },
+    "match": {
+      "$value": "{color.background.selected}",
+      "$type": "color"
+    },
+    "filter-bars-height": {
+      "$value": "{size.control.small}",
+      "$type": "dimension"
+    },
+    "filter-bar": {
+      "$value": "{color.background.inverse}",
+      "$type": "color"
+    },
+    "filter-bar-out": {
+      "$value": "{color.border.strong}",
+      "$type": "color"
+    },
+    "filter-bar-gap": {
+      "$value": "{border.width.strong}",
+      "$type": "dimension"
+    },
+    "name-width": {
+      "$value": "{size.container.xsmall}",
+      "$type": "dimension"
+    }
+  }
+}

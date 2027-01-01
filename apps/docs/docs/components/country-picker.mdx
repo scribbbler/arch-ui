@@ -1,0 +1,250 @@
+---
+sidebar_label: Country picker
+title: "Country picker"
+description: "A country picker is a field for a country, with a list that people can search."
+keywords: [country select, nationality, country list]
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import PageHeader from '@site/src/components/PageHeader';
+import { NamedSamples, Sample } from '@site/src/components/Samples';
+import {
+  CountryField,
+  countryStates,
+  FrenchCountry,
+  NarrowAddress,
+  NordicCountry,
+  WideAddress,
+} from '@site/src/samples/country-picker';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Sample isNarrow>
+  <CountryField />
+</Sample>
+
+**Common alternative names**
+
+Country select, country dropdown, nationality field
+
+## Anatomy
+
+It has the parts of a [combobox](/components/combobox#anatomy).
+
+## Usage
+
+People type a few letters and pick their country. Short names like UK work too.
+
+### When to use
+
+- You need a country, such as for an address or a delivery.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| A phone number | [Phone input](/components/phone-input), which has the country in it |
+| A time zone | [Time picker](/components/time-picker) |
+| One of two or three countries | [Radio](/components/radio) |
+
+### Use cases
+
+#### Limited list
+
+If you only deliver to a few countries, show only those.
+
+<Sample isNarrow>
+  <NordicCountry />
+</Sample>
+
+## Behavior
+
+### States
+
+<NamedSamples columns={2} items={countryStates} />
+
+The states are the same as those of a [combobox](/components/combobox).
+
+### Width
+
+A country picker is as wide as the space it is in, and so is its list.
+
+### Wrapping and truncation
+
+A long name of a country stays on one line in the field, and its end is cut off.
+
+### Motion
+
+The arrow turns around when the list opens. If someone has asked their device to reduce motion, it changes at once.
+
+### Breakpoints
+
+The list is long, so on a phone it can open in a sheet that fills the screen. [Combobox](/components/combobox) shows how that works.
+
+### Default country
+
+If most people are in one country, choose it for them. They can still change it.
+
+### Language
+
+Names follow the language of your page. The English name still finds the country.
+
+<Sample isNarrow>
+  <FrenchCountry />
+</Sample>
+
+## Best practices
+
+- **Ask once.** If the address says it, you know the country.
+- **Ask for the language on its own.** A country isn't a language.
+
+## Accessibility
+
+- **Give it a label people can see.**
+- **Everything works with a keyboard,** as in a [combobox](/components/combobox).
+
+## Examples
+
+The same address on two screens. On the wide one, the city and the country share a row.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowAddress />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideAddress />
+</Sample>
+
+## Related components
+
+- [Combobox](/components/combobox): a list people can search by typing
+- [Phone input](/components/phone-input): a field for a phone number
+- [Select](/components/select): one choice from a list
+
+</TabItem>
+<TabItem value="specs" label="Specs">
+
+It is a [Combobox](/components/combobox) with a list of countries, so it looks the same and has the same sizes.
+
+## Metrics
+
+### Sizes
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Arrow turning around** | 200ms |
+| **Outline from one color to another** | 100ms |
+
+## Type and color
+
+The colors are those of [Combobox](/components/combobox?tab=specs), in every state.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label |
+| **Role** | A field with a list, and whether the list is open |
+| **Value** | The country, in the language of the page |
+| **Description** | The error, then the hint |
+| **Number of countries** | How many fit, shortly after typing |
+
+</TabItem>
+<TabItem value="content" label="Content">
+
+## Labels
+
+Say what the country is for if people may wonder, like "Country of delivery".
+
+| Instead of | Write |
+|------------|-------|
+| Select country/region | Country |
+| Nation of residence | Where do you live? |
+
+## Names of countries
+
+The names of the countries are written for you, in the language of your page.
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `value` | `string` | | Two-letter code, or `''` for none |
+| `defaultValue` | `string` | | The country at the start |
+| `onChange` | `(country: string) => void` | | `''` when people clear it |
+| `locale` | `string` | `lang` of the page | The language of the names |
+| `countries` | `string[]` | All 243 | Only these, in the order of their names |
+| `placeholder` | `string` | `'Choose a country'` | |
+| `ref` | `Ref` | | Points to the root `div` |
+
+It also takes the other props of [Combobox](/components/combobox) that suit one choice, such as `size`, `name`, `labels` and `phoneLayout`.
+
+## Basic usage
+
+The value is a two-letter code, such as `PT`.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { CountryPicker, FormControl, FormLabel } from '@superuikit/components';
+
+export function CountryField() {
+  const [country, setCountry] = useState('');
+
+  return (
+    <FormControl id="country">
+      <FormLabel>Country</FormLabel>
+      <CountryPicker value={country} onChange={setCountry} />
+    </FormControl>
+  );
+}
+```
+
+### Rules
+
+- Always put it in a `FormControl` with a `FormLabel`, or set `aria-label`.
+- Use the two-letter code to save a country. Names change with the language and the browser.
+- With a `name`, a form receives that code too, such as `SE`.
+- The names follow the `lang` of the page. Translate the other words with `countryPicker` and `combobox` in the `locale` of `AppProvider`, or with `placeholder` and `labels` for one field.
+
+## Keyboard interaction
+
+It is a [Combobox](/components/combobox?tab=code#keyboard-interaction). See there for the keys.
+
+## Related tokens
+
+It uses the tokens of [Combobox](/components/combobox?tab=code#related-tokens).
+
+## Known limits
+
+- Names come from the browser, so they can differ a little between browsers. If it doesn't know a language, they are in English.
+- Five places without people who live there are missing, such as Antarctica. Kosovo is in the list as `XK`, which isn't an official code.
+- The browser can't fill it in for people.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
+
+</TabItem>
+</Tabs>

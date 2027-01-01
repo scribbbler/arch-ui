@@ -1,9 +1,8 @@
 ---
 sidebar_label: Pagination
 title: "Pagination"
-description: "A navigation control for moving between pages of content with numbered buttons and ellipsis truncation."
-eyebrow: "NAVIGATION"
-status: "Draft"
+description: "Pagination splits a long list into pages, and lets people go from one to the next."
+keywords: [pager, page numbers]
 hide_title: true
 ---
 
@@ -11,152 +10,286 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Pagination } from '../../../../packages/components/src/Pagination';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { InvoicePages, Pages } from '@site/src/samples/pagination';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '100px'}}>
-    <Pagination totalPages={10} currentPage={3} onChange={() => {}} />
-  </div>
-</div>
+<Sample><Pages aria-label="Search results" /></Sample>
 
 **Common alternative names**
 
-Pager, page navigation, page selector
+Pager, page numbers, paging
 
-Usage guidelines coming soon.
+## Anatomy
+
+Previous and Next with the page numbers between them. Three dots stand for the pages left out.
+
+### Shape
+
+The buttons have the corners of any other button. They can also be circles.
+
+<Sample><Pages aria-label="Search results, with circles" shape="circle" /></Sample>
+
+## Usage
+
+Pagination splits a long list into pages. People see how far they are, and can come back to the same place.
+
+### Types
+
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Numbers** | <ExamplePicture label="Page numbers"><Pagination size="xsmall" totalPages={3} currentPage={2} onChange={() => {}} /></ExamplePicture> | Most of the time |
+| **Page picker** | <ExamplePicture label="A page picker"><Pagination size="xsmall" totalPages={20} currentPage={2} onChange={() => {}} hasPagePicker /></ExamplePicture> | On a phone, or when people often jump far |
+
+</div>
+
+<Sample><Pages aria-label="Search results, with a page picker" hasPagePicker /></Sample>
+
+### When to use
+
+- There are more results than people read at once, such as a search or a table.
+- People want to find something again, like "it was on page 3".
+- People should reach what comes after the list.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Photos one by one | [Page controls](/components/page-controls) |
+| A few items more | A [button](/components/button) that says Show more |
+
+### Use cases
+
+#### Rows per page
+
+Let people choose how much they see at once.
+
+<Sample><Pages aria-label="Search results, with rows per page" hasPagePicker pageSizes={[10, 25, 50]} /></Sample>
+
+## Behavior
+
+### States
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A number or an arrow without a background. |
+| **Hover** | A soft gray background, when people use a mouse. |
+| **Focus** | A blue ring around the button. It shows where the keyboard is. |
+| **Current page** | A background in the normal text color, so the number stands out. |
+| **Disabled** | A faded arrow on gray. There is no page before the first one, and none after the last one. |
+
+### Wrapping and truncation
+
+When the numbers don't fit on one line, the row shows fewer of them. With a page picker, the buttons to the first and last page go first. The number of pages follows, and then the list. Both arrows always stay.
+
+When the list for the rows doesn't fit beside the pages, it goes above them.
+
+### Touch targets
+
+Medium and large buttons are high enough for a finger. Use one of them on a phone.
+
+## Best practices
+
+- **Go back to the first page** when people change the rows on a page.
+
+## Accessibility
+
+- Every number says where it goes, such as "Go to page 4".
+- Keep what people filtered or sorted when they change the page.
+
+## Examples
+
+Invoices, page by page.
+
+### Narrow
+
+<Sample isPhone>
+  <InvoicePages name="Pages of invoices, on a phone" isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <InvoicePages name="Pages of invoices" />
+</Sample>
+
+## Related components
+
+- [Data table](/components/data-table): a table people can search, sort and filter
+- [Table](/components/table): rows and columns people read
+- [Long list](/components/long-list): keeps thousands of rows fast
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+The words beside a list to pick from are 14px in every size.
+
+### Spacing
+
+There are 24px between the pages and the list for the rows. When one is below the other, there are 12px.
+
+## Type and color
+
+The buttons have the colors of a [button](/components/button?tab=specs): the current page is Primary, and all others are Tertiary.
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Words beside a list': '.superui-pagination',
+    Dots: '.superui-pagination .superui-pagination__ellipsis',
+  }}
+  columns={{
+    Color: 'color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | "Pagination", or the name you give it |
+| **Role** | A navigation, with a list of buttons |
+| **Number** | Where it goes, such as "Go to page 4" |
+| **Current page** | That it is the current page |
+| **Arrows** | "Go to previous page" and "Go to next page" |
+| **Page picker** | "Page", and the page it is on. Then the number of pages, such as "of 20". |
+| **Dots** | Nothing |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- Use words people say, like "Rows per page".
+- Say how many pages there are in all.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Items/pg | Rows per page |
+| 3/20 | 3 of 20 |
 
 </TabItem>
 <TabItem value="code" label="Code">
-
----
-
-## Usage
-
-```jsx
-import { Pagination } from '@arch-ui/components';
-import { useState } from 'react';
-
-function ProductList() {
-  const [page, setPage] = useState(1);
-
-  return (
-    <div>
-      {/* ...list content... */}
-      <Pagination
-        totalPages={20}
-        currentPage={page}
-        onChange={setPage}
-      />
-    </div>
-  );
-}
-```
-
----
 
 ## Props
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `totalPages` | `number` | -- | Total number of pages. Required. |
-| `currentPage` | `number` | -- | The currently active page (1-indexed). Required. |
-| `onChange` | `(page: number) => void` | -- | Called with the target page number when the user navigates. Required. |
-| `size` | `'mini' \| 'compact' \| 'default' \| 'large'` | `'compact'` | Size of the pagination buttons. |
-| `shape` | `'circle' \| 'square'` | `'circle'` | Shape of the pagination buttons. |
-| `showFirstLast` | `boolean` | `false` | When true, renders buttons to jump to the first and last pages. |
-| `siblingCount` | `number` | `1` | Number of page buttons to show on each side of the current page before ellipsis truncation. |
-| `labels` | `Partial<PaginationLabels>` | -- | Override default labels for internationalisation. |
-| `className` | `string` | -- | Additional class names applied to the `<nav>` element. |
+| `totalPages` | `number` | Required |  |
+| `currentPage` | `number` |  | The page now, kept by your app. The first page is 1. |
+| `defaultPage` | `number` | `1` | The page at the start, kept by the component |
+| `onChange` | `(page: number) => void` |  |  |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` |  |
+| `shape` | `'circle' \| 'square'` | `'square'` | `'square'` has the corners of any other button |
+| `siblingCount` | `number` | `1` | Numbers on each side of the current page. With little room, it shows fewer. |
+| `showFirstLast` | `boolean` | `false` | Buttons for the first and the last page |
+| `hasPagePicker` | `boolean` | `false` | A list instead of numbers |
+| `pageSizes` | `number[]` |  | Shows the list for rows |
+| `pageSize`, `defaultPageSize` | `number` | The first of `pageSizes` | Kept by your app, or by the component |
+| `onPageSizeChange` | `(pageSize: number) => void` |  |  |
+| `labels` | `Partial<PaginationLabels>` |  | All words |
+| `aria-label` | `string` | "Pagination" | Names it, when a page has more than one |
+| `className`, `ref` |  |  | Go to the `<nav>` |
 
-Pagination supports `ref` forwarding to the `<nav>` element.
+## Basic usage
 
----
+Pages of search results, with a list for the rows on a page.
 
-## Size variants
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { Pagination } from '@superuikit/components';
 
-The `size` prop controls the density of the pagination buttons, mapping directly to Button sizes.
-
-```jsx
-<Pagination totalPages={10} currentPage={1} onChange={setPage} size="mini" />
-<Pagination totalPages={10} currentPage={1} onChange={setPage} size="compact" />
-<Pagination totalPages={10} currentPage={1} onChange={setPage} size="default" />
-<Pagination totalPages={10} currentPage={1} onChange={setPage} size="large" />
+export function ResultPages({ resultCount }: { resultCount: number }) {
+  const [page, setPage] = useState(1);
+  const [rows, setRows] = useState(25);
+  return (
+    <Pagination
+      totalPages={Math.ceil(resultCount / rows)}
+      currentPage={page}
+      onChange={setPage}
+      pageSizes={[10, 25, 50]}
+      pageSize={rows}
+      onPageSizeChange={(next) => {
+        setRows(next);
+        setPage(1);
+      }}
+    />
+  );
+}
 ```
 
----
+### Rules
 
-## First and last buttons
+- With two on one page, give each a name with `aria-label`, such as "Pages of invoices".
+- Always count from 1.
+- Always go to a page that exists in `onPageSizeChange`.
+- Use `hasPagePicker` below 600 pixels.
 
-Enable `showFirstLast` to add double-chevron buttons that jump directly to page 1 or the final page.
+## Variants
 
-```jsx
-<Pagination totalPages={50} currentPage={25} onChange={setPage} showFirstLast />
+| Name | Code |
+|------|------|
+| Numbers | Nothing extra |
+| Page picker | `hasPagePicker` |
+
+### Round buttons
+
+```tsx
+<Pagination totalPages={20} shape="circle" />
 ```
 
----
+### First and last page
 
-## Ellipsis truncation
-
-When the total page count exceeds the visible range, ellipsis indicators appear. The `siblingCount` prop controls how many numbered buttons surround the current page.
-
-```jsx
-// Shows: 1 ... 4 [5] 6 ... 20
-<Pagination totalPages={20} currentPage={5} onChange={setPage} siblingCount={1} />
-
-// Shows: 1 ... 3 4 [5] 6 7 ... 20
-<Pagination totalPages={20} currentPage={5} onChange={setPage} siblingCount={2} />
+```tsx
+<Pagination totalPages={20} showFirstLast />
 ```
 
----
+## Keyboard interaction
 
-## Internationalisation
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next button or list |
+| `Enter`, `Space` | Goes to the page of the button |
+| Arrow keys | Pick another number in a list |
 
-Override the default button labels for localisation.
+## Accessibility implementation
 
-```jsx
-<Pagination
-  totalPages={10}
-  currentPage={1}
-  onChange={setPage}
-  labels={{
-    pagination: 'Navigation par pages',
-    previousPage: 'Page precedente',
-    nextPage: 'Page suivante',
-    firstPage: 'Premiere page',
-    lastPage: 'Derniere page',
-    goToPage: (page) => `Aller a la page ${page}`,
-  }}
-/>
-```
+- A `<nav>` with an ordered list. The current page has `aria-current="page"`.
+- The lists are native, so they open in the way people know from their phone.
+- The dots have `aria-hidden`. An arrow that leads nowhere has `aria-disabled`, so people can still reach it.
 
----
+## Related tokens
 
-## Accessibility
+The buttons use the tokens of [Button](/components/button?tab=code#related-tokens).
 
-- Wraps the control in `<nav aria-label="Pagination">`.
-- Page buttons use `aria-label` with the page number (e.g., "Go to page 3").
-- The active page button carries `aria-current="page"`.
-- Previous and next buttons are disabled (not hidden) when at the boundary, preserving a consistent layout.
-- Ellipsis elements are marked `aria-hidden="true"`.
+<TokenTable />
+
+## Known limits
+
+- The page list has one entry for each page. With thousands of pages, use a text field instead.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

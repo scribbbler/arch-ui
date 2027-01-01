@@ -1,0 +1,301 @@
+---
+sidebar_label: Typography
+title: "Typography"
+description: "Four kinds of text, each with a clear job, so people can find what they need."
+instead: "Looking for what to write, not how it looks? Go to [Writing](/foundations/writing)."
+keywords: [font, text, type, heading, headline, paragraph, body text, Inter, font size]
+eyebrow: "Styles"
+status: "Draft"
+hide_title: true
+---
+
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import Anatomy from '@site/src/components/Anatomy';
+import {
+  DisplayStyles,
+  HeadingStyles,
+  NumberWidths,
+  ParagraphStyles,
+  TextAnatomy,
+  hierarchyParts,
+  introParts,
+} from '@site/src/components/Figures/TypeFigures';
+import PageHeader from '@site/src/components/PageHeader';
+import { LabelStyles } from '@site/src/samples/typography';
+
+<PageHeader />
+
+<Tabs queryString="tab">
+<TabItem value="usage" label="Usage" default>
+
+<Anatomy title="A short text" drawings={introParts} />
+
+**Common alternative names**
+
+Fonts, text styles, type scale
+
+## Anatomy
+
+<TextAnatomy />
+
+## Usage
+
+Good type is quiet. People see what matters most, and then they read.
+
+### Text styles
+
+| Type | When to use |
+|------|-------------|
+| **Heading** | The name of a page or a section |
+| **Paragraph** | Sentences. Not sure which to pick? Start here. |
+| **Label** | A few words on their own, like a name or a date |
+| **Display** | One very large line, on a page that welcomes people |
+
+### Hierarchy
+
+<Anatomy title="A page" drawings={hierarchyParts} />
+
+### Monospaced numbers
+
+<NumberWidths />
+
+Here every letter and number is equally wide, so prices and times line up.
+
+## Scale
+
+### Heading
+
+<TokenFigure name="HeadingStyles" tokens="typography-scale-heading-*" />
+
+### Paragraph
+
+<TokenFigure name="ParagraphStyles" tokens="typography-scale-paragraph-*" />
+
+### Label
+
+<LabelStyles />
+
+### Display
+
+<TokenFigure name="DisplayStyles" tokens="typography-scale-display-*" />
+
+## Best practices
+
+- **Use a smaller size on phones.** Text doesn't shrink by itself, and a very large line can fill the whole screen.
+- **Load our font.** Without it, people see the font of their own device. This is for the person building the page.
+
+### Size
+
+### Heading order
+
+### Easy reading
+
+## Accessibility
+
+- People who listen to a page jump from heading to heading. Make every title a real heading.
+- Don't skip a level to get a smaller title.
+- Avoid all capitals. The shapes of words get lost.
+
+</TabItem>
+<TabItem value="tokens" label="Tokens">
+
+## Semantic tokens
+
+Each row is one size, with how large the letters are and how high a line is. A heading without a size follows its level.
+
+### Heading sizes
+
+<TokenTable
+  tokens={{
+    'typography-scale-heading-xxlarge-font-size, typography-scale-heading-xxlarge-line-height': 'XXLarge, level 1',
+    'typography-scale-heading-xlarge-font-size, typography-scale-heading-xlarge-line-height': 'XLarge, level 2',
+    'typography-scale-heading-large-font-size, typography-scale-heading-large-line-height': 'Large, level 3',
+    'typography-scale-heading-medium-font-size, typography-scale-heading-medium-line-height': 'Medium, level 4',
+    'typography-scale-heading-small-font-size, typography-scale-heading-small-line-height': 'Small, level 5',
+    'typography-scale-heading-xsmall-font-size, typography-scale-heading-xsmall-line-height': 'XSmall, level 6',
+  }}
+/>
+
+### Paragraph sizes
+
+<TokenTable
+  tokens={{
+    'typography-scale-paragraph-large-font-size, typography-scale-paragraph-large-line-height': 'Large',
+    'typography-scale-paragraph-medium-font-size, typography-scale-paragraph-medium-line-height': 'Medium',
+    'typography-scale-paragraph-small-font-size, typography-scale-paragraph-small-line-height': 'Small',
+    'typography-scale-paragraph-xsmall-font-size, typography-scale-paragraph-xsmall-line-height': 'XSmall',
+  }}
+/>
+
+### Label sizes
+
+<TokenTable
+  tokens={{
+    'typography-scale-label-large-font-size, typography-scale-label-large-line-height': 'Large',
+    'typography-scale-label-medium-font-size, typography-scale-label-medium-line-height': 'Medium',
+    'typography-scale-label-small-font-size, typography-scale-label-small-line-height': 'Small',
+    'typography-scale-label-xsmall-font-size, typography-scale-label-xsmall-line-height': 'XSmall',
+  }}
+/>
+
+### Display sizes
+
+<TokenTable
+  tokens={{
+    'typography-scale-display-large-font-size, typography-scale-display-large-line-height': 'Large',
+    'typography-scale-display-medium-font-size, typography-scale-display-medium-line-height': 'Medium',
+    'typography-scale-display-small-font-size, typography-scale-display-small-line-height': 'Small',
+    'typography-scale-display-xsmall-font-size, typography-scale-display-xsmall-line-height': 'XSmall',
+  }}
+/>
+
+### Code sizes
+
+<TokenTable
+  tokens={{
+    'typography-scale-code-small-font-size, typography-scale-code-small-line-height': 'Small',
+    'typography-scale-code-xsmall-font-size, typography-scale-code-xsmall-line-height': 'XSmall',
+  }}
+/>
+
+### Weight
+
+Every size of a kind has the same weight.
+
+<TokenTable
+  tokens={{
+    'typography-scale-display-large-font-weight': 'Display',
+    'typography-scale-heading-medium-font-weight': 'Heading',
+    'typography-scale-label-medium-font-weight': 'Label',
+    'typography-scale-paragraph-medium-font-weight': 'Paragraph',
+  }}
+/>
+
+To make a few words stand out in your own styles, use these:
+
+<TokenTable
+  tokens={{
+    'typography-emphasis-regular': 'Normal text',
+    'typography-emphasis-medium': 'A little stronger',
+    'typography-emphasis-strong': 'Strong',
+  }}
+/>
+
+### Fonts
+
+The first font that people have is the one they see. To use another one, see [Theming](/get-started/make-it-yours).
+
+<TokenTable
+  tokens={{
+    'typography-family-body': 'Text and labels: Inter, then the font of the device',
+    'typography-family-heading': 'Headings: Inter, then the font of the device',
+    'typography-family-code': 'Code: the code font of the device',
+  }}
+/>
+
+### Contrast
+
+This is the contrast with the page, `color-background-default`.
+
+<ContrastTable
+  on="color-background-default"
+  tokens={{
+    'color-text-default': 4.5,
+    'color-text-subtle': 4.5,
+  }}
+/>
+
+</TabItem>
+<TabItem value="code" label="Code">
+
+## Basic usage
+
+```tsx
+import '@superuikit/tokens/css';
+import { Heading, Label, Paragraph, Stack } from '@superuikit/components';
+
+export function ProjectIntro() {
+  return (
+    <Stack gap="spacing-component-small">
+      <Heading level={2} size="medium">Plan your first project</Heading>
+      <Paragraph>Add the tasks, invite your team and choose a date.</Paragraph>
+      <Label size="small" color="color-text-subtle">Saturday, 10 AM</Label>
+    </Stack>
+  );
+}
+```
+
+### Rules
+
+- Use the components. Never set a font size yourself.
+- Set `level` on `Heading` from the outline of the page, and `size` from how it should look.
+- Use `HeadingSection` when a section can move. Headings inside it go one level down.
+- Always load Inter yourself. See [Installation](/get-started/set-it-up).
+- In your own CSS, use all four values of a size together.
+
+### Components
+
+| Type | Code |
+|------|------|
+| Heading | `<Heading level={2} size="medium">` |
+| Paragraph | `<Paragraph size="small">` |
+| Label | `<Label size="small">` |
+| Display | `<Display size="xsmall">` |
+| Letters of equal width | `isMono`, on `Heading`, `Paragraph`, `Label` and `Display` |
+| Code | `<Code>` in a line, `<Code block>` on its own |
+
+- **Heading without a `size`:** level 1 is `xxlarge`, level 2 `xlarge`, and so on to level 6 with `xsmall`.
+- **Without a `size`:** `Paragraph` and `Label` are `medium`, `Display` is `large`.
+
+## Variants
+
+### Custom CSS
+
+Each size has four tokens, named `typography-scale-[kind]-[size]-` with `font-size`, `line-height`, `font-weight` or `letter-spacing` at the end.
+
+```css
+.project-note {
+  font-family: var(--typography-family-body);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  font-weight: var(--typography-scale-paragraph-small-font-weight);
+  letter-spacing: var(--typography-scale-paragraph-small-letter-spacing);
+}
+```
+
+### Tabular numbers
+
+```tsx
+<Heading level={2} isMono>$1,234.00</Heading>
+<Label isMono>6:45 PM</Label>
+```
+
+If only the numbers should line up, write `font-variant-numeric: tabular-nums` in your CSS. The letters then keep their usual width.
+
+## Accessibility implementation
+
+- `Heading` is a real `<h1>` to `<h6>`. `Paragraph` and `Display` are a `<p>`, and `Label` is a `<span>`.
+- `Label` doesn't name a field. Use `FormLabel` in a [Form field](/components/form-field).
+
+## Known limits
+
+- `size` takes one value, not one for each screen size. For a smaller line on phones, write your own CSS with the tokens.
+- Sizes are in pixels. They grow when people zoom, but not with a larger font size in the browser settings. See [Text resizing](/foundations/text-resizing).
+- `Paragraph` with `truncate` cuts to one line. The rest can't be reached, so repeat it somewhere.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges tokens="typography-" />
+
+[Changelog](/get-started/whats-new) has the changes to the whole design system.
+
+</TabItem>
+</Tabs>

@@ -1,0 +1,154 @@
+{
+  "color": {
+    "accent": {
+      "light": {
+        "fill": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "fill-text": {
+          "$value": "{color.white}",
+          "$type": "color"
+        },
+        "fill-hover": {
+          "$value": "{color.purple.700}",
+          "$type": "color"
+        },
+        "fill-active": {
+          "$value": "{color.purple.800}",
+          "$type": "color"
+        },
+        "layer-hover": {
+          "$value": "{color.black-alpha.40}",
+          "$type": "color"
+        },
+        "layer-active": {
+          "$value": "{color.black-alpha.80}",
+          "$type": "color"
+        },
+        "control": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "control-hover": {
+          "$value": "{color.purple.700}",
+          "$type": "color"
+        },
+        "control-active": {
+          "$value": "{color.purple.800}",
+          "$type": "color"
+        },
+        "subtle": {
+          "$value": "{color.purple.50}",
+          "$type": "color"
+        },
+        "subtle-text": {
+          "$value": "{color.purple.700}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "text-hover": {
+          "$value": "{color.purple.700}",
+          "$type": "color"
+        },
+        "text-active": {
+          "$value": "{color.purple.800}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "photo-fill": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "photo-fill-text": {
+          "$value": "{color.white}",
+          "$type": "color"
+        }
+      },
+      "dark": {
+        "fill": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "fill-text": {
+          "$value": "{color.white}",
+          "$type": "color"
+        },
+        "fill-hover": {
+          "$value": "{color.purple.700}",
+          "$type": "color"
+        },
+        "fill-active": {
+          "$value": "{color.purple.800}",
+          "$type": "color"
+        },
+        "layer-hover": {
+          "$value": "{color.white-alpha.100}",
+          "$type": "color"
+        },
+        "layer-active": {
+          "$value": "{color.white-alpha.150}",
+          "$type": "color"
+        },
+        "control": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "control-hover": {
+          "$value": "{color.purple.700}",
+          "$type": "color"
+        },
+        "control-active": {
+          "$value": "{color.purple.800}",
+          "$type": "color"
+        },
+        "subtle": {
+          "$value": "{color.purple.900}",
+          "$type": "color"
+        },
+        "subtle-text": {
+          "$value": "{color.purple.300}",
+          "$type": "color"
+        },
+        "text": {
+          "$value": "{color.purple.400}",
+          "$type": "color"
+        },
+        "text-hover": {
+          "$value": "{color.purple.300}",
+          "$type": "color"
+        },
+        "text-active": {
+          "$value": "{color.purple.200}",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "{color.purple.400}",
+          "$type": "color"
+        },
+        "focus": {
+          "$value": "{color.purple.400}",
+          "$type": "color"
+        },
+        "photo-fill": {
+          "$value": "{color.purple.600}",
+          "$type": "color"
+        },
+        "photo-fill-text": {
+          "$value": "{color.white}",
+          "$type": "color"
+        }
+      }
+    }
+  }
+}

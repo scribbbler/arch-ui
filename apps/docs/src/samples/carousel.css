@@ -1,0 +1,12 @@
+/* The live examples on the page of Carousel. */
+
+/* A drawing of what not to do: the items end at the edge, so nothing peeks in. */
+.docs-carousel-cut {
+  --carousel-peek: calc(-1 * var(--carousel-gap));
+}
+
+.docs-carousel-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

@@ -1,1 +1,1 @@
-export { Heading, type HeadingProps } from "./Heading";
+export { Heading, HeadingSection, type HeadingProps, type HeadingSectionProps } from "./Heading";

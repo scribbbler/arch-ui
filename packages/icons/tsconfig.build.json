@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noCheck": true,
+    "declarationMap": false,
+    "sourceMap": false
+  },
+  "exclude": ["src/**/*.test.tsx"]
+}

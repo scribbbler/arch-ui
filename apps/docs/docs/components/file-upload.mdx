@@ -1,203 +1,473 @@
 ---
 sidebar_label: File upload
 title: "File upload"
-description: "A drop zone for selecting files via drag-and-drop or the native file dialog with validation and progress states."
-eyebrow: "INPUT AND SELECTION"
-status: "Draft"
+description: "A file upload is an area where people choose or drop files, and see how each one is doing."
+keywords: [drag and drop, dropzone, attachment, progress, photos]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { FileUpload } from '../../../../packages/components/src/FileUpload';
+import { FileUploaderBasic } from '../../../../packages/components/src/FileUploaderBasic';
+import { FormControl, FormLabel } from '../../../../packages/components/src/FormControl';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { Sample } from '@site/src/components/Samples';
+import { DocumentRows, FileStatus, LivePhotos, NarrowTip, OnePhoto, PhotoGrid, UploadStates, WideTip } from '@site/src/samples/file-upload';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{maxWidth: '400px', width: '100%'}}>
-    <FileUpload onDrop={() => {}}>
-      <p>Drag and drop files here or <strong>browse</strong></p>
-    </FileUpload>
-  </div>
-</div>
+<Sample isNarrow>
+  <LivePhotos />
+</Sample>
+
+Try it with a photo. Nothing leaves this page: the progress is only for show.
 
 **Common alternative names**
 
-Drop zone, file picker, file input
-
----
+Dropzone, file picker, uploader, attachment field
 
 ## Anatomy
 
-A file upload component consists of a label, hint text, and two functional zones: the upload actions area (drop zone with browse button) and the uploaded files list.
+An area to drop files on, and a list with each file and its status. A failed file can have a "Try again" button, and each file a Remove button.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'start'}}>
+## Usage
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '28px', paddingTop: '4px'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Label<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Hint<br/><span style={{fontWeight: 400}}>(Optional)</span></div>
-</div>
+People choose files, and see how each one is doing while they go on.
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '320px'}}>
-  <div style={{fontSize: '14px', fontWeight: 600}}>Upload files</div>
-  <div style={{fontSize: '12px', color: '#727272'}}>Max file size: 10MB</div>
-  <div style={{outline: '1px solid #DE1135', borderRadius: '8px'}}>
-    <FileUpload onDrop={() => {}}>
-      <p>Drag files here or <strong>Browse files</strong></p>
-    </FileUpload>
-  </div>
-  <div style={{display: 'flex', alignItems: 'center', gap: '8px', padding: '8px', background: '#fff', borderRadius: '8px', border: '1px solid #E2E2E2', outline: '1px solid #DE1135'}}>
-    <div style={{width: '32px', height: '32px', background: '#F6F6F6', borderRadius: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '14px'}}>📄</div>
-    <div style={{flex: 1, fontSize: '13px'}}>document.pdf</div>
-    <span style={{fontSize: '12px', color: '#727272', cursor: 'pointer'}}>✕</span>
-  </div>
-</div>
+### Types
 
-<div style={{display: 'flex', flexDirection: 'column', gap: '40px', paddingTop: '52px', paddingLeft: '16px'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Upload actions<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700}}>Upload files<br/><span style={{fontWeight: 400}}>(Required)</span></div>
-</div>
+<div className="docs-variants docs-variants--wide">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Area** | <ExamplePicture label="An area to drop files on"><FileUpload><span><strong>Choose files</strong>, or drop them here</span></FileUpload></ExamplePicture> | Most of the time. It shows people where to drop files. |
+| **Button** | <FileUploaderBasic>Choose a photo</FileUploaderBasic> | People add one small file. |
 
 </div>
-</div>
 
-Usage guidelines coming soon.
+### When to use
+
+- People add several files, or drag them from another window.
+- It helps to see how each file is doing.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Paste or write text | [Textarea](/components/textarea) |
+| Show how far one long task is | [Progress bar](/components/progress-bar) |
+
+### Use cases
+
+#### Photos in a grid
+
+In a grid, people see which photo is which.
+
+<Sample isNarrow>
+  <PhotoGrid />
+</Sample>
+
+#### Many documents
+
+For many files without pictures, use compact rows.
+
+<Sample isNarrow>
+  <DocumentRows />
+</Sample>
+
+#### Single file
+
+The file can stand where the area was. When people remove it, the area is back.
+
+<Sample isNarrow>
+  <OnePhoto />
+</Sample>
+
+## Behavior
+
+### States
+
+<UploadStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | A dashed outline. |
+| **Hover and pressed** | A thin layer of color over the area. |
+| **File held over it** | A solid outline in the accent color. |
+| **Focus** | A blue ring around the area. It shows where the keyboard is. |
+| **Error** | The area is red, and the message says what went wrong. |
+| **Read-only** | Only the list of files. |
+| **Disabled** | A gray area. Nobody can add or remove files. |
+
+### Width
+
+It fills the space it is in.
+
+### Wrapping and truncation
+
+Long file names go on in the next line. They are never cut, so don't cut them yourself.
+
+### File status
+
+<Sample isNarrow>
+  <FileStatus />
+</Sample>
+
+A file that failed stays in the list, so people can try again without looking for it.
+
+### Limits
+
+People can drop anything, so files that don't fit are refused with a reason.
+
+## Best practices
+
+- **Don't send the form while files are on their way.** Wait, or say what happens to them.
+- **Ask before removing** a file that is hard to get back.
+
+## Accessibility
+
+- **Everything works with a keyboard.** Tab goes to the area, and Enter or Space opens the files.
+- **Progress is read aloud** when files are added, done or failed.
+- **Say what went wrong in words**, and what people can do about it.
+
+## Examples
+
+A travel tip for friends, on two screens. Add a photo or remove one.
+
+### Narrow
+
+<Sample isPhone>
+  <NarrowTip />
+</Sample>
+
+### Wide
+
+<Sample>
+  <WideTip />
+</Sample>
+
+## Related components
+
+- [Form field](/components/form-field): the label, hint and error around a field
+- [Progress bar](/components/progress-bar): how far along something is, as a line
+- [Button](/components/button): does something when people press it
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Drop area': '.superui-file-upload__zone',
+  }}
+  columns={{
+    'Lowest height': 'min-block-size',
+  }}
+/>
+
+A file in the list is as high as its words and its preview.
+
+<SpecTable
+  label="List"
+  rows={{
+    Default: '.superui-file-upload__list',
+    Compact: '.superui-file-upload__list.superui-file-upload__list--compact',
+    Grid: '.superui-file-upload__list.superui-file-upload__list--grid',
+  }}
+  columns={{
+    Preview: '.superui-file-upload__preview => inline-size ?? Fills its cell',
+    'Name of a file': '.superui-file-upload__item-name => font-size',
+  }}
+/>
+
+### Spacing
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Drop area': '.superui-file-upload__zone',
+  }}
+  columns={{
+    'Space inside': 'padding',
+    'Between two lines': 'gap',
+  }}
+/>
+
+<SpecTable
+  label="One file"
+  rows={{
+    Default: '.superui-file-upload__list',
+    Compact: '.superui-file-upload__list.superui-file-upload__list--compact',
+    Grid: '.superui-file-upload__list.superui-file-upload__list--grid',
+  }}
+  columns={{
+    'Between its parts': '.superui-file-upload__item => gap',
+    'Above and below': '.superui-file-upload__item => padding-block ?? None',
+  }}
+/>
+
+### Corners
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Drop area': '.superui-file-upload__zone',
+    Preview: '.superui-file-upload__preview',
+  }}
+  columns={{
+    Corners: 'border-radius',
+  }}
+/>
+
+### Timing
+
+| What | How long |
+|------|----------|
+| **Area from one color to another** | 100ms |
+
+## Type and color
+
+<SpecTable
+  label="Text"
+  rows={{
+    'In the area': '.superui-file-upload__zone',
+    'Name of a file': '.superui-file-upload__item-name',
+    'Size and status': '.superui-file-upload__item-status',
+    'Error message': '.superui-file-upload__error',
+  }}
+  columns={{
+    'Font size': 'font-size',
+    'Line height': 'line-height',
+    Color: 'color',
+  }}
+/>
+
+### Colors by state
+
+<SpecTable
+  label="Area"
+  rows={{
+    Enabled: '.superui-file-upload__zone',
+    'File held over it': '.superui-file-upload__zone.superui-file-upload__zone--dragover',
+    Error: '.superui-file-upload__zone.superui-file-upload__zone--error',
+    Disabled: '.superui-file-upload__zone.superui-file-upload__zone--disabled',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color',
+  }}
+/>
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The label, and then the text in the area |
+| **Role** | A button to choose files |
+| **Files** | A list called "Files", with the name, the size and the status of each one |
+| **Buttons of a file** | "Remove kitchen.jpg" and "Try again: kitchen.jpg" |
+| **Refused files** | The reason, right away |
+| **Added, done, failed and removed files** | Said when there is a quiet moment |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Put "choose" first,** and "drop" after it.
+- **Name what people add,** like photos or receipts.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| Upload | Choose photos |
+
+## Limits in words
+
+- Write the kinds of files, the largest size and the number in the area.
+
+| Instead of | Write |
+|------------|-------|
+| Max. file size: 10 MB. Allowed types: jpg, png | JPG or PNG, up to 10 MB |
+
+## Error messages
+
+- When a file is refused, say what does work.
+
+| Instead of | Write |
+|------------|-------|
+| Invalid file type | We can only use JPG and PNG photos |
+| Error 413 | This photo is larger than 10 MB. Try a smaller one. |
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-FileUpload renders a styled label wrapping a hidden file input. Clicking the zone opens the native file dialog. Files can also be dragged onto the zone.
-
-```jsx
-import { FileUpload } from '@arch-ui/components';
-
-<FileUpload
-  accept="image/*"
-  multiple
-  maxSize={5 * 1024 * 1024}
-  onDrop={(files) => handleUpload(files)}
->
-  <p>Drag and drop images here or <strong>browse</strong></p>
-  <p>PNG, JPG up to 5 MB</p>
-</FileUpload>
-```
-
-### Single file
-
-```jsx
-<FileUpload
-  accept=".pdf"
-  onDrop={(files) => handleUpload(files[0])}
->
-  <p>Drop a PDF here</p>
-</FileUpload>
-```
-
----
-
-### With progress message
-
-Display upload progress inside the drop zone using the `progressMessage` prop.
-
-```jsx
-<FileUpload
-  onDrop={handleUpload}
-  progressMessage="Uploading 3 of 5 files..."
->
-  <p>Drop files here</p>
-</FileUpload>
-```
-
----
-
 ## Props
 
+### FileUpload
+
 | Prop | Type | Default | Description |
-|---|---|---|---|
-| `accept` | `string` | `undefined` | Comma-separated MIME types or extensions passed to the hidden input's `accept` attribute. |
-| `multiple` | `boolean` | `false` | Allows selecting multiple files at once. |
-| `maxSize` | `number` | `undefined` | Maximum file size in bytes. Files exceeding this trigger the error state. |
-| `disabled` | `boolean` | `false` | Disables the drop zone and prevents file selection. |
-| `onDrop` | `(files: File[]) => void` | `undefined` | Called when files are selected and pass validation. |
-| `className` | `string` | `undefined` | Additional CSS class names applied to the root wrapper. |
-| `labels` | `Partial<FileUploadLabels>` | `undefined` | Override default labels for internationalisation. |
-| `progressMessage` | `string` | `undefined` | Text displayed for upload progress, announced via `role="status"`. |
-| `children` | `ReactNode` | `undefined` | Content rendered inside the drop zone (instructions, icon, etc.). |
+|------|------|---------|-------------|
+| `accept` | `string` | | Kinds, like `image/*,.pdf` |
+| `multiple` | `boolean` | `false` | |
+| `maxSize`, `minSize` | `number` | | In bytes, for each file |
+| `maxFiles` | `number` | | Together with `items` |
+| `validate` | `(file: File) => string \| undefined` | | Returns the message for a file that doesn't fit |
+| `onDrop` | `(files: File[]) => void` | | Files that fit, dropped or chosen |
+| `onReject` | `(rejections: FileRejection[]) => void` | | `file`, `reason` and `message` of the others |
+| `items` | `FileUploadItem[]` | | Files to list |
+| `onRemove`, `onRetry` | `(item: FileUploadItem) => void` | | Add the buttons |
+| `showPreviews` | `boolean` | `true` | Pictures of images |
+| `layout` | `'list' \| 'compact' \| 'grid'` | `'list'` | How the files look |
+| `hideZoneWhenFull` | `boolean` | `false` | The file takes the place of the area. With `multiple`, at `maxFiles`. Needs `onRemove`. |
+| `progressMessage` | `string` | | A line in the area |
+| `disabled`, `readOnly` | `boolean` | From `FormControl` | |
+| `labels` | `Partial<FileUploadLabels>` | | Every word. `size` writes file sizes |
+| `id`, `aria-label`, `aria-describedby` | `string` | From `FormControl` | |
+| `className` | `string` | | |
+| `ref` | `Ref` | | Points to the `<input>` |
 
----
+### FileUploadItem
 
-## States
+| Name | Type | Description |
+|------|------|-------------|
+| `id`, `name` | `string` | |
+| `size` | `number` | In bytes |
+| `status` | `'waiting' \| 'uploading' \| 'done' \| 'failed'` | `'done'` by default |
+| `progress` | `number` | 0 to 100 |
+| `error` | `string` | Shown when it failed |
+| `file` | `File` | For the picture |
+| `previewUrl` | `string` | For the picture of a file that is already online |
 
-| State | Trigger | Visual change |
-|---|---|---|
-| Default | No interaction | Dashed border, subtle background |
-| Hover | Mouse over zone | Stronger border, muted background |
-| Drag over | File dragged onto zone | Solid border with focus colour, muted background |
-| Error | File exceeds `maxSize` | Danger border and background, error text announced via `role="alert"` |
-| Disabled | `disabled` prop | Muted colours, `cursor: not-allowed`, reduced opacity |
+### useFileUploads
 
----
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `send` | `(file, { onProgress, signal }) => Promise<Result>` | Required | |
+| `maxAtOnce` | `number` | `3` | The others wait |
+| `replace` | `boolean` | `false` | A new file takes the place of the old one. Use it without `multiple`. |
+| `getErrorMessage` | `(error, file) => string \| undefined` | | Words for an error |
 
-## Accessibility
+It returns `field`, `items` (with the `result` of `send`), `isSettled`, `add`, `remove` and `retry`.
 
-- The hidden file input receives focus via keyboard and announces to screen readers.
-- Focus-visible is relayed from the hidden input to the visual drop zone.
-- Error messages use `role="alert"` with `aria-live="polite"` for screen reader announcement.
-- Progress messages use `role="status"` with `aria-live="polite"`.
-- The component is `forwardRef` compatible for imperative access to the file input.
+## Basic usage
 
----
+A field for photos that sends each one as soon as people choose it.
 
-## Best practices
+```tsx
+import '@superuikit/tokens/css';
+import { FileUpload, FormControl, FormLabel, useFileUploads } from '@superuikit/components';
 
-**Do:**
-- Always specify `accept` to guide users toward valid file types.
-- Set `maxSize` and provide clear guidance on file limits within the `children` content.
-- Use `multiple` when batch uploads are supported.
+async function sendPhoto(file: File, { signal }: { signal: AbortSignal }) {
+  const response = await fetch(`/api/photos?name=${encodeURIComponent(file.name)}`, {
+    method: 'POST',
+    body: file,
+    signal,
+  });
+  if (!response.ok) throw new Error(String(response.status));
+  return (await response.json()) as { id: string };
+}
 
-**Don't:**
-- Do not rely solely on the error state for validation feedback -- also show inline messages.
-- Do not use FileUpload for single-click file attachments -- use a button with a hidden input instead.
+export function PhotoField() {
+  const uploads = useFileUploads({ send: sendPhoto });
 
----
+  return (
+    <FormControl>
+      <FormLabel>Photos of your work</FormLabel>
+      <FileUpload multiple accept="image/*" maxSize={10 * 1024 * 1024} {...uploads.field}>
+        Choose photos, or drop them here
+      </FileUpload>
+    </FormControl>
+  );
+}
+```
 
-## Design tokens
+### Rules
 
-| Token | Role |
-|---|---|
-| `color-background-subtle` | Default zone background |
-| `color-border-default` | Default dashed border |
-| `color-border-focus` | Drag-over border and focus outline |
-| `color-border-danger` | Error state border |
-| `color-feedback-danger-bg` | Error state background |
-| `color-text-danger` | Error message text |
-| `color-text-subtle` | Default zone text colour |
-| `spacing-component-sm` | Gap inside the drop zone |
-| `radius-component-md` | Zone corner radius |
+- The component never sends files. Your `send` function does.
+- Always check files on the server too. These checks can be skipped, and a file's name can lie.
+- Always pass `signal` on, so a removed file stops.
+- Give every item its own `id`. Two files can have the same name.
+- Write the limits in `children`. The component doesn't.
+
+## Variants
+
+| Name | Code |
+|------|------|
+| Area to drop files | `<FileUpload>` |
+| Single button | `<FileUploaderBasic>`. It looks like a secondary [Button](/components/button). |
+
+### Progress
+
+`fetch` doesn't tell how much was sent. Without `onProgress`, the bar only shows that something happens. `XMLHttpRequest` does tell:
+
+```tsx
+const send = (file: File, { onProgress, signal }: SendFileOptions) =>
+  new Promise<void>((resolve, reject) => {
+    const request = new XMLHttpRequest();
+    request.upload.onprogress = (e) => onProgress((e.loaded / e.total) * 100);
+    request.onload = () => (request.status < 300 ? resolve() : reject(new Error('refused')));
+    request.onerror = () => reject(new Error('offline'));
+    signal.addEventListener('abort', () => request.abort());
+    request.open('POST', '/api/photos');
+    request.send(file);
+  });
+```
+
+### Custom list
+
+```tsx
+<FileUpload multiple items={files} onDrop={addFiles} onRemove={removeFile} onRetry={retryFile} />
+```
+
+### Custom check
+
+```tsx
+<FileUpload validate={(file) => (names.has(file.name) ? `You already added ${file.name}.` : undefined)} />
+```
+
+## Keyboard interaction
+
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the area, and then to the buttons of each file |
+| `Enter`, `Space` | In the area, opens the files. On a button, presses it. |
+
+## Accessibility implementation
+
+- The area is a label for a native file input. Its name is the `FormLabel`, then the text in the area.
+- Refused files are announced right away. Added, done, failed and removed files are announced politely.
+- After a file is removed, focus goes to the next remove button. With `hideZoneWhenFull`, it goes from the area to the file's button and back.
+
+## Related tokens
+
+<TokenTable />
+
+## Known limits
+
+- Folders are refused.
+- A native form doesn't send the files. Send them yourself.
+- Some systems don't say what kind a file is. Add the ending to `accept` too, like `image/*,.heic`.
+- Browsers can't show every image. Those get an icon.
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges />
 
 </TabItem>
 </Tabs>

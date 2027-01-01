@@ -1,319 +1,241 @@
-/* Select — arch-ui component styles
-   All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Matches Uber Base Web select/styled-components visual design.
-   Logical properties only: no left/right — use inline-start/inline-end. */
+/* Select — Super UI component styles
+   Looks the same as Input. The browser draws the list. */
 
-/* ─── Root ───────────────────────────────────────────────────────────────────── */
+/* ─── Wrapper ───────────────────────────────────────────────────────────────────── */
 
-.arch-select-root {
-  box-sizing: border-box;
-  position: relative;
-  width: 100%;
-}
-
-/* ─── Wrapper ────────────────────────────────────────────────────────────────── */
-
-.arch-select-wrapper {
+.superui-select-wrapper {
   position: relative;
   display: inline-flex;
+  align-items: center;
   width: 100%;
 }
 
-/* ─── Control container (outer border) ───────────────────────────────────────── */
+/* ─── Base ──────────────────────────────────────────────────────────────────────── */
 
-.arch-select-control {
-  display: flex;
-  justify-content: space-between;
-  overflow: hidden;
-  width: 100%;
-  box-sizing: border-box;
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
-  background-color: var(--color-background-subtle);
-  cursor: pointer;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default);
-}
-
-/* ─── Base select (native) ───────────────────────────────────────────────────── */
-
-.arch-select {
-  /* Layout */
+.superui-select {
   display: block;
+  box-sizing: border-box;
   width: 100%;
-  box-sizing: border-box;
-
-  /* Appearance — remove native styling */
-  appearance: none;
-  -webkit-appearance: none;
-  background-color: var(--color-background-subtle);
-  border: var(--border-width-medium) solid transparent;
-  border-radius: var(--radius-component-md);
-  color: var(--color-text-default);
-  font-family: inherit;
-  cursor: pointer;
-
-  /* Custom chevron via background-image (encoded SVG) */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right var(--spacing-12) center;
-  /* Extra inline-end padding so text doesn't overlap the chevron */
-  padding-inline-end: calc(var(--spacing-12) + 1.25rem);
-
-  /* Reset */
-  margin: 0;
-  outline: none;
-  transition:
-    border-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    background-color var(--motion-duration-fast) var(--motion-semantic-easing-default),
-    box-shadow var(--motion-duration-fast) var(--motion-semantic-easing-default);
-}
-
-/* ─── Placeholder option ─────────────────────────────────────────────────────── */
-
-.arch-select option[value=""] {
-  color: var(--color-text-subtle);
-}
-
-/* ─── Placeholder text ───────────────────────────────────────────────────────── */
-
-.arch-select__placeholder {
-  color: var(--color-text-placeholder);
-  max-width: 100%;
-  overflow: hidden;
+  padding-block: 0;
+  /* Room for the arrow */
+  padding-inline: var(--spacing-field-padding-x)
+    calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
   text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* ─── Value container ────────────────────────────────────────────────────────── */
-
-.arch-select__value-container {
-  box-sizing: border-box;
-  position: relative;
-  flex-grow: 1;
-  flex-shrink: 1;
-  flex-basis: 0%;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-}
-
-/* ─── Icons container ────────────────────────────────────────────────────────── */
-
-.arch-select__icons {
-  box-sizing: border-box;
-  position: relative;
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  align-self: stretch;
-  padding-inline-end: var(--spacing-12);
-}
-
-/* ─── Hover — 4% black overlay fill ──────────────────────────────────────────── */
-
-.arch-select-control:hover:not(.arch-select-control--disabled):not(.arch-select-control--focused) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
-}
-
-.arch-select:hover:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.04);
-}
-
-/* ─── Pressed — 8% black overlay fill ────────────────────────────────────────── */
-
-.arch-select-control:active:not(.arch-select-control--disabled):not(.arch-select-control--focused) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
-}
-
-.arch-select:active:not(:disabled):not([aria-disabled="true"]):not(:focus-visible) {
-  box-shadow: inset 999px 999px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* ─── Active / Focus — 3px borderSelected + backgroundPrimary ────────────────── */
-
-.arch-select-control--focused {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
-}
-
-.arch-select:focus-visible {
-  border-color: var(--color-border-selected);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
-  box-shadow: none;
+  cursor: pointer;
+  margin: 0;
+  appearance: none;
+  border: var(--border-width-control) solid var(--color-field-border);
+  border-radius: var(--radius-component-medium);
+  background-color: var(--color-field-bg);
+  color: var(--color-field-text);
+  font-family: inherit;
   outline: none;
+  transition: border-color var(--motion-semantic-duration-fast) var(--motion-semantic-easing-default);
 }
 
-/* ─── Error — 3px borderNegative + backgroundPrimary ─────────────────────────── */
-
-.arch-select-control--error,
-.arch-select[aria-invalid="true"],
-.arch-select--error {
-  border-color: var(--color-border-danger);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
+/* The placeholder is chosen */
+.superui-select:has(option[value=""]:checked) {
+  color: var(--color-field-placeholder);
 }
 
-.arch-select-control--error.arch-select-control--focused,
-.arch-select[aria-invalid="true"]:focus-visible,
-.arch-select--error:focus-visible {
-  border-color: var(--color-border-danger);
+/* In the open list, the other options keep the normal color. */
+.superui-select option:not([value=""]) {
+  color: var(--color-field-text);
 }
 
-/* ─── Success / Positive — 3px borderPositive + backgroundPrimary ────────────── */
-
-.arch-select-control--positive,
-.arch-select--positive {
-  border-color: var(--color-border-success);
-  border-width: var(--border-width-strong);
-  background-color: var(--color-background-default);
+@media (prefers-reduced-motion: reduce) {
+  .superui-select {
+    transition: none;
+  }
 }
 
-.arch-select-control--positive.arch-select-control--focused,
-.arch-select--positive:focus-visible {
-  border-color: var(--color-border-success);
-}
+/* ─── Sizes ─────────────────────────────────────────────────────────────────────── */
 
-/* ─── Disabled — contentDisabled fill ────────────────────────────────────────── */
-
-.arch-select-control--disabled {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-.arch-select:disabled,
-.arch-select[aria-disabled="true"] {
-  background-color: var(--color-background-disabled);
-  border-color: transparent;
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-/* ─── Multiple ────────────────────────────────────────────────────────────────── */
-
-.arch-select[multiple] {
-  /* No chevron for multi-select listbox */
-  background-image: none;
-  padding-inline-end: var(--spacing-12);
-  block-size: auto;
-}
-
-/* ─── Sizes — matches Base Web text field container spacing spec ─────────────
-   mini:    paddingBlock=4   paddingInline=16  font=ParagraphXSmall
-   compact: paddingBlock=8   paddingInline=16  font=ParagraphSmall
-   default: paddingBlock=12  paddingInline=16  font=ParagraphMedium
-   large:   paddingBlock=16  paddingInline=16  font=ParagraphLarge
-   ──────────────────────────────────────────────────────────────────────────── */
-
-.arch-select--xs,
-.arch-select-control--xs .arch-select__value-container {
-  padding-block: var(--spacing-4);
-  padding-inline-start: var(--spacing-16);
+.superui-select--xsmall {
+  block-size: var(--size-control-xsmall);
   font-size: var(--typography-scale-paragraph-xsmall-font-size);
   line-height: var(--typography-scale-paragraph-xsmall-line-height);
 }
 
-.arch-select--sm,
-.arch-select-control--sm .arch-select__value-container {
-  padding-block: var(--spacing-8);
-  padding-inline-start: var(--spacing-16);
+.superui-select--small {
+  block-size: var(--size-control-small);
   font-size: var(--typography-scale-paragraph-small-font-size);
   line-height: var(--typography-scale-paragraph-small-line-height);
 }
 
-.arch-select--md,
-.arch-select-control--md .arch-select__value-container {
-  padding-block: var(--spacing-12);
-  padding-inline-start: var(--spacing-16);
+.superui-select--medium {
+  block-size: var(--size-control-medium);
   font-size: var(--typography-scale-paragraph-medium-font-size);
   line-height: var(--typography-scale-paragraph-medium-line-height);
 }
 
-.arch-select--lg,
-.arch-select-control--lg .arch-select__value-container {
-  padding-block: var(--spacing-16);
-  padding-inline-start: var(--spacing-16);
+.superui-select--large {
+  block-size: var(--size-control-large);
   font-size: var(--typography-scale-paragraph-large-font-size);
   line-height: var(--typography-scale-paragraph-large-line-height);
 }
 
-/* Standalone native select sizes — keep backward compat */
-
-.arch-select--xs {
-  padding-inline-start: var(--spacing-16);
-  min-block-size: var(--spacing-28);
+.superui-select[multiple] {
+  block-size: auto;
+  padding: var(--spacing-field-padding-y) var(--spacing-field-padding-x);
 }
 
-.arch-select--sm {
-  padding-inline-start: var(--spacing-16);
-  min-block-size: var(--spacing-36);
-}
+/* ─── Read-only ──────────────────────────────────────────────────────────────── */
+/* Above success and error, so those keep their thin outline on the gray fill. */
 
-.arch-select--md {
-  padding-inline-start: var(--spacing-16);
-  min-block-size: var(--spacing-48);
-}
-
-.arch-select--lg {
-  padding-inline-start: var(--spacing-16);
-  min-block-size: var(--spacing-56);
-}
-
-/* ─── Dropdown ───────────────────────────────────────────────────────────────── */
-
-.arch-select__dropdown {
-  background-color: var(--color-background-default);
-  border: var(--border-width-default) solid var(--color-border-default);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-shallow-below);
-  max-height: var(--spacing-80);
-  overflow-y: auto;
-  margin-block-start: var(--spacing-4);
-}
-
-/* ─── Loading indicator ──────────────────────────────────────────────────────── */
-
-.arch-select__loading {
-  border-width: var(--border-width-medium);
-  border-right-color: var(--color-border-default);
-  border-bottom-color: var(--color-border-default);
-  border-left-color: var(--color-border-default);
-  width: var(--spacing-16);
-  height: var(--spacing-16);
-}
-
-/* ─── Trailing icon (field state) ───────────────────────────────────────────── */
-
-.arch-select__trailing-icon {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: calc(var(--spacing-12) + 1.25rem + var(--spacing-8));
-  transform: translateY(-50%);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.superui-select.superui-select--readonly {
+  background-color: var(--color-field-bg-readonly);
+  border-color: var(--color-field-border-readonly);
   pointer-events: none;
-  line-height: 1;
 }
 
-/* Complete — trailing icon color */
-.arch-select-wrapper--complete .arch-select__trailing-icon {
-  color: var(--color-feedback-success-text);
+/* ─── Success and error ──────────────────────────────────────────────────────── */
+
+.superui-select.superui-select--positive {
+  border-color: var(--color-field-border-success);
 }
 
-/* Incomplete — trailing icon color */
-.arch-select-wrapper--incomplete .arch-select__trailing-icon {
-  color: var(--color-feedback-danger-text);
+.superui-select.superui-select--error {
+  border-color: var(--color-field-border-danger);
 }
 
-/* Loading — muted input text */
-.arch-select-wrapper--loading .arch-select {
-  color: var(--color-text-subtle);
+/* ─── Arrow ─────────────────────────────────────────────────────────────────────── */
+
+/* Points up while the list is open. The wrapper centers it, so it turns on the spot. */
+
+.superui-select__chevron {
+  position: absolute;
+  inset-inline-end: var(--spacing-field-padding-x);
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+  pointer-events: none;
+  transition: rotate var(--motion-semantic-duration-normal) var(--motion-semantic-easing-default);
+}
+
+/* Icon has a color too. With both classes, this one wins in any order of the stylesheets. */
+.superui-icon.superui-select__chevron {
+  color: var(--color-field-icon);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .superui-select__chevron {
+    transition: none;
+  }
+}
+
+.superui-select:open + .superui-select__chevron {
+  rotate: 180deg;
+}
+
+.superui-select:disabled + .superui-select__chevron {
+  color: var(--color-icon-disabled);
+}
+
+/* ─── Focus ─────────────────────────────────────────────────────────────────────── */
+
+/* useFieldFocus sets data-typing. Reached with Tab, the field keeps its own outline
+   and gets the same ring as a button. People also see this if the script has not run. */
+
+.superui-select:focus:not([data-typing]) {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
+}
+
+/* While the list is open: a thick outline over the thin one, so nothing moves.
+   The class is there twice, so this wins over the ring. */
+.superui-select.superui-select:open {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-select--positive.superui-select--positive:open {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-select--error.superui-select--error:open {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* A list that is always in view has nothing to open, so a click shows the outline. */
+.superui-select[multiple][data-typing]:focus {
+  outline: var(--border-width-strong) solid var(--color-field-border-typing);
+  outline-offset: calc(-1 * var(--border-width-strong));
+}
+
+.superui-select--positive[multiple][data-typing]:focus {
+  outline-color: var(--color-field-border-success);
+}
+
+.superui-select--error[multiple][data-typing]:focus {
+  outline-color: var(--color-field-border-danger);
+}
+
+/* Browsers that can't say when the list is open show the outline after a click. The
+   arrow stays down. */
+@supports not selector(:open) {
+  .superui-select[data-typing]:focus {
+    outline: var(--border-width-strong) solid var(--color-field-border-typing);
+    outline-offset: calc(-1 * var(--border-width-strong));
+  }
+
+  .superui-select--positive[data-typing]:focus {
+    outline-color: var(--color-field-border-success);
+  }
+
+  .superui-select--error[data-typing]:focus {
+    outline-color: var(--color-field-border-danger);
+  }
+}
+
+/* ─── Disabled ───────────────────────────────────────────────────────────────── */
+/* Keep this block last. It wins over every state above. */
+
+.superui-select:disabled {
+  background-color: var(--color-field-bg-disabled);
+  border-color: var(--color-field-border-disabled);
+  color: var(--color-field-text-disabled);
+  -webkit-text-fill-color: var(--color-field-text-disabled);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* ─── Status icon ───────────────────────────────────────────────────────────────── */
+
+/* Next to the arrow, or in its place when there is no arrow. */
+
+.superui-select__trailing-icon {
+  position: absolute;
+  inset-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+  display: inline-flex;
+  pointer-events: none;
+}
+
+.superui-select[multiple] + .superui-select__trailing-icon {
+  inset-block-start: var(--spacing-field-padding-y);
+  inset-inline-end: var(--spacing-field-padding-x);
+}
+
+.superui-select__trailing-icon svg,
+.superui-select__trailing-icon .superui-spinner {
+  box-sizing: border-box;
+  inline-size: var(--size-icon-medium);
+  block-size: var(--size-icon-medium);
+}
+
+.superui-select-wrapper--has-icon .superui-select:not([multiple]) {
+  padding-inline-end: calc(
+    var(--spacing-field-padding-x) + 2 * (var(--size-icon-medium) + var(--spacing-field-icon-gap))
+  );
+}
+
+.superui-select-wrapper--has-icon .superui-select[multiple] {
+  padding-inline-end: calc(var(--spacing-field-padding-x) + var(--size-icon-medium) + var(--spacing-field-icon-gap));
+}
+
+.superui-select-wrapper--complete .superui-select__trailing-icon {
+  color: var(--color-icon-success);
+}
+
+.superui-select-wrapper--incomplete .superui-select__trailing-icon {
+  color: var(--color-icon-danger);
 }

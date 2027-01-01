@@ -1,36 +1,49 @@
 {
   "name": "RadioGroup",
   "version": "1.0.0",
-  "description": "A group container for Radio components. Renders a <fieldset> with a <legend> for accessible grouping. Provides name, selected value, onChange, and disabled state to child Radio components via context. Implements arrow key navigation per the ARIA radio group pattern.",
+  "description": "A group container for Radio and RadioV2 components. Renders a <fieldset> with a <legend> for accessible grouping. Provides name, selected value, onChange, and disabled state to the radios inside via context. Implements arrow key navigation per the ARIA radio group pattern.",
   "status": "stable",
   "accessibility": {
     "role": "radiogroup",
-    "keyboardInteraction": ["Tab", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"],
-    "ariaAttributes": ["aria-disabled"],
+    "keyboardInteraction": [
+      "Tab",
+      "ArrowUp",
+      "ArrowDown",
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "ariaAttributes": [
+      "aria-disabled"
+    ],
     "notes": [
       "Uses a native <fieldset> with role=radiogroup and a <legend> for accessible group labelling.",
       "Arrow keys (Up/Down/Left/Right) cycle focus and selection through enabled radio options.",
       "Tab moves focus into and out of the group; only the selected (or first) radio is in the tab order.",
       "Disabled radio items are skipped during arrow key navigation.",
-      "The onChange callback receives the string value of the newly selected radio."
+      "The onChange callback receives the string value of the newly selected radio.",
+      "errorMessage describes the group and is announced."
     ]
   },
   "props": {
     "legend": {
       "type": "string",
+      "required": true,
       "description": "The accessible label for the group. Rendered as a <legend>. Required."
     },
     "name": {
       "type": "string",
-      "description": "The name attribute shared by all Radio inputs in the group. Must be unique on the page."
+      "required": true,
+      "description": "The name attribute shared by all radios in the group. Must be unique on the page."
     },
     "value": {
       "type": "string",
-      "description": "The currently selected radio value."
+      "description": "The currently selected radio value.",
+      "default": "undefined"
     },
     "onChange": {
       "type": "(value: string) => void",
-      "description": "Called when the selected value changes. Receives the new string value."
+      "description": "Called when the selected value changes. Receives the new string value.",
+      "default": "undefined"
     },
     "direction": {
       "type": "'vertical' | 'horizontal'",
@@ -40,16 +53,30 @@
     "disabled": {
       "type": "boolean",
       "default": false,
-      "description": "Disables all Radio children in the group."
+      "description": "Disables all radios in the group."
     },
     "children": {
       "type": "ReactNode",
-      "description": "Radio components to render inside the group."
+      "description": "Radio or RadioV2 components to render inside the group."
     },
     "className": {
       "type": "string",
       "default": "undefined",
       "description": "Additional CSS class names to apply to the fieldset element."
+    },
+    "errorMessage": {
+      "type": "ReactNode",
+      "description": "Says what is wrong, and shows every option in the error look."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "The form can't be sent until one is chosen. Adds a star. Also inherited from FormControl."
+    },
+    "defaultValue": {
+      "type": "string",
+      "default": "\"\"",
+      "description": "The value selected at the start, for a group that keeps track itself."
     }
   },
   "usage": {
@@ -66,11 +93,13 @@
     ]
   },
   "tokens": [
-    "spacing-component-xs",
-    "spacing-component-sm",
-    "spacing-component-md",
+    "color-text-danger",
     "color-text-default",
-    "typography-scale-text-md",
-    "typography-weight-medium"
+    "spacing-cell-padding-x",
+    "spacing-component-large",
+    "spacing-component-medium",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-medium-font-size",
+    "z-semantic-behind"
   ]
 }

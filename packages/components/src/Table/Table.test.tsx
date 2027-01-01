@@ -1,12 +1,14 @@
 import React from 'react';
-import { describe, it, expect } from 'vitest';
+import { renderToString } from 'react-dom/server';
+import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe } from 'vitest-axe';
-import { Table, Thead, Tbody, Tfoot, Tr, Th, Td } from './Table';
+import { Table, TableEmptyRow, TableLoadingRows, Thead, Tbody, Tfoot, Tr, Th, Td } from './Table';
 
 /* ─── Fixture ────────────────────────────────────────────────────────────────── */
 
-function BasicTable({ striped = false, bordered = false, size = 'md' as const }) {
+function BasicTable({ striped = false, bordered = false, size = 'medium' as const }) {
   return (
     <Table caption="Monthly revenue" striped={striped} bordered={bordered} size={size}>
       <Thead>
@@ -99,12 +101,12 @@ describe('Table — caption', () => {
 describe('Table — striped', () => {
   it('does not have striped class by default', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).not.toHaveClass('arch-table--striped');
+    expect(screen.getByRole('table')).not.toHaveClass('superui-table--striped');
   });
 
-  it('applies arch-table--striped class when striped=true', () => {
+  it('applies superui-table--striped class when striped=true', () => {
     render(<BasicTable striped />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--striped');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--striped');
   });
 });
 
@@ -113,26 +115,26 @@ describe('Table — striped', () => {
 describe('Table — bordered', () => {
   it('does not have bordered class by default', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).not.toHaveClass('arch-table--bordered');
+    expect(screen.getByRole('table')).not.toHaveClass('superui-table--bordered');
   });
 
-  it('applies arch-table--bordered class when bordered=true', () => {
+  it('applies superui-table--bordered class when bordered=true', () => {
     render(<BasicTable bordered />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--bordered');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--bordered');
   });
 });
 
 /* ─── Size ───────────────────────────────────────────────────────────────────── */
 
 describe('Table — size', () => {
-  it('defaults to size md', () => {
+  it('defaults to size medium', () => {
     render(<BasicTable />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--md');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--medium');
   });
 
-  it('applies arch-table--sm class when size=sm', () => {
-    render(<BasicTable size="sm" />);
-    expect(screen.getByRole('table')).toHaveClass('arch-table--sm');
+  it('applies superui-table--small class when size=small', () => {
+    render(<BasicTable size="small" />);
+    expect(screen.getByRole('table')).toHaveClass('superui-table--small');
   });
 });
 
@@ -231,9 +233,140 @@ describe('Table — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 
-  it('passes axe with size=sm', async () => {
-    const { container } = render(<BasicTable size="sm" />);
+  it('passes axe with size=small', async () => {
+    const { container } = render(<BasicTable size="small" />);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
+  });
+});
+
+/* ─── Sorting ────────────────────────────────────────────────────────────────── */
+
+describe('Table — headers people can sort by', () => {
+  const renderSortable = (props: Partial<React.ComponentProps<typeof Th>> = {}) => {
+    const onSort = vi.fn();
+    const view = render(
+      <Table caption="Projects">
+        <Thead><Tr><Th scope="col" onSort={onSort} {...props}>Tasks</Th></Tr></Thead>
+        <Tbody><Tr><Td>6</Td></Tr></Tbody>
+      </Table>
+    );
+    return { ...view, onSort };
+  };
+
+  it('is a button that works with a mouse and with keys', async () => {
+    const user = userEvent.setup();
+    const { onSort } = renderSortable();
+    await user.click(screen.getByRole('button', { name: 'Tasks' }));
+    await user.keyboard('{Enter} ');
+    expect(onSort).toHaveBeenCalledTimes(3);
+  });
+
+  it.each([
+    ['asc', 'ascending'],
+    ['desc', 'descending'],
+  ] as const)('says %s on the header cell', async (sort, value) => {
+    const { container } = renderSortable({ sort });
+    expect(screen.getByRole('columnheader', { name: 'Tasks' })).toHaveAttribute('aria-sort', value);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('says nothing about a column the rows are not sorted by', () => {
+    renderSortable();
+    expect(screen.getByRole('columnheader')).not.toHaveAttribute('aria-sort');
+  });
+
+  it('has room for one more control, that does not sort', async () => {
+    const user = userEvent.setup();
+    const onFilter = vi.fn();
+    const { onSort } = renderSortable({ action: <button onClick={onFilter}>Filter</button> });
+    await user.click(screen.getByRole('button', { name: 'Filter' }));
+    expect(onFilter).toHaveBeenCalledOnce();
+    expect(onSort).not.toHaveBeenCalled();
+  });
+});
+
+/* ─── Lines, height and pinned parts ─────────────────────────────────────────── */
+
+describe('Table — lines, height and pinned parts', () => {
+  const renderWith = (props: Partial<React.ComponentProps<typeof Table>>) => {
+    render(<Table caption="Projects" {...props}><Tbody><Tr><Td>6</Td></Tr></Tbody></Table>);
+    return screen.getByRole('table');
+  };
+
+  it.each([
+    ['vertical', 'superui-table--vertical'],
+    ['grid', 'superui-table--bordered'],
+    ['none', 'superui-table--no-lines'],
+  ] as const)('draws lines="%s"', (lines, name) => {
+    expect(renderWith({ lines })).toHaveClass(name);
+  });
+
+  it('lets lines win over bordered', () => {
+    expect(renderWith({ lines: 'horizontal', bordered: true })).not.toHaveClass('superui-table--bordered');
+  });
+
+  it('limits its height on the frame', () => {
+    const frame = renderWith({ maxHeight: '320px', isHeaderPinned: true, isFirstColumnPinned: true }).parentElement;
+    expect(frame).toHaveClass('superui-table-wrapper--limited');
+    expect(frame?.style.getPropertyValue('--superui-table-max-height')).toBe('320px');
+    expect(screen.getByRole('table')).toHaveClass('superui-table--pinned-header', 'superui-table--pinned-column');
+  });
+
+  it('passes other attributes to the table, its sections and its rows', () => {
+    render(
+      <Table caption="Projects" id="projects" size="large">
+        <Tbody id="body"><Tr id="row" data-team="2"><Td>6</Td></Tr></Tbody>
+      </Table>
+    );
+    expect(screen.getByRole('table')).toHaveAttribute('id', 'projects');
+    expect(screen.getByRole('row')).toHaveAttribute('data-team', '2');
+    expect(document.querySelector('#body')).toHaveClass('superui-tbody');
+  });
+});
+
+/* ─── Rows ───────────────────────────────────────────────────────────────────── */
+
+describe('Table — rows', () => {
+  it('shows a selected and a marked row', () => {
+    render(
+      <Table caption="Projects">
+        <Tbody><Tr isSelected><Td>5</Td></Tr><Tr isMarked><Td>6</Td></Tr></Tbody>
+      </Table>
+    );
+    const [selected, marked] = screen.getAllByRole('row');
+    expect(selected).toHaveClass('superui-tr--selected');
+    expect(selected).not.toHaveAttribute('aria-current');
+    expect(marked).toHaveAttribute('aria-current', 'true');
+  });
+
+  it('says once that rows are loading', async () => {
+    const { container } = render(
+      <Table caption="Projects" isLoading>
+        <Thead><Tr><Th scope="col">Team</Th><Th scope="col">Tasks</Th></Tr></Thead>
+        <Tbody><TableLoadingRows columns={2} rows={4} /></Tbody>
+      </Table>
+    );
+    expect(screen.getByRole('table')).toHaveAttribute('aria-busy', 'true');
+    expect(container.querySelectorAll('tbody tr')).toHaveLength(4);
+    expect(screen.getAllByText('Loading rows.')).toHaveLength(1);
+    expect(screen.getAllByRole('row')).toHaveLength(2);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('takes your words for loading', () => {
+    render(<Table caption="Projects"><Tbody><TableLoadingRows columns={1} labels={{ loading: 'Lädt' }} /></Tbody></Table>);
+    expect(screen.getByText('Lädt')).toBeInTheDocument();
+  });
+
+  it('says over all columns why there are no rows', () => {
+    render(<Table caption="Projects"><Tbody><TableEmptyRow columns={3}>No projects yet</TableEmptyRow></Tbody></Table>);
+    expect(screen.getByRole('cell', { name: 'No projects yet' })).toHaveAttribute('colspan', '3');
+  });
+
+  it('renders on a server', () => {
+    const html = renderToString(<BasicTable />);
+    expect(html).toContain('<caption');
+    expect(html).not.toContain('tabindex');
   });
 });

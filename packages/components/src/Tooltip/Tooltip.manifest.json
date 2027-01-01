@@ -1,34 +1,80 @@
 {
   "name": "Tooltip",
   "version": "1.0.0",
-  "description": "Non-interactive supplementary content shown on hover and focus after a configurable delay. Rendered via Portal into document.body. Must not contain interactive elements.",
+  "description": "A few words about a control, shown on hover, on focus, and when people tap or hold on a touch screen. It stays while the pointer is over it, and Escape closes it. Must not contain interactive elements.",
   "status": "stable",
   "accessibility": {
     "role": "tooltip",
-    "ariaAttributes": ["aria-describedby"],
-    "keyboardInteraction": ["Tab (focus trigger to show)", "Escape (implicit — tooltip hides on blur)"],
+    "ariaAttributes": [
+      "aria-describedby"
+    ],
+    "keyboardInteraction": [
+      "Tab (focus trigger to show)",
+      "Escape (close the tooltip, and nothing else)"
+    ],
     "notes": [
-      "The trigger element receives aria-describedby pointing to the tooltip id.",
-      "The tooltip element has role='tooltip'.",
+      "An open tooltip lies outside the landmarks of the page, so a check for the rule 'region' names it. That is fine. It is drawn at the end of the page so that nothing cuts it off, and screen readers read it with its trigger.",
+      "The trigger gets aria-describedby with the id of the tooltip, next to any it already has.",
       "Tooltip must NOT contain buttons, links, or any interactive content.",
-      "Tooltip hides immediately on blur or mouse-leave; no delay on hide.",
-      "Tooltip is rendered in a Portal to avoid clipping by overflow:hidden ancestors."
+      "It stays open while the pointer is over the trigger or the tooltip, and while the trigger has keyboard focus.",
+      "On a touch screen, holding the trigger shows it without pressing the trigger. A tap presses the trigger and shows it. A press anywhere else closes it.",
+      "Tooltip is rendered in a Portal to avoid clipping by overflow:hidden ancestors.",
+      "A tooltip that the app opened does not go when the pointer passes by. Escape, a press elsewhere, its time or its close button closes it.",
+      "With hasCloseButton, the Tab key goes from the trigger to the close button, and from there to what comes after the trigger. Closing gives the focus back to the trigger.",
+      "A tooltip that opens by itself is not read out at that moment. Screen readers read it when people reach the trigger."
     ]
   },
   "props": {
     "content": {
       "type": "ReactNode",
+      "required": true,
       "description": "The tooltip content. Must be non-interactive text or static elements."
     },
     "position": {
       "type": "'top' | 'bottom' | 'start' | 'end'",
       "default": "top",
-      "description": "Preferred position of the tooltip relative to the trigger."
+      "description": "Preferred position of the tooltip relative to the trigger. 'start' is always left and 'end' always right, also on right-to-left pages. If it has no room there, it goes to another side, and moves along the trigger to stay in the window."
+    },
+    "align": {
+      "type": "'start' | 'center' | 'end'",
+      "default": "center",
+      "description": "The end of the trigger it lines up with. Above and below, start is where reading starts. Beside the trigger, start is the top and end the bottom."
     },
     "delay": {
       "type": "number",
-      "default": 300,
+      "default": "300 (--motion-semantic-delay-long)",
       "description": "Milliseconds to wait before showing the tooltip after hover or focus."
+    },
+    "showArrow": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows a small arrow that points at the trigger. It is hidden when the tooltip had to move along the trigger to stay in the window."
+    },
+    "isOpen": {
+      "type": "boolean",
+      "description": "Shows or hides it from your app. Listen to onOpenChange too, or people can't close it."
+    },
+    "defaultIsOpen": {
+      "type": "boolean",
+      "default": false,
+      "description": "Shows it at once, before anybody asks. It still closes by itself."
+    },
+    "onOpenChange": {
+      "type": "(isOpen: boolean) => void",
+      "description": "Runs when people open or close it, or when its time is up."
+    },
+    "hideAfter": {
+      "type": "number",
+      "description": "Milliseconds after which a tooltip that your app opened closes. The time stops while people point at it or have the focus in it. One that people opened themselves stays."
+    },
+    "hasCloseButton": {
+      "type": "boolean",
+      "default": false,
+      "description": "Adds a close button. The tooltip then stays until people close it."
+    },
+    "labels": {
+      "type": "Partial<TooltipLabels>",
+      "description": "Replaces the built-in words: close."
     },
     "children": {
       "type": "ReactElement",
@@ -39,23 +85,40 @@
     "do": [
       "Use tooltips to supplement icon buttons with a text label.",
       "Keep tooltip content concise — one sentence or less.",
-      "Ensure the trigger element is keyboard focusable so tooltip content is accessible to keyboard users."
+      "Ensure the trigger element is keyboard focusable so tooltip content is accessible to keyboard users.",
+      "Open a tooltip from your app to point out something new, and only one at a time."
     ],
     "dont": [
       "Do not put interactive elements (links, buttons) inside a tooltip.",
       "Do not use tooltips as the only way to convey essential information.",
-      "Do not use tooltips on disabled elements — screen readers may not reach them."
+      "Do not use tooltips on disabled elements — screen readers may not reach them.",
+      "Do not use hideAfter for words people need. Give at least 5 seconds."
     ]
   },
   "tokens": [
-    "color-surface-overlay",
-    "color-text-default",
-    "shadow-overlay",
-    "spacing-component-sm",
-    "radius-component-sm",
-    "typography-scale-text-sm",
-    "z-semantic-tooltip",
-    "motion-duration-fast",
-    "motion-semantic-easing-default"
+    "border-width-default",
+    "border-width-focus",
+    "color-background-inverse-active",
+    "color-background-inverse-hover",
+    "motion-semantic-delay-hold",
+    "motion-semantic-delay-long",
+    "motion-semantic-duration-normal",
+    "motion-semantic-easing-enter",
+    "shadow-component-large",
+    "size-control-xxsmall",
+    "spacing-component-small",
+    "spacing-component-xsmall",
+    "tooltip-arrow-size",
+    "tooltip-bg",
+    "tooltip-max-width",
+    "tooltip-padding-x",
+    "tooltip-padding-y",
+    "tooltip-radius",
+    "tooltip-text",
+    "typography-emphasis-medium",
+    "typography-scale-paragraph-small-font-size",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-behind",
+    "z-semantic-tooltip"
   ]
 }

@@ -1,0 +1,16 @@
+{
+  "combobox": {
+    "max-height": {
+      "$value": "{size.container.small}",
+      "$type": "dimension"
+    },
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "border": {
+      "$value": "{color.border.floating}",
+      "$type": "color"
+    }
+  }
+}

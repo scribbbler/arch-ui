@@ -11,6 +11,12 @@ export interface PaginationLabels {
   lastPage: string;
   /** Returns the accessible label for a numbered page button. */
   goToPage: (page: number) => string;
+  /** Name of the list to pick a page from. */
+  page: string;
+  /** The words after that list. */
+  ofPages: (pageCount: number) => string;
+  /** The words before the list to pick a number of rows from. */
+  rowsPerPage: string;
 }
 
 export const DEFAULT_LABELS: PaginationLabels = {
@@ -20,4 +26,7 @@ export const DEFAULT_LABELS: PaginationLabels = {
   nextPage: 'Go to next page',
   lastPage: 'Go to last page',
   goToPage: (page: number) => `Go to page ${page}`,
+  page: 'Page',
+  ofPages: (pageCount: number) => `of ${pageCount}`,
+  rowsPerPage: 'Rows per page',
 };

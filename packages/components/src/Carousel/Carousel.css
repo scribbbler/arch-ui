@@ -1,0 +1,145 @@
+/* Carousel — Super UI component styles
+   The row is a normal scrolling box that stops at each item. See decision 0026. */
+
+/* ─── Root ───────────────────────────────────────────────────────────────────── */
+
+.superui-carousel {
+  /* How many items fit side by side. The size of the carousel decides, not the window. */
+  --superui-carousel-per-view: 1;
+  /* Space at both ends of the row. Something around it, such as a card, can set it to let the row
+     run to its edges. */
+  --superui-carousel-inset: var(--superui-carousel-gutter, 0px);
+
+  container-type: inline-size;
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  color: var(--color-text-default);
+}
+
+/* ─── Heading, count and buttons ─────────────────────────────────────────────── */
+
+.superui-carousel__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--spacing-component-small) var(--spacing-component-large);
+  margin-block-end: var(--spacing-component-small);
+  /* Lines up with the last item, which leaves room for its focus ring. */
+  padding-inline-start: var(--superui-carousel-inset);
+  padding-inline-end: calc(var(--spacing-focus-offset) + var(--border-width-focus) + var(--superui-carousel-inset));
+}
+
+.superui-carousel__heading {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.superui-carousel__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-control-gap);
+}
+
+.superui-carousel__count {
+  margin-inline-end: var(--spacing-component-xsmall);
+  color: var(--color-text-subtle);
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  line-height: var(--typography-scale-paragraph-small-line-height);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* An icon sits on a line of text, which would push it up a little. */
+.superui-carousel__controls svg {
+  display: block;
+}
+
+/* ─── Row ────────────────────────────────────────────────────────────────────── */
+
+.superui-carousel__track {
+  /* A scrolling box cuts off what sticks out, so this leaves room for the focus ring of an
+     item. The row moves back by the same amount, to line up with what is above it. */
+  --superui-carousel-ring: calc(var(--spacing-focus-offset) + var(--border-width-focus));
+
+  position: relative;
+  display: flex;
+  gap: var(--carousel-gap);
+  box-sizing: border-box;
+  margin-block: calc(-1 * var(--superui-carousel-ring));
+  margin-inline-start: calc(-1 * var(--superui-carousel-ring));
+  padding: var(--superui-carousel-ring);
+  padding-inline: calc(var(--superui-carousel-ring) + var(--superui-carousel-inset));
+  border-radius: var(--radius-component-medium);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: calc(var(--superui-carousel-ring) + var(--superui-carousel-inset));
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.superui-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .superui-carousel__track {
+    scroll-behavior: smooth;
+  }
+}
+
+.superui-carousel__track:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+}
+
+/* ─── Items ──────────────────────────────────────────────────────────────────── */
+
+.superui-carousel__item {
+  /* The next item peeks in, but only when there is one: with 3 items and room for 3, this is 0. */
+  --superui-carousel-rest: clamp(
+    0px,
+    calc((var(--superui-carousel-count) - var(--superui-carousel-per-view)) * (var(--carousel-peek) + var(--carousel-gap))),
+    calc(var(--carousel-peek) + var(--carousel-gap))
+  );
+
+  display: grid;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: calc(
+    (100% - var(--superui-carousel-rest) - (var(--superui-carousel-per-view) - 1) * var(--carousel-gap)) /
+      var(--superui-carousel-per-view)
+  );
+  scroll-snap-align: start;
+}
+
+/* Items keep their own width, but always leave room for the next one. */
+.superui-carousel__track--auto .superui-carousel__item {
+  inline-size: auto;
+  max-inline-size: calc(100% - var(--superui-carousel-rest));
+}
+
+/* ─── How many fit ───────────────────────────────────────────────────────────── */
+
+.superui-carousel__track--small {
+  --superui-carousel-per-view: 2;
+}
+
+@container (width >= 480px) {
+  .superui-carousel__track--small { --superui-carousel-per-view: 3; }
+  .superui-carousel__track--medium { --superui-carousel-per-view: 2; }
+}
+
+@container (width >= 768px) {
+  .superui-carousel__track--small { --superui-carousel-per-view: 4; }
+  .superui-carousel__track--medium { --superui-carousel-per-view: 3; }
+  .superui-carousel__track--large { --superui-carousel-per-view: 2; }
+}
+
+@container (width >= 1024px) {
+  .superui-carousel__track--small { --superui-carousel-per-view: 6; }
+  .superui-carousel__track--medium { --superui-carousel-per-view: 4; }
+  .superui-carousel__track--large { --superui-carousel-per-view: 3; }
+}

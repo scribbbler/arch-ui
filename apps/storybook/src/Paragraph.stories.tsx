@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Paragraph } from '@arch-ui/components';
+import { Paragraph } from '@superuikit/components';
 
 const sampleText = 'The quick brown fox jumps over the lazy dog. Typography is the art and technique of arranging type to make written language legible, readable and appealing when displayed.';
 
@@ -27,9 +27,14 @@ export const Small: Story = {
 };
 
 export const XSmall: Story = {
+  name: 'XSmall',
   args: { size: 'xsmall', children: sampleText },
 };
 
 export const Truncated: Story = {
   args: { truncate: true, children: sampleText },
+};
+
+export const FixedWidth: Story = {
+  args: { isMono: true, children: '$11,111.00' },
 };

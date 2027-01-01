@@ -1,0 +1,11 @@
+/* The do and don't pairs on the page of Typography. */
+
+/* One end of a wide screen. The lines go on where nobody sees them. */
+.docs-typography-edge {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, var(--color-black) 75%, transparent);
+}
+
+.docs-typography-long {
+  inline-size: var(--size-container-xlarge);
+}

@@ -1,0 +1,132 @@
+import React, { StrictMode } from 'react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, render, screen } from '@testing-library/react';
+import { renderToString } from 'react-dom/server';
+import { axe } from 'vitest-axe';
+import { Button } from '../Button';
+import { EmptyState, type EmptyStateKind } from './EmptyState';
+
+const kinds: EmptyStateKind[] = ['firstUse', 'allDone', 'notFound', 'error'];
+
+const full = (
+  <EmptyState
+    title="No files yet"
+    description="Upload a file to find it here."
+    action={<Button>Upload a file</Button>}
+  />
+);
+
+describe('EmptyState', () => {
+  it('shows a heading, the text and the button', () => {
+    render(full);
+    expect(screen.getByRole('heading', { level: 2, name: 'No files yet' })).toBeInTheDocument();
+    expect(screen.getByText('Upload a file to find it here.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Upload a file' })).toBeInTheDocument();
+  });
+
+  it('uses the level you ask for', () => {
+    render(<EmptyState title="No files yet" level={4} />);
+    expect(screen.getByRole('heading', { level: 4 })).toBeInTheDocument();
+  });
+
+  it('has no picture of its own', () => {
+    kinds.forEach((kind) => {
+      const { container, unmount } = render(<EmptyState title="Nothing" kind={kind} />);
+      expect(container.querySelector('svg, img, .superui-illustration-slot')).toBeNull();
+      unmount();
+    });
+  });
+
+  it('puts the illustration above the title', () => {
+    render(<EmptyState title="Nothing" illustration={<svg data-testid="picture" />} />);
+    const place = screen.getByTestId('picture').parentElement as Element;
+    expect(place.compareDocumentPosition(screen.getByRole('heading')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it.each(['small', 'large'] as const)('has the size %s', (size) => {
+    const { container } = render(<EmptyState title="Nothing" size={size} />);
+    expect(container.firstChild).toHaveClass(`superui-empty-state--${size}`);
+  });
+
+  it('shows only placeholders while loading', () => {
+    const { container } = render(React.cloneElement(full, { isLoading: true, labels: { loading: 'Un moment' } }));
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(screen.getByText('Un moment')).toBeInTheDocument();
+    expect(container.firstChild).toHaveAttribute('aria-busy', 'true');
+    expect(container.querySelectorAll('.superui-skeleton')).toHaveLength(2);
+  });
+
+  it('passes on className, other attributes and the ref', () => {
+    const ref = React.createRef<HTMLDivElement>();
+    render(<EmptyState ref={ref} title="Nothing" className="mine" data-testid="root" />);
+    expect(screen.getByTestId('root')).toBe(ref.current);
+    expect(ref.current).toHaveClass('mine');
+  });
+
+  it('renders on a server', () => {
+    expect(renderToString(full)).toContain('No files yet');
+  });
+
+  it.each(kinds)('has no accessibility violations (%s)', async (kind) => {
+    const { container } = render(React.cloneElement(full, { kind }));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('EmptyState announcements', () => {
+  const heard = () =>
+    Array.from(document.querySelectorAll('.superui-announcer > div'), (line) => line.textContent);
+  const wait = () => act(() => vi.advanceTimersByTime(100));
+
+  const clear = () => document.querySelectorAll('.superui-announcer').forEach((region) => region.remove());
+
+  beforeEach(() => {
+    clear();
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    clear();
+  });
+
+  it.each([
+    ['firstUse', false],
+    ['allDone', false],
+    ['notFound', true],
+    ['error', true],
+  ] as const)('%s is announced: %s', (kind, isAnnounced) => {
+    render(<EmptyState title="No files found" description="Try another word." kind={kind} />);
+    wait();
+    expect(heard()).toEqual(isAnnounced ? ['No files found. Try another word.'] : []);
+  });
+
+  it('can be turned on and off', () => {
+    render(<EmptyState title="All fired" kind="allDone" isAnnounced />);
+    render(<EmptyState title="Offline" kind="error" isAnnounced={false} />);
+    wait();
+    expect(heard()).toEqual(['All fired']);
+  });
+
+  it('speaks once for the same words, and again for new ones', () => {
+    const Example = ({ search }: { search: string }) => (
+      <StrictMode><EmptyState kind="notFound" title={`No files match "${search}"`} /></StrictMode>
+    );
+    const { rerender } = render(<Example search="blu" />);
+    rerender(<Example search="blu" />);
+    wait();
+    expect(heard()).toEqual(['No files match "blu"']);
+    rerender(<Example search="blux" />);
+    wait();
+    expect(heard()).toEqual(['No files match "blu"', 'No files match "blux"']);
+  });
+
+  it('waits until loading is over', () => {
+    const { rerender } = render(<EmptyState kind="error" title="No connection" isLoading />);
+    wait();
+    expect(heard()).toEqual([]);
+    rerender(<EmptyState kind="error" title="No connection" />);
+    wait();
+    expect(heard()).toEqual(['No connection']);
+  });
+});

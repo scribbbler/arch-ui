@@ -1,0 +1,124 @@
+/* RangeSlider — Super UI component styles
+   Draws the line. On top of it are two of Slider's range inputs, without a line of their
+   own. The script moves the nearest handle, so the inputs let every press through. */
+
+/* ─── Line ───────────────────────────────────────────────────────────────────── */
+
+.superui-range-slider__area {
+  grid-area: 2 / 2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-block-size: max(var(--size-control-medium), var(--size-target-minimum));
+  cursor: pointer;
+  /* A finger still scrolls the page up and down. */
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.superui-range-slider__line {
+  flex: 1;
+  block-size: var(--slider-track-size);
+  border-radius: var(--radius-component-full);
+  background-color: var(--slider-track-bg);
+}
+
+/* The way that the middle of a handle can go. */
+.superui-range-slider__way {
+  block-size: 100%;
+  margin-inline: calc(var(--slider-thumb-size) / 2);
+}
+
+.superui-range-slider__fill {
+  block-size: 100%;
+  margin-inline-start: calc(var(--superui-slider-from) * 100%);
+  inline-size: calc((var(--superui-slider-to) - var(--superui-slider-from)) * 100%);
+  background-color: var(--slider-fill-bg);
+}
+
+.superui-range-slider__area > .superui-slider {
+  position: absolute;
+  inset: 0;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+/* The class is written twice, so these win over Slider's own line in any order of the stylesheets. */
+.superui-range-slider__area > .superui-slider.superui-slider::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.superui-range-slider__area > .superui-slider.superui-slider::-moz-range-track,
+.superui-range-slider__area > .superui-slider.superui-slider::-moz-range-progress {
+  background: none;
+}
+
+/* Moved with a mouse or a finger: no ring, until a key is used. */
+.superui-range-slider[data-pointer] .superui-slider::-webkit-slider-thumb {
+  outline: none;
+}
+
+.superui-range-slider[data-pointer] .superui-slider::-moz-range-thumb {
+  outline: none;
+}
+
+.superui-range-slider--readonly .superui-range-slider__area {
+  cursor: default;
+}
+
+.superui-range-slider--error {
+  --slider-fill-bg: var(--color-field-border-danger);
+}
+
+.superui-range-slider--disabled .superui-range-slider__area {
+  cursor: not-allowed;
+}
+
+.superui-range-slider--disabled .superui-range-slider__line {
+  background-color: var(--color-background-disabled);
+}
+
+.superui-range-slider--disabled .superui-range-slider__fill {
+  background-color: var(--color-icon-disabled);
+}
+
+.superui-range-slider[data-dragging] .superui-slider__values--drag,
+.superui-range-slider:has(.superui-slider:focus-visible) .superui-slider__values--drag {
+  opacity: 1;
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+
+@media (forced-colors: active) {
+  .superui-range-slider__line {
+    outline: var(--border-width-default) solid currentColor;
+    background-color: Canvas;
+  }
+
+  .superui-range-slider__fill {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+
+  .superui-range-slider--disabled .superui-range-slider__line {
+    outline-color: GrayText;
+  }
+
+  .superui-range-slider--disabled .superui-range-slider__fill {
+    background-color: GrayText;
+  }
+
+  .superui-range-slider__area > .superui-slider.superui-slider::-webkit-slider-runnable-track {
+    outline: none;
+    background: none;
+  }
+
+  .superui-range-slider__area > .superui-slider.superui-slider::-moz-range-track {
+    outline: none;
+  }
+
+  .superui-range-slider__area > .superui-slider.superui-slider::-moz-range-progress {
+    background: none;
+  }
+}

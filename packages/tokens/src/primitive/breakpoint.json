@@ -1,0 +1,34 @@
+{
+  "breakpoint": {
+    "small": {
+      "$value": "480px",
+      "$type": "dimension",
+      "$description": "Width. CSS can't read a token inside @media or @container, so stylesheets write the number and scripts/check-tokens.mjs compares it with this file"
+    },
+    "medium": {
+      "$value": "600px",
+      "$type": "dimension",
+      "$description": "Width. Below this, dialogs and sheets fill the screen"
+    },
+    "large": {
+      "$value": "768px",
+      "$type": "dimension",
+      "$description": "Width"
+    },
+    "xlarge": {
+      "$value": "1024px",
+      "$type": "dimension",
+      "$description": "Width"
+    },
+    "xxlarge": {
+      "$value": "1280px",
+      "$type": "dimension",
+      "$description": "Width"
+    },
+    "short": {
+      "$value": "400px",
+      "$type": "dimension",
+      "$description": "Height. For low screens, such as a phone on its side"
+    }
+  }
+}

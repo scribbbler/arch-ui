@@ -1,0 +1,130 @@
+{
+  "name": "PlaceMarker",
+  "version": "1.0.0",
+  "description": "A quiet marker for what is around on a map: shops, stops, and the doors people can use. Its middle touches the map.",
+  "status": "stable",
+  "accessibility": {
+    "role": "img, or button when it can be pressed",
+    "keyboardInteraction": [
+      "Tab",
+      "Enter",
+      "Space"
+    ],
+    "ariaAttributes": [
+      "aria-label",
+      "aria-pressed"
+    ],
+    "notes": [
+      "The name is always spoken, also when showName is false. An entrance adds the word \"entrance\".",
+      "With onClick it holds a button with aria-pressed, which follows isSelected.",
+      "The area that can be pressed is 44 by 44 pixels.",
+      "The part carries its own contrast: a fill and an edge in the opposite color, so one of the two reaches 3:1 on a light or a dark map."
+    ]
+  },
+  "props": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "description": "What is there, such as \"Flower shop\" or \"North door\"."
+    },
+    "kind": {
+      "type": "'place' | 'entrance'",
+      "default": "place",
+      "description": "A place is round. An entrance is square and has a door."
+    },
+    "icon": {
+      "type": "React.ReactNode",
+      "default": "undefined",
+      "description": "Replaces the icon."
+    },
+    "size": {
+      "type": "'small' | 'medium' | 'large'",
+      "default": "medium",
+      "description": "'small' is a dot without an icon, for a map that shows a large area."
+    },
+    "showName": {
+      "type": "boolean",
+      "default": true,
+      "description": "Shows the name beside the marker. Screen readers always say it."
+    },
+    "namePlacement": {
+      "type": "'top' | 'bottom' | 'start' | 'end'",
+      "default": "end",
+      "description": "Where the name goes."
+    },
+    "isSelected": {
+      "type": "boolean",
+      "default": false,
+      "description": "The marker people chose."
+    },
+    "position": {
+      "type": "MapPosition",
+      "default": "undefined",
+      "description": "Where the middle of the marker goes, in pixels, { x, y }, from the top left corner of the box that holds the parts. Leave it out if the map places the element."
+    },
+    "onClick": {
+      "type": "React.MouseEventHandler<HTMLButtonElement>",
+      "default": "undefined",
+      "description": "Makes the marker a button."
+    },
+    "labels": {
+      "type": "Partial<PlaceMarkerLabels>",
+      "default": "{ entrance: (name) => `${name}, entrance` }",
+      "description": "Your own words, for example in another language."
+    },
+    "className": {
+      "type": "string",
+      "default": "undefined",
+      "description": "Additional CSS class names on the root element."
+    }
+  },
+  "usage": {
+    "do": [
+      "Use it for what helps people find their way.",
+      "Hide names or use small when markers crowd each other.",
+      "Mark the door people should use, not only the building.",
+      "Show the same places in a list too. A map is hard to use without sight."
+    ],
+    "dont": [
+      "Do not use it for the one place people came for. Use MapMarker.",
+      "Do not tell places apart by color alone. Use an icon and a name."
+    ]
+  },
+  "tokens": [
+    "border-width-default",
+    "border-width-focus",
+    "border-width-strong",
+    "color-background-default",
+    "color-background-hover",
+    "color-border-focus",
+    "color-text-default",
+    "place-marker-bg",
+    "place-marker-bg-selected",
+    "place-marker-border",
+    "place-marker-border-selected",
+    "place-marker-icon",
+    "place-marker-icon-selected",
+    "place-marker-shadow",
+    "place-marker-size-large",
+    "place-marker-size-medium",
+    "place-marker-size-small",
+    "radius-component-full",
+    "radius-component-small",
+    "size-container-xxsmall",
+    "size-icon-medium",
+    "size-icon-small",
+    "size-scale-selected",
+    "size-target-minimum",
+    "spacing-component-xsmall",
+    "spacing-focus-offset",
+    "typography-family-body",
+    "typography-scale-label-small-font-size",
+    "typography-scale-label-small-font-weight",
+    "typography-scale-paragraph-small-line-height",
+    "z-semantic-raised"
+  ],
+  "relatedComponents": [
+    "MapMarker",
+    "MapLabel"
+  ]
+}

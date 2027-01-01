@@ -32,14 +32,14 @@ describe('SkipNav — rendering', () => {
     expect(screen.getByText('Aller au contenu')).toBeInTheDocument();
   });
 
-  it('applies the arch-skip-nav class', () => {
+  it('applies the superui-skip-nav class', () => {
     render(<SkipNav />);
-    expect(screen.getByRole('link')).toHaveClass('arch-skip-nav');
+    expect(screen.getByRole('link')).toHaveClass('superui-skip-nav');
   });
 
   it('applies a custom className', () => {
     render(<SkipNav className="custom" />);
-    expect(screen.getByRole('link')).toHaveClass('arch-skip-nav', 'custom');
+    expect(screen.getByRole('link')).toHaveClass('superui-skip-nav', 'custom');
   });
 
   it('forwards ref to the anchor element', () => {

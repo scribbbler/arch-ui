@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Portal } from '@arch-ui/components';
+import { Portal } from '@superuikit/components';
 
 const meta = {
   title: 'Utilities/Portal',

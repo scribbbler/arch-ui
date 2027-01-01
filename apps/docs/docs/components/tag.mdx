@@ -1,203 +1,493 @@
 ---
 sidebar_label: Tag
 title: "Tag"
-description: "A removable categorisation label with optional icon support for filters, categories, or selections."
-eyebrow: "INDICATORS AND STATUS"
-status: "Draft"
+description: "A tag is a small label that says what something is, or what people picked."
+keywords: [chip, label, filter, tag group]
 hide_title: true
 ---
 
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 import { Tag } from '../../../../packages/components/src/Tag';
-import { StarIcon } from '../../../../packages/icons/src';
 import PageHeader from '@site/src/components/PageHeader';
+import ExamplePicture from '@site/src/components/ExamplePicture';
+import { PhotoSample, Sample } from '@site/src/components/Samples';
+import { FileList, MyTopics, TagStates, TopicFilter } from '@site/src/samples/tag';
 
 <PageHeader />
 
-<Tabs>
+<Tabs queryString="tab">
 <TabItem value="usage" label="Usage" default>
 
-<div style={{background: '#F3F3F3', borderRadius: '12px', padding: '32px', margin: '24px 0', display: 'flex', justifyContent: 'center'}}>
-  <div style={{display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap'}}>
-    <Tag variant="neutral">Neutral</Tag>
-    <Tag variant="primary">Primary</Tag>
-    <Tag variant="info">Info</Tag>
-    <Tag variant="success">Success</Tag>
-    <Tag variant="warning">Warning</Tag>
-    <Tag variant="danger">Danger</Tag>
-  </div>
-</div>
+<Sample isRow>
+  <Tag>Office</Tag>
+  <Tag variant="success">In stock</Tag>
+  <Tag variant="warning">Last two</Tag>
+  <Tag variant="danger">Sold out</Tag>
+  <Tag emphasis="strong">New</Tag>
+</Sample>
 
 **Common alternative names**
 
-Chip, Label, Pill
-
----
+Chip, filter chip, label, pill
 
 ## Anatomy
 
-A tag is built from a container, a label, and optional leading and trailing icons. The trailing icon is required for actionable (dismissible) tags.
+A short word, with an optional icon or picture before it and a Remove button after it.
 
-<div style={{background: '#f3f3f3', borderRadius: '12px', padding: '48px 32px', margin: '24px 0'}}>
-<div style={{display: 'flex', flexDirection: 'column', gap: '32px', alignItems: 'center'}}>
+## Usage
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Container<br/><span style={{fontWeight: 400}}>(required)</span></div>
-  <Tag>Label</Tag>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Label<br/><span style={{fontWeight: 400}}>(required)</span></div>
-</div>
+A tag says one thing in a word or two. It can also be something people press, to see less or to take it away.
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Container<br/><span style={{fontWeight: 400}}>(required)</span></div>
-  <Tag onRemove={() => {}}>Label</Tag>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Trailing icon<br/><span style={{fontWeight: 400}}>(required for actionable tags)</span></div>
-</div>
+### Types
 
-<div style={{display: 'grid', gridTemplateColumns: '140px auto 140px', gap: '0', alignItems: 'center'}}>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, textAlign: 'right', paddingRight: '16px'}}>Leading icon<br/><span style={{fontWeight: 400}}>(optional)</span></div>
-  <Tag icon={<StarIcon />} onRemove={() => {}}>Label</Tag>
-  <div style={{fontSize: '13px', color: '#DE1135', fontWeight: 700, paddingLeft: '16px'}}>Trailing icon<br/><span style={{fontWeight: 400}}>(required for actionable tags)</span></div>
-</div>
+<div className="docs-variants">
+
+| Type | Component variant | When to use |
+|------|-------------------|-------------|
+| **Default** | <Tag>Sold out</Tag> | It only says something, like "Sold out". Not sure which to pick? Start here. |
+| **Removable** | <ExamplePicture label="A tag with a remove button"><Tag onRemove={() => {}}>Design</Tag></ExamplePicture> | People added it and can take it away. |
+| **Filter** | <ExamplePicture label="A tag that is turned on"><Tag clickable isChecked emphasis="strong" onClick={() => {}}>Sales</Tag></ExamplePicture> | People turn it on and off to see less. |
 
 </div>
+
+#### Colors
+
+Gray is right most of the time. Use green, yellow and red only for good, careful and bad.
+
+<div className="docs-variants">
+
+| Color | Component variant | When to use |
+|-------|-------------------|-------------|
+| **Neutral** | <Tag>Office</Tag> | Most of the time, like for a topic or a kind of file. |
+| **Primary** | <Tag variant="primary">Your plan</Tag> | The one tag that people look for first. It is strong by itself. |
+| **Info** | <Tag variant="info">In review</Tag> | Something is going on, and nobody has to act. |
+| **Success** | <Tag variant="success">In stock</Tag> | It's good or done. |
+| **Warning** | <Tag variant="warning">Last two</Tag> | People should be careful, or be quick. |
+| **Danger** | <Tag variant="danger">Sold out</Tag> | Something is wrong, or it's over. |
+
 </div>
 
-Usage guidelines coming soon.
+#### Emphasis
+
+Soft is right most of the time. A strong tag draws the eye, so use one at a time.
+
+<Sample isRow>
+  <Tag>Soft</Tag>
+  <Tag emphasis="strong">Strong</Tag>
+  <Tag variant="info">Soft info</Tag>
+  <Tag variant="info" emphasis="strong">Strong info</Tag>
+</Sample>
+
+#### Custom colors
+
+For one special tag, bring your own background and text color.
+
+<Sample isRow>
+  <Tag colors={{background: '#7a2e1d', text: '#fff4ec'}}>Autumn offer</Tag>
+</Sample>
+
+### When to use
+
+- Things in a list need a short word, like a topic or a state.
+- People choose a few topics to see less.
+- People see what they added, and can take it away.
+
+### When to use something else
+
+| Need | Use |
+|------|-----|
+| Show a number or a dot on an icon | [Badge](/components/badge) |
+| Switch between a few views | [Segmented control](/components/segmented-control) |
+| Let people search a long list | [Combobox](/components/combobox) |
+
+### Use cases
+
+#### Filter
+
+Show the result right away. There's no need for an "Apply" button.
+
+<Sample>
+  <TopicFilter />
+</Sample>
+
+#### On a photo
+
+A tag on a picture needs a solid background, so people see it on snow and at night. A thin edge keeps a dark tag in sight on a black part of the picture.
+
+<PhotoSample>
+  <Tag isOnPhoto>Photo print</Tag>
+  <Tag isOnPhoto variant="danger" emphasis="strong">Sold out</Tag>
+</PhotoSample>
+
+## Behavior
+
+### States
+
+Only a tag that people can press has these states. Press the first one to turn it on and off.
+
+<TagStates />
+
+| State | What people see |
+|-------|-----------------|
+| **Enabled** | The normal colors. |
+| **Hover** | A thin layer of color over the tag, when people use a mouse. |
+| **Pressed** | A slightly stronger layer. |
+| **Focus** | A blue ring outside the edge. It shows where the keyboard is. |
+| **Selected** | A line around it. In a group, it also gets the strong colors. |
+| **Disabled** | A gray background and gray words. If it was on, it keeps the line. |
+
+### Wrapping and truncation
+
+A tag is as wide as its word, and never goes to a second line. If it gets too long, its end is cut off.
+
+<Sample isRow>
+  <Tag maxWidth="9rem">Notes from the yearly planning day</Tag>
+</Sample>
+
+Many tags go on in the next line. On a phone, a line that scrolls leaves more room for what people look for.
+
+<Sample>
+  <TopicFilter isOneLine />
+</Sample>
+
+### Touch targets
+
+On a phone, use Large for tags people press, and leave space around them. People can press a little above and below a large tag, so it is right for a finger.
+
+### Removal
+
+Press the cross to take a tag away.
+
+<Sample>
+  <MyTopics />
+</Sample>
+
+## Best practices
+
+- **Use large for tags people press** on a phone.
+
+## Accessibility
+
+- **Name each group,** like "Topic". People who hear the screen know what the tags are for.
+- **Let people keep their place.** When someone removes a tag, the next one gets focus, and a screen reader says which one is gone.
+
+## Examples
+
+The same files on two screens. Press a team to see only its files.
+
+### Narrow
+
+<Sample isPhone>
+  <FileList isNarrow />
+</Sample>
+
+### Wide
+
+<Sample>
+  <FileList />
+</Sample>
+
+## Related components
+
+- [Badge](/components/badge): a small number or word on something else
+- [Button](/components/button): does something when people press it
+- [Checkbox](/components/checkbox): any number of choices
 
 </TabItem>
 <TabItem value="specs" label="Specs">
 
-Specs coming soon.
+## Metrics
+
+### Sizes
+
+{/* The row, the pictures and the table come from src/measurements/tag.tsx. */}
+
+### Spacing
+
+In a group, tags are 8px apart.
+
+## Type and color
+
+These are the soft colors. Primary is strong unless you ask for soft.
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-tag.superui-tag--neutral',
+    Primary: '.superui-tag.superui-tag--primary',
+    Info: '.superui-tag.superui-tag--info',
+    Success: '.superui-tag.superui-tag--success',
+    Warning: '.superui-tag.superui-tag--warning',
+    Danger: '.superui-tag.superui-tag--danger',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Border: 'border-color ?? None',
+  }}
+/>
+
+### Colors by state
+
+A see-through layer goes over the tag, so its color still shows.
+
+<SpecTable
+  label="Tag"
+  rows={{
+    Soft: '.superui-tag.superui-tag--neutral.superui-tag--clickable',
+    Primary: '.superui-tag.superui-tag--primary.superui-tag--clickable',
+    Strong: '.superui-tag.superui-tag--neutral.superui-tag--strong.superui-tag--clickable',
+  }}
+  columns={{
+    'Layer on hover': ':hover::before => background-color',
+    'Layer while pressed': ':active::before => background-color',
+  }}
+/>
+
+<SpecTable
+  label="State"
+  rows={{
+    Disabled: '.superui-tag.superui-tag--neutral.superui-tag--disabled',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+The line around a selected tag has the color of its words. The focus ring is the same for every tag:
+
+<SpecTable
+  label="Part"
+  rows={{
+    'Ring, outside the edge': '.superui-tag.superui-tag--clickable:focus-visible',
+  }}
+  columns={{
+    Color: 'outline-color',
+    Width: 'outline-width',
+  }}
+/>
+
+### Strong
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-tag.superui-tag--neutral.superui-tag--strong',
+    Info: '.superui-tag.superui-tag--info.superui-tag--strong',
+    Success: '.superui-tag.superui-tag--success.superui-tag--strong',
+    Warning: '.superui-tag.superui-tag--warning.superui-tag--strong',
+    Danger: '.superui-tag.superui-tag--danger.superui-tag--strong',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+  }}
+/>
+
+### Photo colors
+
+<SpecTable
+  label="Color"
+  rows={{
+    Neutral: '.superui-tag.superui-tag--neutral.superui-tag--on-photo',
+  }}
+  columns={{
+    Text: 'color',
+    Background: 'background-color',
+    Shadow: 'box-shadow',
+  }}
+/>
+
+The other colors stay as they are, and get the same shadow.
+
+## Screen readers
+
+| What | Announced |
+|------|-----------|
+| **Name** | The words of the tag. Icons say nothing. |
+| **Role** | Nothing for a tag that only says something. A filter is a button. |
+| **State** | A filter says if it is pressed |
+| **Remove button** | "Remove" and the words of the tag, like "Remove Design" |
+| **Group** | Its name, like "Topic", before the first tag |
+| **After removing** | Which tag is gone, like "Design removed" |
 
 </TabItem>
 <TabItem value="content" label="Content">
 
-Content guidelines coming soon.
+## Labels
 
-</TabItem>
-<TabItem value="changelog" label="Status & changelog">
+- **Capitalize only the first word,** and leave off the period.
+- **Use the word people would search for,** like the name of a topic.
 
-Status & changelog coming soon.
+| Instead of | Write |
+|------------|-------|
+| This item is sold out | Sold out |
+| Filter 1 | Research |
+
+## Group names
 
 </TabItem>
 <TabItem value="code" label="Code">
 
----
-
-## Usage
-
-```jsx
-import { Tag } from '@arch-ui/components';
-
-function Example() {
-  return <Tag variant="info">Design</Tag>;
-}
-```
-
----
-
 ## Props
+
+### Tag
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `variant` | `'neutral' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | Colour palette variant. |
-| `onRemove` | `() => void` | `undefined` | Callback invoked when the close button is clicked. When provided, a remove button is rendered. |
-| `closeable` | `boolean` | `true` (when `onRemove` is set) | Controls whether the close button is visible. Set to `false` to hide it even when `onRemove` is provided. |
-| `clickable` | `boolean` | `false` | Makes the tag behave like a toggle chip. The entire tag becomes clickable via `onClick`. |
-| `isChecked` | `boolean` | `undefined` | Whether the tag is in a selected state. Only relevant when `clickable` is true. |
-| `icon` | `ReactNode` | `undefined` | Optional icon rendered at the inline-start of the label. |
-| `children` | `ReactNode` | `undefined` | Label content. |
-| `className` | `string` | `undefined` | Additional CSS class names. |
+| `variant` | `'neutral' \| 'primary' \| 'info' \| 'success' \| 'warning' \| 'danger'` | `'neutral'` | The colors of the tag. |
+| `onRemove` | `() => void` |  | When provided, renders a close button that triggers this callback (unless closeable is false). The button receives aria-label='Remove \{children\}'. |
+| `closeable` | `boolean` | `true (when onRemove provided)` | Whether the close button is visible when onRemove is provided. Set to false to hide the close button. |
+| `clickable` | `boolean` | `false` | When true, the whole tag can be pressed with a click, Enter or Space. All of them call onClick. The tag gets role='button' and is reached with Tab. |
+| `isChecked` | `boolean` |  | Whether the tag is currently in a checked/selected state. Only relevant when clickable is true. Sets aria-pressed (aria-selected with role='option') and the visual checked style. Leave it out when pressing the tag does not switch it on or off. |
+| `disabled` | `boolean` | `false` | Disables pressing and removing the tag, and shows it in the disabled colors. |
+| `icon` | `ReactNode` |  | An optional icon rendered at the inline-start of the label. |
+| `endIcon` | `ReactNode` |  | An icon or a small picture after the label. Hidden from screen readers, like icon. |
+| `children` | `ReactNode` |  | The label content of the tag. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` | Height: 20, 24, 32 or 40px. |
+| `emphasis` | `'soft' \| 'strong'` |  | 'soft' is a light fill, 'strong' a dark one. Without it, 'primary' is strong and the rest are soft. |
+| `isOnPhoto` | `boolean` | `false` | For a tag on a photo or a map: a solid fill, a shadow and a thin edge, so it stands out on any picture. |
+| `maxWidth` | `string` |  | The longest the tag gets, such as '12rem'. Longer words end in dots. |
+| `colors` | `OwnColors` |  | Your own background and text color, as \{ background, text \}. In development, a warning tells you when they are hard to read together. |
+| `labels` | `Partial<TagLabels>` |  | Replaces the built-in word: remove, a function that gets the text of the tag. |
+| `className` | `string` |  | Additional CSS class names to apply to the root element. |
 
-All standard `span` HTML attributes are also supported via rest props.
+### TagGroup
 
----
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `tags` | `Array<{ id: string; label: string; variant?: TagVariant; icon?: ReactNode; colors?: OwnColors; disabled?: boolean }>` | Required | Array of tag items to render. TagItem: \{ id: string, label: string, variant?: TagVariant \}. |
+| `onRemove` | `(id: string) => void` |  | Callback fired when a tag's remove button is clicked. Receives the tag id. |
+| `onAdd` | `() => void` |  | Callback fired when the add button is clicked. When provided, an add button is rendered. |
+| `addLabel` | `string` | `'Add'` | Label text for the add button. |
+| `disabled` | `boolean` | `false` | When true, all tags and buttons are disabled. |
+| `selectionMode` | `'single' \| 'multiple'` |  | Lets people press tags to turn them on and off, such as to filter a list. 'single' keeps at most one on. |
+| `selected` | `string[]` |  | The ids of the tags that are on, if your app keeps them. |
+| `defaultSelected` | `string[]` | `[]` | The ids of the tags that are on at the start, if the group keeps them itself. |
+| `onSelectedChange` | `(ids: string[]) => void` |  | Called with the ids of the tags that are on. |
+| `overflow` | `'wrap' \| 'scroll'` | `'wrap'` | What happens when the tags don't fit: go on a new line, or scroll sideways. |
+| `size` | `'xsmall' \| 'small' \| 'medium' \| 'large'` | `'small'` | Size of every tag. |
+| `labels` | `Partial<TagGroupLabels>` |  | Replaces the built-in words: group, remove, removed. |
+| `aria-label` | `string` |  | What the tags are for, such as "Topic". Screen readers say it before the first tag. |
+| `className` | `string` |  | Additional CSS class names. |
+
+Other HTML attributes go to the root element.
+
+## Basic usage
+
+A group of tags that people turn on and off.
+
+```tsx
+import { useState } from 'react';
+import '@superuikit/tokens/css';
+import { TagGroup } from '@superuikit/components';
+
+const topics = [
+  { id: 'design', label: 'Design' },
+  { id: 'research', label: 'Research' },
+];
+
+export function TopicFilter() {
+  const [selected, setSelected] = useState<string[]>([]);
+  return (
+    <TagGroup
+      aria-label="Topic"
+      selectionMode="multiple"
+      size="medium"
+      tags={topics}
+      selected={selected}
+      onSelectedChange={setSelected}
+    />
+  );
+}
+```
+
+### Rules
+
+- A tag has no space around it. In a row, use `TagGroup`, or the `gap` of an `Inline` or a `Stack`.
+- Use `Tag` for one label, `TagGroup` for tags people press or remove.
+- Always give a group an `aria-label` or `aria-labelledby`.
+- Remove the tag from `tags` in `onRemove`. The group doesn't do it for you.
+- Use `selected` or `defaultSelected`, not both.
 
 ## Variants
 
-Each variant maps to a feedback colour palette, giving tags a distinct visual weight.
+| Name | Code |
+|------|------|
+| Default | `<Tag>` |
+| Removable | `onRemove` |
+| Filter | `selectionMode` on `<TagGroup>` |
 
-```jsx
-<Tag variant="neutral">Default</Tag>
-<Tag variant="primary">Primary</Tag>
-<Tag variant="info">Info</Tag>
-<Tag variant="success">Active</Tag>
-<Tag variant="warning">Pending</Tag>
-<Tag variant="danger">Critical</Tag>
+### Removable tags
+
+```tsx
+<TagGroup aria-label="My topics" tags={tags} onRemove={(id) => setTags(tags.filter((tag) => tag.id !== id))} />
 ```
 
----
+### Filter in one line
 
-## Removable tags
-
-Provide `onRemove` to render a close button. The button automatically receives `aria-label="Remove {children}"` when children is a string.
-
-```jsx
-function TagList() {
-  const [tags, setTags] = useState(['React', 'TypeScript', 'CSS']);
-
-  return (
-    <div>
-      {tags.map((tag) => (
-        <Tag
-          key={tag}
-          variant="info"
-          onRemove={() => setTags((prev) => prev.filter((t) => t !== tag))}
-        >
-          {tag}
-        </Tag>
-      ))}
-    </div>
-  );
-}
+```tsx
+<TagGroup aria-label="Topic" selectionMode="multiple" overflow="scroll" size="medium" tags={topics} />
 ```
 
-Set `closeable={false}` to suppress the remove button while still handling the `onRemove` callback programmatically.
+### Photo tag
 
----
-
-## With icon
-
-Pass an `icon` element to render it before the label. The icon slot is decorative (`aria-hidden`).
-
-```jsx
-<Tag icon={<StarIcon />} variant="warning">Starred</Tag>
-<Tag icon={<ClockIcon />}>Recent</Tag>
+```tsx
+<Tag isOnPhoto endIcon={<ArrowForwardIcon />} maxWidth="12rem">Photo by Mei Tanaka</Tag>
 ```
 
----
+### Tag colors
 
-## Clickable (toggle chip)
-
-Set `clickable` to make the entire tag act as a selectable option. Use `isChecked` to control the selected state and `onClick` to toggle it.
-
-```jsx
-function FilterChips() {
-  const [selected, setSelected] = useState(false);
-
-  return (
-    <Tag
-      clickable
-      isChecked={selected}
-      onClick={() => setSelected(!selected)}
-    >
-      On sale
-    </Tag>
-  );
-}
+```tsx
+<Tag variant="success">In stock</Tag>
+<Tag variant="info" emphasis="strong">In review</Tag>
+<Tag colors={{ background: '#7a2e1d', text: '#fff4ec' }}>Autumn offer</Tag>
 ```
 
-When `clickable` is true, the tag receives `role="option"`, `aria-selected`, and `tabIndex={0}` for keyboard accessibility. The checked state adds a visible border.
+### Language
 
----
+```tsx
+<TagGroup labels={{ remove: (tag) => `${tag} entfernen`, removed: (tag) => `${tag} entfernt` }} tags={tags} onRemove={remove} />
+```
 
-## Accessibility
+## Keyboard interaction
 
-- Removable tags include a close button with `aria-label="Remove {label}"`.
-- The close button is keyboard-focusable with a visible `:focus-visible` ring.
-- Clickable tags use `role="option"` and `aria-selected` so screen readers announce the selection state.
-- When using clickable tags as a group, wrap them in a container with `role="listbox"` for proper semantics.
+| Key | Action |
+|-----|--------|
+| `Tab` | Moves to the next tag or close button |
+| `Enter`, `Space` | Turns a filter on or off, or removes a tag |
+
+## Accessibility implementation
+
+- A group has `role="group"`. A filter is a button with `aria-pressed`.
+- With `role="option"` on a clickable `Tag`, `isChecked` sets `aria-selected`.
+- A clickable `Tag` with `onRemove` holds two buttons side by side, never one inside the other.
+- After a tag is removed, focus goes to the next close button, then the one before it, the add button, or the group.
+- Icons have `aria-hidden`.
+
+## Related tokens
+
+<TokenTable components="Tag, TagGroup" />
+
+## Known limits
+
+- With `selected`, tags in a group use the soft and strong looks. You can't set `emphasis` for one of them.
+- Words cut by `maxWidth` show in full only to people who point at the tag, and to screen readers. Don't cut words that matter.
+- Without plain text in a `Tag`, its close button is only called "Remove". Set `labels`.
+- **Touch screens:** all sizes but Large are under the 44px a finger needs. Leave space around tags people press.
+
+</TabItem>
+<TabItem value="changelog" label="Status & changelog">
+
+## Status
+
+<ComponentStatus />
+
+## Changelog
+
+<ComponentChanges components="Tag, TagGroup" />
 
 </TabItem>
 </Tabs>

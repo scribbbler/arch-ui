@@ -38,32 +38,32 @@ describe('Badge — variants', () => {
   variants.forEach((variant) => {
     it(`applies the "${variant}" variant class`, () => {
       render(<Badge variant={variant}>{variant}</Badge>);
-      expect(screen.getByText(variant)).toHaveClass(`arch-badge--${variant}`);
+      expect(screen.getByText(variant)).toHaveClass(`superui-badge--${variant}`);
     });
   });
 
   it('defaults to variant="neutral"', () => {
     render(<Badge>Default</Badge>);
-    expect(screen.getByText('Default')).toHaveClass('arch-badge--neutral');
+    expect(screen.getByText('Default')).toHaveClass('superui-badge--neutral');
   });
 });
 
 /* ─── Sizes ──────────────────────────────────────────────────────────────────── */
 
 describe('Badge — sizes', () => {
-  it('applies the "sm" size class', () => {
-    render(<Badge size="sm">Small</Badge>);
-    expect(screen.getByText('Small')).toHaveClass('arch-badge--sm');
+  it('applies the "small" size class', () => {
+    render(<Badge size="small">Small</Badge>);
+    expect(screen.getByText('Small')).toHaveClass('superui-badge--small');
   });
 
-  it('applies the "md" size class', () => {
-    render(<Badge size="md">Medium</Badge>);
-    expect(screen.getByText('Medium')).toHaveClass('arch-badge--md');
+  it('applies the "medium" size class', () => {
+    render(<Badge size="medium">Medium</Badge>);
+    expect(screen.getByText('Medium')).toHaveClass('superui-badge--medium');
   });
 
-  it('defaults to size="md"', () => {
+  it('defaults to size="medium"', () => {
     render(<Badge>Default</Badge>);
-    expect(screen.getByText('Default')).toHaveClass('arch-badge--md');
+    expect(screen.getByText('Default')).toHaveClass('superui-badge--medium');
   });
 });
 
@@ -73,24 +73,24 @@ describe('Badge — dot mode', () => {
   it('renders the dot element when dot=true', () => {
     render(<Badge dot aria-label="Error indicator" />);
     const badge = screen.getByRole('img', { name: 'Error indicator' });
-    expect(badge.querySelector('.arch-badge__dot')).toBeInTheDocument();
+    expect(badge.querySelector('.superui-badge__dot')).toBeInTheDocument();
   });
 
   it('applies the dot modifier class when dot=true', () => {
     render(<Badge dot aria-label="Status" />);
-    expect(screen.getByRole('img', { name: 'Status' })).toHaveClass('arch-badge--dot');
+    expect(screen.getByRole('img', { name: 'Status' })).toHaveClass('superui-badge--dot');
   });
 
   it('renders dot alongside children', () => {
     render(<Badge dot>Active</Badge>);
-    const badge = screen.getByText('Active').closest('.arch-badge');
-    expect(badge?.querySelector('.arch-badge__dot')).toBeInTheDocument();
+    const badge = screen.getByText('Active').closest('.superui-badge');
+    expect(badge?.querySelector('.superui-badge__dot')).toBeInTheDocument();
   });
 
   it('marks dot aria-hidden when children are present', () => {
     render(<Badge dot>Active</Badge>);
-    const badge = screen.getByText('Active').closest('.arch-badge');
-    const dot = badge?.querySelector('.arch-badge__dot');
+    const badge = screen.getByText('Active').closest('.superui-badge');
+    const dot = badge?.querySelector('.superui-badge__dot');
     expect(dot).toHaveAttribute('aria-hidden', 'true');
   });
 
@@ -118,8 +118,8 @@ describe('Badge — accessibility', () => {
     }
   });
 
-  it('passes axe for sm size', async () => {
-    const { container } = render(<Badge size="sm">Small</Badge>);
+  it('passes axe for small size', async () => {
+    const { container } = render(<Badge size="small">Small</Badge>);
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });

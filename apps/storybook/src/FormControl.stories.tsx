@@ -1,12 +1,18 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import {
+  Button,
   FormControl,
   FormLabel,
   FormHelperText,
   FormErrorMessage,
+  FormSuccessMessage,
+  FormCounter,
+  FieldGroup,
   Input,
-} from '@arch-ui/components';
+  Select,
+  Textarea,
+} from '@superuikit/components';
 
 const meta = {
   title: 'Input and Selection/FormControl',
@@ -85,4 +91,69 @@ export const Disabled: Story = {
       </>
     ),
   },
+};
+
+export const Optional: Story = {
+  args: { optional: true, children: (<><FormLabel>Nickname</FormLabel><Input /></>) },
+};
+
+export const ReadOnly: Story = {
+  args: {
+    readOnly: true,
+    children: (<><FormLabel>Member number</FormLabel><Input defaultValue="KS-2041" /></>),
+  },
+};
+
+export const Success: Story = {
+  args: {
+    positive: true,
+    children: (
+      <>
+        <FormLabel>Team name</FormLabel>
+        <Input defaultValue="Design" />
+        <FormSuccessMessage>That name is free.</FormSuccessMessage>
+      </>
+    ),
+  },
+};
+
+function AboutYou() {
+  const [text, setText] = React.useState('I design websites.');
+  return (
+    <FormControl invalid={text.length > 60}>
+      <FormLabel endContent={<FormCounter count={text.length} max={60} />}>About you</FormLabel>
+      <Textarea value={text} onChange={(event) => setText(event.target.value)} />
+      <FormErrorMessage>Make it a little shorter.</FormErrorMessage>
+    </FormControl>
+  );
+}
+
+export const Counter: Story = { args: { children: null }, render: () => <AboutYou /> };
+
+export const JoinedFields: Story = {
+  args: {
+    children: (
+      <>
+        <FormLabel>Weight</FormLabel>
+        <FieldGroup>
+          <Input inputMode="decimal" defaultValue="12.5" />
+          <Select aria-label="Unit">
+            <option>kg</option>
+            <option>pounds</option>
+          </Select>
+        </FieldGroup>
+      </>
+    ),
+  },
+};
+
+export const InAForm: Story = {
+  args: { children: null },
+  render: () => (
+    <form style={{ maxInlineSize: '24rem' }} onSubmit={(event) => event.preventDefault()}>
+      <FormControl><FormLabel>Name</FormLabel><Input defaultValue="Ada Reed" /></FormControl>
+      <FormControl><FormLabel>Email</FormLabel><Input type="email" defaultValue="ada@example.com" /></FormControl>
+      <Button fullWidth type="submit">Sign up</Button>
+    </form>
+  ),
 };

@@ -5,7 +5,12 @@
   "status": "stable",
   "accessibility": {
     "role": "button (trigger)",
-    "keyboardInteraction": ["Tab", "Shift+Tab", "Enter", "Space"],
+    "keyboardInteraction": [
+      "Tab",
+      "Shift+Tab",
+      "Enter",
+      "Space"
+    ],
     "ariaAttributes": [
       "aria-label",
       "aria-disabled"
@@ -14,7 +19,7 @@
       "The visible button triggers a hidden file input on click or Enter/Space.",
       "The hidden input receives the accept attribute for file type filtering.",
       "Disabled state prevents the file dialog from opening and sets aria-disabled.",
-      "Focus indicator uses a 2px solid outline with var(--color-border-focus)."
+      "The button shows the focus ring when reached with Tab."
     ]
   },
   "props": {
@@ -56,21 +61,5 @@
       "Do not omit an accessible label — children text serves as the button label."
     ]
   },
-  "tokens": [
-    "color-background-default",
-    "color-background-muted",
-    "color-background-primary",
-    "color-background-disabled",
-    "color-border-default",
-    "color-border-focus",
-    "color-text-default",
-    "color-text-inverse",
-    "color-text-disabled",
-    "spacing-4",
-    "spacing-8",
-    "spacing-12",
-    "radius-component-md",
-    "typography-scale-text-sm",
-    "border-width-default"
-  ]
+  "tokens": []
 }

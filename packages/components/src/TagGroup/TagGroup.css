@@ -1,36 +1,54 @@
-/* TagGroup — arch-ui component styles
+/* TagGroup — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours.
-   Visual design matched to Uber Base Web tag group. */
+   Visual design for tag group. */
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-tag-group {
+.superui-tag-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: var(--spacing-component-small);
+}
+
+.superui-tag-group--scroll {
+  flex-wrap: nowrap;
+}
+
+/* Only gets focus when its last tag is removed. */
+.superui-tag-group:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
 /* ─── Disabled state ─────────────────────────────────────────────────────────── */
 
-.arch-tag-group--disabled {
+.superui-tag-group--disabled {
   pointer-events: none;
 }
 
-.arch-tag-group--disabled .arch-tag {
+.superui-tag-group--disabled .superui-tag {
   cursor: not-allowed;
 }
 
-/* ─── Add button ─────────────────────────────────────────────────────────────── */
+/* A line of disabled tags can still be scrolled. */
+.superui-tag-group--disabled.superui-tag-group--scroll {
+  pointer-events: auto;
+}
 
-.arch-tag-group__add {
+/* ─── Add button ─────────────────────────────────────────────────────────────── */
+/* With both classes, these win over Button's in any order of the stylesheets. */
+
+.superui-button.superui-tag-group__add {
   display: inline-flex;
   align-items: center;
-  gap: var(--spacing-4);
-  padding-block: var(--spacing-4);
-  padding-inline: var(--spacing-8);
+  gap: var(--spacing-control-gap-small);
+  /* As tall as the tags beside it. */
+  min-block-size: var(--tag-height-small);
+  padding-block: 0;
+  padding-inline: var(--tag-padding-x-small);
   border: var(--border-width-default) dashed var(--color-border-default);
-  border-radius: var(--radius-component-md);
+  border-radius: var(--tag-radius);
   background: none;
   cursor: pointer;
   font-size: var(--typography-scale-label-small-font-size);
@@ -38,18 +56,47 @@
   color: var(--color-text-subtle);
 }
 
-.arch-tag-group__add:hover {
+.superui-button.superui-tag-group__add--xsmall {
+  min-block-size: var(--tag-height-xsmall);
+  padding-inline: var(--tag-padding-x-xsmall);
+  font-size: var(--typography-scale-label-xsmall-font-size);
+}
+
+.superui-button.superui-tag-group__add--medium {
+  min-block-size: var(--tag-height-medium);
+  padding-inline: var(--tag-padding-x-medium);
+  border-radius: var(--tag-radius-large);
+}
+
+.superui-button.superui-tag-group__add--large {
+  min-block-size: var(--tag-height-large);
+  padding-inline: var(--tag-padding-x-large);
+  border-radius: var(--tag-radius-large);
+  font-size: var(--typography-scale-label-medium-font-size);
+}
+
+.superui-button.superui-tag-group__add:hover {
   color: var(--color-text-default);
   border-color: var(--color-border-strong);
-  background-color: var(--color-background-muted);
 }
 
-.arch-tag-group__add:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: var(--spacing-2);
+.superui-button.superui-tag-group__add:focus-visible {
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-.arch-tag-group__add:disabled {
+.superui-button.superui-tag-group__add.superui-tag-group__add:disabled {
+  background: none;
   cursor: not-allowed;
   color: var(--color-text-disabled);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser gives every tag the same colors. */
+
+@media (forced-colors: active) {
+  .superui-tag-group--disabled .superui-tag {
+    border-color: GrayText;
+    color: GrayText;
+  }
 }

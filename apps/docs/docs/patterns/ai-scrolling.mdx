@@ -1,0 +1,58 @@
+---
+sidebar_label: Chat scrolling
+title: "Chat scrolling"
+description: "New words should never take the page away from someone who is reading."
+instead: "Not a conversation, but a long list? Go to [Data tables](/patterns/lots-of-data)."
+keywords: [AI, chat, scroll, jump, latest message, conversation]
+eyebrow: "Patterns"
+status: "Draft"
+hide_title: true
+---
+
+import HelpAssistant from '@site/src/components/HelpAssistant';
+import PageHeader from '@site/src/components/PageHeader';
+
+<PageHeader />
+
+<HelpAssistant level={2} />
+
+Ask how to share a file. The page follows the answer, then stops when your question is at the top. Now you can read from the first line, at your own speed.
+
+## Behavior
+
+| What people do | What the page does |
+|----------------|--------------------|
+| Ask a question | Shows it, wherever they were |
+| Wait for the answer | Follows it until the question reaches the top, then stands still |
+| Scroll up | Stops following. Nothing moves. |
+| Scroll to the end | Follows every new line again |
+| Press "Jump to latest" | Goes to the end, and follows from there |
+
+[AI chat](/components/ai-chat) does all of this for you.
+
+## Reading position
+
+Many conversations always show the newest line. The text then slides away while you read it, and you have to scroll back to find the start. Reading takes longer than writing for a computer, so we wait for people.
+
+## Jump to latest
+
+When there is more below, "Jump to latest" shows above the message box. It says that something is there, and lets people decide when to go. It goes away at the end.
+
+## Layout
+
+- **Give the conversation its own height.** The message box then stays in view.
+- **Keep other bars away.** On a phone with the keyboard open, each one takes a line of the answer.
+- **Keep the first sentence useful.** People see it before the rest is there.
+- **Prefer short answers.** The best scrolling is none.
+
+## Best practices
+
+- **Leave scrolling to the component.** If your own code scrolls too, the page jumps.
+- **Give pictures a size.** The page then keeps their place, also when one comes late.
+- **Jump at once.** Text that moves smoothly makes some people feel sick. Our jumps are instant.
+
+## Accessibility
+
+- Tab goes to the conversation when there is something to scroll. The arrow keys then move it.
+- Screen readers keep their place. They hear the answer once, when it is finished.
+- Someone who writes a new question while reading keeps the text in the message box.

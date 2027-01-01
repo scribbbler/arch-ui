@@ -1,11 +1,11 @@
-/* Skeleton — arch-ui component styles
-   Aligned with Uber Base Web skeleton visual design.
+/* Skeleton — Super UI component styles
+   Visual design for skeleton.
    All values must be var(--token-name). No hex, pixel literals, or named colours.
    Logical properties only: no left/right — use inline-start/inline-end. */
 
-/* ─── Shimmer keyframe — Base Web uses 100% to 0% backgroundPosition ────────── */
+/* ─── Shimmer keyframe — uses 100% to 0% backgroundPosition ─────────────────── */
 
-@keyframes arch-skeleton-shimmer {
+@keyframes superui-skeleton-shimmer {
   0% {
     background-position: 100% 50%;
   }
@@ -16,97 +16,99 @@
 
 /* ─── Base ───────────────────────────────────────────────────────────────────── */
 
-.arch-skeleton {
+.superui-skeleton {
   display: block;
-  background-color: var(--color-background-subtle);
+  background-color: var(--skeleton-bg);
   overflow: hidden;
 }
 
-/* ─── Animated (shimmer) — Base Web uses backgroundTertiary gradient ─────────── */
+/* ─── Animated (shimmer) — uses backgroundTertiary gradient ──────────────────── */
 
-.arch-skeleton--animated {
+.superui-skeleton--animated,
+.superui-skeleton__row--animated {
   background-image: linear-gradient(
     135deg,
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-muted),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle)
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg-highlight),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg),
+    var(--skeleton-bg)
   );
   background-size: 400% 100%;
-  animation: arch-skeleton-shimmer var(--motion-duration-slower) ease-out infinite;
+  animation: superui-skeleton-shimmer var(--motion-semantic-duration-slower) var(--motion-semantic-easing-enter) infinite;
 }
 
-/* ─── Rows layout ───────────────────────────────────────────────────────────── */
+/* ─── Rows ───────────────────────────────────────────────────────────────────── */
 
-.arch-skeleton--rows {
+.superui-skeleton--rows {
   display: flex;
   flex-direction: column;
-}
-
-.arch-skeleton__row {
+  gap: var(--spacing-component-small);
   inline-size: 100%;
-  flex-basis: var(--spacing-16);
-  margin-block-end: var(--spacing-10);
-  background-color: var(--color-background-subtle);
+  background-color: transparent;
 }
 
-.arch-skeleton__row:last-child {
-  margin-block-end: 0;
+.superui-skeleton__row {
+  flex-shrink: 0;
+  inline-size: 100%;
+  block-size: var(--size-icon-small);
+  border-radius: var(--skeleton-radius);
+  background-color: var(--skeleton-bg);
 }
 
-.arch-skeleton__row--animated {
-  background-image: linear-gradient(
-    135deg,
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-muted),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle),
-    var(--color-background-subtle)
-  );
-  background-size: 400% 100%;
-  animation: arch-skeleton-shimmer var(--motion-duration-slower) ease-out infinite;
+/* Like the end of a paragraph. */
+.superui-skeleton__row:last-child {
+  inline-size: 60%;
 }
 
 /* ─── Variants ───────────────────────────────────────────────────────────────── */
 
-.arch-skeleton--text {
+.superui-skeleton--text {
   inline-size: 100%;
-  block-size: var(--typography-scale-paragraph-small-font-size);
-  border-radius: var(--radius-component-sm);
+  block-size: var(--size-icon-small);
+  border-radius: var(--skeleton-radius);
 }
 
-.arch-skeleton--circular {
+.superui-skeleton--circular {
   border-radius: var(--radius-component-full);
 }
 
-.arch-skeleton--rectangular {
-  border-radius: var(--radius-component-sm);
+.superui-skeleton--rectangular {
+  border-radius: var(--skeleton-radius);
+}
+
+/* Takes the size of the element around it. */
+.superui-skeleton--fill {
+  inline-size: 100%;
+  block-size: 100%;
 }
 
 /* ─── Reduced motion ─────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-skeleton--animated,
-  .arch-skeleton__row--animated {
+  .superui-skeleton--animated,
+  .superui-skeleton__row--animated {
     animation: none;
     background-image: none;
-    background-color: var(--color-background-subtle);
+    background-color: var(--skeleton-bg);
+  }
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes fills. */
+
+@media (forced-colors: active) {
+  .superui-skeleton:not(.superui-skeleton--rows),
+  .superui-skeleton__row {
+    box-sizing: border-box;
+    border: var(--border-width-default) solid GrayText;
   }
 }

@@ -1,88 +1,92 @@
-/* Snackbar — arch-ui component styles
+/* Snackbar — Super UI component styles
    All values must be var(--token-name). No hex, pixel literals, or named colours. */
 
 /* ─── Container (portal region) ─────────────────────────────────────────────── */
 
-.arch-snackbar-container {
+.superui-snackbar-container {
   position: fixed;
   z-index: var(--z-semantic-toast);
   display: flex;
   flex-direction: column;
+  gap: var(--spacing-control-gap);
   pointer-events: none;
   inset-inline: 0;
-  margin: var(--spacing-8);
+  margin: var(--spacing-component-small);
 }
 
-@media (min-width: 600px) {
-  .arch-snackbar-container {
-    margin: var(--spacing-16);
+@media (width >= 600px) {
+  .superui-snackbar-container {
+    margin: var(--spacing-component-large);
   }
 }
 
 /* ─── Position variants ──────────────────────────────────────────────────────── */
 
-.arch-snackbar-container--top {
+.superui-snackbar-container--top {
   inset-block-start: 0;
   align-items: center;
   justify-content: flex-start;
 }
 
-.arch-snackbar-container--top-left {
+.superui-snackbar-container--top-left {
   inset-block-start: 0;
   align-items: flex-start;
   justify-content: flex-start;
 }
 
-.arch-snackbar-container--top-right {
+.superui-snackbar-container--top-right {
   inset-block-start: 0;
   align-items: flex-end;
   justify-content: flex-start;
 }
 
-.arch-snackbar-container--bottom {
+.superui-snackbar-container--bottom {
   inset-block-end: 0;
   align-items: center;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-.arch-snackbar-container--bottom-left {
+.superui-snackbar-container--bottom-left {
   inset-block-end: 0;
   align-items: flex-start;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-.arch-snackbar-container--bottom-right {
+.superui-snackbar-container--bottom-right {
   inset-block-end: 0;
   align-items: flex-end;
   justify-content: flex-end;
   flex-direction: column-reverse;
 }
 
-/* ─── Individual Snackbar ───────────────────────────────────────────────────── */
+/* ─── Individual Snackbar ─────────────────────────────────────────────────────── */
 
-.arch-snackbar {
+.superui-snackbar {
   display: inline-flex;
   align-items: center;
-  background-color: var(--color-background-inverse);
-  border-radius: var(--radius-component-md);
-  box-shadow: var(--shadow-xl);
+  box-sizing: border-box;
+  max-inline-size: min(var(--snackbar-max-width), 100%);
+  min-inline-size: min(var(--snackbar-min-width), 100%);
+  border-radius: var(--snackbar-radius);
+  background-color: var(--snackbar-bg);
+  box-shadow: var(--snackbar-shadow);
+  color: var(--snackbar-text);
+  font-size: var(--typography-scale-paragraph-medium-font-size);
+  line-height: var(--typography-scale-paragraph-medium-line-height);
   pointer-events: all;
-  color: var(--color-text-inverse);
-  max-inline-size: 34rem;
-  min-inline-size: 20rem;
-  animation: arch-snackbar-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
+  animation: superui-snackbar-enter var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
 }
 
-.arch-snackbar--exiting {
-  animation: arch-snackbar-exit var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
+.superui-snackbar--exiting {
+  animation: superui-snackbar-exit var(--motion-semantic-duration-normal) var(--motion-semantic-easing-enter) forwards;
 }
 
-@keyframes arch-snackbar-enter {
+@keyframes superui-snackbar-enter {
   from {
     opacity: 0;
-    transform: translateY(var(--spacing-8));
+    transform: translateY(var(--spacing-component-small));
   }
   to {
     opacity: 1;
@@ -90,109 +94,147 @@
   }
 }
 
-@keyframes arch-snackbar-exit {
+@keyframes superui-snackbar-exit {
   from {
     opacity: 1;
     transform: translateY(0);
   }
   to {
     opacity: 0;
-    transform: translateY(var(--spacing-8));
+    transform: translateY(var(--spacing-component-small));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arch-snackbar {
+  .superui-snackbar {
     animation: none;
   }
 
-  .arch-snackbar--exiting {
+  .superui-snackbar--exiting {
     animation: none;
     opacity: 0;
   }
 }
 
-/* ─── Start enhancer ─────────────────────────────────────────────────────────── */
+/* ─── Icon ────────────────────────────────────────────────────────────────────── */
 
-.arch-snackbar__start-enhancer {
-  display: flex;
+/* The hidden character makes this as tall as a line of text, so the icon sits in
+   the middle of the first line. */
+.superui-snackbar__icon {
+  display: inline-flex;
   align-items: center;
-  padding-inline-start: var(--spacing-16);
+  flex-shrink: 0;
+  align-self: flex-start;
+  padding-block-start: var(--snackbar-padding);
+  padding-inline-start: var(--snackbar-padding);
 }
 
-/* ─── Message ───────────────────────────────────────────────────────────────── */
+.superui-snackbar__icon::before {
+  content: '\200b';
+}
 
-.arch-snackbar__message {
+/* Only the built-in icons. An icon you pass in keeps its own size. */
+.superui-snackbar__status-icon {
+  inline-size: var(--size-icon-large);
+  block-size: var(--size-icon-large);
+}
+
+/* ─── Message ─────────────────────────────────────────────────────────────────── */
+
+.superui-snackbar__message {
   flex: 1;
   min-inline-size: 0;
-  font-size: var(--typography-scale-paragraph-medium-font-size);
-  line-height: var(--typography-scale-paragraph-medium-line-height);
-  color: var(--color-text-inverse);
-  margin-block: var(--spacing-16);
-  padding-inline-start: var(--spacing-16);
-  padding-inline-end: var(--spacing-8);
+  margin-block: var(--snackbar-padding);
+  padding-inline: var(--snackbar-padding);
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   overflow: hidden;
+  overflow-wrap: anywhere;
 }
 
-.arch-snackbar__message--no-suffix {
-  padding-inline-end: var(--spacing-16);
+.superui-snackbar__icon + .superui-snackbar__message {
+  padding-inline-start: var(--spacing-component-large);
 }
 
-/* ─── Action button ─────────────────────────────────────────────────────────── */
+/* ─── Action button ───────────────────────────────────────────────────────────── */
 
-.arch-snackbar__action {
-  display: inline-flex;
-  align-items: center;
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: var(--spacing-4) var(--spacing-8);
-  border-radius: var(--radius-component-sm);
-  font-size: var(--typography-scale-paragraph-small-font-size);
-  font-weight: var(--typography-weight-semibold);
-  white-space: nowrap;
+.superui-snackbar .superui-snackbar__action {
   flex-shrink: 0;
-  color: var(--color-text-inverse);
-  margin-inline-start: auto;
+  padding: var(--spacing-component-xsmall) var(--spacing-component-small);
+  color: inherit;
+  font-size: var(--typography-scale-paragraph-small-font-size);
+  font-weight: var(--typography-emphasis-strong);
+  white-space: nowrap;
+  text-decoration: underline;
 }
 
-.arch-snackbar__action:focus-visible {
-  outline: var(--border-width-medium) solid var(--color-border-focus);
-  outline-offset: 2px;
+.superui-snackbar .superui-snackbar__action:focus-visible {
+  box-shadow: none; /* Only one ring: Button can draw its own. */
+  outline: var(--border-width-focus) solid var(--color-border-focus);
+  outline-offset: var(--spacing-focus-offset);
 }
 
-/* ─── Variant: success ──────────────────────────────────────────────────────── */
+.superui-snackbar .superui-snackbar__action {
+  margin-inline-end: var(--spacing-component-small);
+}
 
-.arch-snackbar--success {
+/* The default snackbar is dark on a light page and light on a dark one, so the usual hover
+   layers would not show. These replace the ones Button draws. */
+@media (hover: hover) {
+  .superui-snackbar--default .superui-snackbar__action:hover:not(:disabled):not([aria-disabled="true"]) {
+    background: linear-gradient(var(--color-background-inverse-hover) 0 0);
+  }
+}
+
+.superui-snackbar--default .superui-snackbar__action:active:not(:disabled):not([aria-disabled="true"]) {
+  background: linear-gradient(var(--color-background-inverse-active) 0 0);
+}
+
+/* Fills the gap in the ring, so the ring shows on both backgrounds. */
+.superui-snackbar--default .superui-snackbar__action:focus-visible {
+  box-shadow: 0 0 0 var(--spacing-focus-offset) currentColor;
+}
+
+/* ─── Variant: success ────────────────────────────────────────────────────────── */
+
+.superui-snackbar--success {
   background-color: var(--color-feedback-success-bg);
-  color: var(--color-feedback-success-text);
+  color: var(--color-text-default);
 }
 
-.arch-snackbar--success .arch-snackbar__message {
-  color: var(--color-feedback-success-text);
+.superui-snackbar--success .superui-snackbar__icon {
+  color: var(--color-icon-success);
 }
 
-/* ─── Variant: warning ──────────────────────────────────────────────────────── */
+/* ─── Variant: warning ────────────────────────────────────────────────────────── */
 
-.arch-snackbar--warning {
+.superui-snackbar--warning {
   background-color: var(--color-feedback-warning-bg);
-  color: var(--color-feedback-warning-text);
+  color: var(--color-text-default);
 }
 
-.arch-snackbar--warning .arch-snackbar__message {
-  color: var(--color-feedback-warning-text);
+.superui-snackbar--warning .superui-snackbar__icon {
+  color: var(--color-icon-warning);
 }
 
-/* ─── Variant: error ────────────────────────────────────────────────────────── */
+/* ─── Variant: error ──────────────────────────────────────────────────────────── */
 
-.arch-snackbar--error {
+.superui-snackbar--error {
   background-color: var(--color-feedback-danger-bg);
-  color: var(--color-feedback-danger-text);
+  color: var(--color-text-default);
 }
 
-.arch-snackbar--error .arch-snackbar__message {
-  color: var(--color-feedback-danger-text);
+.superui-snackbar--error .superui-snackbar__icon {
+  color: var(--color-icon-danger);
+}
+
+/* ─── High contrast mode ─────────────────────────────────────────────────────── */
+/* The browser removes the fill and shadow, so the snackbar needs a line. An outline moves nothing. */
+
+@media (forced-colors: active) {
+  .superui-snackbar {
+    outline: var(--border-width-default) solid CanvasText;
+    outline-offset: calc(-1 * var(--border-width-default));
+  }
 }

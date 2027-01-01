@@ -1,6 +1,6 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
-import { Divider } from '@arch-ui/components';
+import { Divider } from '@superuikit/components';
 
 const meta = {
   title: 'Containers and Layout/Divider',
@@ -37,3 +37,9 @@ export const WithLabel: Story = {
 export const WithLongLabel: Story = {
   args: { label: 'continue with' },
 };
+
+export const Thick: Story = { args: { weight: 'thick' } };
+
+export const ThickWithLabel: Story = { args: { weight: 'thick', label: 'Older pieces' } };
+
+export const Decorative: Story = { args: { isDecorative: true } };

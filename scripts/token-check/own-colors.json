@@ -1,0 +1,6 @@
+{
+  "allow": {
+    "ownColors.css | @media (hover: hover) and (forced-colors: none) .superui-own-colors.superui-own-colors--pressable:hover:not(:disabled):not([aria-disabled=\"true\"]) | background-image | raw colour | color-mix(in srgb, var() 8%, transparent)": "A share of the text color people bring. No token can know that color.",
+    "ownColors.css | @media (forced-colors: none) .superui-own-colors.superui-own-colors--pressable:active:not(:disabled):not([aria-disabled=\"true\"]) | background-image | raw colour | color-mix(in srgb, var() 16%, transparent)": "A share of the text color people bring. No token can know that color."
+  }
+}

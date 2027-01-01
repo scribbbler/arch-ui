@@ -1,0 +1,108 @@
+/* The live examples and the do and don't pairs on the page of Translucent surfaces. */
+
+.docs-see-through-surfaces-surface {
+  box-sizing: border-box;
+  padding: var(--spacing-component-large);
+  border-radius: var(--radius-component-large);
+  color: var(--color-text-default);
+  backdrop-filter: blur(var(--size-blur-surface));
+}
+
+.docs-see-through-surfaces-surface--thin {
+  background: var(--color-surface-translucent-thin);
+}
+
+.docs-see-through-surfaces-surface--medium {
+  background: var(--color-surface-translucent-medium);
+}
+
+.docs-see-through-surfaces-surface--thick {
+  background: var(--color-surface-translucent-thick);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .docs-see-through-surfaces-surface {
+    background: var(--color-surface-overlay);
+    backdrop-filter: none;
+  }
+}
+
+.docs-see-through-surfaces-subtle {
+  color: var(--color-text-subtle);
+}
+
+/* A photo with things on it. */
+.docs-see-through-surfaces-photo {
+  position: relative;
+  display: grid;
+  align-content: center;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  min-block-size: var(--size-column-medium);
+  padding: var(--spacing-component-large);
+  border-radius: var(--radius-component-large);
+}
+
+.docs-see-through-surfaces-photo--low {
+  align-content: end;
+}
+
+.docs-see-through-surfaces-photo > img {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-semantic-behind);
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* The three beside each other. */
+.docs-see-through-surfaces-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-component-medium);
+}
+
+.docs-see-through-surfaces-row > * {
+  flex: 1 1 var(--size-container-xxsmall);
+}
+
+.docs-see-through-surfaces-tests {
+  display: grid;
+  gap: var(--spacing-component-medium);
+}
+
+.docs-see-through-surfaces-tests > * {
+  padding: var(--spacing-component-xlarge);
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-large);
+}
+
+.docs-see-through-surfaces-row--white {
+  background: var(--color-white);
+}
+
+.docs-see-through-surfaces-row--black {
+  background: var(--color-black);
+}
+
+.docs-see-through-surfaces-row--stripes {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-white) 0 var(--spacing-6),
+    var(--color-black) var(--spacing-6) var(--spacing-12)
+  );
+}
+
+/* A page of a guide: a photo, then the text. */
+.docs-see-through-surfaces-guide {
+  overflow: hidden;
+  border: var(--border-width-default) solid var(--color-border-default);
+  border-radius: var(--radius-component-large);
+  background: var(--color-background-default);
+}
+
+.docs-see-through-surfaces-guide__text {
+  padding: var(--spacing-component-large);
+}

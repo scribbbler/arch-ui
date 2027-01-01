@@ -33,14 +33,14 @@ describe('Stack — rendering', () => {
     expect(screen.getByText('Content').tagName).toBe('SECTION');
   });
 
-  it('applies the arch-stack class', () => {
+  it('applies the superui-stack class', () => {
     render(<Stack>Content</Stack>);
-    expect(screen.getByText('Content')).toHaveClass('arch-stack');
+    expect(screen.getByText('Content')).toHaveClass('superui-stack');
   });
 
   it('applies a custom className', () => {
     render(<Stack className="my-stack">Content</Stack>);
-    expect(screen.getByText('Content')).toHaveClass('arch-stack', 'my-stack');
+    expect(screen.getByText('Content')).toHaveClass('superui-stack', 'my-stack');
   });
 
   it('forwards a ref to the root element', () => {

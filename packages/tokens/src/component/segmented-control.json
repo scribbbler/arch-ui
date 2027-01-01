@@ -1,0 +1,41 @@
+{
+  "segmented-control": {
+    "radius": {
+      "$value": "{radius.component.large}",
+      "$type": "dimension"
+    },
+    "segment-radius": {
+      "$value": "{radius.component.medium}",
+      "$type": "dimension"
+    },
+    "bg": {
+      "$value": "{color.action.secondary}",
+      "$type": "color"
+    },
+    "bg-selected": {
+      "$value": "{color.surface.base}",
+      "$type": "color"
+    },
+    "border-selected": {
+      "$value": "{color.border.raised}",
+      "$type": "color"
+    },
+    "text": {
+      "$value": "{color.text.subtle}",
+      "$type": "color"
+    },
+    "text-selected": {
+      "$value": "{color.accent.text}",
+      "$type": "color"
+    },
+    "badge-bg": {
+      "$value": "{color.surface.raised}",
+      "$type": "color",
+      "$description": "A gray badge on a segment that isn't selected. Its own gray is that of the control"
+    },
+    "gap": {
+      "$value": "{spacing.control.gap-small}",
+      "$type": "dimension"
+    }
+  }
+}

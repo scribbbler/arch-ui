@@ -1,4 +1,6 @@
 import React, { forwardRef } from 'react';
+import { useWords } from '../Locale/useWords';
+import { HEADER_NAVIGATION_WORDS } from './HeaderNavigation.labels';
 import './HeaderNavigation.css';
 
 /* ─── Types ──────────────────────────────────────────────────────────────────── */
@@ -26,7 +28,7 @@ export interface HeaderNavigationSectionProps extends React.HTMLAttributes<HTMLD
  */
 const HeaderNavigationLeft = forwardRef<HTMLDivElement, HeaderNavigationSectionProps>(
   function HeaderNavigationLeft({ children, className, ...rest }, ref) {
-    const classes = ['arch-header-navigation__left', className].filter(Boolean).join(' ');
+    const classes = ['superui-header-navigation__left', className].filter(Boolean).join(' ');
     return (
       <div ref={ref} className={classes} {...rest}>
         {children}
@@ -42,7 +44,7 @@ const HeaderNavigationLeft = forwardRef<HTMLDivElement, HeaderNavigationSectionP
  */
 const HeaderNavigationRight = forwardRef<HTMLDivElement, HeaderNavigationSectionProps>(
   function HeaderNavigationRight({ children, className, ...rest }, ref) {
-    const classes = ['arch-header-navigation__right', className].filter(Boolean).join(' ');
+    const classes = ['superui-header-navigation__right', className].filter(Boolean).join(' ');
     return (
       <div ref={ref} className={classes} {...rest}>
         {children}
@@ -70,10 +72,11 @@ const HeaderNavigationRight = forwardRef<HTMLDivElement, HeaderNavigationSection
  */
 const HeaderNavigation = forwardRef<HTMLElement, HeaderNavigationProps>(
   function HeaderNavigation({ children, className, ...rest }, ref) {
-    const classes = ['arch-header-navigation', className].filter(Boolean).join(' ');
+    const words = useWords('headerNavigation', HEADER_NAVIGATION_WORDS);
+    const classes = ['superui-header-navigation', className].filter(Boolean).join(' ');
 
     return (
-      <nav ref={ref} className={classes} aria-label="Header navigation" {...rest}>
+      <nav ref={ref} className={classes} aria-label={words.navigation} {...rest}>
         {children}
       </nav>
     );

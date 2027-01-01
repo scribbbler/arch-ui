@@ -1,7 +1,3 @@
-export {
-  CheckboxGroup,
-  type CheckboxGroupProps,
-  type CheckboxGroupContextValue,
-  useCheckboxGroup,
-} from './CheckboxGroup';
+export { CheckboxGroup, type CheckboxGroupProps } from './CheckboxGroup';
+export { useCheckboxGroup, type CheckboxGroupContextValue } from './checkboxGroupContext';
 export { default } from './CheckboxGroup';
